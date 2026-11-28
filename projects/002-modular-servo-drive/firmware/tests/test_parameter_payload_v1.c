@@ -139,7 +139,7 @@ static uint32_t next_random(uint32_t *state)
 static void test_deterministic_malformed_input_sweep(void)
 {
     uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
-    uint32_t state = 0xAEL00219u;
+    uint32_t state = 0xAE100219u;
     unsigned i;
     for (i = 0u; i < 10000u; ++i) {
         ael_param_payload_v1_t decoded;
