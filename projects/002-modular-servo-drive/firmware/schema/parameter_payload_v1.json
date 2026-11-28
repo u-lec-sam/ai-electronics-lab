@@ -1,55 +1,240 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AEL-002 parameter payload v1",
-  "description": "Canonical little-endian 62-byte binary payload carried by parameter-store format v1. Values are valid only when the corresponding valid_mask bit is set; an unset field must be zero. These are configuration values, not measured AEL-002 values. Actual motor, encoder, load and current/speed limits remain TBD until sourced or measured.",
+  "description": "Canonical little-endian 62-byte binary payload carried by the parameter-store envelope; schema_version is stored in the envelope header and is not an extra payload field. Values are valid only when the corresponding valid_mask bit is set; an unset field must be zero. These are configuration values, not measured AEL-002 values. Actual motor, encoder, load and current/speed limits remain TBD until sourced or measured.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "valid_mask", "pole_pairs", "encoder_counts_per_rev", "rs_uohm", "ld_nh", "lq_nh", "psi_f_nwb", "kt_nnm_per_apeak", "j_nkg_m2", "b_nnms_per_rad", "tc_unm", "tl_unm", "phase_current_peak_ma", "speed_limit_rpm", "reference_winding_temp_mc"],
+  "required": [
+    "schema_version",
+    "valid_mask",
+    "pole_pairs",
+    "encoder_counts_per_rev",
+    "rs_uohm",
+    "ld_nh",
+    "lq_nh",
+    "psi_f_nwb",
+    "kt_nnm_per_apeak",
+    "j_nkg_m2",
+    "b_nnms_per_rad",
+    "tc_unm",
+    "tl_unm",
+    "phase_current_peak_ma",
+    "speed_limit_rpm",
+    "reference_winding_temp_mc"
+  ],
   "properties": {
-    "schema_version": {"const": 1},
-    "valid_mask": {"type": "integer", "minimum": 0, "maximum": 16383, "description": "Bits 0..13 indicate validity in the field order below."},
-    "pole_pairs": {"type": "integer", "minimum": 0, "maximum": 65535, "x-valid-bit": 0, "x-unit": "pair"},
-    "encoder_counts_per_rev": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 1, "x-unit": "decoded counts / mechanical revolution; decoder convention must be fixed"},
-    "rs_uohm": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 2, "x-unit": "micro-ohm per phase at declared reference temperature"},
-    "ld_nh": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 3, "x-unit": "nH"},
-    "lq_nh": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 4, "x-unit": "nH"},
-    "psi_f_nwb": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 5, "x-unit": "nWb; amplitude-invariant Park and peak phase-current convention"},
-    "kt_nnm_per_apeak": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 6, "x-unit": "nN m / A_peak"},
-    "j_nkg_m2": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615, "x-valid-bit": 7, "x-unit": "nkg m^2; motor-side equivalent inertia"},
-    "b_nnms_per_rad": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 8, "x-unit": "nN m s / rad"},
-    "tc_unm": {"type": "integer", "minimum": -2147483648, "maximum": 2147483647, "x-valid-bit": 9, "x-unit": "micro-N m; signed direction convention"},
-    "tl_unm": {"type": "integer", "minimum": -2147483648, "maximum": 2147483647, "x-valid-bit": 10, "x-unit": "micro-N m; signed direction convention"},
-    "phase_current_peak_ma": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 11, "x-unit": "mA peak phase current"},
-    "speed_limit_rpm": {"type": "integer", "minimum": 0, "maximum": 4294967295, "x-valid-bit": 12, "x-unit": "mechanical rpm"},
-    "reference_winding_temp_mc": {"type": "integer", "minimum": -2147483648, "maximum": 2147483647, "x-valid-bit": 13, "x-unit": "milli-degree Celsius"}
+    "schema_version": {
+      "const": 1
+    },
+    "valid_mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16383,
+      "description": "Bits 0..13 indicate validity in the field order below."
+    },
+    "pole_pairs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "x-valid-bit": 0,
+      "x-unit": "pair"
+    },
+    "encoder_counts_per_rev": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 1,
+      "x-unit": "decoded counts / mechanical revolution; decoder convention must be fixed"
+    },
+    "rs_uohm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 2,
+      "x-unit": "micro-ohm per phase at declared reference temperature"
+    },
+    "ld_nh": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 3,
+      "x-unit": "nH"
+    },
+    "lq_nh": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 4,
+      "x-unit": "nH"
+    },
+    "psi_f_nwb": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 5,
+      "x-unit": "nWb; amplitude-invariant Park and peak phase-current convention"
+    },
+    "kt_nnm_per_apeak": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 6,
+      "x-unit": "nN m / A_peak"
+    },
+    "j_nkg_m2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709552000,
+      "x-valid-bit": 7,
+      "x-unit": "nkg m^2; motor-side equivalent inertia"
+    },
+    "b_nnms_per_rad": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 8,
+      "x-unit": "nN m s / rad"
+    },
+    "tc_unm": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647,
+      "x-valid-bit": 9,
+      "x-unit": "micro-N m; signed direction convention"
+    },
+    "tl_unm": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647,
+      "x-valid-bit": 10,
+      "x-unit": "micro-N m; signed direction convention"
+    },
+    "phase_current_peak_ma": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 11,
+      "x-unit": "mA peak phase current"
+    },
+    "speed_limit_rpm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-valid-bit": 12,
+      "x-unit": "mechanical rpm"
+    },
+    "reference_winding_temp_mc": {
+      "type": "integer",
+      "minimum": -273150,
+      "maximum": 2147483647,
+      "x-valid-bit": 13,
+      "x-unit": "milli-degree Celsius"
+    }
   },
   "x-binary-layout": {
     "byte_order": "little-endian",
     "length_bytes": 62,
     "fields": [
-      {"name":"valid_mask","offset":0,"width":4,"type":"u32"},
-      {"name":"pole_pairs","offset":4,"width":2,"type":"u16"},
-      {"name":"encoder_counts_per_rev","offset":6,"width":4,"type":"u32"},
-      {"name":"rs_uohm","offset":10,"width":4,"type":"u32"},
-      {"name":"ld_nh","offset":14,"width":4,"type":"u32"},
-      {"name":"lq_nh","offset":18,"width":4,"type":"u32"},
-      {"name":"psi_f_nwb","offset":22,"width":4,"type":"u32"},
-      {"name":"kt_nnm_per_apeak","offset":26,"width":4,"type":"u32"},
-      {"name":"j_nkg_m2","offset":30,"width":8,"type":"u64"},
-      {"name":"b_nnms_per_rad","offset":38,"width":4,"type":"u32"},
-      {"name":"tc_unm","offset":42,"width":4,"type":"i32"},
-      {"name":"tl_unm","offset":46,"width":4,"type":"i32"},
-      {"name":"phase_current_peak_ma","offset":50,"width":4,"type":"u32"},
-      {"name":"speed_limit_rpm","offset":54,"width":4,"type":"u32"},
-      {"name":"reference_winding_temp_mc","offset":58,"width":4,"type":"i32"}
+      {
+        "name": "valid_mask",
+        "offset": 0,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "pole_pairs",
+        "offset": 4,
+        "width": 2,
+        "type": "u16"
+      },
+      {
+        "name": "encoder_counts_per_rev",
+        "offset": 6,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "rs_uohm",
+        "offset": 10,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "ld_nh",
+        "offset": 14,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "lq_nh",
+        "offset": 18,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "psi_f_nwb",
+        "offset": 22,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "kt_nnm_per_apeak",
+        "offset": 26,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "j_nkg_m2",
+        "offset": 30,
+        "width": 8,
+        "type": "u64"
+      },
+      {
+        "name": "b_nnms_per_rad",
+        "offset": 38,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "tc_unm",
+        "offset": 42,
+        "width": 4,
+        "type": "i32"
+      },
+      {
+        "name": "tl_unm",
+        "offset": 46,
+        "width": 4,
+        "type": "i32"
+      },
+      {
+        "name": "phase_current_peak_ma",
+        "offset": 50,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "speed_limit_rpm",
+        "offset": 54,
+        "width": 4,
+        "type": "u32"
+      },
+      {
+        "name": "reference_winding_temp_mc",
+        "offset": 58,
+        "width": 4,
+        "type": "i32"
+      }
     ]
   },
   "x-validation": [
     "Reject valid_mask bits above bit 13.",
     "A field whose valid bit is clear must be encoded as zero.",
-    "When valid, pole_pairs, encoder_counts_per_rev, rs_uohm, ld_nh, lq_nh, psi_f_nwb, kt_nnm_per_apeak, j_nkg_m2, phase_current_peak_ma and speed_limit_rpm must be nonzero.",
-    "When both psi_f and Kt are valid, check their convention and consistency in engineering units; do not silently overwrite either.",
-    "Require source/evidence metadata for every valid field in the commissioning manifest; SIMULATED and DATASHEET_NOMINAL must never be relabeled MEASURED.",
+    "When valid, pole_pairs, encoder_counts_per_rev, rs_uohm, ld_nh, lq_nh, psi_f_nwb, kt_nnm_per_apeak, j_nkg_m2, phase_current_peak_ma and speed_limit_rpm must be nonzero; zero viscous/Coulomb/load friction or torque may be valid.",
+    "A valid rs_uohm requires reference_winding_temp_mc to be valid because winding resistance is temperature-dependent.",
+    "When psi_f or Kt is valid, pole_pairs must be valid. Both use the Chapter 08 amplitude-invariant Park / peak phase-current convention. Do not enforce a universal Kt=1.5*p*psi_f equality for IPMSM or vendor-specific test definitions; the SPM helper is a model-specific cross-check only.",
+    "Signed tc_unm and tl_unm preserve the declared positive mechanical direction; codec never takes absolute values or silently flips signs.",
+    "Require source/evidence metadata for every valid field in the separate commissioning manifest; SIMULATED and DATASHEET_NOMINAL must never be relabeled MEASURED.",
     "No universal operating range is imposed without a selected motor, inverter, supply, cooling and load."
   ]
 }
