@@ -22,3 +22,8 @@
 
 - Corrected the expected rounded RMS torque constant from 0.848528 to 0.84852; the calculated result from the rounded 50.265-V virtual back-EMF is 0.848519993... . The assertion remains at five decimal places and no test was removed.
 - Push CI #315 / run 46198843125 on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f passed all jobs. PR CI #316 / run 46198847165 was still in progress at this record. KiCad install/ERC/DRC skipped because native KiCad files are absent. Final exact-SHA push and PR runs must be verified after the checklist update.
+
+## Final cross-chapter consistency and CI
+- Rechecked Academy Chapters 00–17 and AEL-002 project docs. Chapter 06 uses \(\lambda_m\) for PM flux linkage and generic \(T_f\) friction; Chapter 08 uses \(\psi_f\) under amplitude-invariant Clarke/Park and peak phase current. Chapter 18 now explicitly maps \(\lambda_m\leftrightarrow\psi_f\) and distinguishes generic \(T_f\) from Coulomb-only \(T_c\).
+- Push CI #324 / run 46198973783 and PR CI #325 / run 46198976523 passed on SHA 8df14ca45752044a4929adf8c5c986183811807f. All 18 discovered unittests passed; scaffold and KiCad jobs succeeded; conditional KiCad CLI/ERC/DRC were skipped because no native KiCad design files exist.
+- This final evidence-record update changes HEAD; exact-SHA CI will be rerun and the ultimate SHA/run IDs recorded in PR #3.
