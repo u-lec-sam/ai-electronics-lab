@@ -403,3 +403,13 @@
 - Updated project integration contract, Academy index, root README, source review register, quality checklist and operator queue. Next proposed task: Chapter 18 — motor/load parameter identification and evidence-based servo commissioning/tuning methodology, keeping all real-world actions gated and NO STACK / NO POWER.
 - Actual motor/load inertia, friction, torque constant/current convention, torque/current envelope, encoder limits, speed/position/current loop periods and bandwidth, thermal duty, bus range/sink capability, regeneration path, motion profile and command interface remain TBD. No target build, executable host tests, numerical SIL, HIL, motor identification, target timing measurement or physical motor test was performed. CI result will be reported only for repository checks.
 - No local device/filesystem access. Existing CI workflow unchanged. **NO STACK / NO POWER**.
+
+
+## Engineering Academy Chapter 18 — 2026-11-29
+
+- Added \`docs/academy/18-motor-load-parameter-identification-and-commissioning.md\`: parameter contracts for \(R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L\), offline/online identification and rank deficiency, inertia/friction/load regression, encoder scaling, uncertainty propagation, evidence-based G0–G7 commissioning gates, current/speed/position tuning order, measurement records, parameter schema/version/CRC/rollback, eight fully solved virtual examples, 20 fault-injection cases and source limitations.
+- Added \`evals/test_chapter18_identification.py\` with deterministic synthetic host tests for mechanical least-squares recovery, rank-deficiency rejection, encoder x4 scaling, CRC-32C check vector/corruption, schema rejection, nonfinite parameter rejection, temperature correction and flux/Kt convention. CI execution is pending exact candidate SHA.
+- Updated Academy index, root README, Chapter Review Checklist, claim-level Source Review Register and AEL-002 project README. Actual motor/load/encoder/power/instrument values remain TBD.
+- Cross-checked PMSM identification against IEEE Access 2026 and Energies 2026 reviews plus IEEE TPEL 2021 impedance-identification paper; mechanical estimation against IEEE review, ABB AN00300 and Mitsubishi servo training; encoder scaling against NI and US Digital; uncertainty against NIST TN 1297 and ISO GUM; persistence against ST AN4894 Rev 12 and RFC 3385. Product-specific examples are not transferred to AEL.
+- No physical motor identification, target build, numerical SIL execution, HIL, Bode/SFRA, timing capture, power application, stack or motion was performed. Host tests are submitted for CI; SIL remains a test specification.
+- NO STACK / NO POWER; no local device/filesystem access.
