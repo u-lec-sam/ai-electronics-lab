@@ -75,6 +75,10 @@ ael_param_v1_status_t ael_param_v1_decode(
     const uint8_t *input, size_t input_length,
     ael_param_payload_v1_t *parameters);
 
+/* Adapter signature matches aelps_validate_fn; returns 0 only for a valid v1 payload. */
+int ael_param_v1_storage_validate(void *context, const uint8_t *payload,
+                                  uint16_t length);
+
 /* Optional model helper: computes round-to-nearest SPM magnet torque
  * constant 1.5*pole_pairs*psi_f in nN.m/A_peak. This is NOT a universal
  * IPMSM total-Kt validator; reluctance torque and test conventions matter.
