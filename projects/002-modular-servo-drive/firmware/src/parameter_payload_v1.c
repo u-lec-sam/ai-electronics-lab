@@ -222,6 +222,15 @@ ael_param_v1_status_t ael_param_v1_decode(
     return AEL_PARAM_V1_OK;
 }
 
+int ael_param_v1_storage_validate(void *context, const uint8_t *payload,
+                                  uint16_t length)
+{
+    ael_param_payload_v1_t decoded;
+    (void)context;
+    return ael_param_v1_decode(payload, (size_t)length, &decoded) ==
+           AEL_PARAM_V1_OK ? 0 : -1;
+}
+
 ael_param_v1_status_t ael_param_v1_spm_magnet_kt(
     uint16_t pole_pairs, uint32_t psi_f_nwb, uint32_t *kt_nnm_per_apeak)
 {
