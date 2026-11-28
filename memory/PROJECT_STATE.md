@@ -422,3 +422,15 @@
 - Final validation after cross-chapter symbol alignment: push CI #324 / run 46198973783 and PR CI #325 / run 46198976523 both succeeded on SHA 8df14ca45752044a4929adf8c5c986183811807f. Both scaffold and KiCad jobs succeeded; KiCad CLI installation, conditional ERC and conditional DRC were skipped because native KiCad files are absent. All 18 discovered unittest cases passed, including Chapter 18 mechanical identification, encoder scale, CRC/range checks and reduced-order speed-loop SIL; repository validation and C scaffold syntax also passed.
 - Chapter 18 symbol mapping explicitly reconciles Chapter 06 lambda_m with Chapter 08 psi_f and Chapter 06 generic T_f with Chapter 18 Coulomb-only T_c.
 - This record update creates a new candidate SHA; final push and PR CI must be checked again before declaring the latest HEAD validated.
+
+
+## 2026-11-29 live branch update — Chapter 19 implementation
+
+- Reviewed live PR #3: open, draft, unmerged; head branch agent/ael-002-48v-modular-servo-brief; prior baseline SHA bcd9531428cc79455a3ccb68f0a677594a00bcdb.
+- PR CI run #330 (ID 46199025924) on that baseline completed successfully; scaffold and kicad jobs succeeded. Native KiCad ERC/DRC steps were skipped because no native schematic/PCB files exist.
+- Chapter 19 adds a portable C dual-slot parameter snapshot store, explicit little-endian record envelope, CRC-32C, readback verification, commit marker programmed last, modular sequence selection and application validation callback.
+- Added AEL-002 v1 62-byte payload schema and C fake-flash tests including every-byte program interruption injection, corrupt-newest fallback, sequence wrap and CRC known-answer test.
+- Added CI compilation/execution of the C host test and JSON syntax validation. Exact new-head CI result must be checked before claiming pass.
+- Current storage code is host-portable only. It is not yet an MCU flash driver; exact MCU/flash erase geometry, native program granularity, ECC, RWW, endurance, watchdog and linker reservation remain TBD.
+- NO STACK / NO POWER remains active. No local device access, board stacking, power application, physical flash programming or motor motion occurred.
+- Next task: implement canonical 62-byte payload codec, semantic validation and evidence/provenance binding; then add malformed-input and schema consistency tests.
