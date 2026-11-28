@@ -197,6 +197,7 @@ ael_param_v1_status_t ael_param_v1_decode(
         return AEL_PARAM_V1_ERR_LENGTH;
     }
 
+    memset(&decoded, 0, sizeof(decoded));
     decoded.valid_mask = get_u32_le(&input[OFF_VALID_MASK]);
     decoded.pole_pairs = get_u16_le(&input[OFF_POLE_PAIRS]);
     decoded.encoder_counts_per_rev = get_u32_le(&input[OFF_ENCODER_COUNTS]);
