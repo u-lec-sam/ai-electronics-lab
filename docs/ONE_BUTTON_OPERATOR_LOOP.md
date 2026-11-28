@@ -22,23 +22,22 @@
 
 ## Active next task
 
-### AEL Academy: Chapter 19 — parameter-store schema, integrity and rollback verification
+### AEL-002: canonical payload codec, semantic validation and provenance binding
 
-**Why now:** Chapter 18 has defined the parameter/evidence contract and submitted deterministic host tests. The next highest-value safe step is to turn the contract into a versioned machine-readable schema and broaden fault-injection coverage before any sample-specific commissioning procedure is considered.
+**Why now:** Chapter 19 now has a portable dual-slot storage envelope and byte-cut host tests, but the application-specific 62-byte payload still needs a canonical encoder/decoder and a production-grade validator. The current test validator is intentionally minimal and is not the AEL-002 schema validator.
 
 **Scope:**
-- Define canonical binary serialization, units/conventions, schema compatibility and parameter identity.
-- Implement or specify dual-slot atomic update, CRC, range/cross-field validation, last-known-good rollback and audit records.
-- Extend host tests for torn writes, sequence wrap, corrupt metadata, incompatible firmware and rollback selection.
-- Add a SIL mechanical/electrical plant harness with synthetic parameter corners and explicit SIMULATED labeling.
-- Preserve existing CI and the NO STACK / NO POWER boundary.
+- Implement explicit little-endian encode/decode for the 62-byte v1 payload; never serialize a C struct directly.
+- Validate valid_mask, unset-field zero rules, nonzero constraints, integer overflow, signed fields and cross-field conventions.
+- Add round-trip, malformed-length, unknown-bit, boundary, property/fuzz-style and schema JSON consistency tests.
+- Bind each valid parameter to a provenance/evidence manifest record; preserve DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED as distinct evidence grades.
+- Keep target flash adapter deferred until MCU order code, flash geometry, ECC/program unit, linker ownership and SDK revision are selected.
 
-**Acceptance criteria:** deterministic schema/parser tests, corruption/torn-write rejection, rollback tests, parameter compatibility tests, claim-level source review and exact-SHA CI success. No hardware settings or physical actions.
+**Acceptance criteria:** deterministic host tests, strict C warnings, machine-readable schema consistency check, exact-SHA push and PR CI success, documented limitations and source traceability.
 
-**Blockers:** MCU/flash family, actual memory geometry/endurance, motor/encoder identity and approved physical test setup remain TBD.
+**Blockers:** exact MCU/flash selection, motor/encoder identity and all physical parameter values remain TBD. NO STACK / NO POWER.
 
-### AEL-002: sample-specific no-power inspection and requirements intake (gated)
-Resume only when physical inspection and motor/supply/load data can be supplied. Never infer sample jumper states from schematic drawings.
+### Deferred hardware work
 
-### AEL-001: verify STM32G0B1CET6 pin map and provisional power tree (deferred)
-Resume after AEL-002 integration interfaces are established, unless a dependency makes it higher priority.
+- AEL-002 physical sample revision/pin-1/jumper inspection, board mating, power application and motor tests remain prohibited.
+- Native schematic/PCB design remains a separate, real engineering workstream; no ERC/DRC pass may be claimed until native KiCad files exist.
