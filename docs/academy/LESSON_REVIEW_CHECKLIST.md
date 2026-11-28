@@ -117,6 +117,6 @@
 - [x] Claim-level 다중 출처와 출처별 적용 한계를 기록했다.
 - [x] 실제 motor/load/encoder/power/instrument 값은 TBD, NO STACK / NO POWER 유지.
 - [x] Host test suite passed on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f (push CI #315 / run 46198843125).
-- [ ] Final exact-SHA push + PR CI after this checklist update must both pass.
+- [x] Exact-candidate push CI #324 / run 46198973783 and PR CI #325 / run 46198976523 both passed on SHA 8df14ca45752044a4929adf8c5c986183811807f.
 - [ ] SIL 동역학 모델은 실제 실행/검증 전까지 계획으로만 분류한다.
 - [ ] 독립 엔지니어가 식별 수식·측정 불확도·commissioning gate를 검토한다.
