@@ -41,6 +41,8 @@ static void test_round_trip_and_golden_little_endian(void)
            bytes[44] == 0x00u && bytes[45] == 0x80u);
     assert(bytes[46] == 0xFFu && bytes[47] == 0xFFu &&
            bytes[48] == 0xFFu && bytes[49] == 0x7Fu);
+    assert(ael_param_v1_storage_validate(NULL, bytes, (uint16_t)sizeof(bytes)) == 0);
+    assert(ael_param_v1_storage_validate(NULL, bytes, 61u) != 0);
     assert(ael_param_v1_decode(bytes, sizeof(bytes), &decoded) == AEL_PARAM_V1_OK);
     assert(memcmp(&source, &decoded, sizeof(source)) == 0);
 }
