@@ -132,3 +132,16 @@
 - [ ] exact MCU flash program granularity, ECC, erase geometry, RWW, watchdog, endurance, errata 확인 (MCU 미선정).
 - [ ] linker reservation, bootloader/update overlap, migration/authentication policy의 독립 검토.
 - [ ] target build와 physical power-failure test는 현재 NO STACK / NO POWER 경계 때문에 미수행.
+
+## M. Canonical parameter payload and evidence provenance (Chapter 19 follow-up)
+- [x] 62-byte layout is explicit little-endian; no C struct padding/ABI serialization.
+- [x] Encoder/decoder round-trip and byte-level golden assertions cover every field family.
+- [x] valid_mask unknown bits, unset-zero, required nonzero, signed extremes and malformed lengths are tested.
+- [x] Rs reference temperature and psi_f/Kt pole-pair dependencies are enforced.
+- [x] Unit scales, signed torque direction, absolute-temperature floor and model-specific SPM helper overflow are documented/tested.
+- [x] Dual-slot storage callback rejects malformed v1 payloads end-to-end.
+- [x] Provenance sidecar binds SHA-256, valid mask and exact scaled values for every valid field.
+- [x] DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED require distinct evidence fields; MEASURED requires instrument/calibration/uncertainty.
+- [x] Empty template contains no invented motor data; valid_mask=0 and every field UNPOPULATED.
+- [ ] Signature/authentication, signer key lifecycle, authorization and anti-rollback policy need a separate threat model.
+- [ ] Exact MCU Flash adapter, target build, ECC/erase/program geometry and physical testing remain deferred. NO STACK / NO POWER.
