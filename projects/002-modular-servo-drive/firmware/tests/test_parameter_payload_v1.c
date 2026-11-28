@@ -37,6 +37,17 @@ static void test_round_trip_and_golden_little_endian(void)
     assert(bytes[0] == 0xFFu && bytes[1] == 0x3Fu &&
            bytes[2] == 0x00u && bytes[3] == 0x00u);
     assert(bytes[4] == 0x07u && bytes[5] == 0x00u);
+    assert(bytes[6] == 0xA0u && bytes[7] == 0x0Fu);
+    assert(bytes[10] == 0xC0u && bytes[11] == 0xD4u && bytes[12] == 0x01u);
+    assert(bytes[14] == 0x50u && bytes[15] == 0xC3u);
+    assert(bytes[18] == 0x60u && bytes[19] == 0xEAu);
+    assert(bytes[22] == 0xD2u && bytes[23] == 0x04u);
+    assert(bytes[26] == 0x9Du && bytes[27] == 0x32u);
+    assert(bytes[30] == 0xFFu && bytes[37] == 0xFFu);
+    assert(bytes[38] == 0x00u && bytes[41] == 0x00u);
+    assert(bytes[50] == 0xE8u && bytes[51] == 0x03u);
+    assert(bytes[54] == 0x70u && bytes[55] == 0x17u);
+    assert(bytes[58] == 0xA8u && bytes[59] == 0x61u);
     assert(bytes[42] == 0x00u && bytes[43] == 0x00u &&
            bytes[44] == 0x00u && bytes[45] == 0x80u);
     assert(bytes[46] == 0xFFu && bytes[47] == 0xFFu &&
@@ -44,7 +55,19 @@ static void test_round_trip_and_golden_little_endian(void)
     assert(ael_param_v1_storage_validate(NULL, bytes, (uint16_t)sizeof(bytes)) == 0);
     assert(ael_param_v1_storage_validate(NULL, bytes, 61u) != 0);
     assert(ael_param_v1_decode(bytes, sizeof(bytes), &decoded) == AEL_PARAM_V1_OK);
-    assert(memcmp(&source, &decoded, sizeof(source)) == 0);
+    assert(source.valid_mask == decoded.valid_mask);
+    assert(source.pole_pairs == decoded.pole_pairs);
+    assert(source.encoder_counts_per_rev == decoded.encoder_counts_per_rev);
+    assert(source.rs_uohm == decoded.rs_uohm);
+    assert(source.ld_nh == decoded.ld_nh && source.lq_nh == decoded.lq_nh);
+    assert(source.psi_f_nwb == decoded.psi_f_nwb);
+    assert(source.kt_nnm_per_apeak == decoded.kt_nnm_per_apeak);
+    assert(source.j_nkg_m2 == decoded.j_nkg_m2);
+    assert(source.b_nnms_per_rad == decoded.b_nnms_per_rad);
+    assert(source.tc_unm == decoded.tc_unm && source.tl_unm == decoded.tl_unm);
+    assert(source.phase_current_peak_ma == decoded.phase_current_peak_ma);
+    assert(source.speed_limit_rpm == decoded.speed_limit_rpm);
+    assert(source.reference_winding_temp_mc == decoded.reference_winding_temp_mc);
 }
 
 static void test_length_and_null_rejection(void)
