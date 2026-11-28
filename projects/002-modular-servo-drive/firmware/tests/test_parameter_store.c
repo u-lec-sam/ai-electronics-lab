@@ -104,6 +104,10 @@ int main(void)
     aelps_status_t load_status;
 
     assert(aelps_crc32c((const uint8_t *)"123456789", 9u) == 0xE3069283u);
+    {
+        const uint8_t zeros[32] = {0u};
+        assert(aelps_crc32c(zeros, sizeof(zeros)) == 0x8A9136AAu);
+    }
 
     init_flash(&flash);
     store = make_store(&flash);
