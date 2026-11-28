@@ -101,11 +101,17 @@ int main(void)
     uint8_t second[PAYLOAD_BYTES] = {0xA5u, 8u, 7u, 6u, 5u, 4u, 3u, 2u};
     uint8_t invalid[PAYLOAD_BYTES] = {0u};
     size_t cut;
+    aelps_status_t load_status;
 
     assert(aelps_crc32c((const uint8_t *)"123456789", 9u) == 0xE3069283u);
 
     init_flash(&flash);
     store = make_store(&flash);
+    {
+        aelps_store_t no_validator = store;
+        no_validator.validate = NULL;
+        assert(aelps_load(&no_validator, &record) == AELPS_ERR_ARGUMENT);
+    }
     assert(aelps_load(&store, &record) == AELPS_ERR_NO_VALID_RECORD);
     assert(aelps_commit(&store, first, PAYLOAD_BYTES, &record) == AELPS_OK);
     assert(record.sequence == 1u && record.slot == 0u);
@@ -119,8 +125,10 @@ int main(void)
 
     /* Corruption of the newest payload must select the previous valid slot. */
     flash.bytes[1][AELPS_HEADER_SIZE + 2u] ^= 0x01u;
-    assert(aelps_load(&store, &record) == AELPS_OK);
+    assert(aelps_load(&store, &record) == AELPS_WARN_ROLLBACK);
     assert(record.slot == 0u && memcmp(record.payload, first, PAYLOAD_BYTES) == 0);
+    /* A subsequent commit must preserve the recovered slot and replace the bad peer. */
+    assert(aelps_commit(&store, second, PAYLOAD_BYTES, &record) == AELPS_OK);
 
     /* Every byte cut in header, payload, or commit marker preserves old data. */
     for (cut = 0u; cut < 40u; ++cut) {
@@ -135,7 +143,8 @@ int main(void)
         trial.fail_after = cut;
         assert(aelps_commit(&trial_store, second, PAYLOAD_BYTES, NULL) == AELPS_ERR_IO);
         trial.fail_after = (size_t)-1;
-        assert(aelps_load(&trial_store, &record) == AELPS_OK);
+        load_status = aelps_load(&trial_store, &record);
+        assert(load_status == AELPS_OK || load_status == AELPS_WARN_ROLLBACK);
         assert(record.slot == 0u && memcmp(record.payload, first, PAYLOAD_BYTES) == 0);
     }
 
