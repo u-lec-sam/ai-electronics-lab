@@ -18,7 +18,7 @@ class Chapter19ParameterStoreContractTests(unittest.TestCase):
             cursor += field["width"]
         self.assertEqual(cursor, layout["length_bytes"])
         self.assertEqual(cursor, 62)
-        self.assertEqual(len(fields), 14)
+        self.assertEqual(len(fields), 15)  # valid_mask plus fourteen parameter fields
 
     def test_validity_bits_are_unique_and_bounded(self):
         schema = json.loads((PROJECT / "schema" / "parameter_payload_v1.json").read_text())
