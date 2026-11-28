@@ -22,23 +22,20 @@
 
 ## Active next task
 
-### AEL Academy: motor/load parameter identification and evidence-based servo commissioning (Chapter 18)
+### AEL Academy: Chapter 19 — parameter-store schema, integrity and rollback verification
 
-**Why now:** Chapter 17 defines the cascade control and motion envelope, but real gains and operating limits cannot be selected until motor, load, feedback and power-source parameters are measured or sourced with traceable evidence.
+**Why now:** Chapter 18 has defined the parameter/evidence contract and submitted deterministic host tests. The next highest-value safe step is to turn the contract into a versioned machine-readable schema and broaden fault-injection coverage before any sample-specific commissioning procedure is considered.
 
 **Scope:**
-- Define motor/load parameter data contracts and evidence quality for \(R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L\), pole pairs and encoder scaling.
-- Compare manufacturer data, offline identification, safe low-energy measurements, and online estimation; state when each method is invalid.
-- Derive inertia/friction/torque-constant estimation models and uncertainty propagation.
-- Design a staged commissioning state machine: document review, no-power inspection, logic-only validation, current-sense/feedback checks, gated current-loop validation, speed/position tuning and load/duty validation.
-- Integrate Chapter 13 evidence levels, Chapter 16 current-loop characterization, Chapter 17 cascade tuning and fault/regen/thermal limits.
-- Define reproducible measurement records, calibration uncertainty, parameter version/CRC and rollback.
-- Include fully solved virtual calculations, host/SIL identification tests, fault injection and claim-level source review.
-- Do not authorize physical action; preserve **NO STACK / NO POWER** until a separately approved sample-specific procedure exists.
+- Define canonical binary serialization, units/conventions, schema compatibility and parameter identity.
+- Implement or specify dual-slot atomic update, CRC, range/cross-field validation, last-known-good rollback and audit records.
+- Extend host tests for torn writes, sequence wrap, corrupt metadata, incompatible firmware and rollback selection.
+- Add a SIL mechanical/electrical plant harness with synthetic parameter corners and explicit SIMULATED labeling.
+- Preserve existing CI and the NO STACK / NO POWER boundary.
 
-**Acceptance criteria:** parameter definitions and units are unambiguous; each identification method states assumptions/observability/uncertainty; commissioning gates have stop conditions and evidence; no gains or ratings are invented; source register and checklist updated; final exact-SHA CI passes.
+**Acceptance criteria:** deterministic schema/parser tests, corruption/torn-write rejection, rollback tests, parameter compatibility tests, claim-level source review and exact-SHA CI success. No hardware settings or physical actions.
 
-**Blockers:** exact motor, encoder, supply, load, physical sample/revision, instrumentation, safety review and authorized test setup remain unknown.
+**Blockers:** MCU/flash family, actual memory geometry/endurance, motor/encoder identity and approved physical test setup remain TBD.
 
 ### AEL-002: sample-specific no-power inspection and requirements intake (gated)
 Resume only when physical inspection and motor/supply/load data can be supplied. Never infer sample jumper states from schematic drawings.
