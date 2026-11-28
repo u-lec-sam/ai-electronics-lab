@@ -44,5 +44,36 @@ class Chapter19ParameterStoreContractTests(unittest.TestCase):
         self.assertIn("UINT32_MAX", tests)
 
 
+    def test_payload_v1_layout_matches_exact_62_byte_contract(self):
+        schema = json.loads((PROJECT / "schema" / "parameter_payload_v1.json").read_text())
+        layout = schema["x-binary-layout"]
+        self.assertEqual(layout["byte_order"], "little-endian")
+        self.assertEqual(layout["length_bytes"], 62)
+        self.assertEqual(layout["fields"][-1], {
+            "name": "reference_winding_temp_mc", "offset": 58, "width": 4, "type": "i32"
+        })
+        self.assertEqual(schema["properties"]["reference_winding_temp_mc"]["minimum"], -273150)
+
+    def test_codec_is_explicit_and_has_no_struct_serialization(self):
+        header = (PROJECT / "include" / "parameter_payload_v1.h").read_text()
+        source = (PROJECT / "src" / "parameter_payload_v1.c").read_text()
+        self.assertIn("AEL_PARAM_V1_PAYLOAD_BYTES 62u", header)
+        self.assertIn("ael_param_v1_encode", header)
+        self.assertIn("ael_param_v1_decode", header)
+        self.assertIn("put_u64_le", source)
+        self.assertIn("get_i32_le", source)
+        self.assertIn("ael_param_v1_storage_validate", source)
+        self.assertNotIn("memcpy(output", source)
+        self.assertNotIn("memcpy(input", source)
+
+    def test_provenance_template_is_empty_and_grade_taxonomy_is_explicit(self):
+        manifest = json.loads((PROJECT / "schema" / "parameter_provenance_v1.template.json").read_text())
+        schema = json.loads((PROJECT / "schema" / "parameter_provenance_v1.schema.json").read_text())
+        self.assertEqual(manifest["valid_mask"], 0)
+        self.assertTrue(all(record["status"] == "UNPOPULATED" for record in manifest["parameters"]))
+        grades = schema["properties"]["parameters"]["items"]["properties"]["evidence_grade"]["enum"]
+        self.assertEqual(set(grades), {"DATASHEET_NOMINAL", "MODEL_DERIVED", "SIMULATED", "MEASURED", None})
+
+
 if __name__ == "__main__":
     unittest.main()
