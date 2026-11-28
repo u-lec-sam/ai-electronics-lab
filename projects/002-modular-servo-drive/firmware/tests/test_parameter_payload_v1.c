@@ -1,0 +1,165 @@
+#include "parameter_payload_v1.h"
+
+#include <assert.h>
+#include <limits.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+static ael_param_payload_v1_t full_valid(void)
+{
+    ael_param_payload_v1_t p;
+    memset(&p, 0, sizeof(p));
+    p.valid_mask = AEL_PARAM_V1_VALID_MASK;
+    p.pole_pairs = 7u;
+    p.encoder_counts_per_rev = 4000u;
+    p.rs_uohm = 120000u;
+    p.ld_nh = 50000u;
+    p.lq_nh = 60000u;
+    p.psi_f_nwb = 1234u;
+    p.kt_nnm_per_apeak = 12957u;
+    p.j_nkg_m2 = UINT64_MAX;
+    p.b_nnms_per_rad = 0u; /* Zero viscous friction is a valid model value. */
+    p.tc_unm = INT32_MIN;
+    p.tl_unm = INT32_MAX;
+    p.phase_current_peak_ma = 1000u;
+    p.speed_limit_rpm = 6000u;
+    p.reference_winding_temp_mc = 25000;
+    return p;
+}
+
+static void test_round_trip_and_golden_little_endian(void)
+{
+    ael_param_payload_v1_t source = full_valid();
+    ael_param_payload_v1_t decoded;
+    uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
+    assert(ael_param_v1_encode(&source, bytes) == AEL_PARAM_V1_OK);
+    assert(bytes[0] == 0xFFu && bytes[1] == 0x3Fu &&
+           bytes[2] == 0x00u && bytes[3] == 0x00u);
+    assert(bytes[4] == 0x07u && bytes[5] == 0x00u);
+    assert(bytes[42] == 0x00u && bytes[43] == 0x00u &&
+           bytes[44] == 0x00u && bytes[45] == 0x80u);
+    assert(bytes[46] == 0xFFu && bytes[47] == 0xFFu &&
+           bytes[48] == 0xFFu && bytes[49] == 0x7Fu);
+    assert(ael_param_v1_decode(bytes, sizeof(bytes), &decoded) == AEL_PARAM_V1_OK);
+    assert(memcmp(&source, &decoded, sizeof(source)) == 0);
+}
+
+static void test_length_and_null_rejection(void)
+{
+    ael_param_payload_v1_t p = full_valid();
+    uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
+    assert(ael_param_v1_encode(&p, bytes) == AEL_PARAM_V1_OK);
+    assert(ael_param_v1_decode(bytes, 61u, &p) == AEL_PARAM_V1_ERR_LENGTH);
+    assert(ael_param_v1_decode(bytes, 63u, &p) == AEL_PARAM_V1_ERR_LENGTH);
+    assert(ael_param_v1_decode(NULL, sizeof(bytes), &p) == AEL_PARAM_V1_ERR_ARGUMENT);
+    assert(ael_param_v1_decode(bytes, sizeof(bytes), NULL) == AEL_PARAM_V1_ERR_ARGUMENT);
+    assert(ael_param_v1_encode(NULL, bytes) == AEL_PARAM_V1_ERR_ARGUMENT);
+    assert(ael_param_v1_encode(&p, NULL) == AEL_PARAM_V1_ERR_ARGUMENT);
+}
+
+static void test_mask_unset_and_required_zero_rules(void)
+{
+    ael_param_payload_v1_t p = full_valid();
+    uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
+
+    p.valid_mask |= (1u << 14);
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_MASK);
+
+    p = full_valid();
+    p.valid_mask &= ~AEL_PARAM_V1_VALID_RS;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_UNSET_NONZERO);
+    assert(ael_param_v1_encode(&p, bytes) == AEL_PARAM_V1_ERR_UNSET_NONZERO);
+
+    p = full_valid();
+    p.pole_pairs = 0u;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_REQUIRED_ZERO);
+
+    p = full_valid();
+    p.encoder_counts_per_rev = 0u;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_REQUIRED_ZERO);
+}
+
+static void test_cross_field_conventions_and_signed_boundaries(void)
+{
+    ael_param_payload_v1_t p = full_valid();
+    uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
+    p.valid_mask &= ~AEL_PARAM_V1_VALID_POLE_PAIRS;
+    p.pole_pairs = 0u;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_CROSS_FIELD);
+
+    p = full_valid();
+    p.valid_mask &= ~AEL_PARAM_V1_VALID_REFERENCE_TEMP;
+    p.reference_winding_temp_mc = 0;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_CROSS_FIELD);
+
+    p = full_valid();
+    p.reference_winding_temp_mc = -273151;
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_ERR_RANGE);
+
+    p = full_valid();
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_OK);
+    assert(ael_param_v1_encode(&p, bytes) == AEL_PARAM_V1_OK);
+    assert(ael_param_v1_decode(bytes, sizeof(bytes), &p) == AEL_PARAM_V1_OK);
+    assert(p.tc_unm == INT32_MIN && p.tl_unm == INT32_MAX);
+}
+
+static void test_optional_zero_and_partial_validity(void)
+{
+    ael_param_payload_v1_t p;
+    memset(&p, 0, sizeof(p));
+    p.valid_mask = AEL_PARAM_V1_VALID_POLE_PAIRS |
+                   AEL_PARAM_V1_VALID_B |
+                   AEL_PARAM_V1_VALID_TC |
+                   AEL_PARAM_V1_VALID_TL;
+    p.pole_pairs = 4u;
+    /* zero B, Tc and TL are valid; validity is carried by the mask. */
+    assert(ael_param_v1_validate(&p) == AEL_PARAM_V1_OK);
+}
+
+static void test_spm_helper_and_overflow(void)
+{
+    uint32_t kt = 0u;
+    assert(ael_param_v1_spm_magnet_kt(7u, 1234u, &kt) == AEL_PARAM_V1_OK);
+    assert(kt == 12957u);
+    assert(ael_param_v1_spm_magnet_kt(UINT16_MAX, UINT32_MAX, &kt) ==
+           AEL_PARAM_V1_ERR_RANGE);
+    assert(ael_param_v1_spm_magnet_kt(0u, 1u, &kt) ==
+           AEL_PARAM_V1_ERR_ARGUMENT);
+}
+
+static uint32_t next_random(uint32_t *state)
+{
+    *state ^= *state << 13;
+    *state ^= *state >> 17;
+    *state ^= *state << 5;
+    return *state;
+}
+
+static void test_deterministic_malformed_input_sweep(void)
+{
+    uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
+    uint32_t state = 0xAEL00219u;
+    unsigned i;
+    for (i = 0u; i < 10000u; ++i) {
+        ael_param_payload_v1_t decoded;
+        size_t j;
+        for (j = 0u; j < sizeof(bytes); ++j) {
+            bytes[j] = (uint8_t)next_random(&state);
+        }
+        (void)ael_param_v1_decode(bytes, sizeof(bytes), &decoded);
+    }
+}
+
+int main(void)
+{
+    test_round_trip_and_golden_little_endian();
+    test_length_and_null_rejection();
+    test_mask_unset_and_required_zero_rules();
+    test_cross_field_conventions_and_signed_boundaries();
+    test_optional_zero_and_partial_validity();
+    test_spm_helper_and_overflow();
+    test_deterministic_malformed_input_sweep();
+    puts("parameter_payload_v1: all host tests passed");
+    return 0;
+}
