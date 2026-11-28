@@ -35,7 +35,7 @@ jobs:
       - name: Build and run AEL-002 parameter-store host tests
         run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/tests/test_parameter_store.c -o /tmp/ael_parameter_store_test && /tmp/ael_parameter_store_test
       - name: Build and run AEL-002 payload codec host tests
-        run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
+        run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
 
   kicad:
     runs-on: ubuntu-latest
