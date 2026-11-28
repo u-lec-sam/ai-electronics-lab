@@ -193,3 +193,22 @@ e L_q). Decoupling terms were algebraically substituted back into the plant equa
 - NIST TN 1297 and ISO GUM agree on uncertainty propagation and combined standard uncertainty; covariance terms matter. The worked \(K_t\) example assumes independent standard uncertainties explicitly.
 - ST AN4894 documents CRC, multi-page EEPROM emulation, wear leveling and recovery for supported MCU families. RFC 3385 explains CRC's error-detection scope; CRC is not authentication and does not prove engineering correctness.
 - All numerical examples in Chapter 18 are synthetic. No physical parameter identification, target firmware test, SIL execution, HIL, timing measurement or hardware commissioning is claimed. The host test file is submitted to the existing CI; its result is pending until the exact candidate SHA run completes.
+
+
+## 2026-11-29 — Chapter 19 parameter-store source review
+
+| Claim group | Primary source | Cross-check | Scope / limitation |
+|---|---|---|---|
+| Power-fail-safe flash EEPROM emulation uses multiple pages, page management and wear levelling | ST AN4894 Rev. 12 (2026-07), official application note | Device-family page/program tables and power-failure/reset sections | STM32 family-specific algorithm; not copied as an AEL C2000 implementation |
+| F28003x flash ECC, cache/prefetch and bank/pump controls | TI F28003x Driverlib FLASH API guide | TI C2000Ware Flash software guide and Flash API description | API-level evidence only; exact order code, TRM, errata and SDK release remain TBD |
+| C2000 flash erase/program/verify and ECC support | TI C2000Ware Flash guide | TI SPRADE8B Rev. B (2025-08) EEPROM ping-pong example | Reference architecture only; no exact target flash map selected |
+| CRC-32C check vector | RFC 3385 | Independent implementation known-answer test in host C suite | CRC is accidental-error detection, not authentication |
+
+Accessed 2026-11-29:
+- ST AN4894 Rev. 12: https://www.st.com/content/st_com/en/technical-documents/an4894-how-to-use-eeprom-emulation-on-stm32-mcus-stmicroelectronics.html
+- TI F28003x FLASH API: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/flash.html
+- TI C2000Ware Flash guide: https://software-dl.ti.com/C2000/docs/software_guide/c2000ware/flash.html
+- TI SPRADE8B Rev. B: https://www.ti.com/lit/an/sprade8b/sprade8b.pdf
+- RFC 3385: https://www.rfc-editor.org/rfc/rfc3385
+
+Design disposition: use a target-independent two-slot snapshot core and require a target adapter to honor native program alignment, ECC phrase rules, erase units, bank stalls and watchdog constraints. Do not transfer STM32 page geometry to C2000 or vice versa. Source review is family-level, not exact-target sign-off.
