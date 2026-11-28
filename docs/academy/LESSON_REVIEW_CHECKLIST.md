@@ -86,3 +86,19 @@
 ## 승인 기준
 
 모든 필수 항목이 체크되거나, 미확인 사항과 그 이유가 명확하게 기록되어야 한다. 안전·정격·핀맵에 영향을 주는 미확인 사항은 설계 확정의 근거로 사용하지 않는다.
+
+
+## J. 속도·위치 상위 루프·모션 레퍼런스 (Chapter 17 해당 시)
+- [ ] 기계 플랜트의 토크/속도/위치 부호, \(J,B,T_L,T_c\) 단위와 관성 환산을 검토했다.
+- [ ] \(K_t\)의 Park scaling 및 peak/RMS/phase-current 정의가 명시됐다.
+- [ ] 속도 PI의 characteristic equation, \(K_p/K_i\) 유도 가정, 출력 단위를 검산했다.
+- [ ] 위치 P/PI/PID의 필요성과 nested integrator, derivative noise/filter delay trade-off를 검토했다.
+- [ ] current/speed/position bandwidth와 task sample rate를 구분하고, loop ratio를 universal rule로 과장하지 않았다.
+- [ ] encoder speed estimator quantization, sample age, filtering group delay와 Chapter 09/10 timing을 연결했다.
+- [ ] outer-loop torque/speed saturation, feed-forward-inclusive anti-windup residual, reset/hold/mode-transfer semantics를 명시했다.
+- [ ] trajectory generator의 velocity/acceleration/jerk/position constraints, short move, reversal, blend, endpoint continuity를 검토했다.
+- [ ] torque/current/voltage/back-EMF/thermal/duty constraints를 공통 feasible envelope로 연결했다.
+- [ ] kinetic energy와 DC-link capacitor headroom, source sink capability, brake path/thermal duty를 비교했다.
+- [ ] local/remote ownership, lease/timeout/sequence, mode transition, disable, fault latch/ack/re-arm semantics를 정의했다.
+- [ ] host/SIL, target, HIL, physical evidence의 경계를 분리하고 fault-injection cases를 작성했다.
+- [ ] 실제 inertia, friction, torque constant, current/torque envelope, encoder limit, loop rates, regen path와 motion profile을 근거 전까지 TBD로 유지했다.

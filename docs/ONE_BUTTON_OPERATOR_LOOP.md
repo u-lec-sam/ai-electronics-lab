@@ -22,23 +22,23 @@
 
 ## Active next task
 
-### AEL Academy: speed/position outer loops and motion-reference architecture (Chapter 17)
+### AEL Academy: motor/load parameter identification and evidence-based servo commissioning (Chapter 18)
 
-**Why now:** Chapter 16 establishes the current loop as the inner torque-producing actuator. The next dependency is to define speed/position loops, trajectory shaping, current/torque limits, cascade bandwidth separation and command arbitration without assuming unknown motor/load parameters.
+**Why now:** Chapter 17 defines the cascade control and motion envelope, but real gains and operating limits cannot be selected until motor, load, feedback and power-source parameters are measured or sourced with traceable evidence.
 
 **Scope:**
-- Derive mechanical speed and position plant models using inertia, friction, torque constant and load disturbance.
-- Design outer PI/PID structures with current/torque command output and explicit units.
-- Explain cascade bandwidth separation, sample-rate ratios, latency and outer-loop anti-windup.
-- Define trajectory generators, acceleration/jerk limits, command ramps, feed-forward and setpoint continuity.
-- Integrate torque/current envelope, voltage feasibility, thermal/duty constraints, regeneration and DC-bus limits.
-- Define local/remote command arbitration, mode transitions, enable/disable and fault response.
-- Include fully solved virtual calculations, host/SIL tests, parameter sweeps and fault-injection templates.
-- Keep actual motor inertia, friction, torque constant, load profile, current/torque envelope, encoder limits and loop periods TBD until evidence.
+- Define motor/load parameter data contracts and evidence quality for \(R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L\), pole pairs and encoder scaling.
+- Compare manufacturer data, offline identification, safe low-energy measurements, and online estimation; state when each method is invalid.
+- Derive inertia/friction/torque-constant estimation models and uncertainty propagation.
+- Design a staged commissioning state machine: document review, no-power inspection, logic-only validation, current-sense/feedback checks, gated current-loop validation, speed/position tuning and load/duty validation.
+- Integrate Chapter 13 evidence levels, Chapter 16 current-loop characterization, Chapter 17 cascade tuning and fault/regen/thermal limits.
+- Define reproducible measurement records, calibration uncertainty, parameter version/CRC and rollback.
+- Include fully solved virtual calculations, host/SIL identification tests, fault injection and claim-level source review.
+- Do not authorize physical action; preserve **NO STACK / NO POWER** until a separately approved sample-specific procedure exists.
 
-**Acceptance criteria:** traceable loop equations and units; explicit rate/latency and saturation semantics; robust corner analysis; tests for step/ramp/reversal, load disturbance, limit arbitration, stale command, mode transition and fault; source register updated; CI passes on exact final SHA.
+**Acceptance criteria:** parameter definitions and units are unambiguous; each identification method states assumptions/observability/uncertainty; commissioning gates have stop conditions and evidence; no gains or ratings are invented; source register and checklist updated; final exact-SHA CI passes.
 
-**Blockers:** actual motor and load data, torque/current limits, thermal envelope, encoder range, command interface, PWM/current-loop period and approved motion profile remain unverified.
+**Blockers:** exact motor, encoder, supply, load, physical sample/revision, instrumentation, safety review and authorized test setup remain unknown.
 
 ### AEL-002: sample-specific no-power inspection and requirements intake (gated)
 Resume only when physical inspection and motor/supply/load data can be supplied. Never infer sample jumper states from schematic drawings.

@@ -200,3 +200,23 @@ The earlier inference that LAUNCHXL-F280039C was not a supported pairing was bas
 - TI product page states 7 A RMS/phase; SDK Table 3-1 states 3.5 A for the EVM. Do not treat either as continuous design rating until thermal/test conditions are reconciled.
 - Exact F280039C GPIO/ADC/ePWM mapping, current feedback calibration/polarity, OCP/thermal dynamic behavior, ground/USB arrangement and hardware revision match remain unverified.
 - No power is to be applied before the V0–V5 document/revision/pin/ground/protection gates and a separately approved, current-limited guarded test plan.
+
+
+## 12. Servo outer-loop and motion-reference contract (Academy Chapter 17)
+
+The control architecture now has an explicit conceptual cascade:
+
+- Position reference/trajectory generator → position controller → speed reference.
+- Speed PI plus model-based acceleration/friction/load feed-forward → torque/current reference.
+- Chapter 16 PMSM FOC current loop → voltage-vector limiter/SVPWM → inverter.
+- Supervisory envelope limits torque/current, speed, voltage feasibility, thermal duty, DC-bus regeneration and mechanical travel.
+
+The generic mechanical plant is \(J_\Sigma\dot\omega=T_e-T_L-B\omega-T_c\operatorname{sgn}(\omega)\), with \(\dot\theta=\omega\). Reflected load inertia, torque constant and PI gains require the actual motor, transmission and load definitions. The lesson derives an ideal speed PI starting point and explicitly excludes real delays, saturation and nonlinearities from that formula.
+
+Motion commands are to be shaped into continuous position/velocity/acceleration references with explicit velocity, acceleration and (where justified) jerk limits. Mid-move target changes must replan from the current trajectory state; they must not create a reference discontinuity. Position P + speed PI is the baseline teaching structure; adding position integral/derivative requires separate justification and anti-windup/noise analysis.
+
+A single command owner is active at a time. Hardware fault/inhibit and enable permissions outrank local service and remote motion commands. Remote commands require validity, sequence/timestamp, lease and timeout checks. Mode changes require explicit motion cancellation/hold/blend semantics and bumpless controller-state transfer. Fault clear and re-arm remain separate, supervised actions.
+
+**Unresolved AEL inputs:** motor/load inertia, friction and disturbance torque; torque-constant current convention; peak/continuous current and torque envelope; encoder resolution/rate and travel limits; current/speed/position loop periods and bandwidths; task WCET/jitter; DC bus and supply sink capability; regeneration path; thermal/duty envelope; approved motion profile. All remain **TBD**. No speed/position gains, acceleration/jerk values, torque limits, braking resistor or loop rates are selected.
+
+Chapter 17 adds host/SIL test specifications and 20 fault-injection cases, but no executable host tests or SIL simulation were run in this task. No target build, HIL, timing capture, motor identification, physical test or commissioning was performed. **NO STACK / NO POWER** remains mandatory.
