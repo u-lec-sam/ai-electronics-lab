@@ -256,3 +256,25 @@ A platform-independent C parameter snapshot store is now present under firmware/
 The storage envelope uses two independently erasable slots, little-endian metadata, payload/header CRC-32C, readback verification, and an 8-byte commit marker written last. The active last-known-good slot is preserved while the inactive slot is erased/programmed. A mandatory application validator fails closed when absent; fallback to an older valid slot returns an explicit rollback warning.
 
 This is a host-portable storage algorithm, **not an MCU flash adapter or target firmware build**. Native flash program granularity, ECC, erase sectors, read-while-write behavior, watchdog timing, endurance/retention, linker reservations and errata are unresolved until the exact MCU is selected. The payload codec and full schema validator remain the next implementation task. No flash was physically programmed; **NO STACK / NO POWER** remains in force.
+
+
+## 9. Canonical parameter payload v1 and provenance (2026-11-29)
+
+AEL-002 now has a host-portable 62-byte parameter payload v1 codec:
+- firmware/include/parameter_payload_v1.h
+- firmware/src/parameter_payload_v1.c
+- firmware/tests/test_parameter_payload_v1.c
+
+The encoder/decoder uses explicit little-endian field operations and fixed-width integer types. It never serializes a C struct or compiler padding. The 62-byte layout remains unchanged; schema version 1 is carried by the outer parameter-store record header.
+
+The validator enforces valid_mask bits 0–13, zero bytes for unset fields, nonzero requirements for fields where zero is not meaningful, Rs/reference-winding-temperature dependency, pole-pair context for psi_f/Kt, signed torque preservation and an absolute-zero temperature floor. No arbitrary motor current, speed or thermal operating range is invented. The optional SPM magnet torque helper uses checked 64-bit arithmetic and is explicitly not a universal IPMSM Kt estimator.
+
+The separate provenance schema/template and scripts/validate_parameter_provenance.py bind every valid field to its exact scaled integer value, validity bit, unit, evidence record and SHA-256 of the canonical payload bytes. Evidence grades remain distinct:
+- DATASHEET_NOMINAL — exact manufacturer/part/document/revision/conditions
+- MODEL_DERIVED — equation, input record IDs and assumptions
+- SIMULATED — model/revision/solver/test case and inputs
+- MEASURED — measurement record, instrument, calibration and uncertainty
+
+The checked-in template intentionally has valid_mask=0 and all fourteen fields UNPOPULATED. No actual AEL-002 motor, encoder, load, current, speed or winding-temperature value is asserted. SHA-256 is a content binding, not a digital signature or authentication mechanism. Signature/key lifecycle/anti-rollback security is a separate next-stage design task.
+
+CI now builds/runs the codec and dual-slot integration host test with strict C11 warnings, in addition to the existing storage tests and Python provenance/contract tests. These are host-model results only; no MCU flash adapter, target build, physical flash programming or hardware test is claimed. **NO STACK / NO POWER** remains in force.
