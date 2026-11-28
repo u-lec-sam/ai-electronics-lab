@@ -447,3 +447,20 @@
 - Portable parameter storage is implemented but not target-integrated. MCU flash adapter, ECC, native program unit, erase geometry, RWW, endurance, watchdog, linker reservation and target build remain TBD.
 - No physical flash programming, stack, power, HIL or motor movement. NO STACK / NO POWER remains active.
 - Next task: canonical payload codec, full semantic validation, provenance binding and malformed-input tests.
+
+
+## 2026-11-29 — AEL-002 canonical parameter payload v1 and provenance implementation
+
+- Live PR #3 refreshed before work: open/draft/unmerged; branch agent/ael-002-48v-modular-servo-brief. Baseline HEAD at task start was 2158307c30d692b4bb542b0293e81b1d48fcdada. The baseline's Push #372 / PR #373 were both successful.
+- Rechecked the operator queue, project state, Chapter 19, payload schema, storage implementation/tests, CI, source register, quality checklist and Academy index. Rechecked Chapters 06, 08, 09, 11, 17 and 18 for flux-linkage, torque/current, encoder count, signedness/range and parameter conventions.
+- Added a canonical explicit little-endian encoder/decoder for the unchanged 62-byte AEL-002 payload. No C struct or padding is serialized.
+- Semantic checks cover unknown valid_mask bits, unset-field zero, required nonzero fields, signed torque values, Rs/reference-temperature dependency, psi_f/Kt pole-pair dependency, absolute-temperature floor and checked 64-bit SPM magnet-Kt helper overflow.
+- Added a parameter-store validator adapter and end-to-end host test: a valid 62-byte payload is committed/loaded through the dual-slot store; unknown-mask payload is rejected.
+- Added provenance JSON schema/template and Python release validator. Each set validity bit requires exactly one evidence record with exact scaled value, unit, valid bit and SHA-256 of canonical bytes. Evidence grades DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED have separate required fields; MEASURED requires instrument/calibration/uncertainty. The checked-in template is deliberately empty (valid_mask=0); no actual motor/encoder/load/power values are asserted.
+- Exact implementation candidate SHA 210f0550777f96dd217533e566e27d5dc852e012: Push CI #420 / run 46204145478 and PR CI #421 / run 46204147996 both succeeded. Scaffold passed repository validation, 33 Python tests, C syntax, schema JSON checks, existing storage host tests and new codec/integration host tests. C outputs: parameter_store and parameter_payload_v1 all host tests passed.
+- KiCad job succeeded, but CLI install/ERC/DRC were skipped because no native KiCad schematic/PCB files exist. No ERC/DRC pass is claimed.
+- Official source review: ST AN4894 Rev.12 (July 2026), TI F28003x Driverlib Flash API and C2000Ware Flash Guide, RFC 3720 §12.1/Appendix B and RFC 3385. No STM32 Flash geometry is transferred to C2000.
+- SHA-256 binds the sidecar to payload bytes but does not authenticate signer identity. Runtime target-side provenance verification, signature/key lifecycle, secure boot and anti-rollback remain open. Exact MCU/boot chain/secure storage are TBD.
+- No target build, physical Flash programming, board stack, power application, HIL or motor motion. NO STACK / NO POWER remains active.
+- Experiment: docs/experiments/2026-11-29-chapter19-payload-codec-provenance.md.
+- Next active task in docs/ONE_BUTTON_OPERATOR_LOOP.md: signed commissioning package and anti-rollback threat model, with ephemeral-key host tests only and no production keys.
