@@ -220,3 +220,26 @@ A single command owner is active at a time. Hardware fault/inhibit and enable pe
 **Unresolved AEL inputs:** motor/load inertia, friction and disturbance torque; torque-constant current convention; peak/continuous current and torque envelope; encoder resolution/rate and travel limits; current/speed/position loop periods and bandwidths; task WCET/jitter; DC bus and supply sink capability; regeneration path; thermal/duty envelope; approved motion profile. All remain **TBD**. No speed/position gains, acceleration/jerk values, torque limits, braking resistor or loop rates are selected.
 
 Chapter 17 adds host/SIL test specifications and 20 fault-injection cases, but no executable host tests or SIL simulation were run in this task. No target build, HIL, timing capture, motor identification, physical test or commissioning was performed. **NO STACK / NO POWER** remains mandatory.
+
+
+## 10. Chapter 18 — parameter identification and commissioning contract
+
+Chapter 18 defines the data/evidence model for motor and load identification. The following AEL-002 fields remain unresolved and MUST NOT be filled by generic example values:
+
+| Parameter group | Required values / basis | AEL-002 status |
+|---|---|---|
+| Electrical | \(R_s,L_d,L_q,\psi_f,p\), winding connection, temperature, saturation/frequency range | **TBD** |
+| Torque | \(K_t\), torque/current convention, peak/RMS and phase/dq mapping | **TBD** |
+| Mechanical | \(J_m,J_L,N,J_{ref},B,T_c,T_L\), axis orientation and load profile | **TBD** |
+| Feedback | encoder type, native PPR/CPR or bits, x1/x2/x4, A/B/Z, direction, index, mounting, gearbox | **TBD** |
+| Power/thermal | DC bus min/max/transients, source sink capability, regeneration path, cooling, duty and thermal limits | **TBD** |
+| Measurement | torque/current/voltage/speed/temperature instruments, serials, ranges, calibration and uncertainty | **TBD** |
+| Control | current/speed/position periods, delay, bandwidth, WCET/jitter, gains and motion envelope | **TBD** |
+
+Evidence grades are DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED. Only traceable calibrated physical measurements may be labeled MEASURED. Synthetic host/SIL values never promote to measured. A measurement record must include raw-data hash, method revision, sample and instrument identity, environmental conditions, calibration, uncertainty, software/build, reviewer and acceptance disposition.
+
+Commissioning is gated G0–G7 as defined in Academy Chapter 18. The current project is documentary only; no gate beyond document-level G0 is claimed passed. Current/speed/position tuning remains prohibited until the corresponding parameters, feedback scaling, inner-loop response, protection and regeneration/thermal envelope are independently reviewed.
+
+Parameter persistence requires a schema version, canonical serialization, units/conventions, sequence, CRC, range/cross-field validation, dual-slot atomic update and rollback to the previous committed record. CRC is not authentication or evidence of correctness.
+
+**Safety:** NO STACK / NO POWER remains in force. No physical inspection, stacking, continuity check, power application, motor motion, instrumentation connection or commissioning was performed or authorized by this chapter. No local device/filesystem access occurred.
