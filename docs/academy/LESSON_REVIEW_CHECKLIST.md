@@ -116,6 +116,7 @@
 - [x] 완전 풀이 가상 계산과 host/SIL test specification, fault injection을 포함했다.
 - [x] Claim-level 다중 출처와 출처별 적용 한계를 기록했다.
 - [x] 실제 motor/load/encoder/power/instrument 값은 TBD, NO STACK / NO POWER 유지.
-- [ ] Host test가 Chapter 18 exact candidate SHA에서 CI 통과했는지 확인한다.
+- [x] Host test suite passed on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f (push CI #315 / run 46198843125).
+- [ ] Final exact-SHA push + PR CI after this checklist update must both pass.
 - [ ] SIL 동역학 모델은 실제 실행/검증 전까지 계획으로만 분류한다.
 - [ ] 독립 엔지니어가 식별 수식·측정 불확도·commissioning gate를 검토한다.
