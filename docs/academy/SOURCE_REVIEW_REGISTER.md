@@ -212,3 +212,22 @@ Accessed 2026-11-29:
 - RFC 3385: https://www.rfc-editor.org/rfc/rfc3385
 
 Design disposition: use a target-independent two-slot snapshot core and require a target adapter to honor native program alignment, ECC phrase rules, erase units, bank stalls and watchdog constraints. Do not transfer STM32 page geometry to C2000 or vice versa. Source review is family-level, not exact-target sign-off.
+
+## 2026-11-29 — Chapter 19 payload codec and provenance review
+
+| Claim | Primary source | Cross-check | Applicability / boundary |
+|---|---|---|---|
+| Canonical byte serialization defines width, byte order and signed representation independently of compiler ABI | AEL-002 payload v1 schema and explicit C encoder/decoder | CI byte-level golden assertions and signed INT32_MIN/INT32_MAX round-trip | Project wire-format contract. No C struct is serialized. |
+| F28003x Flash requires device-aware handling of ECC, banks, wait states, cache/prefetch and pump | TI F28003x Driverlib FLASH API guide, live online reference accessed 2026-11-29 | TI C2000Ware Flash Software Guide describes device-specific Flash API erase/program/verify and ECC | Family-level only. Exact order code, TRM, errata, API revision and memory map remain required. |
+| STM32 EEPROM emulation depends on family-specific Flash page/program geometry and power-failure handling | ST AN4894 Rev. 12, July 2026 | AN4894 embedded-application aspects discuss reset interruption and PVD/hold-up behavior | Covers STM32G0/G4 among other series; no STM32 geometry is transferred to C2000. |
+| CRC-32C is an error-detection digest, not authenticity | IETF RFC 3720 §12.1 and Appendix B: CRC32C polynomial and vectors | RFC 3385 analyzes CRC selection and error-detection properties | RFCs describe iSCSI digests, not this AEL storage envelope. CI now checks RFC 3720's 32 zero-byte vector. |
+| Provenance categories require distinct evidence | AEL-002 release policy and Python provenance validator | Negative tests reject grade substitution and exact-value/hash mismatch | Project evidence policy; no actual AEL-002 parameter is populated. |
+
+Official references accessed 2026-11-29:
+- ST AN4894 Rev. 12 (July 2026): https://www.st.com/content/st_com/en/technical-documents/an4894-how-to-use-eeprom-emulation-on-stm32-mcus-stmicroelectronics.html
+- TI F28003x FLASH API: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/flash.html
+- TI C2000Ware Flash guide: https://software-dl.ti.com/C2000/docs/software_guide/c2000ware/flash.html
+- RFC 3720: https://www.rfc-editor.org/rfc/rfc3720
+- RFC 3385: https://www.rfc-editor.org/rfc/rfc3385
+
+SHA-256 in the provenance manifest binds the sidecar to exact payload bytes and prevents accidental mix-up; it is not a signature. Authentication, signer identity, key storage/rotation, service authorization and anti-rollback policy remain a separate security design gate.
