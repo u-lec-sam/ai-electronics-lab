@@ -102,3 +102,20 @@
 - [ ] local/remote ownership, lease/timeout/sequence, mode transition, disable, fault latch/ack/re-arm semantics를 정의했다.
 - [ ] host/SIL, target, HIL, physical evidence의 경계를 분리하고 fault-injection cases를 작성했다.
 - [ ] 실제 inertia, friction, torque constant, current/torque envelope, encoder limit, loop rates, regen path와 motion profile을 근거 전까지 TBD로 유지했다.
+
+
+## K. 모터·부하 파라미터 식별·커미셔닝 (Chapter 18)
+- [x] \(R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L\)의 단위·기준 온도·좌표계·전류 규약을 정의했다.
+- [x] Y/Δ 저항 환산, winding temperature, saturation/frequency dependence, torque convention을 구분했다.
+- [x] Offline/online identification, rank deficiency, persistent excitation, model bias와 estimator validity를 설명했다.
+- [x] Inertia/friction/load regression과 양방향·다중 속도/가속도 조건을 설명했다.
+- [x] Encoder PPR/CPR, x1/x2/x4, gearbox ratio, direction/index와 quantization을 검토했다.
+- [x] Measurement record, Type A/B uncertainty, covariance/propagation과 calibration traceability를 정의했다.
+- [x] Evidence-based G0–G7 commissioning gates, hard stops, current→speed→position tuning sequence를 명시했다.
+- [x] Parameter schema/version, CRC, atomic commit, dual-slot rollback 및 CRC 한계를 명시했다.
+- [x] 완전 풀이 가상 계산과 host/SIL test specification, fault injection을 포함했다.
+- [x] Claim-level 다중 출처와 출처별 적용 한계를 기록했다.
+- [x] 실제 motor/load/encoder/power/instrument 값은 TBD, NO STACK / NO POWER 유지.
+- [ ] Host test가 Chapter 18 exact candidate SHA에서 CI 통과했는지 확인한다.
+- [ ] SIL 동역학 모델은 실제 실행/검증 전까지 계획으로만 분류한다.
+- [ ] 독립 엔지니어가 식별 수식·측정 불확도·commissioning gate를 검토한다.
