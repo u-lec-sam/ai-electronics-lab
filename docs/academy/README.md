@@ -222,3 +222,6 @@
 
 
 **17장 범위:** 기계 \(J/B/T_L\) 플랜트, 감속기 관성 반사, PMSM \(K_t\)와 current loop interface, speed PI 유도/단위, position P/PI/PID 선택, cascade bandwidth/sample-rate/latency, outer-loop anti-windup, jerk-limited S-curve와 setpoint continuity, torque/current/voltage/thermal/regen envelope, command arbitration/mode transition, host/SIL·20 fault-injection cases 및 완전 풀이 가상 계산. 실제 inertia/friction/Kt/current-torque envelope/encoder limit/loop periods/thermal/regen/motion profile은 TBD. **NO STACK / NO POWER**.
+
+
+**18장 범위:** 모터/부하 파라미터 (R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L) 정의와 offline/online 식별, rank deficiency/persistent excitation, encoder PPR/CPR/x4 scaling, uncertainty propagation, evidence grade, current/speed/position tuning gates, reproducible measurement records, schema/version/CRC/rollback, 완전 풀이 가상 계산, host test 및 SIL 계획과 20 fault-injection cases. 모든 AEL-002 실물 파라미터는 TBD이며 **NO STACK / NO POWER**.
