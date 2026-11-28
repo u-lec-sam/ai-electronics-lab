@@ -22,20 +22,21 @@
 
 ## Active next task
 
-### AEL-002: canonical payload codec, semantic validation and provenance binding
+### AEL-002: signed commissioning package and anti-rollback threat model
 
-**Why now:** Chapter 19 now has a portable dual-slot storage envelope and byte-cut host tests, but the application-specific 62-byte payload still needs a canonical encoder/decoder and a production-grade validator. The current test validator is intentionally minimal and is not the AEL-002 schema validator.
+**Why now:** the 62-byte codec and SHA-256-bound provenance manifest now have host tests. SHA-256 prevents accidental sidecar/payload mix-ups but does not authenticate the signer or prevent an attacker from replaying an older, validly hashed parameter set. Servo parameters affect torque, current, speed and protection behavior, so the trust boundary must be designed before a service/import path is added.
 
 **Scope:**
-- Implement explicit little-endian encode/decode for the 62-byte v1 payload; never serialize a C struct directly.
-- Validate valid_mask, unset-field zero rules, nonzero constraints, integer overflow, signed fields and cross-field conventions.
-- Add round-trip, malformed-length, unknown-bit, boundary, property/fuzz-style and schema JSON consistency tests.
-- Bind each valid parameter to a provenance/evidence manifest record; preserve DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED as distinct evidence grades.
-- Keep target flash adapter deferred until MCU order code, flash geometry, ECC/program unit, linker ownership and SDK revision are selected.
+- Create a threat model for unauthorized parameter changes, replay/downgrade, stale schema, compromised service tools, lost signing keys and recovery/rollback.
+- Compare standards-based signature choices (EdDSA/Ed25519 and ECDSA P-256) against MCU/bootloader crypto support, secure boot, secure key storage and product service constraints; cite primary standards/vendor documents.
+- Specify canonical package bytes, signed manifest fields, signer identity/role, algorithm agility/versioning, key rotation/revocation and compatibility constraints.
+- Define anti-rollback counter semantics separately from the two-slot sequence number. Identify what must be protected by immutable/secure storage and what cannot be guaranteed before MCU selection.
+- Add host-only negative tests for altered payload, altered manifest, wrong signer, unsupported algorithm/version, stale counter and unsigned package; use ephemeral test keys only.
+- Keep key material out of the public repository. Do not claim authenticity until a trusted target root-of-trust and independent security review exist.
 
-**Acceptance criteria:** deterministic host tests, strict C warnings, machine-readable schema consistency check, exact-SHA push and PR CI success, documented limitations and source traceability.
+**Acceptance criteria:** reviewed threat model, standards/source register, deterministic canonicalization, host verifier tests, exact-SHA push/PR CI, explicit residual-risk table and updated release gate.
 
-**Blockers:** exact MCU/flash selection, motor/encoder identity and all physical parameter values remain TBD. NO STACK / NO POWER.
+**Blockers:** MCU, boot chain, secure storage capability, service interface and product security level are not frozen. No production signing key or secret may be created/committed.
 
 ### Deferred hardware work
 
