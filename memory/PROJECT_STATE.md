@@ -415,3 +415,6 @@
 - NO STACK / NO POWER; no local device/filesystem access.
 
 - CI diagnostic for Chapter 18: push #310 (46198769849) and PR #311 (46198775005) on SHA d2e1fdf7f4931e97ed67e84a63f52e1cf233190a failed one assertion caused by rounding the expected RMS torque constant too tightly (computed 0.848519993... vs expected 0.848528 at 5 decimal places). The other 17 tests and project validation passed; C syntax was skipped after unittest failure; KiCad install/ERC/DRC skipped because no native KiCad files exist. Corrected expected value to 0.84852; exact-SHA rerun pending. Tests preserved.
+
+- Reduced-order mechanical speed-loop SIL fixture was added to the host suite: nominal reference tracking and injected 0.25-A current-limit fault remain bounded. This is a simplified mechanical/current-actuator model, not a full dq electrical/inverter SIL.
+- Push CI #315 / run 46198843125 on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f passed all jobs, including 18 unit tests, repository contracts, project validation and C scaffold syntax. PR CI #316 / run 46198847165 was still in progress at the time of this record. KiCad install/ERC/DRC were skipped because native KiCad schematic/board files are absent. A final exact-SHA run is required after the checklist update.
