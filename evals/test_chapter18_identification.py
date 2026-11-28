@@ -150,7 +150,7 @@ class Chapter18HostTests(unittest.TestCase):
         kt_peak = 1.5 * 4 * psi
         self.assertAlmostEqual(psi, 0.1, places=4)
         self.assertAlmostEqual(kt_peak, 0.6, places=4)
-        self.assertAlmostEqual(kt_peak * math.sqrt(2), 0.848528, places=5)
+        self.assertAlmostEqual(kt_peak * math.sqrt(2), 0.84852, places=5)
 
 
 if __name__ == "__main__":
