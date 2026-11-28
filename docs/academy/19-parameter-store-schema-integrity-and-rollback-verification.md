@@ -54,7 +54,7 @@ A reset or power loss during steps 3–5 leaves the previous slot intact and the
 - Validate magic, format, reserved bits, lengths, header CRC, payload CRC, commit marker and application validator.
 - If both slots are valid, select the newer unsigned sequence using serial-number arithmetic. Wrap from UINT32_MAX to 0 is valid; equal or exactly half-range-separated values are ambiguous and fail closed.
 - If a committed slot has a schema version different from the configured version, return a schema error. Do not silently reinterpret, downgrade to an older slot or migrate in place.
-- If the newest slot is corrupt but the older slot is valid, use the older slot. Product firmware must additionally log a recoverable storage diagnostic.
+- If one slot is corrupt/non-erased but the peer is valid, use the valid record and return AELPS_WARN_ROLLBACK so the supervisory layer can latch/log a recoverable storage diagnostic. A fully erased peer during first commissioning does not generate this warning.
 - If neither slot is valid, do not synthesize a plausible motor configuration. Enter the product-defined inhibited/default-safe state and require explicit commissioning.
 
 ## 4. Implemented C API
@@ -65,7 +65,7 @@ Files:
 - firmware/tests/test_parameter_store.c
 - firmware/schema/parameter_payload_v1.json
 
-The C API uses read, erase and program callbacks; the algorithm owns no MCU register definitions. A caller-supplied validation callback enforces application-level cross-field constraints. The AEL-002 payload schema is 62 bytes and defines integer-scaled SI fields, validity bits, units and reference conventions. A cleared validity bit means the encoded field must be zero; a valid field requires an evidence/provenance entry in the commissioning manifest.
+The C API uses read, erase and program callbacks; the algorithm owns no MCU register definitions. A caller-supplied validation callback is mandatory and enforces application-level cross-field constraints; a null validator is rejected. The AEL-002 payload schema is 62 bytes and defines integer-scaled SI fields, validity bits, units and reference conventions. A cleared validity bit means the encoded field must be zero; a valid field requires an evidence/provenance entry in the commissioning manifest.
 
 The storage library deliberately does not define universal motor-current, speed, temperature or torque ranges. Those limits depend on selected motor, inverter, supply, cooling, load and validated protection paths. Actual motor/encoder parameters remain TBD.
 
@@ -78,7 +78,8 @@ Covered by host tests:
 - byte-by-byte interruption across header, payload and commit marker;
 - complete commit after the same fault-injection baseline;
 - sequence wrap;
-- application validator rejection;
+- application validator rejection and null-validator fail-closed behavior;
+- explicit rollback-warning reporting and successful replacement of the corrupt peer;
 - CRC-32C known-answer vector.
 
 Not yet covered / target-specific:
@@ -137,7 +138,7 @@ No parameter value is promoted to MEASURED by a host test. No physical flash was
 - [x] Portable record format and explicit little-endian encoding.
 - [x] Dual-slot commit, readback, final commit marker and last-known-good recovery.
 - [x] CRC-32C and modular sequence selection.
-- [x] Host fake-flash tests with every-byte interruption injection.
+- [x] Host fake-flash tests with every-byte interruption injection and explicit rollback-warning behavior.
 - [x] Machine-readable AEL-002 payload schema.
 - [ ] Exact MCU flash adapter and linker reservation (MCU not frozen).
 - [ ] Target build and target timing/errata review.
