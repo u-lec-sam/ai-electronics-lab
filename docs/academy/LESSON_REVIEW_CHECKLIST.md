@@ -120,3 +120,15 @@
 - [x] Exact-candidate push CI #324 / run 46198973783 and PR CI #325 / run 46198976523 both passed on SHA 8df14ca45752044a4929adf8c5c986183811807f.
 - [ ] SIL 동역학 모델은 실제 실행/검증 전까지 계획으로만 분류한다.
 - [ ] 독립 엔지니어가 식별 수식·측정 불확도·commissioning gate를 검토한다.
+
+
+## L. 비휘발성 파라미터 저장·복구 (Chapter 19)
+- [x] flash record의 byte order, field offset, format/schema version, length, reserved 값과 CRC 범위를 명시했다.
+- [x] CRC-32C의 polynomial/init/final XOR와 known-answer vector를 검증했다.
+- [x] 두 슬롯이 독립 erase 영역이어야 하며 active slot은 candidate 검증 전 erase하지 않는다.
+- [x] commit marker를 마지막에 기록하고 readback/CRC/semantic validation을 수행한다.
+- [x] sequence wrap, equal/half-range ambiguity, schema mismatch 정책을 명시했다.
+- [x] byte-cut fault injection으로 header/payload/marker 중단을 검증했다.
+- [ ] exact MCU flash program granularity, ECC, erase geometry, RWW, watchdog, endurance, errata 확인 (MCU 미선정).
+- [ ] linker reservation, bootloader/update overlap, migration/authentication policy의 독립 검토.
+- [ ] target build와 physical power-failure test는 현재 NO STACK / NO POWER 경계 때문에 미수행.
