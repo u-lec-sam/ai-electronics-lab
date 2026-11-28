@@ -19,3 +19,6 @@
 - All other 17 discovered tests passed; project validation passed; C syntax step was skipped after the unittest step failed. KiCad install/ERC/DRC were skipped because native KiCad files are absent.
 - Failure was a test expectation precision mismatch: the calculation uses rounded virtual back-EMF 50.265 V, yielding 0.848519993... N·m/A_rms, while the assertion expected 0.848528 to five decimal places. Corrected the expected rounded value to 0.84852; no test was removed or weakened.
 - Re-run required on the next exact candidate SHA. Do not claim CI success until both push and PR runs complete successfully.
+
+- Corrected the expected rounded RMS torque constant from 0.848528 to 0.84852; the calculated result from the rounded 50.265-V virtual back-EMF is 0.848519993... . The assertion remains at five decimal places and no test was removed.
+- Push CI #315 / run 46198843125 on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f passed all jobs. PR CI #316 / run 46198847165 was still in progress at this record. KiCad install/ERC/DRC skipped because native KiCad files are absent. Final exact-SHA push and PR runs must be verified after the checklist update.
