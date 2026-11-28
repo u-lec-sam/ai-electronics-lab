@@ -200,6 +200,7 @@
 - [15장 — 모터 제어 전류 센싱과 아날로그 프런트엔드](15-current-sensing-and-analog-front-end.md)
 - [16장 — PMSM FOC 전류 루프의 이산 설계와 튜닝](16-pmsm-foc-current-loop-design-and-tuning.md)
 - [17장 — 서보 속도·위치 상위 루프와 모션 레퍼런스 아키텍처](17-servo-speed-position-loops-and-motion-reference.md)
+- [18장 — 모터·부하 파라미터 식별과 증거 기반 서보 커미셔닝](18-motor-load-parameter-identification-and-commissioning.md)
 - [출처 교차검증 기록부](SOURCE_REVIEW_REGISTER.md)
 - [강의노트 품질 검토 체크리스트](LESSON_REVIEW_CHECKLIST.md)
 
