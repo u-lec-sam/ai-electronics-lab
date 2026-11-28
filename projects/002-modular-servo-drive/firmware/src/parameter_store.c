@@ -61,15 +61,25 @@ static int store_is_valid(const aelps_store_t *store)
            store->slot_size >= (AELPS_HEADER_SIZE + AELPS_MAX_PAYLOAD +
                                 AELPS_COMMIT_SIZE) &&
            (store->slot_size % AELPS_COMMIT_SIZE) == 0u &&
-           store->schema_version != 0u;
+           store->schema_version != 0u && store->validate != NULL;
 }
 
 typedef enum {
     SLOT_INVALID = 0,
+    SLOT_EMPTY,
     SLOT_VALID,
     SLOT_INCOMPATIBLE,
     SLOT_IO_ERROR
 } slot_state_t;
+
+static int is_erased(const uint8_t *data, size_t length)
+{
+    size_t i;
+    for (i = 0u; i < length; ++i) {
+        if (data[i] != 0xFFu) return 0;
+    }
+    return 1;
+}
 
 static slot_state_t read_slot(const aelps_store_t *store, unsigned slot,
                               aelps_record_t *record)
@@ -83,6 +93,9 @@ static slot_state_t read_slot(const aelps_store_t *store, unsigned slot,
     if (store->flash.read(store->flash.context, slot, 0u,
                           header, sizeof(header)) != 0) {
         return SLOT_IO_ERROR;
+    }
+    if (is_erased(header, sizeof(header))) {
+        return SLOT_EMPTY;
     }
     if (header[0] != AELPS_MAGIC_0 || header[1] != AELPS_MAGIC_1 ||
         header[2] != AELPS_MAGIC_2 || header[3] != AELPS_MAGIC_3 ||
@@ -174,7 +187,10 @@ aelps_status_t aelps_load(const aelps_store_t *store, aelps_record_t *record)
         }
         *record = comparison > 0 ? candidate[0] : candidate[1];
     } else {
-        *record = state[0] == SLOT_VALID ? candidate[0] : candidate[1];
+        unsigned valid_slot = state[0] == SLOT_VALID ? 0u : 1u;
+        unsigned peer_slot = 1u - valid_slot;
+        *record = candidate[valid_slot];
+        return state[peer_slot] == SLOT_INVALID ? AELPS_WARN_ROLLBACK : AELPS_OK;
     }
     return AELPS_OK;
 }
@@ -206,7 +222,7 @@ aelps_status_t aelps_commit(const aelps_store_t *store,
     }
 
     load_status = aelps_load(store, &current);
-    if (load_status == AELPS_OK) {
+    if (load_status == AELPS_OK || load_status == AELPS_WARN_ROLLBACK) {
         sequence = current.sequence + 1u;
         target_slot = (unsigned)(1u - current.slot);
     } else if (load_status != AELPS_ERR_NO_VALID_RECORD) {
