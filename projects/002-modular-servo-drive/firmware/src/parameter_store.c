@@ -78,7 +78,6 @@ static slot_state_t read_slot(const aelps_store_t *store, unsigned slot,
     uint8_t marker[AELPS_COMMIT_SIZE];
     uint16_t payload_length;
     uint32_t payload_crc;
-    uint32_t header_crc;
     size_t marker_offset;
 
     if (store->flash.read(store->flash.context, slot, 0u,
