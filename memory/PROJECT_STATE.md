@@ -418,3 +418,7 @@
 
 - Reduced-order mechanical speed-loop SIL fixture was added to the host suite: nominal reference tracking and injected 0.25-A current-limit fault remain bounded. This is a simplified mechanical/current-actuator model, not a full dq electrical/inverter SIL.
 - Push CI #315 / run 46198843125 on SHA 1c8a2578e828d115d7e5272839602bf19ddc406f passed all jobs, including 18 unit tests, repository contracts, project validation and C scaffold syntax. PR CI #316 / run 46198847165 was still in progress at the time of this record. KiCad install/ERC/DRC were skipped because native KiCad schematic/board files are absent. A final exact-SHA run is required after the checklist update.
+
+- Final validation after cross-chapter symbol alignment: push CI #324 / run 46198973783 and PR CI #325 / run 46198976523 both succeeded on SHA 8df14ca45752044a4929adf8c5c986183811807f. Both scaffold and KiCad jobs succeeded; KiCad CLI installation, conditional ERC and conditional DRC were skipped because native KiCad files are absent. All 18 discovered unittest cases passed, including Chapter 18 mechanical identification, encoder scale, CRC/range checks and reduced-order speed-loop SIL; repository validation and C scaffold syntax also passed.
+- Chapter 18 symbol mapping explicitly reconciles Chapter 06 lambda_m with Chapter 08 psi_f and Chapter 06 generic T_f with Chapter 18 Coulomb-only T_c.
+- This record update creates a new candidate SHA; final push and PR CI must be checked again before declaring the latest HEAD validated.
