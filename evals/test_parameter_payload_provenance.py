@@ -125,7 +125,7 @@ class ParameterProvenanceTests(unittest.TestCase):
         manifest = copy.deepcopy(self.template)
         self.assertTrue(any("does not match" in e for e in validate_manifest(manifest, 1)))
         manifest["parameters"].append(copy.deepcopy(manifest["parameters"][0]))
-        self.assertTrue(any("exactly one record" in e for e in validate_manifest(manifest, 0)))
+        self.assertTrue(any("duplicate parameter record" in e for e in validate_manifest(manifest, 0)))
         self.assertTrue(any("exactly 62 bytes" in e
                             for e in validate_manifest_for_payload(self.template, b"short")))
 
