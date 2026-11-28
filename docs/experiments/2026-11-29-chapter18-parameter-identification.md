@@ -12,3 +12,10 @@
 - Safety decision: NO STACK / NO POWER retained. Actual motor/load/encoder/power/instrument data remain TBD.
 - Decision: accept documentary chapter and host-test candidate pending exact-SHA CI and independent review; do not promote any simulated parameter to MEASURED.
 - Next experiment: Chapter 19 canonical parameter-store schema, CRC/atomic update, fault-injected rollback and synthetic SIL harness.
+
+
+## CI failure and correction
+- Push run #310 / ID 46198769849 and PR run #311 / ID 46198775005 on candidate SHA d2e1fdf7f4931e97ed67e84a63f52e1cf233190a both failed only in test_flux_and_torque_constant_convention.
+- All other 17 discovered tests passed; project validation passed; C syntax step was skipped after the unittest step failed. KiCad install/ERC/DRC were skipped because native KiCad files are absent.
+- Failure was a test expectation precision mismatch: the calculation uses rounded virtual back-EMF 50.265 V, yielding 0.848519993... N·m/A_rms, while the assertion expected 0.848528 to five decimal places. Corrected the expected rounded value to 0.84852; no test was removed or weakened.
+- Re-run required on the next exact candidate SHA. Do not claim CI success until both push and PR runs complete successfully.
