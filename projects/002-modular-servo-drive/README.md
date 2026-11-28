@@ -243,3 +243,16 @@ Commissioning is gated G0–G7 as defined in Academy Chapter 18. The current pro
 Parameter persistence requires a schema version, canonical serialization, units/conventions, sequence, CRC, range/cross-field validation, dual-slot atomic update and rollback to the previous committed record. CRC is not authentication or evidence of correctness.
 
 **Safety:** NO STACK / NO POWER remains in force. No physical inspection, stacking, continuity check, power application, motor motion, instrumentation connection or commissioning was performed or authorized by this chapter. No local device/filesystem access occurred.
+
+
+## 8. Parameter-store implementation status (2026-11-29)
+
+A platform-independent C parameter snapshot store is now present under firmware/:
+- include/parameter_store.h
+- src/parameter_store.c
+- tests/test_parameter_store.c
+- schema/parameter_payload_v1.json
+
+The storage envelope uses two independently erasable slots, little-endian metadata, payload/header CRC-32C, readback verification, and an 8-byte commit marker written last. The active last-known-good slot is preserved while the inactive slot is erased/programmed. Application-specific semantic validation is supplied through a callback.
+
+This is a host-portable storage algorithm, **not an MCU flash adapter or target firmware build**. Native flash program granularity, ECC, erase sectors, read-while-write behavior, watchdog timing, endurance/retention, linker reservations and errata are unresolved until the exact MCU is selected. The payload codec and full schema validator remain the next implementation task. No flash was physically programmed; **NO STACK / NO POWER** remains in force.
