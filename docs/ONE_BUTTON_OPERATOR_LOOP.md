@@ -41,3 +41,9 @@
 
 - AEL-002 physical sample revision/pin-1/jumper inspection, board mating, power application and motor tests remain prohibited.
 - Native schematic/PCB design remains a separate, real engineering workstream; no ERC/DRC pass may be claimed until native KiCad files exist.
+
+### AEL-001: verify STM32G0B1CET6 pin map and provisional power tree (deferred)
+
+**Why deferred:** AEL-002 parameter-store and servo-control dependencies currently have higher priority. Resume after the AEL-002 control/platform interfaces are sufficiently established, unless a concrete dependency changes the priority.
+
+**Acceptance criteria:** exact orderable MCU/package, datasheet/reference-manual/errata pin cross-check, reset/boot/debug and power-tree review, source register update, and host/CI checks. No physical power or hardware assembly.
