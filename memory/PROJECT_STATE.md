@@ -434,3 +434,16 @@
 - Current storage code is host-portable only. It is not yet an MCU flash driver; exact MCU/flash erase geometry, native program granularity, ECC, RWW, endurance, watchdog and linker reservation remain TBD.
 - NO STACK / NO POWER remains active. No local device access, board stacking, power application, physical flash programming or motor motion occurred.
 - Next task: implement canonical 62-byte payload codec, semantic validation and evidence/provenance binding; then add malformed-input and schema consistency tests.
+
+
+## 2026-11-29 — Chapter 19 host implementation verified
+
+- Candidate HEAD at snapshot: d285ecd6939544d482863e901b465b9b1b875db9.
+- PR #3 remains open/draft/unmerged.
+- Exact-HEAD PR CI #367 / run ID 46200669846: success. 22 Python tests, repository validation, C scaffold syntax, JSON schema parse, strict C11 parameter-store build and fake-flash host tests passed.
+- C host output: parameter_store: all host tests passed. Fault injection covered every programmed byte in a 40-byte commit sequence; corrupt-newest fallback, rollback warning, validator-required fail-closed behavior and sequence wrap are covered.
+- KiCad job succeeded but KiCad CLI installation, ERC and DRC were skipped because no native schematic/PCB files exist. Do not call this ERC/DRC verification.
+- Push CI #366 / run ID 46200665120 on the same SHA was pending when recorded; exact-SHA PR CI is green.
+- Portable parameter storage is implemented but not target-integrated. MCU flash adapter, ECC, native program unit, erase geometry, RWW, endurance, watchdog, linker reservation and target build remain TBD.
+- No physical flash programming, stack, power, HIL or motor movement. NO STACK / NO POWER remains active.
+- Next task: canonical payload codec, full semantic validation, provenance binding and malformed-input tests.
