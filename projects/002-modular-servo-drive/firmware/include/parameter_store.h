@@ -16,6 +16,7 @@ extern "C" {
 
 typedef enum {
     AELPS_OK = 0,
+    AELPS_WARN_ROLLBACK = 1,
     AELPS_ERR_ARGUMENT,
     AELPS_ERR_IO,
     AELPS_ERR_NO_VALID_RECORD,
@@ -60,6 +61,7 @@ typedef struct {
 uint32_t aelps_crc32c(const uint8_t *data, size_t length);
 
 /* Load the newest fully committed, CRC-valid record with the configured schema.
+ * A valid older slot plus a corrupt non-erased peer returns WARN_ROLLBACK.
  * An incompatible committed record causes a fail-closed schema error. */
 aelps_status_t aelps_load(const aelps_store_t *store, aelps_record_t *record);
 
