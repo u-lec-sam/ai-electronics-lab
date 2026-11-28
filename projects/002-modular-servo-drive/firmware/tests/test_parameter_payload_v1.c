@@ -1,4 +1,5 @@
 #include "parameter_payload_v1.h"
+#include "parameter_store.h"
 
 #include <assert.h>
 #include <limits.h>
@@ -161,6 +162,82 @@ static uint32_t next_random(uint32_t *state)
     return *state;
 }
 
+
+#define STORE_TEST_SLOT_BYTES 512u
+typedef struct {
+    uint8_t bytes[AELPS_SLOT_COUNT][STORE_TEST_SLOT_BYTES];
+} store_test_flash_t;
+
+static int store_test_read(void *context, unsigned slot, size_t offset,
+                           void *destination, size_t length)
+{
+    store_test_flash_t *flash = (store_test_flash_t *)context;
+    if (slot >= AELPS_SLOT_COUNT || offset > STORE_TEST_SLOT_BYTES ||
+        length > STORE_TEST_SLOT_BYTES - offset) return -1;
+    memcpy(destination, &flash->bytes[slot][offset], length);
+    return 0;
+}
+
+static int store_test_erase(void *context, unsigned slot)
+{
+    store_test_flash_t *flash = (store_test_flash_t *)context;
+    if (slot >= AELPS_SLOT_COUNT) return -1;
+    memset(flash->bytes[slot], 0xFF, STORE_TEST_SLOT_BYTES);
+    return 0;
+}
+
+static int store_test_program(void *context, unsigned slot, size_t offset,
+                              const void *source, size_t length)
+{
+    store_test_flash_t *flash = (store_test_flash_t *)context;
+    const uint8_t *input = (const uint8_t *)source;
+    size_t i;
+    if (slot >= AELPS_SLOT_COUNT || offset > STORE_TEST_SLOT_BYTES ||
+        length > STORE_TEST_SLOT_BYTES - offset) return -1;
+    for (i = 0u; i < length; ++i) {
+        uint8_t old_value = flash->bytes[slot][offset + i];
+        if ((uint8_t)(old_value & input[i]) != input[i]) return -1;
+        flash->bytes[slot][offset + i] = input[i];
+    }
+    return 0;
+}
+
+static void test_payload_codec_integrates_with_dual_slot_store(void)
+{
+    store_test_flash_t flash;
+    aelps_store_t store;
+    aelps_record_t record;
+    ael_param_payload_v1_t source = full_valid();
+    ael_param_payload_v1_t decoded;
+    uint8_t payload[AEL_PARAM_V1_PAYLOAD_BYTES];
+    uint8_t malformed[AEL_PARAM_V1_PAYLOAD_BYTES];
+
+    memset(&flash, 0xFF, sizeof(flash));
+    memset(&store, 0, sizeof(store));
+    store.flash.context = &flash;
+    store.flash.read = store_test_read;
+    store.flash.erase = store_test_erase;
+    store.flash.program = store_test_program;
+    store.slot_size = STORE_TEST_SLOT_BYTES;
+    store.schema_version = 1u;
+    store.validate = ael_param_v1_storage_validate;
+    store.validate_context = NULL;
+
+    assert(ael_param_v1_encode(&source, payload) == AEL_PARAM_V1_OK);
+    assert(aelps_commit(&store, payload, (uint16_t)sizeof(payload), &record) == AELPS_OK);
+    assert(aelps_load(&store, &record) == AELPS_OK);
+    assert(ael_param_v1_decode(record.payload, record.payload_length, &decoded) ==
+           AEL_PARAM_V1_OK);
+    assert(decoded.valid_mask == source.valid_mask);
+    assert(decoded.j_nkg_m2 == source.j_nkg_m2);
+    assert(decoded.tc_unm == source.tc_unm && decoded.tl_unm == source.tl_unm);
+
+    memcpy(malformed, payload, sizeof(malformed));
+    malformed[1] = (uint8_t)(malformed[1] | 0x40u); /* Unknown valid bit 14. */
+    assert(aelps_commit(&store, malformed, (uint16_t)sizeof(malformed), NULL) ==
+           AELPS_ERR_PAYLOAD);
+}
+
 static void test_deterministic_malformed_input_sweep(void)
 {
     uint8_t bytes[AEL_PARAM_V1_PAYLOAD_BYTES];
@@ -185,6 +262,7 @@ int main(void)
     test_optional_zero_and_partial_validity();
     test_spm_helper_and_overflow();
     test_deterministic_malformed_input_sweep();
+    test_payload_codec_integrates_with_dual_slot_store();
     puts("parameter_payload_v1: all host tests passed");
     return 0;
 }
