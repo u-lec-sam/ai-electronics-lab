@@ -1,6 +1,8 @@
 """Validate provenance binding for canonical AEL-002 payload v1."""
 from __future__ import annotations
+import hashlib
 import re
+import struct
 from typing import Any
 
 FIELD_BITS = {
@@ -23,8 +25,34 @@ GRADES = {"DATASHEET_NOMINAL", "MODEL_DERIVED", "SIMULATED", "MEASURED"}
 HEX_SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
+def decode_payload_v1(payload: bytes) -> tuple[int, dict[str, int]]:
+    if len(payload) != 62:
+        raise ValueError("canonical AEL-002 payload v1 must be exactly 62 bytes")
+    fields = {
+        "pole_pairs": (4, "<H"),
+        "encoder_counts_per_rev": (6, "<I"),
+        "rs_uohm": (10, "<I"),
+        "ld_nh": (14, "<I"),
+        "lq_nh": (18, "<I"),
+        "psi_f_nwb": (22, "<I"),
+        "kt_nnm_per_apeak": (26, "<I"),
+        "j_nkg_m2": (30, "<Q"),
+        "b_nnms_per_rad": (38, "<I"),
+        "tc_unm": (42, "<i"),
+        "tl_unm": (46, "<i"),
+        "phase_current_peak_ma": (50, "<I"),
+        "speed_limit_rpm": (54, "<I"),
+        "reference_winding_temp_mc": (58, "<i"),
+    }
+    valid_mask = struct.unpack_from("<I", payload, 0)[0]
+    values = {name: struct.unpack_from(fmt, payload, offset)[0]
+              for name, (offset, fmt) in fields.items()}
+    return valid_mask, values
+
+
 def validate_manifest(manifest: dict[str, Any], payload_valid_mask: int,
-                      payload_sha256: str | None = None) -> list[str]:
+                      payload_sha256: str | None = None,
+                      payload_values: dict[str, int] | None = None) -> list[str]:
     errors: list[str] = []
     if not isinstance(manifest, dict):
         return ["manifest must be an object"]
@@ -84,6 +112,8 @@ def validate_manifest(manifest: dict[str, Any], payload_valid_mask: int,
             errors.append(f"{name}: valid payload bit requires status VALID")
         if isinstance(value, bool) or not isinstance(value, int):
             errors.append(f"{name}: valid payload bit requires integer value_scaled")
+        elif payload_values is not None and value != payload_values.get(name):
+            errors.append(f"{name}: evidence value_scaled does not match canonical payload")
         if grade not in GRADES:
             errors.append(f"{name}: evidence_grade must be one of {sorted(GRADES)}")
         if not isinstance(evidence, dict):
@@ -103,3 +133,13 @@ def validate_manifest(manifest: dict[str, Any], payload_valid_mask: int,
             if item is None or item == "" or item == []:
                 errors.append(f"{name}: {grade} requires evidence.{key}")
     return errors
+
+
+
+def validate_manifest_for_payload(manifest: dict[str, Any], payload: bytes) -> list[str]:
+    try:
+        valid_mask, values = decode_payload_v1(payload)
+    except (TypeError, ValueError, struct.error) as exc:
+        return [str(exc)]
+    digest = hashlib.sha256(payload).hexdigest()
+    return validate_manifest(manifest, valid_mask, digest, values)
