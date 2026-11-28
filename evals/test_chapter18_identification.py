@@ -66,6 +66,26 @@ def synthetic_samples():
     return rows
 
 
+def simulate_reduced_speed_sil(current_limit=2.0, duration_s=20.0):
+    """Reduced-order SIL: PI speed loop, first-order current actuator, J/B/Tc/TL plant."""
+    dt, inertia, viscous, coulomb, load, kt, current_tau = 0.001, 0.045, 0.010, 0.050, 0.150, 0.600, 0.005
+    kp, ki, kaw, reference = 0.750, 0.1666667, 20.0, 10.0
+    omega, current, integrator = 0.0, 0.0, 0.0
+    peak_current, saturated = 0.0, False
+    for _ in range(int(duration_s / dt)):
+        error = reference - omega
+        raw = kp * error + integrator
+        command = max(-current_limit, min(current_limit, raw))
+        saturated = saturated or command != raw
+        integrator += (ki * error + kaw * (command - raw)) * dt
+        current += (command - current) * dt / current_tau
+        friction = coulomb if omega > 0 else (-coulomb if omega < 0 else 0.0)
+        acceleration = (kt * current - viscous * omega - friction - load) / inertia
+        omega += acceleration * dt
+        peak_current = max(peak_current, abs(current))
+    return omega, peak_current, saturated
+
+
 class Chapter18HostTests(unittest.TestCase):
     def test_mechanical_parameter_recovery(self):
         j, b, tc, tl = identify_mechanical(synthetic_samples())
@@ -107,6 +127,19 @@ class Chapter18HostTests(unittest.TestCase):
     def test_nonfinite_parameter_rejected(self):
         values = [0.045, 0.010, float("nan"), 0.150]
         self.assertFalse(all(math.isfinite(v) and v >= 0 for v in values))
+
+    def test_reduced_order_speed_loop_sil_tracks_reference(self):
+        omega, peak_current, saturated = simulate_reduced_speed_sil()
+        self.assertAlmostEqual(omega, 10.0, delta=0.1)
+        self.assertLessEqual(peak_current, 2.0 + 1e-9)
+        self.assertTrue(saturated)
+
+    def test_reduced_order_sil_current_limit_fault_is_bounded(self):
+        omega, peak_current, saturated = simulate_reduced_speed_sil(current_limit=0.25, duration_s=3.0)
+        self.assertTrue(math.isfinite(omega))
+        self.assertLessEqual(peak_current, 0.25 + 1e-9)
+        self.assertTrue(saturated)
+        self.assertLess(omega, 10.0)
 
     def test_temperature_resistance_correction(self):
         self.assertAlmostEqual(0.420 * (1 + 0.00393 * 50), 0.50253, places=8)
