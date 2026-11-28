@@ -153,3 +153,36 @@ No parameter value is promoted to MEASURED by a host test. No physical flash was
 - RFC 3385, Internet Protocol Small Computer System Interface (iSCSI) Cyclic Redundancy Check (CRC) Considerations, CRC32C reference/check vector. CRC is error detection, not cryptographic authentication. https://www.rfc-editor.org/rfc/rfc3385
 
 The latest ST AN4894 Rev. 12 was published July 2026. It explicitly covers STM32G0/G4 families but does not justify using STM32 flash page sizes or ECC behavior for a C2000 target. TI's F28003x Flash API reference is the appropriate family-level starting point if C2000 is later selected; exact part and SDK evidence remains required.
+
+## 12. Canonical payload v1 codec and semantic validation
+
+Implemented files:
+- firmware/include/parameter_payload_v1.h
+- firmware/src/parameter_payload_v1.c
+- firmware/tests/test_parameter_payload_v1.c
+- firmware/schema/parameter_payload_v1.json
+- firmware/schema/parameter_provenance_v1.schema.json
+- firmware/schema/parameter_provenance_v1.template.json
+- scripts/validate_parameter_provenance.py
+
+The payload remains exactly 62 bytes. The parameter-store envelope carries schema_version=1; the version is not an additional payload field. Encoder/decoder use explicit little-endian operations and never serialize a C structure or its padding.
+
+Validation rules:
+- Reject unknown valid_mask bits above bit 13.
+- Every unset field must be encoded as zero.
+- pole_pairs, encoder counts, Rs, Ld, Lq, psi_f, Kt, J, peak current and speed limit must be nonzero when marked valid. Zero B, Coulomb friction or load torque may be valid; the mask distinguishes unknown from measured/modelled zero.
+- A valid Rs requires a valid reference winding temperature. Temperature below absolute zero is rejected; no arbitrary upper thermal limit is invented before motor insulation class and design limits are selected.
+- Valid psi_f or Kt requires valid pole-pair count. Both follow Chapter 08 amplitude-invariant Park / peak phase-current convention. No universal Kt=1.5*p*psi_f equality is enforced for IPMSM or vendor-specific torque tests. An optional 64-bit checked helper calculates the SPM magnet torque component and reports u32 overflow; it is not a universal Kt estimator.
+- Signed Tc/TL retain the declared positive mechanical direction; no absolute-value conversion or hidden sign flip occurs.
+- Signed int32 decoding avoids implementation-defined unsigned-to-signed casts.
+
+Provenance sidecar:
+- The checked-in template intentionally has valid_mask=0, null digest and all fourteen fields UNPOPULATED. No actual AEL-002 value is populated or claimed.
+- When a field is valid, exactly one VALID manifest entry must carry the matching bit, unit and exact scaled integer value.
+- The sidecar SHA-256 binds the exact 62 canonical bytes. This is a content binding, not authenticity; signing, key lifecycle, service authorization and anti-rollback need a separate threat model.
+- DATASHEET_NOMINAL requires exact manufacturer/part/document/revision/location/conditions; MODEL_DERIVED requires equation/input IDs/assumptions; SIMULATED requires model/revision/solver/test case/input IDs; MEASURED requires measurement record, instrument, calibration record and uncertainty.
+- Python validator rejects missing records, duplicate records, wrong mask/value/digest, unset-field evidence and grade substitution. Synthetic fixtures are tests only and are not AEL evidence.
+
+Integration: the C validator is exposed with the exact callback signature used by the dual-slot store. End-to-end host tests commit/load a valid 62-byte payload and reject an unknown-mask payload.
+
+No actual motor, encoder, load, current, speed, winding temperature or instrument result is claimed.
