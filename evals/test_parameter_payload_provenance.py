@@ -1,15 +1,18 @@
 import copy
+import hashlib
 import json
 import pathlib
 import sys
 import unittest
+import struct
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_parameter_provenance import FIELD_BITS, validate_manifest
+from validate_parameter_provenance import FIELD_BITS, validate_manifest, validate_manifest_for_payload
 
 FIRMWARE = ROOT / "projects/002-modular-servo-drive/firmware"
 TEMPLATE = FIRMWARE / "schema/parameter_provenance_v1.template.json"
+GRADES = ["DATASHEET_NOMINAL", "MODEL_DERIVED", "SIMULATED", "MEASURED"]
 
 
 def evidence_for(grade):
@@ -43,6 +46,12 @@ def evidence_for(grade):
     return common | grade_fields[grade]
 
 
+def canonical_payload():
+    values = [7, 4000, 120000, 50000, 60000, 1234, 12957,
+              987654321, 0, -12, 34, 1000, 6000, 25000]
+    return struct.pack("<I H I I I I I I Q I i i I I i", 0x3FFF, *values)
+
+
 class ParameterProvenanceTests(unittest.TestCase):
     def setUp(self):
         self.template = json.loads(TEMPLATE.read_text(encoding="utf-8"))
@@ -53,38 +62,57 @@ class ParameterProvenanceTests(unittest.TestCase):
         self.assertEqual(len(self.template["parameters"]), 14)
         self.assertEqual(validate_manifest(self.template, 0), [])
 
-    def test_every_valid_bit_requires_exactly_one_evidence_record(self):
-        for grade in sorted({"DATASHEET_NOMINAL", "MODEL_DERIVED", "SIMULATED", "MEASURED"}):
+    def populated_manifest(self, payload):
+        manifest = copy.deepcopy(self.template)
+        manifest["valid_mask"] = 0x3FFF
+        manifest["payload_sha256"] = hashlib.sha256(payload).hexdigest()
+        values = [7, 4000, 120000, 50000, 60000, 1234, 12957,
+                  987654321, 0, -12, 34, 1000, 6000, 25000]
+        for index, record in enumerate(manifest["parameters"]):
+            grade = GRADES[index % len(GRADES)]
+            record.update(status="VALID", value_scaled=values[index],
+                          evidence_grade=grade, evidence=evidence_for(grade))
+        return manifest
+
+    def test_every_valid_field_is_value_and_digest_bound(self):
+        payload = canonical_payload()
+        manifest = self.populated_manifest(payload)
+        self.assertEqual(validate_manifest_for_payload(manifest, payload), [])
+
+    def test_value_or_digest_mismatch_is_rejected(self):
+        payload = canonical_payload()
+        manifest = self.populated_manifest(payload)
+        manifest["parameters"][0]["value_scaled"] = 8
+        errors = validate_manifest_for_payload(manifest, payload)
+        self.assertTrue(any("does not match canonical payload" in e for e in errors))
+        manifest = self.populated_manifest(payload)
+        manifest["payload_sha256"] = "0" * 64
+        errors = validate_manifest_for_payload(manifest, payload)
+        self.assertTrue(any("digest does not match" in e for e in errors))
+
+    def test_each_evidence_grade_has_distinct_required_fields(self):
+        for grade in GRADES:
             with self.subTest(grade=grade):
-                manifest = copy.deepcopy(self.template)
+                payload = canonical_payload()
+                manifest = self.populated_manifest(payload)
                 record = manifest["parameters"][0]
-                manifest["valid_mask"] = 1
-                manifest["payload_sha256"] = "a" * 64
-                record.update(status="VALID", value_scaled=7, evidence_grade=grade,
-                              evidence=evidence_for(grade))
-                self.assertEqual(validate_manifest(manifest, 1, "a" * 64), [])
+                record["evidence_grade"] = grade
+                record["evidence"] = evidence_for(grade)
+                self.assertEqual(validate_manifest_for_payload(manifest, payload), [])
+        manifest = self.populated_manifest(canonical_payload())
+        manifest["parameters"][0]["evidence_grade"] = "MEASURED"
+        manifest["parameters"][0]["evidence"] = evidence_for("SIMULATED")
+        self.assertTrue(any("measurement_record_id" in e
+                            for e in validate_manifest_for_payload(manifest, canonical_payload())))
 
-    def test_payload_digest_must_bind_exact_canonical_bytes(self):
-        manifest = copy.deepcopy(self.template)
-        record = manifest["parameters"][0]
-        manifest["valid_mask"] = 1
-        manifest["payload_sha256"] = "a" * 64
-        record.update(status="VALID", value_scaled=7,
-                      evidence_grade="MODEL_DERIVED",
-                      evidence=evidence_for("MODEL_DERIVED"))
-        self.assertTrue(any("digest does not match" in error
-                            for error in validate_manifest(manifest, 1, "b" * 64)))
-
-    def test_measured_grade_requires_instrument_calibration_and_uncertainty(self):
-        manifest = copy.deepcopy(self.template)
-        record = manifest["parameters"][0]
-        manifest["valid_mask"] = 1
-        manifest["payload_sha256"] = "a" * 64
+    def test_measured_requires_calibration_and_uncertainty(self):
+        payload = canonical_payload()
+        manifest = self.populated_manifest(payload)
         evidence = evidence_for("MEASURED")
         del evidence["calibration_record_id"]
-        record.update(status="VALID", value_scaled=7,
-                      evidence_grade="MEASURED", evidence=evidence)
-        errors = validate_manifest(manifest, 1, "a" * 64)
+        manifest["parameters"][0]["evidence_grade"] = "MEASURED"
+        manifest["parameters"][0]["evidence"] = evidence
+        errors = validate_manifest_for_payload(manifest, payload)
         self.assertTrue(any("calibration_record_id" in error for error in errors))
 
     def test_unset_fields_cannot_carry_values_or_evidence(self):
@@ -93,15 +121,13 @@ class ParameterProvenanceTests(unittest.TestCase):
         self.assertTrue(any("unset payload field" in error
                             for error in validate_manifest(manifest, 0)))
 
-    def test_mask_and_duplicate_records_are_rejected(self):
+    def test_mask_duplicate_and_payload_length_are_rejected(self):
         manifest = copy.deepcopy(self.template)
-        manifest["valid_mask"] = 1
-        errors = validate_manifest(manifest, 0)
-        self.assertTrue(any("does not match" in error for error in errors))
-        manifest = copy.deepcopy(self.template)
+        self.assertTrue(any("does not match" in e for e in validate_manifest(manifest, 1)))
         manifest["parameters"].append(copy.deepcopy(manifest["parameters"][0]))
-        self.assertTrue(any("exactly one record" in error
-                            for error in validate_manifest(manifest, 0)))
+        self.assertTrue(any("exactly one record" in e for e in validate_manifest(manifest, 0)))
+        self.assertTrue(any("exactly 62 bytes" in e
+                            for e in validate_manifest_for_payload(self.template, b"short")))
 
     def test_field_bit_map_is_complete(self):
         self.assertEqual(len(FIELD_BITS), 14)
