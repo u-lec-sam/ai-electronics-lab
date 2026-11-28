@@ -27,10 +27,15 @@ jobs:
         run: python -m unittest discover -s evals -p 'test_*.py' -v
       - name: Check C scaffold syntax
         run: gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only projects/001-stm32g0b1-sensor-io/firmware/src/main.c
-      - name: Validate AEL-002 parameter schema JSON
-        run: python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_payload_v1.json > /dev/null
+      - name: Validate AEL-002 parameter schemas and provenance template
+        run: |
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_payload_v1.json > /dev/null
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_provenance_v1.schema.json > /dev/null
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_provenance_v1.template.json > /dev/null
       - name: Build and run AEL-002 parameter-store host tests
         run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/tests/test_parameter_store.c -o /tmp/ael_parameter_store_test && /tmp/ael_parameter_store_test
+      - name: Build and run AEL-002 payload codec host tests
+        run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
 
   kicad:
     runs-on: ubuntu-latest
