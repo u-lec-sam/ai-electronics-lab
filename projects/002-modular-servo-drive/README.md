@@ -253,6 +253,6 @@ A platform-independent C parameter snapshot store is now present under firmware/
 - tests/test_parameter_store.c
 - schema/parameter_payload_v1.json
 
-The storage envelope uses two independently erasable slots, little-endian metadata, payload/header CRC-32C, readback verification, and an 8-byte commit marker written last. The active last-known-good slot is preserved while the inactive slot is erased/programmed. Application-specific semantic validation is supplied through a callback.
+The storage envelope uses two independently erasable slots, little-endian metadata, payload/header CRC-32C, readback verification, and an 8-byte commit marker written last. The active last-known-good slot is preserved while the inactive slot is erased/programmed. A mandatory application validator fails closed when absent; fallback to an older valid slot returns an explicit rollback warning.
 
 This is a host-portable storage algorithm, **not an MCU flash adapter or target firmware build**. Native flash program granularity, ECC, erase sectors, read-while-write behavior, watchdog timing, endurance/retention, linker reservations and errata are unresolved until the exact MCU is selected. The payload codec and full schema validator remain the next implementation task. No flash was physically programmed; **NO STACK / NO POWER** remains in force.
