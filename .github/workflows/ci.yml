@@ -55,8 +55,12 @@ jobs:
           files=(projects/**/*.kicad_sch)
           for f in "${files[@]}"; do
             rc=0
-            kicad-cli sch erc --exit-code-violations "$f" || rc=$?
-            cat "$(basename "${f%.kicad_sch}")-erc.rpt"
+            dir="$(dirname "$f")"
+            file="$(basename "$f")"
+            pushd "$dir" >/dev/null
+            kicad-cli sch erc --exit-code-violations "$file" || rc=$?
+            cat "$(basename "${file%.kicad_sch}")-erc.rpt"
+            popd >/dev/null
             exit "$rc"
           done
       - name: DRC when boards exist
@@ -67,8 +71,12 @@ jobs:
           files=(projects/**/*.kicad_pcb)
           for f in "${files[@]}"; do
             rc=0
-            kicad-cli pcb drc --exit-code-violations "$f" || rc=$?
-            cat "$(basename "${f%.kicad_pcb}")-drc.rpt"
+            dir="$(dirname "$f")"
+            file="$(basename "$f")"
+            pushd "$dir" >/dev/null
+            kicad-cli pcb drc --exit-code-violations "$file" || rc=$?
+            cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
+            popd >/dev/null
             exit "$rc"
           done
 
