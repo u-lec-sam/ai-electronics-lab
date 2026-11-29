@@ -24,9 +24,21 @@
 
 ## 활성 다음 작업
 
-### Chapter 15 — 전류 센싱·아날로그 프런트엔드 한국어 우선 심층 교정
+### Chapter 10 — MCU 실시간 타이밍·스케줄링 한국어 우선 심층 교정
 
-**선정 이유:** Chapter 12 통신·진단 장의 1차 기술 교정과 회귀 계약을 추가했으므로, 다음 의존성인 Chapter 15 전류 측정 경로를 검토한다. Chapter 15의 션트·증폭기·필터·ADC 샘플링·PWM 동기화는 Chapter 08/10/14/16의 제어 및 전력단 타이밍과 직접 연결된다. 수치·부품은 출처와 조건을 확인하고 AEL-002 실제 값은 근거가 없으면 TBD로 유지한다.
+**선정 이유:** Chapter 15의 전류 측정 체인과 PWM/ADC aperture·FOC deadline 연결을 1차 교정했으므로, 이를 실행하는 MCU 타이밍 경로인 Chapter 10을 다음으로 심층 검토한다. ePWM time-base, timer/ADC trigger, SOC arbitration, interrupt latency, DMA ownership, ISR nesting, WCET/jitter, shadow-load deadline과 fault trip timing을 Chapter 15/16의 샘플-작동 예산과 일치시킨다. 타깃 MCU·클록·주기·실측 latency는 확정 근거가 없으면 TBD로 유지한다.
+
+
+**최신 진행 기록(2026-11-29, Chapter 15):**
+- 시작 시 branch HEAD c1867563aae882d765ba6228db0ae1a478b83c33, PR #3(open/draft/unmerged), 정확한 HEAD의 Push CI #608과 PR CI #609 성공을 재확인했다.
+- README 포털, 언어 정책·감사표·운영 큐·프로젝트 상태, Chapters 00–19, 출처 기록부, 품질 체크리스트, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다.
+- Chapter 15의 저측 1/2/3션트, 상 직렬 3션트, DC 링크 션트, 절연형 션트·홀 센서, 전류 관측 창, 부담 전압·손실·TCR·켈빈 배선, CMRR/CMTI·이득·오프셋·대역폭·회복, anti-alias RC, ADC S+H 정착·킥백, PWM aperture·timestamp, 보정·불확도, comparator fast OCP와 CS-01~CS-16을 한국어 우선으로 1차 교정했다.
+- INA240 SBOS662C Rev. C의 −4 V~80 V 공통 모드, DC/AC CMRR, 20/50/100/200 V/V gain, offset·drift, 400 kHz −3 dB bandwidth, A1/A4 output settling metric을 데이터시트 조건과 함께 반영했다. BOOSTXL EVM guide의 약 2 µs transient 설명과 데이터시트의 9.6/9.8 µs 0.5% settling metric은 서로 다른 시험 정의이므로 평균하거나 대체하지 않도록 명시했다.
+- TI SPRACT6A와 Understanding and Using SAR ADC SPICE Micromodel (SBAA531)의 역할을 정확한 MCU 입력 모델·TRM 대체 근거가 아닌 설계·시뮬레이션 지침으로 한정했다. F28003x silicon errata Rev. E는 silicon revision 0 적용표와 advisory 조건을 확인하도록 유지했다.
+- evals/test_repository_contract.py에 Chapter 15 한국어 계약 회귀 테스트를 추가했다. 기존 테스트는 삭제하거나 약화하지 않았다. LANGUAGE_AUDIT, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST를 갱신했다.
+- AEL-002 실제 션트·증폭기·ADC·PWM·전류 제한·OCP 임계값·보정 상수·보드 리비전은 TBD / NOT MEASURED다. SPICE·bench·CMTI·EMI·thermal·OCP 물리 시험은 수행하지 않았다. NO STACK / NO POWER 유지.
+- Chapter 15는 부분(1차 기술 교정)이며 독립 검토, 정확한 타깃 적용성, 잔여 혼합 용어·도식 검토가 남아 있다.
+- 다음 순서: Chapter 10 → BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md → SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md.
 
 **최신 진행 기록(2026-11-29, Chapter 12):**
 - 시작 시 branch HEAD `071a2eba1cbcb334273edaf1ad6d43ecea4751bc`, PR #3(open/draft/unmerged), 정확한 HEAD의 Push CI #562와 PR CI #563 성공을 재확인했다.
