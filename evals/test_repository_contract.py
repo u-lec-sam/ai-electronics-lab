@@ -509,5 +509,22 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("R79", chapter)
 
 
+
+    def test_ael002_industrial_ac_input_contract(self):
+        project = (
+            ROOT / "projects/002-modular-servo-drive/README.md"
+        ).read_text(encoding="utf-8")
+        state = (ROOT / "memory/PROJECT_STATE.md").read_text(encoding="utf-8")
+        for invariant in (
+            "3상 380 VAC", "단상 220 VAC", "AEL2-IN-3P380",
+            "AEL2-IN-1P220", "24–48 VDC", "저전압 제어",
+            "단일 SKU", "프리차지", "회생", "NO STACK / NO POWER",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, project)
+        self.assertIn("3상 380 VAC", state)
+        self.assertIn("단상 220 VAC", state)
+        self.assertIn("BOOSTXL", state)
+
 if __name__ == "__main__":
     unittest.main()
