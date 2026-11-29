@@ -24,9 +24,19 @@
 
 ## 활성 다음 작업
 
-### Chapter 14 — 전력 반도체·게이트 드라이버 한국어 우선 심층 교정
+### Chapter 12 — 임베디드 통신·진단 서비스 한국어 우선 심층 교정
 
 **선정 이유:** 이번 차례에 저장소 첫 화면을 통합 포털로 개편하고, Chapter 19, AEL-001/AEL-002 README, 아키텍처, 공학 규칙, 반복 개선 프로토콜, 연구 노트, 기억 안내 및 평가 안내를 한국어 중심으로 전환했다. 00~18장은 대부분 한국어 제목과 도입부를 갖지만, 파일별 확인 결과 특히 10~16장에는 영문 설명 비중이 높다. 제목만 한국어인 상태를 전체 한국어화 완료로 간주하지 않는다.
+
+**최신 진행 기록(2026-11-29, Chapter 14):**
+- 시작 시 PR #3 HEAD `db1d053e131ff50b80df00654a4615c6098187ff`, PR(open/draft/unmerged), Push CI #536과 PR CI #537의 정확한 SHA 성공을 재확인했다.
+- README 포털, 언어 정책·감사표·운영 큐·프로젝트 상태, Chapters 00–19, 출처 기록부, 품질 체크리스트, AEL-001/AEL-002 README와 공통 운영 문서를 재검토했다. AEL-001의 실제 경로는 `projects/001-stm32g0b1-sensor-io/README.md`, 반복 개선 프로토콜은 `docs/RECURSIVE_IMPROVEMENT.md`임을 확인했다.
+- Chapter 14의 Si MOSFET/e-mode GaN/IGBT 특성, gate charge·Miller plateau, Cgd의 전압 의존성, gate/power loop, Kelvin 경로, deadtime worst-case budget, bootstrap charge, UVLO/OCP/DESAT/Miller clamp/soft-off, 도통·스위칭·게이트 구동 손실, fault energy를 한국어 우선으로 교정했다.
+- MOSFET RMS와 IGBT 평균 전류의 도통 구간 정의, Miller turn-on 근사와 turn-off sink의 구분, deadtime 지연 중복 방지, bootstrap 추가 전하, 손실 예제의 포함/제외 항목, 음전압 게이트 구동 시 전원 레일 에너지 계산을 명확히 했다.
+- AEL-002 요구사항 표와 GD-01~GD-15 검증 행렬, 연습문제·출처 적용 한계를 교정했다. TI SLUA618A와 Infineon 게이트 드라이버 기능/파라미터 안내를 출처 교차검토에 추가했다. 수식·단위·예제값·시험 ID·공식 제목/링크는 보존했다.
+- Chapter 14는 **부분(1차 기술 교정)**이다. 특정 스위치/드라이버 BOM, VGS/VGE, Qg, Rg, deadtime, 보호 임계값, 열 경로와 실측값은 TBD / NOT MEASURED로 유지한다. 물리 DPT·게이트 파형·고장 주입은 승인하지 않았다.
+- `evals/test_repository_contract.py`에 Chapter 14 한국어 계약 회귀 테스트를 추가했고 기존 테스트는 삭제·약화하지 않았다. `LESSON_REVIEW_CHECKLIST.md`, `SOURCE_REVIEW_REGISTER.md`, `LANGUAGE_AUDIT.md`를 갱신했다. 새 HEAD의 CI와 README 링크 검증은 다음 단계에서 확인한다.
+- **다음 순서:** Chapter 12 → Chapter 15 → Chapter 10 → BOOSTXL 인터페이스·시험 계획 → SENS007 Enable·전원 점퍼 감사.
 
 **최신 진행 기록(2026-11-29, Chapter 11):**
 - 작업 시작 시 PR #3 HEAD `4c29ae71de702c4cdd212ee15f7e320cd30caffc`, PR(open/draft/unmerged), Push CI #502와 PR CI #503을 재확인했다. 두 CI 모두 정확히 동일한 SHA에서 성공했다.
