@@ -102,9 +102,9 @@
 
 GitHub의 **Actions** 탭에서 Push/PR 워크플로 결과를 확인할 수 있습니다. 각 CI 결과는 실행된 정확한 커밋 SHA에 대해서만 유효합니다. 새 커밋이 만들어지면 이전 SHA의 성공 결과를 새 버전의 성공으로 간주하지 않습니다.
 
-- [최근 워크플로 실행](../../actions)
-- [열린 Pull Request](../../pulls)
-- [저장소 이슈](../../issues)
+- [최근 워크플로 실행](https://github.com/u-lec-sam/ai-electronics-lab/actions)
+- [열린 Pull Request](https://github.com/u-lec-sam/ai-electronics-lab/pulls)
+- [저장소 이슈](https://github.com/u-lec-sam/ai-electronics-lab/issues)
 
 CI 통과는 실행된 자동 검사만 통과했다는 뜻입니다. KiCad 네이티브 회로도·PCB가 없거나 도구 실행이 건너뛰어진 경우 ERC/DRC 통과를 주장하지 않습니다.
 
