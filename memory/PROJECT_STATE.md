@@ -805,3 +805,16 @@
 - Added custom 100-pin symbol, 100-pad provisional footprint, native .kicad_sch/.kicad_pcb and CLI report artifact retention. TI PZ outline drawing confirms package geometry/pitch but is not a manufacturer-recommended PCB land pattern; pad dimensions remain provisional.
 - Still outstanding: power and all VDDIO/VDDA/VDD decoupling; VREGENZ, XRSn, boot, JTAG/cJTAG circuits; PWM/ADC/eQEP/MCAN connector circuits; approved interface contracts; component placement beyond U1; nets and routing; C2000Ware/SysConfig/errata and electrical pin-type review.
 - No physical assembly, energization, motor operation, HIL, thermal/EMC/isolation testing or certification. **NO STACK / NO POWER**.
+
+
+## 2026-11-30 — F280039C electrical/mux audit checkpoint
+
+- Added 100-row per-pin electrical type audit: projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv.
+- Added source-backed power/reset/boot/JTAG/cJTAG design basis and explicit PWM/ADC/eQEP/MCAN connector contracts.
+- Corrected peripheral allocation: eQEP1 A/B/INDEX = GPIO6/7/9, PZ97/84/90, mux5; MCAN TX/RX = GPIO60/61, PZ44/91, mux3. GPIO50/51 PZ9/10 are alternate MCAN mux5 but conflict with eQEP1 A/B mux1. Earlier GPIO20/21/23 eQEP candidate is withdrawn.
+- SPRSP61C Rev C reviewed for supply/reset/debug and pin-mux; cJTAG is supported using TMS/TCK. SPRZ496E Rev E (2026-08) silicon revision 0 advisories reviewed: BOR/XRSn, CMPSS/AGPIO/ADC, ePWM trip/blanking, eQEP index/direction, MCAN Tx order, ADC.
+- C2000Ware/SysConfig still needs generated pin-map output and a firmware target build; actual silicon REVID must be checked.
+- **Native schematic and PCB remain unchanged in scope:** schematic is U1-only with passive placeholder pin types; PCB is U1-only/no nets/no copper. The proposed power/reset/boot/debug and I/O circuits are documented, not wired. No routing or component placement beyond U1.
+- Footprint remains provisional; official PZ outline drawing is not a recommended land pattern.
+- **Exact current branch HEAD:** a26b4c7ef0f70858a9780dd7c91c3a7cf429e94e. Push CI pending; PR CI has not yet been observed for this SHA. Prior test failure at SHA f19d163 was a test-path/old-mux-doc assertion and is addressed in this HEAD; confirm exact-HEAD CI before declaring success.
+- PR #3 remains Open/Draft/Unmerged. **NO STACK / NO POWER**. No physical testing claimed.
