@@ -1147,6 +1147,8 @@ TI TMS320F28003x Real-Time MCUs Silicon Errata SPRZ496E Rev. E (2026-08)의 advi
 | ADC | INTxCONT 미설정 시 ADC interrupt 중단 가능성 | interrupt continuation mode와 실제 ISR/acknowledge 흐름 |
 | ADC | fractional ADCCLK divider에서 성능 저하 | 정확한 divider 선택과 ADC 성능 조건 |
 | ADC/DMA | ADC late interrupt mode, ADCCLK PRESCALE > 2, ADCINT-triggered DMA, DMA idle 및 ADCRESULT 즉시 첫 읽기 조건이 모두 맞으면 DMA가 오래된 결과를 읽을 수 있음 | 해당 조건 조합·tINT(LATE) 대 tLAT·DMA 첫 transaction 지연을 정확한 errata로 검증 |
+| C28 | Fast Integer Division(FID)·DIVF64 계산 결과 오류 advisory | 해당 명령·라이브러리 사용 여부, compiler/CGT version과 제조사 workaround 확인 |
+| eQEP | PCRM=0에서 index pulse 활성 중 방향이 바뀌면 position counter가 최대 ±4 count 잘못 reset될 수 있음 | index·방향 전이 동시 조건, position reset policy와 error flag 검토 |
 | PIE/CPU | back-to-back PIEACK write와 CPU interrupt mask clear 이후 spurious nested interrupt | 중첩 인터럽트와 acknowledge/critical-section 순서 |
 | ePWM | blanking window 끝에 trip이 활성 상태로 남으면 ePWM glitch 가능 | trip polarity·blanking window·active fault 시 출력 상태 |
 | ePWM | blanking window 시작 후 첫 3 cycle 동안 trip event가 필터링되지 않음 | 필터 초기 구간을 정상 동작으로 오인하지 않음 |
