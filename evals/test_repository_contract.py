@@ -237,6 +237,70 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertNotIn("undefined\\n", chapter)
         self.assertNotIn("현재 확정된 실측 사실", chapter)
 
+    def test_chapter15_korean_first_current_sensing_contract(self):
+        chapter = (
+            ROOT / "docs/academy/15-current-sensing-and-analog-front-end.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "## 2. 전류 측정 위치와 션트 구성",
+            "### 2.1 저측 션트(low-side shunt)",
+            "### 2.2 상 직렬 션트(inline phase shunt)",
+            "### 2.3 DC 링크 션트(DC-link shunt)",
+            "### 2.4 절연형 전류 측정(isolated current sensing)",
+            "### 3.1 저항값과 부담 전압의 선택",
+            "### 3.3 켈빈 감지와 전류·전압 단자 분리",
+            "## 5. 증폭 이득·오프셋·ADC 입력 범위와 포화",
+            "## 6. 에일리어싱 방지 필터와 잡음",
+            "## 7. ADC 획득 구간 정착과 킥백",
+            "## 8. PWM 동기 표본화와 Chapter 10 실시간 타이밍",
+            "## 9. 영점·이득 보정, 상간 정합과 불확도",
+            "## 10. 비교기 고속 과전류 보호와 진단 계층",
+            "## 13. 고장 주입과 검증 서식",
+            "## 14. AEL-002 적용 범위와 미확인 사항",
+            "CS-01", "CS-16", "NO STACK / NO POWER",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        for invariant in (
+            "V_{sh,pk}=I_{pk}R_{sh}",
+            "P_{sh,avg}=I_{rms}^{2}R_{sh}",
+            "R(T)=R_0[1+\\alpha(T-T_0)]",
+            "V_L=L_{par}\\frac{di}{dt}",
+            "V_{burden}=I R_{sh}",
+            "V_{IN+}-V_{IN-}=I R_{sh}",
+            "V_{CM,error}",
+            "V_{out}=V_{ref}+G(I R_{sh}+V_{os,in})+V_{os,out}",
+            "I=\\frac{V_{out}-V_{zero}}{G R_{sh}}",
+            "f_c=\\frac{1}{2\\pi RC}",
+            "e_n=\\sqrt{4kTR}",
+            "t_{acq}\\geq (N+1)\\ln 2\\,\\tau",
+            "t_{active}\\ge t_{blank}+t_{recovery}+t_{acq}+t_{guard}",
+            "u_c=\\sqrt{u_1^2+u_2^2+\\cdots+u_n^2}",
+            "I_{trip}=V_{th}/R_{sh}",
+            "SLUUBP1A",
+            "SLURAY0A",
+            "INA240",
+            "5 mΩ",
+            "20 V/V",
+            "1.65 V",
+            "12 A",
+            "1 A hysteresis",
+            "2 µs",
+            "SPRACT6A",
+            "SPRZ496E Rev. E",
+            "Understanding and Using SAR ADC SPICE Micromodel",
+            "TBD / NOT MEASURED",
+            "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+            "https://www.ti.com/lit/an/spract6a/spract6a.pdf",
+            "https://www.ti.com/lit/er/sprz496e/sprz496e.pdf",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertIn("해당 EVM의 문서값이며 AEL-002", chapter)
+        self.assertIn("실제 trip time, CMTI, EMI", chapter)
+        self.assertNotIn("실제 AEL-002", chapter.split("### 다음 장과의 연계")[0].split("## 14. AEL-002 적용 범위와 미확인 사항")[1].split("## 15.")[0] if "## 15." in chapter else "")
+        self.assertIn("모든 수치는 교육용 예시", chapter)
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
