@@ -373,6 +373,61 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("빌드 가능한 펌웨어가 아니다", chapter)
         self.assertIn("실제 AEL-002의 MCU", chapter)
 
+    def test_boostxl_sens007_documentary_interface_contract(self):
+        boostxl = (
+            ROOT / "projects/002-modular-servo-drive/"
+            "BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md"
+        ).read_text(encoding="utf-8")
+        sens007 = (
+            ROOT / "projects/002-modular-servo-drive/"
+            "SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "SPRUJ26A Rev. A",
+            "5.02 release notes",
+            "6.00.00.00",
+            "does not list F280039C",
+            "GPIO23",
+            "nEn_uC",
+            "nEnable",
+            "3.5 A",
+            "7 A RMS",
+            "12-A",
+            "1-A hysteresis",
+            "NO POWER / NO STACK",
+            "J5",
+            "J6",
+            "JP1",
+            "JP2A/JP2B",
+            "NO STACK / NO POWER",
+        ):
+            with self.subTest(boostxl=required):
+                self.assertIn(required, boostxl)
+        for required in (
+            "SENS007 Rev A",
+            "SPRR444A Rev A",
+            "GPIO23",
+            "GPIO22",
+            "nEn_uC",
+            "nEnable",
+            "SN74LVC1G332 three-input positive-OR gate",
+            "SN74LVC1G32 two-input positive-OR gate",
+            "SN74AVC8T245",
+            "TMP302-Q1 datasheet SLOS889C",
+            "R79",
+            "JP1",
+            "JP2A/JP2B",
+            "J101",
+            "NO POWER / NO STACK",
+            "NO STACK / NO POWER",
+        ):
+            with self.subTest(sens007=required):
+                self.assertIn(required, sens007)
+        self.assertNotIn("four-input OR gate", sens007)
+        self.assertNotIn("SBOS488E", sens007)
+        self.assertIn("actual sample revision", boostxl.lower())
+        self.assertIn("no physical sample inspected", sens007.lower())
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
