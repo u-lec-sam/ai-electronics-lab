@@ -311,14 +311,14 @@ malloc/free는 단편화(fragmentation), 실패, 실행시간 변동, ownership 
 일반적인 리셋(reset)·시작(startup) 흐름:
 
 ~~~text
-Reset vector
- → low-level CPU/core init
- → stack pointer / vector table
- → .data 초기값을 nonvolatile image에서 RAM으로 복사
- → .bss를 0으로 초기화
- → clock/runtime init (순서는 toolchain/SDK에 따라 다름)
- → C runtime constructors (사용 시)
- → main()
+리셋 벡터(Reset vector)
+ → CPU/코어 저수준 초기화
+ → 스택 포인터 / 인터럽트 벡터 테이블
+ → .data 초기값을 비휘발성 이미지에서 RAM으로 복사
+ → .bss 영역을 0으로 초기화
+ → 클록/런타임 초기화 (순서는 도구체인/SDK에 따라 다름)
+ → C 런타임 생성자 (사용하는 경우)
+ → main() 진입
 ~~~
 
 실제 순서는 시작 어셈블리 코드, boot ROM, C 런타임, SDK, 컴파일러 ABI에 따라 다르다. 일부 MCU는 C 런타임 이전에 clock init이 필요하거나 RAM function copy, CLA program/data copy, flash wait-state 설정, ECC/parity 초기화, cache/MPU 설정을 요구한다. 공식 startup code를 확인하지 않고 순서를 재구성하지 않는다.
@@ -395,8 +395,8 @@ C11의 <stdatomic.h>는 원자 객체(atomic object)와 메모리 순서(memory 
 
 typedef struct {
     uint16_t data[RB_SIZE];
-    atomic_uint head; /* producer owns writes */
-    atomic_uint tail; /* consumer owns writes */
+    atomic_uint head; /* 생산자만 기록 */
+    atomic_uint tail; /* 소비자만 기록 */
 } sample_ring_t;
 
 bool ring_push_isr(sample_ring_t *r, uint16_t value)
@@ -405,7 +405,7 @@ bool ring_push_isr(sample_ring_t *r, uint16_t value)
     unsigned next = (head + 1U) & RB_MASK;
     unsigned tail = atomic_load_explicit(&r->tail, memory_order_acquire);
 
-    if (next == tail) return false; /* full: caller records overrun */
+    if (next == tail) return false; /* 가득 참: 호출자가 초과 기록 */
     r->data[head] = value;
     atomic_store_explicit(&r->head, next, memory_order_release);
     return true;
@@ -416,7 +416,7 @@ bool ring_pop_task(sample_ring_t *r, uint16_t *value)
     unsigned tail = atomic_load_explicit(&r->tail, memory_order_relaxed);
     unsigned head = atomic_load_explicit(&r->head, memory_order_acquire);
 
-    if (tail == head) return false; /* empty */
+    if (tail == head) return false; /* 비어 있음 */
     *value = r->data[tail];
     atomic_store_explicit(&r->tail, (tail + 1U) & RB_MASK,
                           memory_order_release);
@@ -432,20 +432,20 @@ RB_SIZE는 2의 거듭제곱이고 생산자(producer)/소비자(consumer)는 �
 
 ~~~text
 응용 계층 / 제품 정책
-  ├─ command, operating mode, parameter management
-  ├─ state machine, diagnostics, fault policy
+  ├─ 명령, 운전 모드, 파라미터 관리
+  ├─ 상태기계, 진단, 고장 정책
   ↓
 제어 알고리즘
-  ├─ FOC, PI, transforms, estimator, limiters
+  ├─ FOC, PI, 좌표 변환, 추정기, 제한기
   ↓
 미들웨어 / 공통 서비스
-  ├─ protocol, logging, timebase, NVM parameter store
+  ├─ 프로토콜, 로깅, 시간 기준, NVM 파라미터 저장소
   ↓
 장치 드라이버
-  ├─ ADC, PWM, QEP, eCAP, DMA, GPIO, CAN
+  ├─ ADC, PWM, QEP, eCAP, DMA, GPIO, CAN 주변장치 드라이버
   ↓
 하드웨어 추상화 계층(HAL) / 플랫폼별 연결
-  ├─ pin/peripheral mapping, critical section, clock, reset
+  ├─ 핀/주변장치 연결, 임계 구역, 클록, 리셋
   ↓
 MCU 레지스터 / 실리콘 / 보드 배선
 ~~~
@@ -489,8 +489,8 @@ typedef struct {
 typedef struct {
     uint32_t sequence;
     uint32_t measurement_ticks;
-    int32_t electrical_angle_scaled; /* unit/scale must be defined by project */
-    int32_t electrical_speed_scaled; /* rad/s or defined fixed scale */
+    int32_t electrical_angle_scaled; /* 단위/스케일은 프로젝트에서 정의해야 함 */
+    int32_t electrical_speed_scaled; /* rad/s 또는 정의된 고정 스케일 */
     uint32_t validity_flags;
 } rotor_feedback_t;
 ~~~
@@ -515,23 +515,23 @@ FOC task는:
 상태기계는 허용된 상태와 전이를 명시한다.
 
 ~~~text
-RESET
+RESET (리셋)
   ↓
-BOOT_SAFE (PWM inhibit requested; outputs default-safe)
+BOOT_SAFE (PWM 차단 요청; 출력은 기본 안전 상태)
   ↓
-SELF_TEST (clock, memory, ADC/DMA, sensor, parameter checks)
+SELF_TEST (클록·메모리·ADC/DMA·센서·파라미터 검사)
   ↓
-CALIBRATION (only permitted calibration actions)
+CALIBRATION (허용된 보정 동작만 수행)
   ↓
-READY (PWM remains inhibited)
-  ↓ explicit arm + all interlocks healthy
-RUN
-  ├─ command stop → STOPPING → READY
-  └─ any latched fault → FAULT_LATCHED
-FAULT_LATCHED
-  ↓ diagnose + cause absent + explicit acknowledge
-RECOVERY_CHECK
-  ↓ supervised re-arm
+READY (PWM 차단 유지)
+  ↓ 명시적 활성화 요청 + 모든 인터록 정상
+RUN (운전)
+  ├─ 정지 명령 → STOPPING → READY
+  └─ 래치된 고장 발생 → FAULT_LATCHED (고장 래치)
+FAULT_LATCHED (고장 래치)
+  ↓ 진단 + 고장 원인 해소 확인 + 명시적 확인
+RECOVERY_CHECK (복구 검사)
+  ↓ 감독된 재활성화
 READY
 ~~~
 
@@ -551,7 +551,7 @@ Set-dominant latch 개념: 같은 cycle에 fault set과 clear가 함께 들어�
 typedef uint32_t fault_mask_t;
 
 enum {
-    FAULT_ADC_OVERRUN = 1U << 0,
+    FAULT_ADC_OVERRUN (운전) = 1U << 0,
     FAULT_SENSOR_STALE = 1U << 1,
     FAULT_DMA_OWNERSHIP = 1U << 2,
     FAULT_CONTROL_DEADLINE = 1U << 3,
@@ -563,7 +563,7 @@ fault_mask_t fault_latch_update(fault_mask_t current,
                                 fault_mask_t clear_request,
                                 bool clear_permitted)
 {
-    fault_mask_t next = current | new_faults; /* set wins */
+    fault_mask_t next = current | new_faults; /* 고장 설정이 해제보다 우선 */
     if (clear_permitted && new_faults == 0U) {
         next &= ~clear_request;
     }
@@ -594,15 +594,15 @@ fault_mask_t fault_latch_update(fault_mask_t current,
 모터 극쌍수, Rs/Ld/Lq, flux linkage, current limit, encoder direction/offset, ADC gain/offset, PI gains, speed limit, thermal threshold는 잘못된 값이 제어 안정성·전력 한계에 영향을 준다. 수신 즉시 적용하지 않는다.
 
 ~~~text
-Raw bytes
- → length/version/schema check
- → endian decode
- → CRC check
- → range + cross-field validation
- → staging copy
- → safe state + explicit apply
- → active parameter snapshot
- → record version/build/source
+원시 바이트
+ → 길이/버전/스키마 검사
+ → 엔디안 디코딩
+ → CRC 검사
+ → 범위 및 필드 간 일관성 검증
+ → 임시 적용본 생성
+ → 안전 상태에서 명시적으로 적용
+ → 활성 파라미터 스냅샷
+ → 버전/빌드/출처 기록
 ~~~
 
 ### 10.2 CRC가 보장하는 것과 보장하지 않는 것
@@ -614,10 +614,10 @@ CRC는 저장/전송 중 우발적인 bit corruption을 검출하는 데 쓰인�
 C struct를 그대로 flash/통신에 쓰면 padding, alignment, endian, 컴파일러 ABI 변경에 취약하다. 명시적인 byte serialization을 쓴다.
 
 ~~~text
-magic | schema_version | payload_length | sequence
-payload fields (defined byte order and units)
-CRC field (defined polynomial/coverage)
-commit marker (programmed last, if storage supports it)
+magic | schema_version | payload_length | sequence (매직 값 | 스키마 버전 | 페이로드 길이 | 순번)
+payload fields (정의된 바이트 순서와 단위의 페이로드 필드)
+CRC field (정의된 다항식과 적용 범위)
+commit marker (저장 기술이 지원하면 마지막에 기록)
 ~~~
 
 Validation 순서:
@@ -896,40 +896,40 @@ F280039C가 이전 프로젝트 맥락에서 후보로 언급되었더라도, �
 | 동시성 | 원자 연산/임계 구역/없음 |
 | 최악 실행 시간 | 요구 예산 및 측정 결과 |
 | 고장 시 동작 | 반환 코드·상태 전이 |
-| Test seam | 가짜 구현(fake)/시험 고정 데이터(fixture) |
+| 시험 경계 | 가짜 구현/시험 고정 데이터 |
 | 증거 | 시험 ID·컴파일러·SHA |
 
 ### 17.3 파라미터 검증
 
-| Test ID | Fault injection | Expected behavior |
+| 시험 ID | 주입 고장 | 기대 동작 |
 |---|---|---|
-| PAR-01 | wrong magic | reject, keep safe defaults |
-| PAR-02 | unsupported version | reject or explicit migration |
-| PAR-03 | length under/overrun | reject before decode |
-| PAR-04 | CRC mismatch | reject, preserve previous valid slot |
-| PAR-05 | field out of range | reject |
-| PAR-06 | cross-field contradiction | reject |
-| PAR-07 | interrupted NVM write | boot selects last valid committed slot |
-| PAR-08 | duplicate/old sequence | reject per policy |
-| PAR-09 | hardware/build incompatibility | reject application |
-| PAR-10 | missing calibration | remain non-armed |
+| PAR-01 | 매직 값 불일치 | 거부하고 안전 기본값 유지 |
+| PAR-02 | 미지원 버전 | 거부하거나 명시적 마이그레이션 수행 |
+| PAR-03 | 길이 부족/초과 | 디코딩 전에 거부 |
+| PAR-04 | CRC 불일치 | 거부하고 이전 유효 슬롯 보존 |
+| PAR-05 | 필드 범위 초과 | 거부 |
+| PAR-06 | 필드 간 모순 | 거부 |
+| PAR-07 | NVM 기록 중단 | 부팅 시 마지막으로 커밋된 유효 슬롯 선택 |
+| PAR-08 | 중복/오래된 순번 | 정책에 따라 거부 |
+| PAR-09 | 하드웨어/빌드 비호환 | 적용 거부 |
+| PAR-10 | 보정 정보 누락 | 비활성 상태 유지 |
 
 ### 17.4 펌웨어 구조 검증
 
-| Test ID | Scenario | Expected |
+| 시험 ID | 시나리오 | 기대 결과 |
 |---|---|---|
-| FW-01 | host FOC test without MCU headers | build/test succeeds |
-| FW-02 | ADC sample invalid | FOC output invalid, policy fault |
-| FW-03 | DMA buffer still owned by DMA | CPU does not consume |
-| FW-04 | stale rotor 시각 정보(timestamp) | no unqualified Park angle |
-| FW-05 | fixed-point overflow boundary | deterministic reject/saturate |
-| FW-06 | concurrent fault set and clear | set wins |
-| FW-07 | illegal state transition | rejected and logged |
-| FW-08 | invalid startup parameter | outputs remain inhibited |
-| FW-09 | ring buffer full | explicit overrun, no silent overwrite |
-| FW-10 | watchdog supervisor unhealthy | watchdog is not refreshed |
-| FW-11 | build with optimization/LTO | tests and target timing re-run |
-| FW-12 | compiler/SDK version change | ABI/map/startup regression review |
+| FW-01 | MCU 헤더 없이 호스트 FOC 시험 | 빌드/시험 성공 |
+| FW-02 | ADC 샘플 무효 | FOC 출력 무효 처리 및 정책 고장 발생 |
+| FW-03 | DMA가 버퍼 소유 중 | CPU가 버퍼를 소비하지 않음 |
+| FW-04 | 회전자 시각 정보가 오래됨 | 검증되지 않은 Park 각도 사용 금지 |
+| FW-05 | 고정소수점 오버플로 경계 | 결정론적 거부 또는 포화 |
+| FW-06 | 고장 설정과 해제 동시 발생 | 설정 우선 |
+| FW-07 | 불법 상태 전이 | 거부하고 기록 |
+| FW-08 | 시작 파라미터 무효 | 출력 차단 유지 |
+| FW-09 | 링 버퍼 가득 참 | 초과를 명시하고 묵시적 덮어쓰기 금지 |
+| FW-10 | 워치독 감독기 비정상 | 워치독 갱신 금지 |
+| FW-11 | 최적화/LTO 빌드 | 시험과 타깃 타이밍 재검증 |
+| FW-12 | 컴파일러/SDK 버전 변경 | ABI/메모리 맵/시작 코드 회귀 검토 |
 
 ### 17.5 증거 기록
 
