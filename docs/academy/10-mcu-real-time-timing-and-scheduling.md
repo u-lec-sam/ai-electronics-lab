@@ -1145,7 +1145,7 @@ TI TMS320F28003x Real-Time MCUs Silicon Errata SPRZ496E Rev. E (2026-08)의 advi
 | 모듈 | 공식 advisory 예시 | 실시간 설계에서 확인할 점 |
 |---|---|---|
 | ADC | INTxCONT 미설정 시 ADC interrupt 중단 가능성 | interrupt continuation mode와 실제 ISR/acknowledge 흐름 |
-| ADC | fractional ADCCLK divider에서 성능 저하 | 정확한 divider 선택과 ADC 성능 조건 |
+| ADC | fractional ADCCLK divider 사용 시 성능 저하; errata workaround는 even PRESCALE 값으로 integer divider 사용 | PRESCALE encoding과 실제 ADCCLK 계산, exact ADC timing 조건 확인 |
 | ADC/DMA | ADC late interrupt mode, ADCCLK PRESCALE > 2, ADCINT-triggered DMA, DMA idle 및 ADCRESULT 즉시 첫 읽기 조건이 모두 맞으면 DMA가 오래된 결과를 읽을 수 있음 | 해당 조건 조합·tINT(LATE) 대 tLAT·DMA 첫 transaction 지연을 정확한 errata로 검증 |
 | C28 | Fast Integer Division(FID)·DIVF64 계산 결과 오류 advisory | 해당 명령·라이브러리 사용 여부, compiler/CGT version과 제조사 workaround 확인 |
 | eQEP | PCRM=0에서 index pulse 활성 중 방향이 바뀌면 position counter가 최대 ±4 count 잘못 reset될 수 있음 | index·방향 전이 동시 조건, position reset policy와 error flag 검토 |
@@ -1578,8 +1578,7 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 8. Texas Instruments, [F28003x DriverLib API Guide — ADC](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html) — SOC trigger, channel, sample window와 ADC API.
 9. Texas Instruments, [TMS320F28003x product documentation](https://www.ti.com/product/TMS320F280039C) — 정확한 device datasheet, TRM, silicon errata와 관련 문서의 최신 개정 확인 진입점.
 
-10. Texas Instruments, [C2000 ePWM Developer's Guide](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — ePWM time-base와 ADC trigger 구조 보충 자료.
-11. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
+10. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
 11. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
 
 ### 적용 범위와 주의사항
