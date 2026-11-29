@@ -14,3 +14,8 @@
 12. 실제 측정이 필요한 값은 만들어내지 않는다. DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED, MEASURED를 분리한다.
 13. CI에서 건너뛴 검사는 통과로 보고하지 않는다. 모든 결과는 정확한 커밋 SHA와 연결한다.
 14. 현재 AEL-002 NO STACK / NO POWER 제한을 준수한다.
+
+15. 제품 설계 요청은 교육 자료보다 요구사항 추적, 시스템 블록도, 계산서, 회로도, PCB, BOM 및 검증 증거를 우선 산출한다.
+16. 제조사 reference design/EVM 회로는 근거·벤치마크로만 사용한다. 해당 파일을 AEL 자체 회로도나 검증된 제품 회로로 오인하지 않는다.
+17. native KiCad schematic/PCB가 실제 존재하고 CLI 검사 결과가 정확한 SHA에 연결되기 전에는 ERC/DRC 완료를 주장하지 않는다.
+18. 입력 전압, 출력 전력, 모터/부하, 냉각, isolation category, EMC/safety requirements가 미정이면 전력 소자·퓨즈·DC-link·절연 부품 정격을 임의로 확정하지 않는다.
