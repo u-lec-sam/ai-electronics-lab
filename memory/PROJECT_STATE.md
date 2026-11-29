@@ -520,3 +520,14 @@
 - Updated `docs/LANGUAGE_AUDIT.md`: Chapter 11 is **partial (first technical revision)**, not complete. Updated `docs/ONE_BUTTON_OPERATOR_LOOP.md` to activate the next sequence: Chapter 14 → 12 → 15 → 10 → BOOSTXL interface/test plan → SENS007 enable/power-jumper audit.
 - README portal was re-read; its Chapter 11 and supporting-document links match the repository paths. Full link validation and exact-new-HEAD CI are still required after this batch.
 - PR #3 remains unmerged. **NO STACK / NO POWER** remains active. No local device access, board stacking, power application, physical flash programming, HIL, measurements or motor movement occurred.
+
+
+## 2026-11-29 — Chapter 11 review follow-up and portal validation
+
+- Chapter 11 received a second editorial pass focused on figure/flow labels, architecture layer labels, numeric type tables, parameter-validation table, firmware fault-injection matrix and Korean terminology consistency. The chapter remains **partial (first technical revision)**; remaining English-only lines are primarily C code, identifiers, equations, schema fields, test IDs and source titles, while independent engineering review and exact-target validation remain open.
+- The first candidate CI runs exposed a regression-test expectation mismatch: the new contract test expected a different Chapter 11 heading than the actual translated heading. The test assertion was corrected to the actual heading; no existing assertions or tests were removed or weakened. The initial failed runs are diagnostic history, not a passing validation claim.
+- Latest content before this state update: `b009e9b969a70dfb80a697e31be312a7d934897e`. The language audit was aligned to that content SHA in commit `d7140d050e2ad75d7b258ccb1f62aa7e6cdf8807`.
+- README portal validation against the recursive Git tree: 64 Markdown links, 47 unique internal targets, **0 missing** (directory links checked by descendant paths). All 20 Academy chapter files 00–19 were fetched and their headings/line structures reviewed. Chapter 11 has 971 lines; the revised sections cover C semantics, fixed-point, memory/concurrency, architecture, fault/parameter management, host tests and review templates.
+- Source register, lesson checklist, language audit, operator queue and AEL-001/AEL-002/common operating documents were re-read. BOOSTXL and SENS007 remain in English-first state and are queued after Chapters 14, 12, 15 and 10.
+- The latest documentation batch triggers fresh Push/PR CI. Do not reuse the earlier green Push #502 / PR #503 result from SHA `4c29ae71de702c4cdd212ee15f7e320cd30caffc` as validation of this later SHA. The final current-HEAD run results must be confirmed before claiming success.
+- PR #3 remains open/draft/unmerged. NO STACK / NO POWER remains active. No local device access, physical stack, power, physical measurements, target flash programming, HIL or motor motion occurred.
