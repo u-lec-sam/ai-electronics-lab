@@ -102,11 +102,11 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 | Phase current W | ADCINC0 | 20 | C0 | 3상 전류 ADC |
 | DC bus voltage | ADCINA1 | 22 | A1 | DC bus ADC |
 | Temperature | ADCINA2 | 17 | A2 | power-stage temperature ADC |
-| Encoder A | GPIO20 | 48 | eQEP1_A, mux 1 | differential receiver output |
-| Encoder B | GPIO21 | 49 | eQEP1_B, mux 1 | differential receiver output |
-| Encoder index Z | GPIO23 | 81 | eQEP1_INDEX, mux 1 | index input |
-| CAN FD TX | GPIO50 | 9 | MCAN_TX, mux 5 | transceiver TXD |
-| CAN FD RX | GPIO51 | 10 | MCAN_RX, mux 5 | transceiver RXD |
+| Encoder A | GPIO6 | 97 | eQEP1_A, mux 5 | differential receiver output |
+| Encoder B | GPIO7 | 84 | eQEP1_B, mux 5 | differential receiver output |
+| Encoder index Z | GPIO9 | 90 | eQEP1_INDEX, mux 5 | index input |
+| CAN FD TX | GPIO60 | 44 | MCAN_TX, mux 3 | transceiver TXD |
+| CAN FD RX | GPIO61 | 91 | MCAN_RX, mux 3 | transceiver RXD |
 | JTAG TCK | TCK | 60 | dedicated JTAG | debug |
 | JTAG TMS | TMS | 62 | dedicated JTAG | debug |
 | JTAG TDI | GPIO35/TDI | 63 | dedicated JTAG | debug |
@@ -130,10 +130,10 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 
 ### Pin conflict / implementation notes
 
-- ePWM1–3과 MCAN FD, eQEP1은 위 배치에서 서로 다른 GPIO를 사용하므로 초기 peripheral collision을 피한다.
-- GPIO20/21/23의 eQEP1 assignment와 GPIO50/51의 MCAN assignment는 datasheet mux table에 있는 기능 선택이다. SDK SysConfig generated pinmux 및 exact firmware project가 동일한지 별도 확인한다.
+- ePWM1–3, MCAN FD (GPIO60/61), eQEP1 (GPIO6/7/9)은 위 배치에서 서로 다른 GPIO를 사용하므로 초기 peripheral collision을 피한다.
+- eQEP1은 GPIO6/7/9, MCAN은 GPIO60/61로 배정한다. GPIO50/51은 MCAN alternate mux와 eQEP1 A/B가 중첩되므로 두 기능을 동시에 사용할 수 없다. SDK SysConfig generated pinmux 및 exact firmware project가 동일한지 별도 확인한다.
 - ADCINA0/ADCINB0/ADCINC0의 동시 sample timing, SOC trigger source, acquisition window, source impedance, analog RC, ADC calibration 및 PWM quiet window는 Chapter 10/15 계약과 연결해 별도 계산한다.
-- GPIO5 package pin 89, GPIO20 package pin 48, GPIO21 package pin 49 등은 package diagram과 pin attributes를 함께 확인한다. 숫자만 같은 다른 보드 헤더 핀과 혼동하지 않는다.
+- GPIO5 package pin 89, GPIO6 package pin 97, GPIO7 package pin 84 등은 package diagram과 pin attributes를 함께 확인한다. 숫자만 같은 다른 보드 헤더 핀과 혼동하지 않는다.
 - 위 pin map을 기준으로 custom KiCad symbol을 만들 때 100개 pin number와 pin name, power pin, hidden/visible pin, electrical type을 1:1 감사한다. pin map이 바뀌면 schematic/PCB/firmware interface version을 함께 올린다.
 
 ## 7. KiCad 캡처 전 필수 작업과 금지 사항
