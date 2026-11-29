@@ -55,7 +55,7 @@ GaN은 실리콘 MOSFET의 일반적인 바디 다이오드와 동일한 구조�
 
 ### 2.3 IGBT
 
-IGBT는 게이트로 제어하지만 양극성 소수 캐리어 도통 특성을 가지므로 온 상태 전압 강하를 \(V_{CE(sat)}\)로 표현하는 경우가 많다.
+IGBT는 게이트로 제어하지만 양극성 소수 캐리어 도통 특성을 가지므로 온 상태 전압 강하를 \(V_{CE(sat)}\)로 표현하는 경우가 많다. 아래의 \(I_{C,avg,on}\)은 도통 구간 안에서의 평균 전류다. 전체 주기 평균 전류를 사용하는 경우에는 도통 듀티를 별도로 반영해야 한다.
 
 \[
 P_{cond}\approx V_{CE(sat)} I_{C,avg}
@@ -78,7 +78,7 @@ P_{cond}\approx V_{CE(sat)} I_{C,avg}
 
 ## 3. 게이트 전하(gate charge)와 Miller plateau
 
-### 3.1 Gate는 전하를 요구한다
+### 3.1 게이트는 전하를 요구한다
 
 MOSFET/IGBT의 게이트는 단순한 논리 입력이 아니라 커패시턴스와 비선형 전하 특성을 가진다. 데이터시트의 게이트 전하 곡선(gate charge curve)은 보통 특정 드레인/컬렉터 전압, 드레인/컬렉터 전류와 게이트 전압 조건에서 측정된다.
 
@@ -109,7 +109,7 @@ I_{G,M}\approx
 t_M\approx\frac{Q_{GD}}{I_{G,M}}
 \]
 
-여기서 드라이버 출력 저항은 소스/싱크 방향, 출력 전류·전압·온도에 따라 달라진다. 실제 게이트 파형은 비선형 Cgd, 게이트 루프 인덕턴스, 공통 소스 인덕턴스, 드라이버 전류 제한, Miller plateau와 기생 링잉의 영향을 받는다.
+여기서 드라이버 출력 저항은 소스/싱크 방향, 출력 전류·전압·온도에 따라 달라진다. 위 식은 턴온 방향의 단순 근사이며, 턴오프 전류는 오프 바이어스 전압과 싱크 경로 임피던스를 사용해 별도로 계산해야 한다. 실제 게이트 파형은 비선형 Cgd, 게이트 루프 인덕턴스, 공통 소스 인덕턴스, 드라이버 전류 제한, Miller plateau와 기생 링잉의 영향을 받는다.
 
 ### 3.3 게이트 저항(gate resistor)의 절충 관계
 
@@ -122,7 +122,7 @@ Rg는 계산만으로 확정하지 않는다. 정확한 소자·드라이버·PC
 
 ## 4. 게이트 루프·전력 루프와 Miller 오동작 턴온
 
-### 4.1 서로 연결된 두 loop
+### 4.1 서로 연결된 두 루프
 
 **게이트 루프(gate loop):** 드라이버 전원 바이패스 → 드라이버 출력 → 게이트 저항 → 게이트 → Kelvin source/emitter 귀환 → 드라이버 접지.
 
@@ -132,7 +132,7 @@ Rg는 계산만으로 확정하지 않는다. 정확한 소자·드라이버·PC
 
 ### 4.2 Miller 전류와 소스 인덕턴스
 
-드레인 전압이 빠르게 변하면 게이트-드레인 커패시턴스를 통해 변위 전류가 흐른다.
+드레인 전압이 빠르게 변하면 게이트-드레인 커패시턴스를 통해 변위 전류가 흐른다. 이 근사식의 \(C_{GD,eff}\)는 해당 전압 구간의 유효 미분 커패시턴스다. 데이터시트의 단일 소신호 C RSS 값을 전압 범위 전체에 상수로 적용하지 말고, 가능하면 게이트 전하 곡선이나 비선형 커패시턴스 자료를 사용한다.
 
 \[
 I_{Miller}\approx C_{GD}\frac{dV_{DS}}{dt}
@@ -173,7 +173,7 @@ I_M=40\times10^{-12}\times20\times10^9=0.8\ A
 
 ## 5. 데드타임(deadtime)과 직류단 단락(shoot-through)
 
-### 5.1 왜 deadtime이 필요한가
+### 5.1 데드타임이 필요한 이유
 
 하프 브리지의 상측(high-side)과 하측(low-side) 스위치가 동시에 도통하면 DC 버스가 직접 단락되는 shoot-through가 발생할 수 있다. PWM 논리 신호의 두 에지가 겹치지 않더라도 실제 소자의 턴오프가 늦거나 전파 지연이 서로 다르면 교차 도통(cross-conduction)이 발생할 수 있다.
 
@@ -184,7 +184,7 @@ I_M=40\times10^{-12}\times20\times10^9=0.8\ A
 정의:
 - \(t_{off,path,max}\): 턴오프 대상 소자의 입력 명령부터 실제 전류 도통이 충분히 끝날 때까지의 최악 시간
 - \(t_{on,path,min}\): 턴온 대상 소자의 입력 명령부터 도통이 시작될 때까지의 최소 시간
-- \(t_{skew}\): 드라이버 채널/소자 간 전파 지연 불일치
+- \(t_{skew}\): 위 경로 지연에 아직 포함되지 않은 드라이버 채널/소자 간 전파 지연 불일치
 - \(t_{jitter}\): 타이머/논리 회로의 타이밍 불확실성
 - \(t_{margin}\): 추가 설계 여유
 
@@ -194,7 +194,7 @@ t_{off,path,max}-t_{on,path,min}
 +t_{skew}+t_{jitter}+t_{margin}
 \]
 
-이 식은 개념적인 최악 조건 시간 예산이다. 데이터시트의 전파 지연과 상승/하강 시간 정의를 확인하고 동일한 기준점으로 환산해야 한다. 소자의 전류가 완전히 끊기는 시점은 게이트 전압 문턱값 하나만으로 정확히 정의되지 않을 수 있으므로 실제 파형과 부하 전류를 함께 고려한다.
+이 식은 개념적인 최악 조건 시간 예산이다. 데이터시트의 전파 지연과 상승/하강 시간 정의를 확인하고 동일한 기준점으로 환산해야 한다. 소자의 전류가 완전히 끊기는 시점은 게이트 전압 문턱값 하나만으로 정확히 정의되지 않을 수 있으므로 실제 파형과 부하 전류를 함께 고려한다. 각 항에 이미 포함된 지연을 \(t_{skew}\)에 다시 더하지 않도록 중복 계상을 피한다.
 
 고정 데드타임은 구현이 단순하지만 모든 조건에서 충분한 안전 여유와 높은 효율을 동시에 확보하기 어렵다. 적응형 데드타임(adaptive deadtime)은 VGS 감지/핸드셰이크를 이용할 수 있지만, 감지 노이즈·블랭킹·고장 동작과 소자별 타이밍을 검증해야 한다.
 
@@ -246,9 +246,9 @@ Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}
 C_{BOOT}\ge\frac{Q_{total}}{\Delta V_{BS,allow}}
 \]
 
-실제 설계에서는 커패시터 허용오차, DC 바이어스에 따른 용량 감소, 온도·노화, ESR, 최대 재충전 전류, 다이오드·저항 전압 강하, 드라이버 UVLO 및 최대 듀티/온타임을 포함해야 한다.
+여기서 \(Q_{other}\)는 해당 회로에 존재하는 추가 출력 부하·기생 충전량 등을 뜻하며, 실제 설계에서는 이를 근거에 따라 산정한다. 커패시터 허용오차, DC 바이어스에 따른 용량 감소, 온도·노화, ESR, 최대 재충전 전류, 다이오드·저항 전압 강하, 드라이버 UVLO 및 최대 듀티/온타임도 포함해야 한다.
 
-### 6.3 가상 bootstrap 계산
+### 6.3 가상 부트스트랩 계산
 
 가정:
 - switch gate charge \(Q_G=60\ nC\)
@@ -272,7 +272,7 @@ C_{BOOT,min}=280nC/1V=280nF
 
 절연 전원은 하이사이드 또는 각 스위치 게이트에 독립 바이어스를 공급해 100% 듀티나 긴 온타임의 제약을 완화할 수 있다. 대신 절연 장벽, 연면/공간 거리, 변압기 결합 커패시턴스, CMTI, 바이어스 UVLO, 기동 순서와 절연 전원 고장을 검증해야 한다.
 
-## 7. UVLO, Miller clamp, OCP, DESAT와 soft turn-off
+## 7. UVLO·Miller 클램프·OCP·DESAT·완만한 턴오프
 
 ### 7.1 저전압 차단(UVLO, Undervoltage Lockout)
 
@@ -337,7 +337,7 @@ IGBT 단순 근사:
 P_{cond}\approx V_{CE(sat)}I_{C,avg}
 \]
 
-정확한 inverter 손실은 각 switch의 conduction interval, current waveform, modulation, diode/reverse current, temperature를 반영한다.
+정확한 인버터 손실은 각 스위치의 도통 구간, 전류 파형, 변조 방식, 다이오드/역방향 전류와 온도를 반영한다. 위 MOSFET 식의 RMS 전류는 해당 스위치의 도통 구간을 기준으로 정의해야 하며, 전체 주기 RMS를 사용한다면 도통 듀티를 포함한 별도 적분이 필요하다.
 
 ### 8.2 스위칭 손실(switching loss)
 
@@ -362,7 +362,7 @@ P_{gate}\approx Q_G V_{drive} f_{sw}
 ### 8.4 가상 손실 계산
 
 교육용 MOSFET 예:
-- \(I_{D,rms}=8 A\)
+- 도통 구간 기준 \(I_{D,rms,on}=8 A\)
 - hot \(R_{DS(on)}=12 m\Omega\)
 - \(E_{on}=0.20 mJ\)
 - \(E_{off}=0.15 mJ\)
@@ -378,7 +378,7 @@ P_{sw}=(0.20+0.15)mJ\times20,000=7.0 W
 P_{device,approx}=7.768 W
 \]
 
-이 예제는 도통 구간과 스위칭 이벤트를 단순화한 가상 계산이다. 실제 3상 인버터의 모든 스위치가 같은 RMS 전류를 갖거나 매 주기 동일한 Eon/Eoff를 갖는다고 가정해서는 안 된다.
+이 예제는 도통 구간과 스위칭 이벤트를 단순화한 가상 계산이다. 7.768 W는 예시한 한 소자의 도통 손실과 스위칭 손실만 합한 값이며, 다이오드/역방향 도통, 출력 커패시턴스, 역회복, 게이트 구동, 배선·버스 손실은 포함하지 않는다. 실제 3상 인버터의 모든 스위치가 같은 RMS 전류를 갖거나 매 주기 동일한 Eon/Eoff를 갖는다고 가정해서는 안 된다.
 
 게이트 구동 전력 예제:
 - \(Q_G=60 nC\)
@@ -486,21 +486,21 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 
 | ID | 시험/분석 | 필요한 증거 |
 |---|---|---|
-| GD-01 | 게이트 전압과 절대최대/권장 한계 비교 | 정확한 데이터시트 + 측정 VGS |
+| GD-01 | 게이트 전압과 절대최대/권장 한계 비교 | 정확한 데이터시트 + (승인된 후속 시험에서 확보할) 측정 VGS |
 | GD-02 | 게이트 전하/드라이버 전류 예산 | Qg 곡선 + 소스/싱크 계산 |
-| GD-03 | 게이트 루프 링잉 | 프로브/레이아웃 조건을 포함한 VGS 파형 |
+| GD-03 | 게이트 루프 링잉 | 프로브/레이아웃 조건을 포함한 (승인된 후속 시험의) VGS 파형 |
 | GD-04 | 스위치 노드 dv/dt에 의한 오동작 턴온 | VGS(off), 상보 소자 전류 |
-| GD-05 | 공통 소스 인덕턴스 | Kelvin 레이아웃 검토 + 측정된 소스 바운스 |
-| GD-06 | 최악 조건 데드타임 | 전파 지연 허용오차 계산 + 이중 펄스 시험 |
+| GD-05 | 공통 소스 인덕턴스 | Kelvin 레이아웃 검토 + (승인된 후속 시험의) 측정 소스 바운스 |
+| GD-06 | 최악 조건 데드타임 | 문서 기반 전파 지연 허용오차 계산 + (별도 승인 후) 이중 펄스 시험 |
 | GD-07 | 역방향 도통/데드타임 손실 | 소자별 손실 모델 + 파형 |
-| GD-08 | 부트스트랩 전압 강하/충전 갱신 | 최대 온타임/최저 갱신 조건의 VBS 파형 |
+| GD-08 | 부트스트랩 전압 강하/충전 갱신 | 문서 기반 전하 예산 + (별도 승인 후) 최대 온타임/최저 갱신 조건의 VBS 파형 |
 | GD-09 | UVLO 기동/전원 저하 | 드라이버 출력 안전 상태와 복구 |
-| GD-10 | OCP/DESAT 블랭킹과 지연 | 고장 주입 + 전류/전압 파형 |
-| GD-11 | 완만한 턴오프 오버슈트/에너지 | VDS/VCE 피크와 고장 에너지 |
+| GD-10 | OCP/DESAT 블랭킹과 지연 | 문서/모델 분석 + (별도 승인 후) 고장 주입 전류·전압 파형 |
+| GD-11 | 완만한 턴오프 오버슈트/에너지 | 문서/모델 기반 에너지 분석 + (별도 승인 후) VDS/VCE 피크 |
 | GD-12 | 게이트 드라이버 FLT 래치/리셋 | 고장 상태, 출력 억제, 리셋 순서 |
 | GD-13 | MCU와 독립된 하드웨어 차단 | 회로도 검토 + 통제된 타깃 시험 |
-| GD-14 | 열 손실 추정 | 소자 손실 모델 + 측정 온도 상관관계 |
-| GD-15 | 고장 기록과 재활성화 | Chapter 11/13 상태 추적 + 원격 해제 거부 시험 |
+| GD-14 | 열 손실 추정 | 소자 손실 모델 + (별도 승인 후) 측정 온도와의 상관관계 |
+| GD-15 | 고장 기록과 재활성화 | Chapter 11/13 상태 추적 + 호스트 기반 원격 해제 거부 시험 |
 
 물리적 이중 펄스 시험(double-pulse test)과 전력단 고장 주입은 높은 에너지를 다루는 공학 시험이다. 승인된 시험 계획, 전용 치구, 계측기, 위험성 평가, 독립 차단 장치, 전류 제한 전원, 방호 설비와 자격을 갖춘 인력이 필요하다. 이 장은 해당 시험을 승인하거나 수행하지 않는다.
 
@@ -521,7 +521,7 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 - TI, [SLYA091, *Does My Design Need a Miller Clamp?*](https://www.ti.com/document-viewer/lit/html/SLYA091), December 2024 — clamp selection and parasitic path considerations.
 - ST, [STGAP4S datasheet DS13833 Rev. 6](https://www.st.com/resource/en/datasheet/stgap4s.pdf), December 2024 — one isolated driver example with programmable DESAT/OCP, UVLO/OVLO, soft turn-off, Miller clamp and diagnostic outputs. This part is a reference example, not AEL-002 selection.
 - onsemi, AND9987/D — IGBT parasitic turn-on/Miller clamp.
-- Infineon gate-driver feature and parameter guides — DESAT, soft-off, active shutdown, UVLO, CMTI and propagation-delay selection.
+- Infineon, [Gate Driver Features: DESAT, Miller Clamp, UVLO](https://www.infineon.com/product-information/gate-driver-features-explained) 및 [Gate Driver Parameters Explained](https://www.infineon.com/product-information/gate-driver-parameters-explained) — DESAT, 소프트 턴오프, 능동 차단, UVLO, CMTI와 전파 지연 선정 기준을 설명한다.
 
 ### 13.4 부트스트랩 전원
 - Infineon, [AN-1123, *Bootstrap Network Analysis*](https://www.infineon.com/dgdl/Infineon-Bootstrap_Network_Analysis-ApplicationNotes-v01_00-EN.pdf?fileId=5546d462533600a40153559692661096), Rev. 1.01, 2024-11-20 — bootstrap charge, refresh limitations, integrated bootstrap behavior.
@@ -542,7 +542,7 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 
 ## 14. 현재 AEL-002 판정
 
-AEL-002는 24–48 VDC 단축 servo-drive concept이며 power-stage exact BOM, motor, load, current, cooling, switching frequency and protection architecture are not frozen. BOOSTXL-3PHGANINV is a candidate evaluation platform in prior research, but no assumption is made that a specific switch/driver or gate-drive schematic is part of the AEL-002 product.
+AEL-002는 24–48 VDC 입력의 단축 서보 드라이브 개념이다. 전력단의 정확한 BOM, 모터, 부하, 전류, 냉각, 스위칭 주파수와 보호 아키텍처는 아직 확정되지 않았다. BOOSTXL-3PHGANINV는 선행 조사에서 검토한 후보 평가 플랫폼일 뿐이며, 특정 스위치·드라이버 또는 게이트 구동 회로가 AEL-002 제품에 포함된다고 가정하지 않는다.
 
 현재 확정된 실측 사실:
 - MOSFET/GaN/IGBT order code: TBD
