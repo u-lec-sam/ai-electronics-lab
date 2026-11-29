@@ -47,8 +47,8 @@ ADC 기반 소프트웨어 OCP는 평균·필터·진단·기록에 유용하지
 각 인버터 하단 스위치와 DC− 사이에 shunt를 둔다. 공통모드가 낮아 저전압 증폭기와 ADC로 연결하기 쉽다.
 
 - **3-shunt:** 각 하단 leg의 전류를 측정한다. 유효한 PWM 상태와 샘플 시점에 따라 각 상전류를 얻는다. 전류 재구성은 스위칭 상태·전류 방향·blanking·deadtime·최소 샘플 창에 의존한다.
-- **2-shunt:** 두 상을 직접 측정하고, 3선식 모터에서 \(i_a+i_b+i_c=0\) 가정이 성립할 때 세 번째를 \(i_c=-(i_a+i_b)\)로 재구성한다. 누설·공통모드·센서 오프셋 때문에 합이 정확히 0이 아닐 수 있다.
-- **1-shunt:** DC− 또는 DC-link return의 단일 shunt에서 스위칭 상태별 전류 구간을 읽어 상전류를 재구성한다. 활성벡터 구간이 너무 짧거나 modulation 영역/저속/과변조/zero-vector 비중에 따라 관측 창이 사라질 수 있다. PWM 재배치·샘플링 시프트·전류 재구성 알고리즘이 필요하다.
+- **2-shunt:** 두 상을 직접 측정하고, 3선식 모터에서 \(i_a+i_b+i_c=0\) 가정이 성립할 때 세 번째를 \(i_c=-(i_a+i_b)\)로 재구성한다. 이 식은 3선식 모터에 중성선 전류 경로가 없고 두 전류를 같은 유효 시각에 표본화했다는 가정에 의존한다. 순차 ADC 표본의 시간차, 누설·공통 모드·센서 오프셋 때문에 실제 합은 정확히 0이 아닐 수 있다.
+- **1-shunt:** DC− 또는 DC-link return의 단일 shunt에서 스위칭 상태별 전류 구간을 읽어 상전류를 재구성한다. 활성벡터 구간이 너무 짧거나 modulation 영역/저속/과변조/zero-vector 비중에 따라 관측 창이 사라질 수 있다. 한 PWM 주기 안에서 서로 독립인 활성 벡터 구간의 전류 표본을 확보해야 하는 방식이 일반적이며, 활성 벡터 체류 시간이 너무 짧으면 관측 행렬의 조건이 나빠지거나 재구성이 불가능해진다. PWM 재배치·샘플링 시프트·전류 재구성 알고리즘이 필요하다.
 
 **장점:** 입력 공통모드가 낮고 비용·손실·배선이 단순할 수 있다.  
 **주의:** low-side shunt는 스위칭 중 모든 순간의 상전류를 연속 관측하지 못한다. 측정 가능한 구간은 PWM 상태와 전류 경로로 증명해야 한다. shunt가 GND 경로에 들어가면 analog ground와 power return의 전위차·접지 바운스가 제어 신호에 섞일 수 있다.
@@ -64,7 +64,7 @@ ADC 기반 소프트웨어 OCP는 평균·필터·진단·기록에 유용하지
 
 ### 2.3 DC 링크 션트(DC-link shunt)
 
-DC 버스의 한쪽 경로에서 합성 DC 전류를 측정한다. 부품 수가 적지만 순간 DC-link current와 각 상전류는 같지 않다. 특정 스위칭 상태에서만 DC-link 전류가 상전류 조합을 나타내므로 PWM 동기 샘플링과 전류 재구성이 필수다. 평균 버스전류·전력 감시와 순간 상전류 FOC 피드백을 구분한다.
+DC 버스의 한쪽 경로에서 합성 DC 전류를 측정한다. 부품 수가 적지만 순간 DC-link current와 각 상전류는 같지 않다. 특정 스위칭 상태에서만 DC 링크 전류가 상전류의 부호 있는 조합을 나타낸다. 따라서 PWM 동기 표본화와 스위칭 상태별 전류 재구성이 필수이며, 유효한 독립 표본이 부족한 구간에서는 상전류를 관측할 수 없다고 표시해야 한다. 평균 버스전류·전력 감시와 순간 상전류 FOC 피드백을 구분한다.
 
 ### 2.4 절연형 전류 측정(isolated current sensing)
 
@@ -92,7 +92,7 @@ V_{sh,pk}=I_{pk}R_{sh},\qquad
 P_{sh,avg}=I_{rms}^{2}R_{sh}
 \]
 
-저항을 크게 하면 신호가 커져 ADC 분해능/잡음에 유리하지만, 전압 강하와 발열이 커진다. 작게 하면 손실은 줄지만 증폭기 오프셋·잡음, PCB 열기전력, EMI에 비해 유효 신호가 작아진다.\n\n**부담 전압(burden voltage):** 션트를 전류 경로에 삽입해 발생시키는 전압 강하다. 순간 부담 전압은 \(V_{burden}=I R_{sh}\), 저항 손실은 \(P=I_{rms}^{2}R_{sh}\)다. 이 전압 강하는 단순 측정 신호가 아니라 부하·인버터가 사용할 수 있는 전압 여유를 줄인다. 저측 션트는 기준 접지 전위를 움직일 수 있고, 상 직렬 션트는 모터 상전압 여유와 스위칭 경로에 영향을 준다. 최대 전류에서 부담 전압, 연속 RMS에서 발열, 펄스 전류에서 에너지와 열 임피던스를 각각 검토한다.
+저항을 크게 하면 신호가 커져 ADC 분해능/잡음에 유리하지만, 전압 강하와 발열이 커진다. 작게 하면 손실은 줄지만 증폭기 오프셋·잡음, PCB 열기전력, EMI에 비해 유효 신호가 작아진다.\n\n**부담 전압(burden voltage):** 션트를 전류 경로에 삽입해 발생시키는 전압 강하다. 순간 부담 전압은 \(V_{burden}=I R_{sh}\), 저항 손실은 \(P=I_{rms}^{2}R_{sh}\)다. 이 전압 강하는 단순 측정 신호가 아니라 부하·인버터가 사용할 수 있는 전압 여유를 줄인다. 저측 션트는 부하의 기준 접지 전위를 움직일 수 있고, 상 직렬 션트는 모터 상전압 여유와 스위칭 경로에 영향을 준다. 저측 감지에서는 션트 우회 접지 경로로 흐르는 고장 전류가 감지되지 않을 수 있으므로, 모든 고장 전류가 션트를 통과한다는 가정을 회로 경로로 확인한다. 최대 전류에서 부담 전압, 연속 RMS에서 발열, 펄스 전류에서 에너지와 열 임피던스를 각각 검토한다.
 
 최소한 다음을 계산한다.
 
@@ -143,7 +143,7 @@ V_L=L_{par}\frac{di}{dt}
 
 정밀 내부 저항 네트워크로 shunt 양단의 작은 차동 전압을 증폭한다. low-side, high-side, inline phase 측정용 제품군이 있다.
 
-확인 항목: 입력 공통 모드 범위(input common-mode range), 차동 입력 범위, 절대최대 정격, 직류·교류 공통 모드 제거비(CMRR), PWM 과도 응답, 출력 전압 여유, 이득 오차·드리프트, 입력 오프셋·드리프트, 대역폭, 슬루율, 정착·회복 시간, 기준 입력 동작, 출력 부하·커패시턴스다. CMRR은 지정된 주파수와 시험 조건에서 공통 모드 성분이 차동 입력 등가 오차로 얼마나 변환되는지를 나타내며, PWM의 빠른 공통 모드 스텝에 대한 과도 내성(CMTI)이나 출력 회복 시간을 대신하지 않는다.
+확인 항목: 입력 공통 모드 범위(input common-mode range), 차동 입력 범위, 절대최대 정격, 직류·교류 공통 모드 제거비(CMRR), PWM 과도 응답, 출력 전압 여유, 이득 오차·드리프트, 입력 오프셋·드리프트, 대역폭, 슬루율, 정착·회복 시간, 기준 입력 동작, 출력 부하·커패시턴스를 확인한다. 작은 신호의 지정 주파수에서 CMRR을 dB로 표현하면 입력 환산 공통 모드 오차는 대략 \(V_{CM,error}=V_{CM}/10^{CMRR_{dB}/20}\)로 볼 수 있다. 이 근사는 선형·소신호 조건에만 적용하며, PWM의 빠른 공통 모드 스텝에 대한 과도 내성(CMTI)이나 출력 회복 시간을 대신하지 않는다.
 
 데이터시트의 “PWM rejection” 표기는 모든 스위칭 에지에서 출력이 즉시 정확하다는 뜻이 아니다. 데이터시트의 공통 모드 스텝 크기·기울기·반복률·전원·부하 조건과 step response/recovery 파형을 확인하고, 에지 이후 무효·블랭킹 구간을 정의해야 한다. 예를 들어 TI INA240은 넓은 입력 공통 모드 범위와 PWM 제거 기능을 명시하지만, 해당 부품의 규격 조건과 시스템 회복 시간은 별도로 확인해야 한다.
 
@@ -244,7 +244,7 @@ t_{acq}\geq (N+1)\ln 2\,\tau
 1. ePWM time-base와 switching edge를 정의한다.
 2. 전류가 유효하게 관측되는 구간을 topology별로 계산한다.
 3. switching edge 직후의 ringing, common-mode transient, amplifier recovery, blanking을 피한다.
-4. 표본화 구간(aperture) 전체가 안정된 전류 창 안에 들어오는지 확인한다. SAR ADC는 획득 구간 끝에서 S/H 스위치를 열어 전압을 유지하므로, 그 시점을 장치별 capture 시각으로 기록한다. 실제 등가 표본 시각에는 아날로그 필터의 군지연과 증폭기 지연도 별도로 반영한다.
+4. 표본화 구간(aperture) 전체가 안정된 전류 창 안에 들어오는지 확인한다. SAR ADC는 획득 구간 끝에서 S/H 스위치를 열어 전압을 유지하므로, 그 시점을 장치별 capture 시각으로 기록한다. 실제 등가 표본 시각에는 아날로그 필터의 군지연과 증폭기 지연도 별도로 반영한다. 세 상을 순차 변환한다면 채널별 capture timestamp 차이가 전기각·전류 변화율에 만드는 오차를 계산하고, 동시 표본화 여부를 정확한 ADC 구조로 확인한다.
 5. ADC acquisition window와 conversion latency, result latch, interrupt/DMA, FOC 계산, PWM shadow-load deadline을 연결한다.
 6. 샘플 timestamp는 trigger 시각 또는 실제 aperture/capture 시각으로 일관되게 정의한다. Chapter 09의 sensor timestamp와 혼동하지 않는다.
 
@@ -495,7 +495,7 @@ R=820 Ω, C=2.2 nF인 1차 RC의 cutoff는?
 
 프로젝트 문서에는 TI BOOSTXL-3PHGANINV 평가 모듈(EVM)의 **특정 구현 예시**가 기록되어 있다. TI SLUUBP1A Rev. A (2018-04)는 세 개의 inline phase shunt, 각 5 mΩ, INA240 gain 20 V/V, 1.65 V midpoint, 3.3 V reference, TLV3201 hardware OCP 12 A/1 A hysteresis 예시를 설명한다. 이 값은 해당 EVM 회로의 문서값이며 AEL-002의 확정 설계나 실제 샘플 측정값이 아니다. TI guide의 inline shunt output recovery 설명은 약 2 µs라는 해당 EVM 설명 조건에 묶여 있으며 다른 amplifier/PCB에 일반화하지 않는다.
 
-AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3상 션트 전류 측정을 기술한다. 그러나 실제 AEL-002 회로도·BOM·보드 리비전은 승인되지 않았으므로 다음 항목은 계속 **TBD / NOT MEASURED**다.
+AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3상 션트 전류 측정을 기술한다. TI BOOSTXL-3PHGANINV는 3개의 상 직렬 션트와 INA240을 사용하는 별도 EVM이며, AEL-002가 같은 회로·부품·레이아웃을 채택했다는 의미가 아니다. 실제 AEL-002 회로도·BOM·보드 리비전은 승인되지 않았으므로 다음 항목은 계속 **TBD / NOT MEASURED**다.
 
 - 실제 shunt 위치·저항·공차·TCR·pulse rating·Kelvin footprint
 - amplifier/isolated sensor/Hall part number, gain, reference, bandwidth, CMTI/recovery
@@ -541,7 +541,7 @@ AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3
 - Texas Instruments, [TMS320F28003x Real-Time MCUs Silicon Errata (SPRZ496E Rev. E, revised 2026-08)](https://www.ti.com/lit/er/sprz496e/sprz496e.pdf), Table 1-2 and ADC/CMPSS advisories.
 - Texas Instruments, [ADC Input Circuit Evaluation for C2000 MCUs (using TINA-TI simulation tool), SPRACT6A Rev. A](https://www.ti.com/lit/an/spract6a/spract6a.pdf), revised 2023-03.
 - Texas Instruments, [Low-Side Sensing (SBOA165)](https://www.ti.com/document-viewer/lit/html/sboa165), current-sensing amplifier comparison.
-- Texas Instruments, [SAR ADC Input Driver Design and Simulation (SBAA531)](https://www.ti.com/document-viewer/lit/html/SBAA531), §2.1 sample-and-hold model.
+- Texas Instruments, [Understanding and Using SAR ADC SPICE Micromodel (SBAA531, 2021-11)](https://www.ti.com/lit/ab/sbaa531/sbaa531.pdf), §2.1 sample-and-hold model. 이 자료는 범용 SAR ADC SPICE micromodel 설명이며 F28003x의 정확한 입력 파라미터를 대신하지 않는다.
 - Texas Instruments, [An Engineer's Guide to Isolated Signal Chain Solutions (SLYY234)](https://www.ti.com/lit/eb/slyy234/slyy234.pdf), current-sensing and isolation sections.
 - Texas Instruments, [Optimal Layout Practices for Low-Ohmic Current Sense Resistors in Parallel (SDAA115)](https://www.ti.com/lit/an/sdaa115/sdaa115.pdf), Kelvin and parallel-shunt layout examples.
 - Bourns, [CSS2H-2512 series datasheet](https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf), resistance, TCR, tolerance, inductance and power tables.
