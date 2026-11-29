@@ -29,15 +29,15 @@
 
 | 기호 | 정의 | 단위 |
 |---|---|---|
-| \(i_d,i_q\) | rotor-frame stator current | A |
-| \(v_d,v_q\) | rotor-frame stator voltage | V |
-| \(R_s\) | stator phase resistance, model convention | \(\Omega\) |
-| \(L_d,L_q\) | d/q incremental inductance | H |
-| \(\psi_f\) | PM flux linkage | Wb = V·s |
-| \(\omega_e\) | electrical angular speed | rad/s |
-| \(p\) | pole-pair count | dimensionless |
-| \(T_s\) | current-controller sample period | s |
-| \(T_d\) | equivalent sample-to-actuation delay | s |
+| \(i_d,i_q\) | 회전자 좌표계 고정자 전류 | A |
+| \(v_d,v_q\) | 회전자 좌표계 고정자 전압 | V |
+| \(R_s\) | 고정자 상 저항(이 장의 모델 정의) | \(\Omega\) |
+| \(L_d,L_q\) | d/q 미분 인덕턴스 | H |
+| \(\psi_f\) | 영구자석 자속 쇄교량 | Wb = V·s |
+| \(\omega_e\) | 전기 각속도 | rad/s |
+| \(p\) | 극쌍 수 | dimensionless |
+| \(T_s\) | 전류 제어기 샘플 주기 | s |
+| \(T_d\) | 샘플 취득부터 작동 명령 적용까지의 등가 지연 | s |
 
 PMSM 자속 쇄교량:
 
@@ -361,7 +361,7 @@ V_{lim}(k)=m\frac{V_{dc,meas}(k)}{\sqrt3}
 
 여기서 \(0<m<1\)은 design reserve. DC bus measurement가 stale/invalid이면 마지막 값을 무한정 신뢰하지 말고 정의된 conservative fallback/fault policy를 사용한다. \(m\), Vdc range와 ADC scale은 AEL-002 TBD다.
 
-### 5.4 Saturation을 PWM 후단에서만 처리하면 안 되는 이유
+### 5.4 PWM 후단에서만 포화를 처리하면 안 되는 이유
 
 - PI가 요청한 전압과 실제로 인가 가능한 전압이 달라진다.
 - 적분 상태(integral state)는 포화되지 않은 명령과 실제 플랜트 입력의 차이를 누적해 와인드업(windup)을 일으킬 수 있다.
@@ -455,12 +455,12 @@ Single-rate triangular PWM update에서 sample phase와 compute completion에 �
 
 | 파라미터 | 예시 스윕 범위(교육용) | 주요 영향 |
 |---|---|---|
-| \(R_s\) | 0.8, 1.0, 1.2 × nominal | electrical pole, resistive drop, PI zero mismatch |
-| \(L_d,L_q\) | 0.8, 1.0, 1.2 × nominal | current plant gain/time constant, decoupling residual |
-| \(\psi_f\) | 0.9, 1.0, 1.1 × nominal | q-axis back-EMF feed-forward error |
-| \(V_{dc}\) | min, nominal, max | available voltage vector |
-| \(T_d\) | measured min, nominal, worst | phase margin and crossover |
-| \(\omega_e\) | min, nominal, max operating points | coupling and back-EMF |
+| \(R_s\) | 공칭값의 0.8, 1.0, 1.2배 | electrical pole, resistive drop, PI zero mismatch |
+| \(L_d,L_q\) | 공칭값의 0.8, 1.0, 1.2배 | current plant gain/time constant, decoupling residual |
+| \(\psi_f\) | 공칭값의 0.9, 1.0, 1.1배 | q-axis back-EMF feed-forward error |
+| \(V_{dc}\) | 최소, 공칭, 최대 | available voltage vector |
+| \(T_d\) | 측정 최소, 공칭, 최악값 | phase margin and crossover |
+| \(\omega_e\) | 최소, 공칭, 최대 운전점 | coupling and back-EMF |
 | 센서 이득/오프셋 | 교정 허용오차의 극단 조건 | 전류 피드백 오차/잡음 |
 
 이 배율은 교육용 민감도 스윕의 예시일 뿐 AEL의 허용오차나 환경 한계가 아니다. 측정값 또는 모델 불확도가 비대칭이면 대칭 백분율을 임의로 적용하지 말고 근거가 있는 최소·최대값을 사용한다.
@@ -908,7 +908,7 @@ on_current_control_tick:
 - d/q 축간 결합 보상의 부호·단위 시험
 - 전진 오일러/후진 오일러/Tustin 기준 벡터(golden vector) 시험
 - PI 초기화·활성화·동결·포화·안티 와인드업 차분식 시험
-- vector scaling invariant: \(\|\mathbf v_{sat}\|\le V_{lim}\).
+- 벡터 크기 조정 불변조건: \(\|\mathbf v_{sat}\|\le V_{lim}\).
 - 축 우선순위 불변조건: 우선 축은 스칼라 한계 안에 있고 나머지 축은 잔여 전압 원 안에 들어간다.
 - 유한값/NaN/Inf/범위 검사 및 0 나눗셈·제곱근 입력 보호
 - 전류 샘플 유효성, timestamp 단조 증가 및 오래된 샘플 거부
@@ -933,7 +933,7 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 |---|---|---|---|
 | FOC-IL-001 | 승인된 파라미터 최악 조건에서 d/q 전류 루프 안정성 유지 | 이득/위상 여유, 유계 응답 | 모델 해시, 파라미터 집합, Bode 데이터 |
 | FOC-IL-002 | 전류 계단 입력이 승인된 응답 범위를 따름 | 오버슈트, 정착 시간, 정상 상태 오차 | 시험 벡터와 파형 |
-| FOC-IL-003 | voltage command never exceeds validated modulation limit | \(\|\mathbf v_{dq}\|\le V_{lim}\) | property test and corner log |
+| FOC-IL-003 | 전압 명령이 검증된 변조 한계를 초과하지 않음 | \(\|\mathbf v_{dq}\|\le V_{lim}\) | property test and corner log |
 | FOC-IL-004 | 포화 중 적분 상태가 유계로 유지됨 | 적분 상태 최대값 및 복구 | 안티 와인드업 회귀 시험 |
 | FOC-IL-005 | 무효 전류/각도/DC 링크 샘플을 유효 피드백으로 사용하지 않음 | 거부 및 안전 상태 전이 | 고장 주입 추적 기록 |
 | FOC-IL-006 | 제어 출력이 PWM 갱신 마감시간을 만족함 | 최악 샘플 취득부터 shadow 기록까지의 시간 | 타깃 타이밍 캡처(Host 추정값 불가) |
@@ -946,13 +946,13 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 
 | ID | 주입 조건 | 기대 감지/응답 | 증거 |
 |---|---|---|---|
-| FI16-01 | \(R_s\) low/high mismatch | gain/response deviation bounded; diagnostic sweep | corner log |
-| FI16-02 | \(L_d\) ± range | d-axis plant/coupling residual bounded | Bode/step sweep |
-| FI16-03 | \(L_q\) ± range | q-axis plant/coupling residual bounded | Bode/step sweep |
-| FI16-04 | \(\psi_f\) mismatch | q-axis feed-forward residual bounded | voltage residual trace |
+| FI16-01 | \(R_s\) 저/고 불일치 | gain/response deviation bounded; diagnostic sweep | corner log |
+| FI16-02 | \(L_d\) ± 범위 변화 | d-axis plant/coupling residual bounded | Bode/step sweep |
+| FI16-03 | \(L_q\) ± 범위 변화 | q-axis plant/coupling residual bounded | Bode/step sweep |
+| FI16-04 | \(\psi_f\) 불일치 | q-axis feed-forward residual bounded | voltage residual trace |
 | FI16-05 | DC 링크 전압 강하 | 동적 벡터 한계가 검증된 Vdc를 따르는지 확인 | 포화 속성 기록 |
 | FI16-06 | DC 링크 전압 샘플 오래됨/무효 | 오래된 전압값을 거부하고 정의된 정책으로 진입 | 상태 추적 기록 |
-| FI16-07 | \(\omega_e\) sign reversed | feed-forward sign plausibility catches mismatch | sign test |
+| FI16-07 | \(\omega_e\) 부호 반전 | feed-forward sign plausibility catches mismatch | sign test |
 | FI16-08 | d/q 전류 극성 반전 | 부호/토크 타당성 고장 감지 | 좌표 변환 회귀 시험 |
 | FI16-09 | 전류 ADC 오래된 샘플 | 샘플 거부; 잘못된 PI 갱신 방지 | timestamp 추적 기록 |
 | FI16-10 | 전류 샘플 포화 | 무효로 표시; 정상 제어 갱신 금지 | 상태 추적 기록 |
@@ -964,7 +964,7 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 | FI16-16 | 제어 tick 중 계수 갱신 | 이전 또는 신규 파라미터 집합만 원자적으로 관측 | 동시성 시험 |
 | FI16-17 | 양자화/고정소수점 계수 오버플로 | 범위 보호 및 포화 진단 | 정적/속성 시험 |
 | FI16-18 | 루프 교차 주파수 부근 센서 잡음 | 잡음 이득/응답이 요구사항 범위 내 유지 | 스펙트럼/SIL 결과 |
-| FI16-19 | hot \(R_s\), low \(L\), max delay combined | robust corner remains within margin or derates | worst-corner report |
+| FI16-19 | 고온 \(R_s\), 낮은 \(L\), 최대 지연의 동시 조건 | robust corner remains within margin or derates | worst-corner report |
 | FI16-20 | 낮은 DC 링크 전압, 고속, 최대 토크 지령 | 전압 포화 감독기가 전류 지령 제한 | 포화 지속 시간 기록 |
 
 Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 또는 인버터의 물리 동작이 입증되지는 않는다.
@@ -974,9 +974,9 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 | 파라미터/결정 | 현재 상태 | 필요한 증거 |
 |---|---|---|
 | 모터 정확한 모델과 권선 결선 | TBD | 명판 및 제조사 데이터시트 |
-| \(R_s\) and measurement temperature | TBD | exact datasheet or approved identification report |
-| \(L_d,L_q\), saturation dependence | TBD | manufacturer data or bounded identification |
-| \(\psi_f\), pole pairs, electrical angle convention | TBD | motor data and validated feedback alignment |
+| \(R_s\)와 측정 온도 | TBD | exact datasheet or approved identification report |
+| \(L_d,L_q\)와 포화 의존성 | TBD | manufacturer data or bounded identification |
+| \(\psi_f\), 극쌍 수, 전기각 규약 | TBD | motor data and validated feedback alignment |
 | 연속/피크 상전류 운전 범위 | TBD | 모터 + 인버터 + 열/시스템 요구사항 |
 | DC 링크 최소/공칭/최대 전압 및 회생 범위 | TBD | 전원 및 전력단 요구사항 |
 | PWM 주파수, 반송파, shadow-load 이벤트 | TBD | 정확한 MCU/SDK/보드 구성 |
@@ -1020,7 +1020,7 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 - [ ] 안티 와인드업과 적분기 초기화/동결의 동작 의미가 명시되어 있다.
 - [ ] 센서/ADC/연산/PWM 지연을 중복 합산 없이 분해할 수 있다.
 - [ ] 순수 지연의 위상 기여와 실제 루프 여유를 구분할 수 있다.
-- [ ] \(R_s,L_d,L_q,\psi_f,V_{dc},T_d\) corner sweeps are defined.
+- [ ] \(R_s,L_d,L_q,\psi_f,V_{dc},T_d\) 최악 조건 스윕을 정의할 수 있다.
 - [ ] Host/SIL/고장 주입 시험의 증거 범위와 한계를 설명할 수 있다.
 - [ ] AEL-002 미확정 값은 TBD로 유지하고 **NO STACK / NO POWER** 제한을 준수한다.
 
