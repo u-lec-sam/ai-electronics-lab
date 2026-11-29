@@ -503,7 +503,7 @@
 - 작업 시작 기준은 PR #3 HEAD `c4b553c73b71f2a9b105a2105d33e841af418a87`였다. Chapter 10~18을 비교한 단순 영문 전용 행 지표에서 Chapter 16은 295/1,032행(약 28.6%), Chapter 11은 263/956행(약 27.5%)으로 16장을 우선 선정했다. 문자 비율은 수식/코드/표준 식별자에 영향을 받으므로 완료 판정이 아닌 우선순위 보조 지표다.
 - Chapter 16의 좌표계·부호·PMSM d/q 모델, decoupling/feed-forward, 연속 PI 및 지연 고려 초기 이득, Forward/Backward Euler와 Tustin, 전압 벡터 제한, 축 우선순위, 안티 와인드업, ADC-to-PWM 지연, 지터, 파라미터 corner sweep, 가상 설계 예제, 연습문제, 제어 태스크 의사코드 설명, Host/SIL 합격 기준, fault injection matrix, AEL-002 미확정 입력 및 출처 적용 범위를 한국어 우선으로 교정했다.
 - 수식·단위·부호·d/q 좌표계, 숫자 예제, PI 이득식, FOC-IL-001~008 및 FI16-01~20 ID, C/API 식별자, 공식 표준·기술 자료 제목과 원문 링크를 유지했다. 번역 과정에서 물리 실측이나 실제 제어기 튜닝을 수행한 것으로 표현하지 않았다.
-- Chapter 16 변경 및 후속 문장/표 교정 커밋: `0538eedcf630e840c03a8e32ab8563cf4866daaf` (초기 커밋 객체), `c5fefde4d2819eca51fc329cf0ea39643ea63954`, `1ea4d6cf4abacb747ffb02d29b1f323df29c4f15`, `1ea9167b77ccbbbe6f17efd1414e86d15695efec`, `4bf247211fdd11d9c3d0e64af45f6598ae9b94b2`. 유효한 PR 브랜치 변경은 마지막 커밋까지 반영되어 있다.
+- Chapter 16의 유효한 PR 브랜치 개정 커밋: `c5fefde4d2819eca51fc329cf0ea39643ea63954`, `1ea4d6cf4abacb747ffb02d29b1f323df29c4f15`, `1ea9167b77ccbbbe6f17efd1414e86d15695efec`, `4bf247211fdd11d9c3d0e64af45f6598ae9b94b2`. 이후 테스트·감사표·운영 큐·기억 갱신 커밋도 PR 브랜치에 순차 반영했다.
 - `evals/test_repository_contract.py`에 Chapter 16 한국어 구조, 수식, 안전 경계, 시험 ID, 표준 식별자 및 영문 설명 잔존 방지 검사를 추가했다. 기존 테스트는 삭제하거나 약화하지 않았다.
 - 언어 감사표는 Chapter 16을 완료가 아닌 **부분(1차 기술 교정)**으로 표시했다. 혼합 전문 용어와 표/그림/실습 설명의 추가 검토가 남아 있다.
 - 다음 작업은 Chapter 11 심층 한국어 교정이다. 이후 14·12·15·10장, BOOSTXL 인터페이스·시험 계획, SENS007 점퍼 감사 문서를 순차 진행한다.
