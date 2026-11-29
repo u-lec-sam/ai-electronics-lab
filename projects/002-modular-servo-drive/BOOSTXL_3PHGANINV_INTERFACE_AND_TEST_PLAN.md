@@ -1,11 +1,11 @@
-# AEL-002 — BOOSTXL-3PHGANINV controller interface and guarded validation plan
+# AEL-002 — BOOSTXL-3PHGANINV 컨트롤러 인터페이스·안전 검증 계획
 
-**Evidence date:** 2026-11-27  
+**근거 확인일:** 2026-11-29  
 **Power board:** BOOSTXL-3PHGANINV, schematic SENS007 Rev A (2018-01-24), EVM guide SLUUBP1A Rev A (2018-04)  
 **SDK evidence:** Motor Control SDK Universal Project and Lab, SPRUJ26A Rev A (2024-04)  
-**Status:** documentary interface review only; no boards inspected, no continuity measurements, no firmware build, no energized test, and no approval to apply power.
+**상태:** 공식 문서 기반 인터페이스 검토만 수행했다. 실제 보드 검사·연속성 측정·펌웨어 빌드·전원 인가 시험은 하지 않았으며 전원 인가를 승인하지 않는다.
 
-## 1. Compatibility decision
+## 1. 호환성 판정
 
 **LAUNCHXL-F280039C + BOOSTXL-3PHGANINV is an explicitly documented TI MotorControl SDK evaluation pairing.** The April 2024 revision of TI's Universal Project and Lab guide §3.2.12 names LAUNCHXL-F280025C, LAUNCHXL-F280039C, and LAUNCHXL-F2800137 for this inverter, directs connection to LaunchPad sites J1/J3 and J4/J2, and shows the assembly in Figure 3-14. Its Table 3-1 lists the same three controller kits for BOOSTXL-3PHGANINV.
 
@@ -13,7 +13,7 @@ This is stronger and more current evidence than relying only on the generic Boos
 
 **Source-list discrepancy retained:** TI's BOOSTXL-3PHGANINV product page separately lists LAUNCHXL-F280049C, LAUNCHXL-F28379D, and LAUNCHXL-F280025C. The 2024 Universal Lab guide's specific inverter row instead lists F280025C, F280039C, and F2800137. Do not merge these lists into one unqualified compatibility claim. For the AEL-002 MotorControl SDK workflow, the 2024 guide is the specific board setup evidence; product-page recommendations remain a separate vendor-published list whose exact SDK project/revision mapping needs confirmation.
 
-## 2. Board-level facts from official TI documents
+## 2. TI 공식 문서로 확인한 EVM 보드 사실
 
 - EVM user guide SLUUBP1A Rev A: DC input 12–60 V, nominal 48 V; three LMG5200 integrated 80-V/10-A GaN half-bridges; each phase has a 5-mΩ inline shunt and INA240 current-sense amplifier, gain 20 V/V, output midpoint 1.65 V.
 - Interface signals: six complementary phase PWM inputs (AH/AL, BH/BL, CH/CL); three phase-current analog feedback signals; three scaled phase-voltage feedback signals; scaled DC-link voltage; active-low PWM enable; active-low PCB over-temperature alert; 3.3-V interface supply.
@@ -24,7 +24,7 @@ This is stronger and more current evidence than relying only on the generic Boos
 - Power: EVM generates 5 V from the bus using LM5017, has a 3.3-V LDO and 3.3-V reference. Jumper J6, when fitted, supplies 3.3 V to LaunchPad interface J1-1 with a maximum continuous current of 300 mA. Do not simultaneously power the LaunchPad from USB with J6 fitted; remove J6 for USB-powered debug or use the vendor-specified power jumper arrangement.
 - The EVM guide's current limit description and product-page rating differ from the MotorControl SDK table: the product page says 7 A RMS per phase; SPRUJ26A Table 3-1 describes the inverter as 3.5 A. Neither value should be assumed as a safe continuous application rating without confirming test conditions, cooling, PCB revision, and thermal derating. The 12-A hardware OCP threshold is not a continuous rating.
 
-## 3. Controller comparison and support classification
+## 3. 컨트롤러별 공식 지원 근거와 분류
 
 | Controller | Vendor evidence for BOOSTXL-3PHGANINV | Controller capability / integration notes | Classification |
 |---|---|---|---|
@@ -36,7 +36,7 @@ This is stronger and more current evidence than relying only on the generic Boos
 
 **Decision:** retain F280039C as the AEL-002 primary controller candidate. For the named TI MotorControl SDK Universal Lab route, it is not a custom controller pairing. A custom adapter or custom software port is only needed if AEL-002 changes the documented board revisions, connector topology, or software configuration, or if a pin-level audit identifies a mismatch.
 
-## 4. Controller-to-inverter interface matrix
+## 4. 컨트롤러–인버터 인터페이스 행렬
 
 The matrix below is the functional contract supported by the EVM guide and schematic. Do not invent MCU GPIO numbers: the EVM guide describes signals and header sites, while exact F280039C GPIO/ADC/ePWM mux assignments must be cross-checked against the matching LaunchPad schematic/pinout and the selected SDK board configuration before connection.
 
@@ -65,7 +65,7 @@ The matrix below is the functional contract supported by the EVM guide and schem
 - Motor power connector: J4, DC+ / DC−. Motor phase output connector: J3, V_A/V_B/V_C, as shown in the EVM guide.
 - The schematic lists signal groups but does not by itself authorize a connector-to-MCU pin map for every LaunchPad revision. Resolve exact net-to-header-to-GPIO/ADC/ePWM mapping from the board-revision-matched LaunchPad schematic/pinout and SDK configuration. No hand-wired adapter is approved until that table is complete.
 
-## 5. Staged current-limited validation plan — HOLD POINT
+## 5. 단계별 전류 제한 검증 계획 — HOLD POINT
 
 **No board is to be energized under this record.** This is a future procedure outline, not authorization to apply power. The user has not supplied a motor, encoder, bench supply, supply sink capability, load/inertia, cooling, or a test operator/guarding setup. A qualified engineer must review the exact hardware revisions and test setup before any power is connected.
 
@@ -92,7 +92,7 @@ The matrix below is the functional contract supported by the EVM guide and schem
 7. J6/USB power-source selection explicitly reviewed; no dual-source condition.
 8. Regenerative energy and bus overshoot are bounded before any powered deceleration test.
 
-## 6. Open verification items
+## 6. 미해결 검증 항목
 
 - Extract exact F280039C LaunchPad connector pin assignments from the matching SPRR444A schematic/pinout and reconcile each EVM net to a GPIO/ePWM/ADC channel in the selected MotorControl SDK configuration.
 - Verify the exact SDK release and project target files for F280039C and BOOSTXL-3PHGANINV; the guide's April 2024 revision is the current evidence used here, not proof that all future SDK versions preserve the same project.
@@ -101,7 +101,7 @@ The matrix below is the functional contract supported by the EVM guide and schem
 - Complete motor, encoder, supply, regenerative sink, load/inertia, motion profile, duty and cooling intake before numeric bench current limits or power-stage sizing.
 - Confirm grounding, USB/XDS110 earth path, oscilloscope probe method and any isolation requirements.
 
-## 7. Official sources
+## 7. 공식 출처
 
 - TI BOOSTXL-3PHGANINV EVM product page and its product-page supported LaunchPad list: https://www.ti.com/tool/BOOSTXL-3PHGANINV
 - TI BOOSTXL-3PhGaNInv Evaluation Module User Guide, SLUUBP1A Rev A (April 2018): https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
@@ -109,11 +109,11 @@ The matrix below is the functional contract supported by the EVM guide and schem
 - TI Motor Control SDK Universal Project and Lab, SPRUJ26A Rev A (April 2024), especially Table 3-1 and §3.2.12: https://www.ti.com/lit/ug/spruj26a/spruj26a.pdf
 - TI LAUNCHXL-F280039C product page and schematic/user-guide links: https://www.ti.com/tool/LAUNCHXL-F280039C
 
-## 8. Result
+## 8. 판정 결과
 
 F280039C is confirmed as a TI-documented MotorControl SDK evaluation pairing for BOOSTXL-3PHGANINV by SPRUJ26A Rev A, resolving the earlier false-negative inference from the product-page list alone. Exact GPIO/ADC/ePWM pin map, board revision match, power/ground configuration, current/thermal operating point and bench protection behavior remain open. **No power application, motor rotation, or hardware test is authorized or claimed.**
 
-## 9. Corrected physical header crosswalk — SENS007 Rev A ↔ LAUNCHXL-F280039C Rev A
+## 9. 수정된 물리 헤더 교차표 — SENS007 Rev A ↔ LAUNCHXL-F280039C Rev A
 
 **Correction:** the earlier claim that EVM J2/J4-40 collided with LaunchPad J4-40 GND was wrong. It mixed connector site naming/side orientation. The TI LaunchPad Rev A schematic explicitly identifies BoosterPack Site 1 as J1/J3 (pins 1–30) plus J4/J2 (pins 11–40); its pin 40 is GPIO0, not GND. The EVM SENS007 Rev A schematic labels the corresponding mating header pairs J1/J3 and J2/J4. TI's MotorControl SDK SPRUJ26A §3.2.12 explicitly instructs connecting BOOSTXL-3PHGANINV to LaunchPad J1/J3 and J4/J2 and names LAUNCHXL-F280039C as a supported target. The earlier false conflict is therefore closed at the **documented header-site and numbering level**.
 
@@ -163,14 +163,14 @@ The rendered original SENS007 Rev A sheet 5 resolves the earlier OCR ambiguity. 
 
 | EVM SENS007 signal | Exact SENS007 connection | LaunchPad Site-1 counterpart | Status |
 |---|---|---|---|
-| Active-low MCU enable request | J2/J4 pin 11 → `nEn_uC` → U12 SN74LVC1G32 input 1 | J4/J2 pin 11; SPRR444A shows GPIO22/GPIO23 selectable route | **EVM pin confirmed.** Exact LaunchPad GPIO route requires board routing/SDK configuration check. |
+| Active-low MCU enable request | J2/J4 pin 11 → `nEn_uC` → U12 SN74LVC1G32 input 1 | J4/J2 pin 11 = GPIO23; adjacent pin 12 = GPIO22 | **문서상 물리 매핑 확정.** 실제 보드 revision/배선과 SDK runtime 소유권은 별도 확인 필요. |
 | OCP input | Internal `IComp` → U12 input 2; R79 is the 0-Ω OCP link | Internal to EVM | **Schematic path confirmed.** Do not remove R79 or bypass OCP. |
 | Buffer enable | U12 output `nEnable` → U4 SN74AVC8T245 OE, package pin 22 | No separate header pin | **Internal net confirmed.** Active-low; nOE=0 enables U4. Do not treat U4 pin22 as connector pin22. |
 | Buffer direction | J2/J4 pin 19 → U4 DIR, package pin 2; R28 10-kΩ pull-up | J4/J2 pin19, GPIO5_BP | **EVM pin confirmed.** Default DIR='1', A→B. |
 | PCB overtemperature | J2/J4 pin33 OT from TMP302 OUT | J4/J2 pin33, GPIO48 | **Header mapping confirmed.** Firmware threshold/polarity/fault response still require SDK/TMP302 review. |
 | Signal ground | J2/J4 pin20 GND | J4/J2 pin20 GND | **Header mapping confirmed.** Grounding/earth setup remains a separate hold. |
 
-The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin numbers with U4 IC package pins and OCR reading order. In the original drawing U4 package pins 11/12/13 are GND and pin18 is B4; they are not alternative J2/J4 assignments for `nEn_uC` or `nEnable`. The external `nEn_uC` request is pin11; `nEnable` is the internal U12 output; U4 OE is package pin22; DIR is connector pin19. LaunchPad pin11 has a GPIO22/GPIO23 route notation, so do not hard-code one MCU GPIO until its routing and SDK configuration are confirmed.
+The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin numbers with U4 IC package pins and OCR reading order. In the original drawing U4 package pins 11/12/13 are GND and pin18 is B4; they are not alternative J2/J4 assignments for `nEn_uC` or `nEnable`. The external `nEn_uC` request is pin11; `nEnable` is the internal U12 output; U4 OE is package pin22; DIR is connector pin19. SPRR444A Rev A sheet 2와 sheet 6의 connector map에서 Site-1 J4/J2-11은 GPIO23이고, GPIO22는 인접 pin 12다. 물리 매핑은 문서상 확정되었으나 실제 보드 revision과 SDK runtime pin ownership은 아직 확인되지 않았다.
 
 ### 9.4 Ground, 3.3-V and orientation limits
 
@@ -180,15 +180,15 @@ The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin
 - SENS007 has a separate DC input connector J4 (VBUS/PGND) and motor output J3 (VA/VB/VC). These are not the BoosterPack signal header J1/J3 or J2/J4 despite overlapping connector designators in different board contexts. Always qualify connector names with the board name.
 - EVM assembly drawing SLURAY2 includes top- and bottom-side views. Its bottom-side view is the relevant view for underside BoosterPack header placement; reverse left/right when relating it to the component-side view. Use TI SDK Figure 3-14 for the stacked orientation reference, and inspect the actual pin-1/square-pad marks before mating.
 
-## 10. Corrected result and remaining blockers
+## 10. 수정된 결과와 잔여 차단 항목
 
 **Resolved from official documents:** F280039C is a documented TI MotorControl SDK pairing; the false pin-40/GND conflict is closed; EVM-to-LaunchPad Site-1 J1/J3 analog pins 1, 21–30 and J2/J4 PWM pins 40–35 map by matching header pin numbers; six PWM GPIO routes and OT pin 33 are identified.
 
-**Still unresolved:** exact nEn_uC/nEnable connector pin due conflicting schematic text extraction; as-received physical pin-1 marks/revisions; EVM J5 and LaunchPad power jumper state; GND/PGND/USB/earth measurement strategy; SDK project-specific ADC/PWM mux, SOC timing, fault handling; EVM current/thermal derating and supply regeneration.
+**여전히 미해결:** 실제 샘플의 pin-1 표시·보드 revision; EVM J5와 LaunchPad 전원 점퍼 상태; GND/PGND/USB/earth 계측 접지 계획; 정확한 SDK 프로젝트의 ADC/PWM mux·SOC timing·fault handling; EVM 전류·열 derating과 회생 에너지 처리. `nEn_uC`는 EVM J2/J4-11, LaunchPad Site-1 J4/J2-11=GPIO23으로 문서상 매핑되며, `nEnable`은 U12→U4 OE의 내부 신호로 외부 header pin이 아니다.
 
 **No-power hold remains in force.** The documentary crosswalk does not authorize stacking or energizing the hardware. First resolve the enable net and inspect actual board revisions/pin-1 marks while unpowered. No board was physically inspected, continuity-tested, stacked, powered, or driven during this work.
 
-## 11. Official sources
+## 11. 공식 출처
 
 - TI BOOSTXL-3PhGaNInv User Guide SLUUBP1A Rev A (April 2018): https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
 - TI BOOSTXL-3PhGaNInv Schematic SENS007 Rev A (2018-01-24), especially sheets 2, 4 and 5: https://www.ti.com/lit/df/sluray0a/sluray0a.pdf
@@ -200,17 +200,17 @@ The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin
 - TI Motor Control SDK Universal Project and Lab SPRUJ26A Rev A (April 2024), §3.2.12 and Figure 3-14: https://www.ti.com/lit/ug/spruj26a/spruj26a.pdf
 - TI LAUNCHXL-F280039C product page: https://www.ti.com/tool/LAUNCHXL-F280039C
 
-## 12. Final conclusion
+## 12. 최종 결론
 
-The prior J4-40/GND conflict was an interpretation error, not a documented incompatibility. Official drawings support a direct Site-1 header-number crosswalk for the analog and six PWM signal groups, and the SDK guide explicitly documents this board pairing. The OT signal also maps to the same-numbered GPIO header position. The active-low enable/control net remains ambiguous in the parsed schematic evidence and is deliberately left unresolved. **Do not stack or apply power until this enable-pin ambiguity, sample pin-1 orientation, board revision and power/ground jumper states are verified.**
+The prior J4-40/GND conflict was an interpretation error, not a documented incompatibility. Official drawings support a direct Site-1 header-number crosswalk for the analog and six PWM signal groups, and the SDK guide explicitly documents this board pairing. The OT signal also maps to the same-numbered GPIO header position. The physical enable request is now resolved at the schematic/header level: EVM J2/J4-11 (`nEn_uC`) mates to LaunchPad Site-1 J4/J2-11 = GPIO23; `nEnable` is an internal U12 output to U4 OE, not a separate connector pin. Exact SDK GPIO23 runtime ownership remains unverified. **Do not stack or apply power until sample pin-1 orientation, board revision, EVM J5 and LaunchPad power/ground jumper states are physically verified by an authorized qualified person.**
 
 
-## Enable/power-link audit update
+## Enable·전원 링크 감사 갱신
 
 See [SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md](SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md) for the rendered-sheet-5 net trace, correction of the J5 designator, LaunchPad JP1/JP2A/JP2B vs JP4–JP7 distinctions, and the remaining sample-specific no-power hold. The SENS007 nEn_uC and DIR header pins are resolved at the schematic level; actual board revisions, pin-1 marks and jumper population remain unverified.
 
 
-## 13. Follow-up: F280039C GPIO23, SDK pin ownership, OCP and thermal audit (2026-11-27)
+## 13. 후속 검토: F280039C GPIO23, SDK 핀 소유권, OCP·열 보호 (2026-11-29)
 
 - Corrected the earlier "GPIO22/GPIO23 selection at pin 11" wording. SPRR444A Rev A sheet 2 and its sheet-6 signal-to-connector map show Site-1 J4/J2-11 = GPIO23 and J4/J2-12 = GPIO22. Since SENS007 `nEn_uC` is EVM J2/J4-11, its physical LaunchPad counterpart is GPIO23. GPIO22 is adjacent pin 12, not an alternate for this net.
 - SPRUJ26A §3.2.2 documents the F280039C board files path and says install JP1, JP2 and J101 for the SDK setup; §3.2.12 documents the EVM pairing. The guide's optional command-switch example uses GPIO23 as an input (pin config GPIO_23_GPIO23, input direction, pull-up, 3-sample qualification). This is not an inverter-enable pinmux definition. Reusing it unchanged for SENS007 would conflict with the required GPIO23 output ownership for `nEn_uC`. Exact installed SDK project/HAL/SysConfig ownership remains unverified; do not assign firmware pinmux until that source is reviewed.
@@ -221,7 +221,7 @@ See [SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md](SENS007_ENABLE_AND_POWER_JUMPER_A
 - No firmware, test or CI definitions changed. No board mating, measurement, energization or motor test. **NO POWER / NO STACK remains.**
 
 
-## 14. SDK source boundary and fault recovery requirements (2026-11-27)
+## 14. SDK 소스 경계와 고장 복구 요구사항 (2026-11-29)
 
 - TI 5.02 release notes list F28003x Universal Lab + LAUNCHXL-F280039C + BOOSTXL-3PHGANINV. TI advertises SDK 6.00.00.00 (2026-03-31), but its export-controlled installer was not inspected.
 - Inspected public TI motor-control-sdk full tree has no F28003x Universal Lab project/HAL/SysConfig. Exact GPIO23 ownership, target ePWM TZ sources/actions/ISR and re-arm flow are unverified.
