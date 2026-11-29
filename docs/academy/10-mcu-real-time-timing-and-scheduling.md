@@ -118,9 +118,9 @@ f_{\mathrm{SYS}}=10\,\mathrm{MHz}\times\frac{24}{1\times2}
 
 ---
 
-## 2. 타이머 counter와 prescaler
+## 2. 타이머 카운터와 분주기
 
-### 2.1 Timer tick
+### 2.1 타이머 tick
 
 타이머 입력 클록이 \(f_{\mathrm{timer}}\), prescaler 분주비가 \(P\)라면
 
@@ -144,7 +144,7 @@ T_{\mathrm{tick}}=1\,\mu s
 
 10 μs를 재려면 10 tick이 필요하다. 단위 검산: 1 MHz = 10⁶ s⁻¹, 역수는 10⁻⁶ s다.
 
-### 2.2 Up-count period
+### 2.2 단방향 증가 카운트 주기
 
 0부터 period register 값 \(R\)까지 세고, 양 끝점을 포함해 \(R+1\) tick마다 반복하는 일반적인 up-counter 모델은
 
@@ -164,7 +164,7 @@ f_{\mathrm{event}}=\frac{2\times10^6}{2000}=1\,\mathrm{kHz}
 
 주의: 실제 주변장치의 period 이벤트, zero 이벤트, reload, inclusive/exclusive count 규칙은 장치마다 다르다. 식은 counter 동작을 정의한 뒤 적용해야 한다.
 
-### 2.3 Up-down count
+### 2.3 양방향 증가·감소 카운트
 
 이상적인 대칭 up-down counter가 0에서 \(R\)까지 증가한 뒤 0으로 감소하는 경우의 기본 근사는
 
@@ -178,7 +178,7 @@ f_{\mathrm{event}}\approx\frac{f_{\mathrm{tick}}}{2R}
 
 endpoint 처리에 따라 정확히 \(2R\) 또는 인접 tick 보정이 달라질 수 있으므로 실제 장치의 time-base 설명과 예제를 따른다. PWM에서 center-aligned와 edge-aligned 주파수 식을 혼동하지 않는다.
 
-### 2.4 Counter overflow와 wrap
+### 2.4 카운터 오버플로와 순환
 
 N비트 unsigned counter는 \(0\)부터 \(2^N-1\)까지 증가한 뒤 0으로 돌아간다. 한 번의 wrap을 가정하면 unsigned 차분은
 
@@ -198,9 +198,9 @@ tick이 0.5 μs이면 경과시간은 \(18\times0.5=9\,\mu s\)다.
 
 ---
 
-## 3. Capture와 compare: 시간을 읽고 이벤트를 예약한다
+## 3. 캡처와 비교: 시간을 읽고 이벤트를 예약한다
 
-### 3.1 Input capture
+### 3.1 입력 캡처(input capture)
 
 Input capture는 외부 입력의 지정 edge가 들어온 순간 timer counter 값을 하드웨어 레지스터에 복사하는 기능이다. CPU가 interrupt를 처리하는 시각을 edge 시각으로 착각하지 않게 해준다.
 
@@ -231,7 +231,7 @@ f=\frac{1}{2.5\,ms}=400\,Hz
 
 단위 검산: count는 무차원, count/(count/s)=s다.
 
-### 3.2 Output compare
+### 3.2 출력 비교(output compare)
 
 Output compare는 counter가 미리 지정한 compare 값에 도달했을 때 출력 toggle/set/clear, interrupt, DMA request 또는 다른 주변장치 이벤트를 발생시키는 기능이다. CPU가 매번 시간을 재서 GPIO를 바꾸는 방식보다 event timing의 지터를 줄일 수 있다.
 
@@ -244,7 +244,7 @@ Compare 예약 시 확인할 항목:
 - event가 interrupt인지 DMA인지 output action인지
 - 동일 counter에 여러 compare channel이 있을 때 우선순위/충돌
 
-### 3.3 Capture와 compare를 센서별로 적용하기
+### 3.3 센서별 캡처·비교 기능 적용
 
 - A/B 증분 엔코더: QEP 하드웨어 quadrature decoder가 우선 후보이며, 단순 GPIO interrupt로 모든 edge를 처리하면 CPU 부하와 edge 손실 위험이 커질 수 있다.
 - Z index: QEP index/latch 기능 또는 별도 capture 입력을 검토한다. Z가 곧 모터 전기각 영점이라는 뜻은 아니다.
@@ -254,7 +254,7 @@ Compare 예약 시 확인할 항목:
 
 ---
 
-## 4. QEP와 quadrature decoding
+## 4. QEP와 직교 위상 디코딩(quadrature decoding)
 
 ### 4.1 A/B 두 신호의 위상 관계
 
@@ -272,7 +272,7 @@ Compare 예약 시 확인할 항목:
 
 정상적인 Gray-code 인접 전이에서는 한 번에 한 비트만 변한다. 두 비트가 동시에 바뀌어 보이면 신호 노이즈, 입력 필터 지연, 샘플 누락, 비동기 관측 또는 실제 배선 문제가 원인일 수 있다. 단일 관측만으로 기계 고장으로 단정하지 않는다.
 
-### 4.2 x1/x2/x4 카운트
+### 4.2 x1/x2/x4 카운트 방식
 
 - x1: 한 채널의 한 edge 종류만 세는 방식
 - x2: 한 채널의 양쪽 edge를 세는 방식
@@ -373,7 +373,7 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 ## 5. 입력 동기화와 디지털 필터
 
-### 5.1 비동기 입력과 metastability
+### 5.1 비동기 입력과 메타안정성(metastability)
 
 외부 엔코더·Hall 신호는 MCU 내부 clock과 동기화되어 있지 않을 수 있다. 입력 전이가 flip-flop의 setup/hold window 근처에 오면 metastability가 발생할 확률이 0이 되지 않는다.
 
@@ -384,7 +384,7 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 - input filter와 synchronizer의 최대 지연을 센서 최대 edge rate와 비교한다.
 - 비동기 GPIO를 CPU가 임의 시점에 읽는 것만으로 glitch-free quadrature decoding을 보장하지 않는다.
 
-### 5.2 Digital qualification/filter
+### 5.2 디지털 입력 qualification과 필터
 
 디지털 필터는 짧은 glitch를 제거할 수 있지만, 너무 길면 실제 edge를 늦추거나 빠뜨린다. 예를 들어 N회 연속 동일 샘플이 확인되어야 입력을 바꾸는 필터라면, 샘플 주기가 \(T_q\)일 때 이상적인 지연 규모는 대략 N·\(T_q\)에 비례한다. 실제 지연은 샘플 위상과 구현 방식에 따라 달라진다.
 
@@ -403,9 +403,9 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 ---
 
-## 6. Interrupt architecture, priority, latency와 jitter
+## 6. 인터럽트 구조·우선순위·지연·지터
 
-### 6.1 Interrupt는 이벤트를 처리하는 예약 통로다
+### 6.1 인터럽트는 이벤트 처리를 요청하는 통로다
 
 주변장치는 event를 발생시키고, interrupt controller는 pending 상태와 enable, priority, mask 규칙에 따라 CPU에 처리를 요청한다. CPU는 현재 명령 경계, critical section, higher-priority ISR, exception entry 규칙 등에 영향을 받는다.
 
@@ -431,7 +431,7 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 주변장치 interrupt flag, interrupt controller pending bit, CPU global mask는 서로 다른 상태일 수 있다. 어떤 flag를 어떤 순서로 clear/acknowledge해야 하는지는 MCU 문서와 SDK 예제로 확인한다.
 
-### 6.2 Priority와 nesting
+### 6.2 우선순위와 중첩(nesting)
 
 높은 priority interrupt가 낮은 priority ISR을 선점할 수 있는지, 동일 priority가 어떤 순서로 처리되는지, nesting enable이 언제 허용되는지 확인한다.
 
@@ -446,7 +446,7 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 모든 ISR에서 nesting을 켜는 것이 빠른 설계는 아니다. 최소한의 hard real-time ISR을 짧게 유지하고, 긴 계산·통신·로그는 낮은 우선순위 task 또는 background loop로 이동한다.
 
-### 6.3 Interrupt latency와 jitter
+### 6.3 인터럽트 지연과 지터
 
 Latency는 이벤트 발생부터 해당 처리 단계가 시작되거나 완료될 때까지의 시간이다. 측정 기준을 먼저 정의한다.
 
@@ -473,7 +473,7 @@ L_{\mathrm{software}}
 
 **가상 예제:** 입력 synchronizer 0.1 μs, interrupt mask 0.8 μs, higher-priority blocking 0.4 μs, exception entry 0.2 μs라면 ISR 첫 명령까지의 예산 예시는 1.5 μs다. 이 수치는 가상이며 실제 C2000 또는 AEL-002 latency가 아니다.
 
-### 6.4 ISR에서 해야 할 일과 하지 말아야 할 일
+### 6.4 ISR에서 수행할 작업과 피해야 할 작업
 
 빠른 제어 ISR에 적합한 작업:
 
@@ -498,9 +498,9 @@ ISR 안의 함수 호출도 실행시간과 stack, library 구현을 포함해 �
 
 ---
 
-## 7. Critical section, atomic snapshot과 race condition
+## 7. 임계 구역·원자적 스냅샷과 경쟁 조건
 
-### 7.1 Race condition
+### 7.1 경쟁 조건(race condition)
 
 한 변수를 ISR과 main loop가 동시에 읽고 쓴다고 하자.
 
@@ -512,7 +512,7 @@ ISR 안의 함수 호출도 실행시간과 stack, library 구현을 포함해 �
 
 C 언어에서 volatile은 최적화 제약을 위한 한정자이지, 여러 바이트의 원자성이나 thread/ISR 동기화를 자동 보장하지 않는다. MCU의 atomic instruction과 C compiler memory model을 별도로 확인해야 한다.
 
-### 7.2 Critical section
+### 7.2 임계 구역(critical section)
 
 공유 데이터 갱신 중 짧은 구간에서 관련 interrupt를 mask하거나, 지원되는 atomic primitive를 사용해 일관성을 지킨다. 단, critical section은 interrupt latency를 증가시킨다.
 
@@ -525,7 +525,7 @@ C 언어에서 volatile은 최적화 제약을 위한 한정자이지, 여러 �
 5. 64-bit 값을 32-bit MCU에서 공유할 때 torn read 가능성을 검토한다.
 6. DMA가 같은 buffer를 쓰는 동안 CPU가 읽지 않도록 ownership으로 관리한다.
 
-### 7.3 Atomic snapshot 기법
+### 7.3 원자적 스냅샷 기법
 
 **방법 A — 짧은 interrupt mask:** writer가 ISR인 경우 main loop가 snapshot을 복사하는 동안 해당 writer interrupt를 잠시 mask한다. copy가 짧고 mask가 허용되는 경우에만 사용한다.
 
@@ -542,7 +542,7 @@ C 언어에서 volatile은 최적화 제약을 위한 한정자이지, 여러 �
 
 **방법 C — double buffer와 ownership:** writer가 현재 reader가 사용 중이지 않은 buffer에 완성된 snapshot을 기록하고, 완료 시 index를 원자적으로 publish한다. buffer가 재사용되기 전에 reader가 사용을 끝냈는지 확인한다.
 
-### 7.4 FOC에 필요한 coherent snapshot
+### 7.4 FOC에 필요한 일관된 스냅샷
 
 08장 Park 변환에는 \(i_a,i_b,i_c\), ADC timestamp, rotor electrical angle, sensor quality, bus voltage와 fault state가 일관된 시간 기준으로 필요하다. 서로 다른 시각에 갱신된 값을 섞으면 실제로는 존재하지 않았던 상태를 계산할 수 있다.
 
@@ -557,7 +557,7 @@ C 언어에서 volatile은 최적화 제약을 위한 한정자이지, 여러 �
 
 ---
 
-## 8. DMA와 double buffering
+## 8. DMA와 이중 버퍼링(double buffering)
 
 ### 8.1 DMA가 필요한 이유
 
@@ -565,7 +565,7 @@ DMA(Direct Memory Access)는 CPU가 매 sample마다 데이터를 복사하지 �
 
 DMA가 CPU 부하를 줄여도 데이터 일관성·버스 경쟁·완료 시점·buffer 재사용 문제는 남는다. DMA transfer complete interrupt는 데이터가 완성되었다는 신호이지, 소비자가 이미 읽었다는 뜻이 아니다.
 
-### 8.2 Double-buffer ownership
+### 8.2 이중 버퍼의 소유권 관리
 
 두 개의 buffer A/B를 사용한다고 하자.
 
@@ -588,7 +588,7 @@ DMA가 CPU 부하를 줄여도 데이터 일관성·버스 경쟁·완료 시점
 
 READY buffer가 CPU가 소비하기 전에 다시 채워져야 하는 상황이면 overrun이다. 오래된 데이터를 조용히 덮어쓰지 말고 sequence gap, missed frame, overrun count를 기록하고 제어 영향에 따라 fault 또는 degraded mode를 선택한다.
 
-### 8.3 Cache와 memory coherency
+### 8.3 캐시와 메모리 일관성
 
 cache가 있는 MCU에서는 DMA가 RAM에 쓴 값이 CPU cache에 남아 있거나, CPU가 cache에만 쓴 값이 DMA가 보는 RAM에 반영되지 않는 문제가 생길 수 있다. 해결책은 MCU/컴파일러/SDK가 정의한 cache clean/invalidate, non-cacheable memory, memory barrier 및 DMA alignment 규칙을 따르는 것이다.
 
@@ -609,9 +609,9 @@ cache가 없는 MCU라고 해서 ownership과 ordering 문제가 사라지는 �
 
 ---
 
-## 9. PWM time-base와 ADC trigger
+## 9. PWM 시간 기준(time-base)과 ADC 트리거
 
-### 9.1 PWM counter가 제어 주기의 기준이 된다
+### 9.1 PWM 카운터가 제어 주기의 기준이 된다
 
 PWM time-base는 주기적인 counter를 만들고 compare 값에 따라 출력 전이를 발생시킨다. edge-aligned PWM은 일반적으로 한 방향 count를 사용하고, center-aligned PWM은 up-down count로 대칭 파형을 만든다.
 
@@ -655,7 +655,7 @@ f_{\mathrm{PWM}}\approx\frac{f_{\mathrm{TBCLK}}}{2R}
 
 SOC(Start of Conversion)는 변환 요청 이벤트다. SOC event 시각과 실제 입력 sampling aperture가 같은 시각이라고 단정하지 않는다. ADC trigger synchronizer, arbitration, acquisition window, sample-and-hold 동작이 관여할 수 있다.
 
-### 9.3 Acquisition time과 conversion time
+### 9.3 ADC 획득 시간과 변환 시간
 
 ADC acquisition 동안 입력 신호는 sample capacitor에 충분히 settle되어야 한다. 입력 소스 임피던스, 외부 RC filter, ADC switch resistance, sample capacitor, 채널 전환 전압 차이, reference settling이 필요 시간을 결정한다.
 
@@ -686,7 +686,7 @@ ADC conversion time은 acquisition 이후 내부 변환이 완료되어 result�
 
 **주의:** sample aperture와 conversion complete를 분리한다. FOC 전류값은 conversion complete 시점이 아니라 acquisition aperture 근처의 아날로그 입력을 대표한다. Park 각도 timestamp는 해당 aperture와 일치시켜야 한다.
 
-### 9.4 Center-aligned PWM에서 샘플링 창
+### 9.4 중앙 정렬 PWM의 샘플링 창
 
 스위칭 edge 직후에는 전류 센서, 션트, 증폭기, 배선에 transient가 발생할 수 있다. ADC sample은 스위칭 과도와 충분히 떨어진 유효 창에 배치해야 한다.
 
@@ -729,9 +729,9 @@ T_{\mathrm{path}}=0.5+0.8+4+25=30.3\,\mu s
 
 ---
 
-## 10. 09장 센서 timestamp와 08장 Park angle을 하나의 시간축으로 연결하기
+## 10. 09장 센서 timestamp와 08장 Park 전기각을 하나의 시간축으로 연결하기
 
-### 10.1 가장 중요한 규칙: 각도에는 시각이 붙어야 한다
+### 10.1 핵심 규칙: 각도에는 측정 시각이 붙어야 한다
 
 09장의 sensor data contract는 position/angle, speed, timestamp, validity/status를 함께 다룬다. 08장의 Park 변환은 current sample과 같은 시각 기준의 electrical angle을 필요로 한다.
 
@@ -743,7 +743,7 @@ T_{\mathrm{path}}=0.5+0.8+4+25=30.3\,\mu s
 
 센서 frame을 CPU가 읽은 시각 \(t_r\)은 센서 측정 시각 \(t_m\)과 같지 않을 수 있다. SPI/serial frame 전송 시간과 interrupt latency 때문에 \(t_r>t_m\)일 수 있다.
 
-### 10.2 각도 예측식
+### 10.2 시각 보정 각도 예측식
 
 센서에서 얻은 electrical angle \(\theta_e(t_m)\), electrical angular velocity \(\omega_e(t_m)\)가 있다면 일정 속도 가정에서 ADC aperture 시각의 각도는
 
@@ -772,7 +772,7 @@ T_{\mathrm{path}}=0.5+0.8+4+25=30.3\,\mu s
 
 이다. rpm을 rad/s로 바꾸는 과정도 반드시 포함한다.
 
-### 10.3 계산 예제 — ADC aperture 기준 각도 보정
+### 10.3 계산 예제 — ADC 표본화 시점 기준 각도 보정
 
 가상의 센서 데이터:
 
@@ -812,7 +812,7 @@ T_{\mathrm{path}}=0.5+0.8+4+25=30.3\,\mu s
 
 단위 검산: rad/s × s = rad. 이 예제의 rpm, pole pair, delay는 교육용 가정이며 AEL-002의 실제 값이 아니다.
 
-### 10.4 Park 변환은 sample timestamp에 맞춘다
+### 10.4 Park 변환은 전류 표본 시각에 맞춘다
 
 08장의 FOC current loop를 시간 순서로 다시 쓰면:
 
@@ -829,7 +829,7 @@ T_{\mathrm{path}}=0.5+0.8+4+25=30.3\,\mu s
 
 센서 angle을 ISR 실행 시각의 값으로 그대로 Park에 넣으면 sample 시각과 angle 시각이 어긋날 수 있다. 이 오차는 09장의 지연에 의한 전기각 오차와 같다.
 
-### 10.5 PWM 반영 시각까지의 예측은 별도 문제다
+### 10.5 PWM 출력 반영 시각 예측은 별도 문제다
 
 Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반면 voltage command가 실제로 적용되는 시각 \(t_u\)까지의 회전자 회전은 제어 plant의 계산 지연과 PWM update delay에 영향을 준다.
 
@@ -840,7 +840,7 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 
 모든 구현이 동일한 예측 전략을 쓰는 것은 아니다. 실제 지연 보상은 전류 루프 안정도·모터 모델·PWM update 정책으로 검증해야 한다.
 
-### 10.6 Sensor freshness와 FOC validity
+### 10.6 센서 데이터 최신성과 FOC 유효성
 
 다음 조건을 만족하지 못하면 angle을 무기한 외삽하지 않는다.
 
@@ -858,9 +858,9 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 
 ---
 
-## 11. Deterministic scheduling, WCET와 deadline
+## 11. 결정론적 스케줄링, 최악 실행 시간(WCET)과 마감 시간(deadline)
 
-### 11.1 주기적 작업과 event-driven 작업
+### 11.1 주기 작업과 이벤트 기반 작업
 
 서보드라이브 펌웨어는 보통 다음 종류의 작업을 가진다.
 
@@ -876,7 +876,7 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 
 실제 우선순위는 safety analysis와 deadline에 따라 정한다. 표의 상대 순서는 개념 예시다.
 
-### 11.2 WCET
+### 11.2 최악 실행 시간(WCET)
 
 WCET(Worst-Case Execution Time)는 정의한 실행 경로와 환경에서 작업이 완료되는 최악 실행시간의 상한이다. 평균 실행시간이나 한 번 측정한 최대값과 같지 않다.
 
@@ -895,7 +895,7 @@ WCET에 영향을 주는 요소:
 
 WCET 근거는 정적 분석, 명령/메모리 모델, 타깃 계측, worst-case 입력, 동시 DMA/interrupt 부하를 조합한다. 한 번의 GPIO toggle 측정은 평균 또는 관측값일 뿐, 그 자체로 WCET 증명이 아니다.
 
-### 11.3 Deadline와 response time
+### 11.3 마감 시간과 응답 시간
 
 주기 \(T\) 안에 작업이 끝나야 한다면 deadline \(D\le T\)를 정의한다. 단순 CPU utilization 근사:
 
@@ -918,7 +918,7 @@ R_i=C_i+B_i+\sum_{j\in hp(i)}
 
 여기서 \(B_i\)는 blocking, \(hp(i)\)는 더 높은 우선순위 작업, \(J_j\)는 release jitter다. 실제 시스템에서는 interrupt/task 모델, self-suspension, DMA, multicore와 제조사 실행 모델에 맞게 확장해야 한다.
 
-### 11.4 가상 utilization 예제
+### 11.4 가상 CPU 이용률 계산 예제
 
 세 작업을 가정한다.
 
@@ -935,7 +935,7 @@ U=\frac{5}{50}+\frac{8}{1000}+\frac{40}{2000}
 
 CPU utilization 근사는 12.8%다. 그러나 이것만으로 50 μs current loop의 deadline이 보장되는 것은 아니다. sensor ISR가 FOC를 선점하는지, 통신 task가 critical section으로 차단하는지, DMA가 버스 지연을 만드는지 분석해야 한다.
 
-### 11.5 Deadline miss와 overrun
+### 11.5 마감 시간 위반과 실행 초과
 
 - **Deadline miss:** 작업이 정해진 시각까지 완료되지 못함.
 - **Overrun:** 다음 release가 오기 전에 이전 실행이 끝나지 않거나, buffer/ADC/PWM update가 다음 주기와 충돌함.
@@ -957,19 +957,19 @@ Overrun을 발견하면 다음을 기록한다.
 
 ---
 
-## 12. Watchdog와 overrun 대응
+## 12. 감시 타이머(watchdog)와 실행 초과 대응
 
-### 12.1 Watchdog의 목적
+### 12.1 감시 타이머의 목적
 
 Watchdog은 소프트웨어가 정상적인 진행을 멈추거나 정해진 시간 내에 progress를 증명하지 못할 때 reset 또는 fault response를 유도한다. watchdog feed를 단순히 main loop에서 무조건 수행하면 일부 task가 멈춰도 watchdog이 계속 갱신될 수 있다.
 
 더 나은 구조는 필수 task의 progress token/sequence를 확인하고, 모든 필수 task가 해당 cycle에서 성공했을 때만 watchdog service를 허용하는 것이다.
 
-### 12.2 Window watchdog 개념
+### 12.2 윈도 감시 타이머 개념
 
 일부 MCU는 너무 빨리 또는 너무 늦게 watchdog을 갱신해도 fault를 발생시키는 window mode를 제공한다. 이 기능은 runaway loop와 stuck execution을 탐지하는 데 도움을 줄 수 있지만, clock failure, reset cause, watchdog independence, startup grace period를 포함해 검토해야 한다.
 
-### 12.3 Overrun 상태 흐름
+### 12.3 실행 초과 상태 흐름
 
     BOOT_SAFE
        |
@@ -1001,7 +1001,7 @@ Watchdog은 소프트웨어가 정상적인 진행을 멈추거나 정해진 시
 
 하드웨어 fault가 발생하면 CPU가 ISR을 실행할 때까지 기다려 PWM을 끄는 구조만으로는 부족할 수 있다. 독립적인 comparator/trip/gate-disable 경로가 먼저 출력을 안전하게 만들고, CPU는 이후 원인 기록과 supervised re-arm을 담당하도록 계층을 나눈다. 실제 보호 경로는 별도 하드웨어 근거와 시험이 필요하다.
 
-### 12.4 Watchdog service 조건 예시
+### 12.4 감시 타이머 갱신 조건 예시
 
 - current control cycle ID 증가 확인
 - ADC conversion/DMA buffer 정상 완료 확인
@@ -1046,7 +1046,7 @@ Watchdog timeout은 CPU clock, low-power mode, peripheral clock domain, oscillat
                                            |
                                active load event t_u
 
-### 13.2 의사코드 — event-driven 구조
+### 13.2 의사코드 — 이벤트 기반 실행 구조
 
     on_pwm_adc_event_or_completion():
         cycle = get_current_cycle_id()
@@ -1106,7 +1106,7 @@ Watchdog timeout은 CPU clock, low-power mode, peripheral clock domain, oscillat
 
 ---
 
-## 14. AEL-002 설정·요구사항 TBD 표
+## 14. AEL-002 설정·요구사항 미확정(TBD) 표
 
 | 항목 | 현재 상태 | 확정에 필요한 근거 |
 |---|---|---|
@@ -1140,7 +1140,7 @@ TI F28003x DriverLib 문서에는 SYSCTL clock configuration, ePWM time-base/eve
 
 ---
 
-## 15. 가상 통합 타이밍 예제
+## 15. 가상 통합 타이밍 계산 예제
 
 다음 값은 계산 연습용이며 실제 AEL-002 설정이 아니다.
 
@@ -1176,9 +1176,9 @@ SOC부터 PWM active update까지의 가상 경로는
 
 ---
 
-## 16. 검증 템플릿
+## 16. 검증 기록 서식
 
-### 16.1 Clock tree 검증 기록
+### 16.1 클록 트리 검증 기록
 
 | 필드 | 기록 |
 |---|---|
@@ -1195,7 +1195,7 @@ SOC부터 PWM active update까지의 가상 경로는
 | expected vs measured error | TBD |
 | reviewer / date / evidence link | TBD |
 
-### 16.2 Timer/QEP/eCAP 검증 기록
+### 16.2 타이머·QEP·eCAP 검증 기록
 
 | 항목 | 시험 방법 | 합격 기준 |
 |---|---|---|
@@ -1210,7 +1210,7 @@ SOC부터 PWM active update까지의 가상 경로는
 | Hall transition | 유효/무효 상태 sequence 주입 | invalid transition 검출·safe response |
 | timestamp wrap | counter rollover injection | age/ordering 계산 정확 |
 
-### 16.3 Interrupt/WCET 검증 기록
+### 16.3 인터럽트·WCET 검증 기록
 
 | 항목 | 기록 |
 |---|---|
@@ -1227,7 +1227,7 @@ SOC부터 PWM active update까지의 가상 경로는
 | overrun counter and fault action | TBD |
 | evidence / reviewer | TBD |
 
-### 16.4 ADC/PWM timing 검증 기록
+### 16.4 ADC/PWM 타이밍 검증 기록
 
 | 항목 | 기록 |
 |---|---|
@@ -1245,7 +1245,7 @@ SOC부터 PWM active update까지의 가상 경로는
 | SOC-to-active-output worst latency | TBD |
 | measured sample noise / repeatability | TBD |
 
-### 16.5 DMA ownership 검증 기록
+### 16.5 DMA 소유권 검증 기록
 
 - [ ] DMA가 FILLING buffer에만 쓴다.
 - [ ] CPU는 READY/READING 상태 buffer만 읽는다.
@@ -1256,7 +1256,7 @@ SOC부터 PWM active update까지의 가상 경로는
 - [ ] cache clean/invalidate 및 memory barrier 필요성을 확인했다.
 - [ ] fault/reset 도중 in-flight DMA를 안전하게 정리한다.
 
-### 16.6 FOC sensor-time alignment 검증 기록
+### 16.6 FOC 센서·전류 표본 시각 정합 검증 기록
 
 - [ ] ADC aperture 시각의 정의가 문서화되었다.
 - [ ] encoder/QEP/Hall/Resolver/absolute frame의 timestamp 의미가 구분되었다.
@@ -1267,10 +1267,10 @@ SOC부터 PWM active update까지의 가상 경로는
 - [ ] stale sensor, CRC error, timeout, timestamp reversal에서 출력 안전 동작을 확인했다.
 - [ ] PWM active update 시각 \(t_u\)와 ADC aperture \(t_s\)를 혼동하지 않았다.
 
-### 16.7 Fault/overrun 검증 기록
+### 16.7 고장·실행 초과 검증 기록
 
 
-### 추가 timing requirement matrix
+### 추가 타이밍 요구사항 행렬
 
 | ID | 경로 | 기준 시각 | 측정/검증 방법 | 결과 |
 |---|---|---|---|---|
@@ -1284,7 +1284,7 @@ SOC부터 PWM active update까지의 가상 경로는
 | TIM-08 | shadow write → active PWM | load event | scope / logic analyzer | TBD |
 | TIM-09 | sensor event → actuation | sensor timestamp | synchronized capture | TBD |
 
-### 추가 software fault-injection matrix
+### 추가 소프트웨어 고장 주입 행렬
 
 | ID | 주입 조건 | 기대 결과 |
 |---|---|---|
@@ -1507,7 +1507,7 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 
 ---
 
-## 19. 설계 리뷰 질문
+## 19. 설계 검토 질문
 
 실제 구현 리뷰에서 다음 질문에 답하지 못하면 peripheral configuration을 확정하지 않는다.
 
@@ -1542,7 +1542,7 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 7. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
 8. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
 
-### 적용 주의
+### 적용 범위와 주의사항
 
 - Peripheral reference guide는 제품군 공통 설명이며 모든 peripheral이 모든 part에 존재한다는 보장이 아니다.
 - DriverLib API guide는 API 설명이지 실제 보드의 pin mux, connector wiring, jumper setting 또는 특정 프로젝트의 SDK version 증거가 아니다.
