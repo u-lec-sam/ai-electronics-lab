@@ -19,13 +19,13 @@
 5. SVPWM의 d/q 전압 벡터 한계, DC 링크 전압 변화, 축 우선순위 및 벡터 크기 조정을 구현 가능한 규칙으로 정의한다.
 6. 역계산/조건부 적분 안티 와인드업, 초기화(reset), 무효 샘플에서의 적분기 동결(freeze)을 설계한다.
 7. 센서/필터/ADC/연산/PWM 갱신 지연을 분해·합산하고 위상 여유(phase margin) 및 대역폭 한계를 계산한다.
-8. \(R_s,L_d,L_q,\psi_f,V_{dc}\) 불확도에 대한 corner sweep과 host/SIL 검증을 정의한다.
+8. \(R_s,L_d,L_q,\psi_f,V_{dc}\) 불확도에 대한 최악 조건 스윕과 Host/SIL 검증을 정의한다.
 
 ---
 
 ## 1. 좌표계·부호·PMSM 모델 계약
 
-이 장은 08장의 진폭 불변 Clarke/Park 규약을 따른다. \(d\)축은 PM 자속 방향, \(q\)축은 전기각 기준 \(+90^\circ\) 방향이다. 양의 상전류 방향은 인버터에서 모터로 흐르는 방향이다. 다른 Park 부호·정규화 SDK를 쓰면 feed-forward와 torque 부호를 다시 유도해야 한다.
+이 장은 08장의 진폭 불변 Clarke/Park 규약을 따른다. \(d\)축은 PM 자속 방향, \(q\)축은 전기각 기준 \(+90^\circ\) 방향이다. 양의 상전류 방향은 인버터에서 모터로 흐르는 방향이다. 다른 Park 부호·정규화 규약의 SDK를 사용하면 선행 보상과 토크 부호를 다시 유도해야 한다.
 
 | 기호 | 정의 | 단위 |
 |---|---|---|
@@ -71,7 +71,7 @@ v_q=R_si_q+L_q\frac{di_q}{dt}+\omega_e(L_di_d+\psi_f)
 - \(\omega_e=p\omega_m\)이다. 기계각속도를 전기각속도로 잘못 넣으면 극쌍수 배수의 오차가 발생한다.
 - 이 모델은 포화·교차 포화·철손·고주파 표피 효과(skin effect)·데드타임(deadtime)·PWM 비선형성·온도 변화·센서 지연을 생략한 제어 설계용 기본 모델이다.
 
-전류 루프를 튜닝할 때 \(\omega_e\)가 제어 한 주기 동안 거의 일정하다고 보는 operating-point approximation을 쓴다. 고속/급가속에서 이 가정이 무너지면 feed-forward와 plant의 time-varying coupling을 별도로 검증한다.
+전류 루프를 튜닝할 때 \(\omega_e\)가 제어 한 주기 동안 거의 일정하다고 보는 운전점 근사(operating-point approximation)을 쓴다. 고속/급가속에서 이 가정이 무너지면 선행 보상과 플랜트의 시간 변화 결합을 별도로 검증한다.
 
 ## 2. 축간 결합 보상(Decoupling)과 선행 보상(feed-forward) 유도
 
@@ -107,7 +107,7 @@ G_q(s)=\frac{I_q(s)}{U_q(s)}=\frac{1}{L_qs+R_s}
 
 가 된다. PI 제어기가 보상할 대상은 각 축의 RL 플랜트이며, 교차 결합 항과 영구자석 역기전력은 선행 보상으로 먼저 상쇄한다.
 
-**부호 sanity check:** \(i_q>0,\omega_e>0\)일 때 d축 plant에 나타나는 coupling은 \(+\omega_eL_qi_q\)이므로 이를 상쇄하려면 \(v_d^*\)에 \(-\omega_eL_qi_q\)를 더해야 한다. \(i_d=0,\omega_e>0,\psi_f>0\)이면 q축 역기전력은 \(+\omega_e\psi_f\)이므로 이를 선보상하려면 \(v_q^*\)에 \(+\omega_e\psi_f\)가 들어간다.
+**부호 타당성 검산:** \(i_q>0,\omega_e>0\)일 때 d축 플랜트에 나타나는 축간 결합 항은 \(+\omega_eL_qi_q\)이므로 이를 상쇄하려면 \(v_d^*\)에 \(-\omega_eL_qi_q\)를 더해야 한다. \(i_d=0,\omega_e>0,\psi_f>0\)이면 q축 역기전력은 \(+\omega_e\psi_f\)이므로 이를 선행 보상하려면 \(v_q^*\)에 \(+\omega_e\psi_f\)가 들어간다.
 
 ### 2.1 선행 보상만으로 축간 결합을 완전히 제거할 수 없는 이유
 
@@ -161,17 +161,17 @@ K_p\frac{s+R/L}{s}\frac{1}{Ls+R}
 =\frac{K_p}{Ls}
 \]
 
-가 되어 이상 모델에서 plant의 \(R/L\) pole이 상쇄된다. 이 결과는 정확한 \(R,L\), 무시 가능한 delay, 충분한 voltage headroom, 선형 동작을 가정한다. 실제 시스템에서 완전한 pole-zero cancellation을 보장하는 공식은 아니다.
+가 되어 이상 모델에서 plant의 \(R/L\) pole이 상쇄된다. 이 결과는 정확한 \(R,L\), 무시할 수 있는 지연, 충분한 전압 여유, 선형 동작을 가정한다. 실제 시스템에서 완전한 pole-zero cancellation을 보장하는 공식은 아니다.
 
 ### 3.1 지연을 고려한 크기 최적법(magnitude optimum) 초기값
 
-총 지연을 \(T_d\)로 근사하고, 이상적인 delay-free open-loop가 \(K_p/(Ls)\)라면 delay를 포함한 open-loop는
+총 지연을 \(T_d\)로 근사하고, 이상적인 지연이 없는 개루프 전달함수가 \(K_p/(Ls)\)라면 지연을 포함한 개루프 전달함수는
 
 \[
 L_o(s)\approx\frac{K_p}{Ls}e^{-sT_d}
 \]
 
-이다. magnitude crossover는 \(\omega_c=K_p/L\)이고, phase는 crossover에서 \(-90^\circ-\omega_cT_d\)다. magnitude-optimum 초기값
+이다. 이득 교차 각주파수는 \(\omega_c=K_p/L\)이고, 교차점 위상은 \(-90^\circ-\omega_cT_d\)다. 크기 최적법(magnitude optimum) 초기값
 
 \[
 K_p=\frac{L}{2T_d},\qquad
@@ -212,13 +212,13 @@ K_{i,q}=\frac{R_s}{2T_d}
 
 ### 3.2 대역폭 기준으로 설계할 때
 
-delay가 충분히 작고 target current-loop angular bandwidth \(\omega_{ci}\)를 설계 변수로 선택하는 경우, pole cancellation 기반으로
+지연이 충분히 작고 목표 전류 루프 각대역폭 \(\omega_{ci}\)를 설계 변수로 선택하는 경우, 극점 상쇄를 바탕으로
 
 \[
 K_p=L\omega_{ci},\qquad K_i=R\omega_{ci}
 \]
 
-를 얻는다. 단, \(\omega_{ci}\)를 무작정 높이지 않는다. \(T_d\), sensor bandwidth, PWM frequency, ADC timing, noise, current ripple, voltage saturation과 robust margin이 허용하는 범위 안에서 정한다. \(f_{ci}\)가 PWM frequency의 일정 비율 이하여야 한다는 단일 보편 규칙으로 안정성을 보장할 수는 없다.
+를 얻는다. 단, \(\omega_{ci}\)를 무작정 높이지 않는다. \(T_d\), 센서 대역폭, PWM 주파수, ADC 타이밍, 잡음, 전류 리플, 전압 포화 및 강인성 여유이 허용하는 범위 안에서 정한다. \(f_{ci}\)가 PWM frequency의 일정 비율 이하여야 한다는 단일 보편 규칙으로 안정성을 보장할 수는 없다.
 
 ## 4. PI 이산화: 전진 오일러(Forward Euler), 후진 오일러(Backward Euler), Tustin
 
@@ -333,7 +333,7 @@ v_{d,sat}=\gamma v_{d,u},\qquad
 v_{q,sat}=\gamma v_{q,u}
 \]
 
-이는 전압 벡터 방향을 유지한다. \(\epsilon\)은 0 나눗셈 방지용 numerical guard이며 물리적 minimum voltage가 아니다.
+이는 전압 벡터 방향을 유지한다. \(\epsilon\)은 0 나눗셈 방지용 수치 보호값이며 물리적 최소 전압이 아니다.
 
 ### 5.2 축 우선순위(Axis priority)
 
@@ -359,7 +359,7 @@ v_{d,sat}=\operatorname{clip}(v_{d,u},-V_{d,avail},V_{d,avail})
 V_{lim}(k)=m\frac{V_{dc,meas}(k)}{\sqrt3}
 \]
 
-여기서 \(0<m<1\)은 design reserve. DC bus measurement가 stale/invalid이면 마지막 값을 무한정 신뢰하지 말고 정의된 conservative fallback/fault policy를 사용한다. \(m\), Vdc range와 ADC scale은 AEL-002 TBD다.
+여기서 \(0<m<1\)은 설계 여유(design reserve)다. DC 링크 전압 측정값이 오래되었거나 무효이면 마지막 값을 무한정 신뢰하지 말고 정의된 보수적 대체값 또는 고장 정책를 사용한다. \(m\), Vdc 범위 및 ADC 스케일은 AEL-002 TBD다.
 
 ### 5.4 PWM 후단에서만 포화를 처리하면 안 되는 이유
 
@@ -388,7 +388,7 @@ x[k+1]=x[k]+K_iT_se[k]
 +\frac{T_s}{T_t}(v_{dq,s}[k]-v_{dq,u}[k])
 \]
 
-\(T_t\)는 tracking time constant이며 \(K_{aw}=1/T_t\)다. Feed-forward를 포함한 전체 unsaturated voltage vector와 실제 적용 가능한 saturated vector의 차이를 residual로 사용한다. 두 축의 integral state에는 각각 해당 d/q residual을 반영한다. 구현에 따라 anti-windup residual을 PI-only domain으로 환산한다면 그 변환식을 명시하고 검증한다.
+\(T_t\)는 추종 시정수(tracking time constant)이며 \(K_{aw}=1/T_t\)다. 선행 보상을 포함한 전체 비포화 전압 벡터와 실제 적용 가능한 포화 전압 벡터의 차이를 잔차(residual)로 사용한다. 두 축의 적분 상태에는 각각 해당 d/q 잔차를 반영한다. 구현에 따라 안티 와인드업 잔차를 PI 단독 영역으로 환산한다면 그 변환식을 명시하고 검증한다.
 
 ### 6.2 조건부 적분(Conditional integration)
 
@@ -419,7 +419,7 @@ T_d=T_{sensor}+T_{AFE}+T_{ADC}+T_{transfer}
 - PWM: shadow register 기록 마감, shadow-load 이벤트, 반송파 갱신 시점의 의미 및 단일/이중 갱신 방식
 - 전력단: 게이트 드라이버 전파 지연, deadtime 및 스위칭 천이(소신호 모델 적용 가능 범위)
 
-Single-rate triangular PWM update에서 sample phase와 compute completion에 따라 control delay가 \(0.5T_s,T_s,1.5T_s\)처럼 달라질 수 있다. Imperix PN142는 sampling, acquisition, processing, write, modulator delay를 분리해 예를 든다. 이 값들을 AEL-002 timing으로 복사하지 않는다.
+단일 갱신률 삼각파 PWM에서 샘플 위상과 연산 완료 시점에 따라 제어 지연이 \(0.5T_s,T_s,1.5T_s\)처럼 달라질 수 있다. Imperix PN142는 샘플링, 취득, 처리, 기록 및 변조기 지연을 구분한 예를 제공한다. 이 예시 값을 AEL-002의 타이밍 값으로 그대로 사용하지 않는다.
 
 ### 7.1 지연에 의한 위상 지연
 
@@ -433,21 +433,21 @@ Single-rate triangular PWM update에서 sample phase와 compute completion에 �
 \phi_d[^\circ]=-360^\circ fT_d
 \]
 
-예를 들어 \(f_c=1.0\,\mathrm{kHz}\), \(T_d=75\,\mu s\)이면 delay phase는 \(-27.0^\circ\)다. \(T_d\)가 125 µs이면 같은 crossover에서 \(-45^\circ\)다. 다른 plant/filter phase lag를 더해야 실제 phase margin이 된다.
+예를 들어 \(f_c=1.0\,\mathrm{kHz}\), \(T_d=75\,\mu s\)이면 지연 위상은 \(-27.0^\circ\)다. \(T_d\)가 125 µs이면 같은 crossover에서 \(-45^\circ\)다. 플랜트와 필터의 다른 위상 지연을 더해야 실제 위상 여유가 된다.
 
 ### 7.2 타이밍 지터(Timing jitter)
 
-지연의 평균만으로 충분하지 않다. \(T_d\in[T_{d,min},T_{d,max}]\)이면 worst-case phase lag는 최대 delay에서 계산한다. Jitter가 random이든 bounded deterministic이든 sample-to-actuation timestamp 분포를 보존하고 WCET/deadline을 따로 검증한다.
+지연의 평균만으로 충분하지 않다. \(T_d\in[T_{d,min},T_{d,max}]\)이면 최악 위상 지연은 최대 지연에서 계산한다. 지터가 확률적이든 결정론적 상한을 갖든 샘플 취득부터 작동 적용까지의 timestamp 분포를 보존하고 WCET/마감시간을 별도로 검증한다.
 
 ## 8. 파라미터 불확도와 강인 튜닝
 
 실제 모터 파라미터는 운전점에 따라 변한다.
 
 - \(R_s\): winding temperature에 따라 증가한다.
-- \(L_d,L_q\): current magnitude, rotor position, saturation, cross-saturation에 따라 달라질 수 있다.
-- \(\psi_f\): magnet temperature와 operating condition에 따라 달라질 수 있다.
-- \(V_{dc}\): source impedance, ripple, regen, supply range에 따라 변한다.
-- \(T_d\): PWM update phase, compute load, filtering, ADC/DMA route에 따라 변한다.
+- \(L_d,L_q\): 전류 크기, 회전자 위치, 포화 및 교차 포화에 따라 달라질 수 있다.
+- \(\psi_f\): 자석 온도와 운전 조건에 따라 달라질 수 있다.
+- \(V_{dc}\): 전원 임피던스, 리플, 회생 동작 및 공급 전압 범위에 따라 변한다.
+- \(T_d\): PWM 갱신 위상, 연산 부하, 필터링 및 ADC/DMA 경로에 따라 변한다.
 
 ### 8.1 최악 조건 조합(Corner set)
 
@@ -564,7 +564,7 @@ b_{0,q}=6.7250,\qquad b_{1,q}=-6.6083
 
 따라서 \(u[k]=u[k-1]+b_0e[k]+b_1e[k-1]\)이며, 실제 구현에서는 saturation과 anti-windup state를 별도로 유지한다.
 
-Backward Euler의 integral increment는 \(K_iT_s=0.11667\)이고, d축 incremental coefficients는 \(b_0=5.4500,b_1=-5.3333\)이다. Tustin 계수와 섞어 쓰지 않는다.
+후진 오일러의 적분 증가량은 \(K_iT_s=0.11667\)이고, d축 증분 계수는 \(b_0=5.4500,b_1=-5.3333\)이다. Tustin 계수와 섞어 쓰지 않는다.
 
 ### 예제 3 — 축간 결합 보상 전압
 
@@ -636,7 +636,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 \Delta x_q=0.025(18.540-20)=-0.0365\,V
 \]
 
-다음 integral update에 saturation residual이 반영되어 unsaturated request 방향으로 계속 누적되는 windup을 줄인다. \(T_t\)는 튜닝 변수이며 이 예의 2 ms를 AEL-002에 복사하지 않는다.
+다음 적분기 갱신에 포화 잔차가 반영되어 비포화 지령 방향으로 계속 누적되는 와인드업을 줄인다. \(T_t\)는 튜닝 변수이며 이 예의 2 ms를 AEL-002에 복사하지 않는다.
 
 ### 예제 6 — 지연 위상
 
@@ -646,7 +646,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 =-27^\circ
 \]
 
-\(T_d=125\,\mu s\)라면 \(-45^\circ\)다. 1 kHz crossover에서 delay가 50 µs 늘면 phase margin을 추가로 18° 소모한다.
+\(T_d=125\,\mu s\)라면 \(-45^\circ\)다. 1 kHz 교차 주파수에서 지연이 50 µs 증가하면 위상 여유를 추가로 18° 소모한다.
 
 ### 예제 7 — 선행 보상 불확도
 
@@ -657,7 +657,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 =600(0.0035)=2.10\,V
 \]
 
-\(L_q\) error ±10%, \(i_q=4A\)라면 d-axis coupling residual magnitude:
+\(L_q\) error ±10%, \(i_q=4A\)라면 d축 축간 결합 잔차의 크기:
 
 \[
 |\Delta v_{d,Lq}|=600(0.0001)(4)=0.24\,V
@@ -681,7 +681,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 | 48.0 V | 24.942 V |
 | 52.8 V | 27.436 V |
 
-저전압 bus corner에서 고속 back-EMF feed-forward가 voltage circle을 더 빨리 소진한다. current reference가 정상이어도 전압 포화로 tracking이 불가능해질 수 있다.
+DC 링크 저전압 조건에서는 고속 역기전력 선행 보상이 전압 한계 원을 더 빨리 소진한다. 전류 지령이 정상이어도 전압 포화로 추종이 불가능해질 수 있다.
 
 ---
 
@@ -689,7 +689,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 
 ### 문제 1 — q축 PI gain
 
-\(L_q=0.75\,mH\), \(R_s=0.42\,\Omega\), \(T_d=60\,\mu s\)인 가상 plant의 magnitude-optimum 초기 gain을 계산하라.
+\(L_q=0.75\,mH\), \(R_s=0.42\,\Omega\), \(T_d=60\,\mu s\)인 가상 플랜트의 크기 최적법 초기 이득을 계산하라.
 
 **풀이**
 
@@ -751,7 +751,7 @@ d축 plant의 \(+\omega_eL_qi_q\)를 상쇄하므로 음수다.
 
 ### 문제 5 — 영구자석 역기전력
 
-\(\omega_e=500\,rad/s\), \(\psi_f=0.04\,Wb\)일 때 q축 PM feed-forward를 구하라.
+\(\omega_e=500\,rad/s\), \(\psi_f=0.04\,Wb\)일 때 q축 영구자석 선행 보상 전압을 구하라.
 
 **풀이**
 
@@ -799,11 +799,11 @@ q축은 20 V로 유지하고 d축만 제한한다.
 \phi=-360(1500)(80\times10^{-6})=-43.2^\circ
 \]
 
-이는 전체 plant phase margin이 아니라 pure delay가 소모하는 위상이다.
+이는 전체 플랜트의 위상 여유가 아니라 순수 지연이 소모하는 위상이다.
 
 ### 문제 9 — 자속 쇄교량 불일치
 
-\(\omega_e=800rad/s\), flux linkage uncertainty가 ±5 mWb일 때 q축 voltage residual magnitude를 구하라.
+\(\omega_e=800rad/s\), 자속 쇄교량 불확도가 ±5 mWb일 때 q축 전압 잔차의 크기를 구하라.
 
 **풀이**
 
@@ -811,7 +811,7 @@ q축은 20 V로 유지하고 d축만 제한한다.
 |\Delta v_q|=\omega_e|\Delta\psi|=800(0.005)=4V
 \]
 
-속도가 높을수록 flux estimation error가 voltage headroom에 크게 반영된다.
+속도가 높을수록 자속 추정 오차가 전압 여유에 크게 반영된다.
 
 ### 문제 10 — 권선 저항의 온도 최악 조건
 
@@ -835,7 +835,7 @@ R_{hot}=0.4(1.25)=0.5\Omega
 V_{lim}=0.92(36)/\sqrt3=19.122V
 \]
 
-정확한 implementation에서는 bus measurement error, deadtime, minimum pulse와 modulation policy를 더 반영한다.
+실제 구현에서는 DC 링크 측정 오차, 데드타임, 최소 펄스 폭 및 변조 정책을 추가로 반영한다.
 
 ### 문제 12 — 무효 샘플
 
@@ -933,7 +933,7 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 |---|---|---|---|
 | FOC-IL-001 | 승인된 파라미터 최악 조건에서 d/q 전류 루프 안정성 유지 | 이득/위상 여유, 유계 응답 | 모델 해시, 파라미터 집합, Bode 데이터 |
 | FOC-IL-002 | 전류 계단 입력이 승인된 응답 범위를 따름 | 오버슈트, 정착 시간, 정상 상태 오차 | 시험 벡터와 파형 |
-| FOC-IL-003 | 전압 명령이 검증된 변조 한계를 초과하지 않음 | \(\|\mathbf v_{dq}\|\le V_{lim}\) | property test and 최악 조건 기록 |
+| FOC-IL-003 | 전압 명령이 검증된 변조 한계를 초과하지 않음 | \(\|\mathbf v_{dq}\|\le V_{lim}\) | 속성 시험 및 최악 조건 기록 |
 | FOC-IL-004 | 포화 중 적분 상태가 유계로 유지됨 | 적분 상태 최대값 및 복구 | 안티 와인드업 회귀 시험 |
 | FOC-IL-005 | 무효 전류/각도/DC 링크 샘플을 유효 피드백으로 사용하지 않음 | 거부 및 안전 상태 전이 | 고장 주입 추적 기록 |
 | FOC-IL-006 | 제어 출력이 PWM 갱신 마감시간을 만족함 | 최악 샘플 취득부터 shadow 기록까지의 시간 | 타깃 타이밍 캡처(Host 추정값 불가) |
@@ -979,7 +979,7 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 | \(\psi_f\), 극쌍 수, 전기각 규약 | TBD | 모터 자료 및 검증된 피드백 정렬 |
 | 연속/피크 상전류 운전 범위 | TBD | 모터 + 인버터 + 열/시스템 요구사항 |
 | DC 링크 최소/공칭/최대 전압 및 회생 범위 | TBD | 전원 및 전력단 요구사항 |
-| PWM 주파수, 반송파, shadow-load 이벤트 | TBD | 정확한 MCU/SDK/보드 구성 |
+| PWM 주파수, 반송파 및 shadow-load 이벤트 | TBD | 정확한 MCU/SDK/보드 구성 |
 | ADC 샘플 취득 시점, 센서/필터 지연, DMA/ISR 타이밍 | TBD | 10/15장의 타깃 증거 |
 | 샘플 취득부터 작동 적용까지의 지연 분포 | TBD | 최악 부하에서의 타이밍 캡처 |
 | SVPWM 구현 및 전압 여유 | TBD | 정확한 변조 구현 |
@@ -993,7 +993,7 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 
 - Imperix TN111/TN106/TN105/PN142는 전문 응용·기술 노트다. 일반적인 PMSM 방정식, RL 플랜트 근사, 축간 결합 보상, 크기 최적법 예제, 이산 PI 대안 및 타이밍 분해를 뒷받침한다. 규범 표준은 아니며 각 문서의 제어 하드웨어와 구현 가정을 사용하므로 AEL-002에 그대로 적용할 수 없다.
 - MathWorks R2026b PMSM Current Controller 문서는 후진 오일러 PI, 선행 보상, 전압 포화 및 안티 와인드업의 독립 구현 참고 자료다. 수치 이득을 비교하기 전에 해당 블록의 가정과 신호 규약을 확인해야 한다.
-- TI C2000 Software Guide는 MC SDK에 센서 기반 FOC, 여러 전류 센싱 기법 및 Fast Current Loop 예제가 포함됨을 설명한다. 이 자료는 AEL-002의 F280039C 구성을 인증하지 않으며 이 프로젝트의 PI 이득을 지정하지도 않는다.
+- TI C2000 Software Guide는 MC SDK에 센서 기반 FOC, 여러 전류 센싱 기법 및 Fast Current Loop 예제가 포함되어 있다고 설명한다. 이 자료는 AEL-002의 F280039C 구성을 인증하지 않으며 이 프로젝트의 PI 이득을 지정하지도 않는다.
 - 2025년 Energies 논문은 파라미터·지연 식별과 주파수 스윕 튜닝 방법 및 실험 결과를 보고한다. 명목 파라미터를 그대로 신뢰하지 말고 모델과 지연을 검증해야 한다는 근거로 활용할 수 있지만, 제안된 방법이 모든 시스템에 통하는 보편적 보장은 아니다.
 - IEC 61800-5-1:2022(2025-12 정정본)는 전기·열·에너지 및 관련 드라이브 시스템 위험을 다룬다. IEC 61800-5-2:2016+AMD1:2026은 안전 관련 PDS의 기능 안전을 다룬다. 이 표준들은 이 장의 PI 이득 공식을 제공하지 않는다. 공개 카탈로그의 적용 범위 설명은 조항별 적합성 평가를 대신하지 않는다.
 - 이 교육용 장만으로 AEL-002 설계 확정, 안전 적합성, STO 인증 또는 물리적 검증이 성립하는 것은 아니다.
