@@ -142,7 +142,7 @@ B=130(2\times1000+4\times100)=312000\ bit/s
 L=312000/500000=0.624=62.4\%
 \]
 
-이 값은 평균 부하 근사다. 실제 worst-case response time에는 arbitration, release jitter, burst, stuffing worst case, retransmission, error frame, intermission과 priority blocking을 반영한다. 평균 52%만으로 deadline 충족을 증명할 수 없다. CAN FD는 nominal/data phase bit 수를 각 bitrate로 나눠 전송시간을 계산한다.
+이 값은 평균 부하 근사다. 실제 worst-case response time에는 arbitration, release jitter, burst, stuffing worst case, retransmission, error frame, intermission과 priority blocking을 반영한다. 평균 62.4%만으로 deadline 충족을 증명할 수 없다. CAN FD는 nominal/data phase bit 수를 각 bitrate로 나눠 전송시간을 계산한다.
 
 ## 5. CAN 오류 능동·수동 상태, bus-off와 복구
 
@@ -348,7 +348,7 @@ FAULT_LATCH -- supervised clear only ------------> DISARMED
 
 ## 11. 가상 계산 예제와 전체 풀이
 
-### A — UART throughput
+### A — UART 전송 처리량
 
 8-N-1, 115200 baud, payload 24 byte, header 10 byte, CRC 2 byte, delimiter 2 byte, escaping 없음으로 가정한다. 총 38 byte × 10 bit = 380 bit다.
 
@@ -358,11 +358,11 @@ T=380/115200=0.0032986\ s\approx3.30\ ms
 
 이론상 최대 약 303 frame/s다. turnaround, task scheduling, gap, escaping, retry는 제외했다.
 
-### B — RS-485 byte time과 guard
+### B — RS-485 바이트 전송 시간과 보호 간격
 
 115200 baud, 8-N-1이면 마지막 byte wire time은 10/115200=86.8 µs다. UART TC 이후 transceiver disable delay 1 µs, peer guard 20 µs라고 가정하면 다음 송신 전에 적어도 21 µs guard가 필요하다. 이 값들은 교육용 가정이며 실제 부품/peer timing으로 결정한다.
 
-### C — CAN load
+### C — CAN 버스 부하
 
 frame=130 bit, 500 kbit/s, 1 kHz 메시지 2개, 100 Hz 메시지 4개(총 2,400 frame/s):
 
@@ -375,7 +375,7 @@ L=312000/500000=52\%
 
 남은 37.6%가 전부 가용한 것은 아니다. error/retry/burst와 response-time margin을 확보해야 한다.
 
-### D — CAN-FD 구간별 전송시간
+### D — CAN FD 구간별 전송 시간
 
 교육용으로 arbitration/control 40 bit @500 kbit/s, data+CRC 관련 600 bit @2 Mbit/s, ACK/EOF/intermission 20 bit @500 kbit/s라 가정한다. stuffing은 bit count에 이미 포함했다고 가정한다.
 
@@ -388,7 +388,7 @@ T=80+300+40=420\ \mu s
 
 규격 frame의 실제 bit count가 아니라 서로 다른 bitrate 구간을 계산하는 예다. 실제 계산에는 ID, DLC, CRC, stuff bits, BRS, controller timing을 반영한다.
 
-### E — sequence wrap
+### E — 순번 순환(sequence wrap)
 
 old=65530, new=4인 16-bit counter:
 
@@ -398,7 +398,7 @@ old=65530, new=4인 16-bit counter:
 
 0<10<32768이므로 새 frame이다. old=100, new=99이면 Δ=65535이므로 old frame으로 reject한다.
 
-### F — CRC test vector
+### F — CRC 시험 벡터
 
 CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123456789"의 기대값은 0x29B1이다. 다르면 polynomial, bit order, init, reflection, xorout을 확인한다. CRC wire byte order는 별도 규정한다.
 
@@ -560,23 +560,23 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 
 | 항목 | 상태 | 확정 근거 |
 |---|---|---|
-| UART peripheral/instance | TBD | exact MCU/pin mux/SDK |
-| RS-485 transceiver | TBD | BOM/schematic/datasheet |
-| RS-485 connector/A-B | TBD | schematic/physical revision |
-| DE/RE GPIO/polarity | TBD | pin map/transceiver truth table |
-| UART baud/config | TBD | peer requirement/clock budget |
-| CAN controller/transceiver | TBD | selected MCU/SDK/BOM |
-| CAN connector/pinout | TBD | schematic/physical inspection |
-| Nominal/data bit rate | TBD | topology/cable/clock/peer |
-| CAN ID allocation | TBD | message matrix/priority analysis |
-| Network topology/node count | TBD | system requirement |
-| Isolation/ground/shield | TBD | safety/EMC architecture |
-| Protocol profile | TBD | peer/product requirement |
-| Timeout/stop profile | TBD | motor/load/inertia/safety analysis |
-| Authentication/key management | TBD | threat model |
-| SDK/driver/compiler | TBD | exact target source/build |
+| UART 주변장치·인스턴스 | TBD | 정확한 MCU/pin mux/SDK |
+| RS-485 트랜시버 | TBD | BOM/schematic/datasheet |
+| RS-485 커넥터·A/B 극성 | TBD | schematic/실물 리비전 |
+| DE/RE GPIO·극성 | TBD | pin map/transceiver truth table |
+| UART baud·설정 | TBD | peer 요구사항/clock budget |
+| CAN controller·transceiver | TBD | 선정 MCU/SDK/BOM |
+| CAN 커넥터·핀 배열 | TBD | schematic/실물 검사 |
+| 명목·데이터 bit rate | TBD | topology/cable/clock/peer |
+| CAN ID 할당 | TBD | message matrix/priority analysis |
+| 네트워크 토폴로지·노드 수 | TBD | 시스템 요구사항 |
+| 절연·접지·실드 | TBD | safety/EMC architecture |
+| 프로토콜 프로파일 | TBD | peer/product 요구사항 |
+| 시간 초과·정지 프로파일 | TBD | motor/load/inertia/safety 분석 |
+| 인증·키 관리 | TBD | threat model |
+| SDK/driver/compiler | TBD | 정확한 타깃 source/build |
 
-F280039C 또는 STM32G4가 후보라는 사실만으로 UART/CAN instance, pin mux, transceiver, driver, bit timing을 확정하지 않는다. 평가보드 후보가 실제 AEL-002 통신 인터페이스가 실장되었다는 증거도 아니다.
+F280039C 또는 STM32G4가 후보라는 사실만으로 UART/CAN instance, pin mux, transceiver, driver, bit timing을 확정하지 않는다. 평가보드 후보가 실제 AEL-002 통신 인터페이스가 실장되었다는 증거도 아니다. 실제 AEL-002 통신 부품·배선·속도·종단·절연·timeout·stop profile은 모두 TBD / NOT MEASURED다.
 
 **NO STACK / NO POWER.** 문서·계산·host test 계획은 보드 연결, jumper 조작, 전원 인가를 허가하지 않는다.
 
@@ -599,21 +599,21 @@ F280039C 또는 STM32G4가 후보라는 사실만으로 UART/CAN instance, pin m
 
 ## 16. 장 완료 기준
 
-- [ ] UART 8-N-1과 throughput을 계산한다.
-- [ ] UART와 RS-485의 계층 차이를 설명한다.
-- [ ] RS-485 DE/RE와 TC 순서를 설명한다.
-- [ ] termination/bias/stub를 network-level로 검토한다.
-- [ ] CAN arbitration과 ACK 의미를 설명한다.
-- [ ] CAN/CAN-FD payload, BRS, bit timing을 설명한다.
-- [ ] bus load와 worst-case response-time 한계를 설명한다.
-- [ ] error-passive/bus-off와 bounded recovery를 구분한다.
+- [ ] UART 8-N-1 프레임의 전송 bit 수와 처리량을 계산한다.
+- [ ] UART와 RS-485가 서로 다른 계층이라는 점을 설명한다.
+- [ ] RS-485 DE/RE 방향 제어와 UART TC 순서를 설명한다.
+- [ ] 종단·유휴 bias·stub를 네트워크 수준에서 검토한다.
+- [ ] CAN 중재와 ACK의 의미를 설명한다.
+- [ ] Classical CAN/CAN FD payload, BRS, bit timing을 설명한다.
+- [ ] 평균 bus load와 최악 응답 시간 분석의 차이를 설명한다.
+- [ ] error-passive/bus-off와 제한된 복구를 구분한다.
 - [ ] endian/version/length/CRC wire schema를 정의한다.
-- [ ] sequence wrap, timestamp domain, timeout을 처리한다.
-- [ ] command/telemetry/diagnostic/parameter/update를 분리한다.
+- [ ] sequence wrap, timestamp clock domain, timeout을 처리한다.
+- [ ] command/telemetry/diagnostic/parameter/update 서비스를 분리한다.
 - [ ] received/accepted/applied ACK를 구분한다.
 - [ ] 통신으로 fault latch를 clear하거나 PWM을 직접 허가하지 않는다.
-- [ ] DMA ownership과 FOC deadline을 보호한다.
-- [ ] 실제 AEL-002 설정을 근거 없이 확정하지 않는다.
+- [ ] DMA buffer ownership과 FOC deadline을 보호한다.
+- [ ] 실제 AEL-002 설정은 근거가 없으면 TBD / NOT MEASURED로 유지한다.
 
 **현재 판정:** Chapter 12는 통신·진단 아키텍처, 가상 계산, 상태기계, fault injection 및 검증 템플릿을 정의한다. 실제 AEL-002 통신 하드웨어/배선/SDK 구현, target firmware build, bus timing measurement, SIL/HIL 또는 hardware validation을 수행했다고 주장하지 않는다.
 
