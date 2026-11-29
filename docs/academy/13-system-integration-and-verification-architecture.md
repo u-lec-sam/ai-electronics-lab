@@ -89,7 +89,7 @@ NASA Systems Engineering Handbook는 요구사항별 검증 방법/행렬(verifi
 
 ## 3. V&V 방법과 증거 수준
 
-### 3.1 네 가지 verification method
+### 3.1 네 가지 검증 방법
 
 | 방법 | 의미 | 예 |
 |---|---|---|
@@ -141,7 +141,7 @@ T_{sample\to active}=T_{compute}+T_{write}+T_{wait}
 
 ADC conversion latency before CPU reads data is a separate segment from analog aperture to data-ready. Do not count it twice. Sensor measurement age \(t_s-t_m\) is another segment; do not silently equate sensor timestamp and ADC timestamp.
 
-### 4.2 Deadline inequality
+### 4.2 마감시간 부등식
 
 \[
 T_{ADC\_ready}+T_{dispatch}+T_{FOC}+T_{write}\leq T_{deadline}
@@ -157,7 +157,7 @@ U=\sum_i\frac{C_i}{T_i}
 
 \(C_i\) is worst-case execution time and \(T_i\) is period. \(U<1\) alone does not prove deadline feasibility when priorities, blocking, release jitter, non-preemptive sections, interrupt interference and shared buses exist.
 
-### 4.3 08~12장 integrated timing path
+### 4.3 08~12장 통합 타이밍 경로
 
 ~~~text
 회전자 센서 edge/샘플
@@ -190,14 +190,14 @@ PWM 이벤트 → ADC SOC → 아날로그 샘플 취득 → 변환 완료
 
 통신 파서, CRC 계산, 진단 메시지 formatting, NVM 기록을 전류 루프 ISR에 넣지 않는다. 통신 태스크가 제어 태스크를 block해서는 안 된다. 제어 태스크가 명령 스냅샷을 수락했더라도 제어 주기 경계에서 센서 유효성, 고장 래치, 제한값, 명령 age를 다시 검사한다.
 
-### 4.4 가상 timing 계산 — 단일 FOC cycle
+### 4.4 가상 타이밍 계산 — 단일 FOC 주기
 
-| Segment | 가상 최악 시간 |
+| 구간 | 가상 최악 시간 |
 |---|---:|
-| ADC aperture to conversion ready | 2.0 µs |
-| interrupt dispatch + bounded higher-priority interference | 1.5 µs |
-| sensor snapshot/angle prediction | 1.0 µs |
-| Clarke/Park/current PI/limits/SVPWM | 7.0 µs |
+| ADC aperture부터 변환 완료까지 | 2.0 µs |
+| 인터럽트 디스패치 + 제한된 고우선순위 간섭 | 1.5 µs |
+| 센서 스냅샷/각도 예측 | 1.0 µs |
+| Clarke/Park/current PI/제한/SVPWM | 7.0 µs |
 | PWM shadow register 기록 + validation | 0.5 µs |
 | **합계** | **12.0 µs** |
 
@@ -209,7 +209,7 @@ S=20-12=8\ \mu s,\quad S_r=8/20=0.40=40\%
 
 이는 이 가상 workload에서만 성립한다. 12 µs가 실제 F280039C 또는 STM32 실행시간이라는 뜻이 아니다. 실측/정적 WCET, compiler optimization, memory wait states, ISR interference, DMA contention, temperature/clock condition을 반영해야 한다.
 
-### 4.5 가상 phase-delay 계산
+### 4.5 가상 위상 지연 계산
 
 전기각 속도 2,000 electrical rad/s, sample-to-active delay 12 µs라고 가정하면:
 
@@ -295,7 +295,7 @@ S=20-12=8\ \mu s,\quad S_r=8/20=0.40=40\%
 
 각 고장에 대해 다음 항목을 기록한다: 고장 원천과 검출 조건, 검출 지연과 샘플링 불확도, 하드웨어 inhibit 경로와 최악 지연, 소프트웨어 래치 설정 지연과 우선순위, 출력/명령 상태, 고장 기록 캡처 및 overflow 처리, 복구/해제 권한, 재시작 전제조건, 시험/증거 수준, 잔여 위험.
 
-### 6.3 Set-dominant fault latch
+### 6.3 고장 설정 우선 래치(Set-dominant fault latch)
 
 \[
 Fault_{next}=Fault_{set}\lor(Fault_{current}\land\neg Clear_{authorized})
@@ -303,14 +303,14 @@ Fault_{next}=Fault_{set}\lor(Fault_{current}\land\neg Clear_{authorized})
 
 개념적인 상태식이다. 실제 구현의 동시성·원자성·하드웨어 Trip clear 순서는 11장과 정확한 MCU 문서를 따라야 한다. 원격 통신에는 fault clear 권한을 부여하지 않는다.
 
-### 6.4 가상 fault latency budget
+### 6.4 가상 고장 응답 지연 예산
 
-| Segment | 가상 최악값 |
+| 구간 | 가상 최악값 |
 |---|---:|
-| Comparator propagation | 0.8 µs |
-| Hardware inhibit propagation | 0.4 µs |
-| Gate-driver disable propagation | 0.7 µs |
-| **Hardware path total** | **1.9 µs** |
+| 비교기 전파 지연 | 0.8 µs |
+| 하드웨어 inhibit 전파 지연 | 0.4 µs |
+| 게이트 드라이버 차단 전파 지연 | 0.7 µs |
+| **하드웨어 경로 합계** | **1.9 µs** |
 
 별도 MCU software path가 ADC sample wait 10 µs + dispatch 2 µs + latch 1 µs라면 13 µs다. 두 path는 병렬일 수 있지만 실제 안전 성능은 회로·전력소자·게이트 드라이버·모터의 물리적 turn-off와 energy decay까지 포함해 분석해야 한다. 1.9 µs는 교육용 숫자이며 실제 AEL-002 보호시간이 아니다.
 
@@ -417,7 +417,7 @@ U=12/50+8/1000+40/10000=0.252=25.2\%
 
 가정된 hardware path: 0.8+0.4+0.7=1.9 µs. MCU software path: sample wait 10 + dispatch 2 + latch 1 =13 µs. 경로의 시작 사건과 endpoint가 다르므로 단순 합산하지 않는다. 병렬 경로의 inhibit 시점과 실제 gate/phase current decay를 별도 측정/분석한다.
 
-### E — 센서 샘플 age
+### E — 센서 샘플 데이터 age
 
 sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s\), PWM active update \(t_u=1032\ \mu s\):
 - sensor age at ADC aperture = 20 µs
@@ -451,9 +451,9 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 
 1. Verification은 명세된 요구사항 만족 여부, validation은 실제 운용 목적/사용자 요구에 대한 적합성이다.
 2. 측정량, 조건, deadline, acceptance boundary가 없다. 특정 worst-case load에서 computation 완료 deadline을 명시해야 한다.
-3. slack=25−18=7 µs. ratio=7/25=28%.
+3. 여유 시간(slack)=25−18=7 µs. 여유 비율=7/25=28%.
 4. 1/10,000 s=100 µs.
-5. 1/100 MHz=10 ns.
+5. 1/(100 MHz)=10 ns.
 6. U=15/50=30%.
 7. 아니다. priority, blocking, jitter, ISR, release pattern, WCET가 필요하다.
 8. 62−50=12 µs.
