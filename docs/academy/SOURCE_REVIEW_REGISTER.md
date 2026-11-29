@@ -258,3 +258,29 @@ Chapter 11 keeps C language semantics separate from MCU implementation behavior.
 Chapter 14's first Korean-first technical pass translated explanatory prose, comparison/requirement/verification tables, exercise framing, protection sequence and source applicability notes. Equations, units, numeric examples, variable names, GD-01…GD-15 test identifiers, standard identifiers, official document titles and URLs were retained. A second technical pass clarified: (1) Miller current uses an effective voltage-dependent capacitance rather than treating a single small-signal C RSS value as constant; (2) the simple Miller-current resistance expression is a turn-on approximation and turn-off sink calculation is separate; (3) deadtime skew must not double-count delays already included in path timing; (4) bootstrap charge includes an explicit additional-charge term; (5) IGBT average current is defined over its conduction interval and MOSFET RMS current likewise states its interval; (6) the example device-loss sum excludes diode/reverse-conduction, Coss, recovery, gate-drive and interconnect losses; and (7) the gate-drive power shortcut assumes unipolar 0-V off bias unless both rails are separately accounted for.
 
 The Chapter 14 GD verification matrix distinguishes document/model work from any future instrumented test. Double-pulse, gate waveform capture, power-stage fault injection and temperature correlation remain unauthorized under NO STACK / NO POWER. All AEL-002 switch/driver order codes, gate voltages, Qg, Rg, deadtime, OCP/DESAT/UVLO settings, thermal path and measured values remain TBD / NOT MEASURED. No part-selection, standards compliance or physical-test claim is made.
+
+
+## 2026-11-29 — Chapter 12 communications and diagnostics technical/source review
+
+**검토 범위:** UART 8-N-1 전송 시간, RS-485 2-wire half-duplex/DE·TC·종단·fail-safe bias, Classical CAN/CAN FD arbitration·bit timing·termination·CRC·error confinement, application framing/serialization/freshness, command authorization/state policy 및 COM-01~COM-26 시험 계약.
+
+| 주장 | 교차 확인 근거 | 적용 범위와 제한 |
+|---|---|---|
+| RS-485 버스 종단·유휴 바이어스 | TI, *The RS-485 Design Guide* (SLLA272D Rev. D): https://www.ti.com/lit/an/slla272d/slla272d.pdf | 케이블 임피던스, driver/receiver load, failsafe noise margin과 stub를 네트워크 단위로 계산한다. 120 Ω 예제와 특정 bias 저항은 AEL-002 부품 선정값이 아니다. |
+| RS-485 fail-safe threshold 및 noise margin | TI, *What Is Fail-safe Biasing, and How Do You Design for It?*: https://www.ti.com/document-viewer/lit/html/SSZT656 | open/short/idle 상태와 receiver threshold를 설명한다. 장의 680 Ω 교육 예제는 약 211 mV 명목값으로, ±200 mV 판정 경계 대비 약 11 mV 여유뿐이므로 설계 승인값이 될 수 없다. |
+| CAN high-speed physical layer와 종단 | ISO, *ISO 11898-2:2026 — Road vehicles — Controller area network (CAN) — Part 2: High-speed physical medium attachment (PMA) sublayer*: https://www.iso.org/standard/90697.html; TI, *Top Design Questions About Isolated CAN Bus Design* (SLLA486C Rev. C): https://www.ti.com/lit/an/slla486c/slla486c.pdf | 버스 물리적 양 끝의 종단, stub/반사 및 분할 종단을 검토한다. 120 Ω은 대표적인 120 Ω 꼬임쌍선 예시이며 실제 케이블·토폴로지·부품에 종속된다. ISO 11898-2:2024는 철회된 판본이고 2026 판본을 현재 근거로 기록한다. |
+| CAN/CAN FD data link layer 판본 | ISO, *ISO 11898-1:2024 — Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical coding sublayer*: https://www.iso.org/standard/86384.html | 2024 판본은 CAN XL도 포함한다. Chapter 12 교육 범위는 Classical CAN/CAN FD로 제한하며 CAN XL의 2048-byte data field를 CAN FD 기능처럼 취급하지 않는다. |
+| CAN FD timing·clock tolerance | CiA, *CiA 601 series: CAN FD guidelines and recommendations*: https://www.can-cia.org/can-knowledge/cia-601-series-can-fd-guidelines-and-recommendations | physical interface, controller interface, system bit timing 및 clock tolerance를 함께 평가한다. 기술 보고서·초안·정식 표준의 지위를 혼동하지 않는다. |
+| CAN FD controller error confinement 예시 | Microchip, *MCP25xxFD Family Reference Manual*: https://ww1.microchip.com/downloads/en/DeviceDoc/MCP251XXFD-CAN-FD-Controller-Module-Family-Reference-Manual-20005678B.pdf | TEC/REC 및 error-active/error-passive/bus-off의 구현 예시다. 해당 controller family의 동작 참고이며 AEL-002 MCU/controller 선택이나 recovery timing의 근거가 아니다. |
+| CAN transceiver 종단 설명 예시 | TI, *TCAN1043xx-Q1 Automotive Low-Power Fault Protected CAN Transceiver with CAN FD and Wake datasheet* (SLLSEV0G Rev. G): https://www.ti.com/lit/ds/symlink/tcan1043-q1.pdf | 120 Ω 케이블·양 끝 종단·stub 설명의 제조사 예시다. AEL-002 BOM에 TCAN1043-Q1이 선정되었다는 의미가 아니다. |
+
+**기술 검토 결과와 정정 사항**
+- 기존 평균 CAN bus-load 계산의 산술 오류를 발견했다. 130 bit/frame × (2×1,000 + 4×100) frame/s = 312,000 bit/s이며 500 kbit/s 대비 62.4%다. 기존 260,000 bit/s / 52% 표기는 잘못된 값으로 교정했다. 이 평균값은 arbitration·burst·worst-case stuffing·retry·error frame을 포함한 deadline 증명이 아니다.
+- CAN 물리계층 종단을 RS-485 종단/유휴 bias와 구분해 추가했다. 일반 120 Ω 케이블의 물리적 양 끝 종단과 60 Ω 병렬 등가 예시는 네트워크 전체 구성 설명이며 실제 측정값이 아니다.
+- CAN FD CRC 길이는 payload 0~16 byte의 17 bit, 20~64 byte의 21 bit로 구체화했다. Classical CAN 8 byte, CAN FD 64 byte 및 CAN XL의 범위 차이를 분리했다.
+- 교육용 RS-485 bias 계산의 명목 차동전압 0.211 V가 ±0.200 V 수신기 경계 대비 약 0.011 V만 남긴다는 한계를 명시했다. 공차·잡음·receiver loading을 포함한 최악 조건 계산 전에는 실제 설계값으로 사용할 수 없다.
+- CRC 범위, escape 처리 순서, payload length의 의미, 16-bit sequence wrap의 C 정수 승격 주의사항을 명시했다. CRC와 sequence는 송신자 인증을 제공하지 않는다.
+- COM-01~COM-26의 기존 fault injection ID를 유지하고, 호스트/SIL parser·서비스·state policy 실행 절차를 추가했다. 이 절차는 물리 버스·실물 전원·모터 시험을 수행하거나 승인하지 않는다.
+- ISO 11898-1:2024와 ISO 11898-2:2026의 현재 판본을 구분해 기록했다. ISO 11898-2:2024는 철회 상태이므로 최신 근거로 인용하지 않는다.
+
+**AEL-002 적용 한계:** MCU, CAN/UART instance, transceiver, connector/pinout, nominal/data bit rate, CAN ID map, cable/topology, termination/bias, isolation/grounding, timeout/stop profile, SDK/driver 및 인증 방식은 TBD다. 모든 수치 예제는 교육용 가정 또는 계산이며 MEASURED가 아니다. 물리 버스 시험·EMC·절연·HIL·모터 구동은 수행하지 않았다. **NO STACK / NO POWER** 유지.
