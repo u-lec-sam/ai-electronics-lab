@@ -187,3 +187,30 @@
 - [ ] AEL-002 부품 코드·게이트 전압·Rg·deadtime·보호 임계값·열 경로·실측값을 추정하지 않고 TBD / NOT MEASURED로 유지했다.
 - [ ] 공식 제조사 문서의 제목·개정판·링크·적용 소자 범위와 IEC 공개 범위/규범 본문 검토 여부를 구분했다.
 
+
+
+## P. 임베디드 통신·진단 서비스 (Chapter 12 해당 시)
+
+- [ ] UART baud와 bit/s를 구분하고, 8-N-1 start/data/parity/stop bit 수와 payload throughput을 계산했다.
+- [ ] UART byte stream과 application framing을 구분하고, overrun/framing/parity error 후 bounded resynchronization을 정의했다.
+- [ ] RS-485 2-wire half-duplex의 DE/RE polarity를 정확한 transceiver datasheet로 확인하고, FIFO empty가 아닌 UART transmission-complete(TC) 이후 DE를 해제한다.
+- [ ] RS-485 termination은 cable impedance·node loading·stub·receiver fail-safe·bias noise margin·저항/전원 공차를 함께 계산했다.
+- [ ] CAN/CAN FD physical layer의 CAN_H/CAN_L, transceiver common-mode, cable topology, stub와 물리적 양 끝 termination을 검토했다.
+- [ ] CAN termination을 RS-485 fail-safe bias와 혼동하지 않고, 내장 termination/terminated cable의 중복을 방지한다.
+- [ ] Classical CAN 8-byte와 11/29-bit identifier, CAN FD 64-byte와 BRS/nominal-data phase, CAN XL 범위를 구분했다.
+- [ ] Arbitration은 dominant/recessive bit와 base/extended frame 형식의 arbitration field 전체를 고려했다.
+- [ ] CAN bit timing에서 time quantum, prescaler, sample point, SJW, propagation delay, oscillator tolerance와 CAN FD TDC를 검토했다.
+- [ ] 평균 bus load와 worst-case response time을 구분하고 arbitration, burst, stuffing, retry, error frame, priority blocking을 포함한다.
+- [ ] TEC/REC threshold와 error-active/error-passive/bus-off 상태를 구분하고 controller별 counter update/recovery 규칙을 확인했다.
+- [ ] Bus-off 복구는 bounded retry, fault record, peer/session/heartbeat 재검증을 포함하며 복구 뒤 DISARMED를 유지한다.
+- [ ] Framing, escaping, payload length의 의미, endian, signedness, version, reserved flags, CRC coverage/parameter/wire order를 명시했다.
+- [ ] CRC는 우발적 오류 검출이지 sender authentication이 아님을 설명하고 threat model에 따라 MAC/signature/key lifecycle/replay 방지를 별도 설계했다.
+- [ ] Sequence wrap은 half-range 모호성을 reject하고 C integer promotion/unsigned wrap 의미를 명시했다.
+- [ ] Sender/receiver timestamp clock domain을 구분하고, sync 없는 one-way latency 계산을 금지하며 local monotonic arrival time으로 freshness를 판단한다.
+- [ ] Message class별 timeout 경계와 stale action을 정의하고 통신 복구 뒤 이전 setpoint를 자동 재생하지 않는다.
+- [ ] Received/validated/accepted/applied/rejected ACK를 구분하며 CAN ACK를 application completion으로 취급하지 않는다.
+- [ ] Command/telemetry/diagnostic/parameter/update 서비스를 분리하고 DMA buffer ownership 및 FOC deadline을 보호한다.
+- [ ] Arm, fault clear, PWM enable의 권한 경계를 확인하고 통신만으로 FAULT_LATCH를 해제할 수 없게 한다.
+- [ ] COM-01~COM-26 fault injection ID와 호스트/SIL 시험 절차·합격 기준을 유지한다.
+- [ ] 제조사·ISO/CiA 공식 문서의 정확한 제목·개정·링크·적용 범위를 확인하고, MCU/transceiver/network 실측 미확인 항목은 TBD / NOT MEASURED로 유지한다.
+- [ ] 실제 UART/CAN 신호, EMC, 절연, HIL 및 모터 시험을 수행했다고 주장하지 않고 NO STACK / NO POWER를 유지한다.
