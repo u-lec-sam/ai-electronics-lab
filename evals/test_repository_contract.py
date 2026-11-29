@@ -543,7 +543,7 @@ class RepositoryContractTests(unittest.TestCase):
         for invariant in ("P3", "P1", "650 VDC급", "프리차지", "회생", "TIDA-010025", "NO STACK / NO POWER"):
             with self.subTest(architecture=invariant):
                 self.assertIn(invariant, architecture)
-        for invariant in ("TMS320F280039C", "PZ 100-pin LQFP", "VREGENZ", "0.1 μF", "2.2 μF", "10 μF", "pin 번호", "KiCad"):
+        for invariant in ("TMS320F280039C", "PZ 100-pin LQFP", "VREGENZ", "0.1 μF", "2.2 μF", "10 μF", "핀 번호", "KiCad"):
             with self.subTest(controller=invariant):
                 self.assertIn(invariant, controller)
         self.assertIn("Proposed", adr)
