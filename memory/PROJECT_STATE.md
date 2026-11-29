@@ -684,3 +684,12 @@
 - KiCad job completed successfully, but CLI install and ERC/DRC steps were skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
 - README portal at SHA 511536bed617610eb07f9d3dc2b280aa3c393959: 67 Markdown links, 47 unique internal targets, 0 missing.
 - The source-register validation checkpoint update was committed after this run, so the new final HEAD must be rechecked with its own Push/PR CI before reporting final validation.
+
+
+### Final validation checkpoint after source-register update (2026-11-29)
+
+- Exact HEAD  eee11a36818ee3829fccb21ca724ad1c59783559 passed Push CI #710 (run 46240525760) and PR CI #711 (run 46240530870).
+- Both workflows passed the scaffold suite: **42 Python contract tests**, C scaffold syntax, AEL-002 schema/provenance validation, parameter-store host tests and canonical payload codec host tests.
+- KiCad job succeeded; CLI installation, ERC and DRC were skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
+- README portal on exact SHA eee11a36818ee3829fccb21ca724ad1c59783559: 67 Markdown links, 47 unique internal targets, 0 missing.
+- This project-state ledger update creates a new branch HEAD; exact Push/PR CI must be rechecked on that final metadata commit before the work is reported fully validated.
