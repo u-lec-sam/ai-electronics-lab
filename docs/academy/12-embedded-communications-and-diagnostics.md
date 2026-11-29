@@ -551,7 +551,7 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 2. **정상 경로 확인:** 정상 frame의 serialize→escape→parse 왕복, 모든 필드 offset/width/endian, CRC-16/CCITT-FALSE `0x29B1`, sequence 증가·wrap, 각 ACK 상태를 확인한다.
 3. **경계·손상 주입:** 최소/최대/초과 길이, 잘린 frame, malformed escape, CRC bit flip, 예약 flag, unknown type/version, duplicate·old·half-range sequence, timeout 경계 전후를 결정론적으로 주입한다.
 4. **자원·스케줄 주입:** RX burst, bounded queue full, DMA ownership 위반, UART overrun, CAN FIFO overflow, 높은 우선순위 CAN burst를 모델로 주입하고 메모리 상한·drop counter·FOC deadline 보호를 확인한다.
-5. **권한·복구 확인:** DISARMED/ARM_PENDING/ARMED_IDLE/RUNNING/FAULT_LATCH 각 상태에서 command·arm·clear 요청을 시험한다. bus-off/timeout 뒤 link가 복구되어도 이전 setpoint 자동 재개와 통신발 fault clear가 발생하지 않아야 한다.
+5. **권한·복구 확인:** DISARMED/ARM_PENDING/ARMED_IDLE/RUNNING/FAULT_LATCH 각 상태에서 command·arm·clear 요청을 시험한다. bus-off/timeout 뒤 link가 복구되어도 이전 setpoint 자동 재개와 통신 요청에 의한 fault clear가 발생하지 않아야 한다.
 6. **결과 보존:** 입력 seed, frame bytes, expected/actual, counter, state trace, 실행 도구·버전, commit SHA를 기록한다. 호스트/SIL 통과를 실제 UART 파형·CAN 신호 무결성·EMC·절연·안전 검증으로 확대 해석하지 않는다.
 
 **합격 기준:** malformed/oversize/stale/replay frame은 control mailbox를 바꾸지 않고, 유효하지 않은 명령은 적용되지 않으며, 큐·버퍼 사용량은 상한을 넘지 않는다. 통신 오류·복구는 drive를 DISARMED 또는 분석된 safe state로 유지하고, 명시적 arm 전 자동 재개하지 않는다. 정확한 AEL-002 timeout·stop profile과 FOC deadline은 실제 요구사항·모델 검증 전까지 TBD다.
