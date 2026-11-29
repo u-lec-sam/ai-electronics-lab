@@ -582,11 +582,11 @@ DMA가 CPU 부하를 줄여도 데이터 일관성·버스 경쟁·완료 시점
 
 | 상태 | 소유자 | 의미 |
 |---|---|---|
-| FREE | DMA/dispatcher가 획득 가능 | 이전 소비 완료 |
-| FILLING | DMA | 쓰기 진행 중, CPU 읽기 금지 |
-| READY | dispatcher | DMA 쓰기 완료, CPU가 소비 가능 |
-| READING | CPU | 소비 중, DMA 덮어쓰기 금지 |
-| ERROR | 안전 처리 로직 | overrun 또는 ownership 위반 |
+| FREE(사용 가능) | DMA·dispatcher가 획득 가능 | 이전 소비 완료 |
+| FILLING(기록 중) | DMA | 쓰기 진행 중, CPU 읽기 금지 |
+| READY(준비 완료) | dispatcher | DMA 쓰기 완료, CPU가 소비 가능 |
+| READING(읽는 중) | CPU | 소비 중, DMA 덮어쓰기 금지 |
+| ERROR(오류) | 안전 처리 로직 | overrun 또는 소유권 위반 |
 
 READY 버퍼를 CPU가 소비하기 전에 DMA가 다시 채우려는 상황은 overrun이다. 오래된 데이터를 조용히 덮어쓰지 말고 sequence gap, missed frame, overrun count를 기록하고 제어 영향에 따라 fault 또는 degraded mode를 선택한다.
 
@@ -866,15 +866,15 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 
 서보드라이브 펌웨어는 보통 다음 종류의 작업을 가진다.
 
-| 작업 | 실행 트리거 | 상대적 중요도 |
+| 작업 | 실행 계기 | 상대적 중요도 |
 |---|---|---|
-| 하드웨어 fault 처리 | 비동기 fault event | 가장 높은 안전 우선 |
-| current sampling/FOC | PWM/ADC 주기 이벤트 | hard real-time |
-| sensor capture/position update | edge 또는 주기 timer | 높은 실시간성 |
-| speed/position loop | 분주된 주기 tick | 주기적 제어 |
-| 통신 수신/명령 검증 | 통신 event | 중간 |
-| 진단·통계·로그 | background | 낮음 |
-| 파라미터 저장/유지보수 | 상태 기반 task | 낮음, blocking 금지 |
+| 하드웨어 고장 처리 | 비동기 고장 이벤트 | 최우선 안전 처리 |
+| 전류 표본화·FOC | PWM/ADC 주기 이벤트 | 엄격한 실시간 제어 |
+| 센서 캡처·위치 갱신 | edge 또는 주기 타이머 | 높은 실시간성 |
+| 속도·위치 루프 | 분주된 주기 tick | 주기 제어 |
+| 통신 수신·명령 검증 | 통신 이벤트 | 중간 |
+| 진단·통계·로그 | 백그라운드 | 낮음 |
+| 파라미터 저장·유지보수 | 상태 기반 작업 | 낮음, blocking 금지 |
 
 실제 우선순위는 안전 분석(safety analysis)과 마감 시간(deadline)에 따라 정한다. 표의 상대 순서는 개념 예시다.
 
@@ -1021,32 +1021,32 @@ Watchdog timeout은 CPU clock, low-power mode, peripheral clock domain, oscillat
 
 ### 13.1 데이터 경로
 
-    A/B/Z encoder ──> QEP counter/capture ──┐
-    Hall inputs ────> sync/filter/capture ─┤
-    Absolute encoder ─> SPI/serial + DMA ──┤
-    Resolver SIN/COS ─> ADC + demodulation ┤
+    엔코더 A/B/Z ──> QEP 카운터·캡처 ─────────┐
+    Hall 입력 ─────> 동기화·필터·캡처 ────────┤
+    절대형 엔코더 ─> SPI/직렬 통신 + DMA ─────┤
+    Resolver SIN/COS -> ADC + 복조 ──────────┤
                                            v
-                                  sensor snapshot
+                                  센서 스냅샷
                                {angle, speed, t_m,
                                 quality, sequence}
                                            |
-    PWM time-base ──> ADC SOC ──> ADC aperture t_s
+    PWM 시간 기준 ──> ADC SOC ──> ADC 표본 시각 t_s
                                            |
-                                      ADC result
+                                      ADC 변환 결과
                                            |
-                                  coherent snapshot
+                                  일관된 데이터 스냅샷
                                            |
-                          angle prediction to t_s
+                          t_s까지 각도 예측
                                            |
-                          Clarke/Park at t_s
+                          t_s 기준 Clarke/Park
                                            |
-                           PI / limit / inverse Park
+                           PI / 제한 / 역 Park
                                            |
                                       SVPWM
                                            |
-                                 PWM shadow update
+                                 PWM shadow 갱신
                                            |
-                               active load event t_u
+                               실제 반영 이벤트 t_u
 
 ### 13.2 의사코드 — 이벤트 기반 실행 구조
 
@@ -1291,6 +1291,18 @@ SOC부터 PWM active update까지의 가상 경로는
 
 ### 16.7 고장·실행 초과 검증 기록
 
+| 항목 | 기록 |
+|---|---|
+| 고장 원천·입력 경로 | TBD |
+| hardware trip source·route·polarity | TBD |
+| trip-to-output-safe-state 지연 | TBD |
+| CPU ISR 진입·고장 기록 시각 | TBD |
+| fault latch·clear·re-arm 조건 | TBD |
+| deadline miss·overrun counter | TBD |
+| watchdog progress token·feed 승인 조건 | TBD |
+| reset·clock-fail·DMA in-flight 상태 | TBD |
+| 원시 trace·시험 fixture·계측기·보정 상태 | TBD |
+
 
 ### 추가 타이밍 요구사항 행렬
 
@@ -1394,14 +1406,14 @@ qualification sample period 0.25 μs, 6개의 동일 샘플을 요구하는 단�
 
 ## 18. 연습문제 전체 풀이
 
-### 풀이 1
+### 풀이 1 — PLL 계산
 
 \[
 f_{\mathrm{SYS}}=8\,MHz\times\frac{30}{1\times2}
 =120\,MHz
 \]
 
-### 풀이 2
+### 풀이 2 — 타이머 tick과 주기
 
 \[
 f_{\mathrm{tick}}=\frac{80\,MHz}{80}=1\,MHz
@@ -1415,7 +1427,7 @@ T_{\mathrm{tick}}=1\,\mu s
 f_{\mathrm{event}}=\frac{1\,MHz}{999+1}=1\,kHz
 \]
 
-### 풀이 3
+### 풀이 3 — 캡처 주기 측정
 
 \[
 \Delta t=\frac{12500}{5\times10^6}=2.5\,ms
@@ -1425,7 +1437,7 @@ f_{\mathrm{event}}=\frac{1\,MHz}{999+1}=1\,kHz
 f=\frac1{2.5\,ms}=400\,Hz
 \]
 
-### 풀이 4
+### 풀이 4 — 카운터 순환
 
 \[
 \Delta C=(24-65520)\bmod65536=40
@@ -1435,7 +1447,7 @@ f=\frac1{2.5\,ms}=400\,Hz
 \Delta t=\frac{40}{2\times10^6}=20\,\mu s
 \]
 
-### 풀이 5
+### 풀이 5 — QEP x4와 각도 분해능
 
 \[
 N_c=1024\times4=4096\,count/rev
@@ -1451,7 +1463,7 @@ N_c=1024\times4=4096\,count/rev
 \approx0.35156^\circ/count
 \]
 
-### 풀이 6
+### 풀이 6 — QEP M 방식 속도
 
 \[
 n_{\mathrm{rps}}=\frac{256}{8192\times0.010}
@@ -1462,7 +1474,7 @@ n_{\mathrm{rps}}=\frac{256}{8192\times0.010}
 n_{\mathrm{rpm}}=3.125\times60=187.5\,rpm
 \]
 
-### 풀이 7
+### 풀이 7 — 입력 필터 지연
 
 \[
 t_{\mathrm{filter}}\approx6\times0.25\,\mu s
@@ -1471,7 +1483,7 @@ t_{\mathrm{filter}}\approx6\times0.25\,\mu s
 
 너무 긴 필터는 (1) 정상적인 짧은 pulse를 제거하거나 edge를 놓칠 수 있고, (2) A/B 채널 위상 관계를 왜곡해 방향/카운트 오류를 만들 수 있다. 정확한 지연은 필터 구현과 입력 위상에 따라 달라진다.
 
-### 풀이 8
+### 풀이 8 — 인터럽트 지연 예산
 
 \[
 L=0.6+0.9+0.2+0.3=2.0\,\mu s
@@ -1479,11 +1491,11 @@ L=0.6+0.9+0.2+0.3=2.0\,\mu s
 
 이는 명시한 항목만 포함한 가상 예산이다. 다른 mask, bus wait, ISR prologue가 있다면 추가해야 한다.
 
-### 풀이 9
+### 풀이 9 — 원자적 스냅샷
 
 64-bit timestamp가 두 번의 32-bit memory access로 읽히는 동안 ISR이 값을 갱신하면 상위/하위 word가 서로 다른 세대의 값이 될 수 있다. 해결법 예시는 (1) 매우 짧은 critical section에서 writer interrupt를 mask하고 복사, (2) sequence counter를 읽기 전후 확인하는 snapshot, (3) double buffer와 generation/ownership 사용이다. compiler memory ordering과 MCU atomic semantics를 확인해야 한다.
 
-### 풀이 10
+### 풀이 10 — ADC 정착 시간
 
 \[
 t_{\mathrm{acq}}\ge(N+1)\ln(2)\tau
@@ -1496,7 +1508,7 @@ t_{\mathrm{acq}}\ge(N+1)\ln(2)\tau
 
 이는 이상적인 RC 근사다. 실제 ADC minimum acquisition time과 입력 source impedance 조건이 우선한다.
 
-### 풀이 11
+### 풀이 11 — 센서 timestamp 각도 보정
 
 \[
 \omega_m=900\times\frac{2\pi}{60}
@@ -1518,7 +1530,7 @@ t_{\mathrm{acq}}\ge(N+1)\ln(2)\tau
 \approx1.62^\circ
 \]
 
-### 풀이 12
+### 풀이 12 — WCET와 CPU 이용률
 
 \[
 U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
@@ -1580,19 +1592,19 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 
 ## 21. 장 완료 기준
 
-- [ ] clock tree에서 SYSCLK와 peripheral clock의 차이를 설명하고 PLL 계산을 수행한다.
-- [ ] timer prescaler, tick, period, overflow와 capture 차분을 계산한다.
-- [ ] capture와 compare의 역할을 구분한다.
-- [ ] QEP quadrature 방향, x1/x2/x4와 counts/rev를 계산한다.
-- [ ] input synchronizer와 digital filter의 noise-delay tradeoff를 설명한다.
-- [ ] interrupt priority, nesting, latency, jitter와 WCET를 구분한다.
-- [ ] critical section과 atomic snapshot으로 torn read/race condition을 방지하는 방법을 설명한다.
-- [ ] DMA double buffer의 ownership과 overrun을 설명한다.
-- [ ] PWM event→ADC SOC→aperture→conversion→ISR→PWM active load 시간축을 그린다.
-- [ ] sensor timestamp에서 ADC aperture 시각으로 전기각을 예측해 Park 변환에 적용한다.
-- [ ] utilization과 deadline guarantee가 다르다는 점을 설명한다.
-- [ ] watchdog과 hardware trip의 역할을 구분한다.
-- [ ] 실제 AEL-002의 MCU/clock/pin mux/peripheral route/priority/DMA/PWM/ADC/WCET를 근거 없이 확정하지 않는다.
+- [ ] 클록 트리에서 SYSCLK와 주변장치 클록의 차이를 설명하고 PLL 계산을 수행한다.
+- [ ] 타이머 분주비·tick·주기·오버플로와 캡처 차분을 계산한다.
+- [ ] 입력 캡처와 출력 비교의 역할을 구분한다.
+- [ ] QEP 직교 위상 방향, x1/x2/x4와 회전당 카운트(counts/rev)를 계산한다.
+- [ ] 입력 동기화기와 디지털 필터의 잡음 제거·지연 절충을 설명한다.
+- [ ] 인터럽트 우선순위·중첩·지연·지터와 WCET를 구분한다.
+- [ ] 임계 구역과 원자적 스냅샷으로 찢어진 읽기(torn read)·경쟁 조건을 방지하는 방법을 설명한다.
+- [ ] DMA 이중 버퍼의 소유권과 실행 초과(overrun)를 설명한다.
+- [ ] PWM 이벤트→ADC SOC→표본화 구간→변환→ISR→PWM 실제 반영의 시간축을 그린다.
+- [ ] 센서 timestamp에서 ADC 표본화 시각까지 전기각을 예측해 Park 변환에 적용한다.
+- [ ] CPU 이용률과 마감 시간 보장이 서로 다른 개념임을 설명한다.
+- [ ] 감시 타이머와 하드웨어 트립의 역할을 구분한다.
+- [ ] 실제 AEL-002의 MCU·클록·핀 mux·주변장치 경로·우선순위·DMA·PWM/ADC·WCET를 근거 없이 확정하지 않는다.
 - [ ] **NO STACK / NO POWER** 경계를 유지한다.
 
 **현재 판정:** 이 장은 이론·계산·펌웨어 아키텍처·검증 계획이다. 실제 AEL-002의 MCU configuration, pin mux, peripheral routing, clock, interrupt priority, DMA channel, PWM/ADC frequency, ISR budget, WCET와 watchdog setting은 모두 **TBD**다. 타깃 firmware build, SIL/HIL, 계측, hardware inspection, motor test 또는 power-up을 수행했다고 주장하지 않는다.
