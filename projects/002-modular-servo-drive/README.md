@@ -40,20 +40,7 @@
 - 모터·전원 허용차·출력 요구·냉각·시험 범위가 선택되기 전까지 전류·전력·토크·속도·열 정격을 부여하지 않는다.
 - 고전압 전력단은 문서·계산·독립 설계 검토 단계에 한정한다. 현재 **NO STACK / NO POWER**이며 실물 결합·전원 인가·모터 구동·HIL은 금지한다.
 
-#
 
-## 3.5 AC 입력 전력단 아키텍처 — 제품 요구사항 추적
-
-| 요구 ID | 입력 | 제품 측 의미 | 반드시 별도 검토할 항목 |
-|---|---|---|---|
-| AEL2-IN-3P380 | 3상 380 VAC, 선간 RMS | 산업용 3상 입력 구성 | 6-pulse rectifier/PFC 선택, DC-link ripple, phase loss/unbalance, line surge, inrush/precharge, regen path, input current/EMC |
-| AEL2-IN-1P220 | 단상 220 VAC, RMS | 단상 입력 구성 | 입력 RMS current/crest factor, twice-line-frequency bus ripple, output power derating, rectifier/PFC thermal stress, inrush/precharge |
-
-단상 220 VAC를 이상적인 브리지 정류기와 커패시터로 평활하면 무부하 피크는 약 311 VDC다. 3상 380 VAC 선간 입력의 선간 피크는 약 537 V다. 실제 DC 링크는 정류 토폴로지, 입력 허용차, 부하, 리플, PFC, 회생 및 과도에 따라 달라진다. 두 계산값을 DC-link 정격이나 절연 설계값으로 사용하지 않는다.
-
-두 입력은 모두 제품 요구사항으로 유지한다. 단일 제품이 두 입력을 모두 수용할지, 입력별 전력 모듈/SKU를 둘지는 아직 결정하지 않는다. 입력 전압 감지/선택, 접촉기·프리차지 인터록, 잘못된 입력 연결 방지, 단상 입력 출력 디레이팅, 3상 결상 감지 및 회생 에너지 경로를 아키텍처 후보 비교에서 빠뜨리지 않는다. 24–48 VDC BOOSTXL은 저전압 제어·센싱 검증에만 쓰며 AC 입력 정류부/고전압 DC 링크를 검증하지 않는다.
-
-**안전 경계:** 220/380 VAC는 치명적인 감전·아크·화재 위험을 갖는 주전원이다. 이 저장소 작업은 문서/계산/설계 검토에 한정한다. 절연·보호·프리차지·방전 확인·PE·연면/공간 거리·EMC·열 설계가 독립 검토되기 전에는 실물 제작·결합·전원 인가를 하지 않는다. **NO STACK / NO POWER**.
 ## 3.2 모션과 피드백
 
 - 제어 기반: 3상 동기 모터의 필드 지향 전류 제어(Field-Oriented Control, FOC).
@@ -84,6 +71,19 @@
 - 첫 서비스 인터페이스는 절연 USB/UART 또는 동등한 안전 벤치 인터페이스로 한다. CAN 물리 인터페이스는 제어 보드에 예약할 수 있다.
 - 기본 제어가 안정된 뒤 CANopen/CiA 402를 첫 산업 모션 프로파일 후보로 검토한다. EtherCAT/CoE/CiA 402는 후속 네트워크 모듈 작업이다. 첫 보드에서 동작하는 EtherCAT 스택을 약속하지 않는다.
 - 텔레메트리, 알람 추적, 명령/피드백 모니터, 파라미터 백업 및 중단 업데이트 복구 전략을 제공한다.
+
+## 3.5 AC 입력 전력단 아키텍처 — 제품 요구사항 추적
+
+| 요구 ID | 입력 | 제품 측 의미 | 반드시 별도 검토할 항목 |
+|---|---|---|---|
+| AEL2-IN-3P380 | 3상 380 VAC, 선간 RMS | 산업용 3상 입력 구성 | 6-pulse rectifier/PFC 선택, DC-link ripple, phase loss/unbalance, line surge, inrush/precharge, regen path, input current/EMC |
+| AEL2-IN-1P220 | 단상 220 VAC, RMS | 단상 입력 구성 | 입력 RMS current/crest factor, twice-line-frequency bus ripple, output power derating, rectifier/PFC thermal stress, inrush/precharge |
+
+단상 220 VAC를 이상적인 브리지 정류기와 커패시터로 평활하면 무부하 피크는 약 311 VDC다. 3상 380 VAC 선간 입력의 선간 피크는 약 537 V다. 실제 DC 링크는 정류 토폴로지, 입력 허용차, 부하, 리플, PFC, 회생 및 과도에 따라 달라진다. 두 계산값을 DC-link 정격이나 절연 설계값으로 사용하지 않는다.
+
+두 입력은 모두 제품 요구사항으로 유지한다. 단일 SKU 제품이 두 입력을 모두 수용할지, 입력별 전력 모듈/SKU를 둘지는 아직 결정하지 않는다. 입력 전압 감지/선택, 접촉기·프리차지 인터록, 잘못된 입력 연결 방지, 단상 입력 출력 디레이팅, 3상 결상 감지 및 회생 에너지 경로를 아키텍처 후보 비교에서 빠뜨리지 않는다. 24–48 VDC BOOSTXL은 저전압 제어·센싱 검증에만 쓰며 AC 입력 정류부/고전압 DC 링크를 검증하지 않는다.
+
+**안전 경계:** 220/380 VAC는 치명적인 감전·아크·화재 위험을 갖는 주전원이다. 이 저장소 작업은 문서/계산/설계 검토에 한정한다. 절연·보호·프리차지·방전 확인·PE·연면/공간 거리·EMC·열 설계가 독립 검토되기 전에는 실물 제작·결합·전원 인가를 하지 않는다. **NO STACK / NO POWER**.
 
 ## 4. 제안 아키텍처
 
