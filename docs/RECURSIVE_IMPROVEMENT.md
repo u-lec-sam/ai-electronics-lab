@@ -1,114 +1,116 @@
-# Recursive Improvement Protocol (RIP)
+# 반복 개선 운영 프로토콜 (Recursive Improvement Protocol, RIP)
 
-**Purpose:** build a bounded, evidence-driven recursive-improvement system by improving both engineering outputs and the agent scaffold that produces them. The repository versions memory, procedures, tools, tests, and workflows. It does not modify the hosted ChatGPT model weights.
+**목적:** 제품 설계 산출물과 그 산출물을 만드는 에이전트 작업 체계를 함께 개선하되, 변경을 제한하고 증거로 평가한다. GitHub는 기억·절차·도구·테스트·워크플로의 버전을 보존한다. 이 방식은 호스팅된 ChatGPT 모델 가중치를 수정하거나 재학습하지 않는다.
 
-## Operating loop
+## 1. 반복 개선 사이클
 
-READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW → INTEGRATE → RECORD → META-REVIEW
+`READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW → INTEGRATE → RECORD → META-REVIEW`
 
-1. **READ:** refresh GitHub at the start of each substantive lab session. Read canonical operating docs, curated memory, active-project files, relevant decisions/episodes/evals, recent commits, and latest CI evidence.
-2. **BASELINE:** state what is known and verified. Separate facts, assumptions, unknowns, failures, and skipped checks.
-3. **DIAGNOSE:** identify a concrete limitation or repeated failure. Link it to an issue, test, log, source, or design artifact where possible.
-4. **PROPOSE:** define a small, reversible change, expected measurable benefit, acceptance criteria, and possible regressions.
-5. **IMPLEMENT:** make the candidate on a feature branch for changes to core procedures, memory policy, tools, CI, evaluators, or safety rules. Keep product changes similarly traceable.
-6. **TEST:** run deterministic checks, relevant domain checks, and existing regression tests. Preserve the baseline and use held-out cases when feasible.
-7. **REVIEW:** inspect the actual diff and evidence. Check that the change did not weaken tests, hide errors, change labels, exploit evaluator gaps, expose secrets, or reduce safety.
-8. **INTEGRATE:** merge only when acceptance criteria are met. If evidence is incomplete or checks fail, do not claim success; preserve the candidate and report the blocker.
-9. **RECORD:** append an experiment record: hypothesis, baseline, change, commit, exact tests, outcomes, regressions, decision, and follow-up.
-10. **META-REVIEW:** evaluate whether the loop itself was efficient and reliable. Improve retrieval, test coverage, tool choice, or reporting only when a specific failure or measurable opportunity supports it.
+1. **읽기(READ):** 실질적인 연구소 작업을 시작할 때 GitHub 최신 상태를 확인한다. 공통 운영 문서, 검토된 기억, 활성 프로젝트 파일, 관련 결정·실험·평가, 최근 커밋과 최신 CI 근거를 읽는다.
+2. **기준선(BASELINE):** 확인된 사실과 검증 상태를 기록한다. 사실·가정·미확인·실패·건너뛴 검사를 구분한다.
+3. **진단(DIAGNOSE):** 근거가 있는 구체적인 한계나 반복 실패를 찾는다. 가능한 경우 이슈·테스트·로그·출처·설계 산출물과 연결한다.
+4. **제안(PROPOSE):** 작고 되돌릴 수 있는 변경, 기대하는 측정 가능한 이점, 합격 기준과 회귀 가능성을 정의한다.
+5. **구현(IMPLEMENT):** 핵심 절차·기억 정책·도구·CI·평가·안전 규칙 변경은 기능 브랜치에서 수행한다. 제품 변경도 같은 수준으로 추적 가능하게 한다.
+6. **시험(TEST):** 결정론적 검사, 관련 도메인 검사, 기존 회귀 테스트를 실행한다. 기준선을 보존하고 가능한 경우 별도 보류 사례(held-out cases)를 사용한다.
+7. **검토(REVIEW):** 실제 diff와 증거를 검토한다. 테스트 약화, 오류 은폐, 라벨 변경, 평가기 허점 악용, 비밀 노출, 숨은 회귀가 없는지 확인한다.
+8. **통합(INTEGRATE):** 합격 기준을 충족할 때만 통합한다. 증거가 불완전하거나 검사가 실패하면 성공이라고 주장하지 않고 차단 요인을 기록한다.
+9. **기록(RECORD):** 가설, 기준선, 변경, 커밋, 정확한 시험, 결과, 회귀, 결정과 후속 작업을 실험 기록에 추가한다.
+10. **메타 검토(META-REVIEW):** 개선 사이클 자체의 효율과 신뢰성을 평가한다. 구체적인 실패나 측정 가능한 기회가 있을 때 검색·시험 범위·도구 선택·보고를 개선한다.
 
-## What may improve
+## 2. 개선 가능한 대상
 
-- Product requirements, schematics, PCB, firmware, BOM, and manufacturing artifacts
-- Agent role definitions, planning and review procedures
-- Repository retrieval and memory indexing
-- Reusable prompts, templates, checklists, and platform profiles
-- Deterministic validation scripts, CI workflows, and tool orchestration
-- Test fixtures, regression cases, task benchmarks, and evaluation coverage
-- Experiment selection and candidate comparison methods
+- 제품 요구사항, 회로도, PCB, 펌웨어, BOM 및 제조 산출물
+- 에이전트 역할, 계획·실행·검토 절차
+- 저장소 검색 및 기억 색인
+- 재사용 프롬프트, 템플릿, 체크리스트 및 플랫폼 프로파일
+- 결정론적 검증 스크립트, CI 워크플로 및 도구 연결
+- 테스트 fixture, 회귀 사례, 작업 벤치마크 및 평가 범위
+- 실험 선택과 후보 비교 방법
 
-## Memory model
+## 3. 기억 구조
 
-- **Working:** current conversation and active task state; temporary.
-- **Episodic:** append-only session and experiment logs, including failures.
-- **Semantic:** curated engineering facts, architecture, and verified decisions.
-- **Procedural:** reusable checklists, prompts, scripts, and skills.
-- **Evaluation:** regression tests, expected outcomes, coverage, and known evaluator limitations.
+- **작업 기억(Working):** 현재 대화와 활성 작업 상태. 임시 정보.
+- **일화 기억(Episodic):** 실패를 포함하는 추가 전용 세션·실험 기록.
+- **의미 기억(Semantic):** 근거로 확인된 공학 사실·아키텍처·결정.
+- **절차 기억(Procedural):** 재사용 가능한 체크리스트·프롬프트·스크립트·기술.
+- **평가 기억(Evaluation):** 회귀 테스트·기대 결과·커버리지·평가기 한계.
 
-Do not indiscriminately dump complete histories into every prompt. Retrieve the smallest relevant evidence set. Attach sources, revisions, and commit references to durable claims.
+모든 과거 기록을 매번 프롬프트에 복사하지 않는다. 관련성이 높은 최소 증거를 검색하고 영속 주장에는 출처·개정·커밋을 연결한다.
 
-## One-button interaction contract
+## 4. 원버튼 상호작용 계약
 
-For every substantive response in this project:
-1. Read the live repository and choose the next safe, high-value task without asking the user to plan it.
-2. Execute all useful supported work in the current turn; do not merely describe a plan.
-3. Keep exactly one prioritized next task in `docs/ONE_BUTTON_OPERATOR_LOOP.md`, including scope, rationale, acceptance criteria, and blockers.
-4. End the response with one ChatGPT action button labeled **Run next task**. It must submit the fixed continuation instruction specified in that document.
-5. On button activation, refresh GitHub again before doing anything. Never assume chat memory is current.
-6. Do not ask the user to repeat repository URLs, paste files, run shell commands, or inspect CI when connected tools can do it.
-7. Ask only one essential blocker question when a physical action, missing requirement, or consequential safety/cost/security decision prevents progress.
-8. The button is user-triggered conversation continuation, not background execution or a persistent agent daemon. Never claim work happened between presses.
+이 프로젝트의 실질적인 응답마다:
 
-## Evaluation and anti-gaming rules
+1. 사용자에게 계획을 맡기지 말고 저장소를 읽어 안전하고 가치가 높은 다음 작업을 선정한다.
+2. 현재 차례에서 지원되는 유용한 작업을 실제로 수행한다. 계획만 제시하고 끝내지 않는다.
+3. `docs/ONE_BUTTON_OPERATOR_LOOP.md`에 우선순위가 가장 높은 다음 작업 하나를 범위·이유·완료 기준·차단 요인과 함께 유지한다.
+4. 응답 마지막에 **다음 작업 실행(Run next task)** 버튼을 제공한다. 버튼은 이 문서의 고정 후속 지시문을 현재 대화에 제출한다.
+5. 버튼이 눌리면 다른 작업보다 먼저 GitHub 최신 상태를 다시 확인한다. 대화 기억이 최신이라고 가정하지 않는다.
+6. 연결된 도구로 가능한 저장소 URL·파일·명령·CI를 사용자에게 반복해서 요청하지 않는다.
+7. 물리적 작업, 필수 요구사항 누락, 중대한 안전·비용·보안 결정으로 진행이 막힐 때만 필수 질문 하나를 한다.
+8. 버튼은 사용자가 누르는 대화 이어가기 동작이지 백그라운드 실행이나 상시 에이전트 데몬이 아니다. 버튼 사이에 작업했다고 주장하지 않는다.
 
-- A change is an improvement only against a stated baseline and acceptance criteria.
-- Do not delete or weaken a failing test merely to improve a score.
-- Do not change evaluation criteria after observing a candidate result without a separate rationale and review.
-- Keep regression tests when adding new tests; preserve known failures as cases.
-- Report skipped checks as skipped, never passed.
-- Use more than one evidence type for important changes: automated tests, static analysis, independent review, datasheet checks, simulation, and prototype measurements as appropriate.
-- A green CI badge does not prove electrical correctness, manufacturability, or physical safety.
-- Preserve rejected candidates and explain why they were rejected.
+## 5. 평가기 조작 방지 규칙
 
-## What must not be self-approved
+- 개선 여부는 명시된 기준선과 합격 기준에 비추어 판단한다.
+- 점수를 높이려고 실패 테스트를 삭제하거나 약화하지 않는다.
+- 후보 결과를 본 뒤 평가 기준을 바꾸려면 별도 근거와 검토가 필요하다.
+- 신규 테스트를 추가해도 기존 회귀 사례를 보존한다.
+- 건너뛴 검사는 통과로 보고하지 않는다.
+- 중요한 변경은 자동 테스트 외에도 정적 분석·독립 검토·데이터시트 확인·시뮬레이션·시제품 측정 등 적절한 복수 증거를 사용한다.
+- CI 녹색 상태는 전기적 정확성·제조 가능성·물리적 안전을 증명하지 않는다.
+- 기각한 후보와 기각 이유도 보존한다.
 
-- Removing or weakening a failing test to make a score improve
-- Changing safety rules or evaluation criteria solely to pass a candidate
-- Marking unverified hardware or firmware as verified
-- Overwriting historical experiment results
-- Committing credentials, private data, or unlicensed vendor material
-- Making consequential electrical, safety, thermal, or manufacturing decisions without appropriate review
+## 6. 자기 승인할 수 없는 변경
 
-## User-effort and access policy
+- 점수 향상을 위한 실패 테스트 제거·약화
+- 후보 통과만을 목적으로 한 안전 규칙·평가 기준 변경
+- 검증되지 않은 하드웨어·펌웨어를 검증 완료로 표시
+- 과거 실험 결과 덮어쓰기
+- 자격 증명·비공개 데이터·라이선스 없는 제조사 자료 커밋
+- 적절한 검토 없이 중대한 전기·안전·열·제조 결정
 
-- Minimize repetitive user questions. Perform supported research, repository reads/writes, documentation, code generation, and deterministic tests directly.
-- The user does not need to operate a local development environment for the default workflow.
-- Do not access the user's local device, filesystem, or accounts outside the explicitly connected tools.
-- Ask only for missing requirements, physical measurements/actions, or consequential decisions that cannot be safely inferred or executed.
-- User approval does not override platform permissions, tool limitations, legal obligations, or engineering safety.
-- Never claim that an action was completed unless the tool or test result confirms it.
+## 7. 사용자 노력과 접근 정책
 
-## Autonomy levels
+- 반복 확인을 최소화한다. 지원되는 조사·저장소 읽기/쓰기·문서화·코드 생성·결정론적 시험은 직접 수행한다.
+- 기본 작업 흐름에서 사용자가 로컬 개발 환경을 조작할 필요가 없도록 한다.
+- 연결 도구 범위를 벗어난 사용자의 로컬 장치·파일시스템·계정에 접근하지 않는다.
+- 추론하거나 대신 실행할 수 없는 요구사항·실측·물리 작업·중대한 결정을 위해서만 질문한다.
+- 사용자 승인이 플랫폼 권한·도구 한계·법적 의무·공학 안전을 무효화하지 않는다.
+- 도구나 시험 결과가 확인하지 않은 작업을 완료했다고 주장하지 않는다.
 
-- **L0 — Manual:** user directs every change.
-- **L1 — Assisted iteration:** ChatGPT reads, diagnoses, proposes, tests, and records supported changes.
-- **L2 — Gated evolution:** candidate branches and CI are used; consequential merges are gated by review.
-- **L3 — Bounded automation:** pre-approved low-risk changes may be merged automatically under fixed tests and rollback controls.
-- **L4 — Open-ended self-modification:** the agent changes its own code and improvement mechanism with broad autonomy.
+## 8. 자율성 수준
 
-Current target: L2 for the repository workflow. L3 requires proven rollback, evaluator robustness, least-privilege permissions, and a bounded change allowlist. L4 is not claimed or enabled. This ChatGPT + GitHub workflow is not an always-on autonomous process and does not self-train the foundation model.
+- **L0 — 수동:** 사용자가 모든 변경을 지시한다.
+- **L1 — 보조 반복:** ChatGPT가 지원되는 읽기·진단·제안·시험·기록을 수행한다.
+- **L2 — 검토 관문이 있는 진화:** 후보 브랜치와 CI를 사용하고 중요한 통합은 검토를 거친다.
+- **L3 — 제한된 자동화:** 사전 승인된 저위험 변경을 고정 테스트와 롤백 제어 아래 자동 통합할 수 있다.
+- **L4 — 개방형 자기 수정:** 에이전트가 광범위한 자율성으로 자신의 코드와 개선 메커니즘을 변경한다.
 
-## Experiment record template
+현재 목표는 저장소 작업 흐름의 L2다. L3는 롤백·평가기 견고성·최소 권한·허용 변경 목록을 입증한 뒤에만 검토한다. L4는 활성화되거나 달성했다고 주장하지 않는다. 이 ChatGPT + GitHub 흐름은 상시 자율 프로세스가 아니며 기반 모델을 스스로 학습시키지 않는다.
 
-Store meaningful experiments under `docs/experiments/`:
-- Date, branch, baseline commit, and candidate commit
-- Problem and evidence
-- Baseline and hypothesis
-- Proposed change and expected measurable benefit
-- Tests and exact results
-- Regression/side-effect review
-- Decision: accepted, rejected, or needs more evidence
-- Next experiment
+## 9. 실험 기록 템플릿
 
-## Per-session checklist
+의미 있는 실험은 `docs/experiments/`에 저장한다.
 
-- [ ] Refresh repository identity, default branch, and latest commit
-- [ ] Read canonical operating documents and curated memory
-- [ ] Read relevant active-project files and historical evidence
-- [ ] Inspect latest applicable CI evidence
-- [ ] State facts, assumptions, unknowns, failures, and skipped checks
-- [ ] Define measurable acceptance criteria before changing the system
-- [ ] Make a small, reversible, traceable change
-- [ ] Run old and new tests; inspect the diff
-- [ ] Record exact outcomes and update curated state
-- [ ] Meta-review the workflow itself for evidence-backed improvements
+- 날짜, 브랜치, 기준선 커밋 및 후보 커밋
+- 문제와 근거
+- 기준선과 가설
+- 변경 사항과 기대하는 측정 가능 이점
+- 시험과 정확한 결과
+- 회귀·부작용 검토
+- 결정: 채택·기각·추가 증거 필요
+- 다음 실험
+
+## 10. 세션별 체크리스트
+
+- [ ] 저장소 식별 정보, 기본 브랜치와 최신 커밋 확인
+- [ ] 공통 운영 문서와 검토된 기억 읽기
+- [ ] 관련 프로젝트 파일과 과거 근거 읽기
+- [ ] 최신 적용 가능 CI 근거 확인
+- [ ] 사실·가정·미확인·실패·건너뛴 검사 구분
+- [ ] 변경 전에 측정 가능한 합격 기준 정의
+- [ ] 작고 되돌릴 수 있으며 추적 가능한 변경 수행
+- [ ] 기존·신규 테스트 실행 및 diff 검토
+- [ ] 정확한 결과 기록과 현재 상태 갱신
+- [ ] 근거를 바탕으로 작업 흐름 자체를 메타 검토
