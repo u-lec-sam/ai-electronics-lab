@@ -18,6 +18,8 @@ class RepositoryContractTests(unittest.TestCase):
             "memory/README.md",
             "memory/PROJECT_STATE.md",
             "evals/README.md",
+            "docs/LANGUAGE_POLICY.md",
+            "docs/LANGUAGE_AUDIT.md",
         ]
         for relative in required:
             with self.subTest(path=relative):
@@ -33,8 +35,11 @@ class RepositoryContractTests(unittest.TestCase):
         ):
             with self.subTest(stage=stage):
                 self.assertIn(stage, protocol)
-        self.assertIn("must not be self-approved", protocol)
-        self.assertIn("model weights", protocol)
+        self.assertTrue(
+            "must not be self-approved" in protocol
+            or "자기 승인할 수 없는 변경" in protocol
+        )
+        self.assertTrue("model weights" in protocol or "모델 가중치" in protocol)
 
     def test_one_button_contract_has_single_active_next_task(self):
         operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
@@ -66,6 +71,14 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("영어 원문을 유지", policy)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("한국어가 기본 언어", readme)
+        self.assertIn("저장소 지도", readme)
+        self.assertIn("docs/LANGUAGE_AUDIT.md", readme)
+        self.assertIn("projects/002-modular-servo-drive/README.md", readme)
+        chapter19 = (
+            ROOT / "docs/academy/19-parameter-store-schema-integrity-and-rollback-verification.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("# 19장 —", chapter19)
+        self.assertIn("62바이트", chapter19)
 
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
