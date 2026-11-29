@@ -35,7 +35,7 @@
 | \(L_d,L_q\) | d/q 미분 인덕턴스 | H |
 | \(\psi_f\) | 영구자석 자속 쇄교량 | Wb = V·s |
 | \(\omega_e\) | 전기 각속도 | rad/s |
-| \(p\) | 극쌍 수 | dimensionless |
+| \(p\) | 극쌍 수 | 무차원 |
 | \(T_s\) | 전류 제어기 샘플 주기 | s |
 | \(T_d\) | 샘플 취득부터 작동 명령 적용까지의 등가 지연 | s |
 
@@ -109,7 +109,7 @@ G_q(s)=\frac{I_q(s)}{U_q(s)}=\frac{1}{L_qs+R_s}
 
 **부호 sanity check:** \(i_q>0,\omega_e>0\)일 때 d축 plant에 나타나는 coupling은 \(+\omega_eL_qi_q\)이므로 이를 상쇄하려면 \(v_d^*\)에 \(-\omega_eL_qi_q\)를 더해야 한다. \(i_d=0,\omega_e>0,\psi_f>0\)이면 q축 역기전력은 \(+\omega_e\psi_f\)이므로 이를 선보상하려면 \(v_q^*\)에 \(+\omega_e\psi_f\)가 들어간다.
 
-### 2.1 Feed-forward가 완전한 decoupling이 아닌 이유
+### 2.1 선행 보상만으로 축간 결합을 완전히 제거할 수 없는 이유
 
 실제 제어기는 추정 파라미터 \(\hat L_d,\hat L_q,\hat\psi_f\)를 사용한다. d축 잔류 교차항 크기는
 
@@ -295,9 +295,9 @@ u[k]=u[k-1]+
 
 | 방법 | 적분 입력 | 장점 | 주의점 |
 |---|---|---|---|
-| Forward Euler | \(e[k-1]\) | 최소 연산 | explicit, sample indexing/안정성 |
-| Backward Euler | \(e[k]\) | 보수적·간단 | 현재 sample 및 anti-windup 순서 |
-| Tustin | \((e[k]+e[k-1])/2\) | frequency response 근사 우수 | 계수·연산 증가, warping |
+| Forward Euler | \(e[k-1]\) | 최소 연산 | 명시적 방식, 샘플 인덱싱/안정성 |
+| Backward Euler | \(e[k]\) | 보수적·간단 | 현재 샘플 및 안티 와인드업 순서 |
+| Tustin | \((e[k]+e[k-1])/2\) | 주파수 응답 근사가 우수 | 계수·연산 증가, 주파수 왜곡 |
 
 **중요:** 서로 다른 이산화 방식의 계수와 상태 갱신 규칙을 혼합하지 않는다. 제어기 형식, 포화 지점, 안티 와인드업 보정 위치 및 초기화 의미를 코드·시험 벡터·파라미터 버전에 명시한다.
 
@@ -394,7 +394,7 @@ x[k+1]=x[k]+K_iT_se[k]
 
 포화 중 오차가 포화를 더 심하게 만드는 방향이면 적분기 갱신을 막는다. 오차가 포화 상태에서 벗어나도록 돕는 방향이면 적분을 허용한다. 벡터 제한기에서 d/q 각 축을 독립적으로 잘라내면 전압 벡터 방향이 바뀔 수 있으므로, 벡터 포화 잔차 또는 제약을 반영한 적분기 갱신을 권장한다.
 
-### 6.3 Reset/hold 정책
+### 6.3 초기화/유지 정책(Reset/hold)
 
 - 드라이브 비활성화, 기동, 정지 및 모드 전환 시 적분기 초기화 또는 무충격 전환(bumpless transfer)을 정의한다.
 - 전류 샘플이 무효/오래됨/포화 상태이면 잘못된 값을 PI에 넣지 않는다. 정해진 정책에 따라 적분기 동결/초기화, 전압 명령의 안전 동작 및 고장 래치를 적용한다.
@@ -402,7 +402,7 @@ x[k+1]=x[k]+K_iT_se[k]
 - 전류 지령 계단 변화는 토크/전류 변화율 제한기(slew limiter)와 전류 제한 감독기가 PI 앞단에서 제한한다.
 - 고장 해제 시 통신 명령만으로 적분기와 드라이브 고장을 해제/재무장(clear/re-arm)하지 않는다. 11~14장의 감독된 명시적 확인/재무장 계약을 유지한다.
 
-## 7. ADC-to-PWM delay와 phase margin
+## 7. ADC-to-PWM 지연과 위상 여유
 
 총 지연은 CPU 실행 시간 하나만으로 결정되지 않는다.
 
@@ -439,7 +439,7 @@ Single-rate triangular PWM update에서 sample phase와 compute completion에 �
 
 지연의 평균만으로 충분하지 않다. \(T_d\in[T_{d,min},T_{d,max}]\)이면 worst-case phase lag는 최대 delay에서 계산한다. Jitter가 random이든 bounded deterministic이든 sample-to-actuation timestamp 분포를 보존하고 WCET/deadline을 따로 검증한다.
 
-## 8. 파라미터 불확도와 robust tuning
+## 8. 파라미터 불확도와 강인 튜닝
 
 실제 모터 파라미터는 운전점에 따라 변한다.
 
@@ -455,12 +455,12 @@ Single-rate triangular PWM update에서 sample phase와 compute completion에 �
 
 | 파라미터 | 예시 스윕 범위(교육용) | 주요 영향 |
 |---|---|---|
-| \(R_s\) | 공칭값의 0.8, 1.0, 1.2배 | electrical pole, resistive drop, PI zero mismatch |
-| \(L_d,L_q\) | 공칭값의 0.8, 1.0, 1.2배 | current plant gain/time constant, decoupling residual |
-| \(\psi_f\) | 공칭값의 0.9, 1.0, 1.1배 | q-axis back-EMF feed-forward error |
-| \(V_{dc}\) | 최소, 공칭, 최대 | available voltage vector |
-| \(T_d\) | 측정 최소, 공칭, 최악값 | phase margin and crossover |
-| \(\omega_e\) | 최소, 공칭, 최대 운전점 | coupling and back-EMF |
+| \(R_s\) | 공칭값의 0.8, 1.0, 1.2배 | 전기적 극점, 저항성 전압 강하, PI 영점 불일치 |
+| \(L_d,L_q\) | 공칭값의 0.8, 1.0, 1.2배 | 전류 플랜트 이득/시정수, 축간 결합 잔차 |
+| \(\psi_f\) | 공칭값의 0.9, 1.0, 1.1배 | q축 역기전력 선행 보상 오차 |
+| \(V_{dc}\) | 최소, 공칭, 최대 | 사용 가능한 전압 벡터 크기 |
+| \(T_d\) | 측정 최소, 공칭, 최악값 | 위상 여유 및 교차 주파수 |
+| \(\omega_e\) | 최소, 공칭, 최대 운전점 | 축간 결합 및 역기전력 |
 | 센서 이득/오프셋 | 교정 허용오차의 극단 조건 | 전류 피드백 오차/잡음 |
 
 이 배율은 교육용 민감도 스윕의 예시일 뿐 AEL의 허용오차나 환경 한계가 아니다. 측정값 또는 모델 불확도가 비대칭이면 대칭 백분율을 임의로 적용하지 말고 근거가 있는 최소·최대값을 사용한다.
@@ -847,7 +847,7 @@ V_{lim}=0.92(36)/\sqrt3=19.122V
 
 ---
 
-## 11. 구현 가능한 제어 task 의사코드
+## 11. 구현 가능한 제어 태스크 의사코드
 
 다음은 구조 설명용 의사코드이며 특정 MCU/SDK용 컴파일 가능한 코드가 아니다. 실제 코드 검토에서는 11장의 고정소수점 범위, 오버플로, 원자성, DMA 소유권 및 ISR 실행 예산을 적용한다.
 
@@ -933,7 +933,7 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 |---|---|---|---|
 | FOC-IL-001 | 승인된 파라미터 최악 조건에서 d/q 전류 루프 안정성 유지 | 이득/위상 여유, 유계 응답 | 모델 해시, 파라미터 집합, Bode 데이터 |
 | FOC-IL-002 | 전류 계단 입력이 승인된 응답 범위를 따름 | 오버슈트, 정착 시간, 정상 상태 오차 | 시험 벡터와 파형 |
-| FOC-IL-003 | 전압 명령이 검증된 변조 한계를 초과하지 않음 | \(\|\mathbf v_{dq}\|\le V_{lim}\) | property test and corner log |
+| FOC-IL-003 | 전압 명령이 검증된 변조 한계를 초과하지 않음 | \(\|\mathbf v_{dq}\|\le V_{lim}\) | property test and 최악 조건 기록 |
 | FOC-IL-004 | 포화 중 적분 상태가 유계로 유지됨 | 적분 상태 최대값 및 복구 | 안티 와인드업 회귀 시험 |
 | FOC-IL-005 | 무효 전류/각도/DC 링크 샘플을 유효 피드백으로 사용하지 않음 | 거부 및 안전 상태 전이 | 고장 주입 추적 기록 |
 | FOC-IL-006 | 제어 출력이 PWM 갱신 마감시간을 만족함 | 최악 샘플 취득부터 shadow 기록까지의 시간 | 타깃 타이밍 캡처(Host 추정값 불가) |
@@ -946,13 +946,13 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 
 | ID | 주입 조건 | 기대 감지/응답 | 증거 |
 |---|---|---|---|
-| FI16-01 | \(R_s\) 저/고 불일치 | gain/response deviation bounded; diagnostic sweep | corner log |
-| FI16-02 | \(L_d\) ± 범위 변화 | d-axis plant/coupling residual bounded | Bode/step sweep |
-| FI16-03 | \(L_q\) ± 범위 변화 | q-axis plant/coupling residual bounded | Bode/step sweep |
-| FI16-04 | \(\psi_f\) 불일치 | q-axis feed-forward residual bounded | voltage residual trace |
+| FI16-01 | \(R_s\) 저/고 불일치 | 이득/응답 편차 제한 여부; 진단 스윕 | 최악 조건 기록 |
+| FI16-02 | \(L_d\) ± 범위 변화 | d축 플랜트/결합 잔차가 제한되는지 확인 | Bode/계단 응답 스윕 |
+| FI16-03 | \(L_q\) ± 범위 변화 | q축 플랜트/결합 잔차가 제한되는지 확인 | Bode/계단 응답 스윕 |
+| FI16-04 | \(\psi_f\) 불일치 | q축 선행 보상 잔차가 제한되는지 확인 | 전압 잔차 추적 기록 |
 | FI16-05 | DC 링크 전압 강하 | 동적 벡터 한계가 검증된 Vdc를 따르는지 확인 | 포화 속성 기록 |
 | FI16-06 | DC 링크 전압 샘플 오래됨/무효 | 오래된 전압값을 거부하고 정의된 정책으로 진입 | 상태 추적 기록 |
-| FI16-07 | \(\omega_e\) 부호 반전 | feed-forward sign plausibility catches mismatch | sign test |
+| FI16-07 | \(\omega_e\) 부호 반전 | 선행 보상 부호 타당성 검사로 불일치 감지 | 부호 시험 |
 | FI16-08 | d/q 전류 극성 반전 | 부호/토크 타당성 고장 감지 | 좌표 변환 회귀 시험 |
 | FI16-09 | 전류 ADC 오래된 샘플 | 샘플 거부; 잘못된 PI 갱신 방지 | timestamp 추적 기록 |
 | FI16-10 | 전류 샘플 포화 | 무효로 표시; 정상 제어 갱신 금지 | 상태 추적 기록 |
@@ -964,7 +964,7 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 | FI16-16 | 제어 tick 중 계수 갱신 | 이전 또는 신규 파라미터 집합만 원자적으로 관측 | 동시성 시험 |
 | FI16-17 | 양자화/고정소수점 계수 오버플로 | 범위 보호 및 포화 진단 | 정적/속성 시험 |
 | FI16-18 | 루프 교차 주파수 부근 센서 잡음 | 잡음 이득/응답이 요구사항 범위 내 유지 | 스펙트럼/SIL 결과 |
-| FI16-19 | 고온 \(R_s\), 낮은 \(L\), 최대 지연의 동시 조건 | robust corner remains within margin or derates | worst-corner report |
+| FI16-19 | 고온 \(R_s\), 낮은 \(L\), 최대 지연의 동시 조건 | 강인성 여유 유지 또는 성능 저감 | 최악 조건 보고서 |
 | FI16-20 | 낮은 DC 링크 전압, 고속, 최대 토크 지령 | 전압 포화 감독기가 전류 지령 제한 | 포화 지속 시간 기록 |
 
 Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 또는 인버터의 물리 동작이 입증되지는 않는다.
@@ -974,9 +974,9 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 | 파라미터/결정 | 현재 상태 | 필요한 증거 |
 |---|---|---|
 | 모터 정확한 모델과 권선 결선 | TBD | 명판 및 제조사 데이터시트 |
-| \(R_s\)와 측정 온도 | TBD | exact datasheet or approved identification report |
-| \(L_d,L_q\)와 포화 의존성 | TBD | manufacturer data or bounded identification |
-| \(\psi_f\), 극쌍 수, 전기각 규약 | TBD | motor data and validated feedback alignment |
+| \(R_s\)와 측정 온도 | TBD | 정확한 데이터시트 또는 승인된 식별 보고서 |
+| \(L_d,L_q\)와 포화 의존성 | TBD | 제조사 자료 또는 범위가 정의된 식별 결과 |
+| \(\psi_f\), 극쌍 수, 전기각 규약 | TBD | 모터 자료 및 검증된 피드백 정렬 |
 | 연속/피크 상전류 운전 범위 | TBD | 모터 + 인버터 + 열/시스템 요구사항 |
 | DC 링크 최소/공칭/최대 전압 및 회생 범위 | TBD | 전원 및 전력단 요구사항 |
 | PWM 주파수, 반송파, shadow-load 이벤트 | TBD | 정확한 MCU/SDK/보드 구성 |
