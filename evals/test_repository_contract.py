@@ -591,7 +591,7 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertIn(f'(pad "{row["pin"]}"', footprint)
             self.assertIn(f'(pad "{row["pin"]}"', board)
 
-        audit_rows = list(csv.DictReader((base / "hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv").open(encoding="utf-8")))
+        audit_rows = list(csv.DictReader((base / "F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv").open(encoding="utf-8")))
         self.assertEqual(len(audit_rows), 100)
         self.assertEqual([int(r["pin"]) for r in audit_rows], list(range(1, 101)))
         by_signal = {r["signal"]: r for r in audit_rows}
@@ -599,9 +599,9 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertEqual(by_signal["VREGENZ"]["ti_pin_type_or_default"], "I")
         self.assertEqual(by_signal["TCK"]["ti_pin_type_or_default"], "I")
         self.assertEqual(by_signal["TMS"]["ti_pin_type_or_default"], "I/O")
-        self.assertTrue((base / "hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md").is_file())
-        self.assertTrue((base / "hardware/F280039C_CONNECTOR_CONTRACTS.md").is_file())
-        prelim = (base / "design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md").read_text(encoding="utf-8")
+        self.assertTrue((base / "F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md").is_file())
+        self.assertTrue((base / "F280039C_CONNECTOR_CONTRACTS.md").is_file())
+        prelim = (base.parent / "design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md").read_text(encoding="utf-8")
         self.assertIn("GPIO60/61", prelim)
         self.assertIn("GPIO6/7/9", prelim)
 
