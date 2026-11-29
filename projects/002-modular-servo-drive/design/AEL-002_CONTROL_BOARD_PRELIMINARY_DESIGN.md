@@ -86,6 +86,54 @@ TI SPRSP61C Rev. C §6.12.1.2.4에 따르면 내부 VREG는 VDDIO에서 1.2 V를
 
 **중요:** 위 기능 그룹은 pinmux assignment가 아니다. F280039C PZ의 package pin diagram, pin attributes, pin mux, boot mode, JTAG, analog channel mapping, LaunchPad/SDK resource conflicts 및 silicon errata를 하나씩 대조한 뒤 실제 pin number를 기입한다.
 
+## 6.1 F280039C PZ 100-pin 예비 핀 할당
+
+TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table 5-1의 mux table을 대조한 **회로 설계용 후보 핀 할당**이다. 이 표는 datasheet pin assignment와 GPIO mux position을 근거로 한 설계 제안이며, SDK SysConfig/HAL, silicon errata, analog acquisition timing 및 실제 board routing과의 교차 검토 전에는 승인된 PCB netlist가 아니다.
+
+| 기능 | TI GPIO / peripheral | PZ package pin | Mux / analog function | 설계 사용 |
+|---|---|---:|---|---|
+| PWM U-H/L | GPIO0 / GPIO1 | 79 / 78 | ePWM1A / ePWM1B, mux 1 | 상보 PWM 1쌍 |
+| PWM V-H/L | GPIO2 / GPIO3 | 77 / 76 | ePWM2A / ePWM2B, mux 1 | 상보 PWM 1쌍 |
+| PWM W-H/L | GPIO4 / GPIO5 | 75 / 89 | ePWM3A / ePWM3B, mux 1 | 상보 PWM 1쌍 |
+| Phase current U | ADCINA0 | 23 | A0 | 3상 전류 ADC |
+| Phase current V | ADCINB0 | 41 | B0 | 3상 전류 ADC |
+| Phase current W | ADCINC0 | 20 | C0 | 3상 전류 ADC |
+| DC bus voltage | ADCINA1 | 22 | A1 | DC bus ADC |
+| Temperature | ADCINA2 | 17 | A2 | power-stage temperature ADC |
+| Encoder A | GPIO20 | 48 | eQEP1_A, mux 1 | differential receiver output |
+| Encoder B | GPIO21 | 49 | eQEP1_B, mux 1 | differential receiver output |
+| Encoder index Z | GPIO23 | 81 | eQEP1_INDEX, mux 1 | index input |
+| CAN FD TX | GPIO50 | 9 | MCAN_TX, mux 5 | transceiver TXD |
+| CAN FD RX | GPIO51 | 10 | MCAN_RX, mux 5 | transceiver RXD |
+| JTAG TCK | TCK | 60 | dedicated JTAG | debug |
+| JTAG TMS | TMS | 62 | dedicated JTAG | debug |
+| JTAG TDI | GPIO35/TDI | 63 | dedicated JTAG | debug |
+| JTAG TDO | GPIO37/TDO | 61 | dedicated JTAG | debug |
+| Reset | XRSn | 2 | reset | reset supervisor/open-drain net |
+| Internal VREG enable | VREGENZ | 73 | tie low for internal VREG | 1.2-V internal core regulator |
+
+### 전원·아날로그 reference 핀 목록 (PZ 100-pin)
+
+- VDDIO: pins 3, 47, 70, 88
+- VDD: pins 4, 46, 71, 87
+- VSS: pins 5, 45, 72, 86
+- VDDA: pin 34
+- VSSA: pin 33
+- VREFHI: pins 24, 25
+- VREFLO: pins 26, 27
+- VREGENZ: pin 73
+- XRSn: pin 2
+
+각 power pin은 symbol/footprint에 빠짐없이 포함하고, VDDIO/VDDA/VSS/VSSA의 tie/return arrangement는 TI hardware design guide와 datasheet layout recommendation에 맞춰 검토한다. VREFHI/VREFLO decoupling and reference configuration must follow the selected ADC reference mode.
+
+### Pin conflict / implementation notes
+
+- ePWM1–3과 MCAN FD, eQEP1은 위 배치에서 서로 다른 GPIO를 사용하므로 초기 peripheral collision을 피한다.
+- GPIO20/21/23의 eQEP1 assignment와 GPIO50/51의 MCAN assignment는 datasheet mux table에 있는 기능 선택이다. SDK SysConfig generated pinmux 및 exact firmware project가 동일한지 별도 확인한다.
+- ADCINA0/ADCINB0/ADCINC0의 동시 sample timing, SOC trigger source, acquisition window, source impedance, analog RC, ADC calibration 및 PWM quiet window는 Chapter 10/15 계약과 연결해 별도 계산한다.
+- GPIO5 package pin 89, GPIO20 package pin 48, GPIO21 package pin 49 등은 package diagram과 pin attributes를 함께 확인한다. 숫자만 같은 다른 보드 헤더 핀과 혼동하지 않는다.
+- 위 pin map을 기준으로 custom KiCad symbol을 만들 때 100개 pin number와 pin name, power pin, hidden/visible pin, electrical type을 1:1 감사한다. pin map이 바뀌면 schematic/PCB/firmware interface version을 함께 올린다.
+
 ## 7. KiCad 캡처 전 필수 작업과 금지 사항
 
 KiCad schematic/PCB를 만들기 전:
