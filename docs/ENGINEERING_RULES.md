@@ -1,13 +1,16 @@
-# Engineering rules
+# 공학 설계 규칙
 
-1. Mark each design as concept, preliminary, verified, or released.
-2. Do not invent pin numbers, package footprints, ratings, or alternate-function mappings.
-3. Verify the exact orderable part, package, datasheet revision, reference manual, and errata.
-4. Document the power tree, worst-case current, regulator dissipation, capacitor requirements, and protection strategy.
-5. Check reset, boot, programming/debug access, decoupling, and unused pins.
-6. Verify interface voltage levels, pull-ups, termination, ESD, and connector pinouts.
-7. Run KiCad ERC and DRC on the actual committed native files before claiming a pass.
-8. Do not claim firmware builds without the exact startup files, linker script, SDK/HAL, and compiler configuration.
-9. Public repository contents and history are visible to everyone. Do not commit secrets or files without redistribution rights.
-10. Treat AI-generated hardware and firmware as drafts until independently reviewed and tested.
-11. Do not fabricate a board until schematic, layout, BOM, footprints, thermal, and manufacturing checks are complete.
+1. 모든 설계의 성숙도를 개념(concept), 예비(preliminary), 검증(verified), 출시(released) 중 하나로 표시한다.
+2. 핀 번호, 패키지 풋프린트, 정격 또는 대체 기능 매핑을 추측하지 않는다.
+3. 정확한 주문 가능 부품, 패키지, 데이터시트 개정, 레퍼런스 매뉴얼 및 정오표를 확인한다.
+4. 전원 트리, 최악 조건 전류, 레귤레이터 손실, 커패시터 요구사항과 보호 전략을 기록한다.
+5. 리셋, 부트 설정, 프로그래밍/디버그 접근, 디커플링 및 미사용 핀을 확인한다.
+6. 인터페이스 전압, 풀업, 종단, ESD 및 커넥터 핀 배열을 검증한다.
+7. 실제 커밋된 네이티브 파일에서 KiCad ERC/DRC를 실행하기 전에는 통과했다고 주장하지 않는다.
+8. 정확한 startup 파일, 링커 스크립트, SDK/HAL 및 컴파일러 설정 없이 펌웨어 빌드를 완료했다고 주장하지 않는다.
+9. 저장소의 공개 파일과 이력은 누구나 볼 수 있다. **public repository**에 **secrets** 또는 재배포 권한이 없는 파일을 커밋하지 않는다.
+10. AI가 생성한 하드웨어·펌웨어는 독립 검토와 시험 전까지 초안으로 취급한다.
+11. 회로도, 레이아웃, BOM, 풋프린트, 열 및 제조 검토가 끝나기 전에는 보드를 제작하지 않는다.
+12. 실제 측정이 필요한 값은 만들어내지 않는다. DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED, MEASURED를 분리한다.
+13. CI에서 건너뛴 검사는 통과로 보고하지 않는다. 모든 결과는 정확한 커밋 SHA와 연결한다.
+14. 현재 AEL-002 NO STACK / NO POWER 제한을 준수한다.
