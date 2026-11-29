@@ -2,25 +2,25 @@
 
 > **핵심 질문:** 회로·센서·FOC·실시간 펌웨어·통신이 각각 동작한다는 사실을 넘어, 전체 서보드라이브가 요구된 시간 안에 올바른 데이터를 사용하고 고장 시 정해진 안전 상태로 전이한다는 것을 어떻게 증명할까?
 
-이 장은 특정 MCU나 보드 설정을 확정하지 않는다. Chapters 08–12의 기능을 end-to-end 계약과 시험 증거로 묶는다. 모든 숫자 예제는 가상값이며 AEL-002 정격·주기·안전 임계값이 아니다.
+이 장은 특정 MCU나 보드 설정을 확정하지 않는다. 08~12장의 기능을 종단 간(end-to-end) 계약과 시험 증거로 묶는다. 모든 숫자 예제는 가상값이며 AEL-002 정격·주기·안전 임계값이 아니다.
 
 ## 1. 학습 목표와 용어
 
 학습 후 다음을 할 수 있어야 한다.
-1. 요구사항을 측정 가능한 shall 문장과 acceptance criteria로 바꾼다.
+1. 요구사항을 측정 가능한 요구사항 의무문(shall statement)과 합격 기준(acceptance criteria)로 바꾼다.
 2. 요구사항–아키텍처–인터페이스–시험–결과의 양방향 추적성을 만든다.
-3. verification과 validation, analysis·inspection·demonstration·test를 구분한다.
-4. ADC sample부터 PWM active update까지 end-to-end timing budget을 계산한다.
-5. Chapters 08–12 interface contract를 단위·범위·timestamp·validity·ownership·deadline으로 정의한다.
-6. host unit test, integration test, SIL, HIL, physical test의 증거 범위를 구분한다.
-7. safety fault detection부터 independent inhibit까지 시간과 권한 경계를 분석한다.
-8. 재현 가능한 test record, configuration baseline, release gate를 만든다.
+3. 검증(verification)과 타당성 확인(validation), 분석(analysis)·검사(inspection)·시연(demonstration)·시험(test)를 구분한다.
+4. ADC 샘플 시점부터 PWM 활성 갱신까지의 종단 간 타이밍 예산을 계산한다.
+5. 08~12장 interface contract를 단위·범위·timestamp·validity·ownership·deadline으로 정의한다.
+6. 호스트 단위 시험(unit test), 통합 시험(integration test), SIL, HIL, 물리 시험의 증거 범위를 구분한다.
+7. 안전 고장 검출부터 독립 차단(independent inhibit)까지의 시간·권한 경계를 분석한다.
+8. 재현 가능한 시험 기록(test record), 구성 기준선(configuration baseline), 릴리스 게이트를 만든다.
 9. 여러 공식·전문 출처를 교차 확인하고 불일치·미확인 상태를 기록한다.
 
 **Verification(검증):** 정해진 요구사항을 제품/산출물이 만족하는가?  
 **Validation(타당성 확인):** 실제 사용 목적과 운용 시나리오에 적합한가?
 
-NASA Systems Engineering Handbook는 요구사항별 verification method/matrix, validation matrix, integration plan 및 end-to-end V&V를 분리해 다룬다. IEEE 1012-2024는 시스템·소프트웨어·하드웨어와 인터페이스의 V&V lifecycle process를 다룬다. 이 강의는 두 자료의 개념을 학습용 프로세스로 사용하며 인증이나 표준 준수를 주장하지 않는다.
+NASA Systems Engineering Handbook는 요구사항별 검증 방법/행렬(verification method/matrix), 타당성 확인 행렬(validation matrix), 통합 계획(integration plan), 종단 간 검증·타당성 확인(V&V)을 구분해 다룬다. IEEE 1012-2024는 시스템·소프트웨어·하드웨어 및 인터페이스에 대한 V&V 생명주기 절차를 다룬다. 이 강의에서는 두 자료의 개념을 학습용 절차로 활용한다. 이 설명은 인증 획득이나 표준 적합성 평가를 의미하지 않는다.
 
 ## 2. 요구사항을 시험 가능한 문장으로 바꾸기
 
@@ -28,8 +28,8 @@ NASA Systems Engineering Handbook는 요구사항별 verification method/matrix,
 
 예시:
 - TIM-ADC-001: 정의된 최악 실행 부하에서 전류 제어 계산은 해당 PWM shadow-load deadline 전에 완료되어야 한다.
-- COM-CMD-002: 수신한 command는 schema, sequence, freshness, range, drive-state 검사를 모두 통과하기 전에는 control mailbox에 게시되어서는 안 된다.
-- SAFE-FAULT-003: latched safety fault가 존재하는 동안 원격 통신 요청만으로 fault latch를 clear하거나 PWM enable을 허가해서는 안 된다.
+- COM-CMD-002: 수신 명령(command)은 스키마(schema), 순번(sequence), 최신성(freshness), 범위(range), 드라이브 상태(drive-state) 검사를 모두 통과하기 전까지 제어 메일박스(control mailbox)에 게시해서는 안 된다.
+- SAFE-FAULT-003: 래치된 안전 고장(latched safety fault)이 존재하는 동안 원격 통신 요청만으로 고장 래치(fault latch)를 해제(clear)하거나 PWM 활성화(enable)를 허가해서는 안 된다.
 
 요구사항마다 다음을 기록한다.
 
@@ -46,7 +46,7 @@ NASA Systems Engineering Handbook는 요구사항별 verification method/matrix,
 | Evidence | test ID, report, tool, version, artifact, SHA는? |
 | Owner/status | 담당·미확인·승인 상태는? |
 
-"빠르게", "안전하게", "충분히", "정확하게"만 있는 문장은 acceptance criteria가 아니다. 값이 아직 없으면 숫자를 발명하지 않고 TBD requirement로 남기며, 어떤 입력/위험 분석으로 값을 결정할지 적는다.
+“빠르게”, “안전하게”, “충분히”, “정확하게”와 같은 정성적 표현만으로는 합격 기준(acceptance criteria)이 되지 않는다. 값이 정해지지 않았다면 수치를 만들어 넣지 말고 TBD 요구사항으로 남긴다. 또한 어떤 입력 자료와 위험 분석을 통해 값을 결정할지 명시한다.
 
 ### 2.2 요구사항 품질 규칙
 
@@ -58,34 +58,34 @@ NASA Systems Engineering Handbook는 요구사항별 verification method/matrix,
 - 요구사항 자체가 시험 가능한 acceptance criteria를 포함한다.
 - 변경 시 상위 요구사항, 하위 설계, 코드, 테스트 영향이 추적된다.
 
-### 2.3 Traceability graph
+### 2.3 추적성 그래프(Traceability graph)
 
 ~~~text
-Stakeholder / Hazard / Standard
+이해관계자 / 위험요인 / 표준
               |
               v
-        System Requirement
+        시스템 요구사항
               |
               v
-       Architecture Element
+       아키텍처 요소
               |
               v
-     Interface / Timing Contract
+     인터페이스 / 타이밍 계약
               |
               v
-       Design / Implementation
+       설계 / 구현
               |
               v
-         Verification Case
+         검증 사례
               |
               v
-       Test Result / Evidence
+       시험 결과 / 증거
               |
               v
-        Release Decision
+        릴리스 결정
 ~~~
 
-양방향으로 추적한다. 시험이 없는 요구사항은 verification gap이다. 요구사항이 없는 시험은 목적과 위험을 다시 확인한다. 모든 shall 요구사항은 적어도 하나의 planned verification case를 가진다. safety-critical requirement는 분석·검사·시험 등 독립된 방법을 조합한다.
+요구사항에서 시험 결과까지, 시험 결과에서 상위 요구사항까지 양방향으로 추적한다. 연결된 시험이 없는 요구사항은 검증 공백(verification gap)이다. 반대로 상위 요구사항이 없는 시험은 시험 목적과 위험을 다시 검토한다. 모든 shall 요구사항에는 최소 하나의 검증 계획 사례(planned verification case)가 있어야 한다. 안전 핵심 요구사항(safety-critical requirement)은 분석·검사·시험처럼 서로 다른 독립 방법을 조합한다.
 
 ## 3. V&V 방법과 증거 수준
 
@@ -98,11 +98,11 @@ Stakeholder / Hazard / Standard
 | Demonstration | 계측 정밀도보다 기능의 존재/절차를 확인 | 진단 화면, maintenance workflow |
 | Test | 입력을 주고 관찰값을 측정해 기준과 비교 | parser fault injection, ADC timing capture |
 
-시뮬레이션은 모델 실행에 의한 분석/시험의 일부로 분류할 수 있다. 모델 검증(model verification: 방정식/구현이 모델 정의와 일치하는가)과 모델 타당성(model validation: 모델이 현실을 충분히 대표하는가)을 구분한다.
+시뮬레이션은 모델을 실행하는 분석 또는 시험의 한 형태로 분류할 수 있다. 모델 검증(model verification)은 방정식과 구현이 정의된 모델을 올바르게 따르는지 확인하는 것이며, 모델 타당성 확인(model validation)은 그 모델이 실제 시스템을 목적에 맞게 충분히 대표하는지 확인하는 것이다.
 
 ### 3.2 AEL 증거 단계
 
-아래는 프로젝트 내부 분류이며 ISO/IEC의 공식 maturity level이 아니다.
+아래 단계는 AEL 프로젝트 내부에서 사용하는 증거 분류이며 ISO/IEC가 정의한 공식 성숙도(maturity level)가 아니다.
 
 | Level | 이름 | 증거 | 주장 가능한 범위 |
 |---|---|---|---|
@@ -114,11 +114,11 @@ Stakeholder / Hazard / Standard
 | E5 | Target/HIL | exact target build, I/O/plant HIL, measured timing | 시험한 target/configuration 범위 |
 | E6 | Physical verification | 통제된 실제 하드웨어·부하·계측 시험 | 시험한 sample, 조건, revision만 |
 
-한 단계의 성공이 다음 단계를 자동으로 증명하지 않는다. E3 host parser pass는 MCU DMA, CAN transceiver, FOC deadline을 증명하지 않는다. E4 SIL pass는 실제 MOSFET, 절연, 방열을 증명하지 않는다. E6도 시험하지 않은 온도·부하·전압·수명 범위까지 보장하지 않는다.
+한 단계의 통과가 다음 단계의 통과를 자동으로 증명하지 않는다. E3 호스트 파서 시험 통과는 MCU DMA, CAN 트랜시버, FOC 마감시간을 입증하지 않는다. E4 SIL 통과는 실제 MOSFET, 절연, 방열 성능을 입증하지 않는다. E6 물리 시험도 실제로 시험하지 않은 온도·부하·전압·수명 범위까지 보장하지 않는다.
 
-**현재 AEL-002 상태:** 승인된 실제 hardware test 증거가 없다. NO STACK / NO POWER를 유지한다.
+**현재 AEL-002 상태:** 승인된 실제 하드웨어 시험 증거는 없다. **NO STACK / NO POWER**를 유지한다.
 
-## 4. End-to-end control timing budget
+## 4. 종단 간 제어 타이밍 예산
 
 ### 4.1 기준 시점 정의
 
@@ -147,9 +147,9 @@ ADC conversion latency before CPU reads data is a separate segment from analog a
 T_{ADC\_ready}+T_{dispatch}+T_{FOC}+T_{write}\leq T_{deadline}
 \]
 
-A complete budget adds bounded interrupt masking, higher-priority ISR interference, DMA arbitration, cache/bus stalls (if applicable), and measurement uncertainty. Worst-case execution time (WCET) is not average execution time.
+완전한 타이밍 예산에는 제한된 인터럽트 마스킹 시간, 더 높은 우선순위 ISR의 간섭, DMA 중재 지연, 해당하는 경우 캐시/버스 정체, 측정 불확도를 포함한다. 최악 실행 시간(Worst-Case Execution Time, WCET)은 평균 실행 시간이 아니다.
 
-For periodic tasks, utilization is a first screen:
+주기 태스크의 CPU 이용률(utilization)은 초기 가능성 점검 지표다.
 
 \[
 U=\sum_i\frac{C_i}{T_i}
@@ -157,38 +157,38 @@ U=\sum_i\frac{C_i}{T_i}
 
 \(C_i\) is worst-case execution time and \(T_i\) is period. \(U<1\) alone does not prove deadline feasibility when priorities, blocking, release jitter, non-preemptive sections, interrupt interference and shared buses exist.
 
-### 4.3 Chapters 08–12 integrated timing path
+### 4.3 08~12장 integrated timing path
 
 ~~~text
-Rotor sensor edge/sample
-      | timestamp + validity (Ch09)
+회전자 센서 edge/샘플
+      | timestamp + 유효성(09장)
       v
-Sensor estimate / angle prediction
+센서 추정값 / 각도 예측
       |
-PWM event -> ADC SOC -> analog aperture -> conversion ready
+PWM 이벤트 → ADC SOC → 아날로그 샘플 취득 → 변환 완료
       |                                  |
       +----------------------------------+
                          |
-                  ISR/dispatch (Ch10)
+                  ISR/디스패치(10장)
                          |
-            snapshot + ownership check (Ch10/11)
+            스냅샷 + 소유권 검사(10·11장)
                          |
-             Clarke/Park + PI + limits (Ch08)
+             Clarke/Park 변환 + PI + 제한기(08장)
                          |
-                 PWM shadow write
+                 PWM shadow register 기록
                          |
-                 PWM load event
+                 PWM load 이벤트
                          v
-                  Active inverter output
+                  인버터 활성 출력
 
-Communication RX (Ch12) -> DMA/ring -> parser -> validation
-                         -> mailbox snapshot
-                         -> control-cycle boundary check
-                         (never bypasses FOC/state/safety gate)
-Telemetry (Ch12) <- immutable snapshot / DMA ownership
+통신 수신(12장) → DMA/링 버퍼 → 파서 → 검증
+                         -> 메일박스 스냅샷
+                         -> 제어 주기 경계 검사
+                         (FOC/상태기계/안전 게이트를 우회하지 않음)
+텔레메트리(12장) ← 불변 스냅샷 / DMA 소유권
 ~~~
 
-통신 parser, CRC 계산, diagnostic formatting, NVM write를 current-loop ISR에 넣지 않는다. 통신 task는 제어 task를 block하지 않는다. control task가 command snapshot을 수락하더라도 sensor validity, fault latch, limits, command age를 control boundary에서 재검사한다.
+통신 파서, CRC 계산, 진단 메시지 formatting, NVM 기록을 전류 루프 ISR에 넣지 않는다. 통신 태스크가 제어 태스크를 block해서는 안 된다. 제어 태스크가 명령 스냅샷을 수락했더라도 제어 주기 경계에서 센서 유효성, 고장 래치, 제한값, 명령 age를 다시 검사한다.
 
 ### 4.4 가상 timing 계산 — 단일 FOC cycle
 
@@ -198,7 +198,7 @@ Telemetry (Ch12) <- immutable snapshot / DMA ownership
 | interrupt dispatch + bounded higher-priority interference | 1.5 µs |
 | sensor snapshot/angle prediction | 1.0 µs |
 | Clarke/Park/current PI/limits/SVPWM | 7.0 µs |
-| PWM shadow write + validation | 0.5 µs |
+| PWM shadow register 기록 + validation | 0.5 µs |
 | **합계** | **12.0 µs** |
 
 가정한 deadline이 20 µs라면 slack:
@@ -223,77 +223,77 @@ S=20-12=8\ \mu s,\quad S_r=8/20=0.40=40\%
 
 지연이 전기각 오차로 변환되는 방법을 보이는 예다. 허용 오차와 보상 방식은 motor speed, pole pairs, sensor latency, PWM update timing, control design으로 결정한다.
 
-## 5. Interface contract — 모든 경계에 필요한 정보
+## 5. 인터페이스 계약 — 모든 경계에서 정의할 정보
 
-| Contract field | 반드시 정의할 내용 |
+| 계약 항목 | 반드시 정의할 내용 |
 |---|---|
-| Producer / consumer | 데이터 생성자와 소비자 |
-| Data meaning | 물리량/상태의 정확한 의미 |
-| Type/representation | width, signedness, fixed-point scale, endian |
-| Unit/sign/frame | SI unit, positive direction, dq/abc convention |
-| Valid range | min/max, saturation, invalid sentinel |
-| Validity | valid/stale/degraded/faulted semantics |
-| Timestamp | clock domain, capture point, uncertainty, wrap |
-| Ownership | CPU/ISR/DMA/driver owner and handoff |
-| Rate/deadline | nominal/max rate, age/deadline |
-| Atomicity | snapshot consistency and concurrency rule |
-| Error behavior | invalid, timeout, overflow, disconnect |
-| Safety authority | interface may/may not command |
-| Version | schema/API compatibility |
-| Verification | requirement ID, test ID, evidence level |
+| 생산자 / 소비자 | 데이터를 생성하는 주체와 사용하는 주체 |
+| 데이터 의미 | 물리량 또는 상태가 정확히 무엇을 뜻하는가 |
+| 자료형/표현 | 비트 폭, 부호 유무, 고정소수점 scale, 바이트 순서 |
+| 단위/부호/좌표계 | SI 단위, 양의 방향, dq/abc 규약 |
+| 유효 범위 | 최소/최대, 포화, invalid sentinel |
+| 유효성 | valid/stale/degraded/faulted 상태의 의미 |
+| Timestamp | 클록 도메인, 캡처 시점, 불확도, wrap 처리 |
+| 소유권 | CPU/ISR/DMA/드라이버 소유자 및 인계 규칙 |
+| 주기/마감시간 | 공칭/최대 갱신률, 데이터 age와 deadline |
+| 원자성 | 스냅샷 일관성과 동시성 규칙 |
+| 오류 동작 | invalid, timeout, overflow, 연결 해제 시 동작 |
+| 안전 권한 | 해당 인터페이스가 명령할 수 있는 동작과 금지 동작 |
+| 버전 | 스키마/API 호환성 |
+| 검증 | 요구사항 ID, 시험 ID, 증거 수준 |
 
-### 5.1 Interface inventory
+### 5.1 인터페이스 목록
 
-| Interface | Contract focus | Chapter |
+| 인터페이스 | 계약 검토 핵심 | 관련 장 |
 |---|---|---|
-| ADC → current control | aperture, scale, offset, polarity, saturation, sample-valid | 08/10 |
-| QEP/Hall/Resolver → estimator | mechanical/electrical angle, timestamp, direction, validity, latency | 09/10 |
-| FOC → PWM | normalized command, voltage limit, update deadline, inhibit precedence | 08/10 |
-| DMA → CPU | ownership, buffer lifetime, completion, cache/alignment, overrun | 10/11 |
-| Communication → command mailbox | schema, session, sequence, age, unit, limits, state permission | 11/12 |
-| Fault source → safety manager | source, event timestamp, set-dominant latch, clear authority | 11/12 |
-| Parameter service → active config | schema, CRC, range, cross-field consistency, atomic commit | 11/12 |
-| Telemetry → transport | immutable snapshot, timestamp, validity, backpressure | 10/12 |
+| ADC → 전류 제어 | 샘플 취득 시점, scale, offset, 극성, 포화, 샘플 유효성 | 08/10 |
+| QEP/Hall/Resolver → 추정기 | 기계각/전기각, timestamp, 방향, 유효성, 지연 | 09/10 |
+| FOC → PWM | 정규화 명령, 전압 제한, 갱신 deadline, inhibit 우선순위 | 08/10 |
+| DMA → CPU | 소유권, 버퍼 수명, 완료 통지, cache/alignment, overrun | 10/11 |
+| 통신 → 명령 메일박스 | schema, session, sequence, age, 단위, 제한값, 상태별 허용 권한 | 11/12 |
+| 고장 원천 → 안전 관리자 | 원천, 이벤트 timestamp, set 우선 래치, 해제 권한 | 11/12 |
+| 파라미터 서비스 → 활성 구성 | schema, CRC, 범위, 필드 간 일관성, 원자적 commit | 11/12 |
+| 텔레메트리 → 전송 계층 | 불변 스냅샷, timestamp, 유효성, backpressure | 10/12 |
 
-### 5.2 Invalid is not zero
+### 5.2 Invalid는 0과 다르다
 
-센서 오류를 zero current/zero speed/zero angle로 바꾸면 실제 정상값과 구분할 수 없다. 모든 measurement interface는 value와 함께 validity/status를 전달한다. invalid data는 제어에 사용하지 않고 정의된 degraded/fault response를 적용한다.
+센서 오류를 전류 0, 속도 0, 각도 0으로 치환하면 실제 정상 측정값과 구분할 수 없다. 모든 측정 인터페이스는 값(value)과 함께 validity/status를 전달해야 한다. invalid data는 제어 계산에 투입하지 말고 사전에 정의한 degraded/fault response를 적용한다.
 
-## 6. Fault-to-safe-state trace
+## 6. 고장에서 안전 상태까지의 추적
 
-### 6.1 Safety path
+### 6.1 안전 경로
 
 ~~~text
-Hazard / fault source
+위험요인 / 고장 원천
       |
-      +--> Independent hardware path (where designed)
-      |        comparator / gate-driver fault / inhibit
+      +--> 독립 하드웨어 경로(설계된 경우)
+      |        비교기 / 게이트 드라이버 고장 / inhibit
       |                    |
       |                    v
-      |             PWM/gate inhibit
+      |             PWM/게이트 차단
       |
-      +--> MCU detection path
+      +--> MCU 검출 경로
                |
-          fault event capture
+          고장 이벤트 캡처
                |
-          set-dominant latch
+          set 우선 래치
                |
-          control state transition
+          제어 상태 전이
                |
-          command invalidation
+          명령 무효화
                |
-          fault record + diagnostic report
+          고장 기록 + 진단 보고
                |
-          supervised clear only
+          감독된 해제 절차만 허용
                |
-          DISARMED (never direct RUNNING)
+          DISARMED(직접 RUNNING으로 전이하지 않음)
 ~~~
 
-소프트웨어 진단은 독립 하드웨어 차단을 대체하지 않는다. 하드웨어 inhibit의 존재, polarity, latency, latch behavior, reset behavior는 exact schematic/datasheet/target inspection이 필요하다. 실제 AEL-002 보드에 특정 comparator/Trip Zone path가 있다고 주장하지 않는다.
+소프트웨어 진단은 독립 하드웨어 차단을 대체하지 않는다. 하드웨어 inhibit의 존재 여부, 극성, 지연, 래치 동작, reset 동작은 정확한 회로도·데이터시트·타깃 검사로 확인해야 한다. 실제 AEL-002 보드에 특정 comparator/Trip Zone 경로가 구현되어 있다고 단정하지 않는다.
 
-### 6.2 Fault response contract
+### 6.2 고장 응답 계약
 
-각 fault에 대해 source and detection condition, detection latency and sampling uncertainty, hardware inhibit path and worst-case latency, software latch set latency and priority, outputs/command state, fault record capture/overflow, recovery/clear authority, restart preconditions, test/evidence level, residual risk를 기록한다.
+각 고장에 대해 다음 항목을 기록한다: 고장 원천과 검출 조건, 검출 지연과 샘플링 불확도, 하드웨어 inhibit 경로와 최악 지연, 소프트웨어 래치 설정 지연과 우선순위, 출력/명령 상태, 고장 기록 캡처 및 overflow 처리, 복구/해제 권한, 재시작 전제조건, 시험/증거 수준, 잔여 위험.
 
 ### 6.3 Set-dominant fault latch
 
@@ -301,7 +301,7 @@ Hazard / fault source
 Fault_{next}=Fault_{set}\lor(Fault_{current}\land\neg Clear_{authorized})
 \]
 
-개념적 상태식이다. 실제 구현의 동시성·atomicity·hardware trip clear sequence는 Chapter 11과 exact MCU documentation을 따라야 한다. 원격 통신은 clear authority가 아니다.
+개념적인 상태식이다. 실제 구현의 동시성·원자성·하드웨어 Trip clear 순서는 11장과 정확한 MCU 문서를 따라야 한다. 원격 통신에는 fault clear 권한을 부여하지 않는다.
 
 ### 6.4 가상 fault latency budget
 
@@ -314,37 +314,37 @@ Fault_{next}=Fault_{set}\lor(Fault_{current}\land\neg Clear_{authorized})
 
 별도 MCU software path가 ADC sample wait 10 µs + dispatch 2 µs + latch 1 µs라면 13 µs다. 두 path는 병렬일 수 있지만 실제 안전 성능은 회로·전력소자·게이트 드라이버·모터의 물리적 turn-off와 energy decay까지 포함해 분석해야 한다. 1.9 µs는 교육용 숫자이며 실제 AEL-002 보호시간이 아니다.
 
-## 7. Test architecture — host부터 physical test까지
+## 7. 시험 아키텍처 — 호스트부터 물리 시험까지
 
 ~~~text
-Physical / production-like validation (E6)
+물리/제품 수준 타당성 확인(E6)
              ^
-         HIL / target I/O (E5)
+         HIL / 타깃 I/O(E5)
              ^
-       SIL / plant model (E4)
+       SIL / 플랜트 모델(E4)
              ^
-  Host integration / fuzz / property (E3)
+  호스트 통합 / 퍼징 / 속성 기반 시험(E3)
              ^
-  Unit / static checks / review (E2)
+  단위 시험 / 정적 검사 / 검토(E2)
              ^
-       Analysis / source (E1)
+       분석 / 출처(E1)
 ~~~
 
-- **Unit:** pure function, parser, CRC, sequence arithmetic, fixed-point saturation, state transition.
-- **Component integration:** driver adapter + fake peripheral, DMA ownership state, mailbox, fault manager.
-- **Host fuzz/property:** malformed length, random byte stream, wrap boundaries, integer overflow, queue-full.
-- **SIL:** motor/inverter/sensor/plant model을 연결해 control response와 fault scenario 평가.
-- **Target test:** exact MCU, compiler, SDK, linker, clock, board revision에서 build와 timing 확인.
-- **HIL:** real controller I/O와 real-time plant simulator 연결. HIL model fidelity와 latency도 검증한다.
-- **Physical test:** 승인된 fixture, current-limited source, guarding, emergency stop, measurement plan과 authorized operator 아래서만 수행한다.
+- **단위 시험(Unit):** 순수 함수, 파서, CRC, sequence 산술, 고정소수점 포화, 상태 전이를 검증한다.
+- **컴포넌트 통합:** 드라이버 어댑터와 가상 주변장치, DMA 소유권 상태, 메일박스, 고장 관리자를 함께 검증한다.
+- **호스트 퍼징/속성 시험:** 잘못된 길이, 무작위 바이트 스트림, wrap 경계, 정수 overflow, 큐 포화 조건을 주입한다.
+- **SIL:** 모터/인버터/센서/플랜트 모델을 연결해 제어 응답과 고장 시나리오를 평가한다.
+- **타깃 시험:** 정확한 MCU, compiler, SDK, linker, clock, 보드 revision을 고정해 빌드와 타이밍을 확인한다.
+- **HIL:** 실제 제어기 I/O를 실시간 플랜트 시뮬레이터에 연결한다. HIL 모델의 충실도와 지연도 별도로 검증한다.
+- **물리 시험:** 승인된 고정구(fixture), 전류 제한 전원, 방호 구조, 비상 정지, 계측 계획과 승인된 작업자가 모두 갖춰진 경우에만 수행한다.
 
-Host test는 target interrupt latency, ADC aperture/trigger routing, ePWM shadow/Trip Zone, QEP pin mux, DMA/cache, compiler ABI, transceiver propagation/isolation, gate-driver shutdown과 regenerative energy를 증명하지 않는다.
+호스트 시험은 타깃 인터럽트 지연, ADC aperture/trigger routing, ePWM shadow/Trip Zone, QEP pin mux, DMA/cache, compiler ABI, 트랜시버 전파/절연, 게이트 드라이버 차단, 회생 에너지 거동을 입증하지 않는다.
 
-### 7.1 Deterministic fault injection
+### 7.1 결정론적 고장 주입
 
-각 test는 seed, injected event, time, expected state, measured output, pass/fail을 고정한다. Random fuzz는 seed와 corpus를 저장한다. Test harness clock, scheduler, model fidelity와 sensor noise도 versioning한다.
+각 시험은 seed, 주입 이벤트, 시각, 기대 상태, 관찰 출력, pass/fail 판정이 재현되도록 고정한다. 무작위 퍼징은 seed와 corpus를 저장한다. 시험 하네스의 clock, scheduler, 모델 충실도, 센서 노이즈 설정도 버전 관리한다.
 
-필수 fault families:
+필수 고장 유형:
 - ADC stuck-at, out-of-range, stale timestamp, conversion overrun
 - encoder direction reversal, missed edge, index glitch, Hall invalid sector, Resolver amplitude/phase invalid
 - DMA overrun, buffer reuse before completion, torn snapshot
@@ -355,42 +355,42 @@ Host test는 target interrupt latency, ADC aperture/trigger routing, ePWM shadow
 - fault set/clear race, repeated fault, diagnostic queue overflow
 - communication recovery while drive was RUNNING or FAULT_LATCH
 
-## 8. Test record와 재현성
+## 8. 시험 기록과 재현성
 
-| Field | 기록 규칙 |
+| 항목 | 기록 규칙 |
 |---|---|
-| Test ID | unique stable ID |
-| Requirement IDs | verified shall requirements |
-| Test level | E1…E6 |
-| Source revision | commit SHA, document revision |
-| Firmware/build | compiler, flags, SDK, linker, binary hash |
-| Hardware article | exact board/PCB/BOM/sample revision or N/A |
-| Setup | wiring, fixture, instruments, calibration status |
-| Environment | voltage/current/temperature/load/clock/network |
-| Input/seed | vector, trace, fault injection, random seed |
-| Expected | numeric/logic acceptance criteria |
-| Actual | raw measurement/log/result |
-| Uncertainty | instrument accuracy, timing resolution, model error |
-| Verdict | pass/fail/blocked/not run |
-| Anomaly | issue ID, severity, containment |
-| Reviewer | author and independent reviewer |
-| Artifact | log, waveform, report link |
+| Test ID | 고유하고 안정적인 식별자 |
+| 요구사항 ID | 검증 대상 shall 요구사항 |
+| 시험 수준 | E1…E6 |
+| 소스 revision | commit SHA, 문서 revision |
+| 펌웨어/빌드 | compiler, flags, SDK, linker, binary hash |
+| 하드웨어 시료 | 정확한 보드/PCB/BOM/시료 revision 또는 N/A |
+| 시험 구성 | 배선, fixture, 계측기, 교정 상태 |
+| 환경 | 전압/전류/온도/부하/clock/network |
+| 입력/seed | 벡터, trace, 고장 주입, random seed |
+| 기대 결과 | 수치/논리 합격 기준 |
+| 실제 결과 | 원시 측정값/로그/결과 |
+| 불확도 | 계측기 정확도, 타이밍 분해능, 모델 오차 |
+| 판정 | pass/fail/blocked/not run |
+| 이상 현상 | issue ID, 심각도, 격리/완화 조치 |
+| 검토자 | 작성자와 독립 검토자 |
+| 산출물 | 로그, 파형, 보고서 링크 |
 
-Pass는 acceptance criteria와 evidence가 있을 때만 쓴다. Not run, blocked, inconclusive는 실패와 구분하되 통과로 세지 않는다.
+합격(pass)은 합격 기준과 증거가 모두 있을 때만 기록한다. 미실행(not run), 차단(blocked), 결론 불가(inconclusive)는 실패와 구분하되 통과 건수에 포함하지 않는다.
 
-## 9. 가상 통합 계산과 전체 풀이
+## 9. 가상 통합 계산과 풀이
 
-### A — end-to-end timing
+### A — 종단 간 타이밍
 
-ADC conversion-ready 2 µs, dispatch 1.5 µs, snapshot 1 µs, FOC 7 µs, PWM write 0.5 µs 가정:
+ADC 변환 완료까지 2 µs, 디스패치 1.5 µs, 스냅샷 1 µs, FOC 7 µs, PWM 기록 0.5 µs라고 가정한다.
 
 \[
 T=2+1.5+1+7+0.5=12\ \mu s
 \]
 
-deadline=20 µs이면 slack=20−12=8 µs, slack ratio=8/20=40%다. 이 수치는 가상이며 target WCET 증거가 아니다.
+deadline이 20 µs이면 여유 시간(slack)은 20−12=8 µs이고, 여유 비율은 8/20=40%다. 이 값은 가상 예제이며 타깃 WCET 증거가 아니다.
 
-### B — control phase error
+### B — 제어 위상 오차
 
 \(\omega_e=2000\ rad/s\), \(\Delta t=12\ \mu s\):
 
@@ -401,7 +401,7 @@ deadline=20 µs이면 slack=20−12=8 µs, slack ratio=8/20=40%다. 이 수치�
 0.024\times180/\pi=1.375^\circ
 \]
 
-### C — periodic task utilization
+### C — 주기 태스크 이용률
 
 - current loop C=12 µs, T=50 µs
 - speed loop C=8 µs, T=1,000 µs
@@ -413,11 +413,11 @@ U=12/50+8/1000+40/10000=0.252=25.2\%
 
 이 값만으로 schedulability를 증명하지 못한다. fixed-priority response-time analysis, ISR interference, blocking, jitter, DMA/bus stalls를 추가한다.
 
-### D — fault path budget
+### D — 고장 경로 타이밍 예산
 
 가정된 hardware path: 0.8+0.4+0.7=1.9 µs. MCU software path: sample wait 10 + dispatch 2 + latch 1 =13 µs. 경로의 시작 사건과 endpoint가 다르므로 단순 합산하지 않는다. 병렬 경로의 inhibit 시점과 실제 gate/phase current decay를 별도 측정/분석한다.
 
-### E — sensor sample age
+### E — 센서 샘플 age
 
 sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s\), PWM active update \(t_u=1032\ \mu s\):
 - sensor age at ADC aperture = 20 µs
@@ -468,11 +468,11 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 17. 결과를 생성한 정확한 source/configuration을 재현하고 결과와 code baseline을 연결하기 위해서다.
 18. 단일 분석/시험의 모델 가정이나 blind spot을 보완하고 independent failure mode를 드러내기 위해서다.
 
-## 11. AEL-002 통합 요구사항·시험 매트릭스 초안
+## 11. AEL-002 통합 요구사항·시험 행렬 초안
 
-아래 ID는 검증 체계 예시이며 승인된 project requirement baseline이 아니다.
+아래 ID는 검증 체계를 설명하기 위한 예시이며, 승인된 프로젝트 요구사항 기준선(project requirement baseline)이 아니다.
 
-| Req ID | Requirement intent | Planned verification | Evidence now |
+| 요구사항 ID | 요구사항 의도 | 예정 검증 방법 | 현재 증거 |
 |---|---|---|---|
 | TIM-001 | ADC-to-PWM update meets configured deadline | WCET analysis + target trace | TBD |
 | TIM-002 | missed control deadline triggers defined response | host state test + target fault injection | TBD |
@@ -488,11 +488,11 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 | DIAG-001 | fault record captures source/time/state and overflow behavior | unit + stress test | TBD |
 | SYS-001 | telemetry load cannot violate current-loop deadline | response-time analysis + max-load test | TBD |
 
-모든 numeric threshold, actual clock, PWM frequency, current/voltage limit, timeout, sensor accuracy, fault response time, bus rate와 load profile은 target evidence 및 risk analysis 전까지 TBD다.
+모든 수치 임계값, 실제 clock, PWM 주파수, 전류/전압 제한, timeout, 센서 정확도, 고장 응답 시간, 버스 전송률과 부하 프로파일은 타깃 증거와 위험 분석이 확보될 때까지 TBD로 유지한다.
 
-## 12. Fault-injection matrix
+## 12. 고장 주입 행렬
 
-| ID | Injection | Expected invariant | Planned evidence |
+| ID | 주입 조건 | 유지되어야 할 불변조건 | 예정 증거 |
 |---|---|---|---|
 | INT-01 | ADC data stale | invalid data not consumed as fresh | host/SIL/target |
 | INT-02 | sensor timestamp discontinuity | angle estimate invalid/degraded | host/SIL |
@@ -511,39 +511,39 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 | INT-15 | model parameter mismatch | validation discrepancy recorded | SIL/physical correlation |
 | INT-16 | target compiler/SDK update | regression suite and timing re-baseline | build/target |
 
-## 13. Source triangulation — 강의의 근거를 어떻게 확인할까
+## 13. 출처 교차검증 — 강의의 근거를 확인하는 방법
 
 ### 13.1 출처 계층
 
-| Source class | 역할 | 예 |
+| 출처 분류 | 역할 | 예 |
 |---|---|---|
-| Normative standard | 요구사항·용어·적합성 기준 | IEC/ISO/IEEE/TIA/CiA normative specification |
-| Manufacturer primary source | exact silicon/part limits and implementation | datasheet, reference manual, errata, official SDK |
-| Professional technical source | engineering interpretation/system design | CiA technical report, manufacturer application report |
-| Academic source | derivation/model/independent explanation | university textbook, peer-reviewed paper |
-| Secondary web source | discovery/supplementary explanation only | blog/forum/video |
+| 규범 표준 | 요구사항·용어·적합성 기준 | IEC/ISO/IEEE/TIA/CiA 규범 표준 문서 |
+| 제조사 1차 자료 | 정확한 반도체/부품 한계와 구현 정보 | 데이터시트, 레퍼런스 매뉴얼, 정오표, 공식 SDK |
+| 전문 기술 자료 | 공학적 해석과 시스템 설계 | CiA 기술 보고서, 제조사 애플리케이션 보고서 |
+| 학술 자료 | 유도/모델/독립 해설 | 대학 교재, 동료 심사 논문 |
+| 2차 웹 자료 | 탐색/보충 설명에 한정 | 블로그/포럼/영상 |
 
-서로 다른 웹사이트 3개가 같은 원문을 복사한 것은 독립적인 교차검증 3개가 아니다. 발행기관, 원문, 버전, 인용 관계를 확인한다.
+서로 다른 웹사이트 세 곳이 동일한 원문을 복제했다고 해서 독립적인 교차검증 자료 세 개가 되는 것은 아니다. 발행기관, 원문, 버전, 인용 관계를 확인한다.
 
-### 13.2 Claim-by-claim evidence matrix
+### 13.2 주장별 증거 검토 행렬
 
-| Claim type | Minimum review path |
+| 주장 유형 | 최소 검토 경로 |
 |---|---|
-| Normative protocol behavior | exact applicable standard edition + independent official technical explanation/controller manual |
-| Device-specific register/pin/timing | exact device datasheet + reference manual + errata + matching SDK release/example |
-| Control theory/equations | canonical textbook/peer-reviewed source + independent derivation/unit check |
-| Circuit/thermal rating | exact component datasheet operating conditions + manufacturer application note + worst-case calculation |
-| Functional safety | applicable safety standard + hazard/risk analysis + architecture evidence + independent review |
-| Software language behavior | language standard/official compiler manual + CERT/recognized coding guidance + target compiler verification |
-| Numerical example | documented assumptions + dimensional analysis + independent recomputation |
+| 규범 프로토콜 동작 | 적용 표준의 정확한 판/개정 + 독립적인 공식 기술 해설 또는 컨트롤러 매뉴얼 |
+| 장치별 레지스터/핀/타이밍 | 정확한 장치 데이터시트 + 레퍼런스 매뉴얼 + 정오표 + 일치하는 SDK 릴리스/예제 |
+| 제어 이론/수식 | 권위 있는 교재/동료 심사 자료 + 독립 유도/단위 검산 |
+| 회로/열 정격 | 정확한 부품 데이터시트의 동작 조건 + 제조사 애플리케이션 노트 + 최악 조건 계산 |
+| 기능 안전 | 적용 안전 표준 + 위험 분석 + 아키텍처 증거 + 독립 검토 |
+| 프로그래밍 언어 동작 | 언어 표준/공식 compiler 매뉴얼 + CERT/공인 코딩 지침 + 타깃 compiler 검증 |
+| 수치 예제 | 문서화된 가정 + 차원 분석 + 독립 재계산 |
 
-안전·정격·핀맵·절연·보호 시간에 영향을 주는 주장은 출처가 하나뿐이면 확정하지 않는다. normative requirement는 원문 표준을 우선한다. 보조 자료가 원문과 충돌하면 원문과 적용 edition을 기준으로 차이를 기록한다.
+안전·정격·핀맵·절연·보호 시간에 영향을 주는 주장은 출처 하나만으로 확정하지 않는다. 규범 요구사항은 적용되는 표준 원문을 우선한다. 보조 자료가 원문과 충돌하면 원문 및 적용 판을 기준으로 차이를 기록한다.
 
-### 13.3 Source record template
+### 13.3 출처 기록 템플릿
 
-각 핵심 주장에 Claim ID and exact sentence, source role (normative/manufacturer/professional/academic), issuer/title/document number/revision/edition/date, clause/page/table/figure/register/API symbol, URL/access date, supported conditions, independent cross-check/disagreement, AEL applicability (generic/candidate/exact target/measured), confidence (confirmed/conditional/TBD/contradicted), reviewer/date/commit SHA를 남긴다.
+각 핵심 주장에 대해 주장 ID와 정확한 문장, 출처 역할(규범/제조사/전문/학술), 발행기관·제목·문서 번호·개정/판·날짜, 조항/페이지/표/그림/레지스터/API 심볼, URL/접근 날짜, 근거가 적용되는 조건, 독립 교차검증/불일치, AEL 적용성(일반/후보/정확한 타깃/실측), 신뢰 상태(확인/조건부/TBD/상충), 검토자/날짜/commit SHA를 기록한다.
 
-### 13.4 Chapter 13에서 확인한 공식·전문 자료
+### 13.4 13장에서 확인한 공식·전문 자료
 
 1. NASA, *Systems Engineering Handbook* — requirements verification matrix, validation matrix, integration plan, end-to-end integration, test article과 V&V method.
 2. IEEE 1012-2024 — system/software/hardware와 interface의 V&V lifecycle process를 정의하는 active standard. 공개 scope/abstract만 확인했으며 유료 전문의 세부 조항 준수 주장은 하지 않는다.
@@ -562,73 +562,73 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 - TI SPRACN0F Rev. F: https://www.ti.com/lit/an/spracn0f/spracn0f.pdf
 - TI SPRAD12A Rev. A: https://www.ti.com/lit/an/sprad12a/sprad12a.pdf
 
-2026-11-28 확인. 유료 표준 전문은 열람하지 않은 경우 공개 catalogue/scope만 확인했다고 명시한다.
+2026-11-28 확인. 유료 표준 전문을 열람하지 못한 경우에는 공개 카탈로그/적용 범위(scope)만 확인했다고 명시한다.
 
 ### 13.5 출처 간 충돌 처리
 
-- 규격의 적용 edition과 제품/지역 요구사항을 먼저 확인한다.
-- 제조사 문서가 표준보다 더 좁은 부품 제한을 두면 exact part limitation을 따른다.
-- 개정 간 수치가 달라지면 obsolete revision과 현재 적용판을 표시한다.
-- 논문/블로그 수치가 datasheet operating condition과 다르면 조건 차이를 기록한다.
-- 원문 표준 전문을 확인할 수 없다면 공개 scope/abstract 범위까지만 말하고 clause-level compliance를 주장하지 않는다.
-- 출처가 다른 조건을 가정하면 하나의 숫자로 평균하지 않는다.
+- 규격의 적용 판(edition)과 제품/지역별 요구사항을 먼저 확인한다.
+- 제조사 문서가 표준보다 더 엄격한 부품 제한을 제시하면 해당 부품의 제한을 따른다.
+- 개정 간 수치가 달라지면 폐기된 개정판과 현재 적용판을 구분해 표시한다.
+- 논문/블로그의 수치가 데이터시트 동작 조건과 다르면 조건 차이를 기록한다.
+- 표준 원문 전문을 확인할 수 없다면 공개된 적용 범위/초록의 수준까지만 설명하고 조항 단위 적합성을 주장하지 않는다.
+- 출처마다 가정한 조건이 다르면 값을 평균해 하나의 숫자로 만들지 않는다.
 
-## 14. Release gate와 configuration baseline
+## 14. 릴리스 게이트와 구성 기준선
 
-### G0 — Requirements baseline
-- system boundary, operating modes, hazards, assumptions, unresolved requirements identified
-- all shall requirements have verification approach and acceptance criteria
-- interface/timing contracts have owner and version
+### G0 — 요구사항 기준선
+- 시스템 경계, 운용 모드, 위험요인, 가정, 미해결 요구사항을 식별한다.
+- 모든 shall 요구사항에 검증 방법과 합격 기준을 정의한다.
+- 인터페이스/타이밍 계약의 담당자와 버전을 지정한다.
 
-### G1 — Architecture/design review
-- power/control/sensor/communication/fault boundaries reviewed
-- independent inhibit assumptions and residual risks documented
-- component and target selections supported by exact primary documents
-- unresolved values remain TBD
+### G1 — 아키텍처/설계 검토
+- 전력/제어/센서/통신/고장 경계를 검토한다.
+- 독립 inhibit 가정과 잔여 위험을 문서화한다.
+- 부품 및 타깃 선정은 정확한 1차 자료로 뒷받침한다.
+- 미해결 값은 TBD로 유지한다.
 
-### G2 — Host/static evidence
-- unit/property/fuzz tests deterministic and reproducible
-- static analysis/compiler warnings policy recorded
-- parser, arithmetic, state machine, parameter transaction tests pass
-- CI run and commit SHA recorded
+### G2 — 호스트/정적 분석 증거
+- 단위/속성/퍼징 시험이 결정론적이며 재현 가능해야 한다.
+- 정적 분석/compiler 경고 정책을 기록한다.
+- 파서, 산술, 상태기계, 파라미터 트랜잭션 시험을 통과한다.
+- CI 실행 결과와 commit SHA를 기록한다.
 
-### G3 — SIL evidence
-- plant/controller/sensor/network model versions pinned
-- nominal, boundary and fault scenarios pass
-- model fidelity/limitations documented
-- no model result represented as physical result
+### G3 — SIL 증거
+- 플랜트/제어기/센서/네트워크 모델 버전을 고정한다.
+- 공칭/경계/고장 시나리오를 통과한다.
+- 모델 충실도와 한계를 문서화한다.
+- 모델 결과를 물리 시험 결과로 표시하지 않는다.
 
-### G4 — Target/HIL evidence
-- exact MCU, silicon revision, compiler, SDK, linker, board/BOM revision pinned
-- target build and peripheral routing verified from official sources
-- I/O timing, DMA ownership, watchdog and fault paths tested
-- HIL latency, model error and test coverage recorded
+### G4 — 타깃/HIL 증거
+- 정확한 MCU, silicon revision, compiler, SDK, linker, 보드/BOM revision을 고정한다.
+- 타깃 빌드와 주변장치 라우팅을 공식 자료로 검증한다.
+- I/O 타이밍, DMA 소유권, watchdog 및 고장 경로를 시험한다.
+- HIL 지연, 모델 오차, 시험 커버리지를 기록한다.
 
-### G5 — Physical test authorization
-- approved test plan, risk assessment, fixture, current-limited supply, independent inhibit, guarding and emergency procedure reviewed
-- exact hardware sample, connectors, jumpers, pin1, grounding and measurement setup physically verified by authorized personnel
-- motor/load/supply ratings and regenerative energy path established
-- explicit approval before any stack/power operation
+### G5 — 물리 시험 승인
+- 승인된 시험 계획, 위험 평가, 고정구, 전류 제한 전원, 독립 inhibit, 방호 구조, 비상 절차를 검토한다.
+- 정확한 하드웨어 시료, 커넥터, 점퍼, pin 1, 접지, 계측 구성을 승인된 담당자가 실물 확인한다.
+- 모터/부하/전원 정격과 회생 에너지 경로를 확정한다.
+- 어떤 보드 결합/전원 인가 작업도 명시적 승인을 받은 뒤에만 수행한다.
 
-**Current gate:** G0/G1 documentation architecture only. G2/G3/G4 evidence is not inferred from this chapter. G5 is blocked. **NO STACK / NO POWER.**
+**현재 게이트:** G0/G1의 문서 기반 아키텍처 작업 단계다. 이 장의 설명만으로 G2/G3/G4 증거를 추정하지 않는다. G5는 차단 상태다. **NO STACK / NO POWER.**
 
-A reproducible test baseline includes source commit SHA, compiler/version/flags/ABI/linker, SDK/revision/generated config, MCU order code/silicon revision, PCB/assembly/BOM revision, protocol/schema/parameter version, model/test harness revision/seed, calibration/instrument certificates, procedure revision/operator/reviewer, artifact hashes. Baseline 없는 결과는 이후 결과와 신뢰성 있게 비교하기 어렵다.
+재현 가능한 시험 기준선에는 소스 commit SHA, compiler/version/flags/ABI/linker, SDK/revision/generated config, MCU 주문 코드/silicon revision, PCB/조립체/BOM revision, 프로토콜/schema/파라미터 버전, 모델/시험 하네스 revision/seed, 교정·계측기 인증서, 절차 revision/작업자/검토자, 산출물 hash를 포함한다. 기준선이 없으면 후속 결과와 신뢰성 있게 비교하기 어렵다.
 
 ## 15. AEL-002 현재 미확인 사항
 
-| Domain | Still TBD until evidence |
+| 영역 | 증거 확보 전까지 TBD인 항목 |
 |---|---|
-| Motor/plant | exact motor, pole pairs, R/L/flux, inertia, load, speed/torque profile |
-| Power stage | exact BOM, current/voltage/thermal limits, DC-link capacitance, regen sink |
-| MCU | exact order code, silicon revision, clock, peripheral route, compiler/ABI |
-| FOC timing | PWM/ADC rate, aperture, WCET, ISR interference, shadow-load deadline |
-| Sensors | exact encoder/Hall/Resolver, scale, direction, timestamp latency, validity thresholds |
-| DMA | channel, ownership, bus contention, cache/coherency, memory placement |
-| Communications | transceiver, connector, pin mux, bit rate, topology, ID map, isolation |
-| Safety | hazard analysis, hardware inhibit topology, measured propagation, safe stop behavior |
-| Validation | SIL model, HIL plant, test fixture, instruments, physical authorization |
+| 모터/플랜트 | 정확한 모터, 극쌍수, R/L/자속, 관성, 부하, 속도/토크 프로파일 |
+| 전력단 | 정확한 BOM, 전류/전압/열 제한, DC-link 정전용량, 회생 에너지 흡수 경로 |
+| MCU | 정확한 주문 코드, silicon revision, clock, 주변장치 경로, compiler/ABI |
+| FOC 타이밍 | PWM/ADC 주파수, aperture, WCET, ISR 간섭, shadow-load deadline |
+| 센서 | 정확한 encoder/Hall/Resolver, scale, 방향, timestamp 지연, 유효성 임계값 |
+| DMA | 채널, 소유권, 버스 경합, cache/coherency, 메모리 배치 |
+| 통신 | 트랜시버, 커넥터, pin mux, bit rate, topology, ID map, 절연 |
+| 안전 | 위험 분석, 하드웨어 inhibit 구조, 실측 전파 지연, 안전 정지 동작 |
+| 타당성 확인 | SIL 모델, HIL 플랜트, 시험 고정구, 계측기, 물리 시험 승인 |
 
-후보 MCU 또는 SDK에 특정 기능이 있다는 사실만으로 AEL-002 보드에 해당 회로·핀·배선·펌웨어가 존재한다고 판단하지 않는다.
+후보 MCU나 SDK가 특정 기능을 지원한다는 사실만으로 AEL-002 보드에 해당 회로·핀·배선·펌웨어가 구현되어 있다고 판단하지 않는다.
 
 ## 16. 완료 기준
 
@@ -648,6 +648,6 @@ A reproducible test baseline includes source commit SHA, compiler/version/flags/
 - [ ] 실제 AEL-002 미확인 항목은 TBD로 유지한다.
 - [ ] G5 승인 전 NO STACK / NO POWER를 지킨다.
 
-**현재 판정:** Chapter 13은 통합 요구사항, timing/interface contract, fault trace, V&V evidence hierarchy, source triangulation, release gate를 정의한다. 실제 AEL-002 target build, SIL/HIL, hardware timing measurement, safety certification 또는 physical verification을 수행했다는 증거가 아니다.
+**현재 판정:** 13장은 통합 요구사항, 타이밍/인터페이스 계약, 고장 추적, V&V 증거 계층, 출처 교차검증, 릴리스 게이트를 정의한다. 실제 AEL-002 타깃 빌드, SIL/HIL, 하드웨어 타이밍 측정, 안전 인증 또는 물리 검증을 수행했다는 증거는 아니다.
 
 **안전 상태: NO STACK / NO POWER.**
