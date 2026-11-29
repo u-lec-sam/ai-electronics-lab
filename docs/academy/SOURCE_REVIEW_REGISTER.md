@@ -118,7 +118,7 @@ Links checked on 2026-11-28:
 - INA240 datasheet values were checked against SBOS662C Rev. C §§1/7.5/8.3.1: −4 V to 80 V common-mode, DC CMRR 120 dB min/132 dB typical, 93 dB at 50 kHz, 20/50/100/200 V/V gain options, ±25 µV max offset, 0.20% max gain error, 2.5 ppm/°C max gain drift, 250 nV/°C max offset drift, 400 kHz −3 dB bandwidth, and 9.6/9.8 µs output settling to 0.5% final value for A1/A4. EVM guide's ~2 µs transient recovery statement is kept distinct; differing metrics are not averaged.
 - ADC settling examples and formula were checked against TI SPRACT6A and the exact SBAA531 title *Understanding and Using SAR ADC SPICE Micromodel*. Neither informative source replaces the exact target ADC model/TRM/datasheet.
 - Calculation examples in Chapter 15 were independently recomputed for dimensions and arithmetic. No target build, SPICE simulation, bench measurement, HIL, CMTI test or OCP response-time test was performed.
-- Review date: 2026-11-29. Commit SHA to be added after final CI verification.
+- Review date: 2026-11-29. Chapter 15 content revision commit: `51bb949f62a9ebf8aa6b9228db0ae1a478b83c33` (Push CI #644 / run `46239491128` and PR CI #645 / run `46239494593` succeeded on that exact SHA; 40 Python contract tests passed). Subsequent audit/queue/project-state metadata commits are validated separately against their own final SHA.
 
 
 ## 2026-11-28 — Chapter 16 PMSM FOC current-loop design and tuning source review
