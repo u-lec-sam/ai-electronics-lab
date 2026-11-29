@@ -123,7 +123,7 @@ CAN FD(Flexible Data-rate)는 최대 64 byte payload를 지원한다. 이 장의
 
 ISO CAN FD의 CRC는 payload 길이 0~16 byte에서 17 bit, 20~64 byte에서 21 bit를 사용한다. FD CRC 영역에는 고정 stuff bit count 및 고정 stuff bit 등 추가 보호가 있다. 따라서 CAN-FD는 단순히 Classical CAN payload 길이만 늘린 형식이 아니다. Controller와 transceiver의 ISO CAN-FD 지원, topology, cable, sample point margin을 확인한다. Classical-only node와 FD node의 혼합 운용은 상호운용성을 검토하지 않고 가정하지 않는다.
 
-CAN FD data phase 속도는 controller뿐 아니라 모든 node transceiver, cable, topology, ringing과 clock tolerance가 지원해야 한다. CiA의 CAN FD system design 자료는 bit timing과 clock tolerance를 별도 설계 항목으로 다룬다.
+CAN FD data phase 속도는 controller뿐 아니라 모든 node transceiver, cable, topology, ringing과 clock tolerance가 지원해야 한다. controller가 지원한다면 송신기 TX-to-RX loop delay를 보상하는 Transmitter Delay Compensation(TDC)과 Secondary Sample Point(SSP) 설정도 검토한다. TDC 지원 여부·측정/설정 방식·허용 범위는 controller reference manual과 SDK 버전에 종속되므로 임의의 공통 레지스터 값으로 가정하지 않는다. CiA의 CAN FD system design 자료는 bit timing과 clock tolerance를 별도 설계 항목으로 다룬다.
 
 ### 4.6 버스 부하 근사
 
@@ -591,7 +591,7 @@ F280039C 또는 STM32G4가 후보라는 사실만으로 UART/CAN instance, pin m
 7. TI, [ISO15/ISO35 RS-485 transceiver datasheet](https://www.ti.com/lit/ds/symlink/iso15.pdf) — half/full-duplex topology, enable pins, termination application example. 해당 부품군의 예시이지 AEL-002 BOM 근거가 아니다.
 8. TI, [RS-485 transceiver FAQ](https://www.ti.com/document-viewer/lit/html/SSZT500) — termination, cable impedance matching에 대한 보조 설명.
 9. CAN in Automation, [CiA 601 series: CAN FD guidelines and recommendations](https://can-cia.org/can-knowledge/cia-601-series-can-fd-guidelines-and-recommendations) — physical interface, controller, system design, clock tolerance와 bit-timing evaluation. Technical report와 later drafts의 publication status를 구분한다.
-10. ISO, [ISO 11898-2:2026 — Road vehicles — Controller area network (CAN) — Part 2: High-speed physical medium attachment (PMA) sublayer](https://www.iso.org/standard/90697.html) — 2026년 5월 발행된 고속 CAN 물리 인터페이스 판본. ISO 11898-2:2024는 철회된 판본이므로 최신 규범 근거로 쓰지 않는다.
+10. ISO, [ISO 11898-2:2026 — Road vehicles — Controller area network (CAN) — Part 2: High-speed physical medium attachment (PMA) sublayer](https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/09/06/90697.html) — 2026년 5월 발행된 고속 CAN 물리 인터페이스 판본. ISO 11898-2:2024는 철회된 판본이므로 최신 규범 근거로 쓰지 않는다.
 11. Texas Instruments, [Top Design Questions About Isolated CAN Bus Design (SLLA486C Rev. C)](https://www.ti.com/lit/an/slla486c/slla486c.pdf) — CAN 버스 종단, 물리적 양 끝 배치, 반사와 분할 종단의 설계 설명. 절연형 CAN 응용 문서이며 AEL-002 특정 부품 선정 근거는 아니다.
 12. Texas Instruments, [TCAN1043xx-Q1 Automotive Low-Power Fault Protected CAN Transceiver with CAN FD and Wake datasheet (SLLSEV0G Rev. G)](https://www.ti.com/lit/ds/symlink/tcan1043-q1.pdf) — CAN 종단·stub 설명의 제조사 부품 예시. AEL-002에 해당 부품이 선정되었다는 뜻은 아니다.
 
