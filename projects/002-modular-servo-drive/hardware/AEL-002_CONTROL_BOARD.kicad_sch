@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "a1002000-0000-4000-8000-000000000001") (paper "A3")
 (title_block (title "AEL-002 Low-voltage Controller — MCU Pin Map Capture") (date "2026-11-29") (rev "0.1-PRELIMINARY") (company "AI Electronics Lab") (comment 1 "NO STACK / NO POWER") (comment 2 "Power/reset/boot/debug and I/O circuits are not wired"))
-(lib_symbols (symbol "AEL_MCU:TMS320F280039C_PZ" (symbol "TMS320F280039C_PZ" (pin_names (offset 1.016))
+(lib_symbols (symbol "AEL_MCU:TMS320F280039C_PZ" (pin_names (offset 1.016))
 (property "Reference" "U" (at 0 38.1 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TMS320F280039C_PZ" (at 0 -38.1 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "AEL_F28003x:TMS320F280039C_PZ_LQFP100_PROVISIONAL" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))

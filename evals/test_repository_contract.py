@@ -1,7 +1,7 @@
 """Guard critical AI Electronics Lab repository and operating contracts."""
 from pathlib import Path
 import csv
-import re
+
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -572,13 +572,14 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertTrue(path.is_file(), str(path))
         symbol = sym.read_text(encoding="utf-8")
         footprint = fp.read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r'\\(number "[0-9]+"', symbol)), 100)
-        self.assertEqual(len(re.findall(r'\\(pad "[0-9]+"', footprint)), 100)
+        self.assertEqual(symbol.count('(number "'), 100)
+        self.assertEqual(footprint.count('(pad "'), 100)
         self.assertIn("NO NETS OR ROUTING", pcb.read_text(encoding="utf-8"))
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
         pinmap = list(csv.DictReader((ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv").read_text(encoding="utf-8").splitlines()))
         self.assertEqual(len(pinmap), 100)
-        self.assertEqual(sorted(int(x) for x in re.findall(r'\\(number "([0-9]+)"', symbol)), list(range(1, 101)))
+        for pin in range(1, 101):
+            self.assertIn(f'(number "{pin}"', symbol)
 
 if __name__ == "__main__":
     unittest.main()
