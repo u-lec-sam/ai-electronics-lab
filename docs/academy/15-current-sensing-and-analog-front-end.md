@@ -415,14 +415,14 @@ u_c=\sqrt{0.6^2+0.2^2+0.15^2+0.3^2}=0.715\%
 ## 12. 풀이를 포함한 연습문제
 
 ### 문제 1 — 션트 저항 후보 비교
-20 A peak에서 최대 shunt drop을 50 mV로 제한하려 한다. 가능한 최대 저항은?
+20 A 피크 전류에서 션트 부담 전압을 최대 50 mV로 제한하려 한다. 가능한 최대 저항은?
 
-**풀이:** \(R_{max}=V/I=0.050/20=2.5\,m\Omega\). 이는 voltage drop 제약만 만족하는 상한이다. 열·pulse·noise·offset·TCR을 검토해야 최종값을 고를 수 있다.
+**풀이:** \(R_{max}=V/I=0.050/20=2.5\,m\Omega\). 이는 부담 전압 제약만 만족하는 저항 상한이다. 열·pulse·noise·offset·TCR을 검토해야 최종값을 고를 수 있다.
 
 ### 문제 2 — 연속 손실 전력
 문제 1의 2.5 mΩ 후보에 10 A RMS가 흐른다. 평균 shunt power는?
 
-**풀이:** \(P=I^2R=10^2\times0.0025=0.25\,W\). 이론상 저항 소모 전력이다. 부품 power rating은 주변 온도·terminal temperature·PCB 열 조건에 따라 derating한다.
+**풀이:** \(P=I^2R=10^2\times0.0025=0.25\,W\). 이론적인 션트 저항 소모 전력이다. 부품 정격 전력은 주변 온도·단자 온도·PCB 열 조건에 따라 감액(derating)한다.
 
 ### 문제 3 — 증폭기 출력 전압
 \(R=2.5\,m\Omega\), \(G=20\), \(V_{ref}=1.65\,V\), \(I=-12\,A\)일 때 이상 출력은?
@@ -435,19 +435,19 @@ u_c=\sqrt{0.6^2+0.2^2+0.15^2+0.3^2}=0.715\%
 **풀이:** \(LSB=3.3/4096=0.8057\,mV\). 감도 \(G R=20\times0.0025=0.05\,V/A\). \(I_{LSB}=0.0008057/0.05=0.01611\,A=16.1\,mA\).
 
 ### 문제 5 — 켈빈 감지 오차
-2 mΩ shunt에서 force path copper 0.2 mΩ가 측정에 잘못 포함되면 상대 오차는?
+2 mΩ 션트에서 전류 단자 경로의 구리 저항 0.2 mΩ가 측정값에 잘못 포함되면 상대 오차는?
 
-**풀이:** 측정 저항은 2.2 mΩ. 오차는 \(0.2/2.0=10\%\). 4-wire Kelvin sense는 force path의 추가 저항이 voltage measurement에 포함되는 것을 줄인다.
+**풀이:** 측정 저항은 2.2 mΩ. 오차는 \(0.2/2.0=10\%\). 4선식 켈빈 감지는 전류 단자 경로의 추가 저항이 전압 측정에 포함되는 것을 줄인다.
 
 ### 문제 6 — RC 필터 차단 주파수
-R=820 Ω, C=2.2 nF인 1차 RC의 cutoff는?
+R=820 Ω, C=2.2 nF인 1차 RC 필터의 차단 주파수는?
 
-**풀이:** \(f_c=1/(2\pi\times820\times2.2nF)=88.2\,kHz\) (근사). 실제 부품 공차와 amplifier/ADC 입력 임피던스를 포함해 다시 계산한다.
+**풀이:** \(f_c=1/(2\pi\times820\times2.2nF)=88.2\,kHz\) (근사). 실제 부품 공차와 증폭기·ADC 입력 임피던스를 포함해 다시 계산한다.
 
 ### 문제 7 — ADC 정착 시간
 12-bit, 0.5 LSB 기준, \(R_{eq}=600\,\Omega\), \(C_{eq}=20\,pF\)의 1차 정착 최소 시간은?
 
-**풀이:** \(\tau=600\times20pF=12ns\). \(t\geq13\ln2\times12ns=108.2ns\). 실제 acquisition window는 MCU minimum과 analog driver dynamics 중 더 엄격한 조건을 만족해야 한다.
+**풀이:** \(\tau=600\times20pF=12ns\). \(t\geq13\ln2\times12ns=108.2ns\). 실제 ADC 획득 시간은 MCU의 최소 요구 시간과 아날로그 구동 회로의 정착 조건 중 더 엄격한 조건을 만족해야 한다.
 
 ### 문제 8 — 2션트 전류 재구성
 측정값 \(i_a=4.2A\), \(i_b=-1.7A\)이고 3선식 가정이 성립한다면 \(i_c\)는?
@@ -511,13 +511,13 @@ R=820 Ω, C=2.2 nF인 1차 RC의 cutoff는?
 
 AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3상 션트 전류 측정을 기술한다. TI BOOSTXL-3PHGANINV는 3개의 상 직렬 션트와 INA240을 사용하는 별도 EVM이며, AEL-002가 같은 회로·부품·레이아웃을 채택했다는 의미가 아니다. 실제 AEL-002 회로도·BOM·보드 리비전은 승인되지 않았으므로 다음 항목은 계속 **TBD / NOT MEASURED**다.
 
-- 실제 shunt 위치·저항·공차·TCR·pulse rating·Kelvin footprint
-- amplifier/isolated sensor/Hall part number, gain, reference, bandwidth, CMTI/recovery
-- MCU와 silicon revision, ADC pin/channel route, reference, acquisition window, SOC arbitration
-- analog filter, noise/phase delay, PWM frequency, valid sample window
-- current continuous/peak/pulse limits와 hardware OCP threshold/hysteresis
-- calibration procedure/constants, phase polarity/order, uncertainty acceptance
-- comparator-to-trip-to-gate-disable propagation time와 latched reset/re-arm behavior
+- 실제 션트 위치·저항값·공차·TCR·펄스 정격·켈빈 감지 footprint
+- 증폭기·절연 센서·홀 센서의 정확한 부품 번호, 이득, 기준 전압, 대역폭, CMTI·회복 시간
+- MCU와 실리콘 리비전, ADC 핀·채널 경로, 기준 전압, 획득 시간, SOC 중재
+- 아날로그 필터, 잡음·위상 지연, PWM 주파수, 유효 표본 창
+- 연속·피크·펄스 전류 제한과 하드웨어 OCP 임계값·히스테리시스
+- 보정 절차·상수, 상전류 극성·상 순서, 불확도 합격 기준
+- 비교기→트립→게이트 차단 전파 시간과 래치 리셋·재무장 동작
 
 ### 다음 장과의 연계
 
