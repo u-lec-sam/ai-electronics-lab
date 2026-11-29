@@ -675,3 +675,12 @@
 - BOOSTXL/SENS007 docs remain **partial (first documentary technical audit)** pending full Korean prose/table localization, exact SDK project/HAL source review, independent hardware-document review and actual sample-specific inspection by an authorized person. No physical work is authorized.
 - Next planned task: Chapter 16 PMSM FOC current-loop design/tuning cross-review against Chapter 10 timing, Chapter 15 sensing and BOOSTXL/SENS007 interface constraints. All exact AEL-002 configuration values remain TBD / NOT MEASURED.
 - Exact final HEAD Push/PR CI and README portal validation for these commits must be checked before reporting final pass.
+
+
+### Chapter 10 + BOOSTXL/SENS007 validation checkpoint (2026-11-29)
+
+- Validation checkpoint SHA 511536bed617610eb07f9d3dc2b280aa3c393959 passed Push CI #706 (run 46240415103) and PR CI #707 (run 46240419086), both exact SHA.
+- Python repository contract suite: **42 tests passed**. C scaffold syntax, AEL-002 schema/provenance, parameter-store host tests and canonical payload codec host tests also passed.
+- KiCad job completed successfully, but CLI install and ERC/DRC steps were skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
+- README portal at SHA 511536bed617610eb07f9d3dc2b280aa3c393959: 67 Markdown links, 47 unique internal targets, 0 missing.
+- The source-register validation checkpoint update was committed after this run, so the new final HEAD must be rechecked with its own Push/PR CI before reporting final validation.
