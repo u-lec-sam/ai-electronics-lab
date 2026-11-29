@@ -64,7 +64,7 @@ The matrix below is the functional contract supported by the EVM guide and schem
 | Hall sensors | Hall connector/interface per SDK setup | Motor → controller | GPIO/capture resources as configured | SDK documents Hall path and tested wiring; do not assume Hall support means every sensor voltage/pinout is compatible | Generic support documented; exact sensor TBD |
 | Communications | USB/XDS110, UART/CAN on LaunchPad | Host ↔ controller | Debug/communications peripherals | Not part of the inverter power connector contract; validate USB ground path and selected CAN transceiver separately | Board-specific review pending |
 
-### Connector and power notes
+### 커넥터·전원 연결 주의사항
 
 - SPRUJ26A §3.2.12 directs BOOSTXL-3PHGANINV to LaunchPad sites J1/J3 and J4/J2 for F280025C/F280039C/F2800137.
 - The older EVM guide §2.3 describes BoosterPack-standard header mating and the alternate extended headers. Match the actual LaunchPad revision and board orientation; do not rely on header names alone.
@@ -88,7 +88,7 @@ The matrix below is the functional contract supported by the EVM guide and schem
 | V7 — motor identification and first rotation (only after motor data and regeneration plan) | Mechanically restrained motor, low-energy/current-limited test, conservative speed/torque limits calculated from motor and EVM data | Correct phase order, encoder/Hall direction, current scaling, commutation alignment and independent stop verified | Unexpected rotation, wrong feedback direction, current limit trip, vibration, overspeed, bus rise |
 | V8 — controlled servo/load test (only after V7 and independent review) | Increase torque/speed/duty in documented increments with load guarding and thermal monitoring | Measured current, bus, temperature, speed and tracking remain inside approved envelope; regenerative energy handled | Any thermal trend, supply sink limit, bus overvoltage, fault, guarding or emergency-stop failure |
 
-### Mandatory preconditions before any energized gate
+### 전원 인가 단계 전 필수 선행 조건
 
 1. Board revision and all connector-to-controller pins confirmed from official schematics/pinout.
 2. Supply min/max, current limit, isolation/earth, transient response and regenerative sink capability known. If supply cannot sink energy, a separately engineered braking-energy path and bus-overvoltage protection are required before deceleration.
@@ -131,7 +131,7 @@ F280039C is confirmed as a TI-documented MotorControl SDK evaluation pairing for
 - Therefore the correct physical relationship is **EVM J1/J3 ↔ LaunchPad Site-1 J1/J3** and **EVM J2/J4 ↔ LaunchPad Site-1 J4/J2**, not a comparison of EVM connector labels to a LaunchPad header of a different site.
 - The published drawings establish connector pair and pin numbering. They do not prove the as-received sample's pin-1 marker, solder quality, or board revision. Before physical mating, visually verify pin-1/square-pad marks on both boards and confirm the exact board silkscreen/revision. Do not infer pin-1 solely from a top-vs-bottom image without flipping the view correctly.
 
-### 9.1 Analog, supply and ground crosswalk — J1/J3
+### 9.1 아날로그·전원·접지 핀 교차표 — J1/J3
 
 | EVM SENS007 J1/J3 pin | EVM net | LaunchPad Site-1 J1/J3 pin | F280039C LaunchPad Rev A net / function | Status |
 |---:|---|---:|---|---|
@@ -149,7 +149,7 @@ F280039C is confirmed as a TI-documented MotorControl SDK evaluation pairing for
 
 All EVM analog outputs are conditioned signals intended for the 3.3-V LaunchPad ADC domain. The SENS007 schematic shows 20-Ω series resistors and input protection/filtering on these signals. Exact ADC SOC timing, acquisition window, ADC module selection, scaling, offsets and current polarity still require SDK/HAL configuration review and later unpowered/low-energy calibration.
 
-### 9.2 Six PWM crosswalk — J2/J4
+### 9.2 6개 PWM 핀 교차표 — J2/J4
 
 The SENS007 interface sheet routes the first six EVM J2/J4 pins (40 down to 35) to U4 A1–A6 in order. U4 B1–B6 are explicitly labeled PWM_AH, PWM_AL, PWM_BH, PWM_BL, PWM_CH and PWM_CL. LaunchPad SPRR444A Site-1 J4/J2 maps those same numbered pins to GPIO0, GPIO1, GPIO2, GPIO3, GPIO10 and GPIO11.
 
@@ -164,7 +164,7 @@ The SENS007 interface sheet routes the first six EVM J2/J4 pins (40 down to 35) 
 
 The physical pin-to-pin and EVM channel order is confirmed by the SENS007 schematic and SPRR444A LaunchPad connector schematic. The ePWM peripheral labels above are the device GPIO-mux functions to be checked against the exact F28003x datasheet/SDK target configuration before firmware output is enabled. Complementary dead-band, synchronization, polarity and trip-zone behavior are not validated by this wiring table.
 
-### 9.3 Protection, enable and auxiliary GPIO — direct schematic trace
+### 9.3 보호·enable·보조 GPIO — 회로도 직접 추적
 
 The rendered original SENS007 Rev A sheet 5 resolves the earlier OCR ambiguity. See the full trace and power-link evidence in [SENS007 enable and power-jumper audit](SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
 
@@ -179,7 +179,7 @@ The rendered original SENS007 Rev A sheet 5 resolves the earlier OCR ambiguity. 
 
 The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin numbers with U4 IC package pins and OCR reading order. In the original drawing U4 package pins 11/12/13 are GND and pin18 is B4; they are not alternative J2/J4 assignments for `nEn_uC` or `nEnable`. The external `nEn_uC` request is pin11; `nEnable` is the internal U12 output; U4 OE is package pin22; DIR is connector pin19. SPRR444A Rev A sheet 2와 sheet 6의 connector map에서 Site-1 J4/J2-11은 GPIO23이고, GPIO22는 인접 pin 12다. 물리 매핑은 문서상 확정되었으나 실제 보드 revision과 SDK runtime pin ownership은 아직 확인되지 않았다.
 
-### 9.4 Ground, 3.3-V and orientation limits
+### 9.4 접지·3.3-V·보드 방향 한계
 
 - EVM J1/J3-22 and J2/J4-20 are GND connections and mate with the corresponding LaunchPad Site-1 GND pins. The power connector J4 negative terminal is PGND; the schematic also exposes TP1=GND and TP2=PGND. Do not assume an arbitrary external earth/probe/USB connection is safe merely because the signal headers share GND.
 - EVM J1/J3-1 is 3V3_LaunchPad_IN. EVM J5 is a two-pin optional link that can connect the EVM's 3.3-V rail to the LaunchPad. LaunchPad J1/J3-1 is +3V3_MCU. The EVM J1/J3-21 (+5V) is explicitly NC. Verify the EVM J5 link and LaunchPad power-domain jumpers before choosing one source; never parallel independent 3.3-V supplies or assume the EVM jumper is fitted.
@@ -206,6 +206,10 @@ The old candidate pin numbers 11/12/13/18 were caused by confusing connector pin
 - TI F280039C Pinout Map SPRUJ30: https://www.ti.com/lit/ml/spruj30/spruj30.pdf
 - TI Motor Control SDK Universal Project and Lab SPRUJ26A Rev A (April 2024), §3.2.12 and Figure 3-14: https://www.ti.com/lit/ug/spruj26a/spruj26a.pdf
 - TI LAUNCHXL-F280039C product page: https://www.ti.com/tool/LAUNCHXL-F280039C
+- TI TMP302-Q1 Automotive Grade Temperature Switch datasheet SLOS889C Rev. C: https://www.ti.com/lit/ds/symlink/tmp302-q1.pdf
+- TI SN74LVC1G332 Single 3-Input Positive-OR Gate datasheet SCES489F Rev. F: https://www.ti.com/lit/ds/symlink/sn74lvc1g332.pdf
+- TI SN74LVC1G32 Single 2-Input Positive-OR Gate datasheet SCES219W Rev. W: https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf
+- TI SN74AVC8T245 8-Bit Dual-Supply Bus Transceiver datasheet SCES517K Rev. K: https://www.ti.com/lit/ds/symlink/sn74avc8t245.pdf
 
 ## 12. 최종 결론
 
@@ -224,7 +228,7 @@ See [SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md](SENS007_ENABLE_AND_POWER_JUMPER_A
 - OCP chain confirmed from SENS007 sheet 4: IA/IB/IC comparator paths U13/U14/U15 → U16 OR → `IComp`; U12 on sheet 5 ORs `IComp` with `nEn_uC`; U12 output `nEnable` drives active-low U4 OE. R79 is the OCP series link; TI note says remove R79 to disable OCP, so it must remain fitted. Schematic comparator threshold annotation 2.75/2.85 V (100-mV window) is distinct from user guide's 12-A trip/1-A hysteresis description. Neither is a continuous-current rating. No dynamic trip test performed.
 - TMP302BQDRLRQ1 OUT is open-drain active-low, pulled up by R48=10k to 3V3 and routed to OT; LaunchPad Site-1 J4/J2-33 = GPIO48. TMP302 provides pin-selectable trip and 5°C/10°C hysteresis; actual trip setting depends on resistor population and BOM. Schematic says R54=GND default, R53=PGND DNP; as-built population unknown. Firmware fault latch/restart behavior is not proven by TI schematic or SDK guide.
 - Power: SDK guide calls for JP1, JP2 and J101 in its F280039C setup; schematic differentiates JP2A/JP2B XDS110-to-MCU rails. Actual JP1/JP2A/JP2B/J101 and EVM J5 states are unknown. No physical sample inspected.
-- Official references: SPRR444A, SPRUJ26A, SLURAY0A, SLUUBP1A, TMP302 SBOS488E, TLV3201 SBOS561C; full links and trace in `SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md`.
+- Official references: SPRR444A, SPRUJ26A, SLURAY0A, SLUUBP1A, TMP302-Q1 SLOS889C Rev. C, TLV3201 SBOS561C; full links and trace in `SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md`.
 - No firmware, test or CI definitions changed. No board mating, measurement, energization or motor test. **NO POWER / NO STACK remains.**
 
 
