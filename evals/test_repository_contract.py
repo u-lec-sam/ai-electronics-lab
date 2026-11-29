@@ -302,6 +302,77 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("실제 trip time, CMTI, EMI", chapter)
         self.assertIn("모든 수치는 교육용 예시", chapter)
 
+    def test_chapter10_korean_first_realtime_timing_contract(self):
+        chapter = (
+            ROOT / "docs/academy/10-mcu-real-time-timing-and-scheduling.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "## 2. 타이머 카운터와 분주기",
+            "### 3.1 입력 캡처(input capture)",
+            "## 4. QEP와 직교 위상 디코딩(quadrature decoding)",
+            "## 5. 입력 동기화와 디지털 필터",
+            "## 6. 인터럽트 구조·우선순위·지연·지터",
+            "## 7. 임계 구역·원자적 스냅샷과 경쟁 조건",
+            "## 8. DMA와 이중 버퍼링(double buffering)",
+            "## 9. PWM 시간 기준(time-base)과 ADC 트리거",
+            "## 10. 09장 센서 timestamp와 08장 Park 전기각을 하나의 시간축으로 연결하기",
+            "## 11. 결정론적 스케줄링, 최악 실행 시간(WCET)과 마감 시간(deadline)",
+            "## 12. 감시 타이머(watchdog)와 실행 초과 대응",
+            "### F28003x Silicon Errata 적용 검토",
+            "### 추가 타이밍 요구사항 행렬",
+            "### 추가 소프트웨어 고장 주입 행렬",
+            "## 21. 장 완료 기준",
+            "NO STACK / NO POWER",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        for invariant in (
+            r"f_{\\mathrm{PLL}}=f_{\\mathrm{ref}}\\frac{N}{M}",
+            r"f_{\\mathrm{tick}}=\\frac{f_{\\mathrm{timer}}}{P}",
+            r"T_{\\mathrm{period}}=(R+1)T_{\\mathrm{tick}}",
+            r"T_{\\mathrm{period}}\\approx2R T_{\\mathrm{tick}}",
+            r"\\Delta C=(C_{\\mathrm{new}}-C_{\\mathrm{old}})\\bmod 2^N",
+            r"\\theta_m=2\\pi\\frac{C}{N_c}",
+            r"\\theta_e=\\operatorname{wrap}_{2\\pi}(p\\theta_m+\\theta_0)",
+            r"n_{\\mathrm{rpm}}=60\\frac{\\Delta C}{N_c\\Delta t}",
+            r"n_{\\mathrm{rps}}=\\frac{K f_t}{N_c\\Delta T}",
+            r"t_{\\mathrm{acq}}\\ge(N+1)\\ln(2)\\tau",
+            r"f_{\\mathrm{PWM}}\\approx\\frac{f_{\\mathrm{TBCLK}}}{2R}",
+            r"\\hat\\theta_e(t_s)=",
+            r"L_{\\max}=",
+            r"U=\\sum_i\\frac{C_i}{T_i}",
+            r"R_i=C_i+B_i+\\sum_{j\\in hp(i)}",
+            "120 MHz",
+            "6-channel DMA",
+            "3개의 12-bit 4-MSPS ADC",
+            "16 ePWM channel",
+            "3 eCAP",
+            "2 eQEP",
+            "SPRU566V Rev. V",
+            "SPRUIW9C Rev. C",
+            "SPRSP61C Rev. C",
+            "SPRAD12A Rev. A",
+            "SPRZ496E Rev. E",
+            "silicon revision 0",
+            "INTxCONT",
+            "ADCCLK PRESCALE > 2",
+            "ADCRESULT",
+            "PIEACK",
+            "DCxEVTy.force",
+            "PCRM=0",
+            "Fast Integer Division(FID)",
+            "TBD",
+            "F280039C",
+            "https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf",
+            "https://www.ti.com/lit/er/sprz496e/sprz496e.pdf",
+            "https://www.ti.com/lit/an/sprad12a/sprad12a.pdf",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertIn("실제 AEL-002 설정이 아니다", chapter)
+        self.assertIn("빌드 가능한 펌웨어가 아니다", chapter)
+        self.assertIn("실제 AEL-002의 MCU", chapter)
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
