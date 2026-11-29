@@ -187,6 +187,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(invariant, chapter)
         self.assertNotIn("260000", chapter)
         self.assertNotIn("52\\%", chapter)
+        self.assertNotIn("평균 52%", chapter)
         self.assertIn("CAN ACK는 최소 한 node가 frame을 정상 수신했다는 link-level 확인", chapter)
         self.assertIn("통신 명령은 FAULT_LATCH를 직접 clear하거나 PWM enable을 set할 수 없다.", chapter)
         self.assertIn("실제 AEL-002 통신 하드웨어/배선/SDK 구현", chapter)
