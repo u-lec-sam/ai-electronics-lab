@@ -534,7 +534,7 @@ class RepositoryContractTests(unittest.TestCase):
         controller = (ROOT / "projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md").read_text(encoding="utf-8")
         adr = (ROOT / "projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md").read_text(encoding="utf-8")
         pinmap_path = ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
-        pinmap = list(csv.DictReader(pinmap_path.open(encoding="utf-8")))
+        pinmap = list(csv.DictReader(pinmap_path.read_text(encoding="utf-8").splitlines()))
         for invariant in ("3상 380 VAC", "단상 220 VAC", "네이티브 KiCad", "BOOSTXL"):
             with self.subTest(root=invariant):
                 self.assertIn(invariant, root)
