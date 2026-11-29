@@ -561,5 +561,23 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("3상 380 VAC", adr)
         self.assertNotIn("KiCad 회로도/PCB 완료", project)
 
+    def test_ael002_native_kicad_pinmap_checkpoint(self):
+        base = ROOT / "projects/002-modular-servo-drive/hardware"
+        sch = base / "AEL-002_CONTROL_BOARD.kicad_sch"
+        pcb = base / "AEL-002_CONTROL_BOARD.kicad_pcb"
+        sym = base / "AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym"
+        fp = base / "AEL_F28003x.pretty/TMS320F280039C_PZ_LQFP100_PROVISIONAL.kicad_mod"
+        for path in (sch, pcb, sym, fp):
+            self.assertTrue(path.is_file(), str(path))
+        symbol = sym.read_text(encoding="utf-8")
+        footprint = fp.read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'\\(number "[0-9]+"', symbol)), 100)
+        self.assertEqual(len(re.findall(r'\\(pad "[0-9]+"', footprint)), 100)
+        self.assertIn("NO NETS OR ROUTING", pcb.read_text(encoding="utf-8"))
+        self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
+        pinmap = list(csv.DictReader((ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv").read_text(encoding="utf-8").splitlines()))
+        self.assertEqual(len(pinmap), 100)
+        self.assertEqual(sorted(int(x) for x in re.findall(r'\\(number "([0-9]+)"', symbol)), list(range(1, 101)))
+
 if __name__ == "__main__":
     unittest.main()
