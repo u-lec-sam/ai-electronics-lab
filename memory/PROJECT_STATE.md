@@ -531,3 +531,14 @@
 - Source register, lesson checklist, language audit, operator queue and AEL-001/AEL-002/common operating documents were re-read. BOOSTXL and SENS007 remain in English-first state and are queued after Chapters 14, 12, 15 and 10.
 - The latest documentation batch triggers fresh Push/PR CI. Do not reuse the earlier green Push #502 / PR #503 result from SHA `4c29ae71de702c4cdd212ee15f7e320cd30caffc` as validation of this later SHA. The final current-HEAD run results must be confirmed before claiming success.
 - PR #3 remains open/draft/unmerged. NO STACK / NO POWER remains active. No local device access, physical stack, power, physical measurements, target flash programming, HIL or motor motion occurred.
+
+
+## 2026-11-29 — Chapter 11 exact-candidate CI confirmation
+
+- Chapter 11 source, language audit, checklist, source register, repository contract tests and operator queue were committed before validation. Candidate SHA `d8e4c33649423860d914e2881ccf59ec2118b7f0` passed exact-SHA Push CI #534 (run `46210854922`) and PR CI #535 (run `46210859740`), both **success**.
+- Both runs: repository validation passed; all 37 Python contract tests passed; C scaffold syntax passed; JSON schema/provenance validation passed; existing parameter-store and canonical payload host C tests both reported all host tests passed. No test was deleted or weakened.
+- KiCad job completed, but KiCad CLI install and conditional ERC/DRC were skipped because native KiCad schematic/PCB files are absent. This is not ERC/DRC verification.
+- An earlier candidate test assertion briefly failed because it expected the previous English table wording for the MCU TBD row; the document was translated to Korean and the assertion was updated to the new Korean wording. The exact final candidate above passed both event workflows.
+- README portal link scan found 64 links / 47 unique internal targets / zero missing paths, including directory links. Academy chapters 00–19 were all present and fetched.
+- PR #3 remains open/draft/unmerged. Next queued work: Chapter 14 → 12 → 15 → 10 → BOOSTXL interface/test plan → SENS007 enable/power-jumper audit. NO STACK / NO POWER remains active; no physical action or actual measurement was performed.
+- This state-record update is metadata only and triggers its own CI; its resulting branch SHA must be checked separately before final validation is claimed.
