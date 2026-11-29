@@ -12,7 +12,7 @@ AEL-002는 계속 **NO STACK / NO POWER**다. 코드 예제는 일반적인 C �
 - 06장: PMSM 전기·기계·열 모델과 단위가 있는 물리량
 - 07장: DC 링크, 인버터, 전압·전류 한계
 - 08장: amplitude-invariant Clarke/Park 규약, FOC 전류 루프와 포화
-- 09장: 엔코더/Hall/Resolver의 각도·속도·timestamp·validity
+- 09장: 엔코더/Hall/Resolver의 각도·속도·시각 정보(timestamp)·validity
 - 10장: ISR latency/jitter, DMA 버퍼 소유권, ADC aperture, PWM update 이벤트, WCET
 
 이 장을 마치면 다음을 할 수 있어야 한다.
@@ -57,7 +57,9 @@ n-bit signed 2의 보수(two's-complement) 정수의 흔한 범위는
 
 stdint.h의 uint8_t, int16_t, uint32_t 등 정확한 폭의 typedef는 해당 폭을 padding 없이 제공할 수 있을 때만 정의된다. int_least32_t, int_fast16_t는 각각 최소 폭/빠른 폭 목적이 다르다. 메모리·통신 포맷에는 명시적 폭을, 일반 산술에는 표현 범위와 성능을 확인한 타입을 선택한다.
 
-size_t는 객체 크기/배열 길이, ptrdiff_t는 pointer 차이를 표현하는 데 사용한다. 고정된 하드웨어 레지스터 폭은 제조사 헤더와 ABI를 확인한다.
+size_t는 객체 크기/배열 길이, ptrdiff_t는 포인터 차이를 표현하는 데 사용한다.
+정확한 폭의 정수형을 사용할 수 있는 구현에서는 `<stdint.h>`가 `INT32_MIN`, `INT32_MAX`, `UINT32_MAX` 같은 범위 매크로도 제공한다. 이 매크로는 상수의 실제 폭과 부호를 코드에서 명시하는 데 유용하다. 타입·매크로가 해당 구현에 존재하는지 헤더와 컴파일러로 확인한다.
+ 고정된 하드웨어 레지스터 폭은 제조사 헤더와 ABI를 확인한다.
 
 | 타입 예 | 폭 가정 시 범위 예 | 사용 주의 |
 |---|---:|---|
@@ -65,7 +67,7 @@ size_t는 객체 크기/배열 길이, ptrdiff_t는 pointer 차이를 표현하�
 | int16_t | −32768…32767 | ADC 보정값, 곱셈 중간 폭 확인 |
 | uint16_t | 0…65535 | raw sample, bit field |
 | int32_t | −2,147,483,648…2,147,483,647 | 누산기, 위치 누적값 |
-| uint32_t | 0…4,294,967,295 | timestamp tick, modular counter |
+| uint32_t | 0…4,294,967,295 | 시각 정보(timestamp) tick, modular counter |
 | size_t | 구현 정의 | object size/index |
 
 ### 2.2 부호 있는 정수와 부호 없는 정수를 혼합할 때의 문제
@@ -138,11 +140,11 @@ int32_t saturate_i64_to_i32(int64_t x)
 
 | 신호 | 표현 예 | 계약 예 |
 |---|---|---|
-| ADC raw | uint16_t | 0…ADC code max, sample timestamp 포함 |
+| ADC raw | uint16_t | 0…ADC code max, sample 시각 정보(timestamp) 포함 |
 | phase current | int32_t 또는 float | A, polarity와 gain 정의 |
 | electrical angle | fixed-point/float | rad 또는 turn, wrap convention 명시 |
 | speed | fixed-point/float | rad/s 또는 rpm, 기계/전기 기준 명시 |
-| timestamp | uint32_t | timer tick, clock source/version 명시 |
+| 시각 정보(timestamp) | uint32_t | timer tick, clock source/version 명시 |
 | duty | normalized/fixed-point | 0…1 또는 0…Qmax, PWM polarity 명시 |
 | status | enum/bit mask | valid/fault flags 분리 |
 
@@ -154,7 +156,7 @@ I=\frac{(code-code_{offset})V_{ref}}{2^N-1}\frac{1}{G R_{shunt}}
 
 이다. N은 ADC bit 수, Vref는 reference voltage(V), G는 analog gain, Rshunt는 ohm이다. V/Ω=A로 단위가 맞는다. 실제 converter coding, differential range, amplifier topology와 calibration coefficient를 확인해야 한다.
 
-Chapter 08의 Clarke/Park는 입력 상전류가 같은 단위(A), 같은 측정 시각, 같은 polarity/phase mapping convention을 가져야 한다. 단위가 다른 값을 같은 구조체에 넣거나 ADC sample과 오래된 encoder angle을 timestamp 없이 섞지 않는다.
+Chapter 08의 Clarke/Park는 입력 상전류가 같은 단위(A), 같은 측정 시각, 같은 polarity/phase mapping convention을 가져야 한다. 단위가 다른 값을 같은 구조체에 넣거나 ADC sample과 오래된 encoder angle을 시각 정보(timestamp) 없이 섞지 않는다.
 
 ## 4. 고정소수점(fixed-point)과 Q 형식
 
@@ -166,7 +168,7 @@ Fixed-point는 정수에 고정된 scale을 곱해 실수를 표현한다.
 x_{real}=x_{stored}\times 2^{-F}
 \]
 
-F는 fractional bit 수다. signed 16-bit에 F=15를 쓰는 흔한 Q1.15 관례에서는
+F는 소수부 비트 수(fractional bit)의 개수다. signed 16-bit에 F=15를 쓰는 흔한 Q1.15 관례에서는
 
 \[
 x_{real}=x_{Q15}/32768,\qquad
@@ -242,7 +244,7 @@ int16_t q15_mul(int16_t a, int16_t b)
 
 ## 5. 부동소수점(floating-point)의 장점과 위험
 
-Floating-point는 넓은 동적 범위를 편리하게 표현하지만 모든 실수를 정확히 나타내지 않는다. 일반적인 IEEE-754 binary32 float는 24-bit 유효 정밀도(숨은 leading bit 포함), 약 7자리 십진 정밀도를 제공한다. 타깃 ABI와 compiler가 IEEE-754를 어떻게 지원하는지 확인한다.
+부동소수점은 넓은 동적 범위를 편리하게 표현하지만 모든 실수를 정확히 나타내지 않는다. 일반적인 IEEE-754 binary32 float는 24-bit 유효 정밀도(숨은 leading bit 포함), 약 7자리 십진 정밀도를 제공한다. 타깃 ABI와 compiler가 IEEE-754를 어떻게 지원하는지 확인한다.
 
 - 매우 큰 값과 작은 값을 함께 다루기 쉽다.
 - 곱셈·나눗셈·sqrt·sin/cos의 실행시간은 MCU/FPU/compiler에 따라 다르다.
@@ -252,25 +254,25 @@ Floating-point는 넓은 동적 범위를 편리하게 표현하지만 모든 �
 - FPU context save/restore가 ISR latency에 영향을 줄 수 있다.
 - compiler 빠른 수학(fast-math) 옵션은 NaN/∞/signed-zero 가정을 바꿀 수 있으므로 안전성 검토 없이 켜지 않는다.
 
-가상 예: binary32 float에서 16,777,216보다 큰 모든 정수가 연속적으로 표현되는 것은 아니다. 따라서 32-bit timestamp를 float에 저장하면 tick 단위 구분을 잃을 수 있다. timestamp는 정수 tick으로 유지하고 차분 후 필요한 구간에서 실수 초로 변환한다.
+가상 예: binary32 float에서 16,777,216보다 큰 모든 정수가 연속적으로 표현되는 것은 아니다. 따라서 32-bit 시각 정보(timestamp)를 float에 저장하면 tick 단위 구분을 잃을 수 있다. 시각 정보(timestamp)는 정수 tick으로 유지하고 차분 후 필요한 구간에서 실수 초로 변환한다.
 
-## 6. 메모리 모델(memory model), 객체 수명(객체 수명(object lifetime))과 동시성(concurrency)
+## 6. 메모리 모델(memory model), 객체 수명(object lifetime)과 동시성(concurrency)
 
 ### 6.1 메모리 영역의 개념
 
 ~~~text
 높은 주소 (개념도 — 실제 배치는 linker/MCU별)
 +---------------------------+
-| Stack                     | 함수 frame, local, return state
+| 스택(stack)                | 함수 프레임, 지역 변수, 반환 상태
 |       ↓ 또는 구현별 방향   |
 |                           |
 |       free space          |
 |                           |
-| Heap (사용 시)             | dynamic allocation
+| 힙(heap, 사용 시)             | dynamic allocation
 |                           |
-| .bss / .data              | static/global objects
-| .rodata                   | read-only constants
-| .text                     | program instructions
+| .bss / .data              | 정적·전역 객체
+| .rodata                   | 읽기 전용 상수
+| .text                     | 프로그램 명령어
 +---------------------------+
 낮은 주소
 ~~~
@@ -287,7 +289,7 @@ static 키워드는 scope/linkage와 저장 기간(storage duration) 맥락에 �
 
 ### 6.2 스택(stack)
 
-Stack은 함수 호출·local variable·return address·레지스터 스필(register spill) 등에 사용될 수 있다. 깊은 재귀, 큰 local array, 중첩 ISR, FPU context로 stack이 고갈될 수 있다.
+스택은 함수 호출·지역 변수·반환 주소·레지스터 스필(register spill) 등에 사용될 수 있다. 깊은 재귀, 큰 local array, 중첩 ISR, FPU context로 stack이 고갈될 수 있다.
 
 검증 방법:
 - 호출 그래프(call graph)와 최대 nesting을 분석한다.
@@ -296,17 +298,17 @@ Stack은 함수 호출·local variable·return address·레지스터 스필(regi
 - interrupt stack과 task stack 분리 여부를 확인한다.
 - worst-case path, nested interrupt, fault handler를 포함한다.
 
-큰 DMA buffer나 LUT를 함수 local array로 만들지 않는다. 자동변수의 주소를 함수 밖으로 반환하지 않는다.
+큰 DMA 버퍼나 LUT를 함수 지역 배열로 만들지 않는다. 자동변수의 주소를 함수 밖으로 반환하지 않는다.
 
 ### 6.3 힙(heap)
 
-malloc/free는 단편화(fragmentation), 실패, 실행시간 변동, ownership 복잡성을 만든다. hard real-time 제어 루프에서는 일반적으로 runtime heap allocation을 피하고 정적·고정 크기 pool을 선호한다. 동적 메모리가 반드시 필요하면 allocation 시점, 최대 개수, 실패 경로, 단편화(fragmentation), thread/ISR 사용 금지 규칙을 문서화한다. ISR에서 일반 heap allocator를 호출하지 않는다.
+malloc/free는 단편화(fragmentation), 실패, 실행시간 변동, ownership 복잡성을 만든다. 하드 실시간(hard real-time) 제어 루프에서는 일반적으로 runtime heap allocation을 피하고 정적·고정 크기 pool을 선호한다. 동적 메모리가 반드시 필요하면 allocation 시점, 최대 개수, 실패 경로, 단편화(fragmentation), thread/ISR 사용 금지 규칙을 문서화한다. ISR에서 일반 heap allocator를 호출하지 않는다.
 
 ### 6.4 링커(linker)와 시작 코드(startup)
 
-Linker는 object file과 library를 주소 공간에 배치하고 symbol/section을 연결한다. 링커 명령 파일/스크립트는 MCU 메모리 맵(memory map)과 RAM/flash 영역, section 배치, stack/heap reserve, 진입점(entry point)를 정의할 수 있다.
+링커(linker)는 목적 파일(object file)과 라이브러리(library)를 주소 공간에 배치하고 심볼(symbol)과 섹션(section)을 연결한다. 링커 명령 파일/스크립트는 MCU 메모리 맵(memory map)과 RAM/flash 영역, section 배치, stack/heap reserve, 진입점(entry point)를 정의할 수 있다.
 
-일반적인 reset/startup 흐름:
+일반적인 리셋(reset)·시작(startup) 흐름:
 
 ~~~text
 Reset vector
@@ -358,7 +360,7 @@ const는 API가 값을 변경하지 않는다는 계약에 유용하다. const �
 
 ### 7.2 volatile 한정자
 
-Memory-mapped register나 ISR에서 바뀌는 특정 공유 상태를 compiler가 생략하지 않게 하는 데 필요할 수 있다.
+메모리 매핑 레지스터(memory-mapped register)나 ISR에서 바뀌는 특정 공유 상태를 컴파일러가 생략하지 않도록 하는 데 필요할 수 있다.
 
 ~~~c
 #define PERIPH_STATUS (*(volatile uint32_t *)0x40000000U) /* 주소는 설명용이며 타깃 주소가 아님 */
@@ -368,7 +370,7 @@ Memory-mapped register나 ISR에서 바뀌는 특정 공유 상태를 compiler�
 
 ### 7.3 원자 연산(atomic)과 메모리 순서(메모리 순서)
 
-C11 stdatomic.h는 atomic object 및 메모리 순서를 정의한다. memory_order_relaxed는 원자성(atomicity)는 제공하지만 다른 메모리 접근 순서를 publish하지 않는다. release/acquire는 생산자(producer)가 데이터를 쓴 뒤 index/flag를 release하고 소비자(consumer)가 acquire로 읽어 선행 write를 관측하게 하는 데 쓸 수 있다.
+C11의 <stdatomic.h>는 원자 객체(atomic object)와 메모리 순서(memory order)를 정의한다. memory_order_relaxed는 원자성(atomicity)을 제공하지만 다른 메모리 접근의 선행 관계를 게시(publish)하지 않는다. release/acquire는 생산자(producer)가 데이터를 쓴 뒤 index/flag를 release 저장하고 소비자(consumer)가 acquire 읽기로 관측하여 선행 데이터 쓰기를 안전하게 전달하는 데 쓸 수 있다.
 
 그러나 MCU ISR에서 _Atomic을 사용하려면:
 - 해당 atomic type이 잠금 없는(lock-free)인지 확인
@@ -379,9 +381,9 @@ C11 stdatomic.h는 atomic object 및 메모리 순서를 정의한다. memory_or
 
 다중 필드 coherent snapshot이 필요하면 Chapter 10의 ownership 또는 검증된 짧은 임계 구역(critical section)을 사용한다. sequence counter로 감싼 non-atomic payload를 C11 data race가 없는 것처럼 취급하면 안 된다. 잠금 없는(lock-free) seqlock은 payload access의 원자성(atomicity)/ordering을 별도로 설계해야 한다.
 
-### 7.4 단일 생산자·단일 소비자(단일 생산자·단일 소비자(SPSC)) 링 버퍼 개념 코드
+### 7.4 단일 생산자·단일 소비자(SPSC) 링 버퍼 개념 코드
 
-단일 생산자(producer)·단일 소비자(consumer)(단일 생산자·단일 소비자(SPSC)) 구조에서는 생산자(producer)가 data를 쓴 뒤 head를 release 저장하고, 소비자(consumer)가 acquire 읽기로 head를 읽은 다음 data를 읽는다. 아래 코드는 atomic_uint가 타깃에서 잠금 없는(lock-free)이고 ISR에서 안전하다는 검증을 통과한 경우에만 사용할 수 있다. 그렇지 않으면 타깃 interrupt mask/임계 구역(critical section) 구현으로 대체한다.
+단일 생산자(producer)·단일 소비자(consumer) 구조에서는 생산자(producer)가 data를 쓴 뒤 head를 release 저장하고, 소비자(consumer)가 acquire 읽기로 head를 읽은 다음 data를 읽는다. 아래 코드는 atomic_uint가 타깃에서 잠금 없이(lock-free) 구현되고 ISR에서 안전하다는 검증을 통과한 경우에만 사용할 수 있다. 그렇지 않으면 타깃 interrupt mask/임계 구역(critical section) 구현으로 대체한다.
 
 ~~~c
 #include <stdatomic.h>
@@ -422,37 +424,37 @@ bool ring_pop_task(sample_ring_t *r, uint16_t *value)
 }
 ~~~
 
-RB_SIZE는 2의 거듭제곱이고 생산자(producer)/소비자(consumer)는 각각 한 곳이어야 한다. 사용 가능한 용량는 7개다. 여러 ISR 생산자(producer)가 동시에 쓰면 이 코드는 유효하지 않다. init 시 atomic_init을 수행하고 atomic_is_lock_free 및 compiler/ABI 구현을 확인한다. DMA 생산자(producer)라면 DMA completion과 캐시 일관성(cache coherency)를 포함한 별도 ownership protocol이 필요하다.
+RB_SIZE는 2의 거듭제곱이고 생산자(producer)/소비자(consumer)는 각각 한 곳이어야 한다. 사용 가능한 용량은 7개다. 여러 ISR 생산자(producer)가 동시에 쓰면 이 코드는 유효하지 않다. init 시 atomic_init을 수행하고 atomic_is_lock_free 및 compiler/ABI 구현을 확인한다. DMA가 데이터를 생산한다면 DMA 완료 통지와 캐시 일관성을 포함한 별도 소유권 프로토콜이 필요하다.
 
 ## 8. 펌웨어 계층 구조
 
-목표는 알고리즘을 MCU 레지스터와 분리해 host 단위 시험(unit test)와 target integration test를 모두 가능하게 하는 것이다.
+목표는 알고리즘을 MCU 레지스터와 분리해 host 단위 시험(unit test)와 타깃 통합 시험를 모두 가능하게 하는 것이다.
 
 ~~~text
-Application / Product policy
+응용 계층 / 제품 정책
   ├─ command, operating mode, parameter management
   ├─ state machine, diagnostics, fault policy
   ↓
-Control algorithms
+제어 알고리즘
   ├─ FOC, PI, transforms, estimator, limiters
   ↓
-Middleware / Services
+미들웨어 / 공통 서비스
   ├─ protocol, logging, timebase, NVM parameter store
   ↓
-Device drivers
+장치 드라이버
   ├─ ADC, PWM, QEP, eCAP, DMA, GPIO, CAN
   ↓
-HAL / Platform adaptation
+하드웨어 추상화 계층(HAL) / 플랫폼별 연결
   ├─ pin/peripheral mapping, critical section, clock, reset
   ↓
-MCU registers / silicon / board wiring
+MCU 레지스터 / 실리콘 / 보드 배선
 ~~~
 
-| 계층 | 책임 | 하지 말아야 할 일 |
+| 계층 | 책임 | 금지할 행위 |
 |---|---|---|
 | Application | mode/command, system policy, state transition | register 직접 조작 |
 | Control | FOC, PI, estimator, saturation | 통신 parser나 flash write |
-| Middleware | CAN/UART protocol, NVM, logger, scheduler service | control state를 임의 변경 |
+| Middleware | CAN/UART protocol, NVM, logger, scheduler service | 제어 상태를 임의 변경 |
 | Driver | ADC/PWM/QEP/DMA peripheral API | 제품 운전 정책 결정 |
 | 하드웨어 추상화 계층(HAL)/Platform | board/MCU binding, time, IRQ, reset, memory barrier | motor-control algorithm |
 | 보드 지원 패키지(BSP)/Board config | pin/connector/clock routing evidence | 근거 없는 pin assumption |
@@ -470,7 +472,7 @@ MCU registers / silicon / board wiring
 - concurrency/원자성(atomicity)
 - side effect와 고장 시 동작
 
-예를 들어 adc_get_latest()는 단순 raw number만 반환하지 않고 sample sequence, aperture timestamp, channel validity, overrun status를 제공해야 한다.
+예를 들어 adc_get_latest()는 단순 raw number만 반환하지 않고 sample sequence, aperture 시각 정보(timestamp), channel validity, overrun status를 제공해야 한다.
 
 ### 8.2 08~10장과 연결되는 데이터 계약
 
@@ -498,13 +500,13 @@ typedef struct {
 FOC task는:
 1. ADC sample이 valid이고 sequence/age가 허용 범위인지 확인
 2. DMA 버퍼 소유권이 CPU로 이전됐는지 확인
-3. current sample의 aperture timestamp를 기준으로 sensor angle을 예측
+3. current sample의 aperture 시각 정보(timestamp)를 기준으로 sensor angle을 예측
 4. Chapter 08의 동일한 Clarke/Park normalization, phase order, polarity로 변환
 5. PI/decoupling/vector saturation/anti-windup 수행
 6. PWM shadow update가 deadline 전에 가능한지 확인
 7. result sequence, execution time, fault flags를 기록
 
-센서 timestamp, ADC aperture, ISR entry, PWM shadow write, 실제 PWM active load는 서로 다른 시각이다. 측정 시각을 ISR 실행 시각으로 바꾸어 기록하지 않는다.
+센서 시각 정보(timestamp), ADC aperture, ISR entry, PWM shadow write, 실제 PWM active load는 서로 다른 시각이다. 측정 시각을 ISR 실행 시각으로 바꾸어 기록하지 않는다.
 
 ## 9. 상태기계와 고장 래치(고장 래치)
 
@@ -574,13 +576,13 @@ fault_mask_t fault_latch_update(fault_mask_t current,
 ### 9.3 고장 기록
 
 최소 기록:
-- fault code/mask
-- 최초 발생 timestamp와 최근 발생 timestamp
-- state/mode
+- 고장 코드/마스크
+- 최초 발생 시각 정보(timestamp)와 최근 발생 시각 정보(timestamp)
+- 상태/모드
 - ADC/encoder sequence와 freshness
-- command/feedback snapshot
+- 명령/피드백 스냅샷
 - control loop execution time/deadline counter
-- reset cause와 software build ID
+- 리셋 원인와 소프트웨어 빌드 ID
 - 원인 해제 여부 및 acknowledge 이력
 
 고장 기록이 fault clear 과정에서 사라지지 않게 한다. 저장장치가 없거나 기록이 손상된 경우에도 안전한 기본 동작이 정의돼야 한다.
@@ -673,12 +675,12 @@ int32_t pi_step_q15(const pi_config_t *cfg,
 |---|---|---|
 | ADC | peripheral 드라이버 + DMA | 배열에서 가상 sample 제공 |
 | PWM | ePWM 드라이버 | duty command 기록 |
-| QEP | hardware counter snapshot | 가상 position/timestamp |
+| QEP | 하드웨어 카운터 스냅샷 | 가상 위치/시각 정보 |
 | clock | timer/cycle counter | deterministic 가짜 구현(fake) time |
 | 임계 구역(critical section) | target IRQ mask/atomic | host mutex/test lock |
 | NVM | flash 드라이버 | RAM byte array |
 | communication | CAN/UART 드라이버 | injected frame |
-| fault output | independent hardware interface | state transition assertion |
+| 고장 출력 | 독립 하드웨어 인터페이스 | 상태 전이 단언 |
 
 Control module은 MCU 레지스터 함수를 직접 호출하지 않고 정의된 input snapshot을 받아 output command를 반환하도록 설계한다.
 
@@ -689,7 +691,7 @@ Control module은 MCU 레지스터 함수를 직접 호출하지 않고 정의�
 - NaN/∞/near-zero denominator (float 사용 시)
 - Clarke/Park inverse round-trip와 Chapter 08 convention
 - angle wrap, pole pair, direction, offset
-- sensor stale timestamp, sequence rollback, timer wrap
+- sensor stale 시각 정보(timestamp), sequence rollback, timer wrap
 - ADC invalid channel/overrun
 - DMA 버퍼 소유권 state violation
 - PI saturation/anti-windup
@@ -713,7 +715,6 @@ Control module은 MCU 레지스터 함수를 직접 호출하지 않고 정의�
 허용오차는 단위·수치 표현·측정 요구사항에 따라 정한다.
 
 ## 12. 정적 분석(static analysis), 빌드 건전성과 컴파일러 경계
-
 
 ### 12.0 C 표준·구현 정의 동작·ABI 계약
 
@@ -768,7 +769,7 @@ AEL-002의 실제 compiler/SDK/build system은 TBD다. 현재 저장소 CI의 GC
 ## 13. 코드 검토 체크리스트
 
 ### API와 데이터
-- [ ] 함수의 단위·범위·부호·timestamp·validity가 명시됐는가?
+- [ ] 함수의 단위·범위·부호·시각 정보(timestamp)·validity가 명시됐는가?
 - [ ] signed/unsigned 혼합과 암시적 변환이 검토됐는가?
 - [ ] 모든 overflow, divide-by-zero, shift, index, length가 검토됐는가?
 - [ ] pointer lifetime, alignment, aliasing, struct padding이 안전한가?
@@ -782,7 +783,7 @@ AEL-002의 실제 compiler/SDK/build system은 TBD다. 현재 저장소 CI의 GC
 
 ### Control과 safety
 - [ ] Chapter 08 normalization/phase order/current sign과 일치하는가?
-- [ ] Chapter 09 angle direction/offset/timestamp/validity와 일치하는가?
+- [ ] Chapter 09 angle direction/offset/시각 정보(timestamp)/validity와 일치하는가?
 - [ ] Chapter 10 ADC aperture/DMA ownership/PWM update deadline과 일치하는가?
 - [ ] stale/invalid sensor와 parameter를 사용하지 않는가?
 - [ ] 고장 래치 set 우선, clear/재활성화(re-arm) 분리가 유지되는가?
@@ -815,9 +816,9 @@ ADC code가 1 LSB = 2 mA인 가상 설정이면 I=12×2mA=24mA. 이 gain은 교�
 
 Q15의 1 LSB는 \(2^{-15}=0.0000305176\). round-to-nearest의 이상적인 양자화 오차는 최대 약 0.5 LSB = 0.0000152588이다(포화 경계·계산 오차 제외).
 
-### 예제 D — FOC timestamp의 정수 표현
+### 예제 D — FOC 시각 정보(timestamp)의 정수 표현
 
-Timer tick이 100 MHz라면 tick=10 ns다. sensor와 ADC aperture의 차이가 1200 tick이면 12 μs다. float에 절대 timestamp를 저장하기보다 uint32_t tick을 보존하고 modular subtraction으로 차이를 구한 뒤 12 μs로 변환한다. 32-bit counter wrap은 Chapter 10의 wrap 처리 규약을 따른다.
+Timer tick이 100 MHz라면 tick=10 ns다. sensor와 ADC aperture의 차이가 1200 tick이면 12 μs다. float에 절대 시각 정보(timestamp)를 저장하기보다 uint32_t tick을 보존하고 modular subtraction으로 차이를 구한 뒤 12 μs로 변환한다. 32-bit counter wrap은 Chapter 10의 wrap 처리 규약을 따른다.
 
 ## 15. 연습문제와 전체 풀이
 
@@ -873,30 +874,30 @@ F280039C가 이전 프로젝트 맥락에서 후보로 언급되었더라도, �
 
 ### 17.1 수치 범위 분석
 
-| Signal/operation | Unit | Min | Max | Input width | Intermediate width | Rounding/saturation | Evidence |
+| 신호/연산 | 단위 | 최소 | 최대 | 입력 폭 | 중간 계산 폭 | 반올림/포화 | 근거 |
 |---|---|---:|---:|---|---|---|---|
-| ADC raw | code | TBD | TBD | TBD | TBD | N/A | ADC spec |
-| phase current | A | TBD | TBD | TBD | TBD | TBD | sensor chain |
-| Clarke alpha/beta | A | TBD | TBD | TBD | TBD | TBD | derivation |
-| Park d/q | A | TBD | TBD | TBD | TBD | TBD | derivation |
-| PI integrator | V or normalized | TBD | TBD | TBD | TBD | TBD | controller design |
-| PWM duty | ratio | TBD | TBD | TBD | TBD | clamp/fault | PWM spec |
-| angle | rad/turn | TBD | TBD | TBD | TBD | wrap | sensor contract |
+| ADC 원시값 | code | TBD | TBD | TBD | TBD | 해당 없음 | ADC 사양 |
+| 상전류 | A | TBD | TBD | TBD | TBD | TBD | 센서 신호 경로 |
+| Clarke 알파/베타 | A | TBD | TBD | TBD | TBD | TBD | 유도식 |
+| Park d/q | A | TBD | TBD | TBD | TBD | TBD | 유도식 |
+| PI 적분기 | V 또는 정규화 값 | TBD | TBD | TBD | TBD | TBD | 제어기 설계 |
+| PWM 듀티 | 비율 | TBD | TBD | TBD | TBD | 제한/고장 | PWM 사양 |
+| 각도 | rad/turn | TBD | TBD | TBD | TBD | wrap | 센서 계약 |
 
 ### 17.2 모듈 인터페이스
 
-| Field | Definition |
+| 항목 | 정의 |
 |---|---|
-| Module/API | name/version |
-| Inputs | type, unit, range, timestamp, validity |
-| Outputs | type, unit, range, validity |
-| Context | boot/task/ISR |
-| Ownership | 생산자(producer)/소비자(consumer), lifetime |
-| Concurrency | atomic/임계 구역(critical section)/none |
-| Worst-case time | requirement and measurement |
-| Fault behavior | return code/state transition |
+| 모듈/API | 이름·버전 |
+| 입력 | 타입·단위·범위·시각 정보·유효성 |
+| 출력 | 타입·단위·범위·유효성 |
+| 실행 문맥 | 부팅·태스크·ISR |
+| 소유권 | 생산자/소비자, 객체 수명 |
+| 동시성 | 원자 연산/임계 구역/없음 |
+| 최악 실행 시간 | 요구 예산 및 측정 결과 |
+| 고장 시 동작 | 반환 코드·상태 전이 |
 | Test seam | 가짜 구현(fake)/시험 고정 데이터(fixture) |
-| Evidence | test ID, compiler, SHA |
+| 증거 | 시험 ID·컴파일러·SHA |
 
 ### 17.3 파라미터 검증
 
@@ -920,7 +921,7 @@ F280039C가 이전 프로젝트 맥락에서 후보로 언급되었더라도, �
 | FW-01 | host FOC test without MCU headers | build/test succeeds |
 | FW-02 | ADC sample invalid | FOC output invalid, policy fault |
 | FW-03 | DMA buffer still owned by DMA | CPU does not consume |
-| FW-04 | stale rotor timestamp | no unqualified Park angle |
+| FW-04 | stale rotor 시각 정보(timestamp) | no unqualified Park angle |
 | FW-05 | fixed-point overflow boundary | deterministic reject/saturate |
 | FW-06 | concurrent fault set and clear | set wins |
 | FW-07 | illegal state transition | rejected and logged |
@@ -961,7 +962,7 @@ Record commit SHA, toolchain version, command line, warnings, static-analysis ru
 - [ ] CRC/version/length/range/cross-field 검증과 power-fail-safe update를 설명한다.
 - [ ] hardware-independent 단위 시험(unit test) seam을 만든다.
 - [ ] static analysis, 빌드 명세(manifest), code review evidence를 기록한다.
-- [ ] Chapter 08–10의 sign/normalization/timestamp/aperture/DMA/ISR contract를 유지한다.
+- [ ] Chapter 08–10의 sign/normalization/시각 정보(timestamp)/aperture/DMA/ISR contract를 유지한다.
 - [ ] 실제 AEL-002 MCU/SDK/compiler/build/memory/numeric settings를 근거 없이 확정하지 않는다.
 
 **현재 판정:** Chapter 11은 portable C와 펌웨어 설계 원칙, 테스트 가능한 인터페이스 및 검증 계획을 정의한다. 실제 타깃 빌드, static-analysis 실행, FOC 구현, SIL/HIL, board inspection, measurement 또는 motor test를 수행했다고 주장하지 않는다.
