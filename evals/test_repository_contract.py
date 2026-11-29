@@ -582,7 +582,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
         pinmap = list(csv.DictReader((ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv").read_text(encoding="utf-8").splitlines()))
         self.assertEqual(len(pinmap), 100)
-        symbol_pin_lines = [line.strip() for line in symbol.splitlines() if line.strip().startswith("(pin passive line")]
+        symbol_pin_lines = symbol.split("(pin passive line")[1:]
         self.assertEqual(len(symbol_pin_lines), 100)
         for row in pinmap:
             pin_line = next((line for line in symbol_pin_lines if f'(number "{row["pin"]}"' in line), None)
