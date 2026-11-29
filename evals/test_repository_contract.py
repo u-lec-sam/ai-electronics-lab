@@ -40,14 +40,32 @@ class RepositoryContractTests(unittest.TestCase):
         operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
             encoding="utf-8"
         ).lower()
-        for required in (
-            "run next task", "active next task", "acceptance criteria",
-            "refresh github", "not a background daemon",
-            "do not access my local device",
-        ):
-            with self.subTest(text=required):
-                self.assertIn(required, operator)
+        bilingual_requirements = (
+            ("run next task", "다음 작업 실행"),
+            ("active next task", "활성 다음 작업"),
+            ("acceptance criteria", "완료 기준"),
+            ("refresh github", "최신 github"),
+            ("not a background daemon", "백그라운드 데몬이 아닙니다"),
+            ("do not access my local device", "로컬 장치"),
+        )
+        for english, korean in bilingual_requirements:
+            with self.subTest(english=english, korean=korean):
+                self.assertTrue(
+                    english in operator or korean in operator,
+                    f"missing both language forms: {english} / {korean}",
+                )
+        self.assertIn("접근하지 않습니다", operator)
+        self.assertIn("docs/language_policy.md", operator)
         self.assertEqual(operator.count("### ael-001:"), 1)
+
+    def test_korean_first_language_policy_is_canonical(self):
+        policy_path = ROOT / "docs/LANGUAGE_POLICY.md"
+        self.assertTrue(policy_path.is_file())
+        policy = policy_path.read_text(encoding="utf-8")
+        self.assertIn("기본 언어:** 한국어", policy)
+        self.assertIn("영어 원문을 유지", policy)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("한국어가 기본 언어", readme)
 
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
