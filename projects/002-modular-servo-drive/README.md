@@ -90,7 +90,7 @@
 강의 중심 작업에서 제품 설계 중심으로 우선순위를 전환했다. 이번 변경에서 실제로 추가한 산출물은 다음 예비 설계 문서다.
 
 - [시스템·AC 입력 전력단 아키텍처](design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md): 3상 380 VAC / 단상 220 VAC 입력 경로, 토폴로지 비교, DC 링크 후보, 프리차지·회생·방전, 인버터·게이트 드라이버·센싱 블록.
-- [저전압 제어 보드 예비 설계](design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md): F280039C PZ 후보, 전원·리셋·디커플링, PWM/ADC/엔코더/CAN FD/JTAG 인터페이스와 KiCad 캡처 전 핀 감사 요구.
+- [저전압 제어 보드 예비 설계](design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md): F280039C PZ 후보, 전원·리셋·디커플링, PWM/ADC/엔코더/CAN FD/JTAG 인터페이스와 예비 pin assignment. [100-pin package map CSV](design/TMS320F280039C_PZ_100PIN_PINMAP.csv).
 - [ADR-002-001 입력 모듈 경계](design/ADR-002-001-INPUT-MODULE-BOUNDARY.md): 입력별 전력 모듈 + 공통 DC 링크/인버터/제어 플랫폼을 우선 제안하되 승인 전 상태로 유지.
 
 **현재 설계 증거 상태:** 시스템 토폴로지와 제어 보드 회로 입력을 문서화했다. 네이티브 KiCad schematic/PCB 파일은 아직 생성하지 않았고, ERC/DRC도 실행하지 않았다. F280039C PZ 전체 핀 번호-심볼 감사, 정확한 풋프린트 랜드패턴, encoder/transceiver 및 전력 인터페이스 전기 사양이 남아 있다. 따라서 이 문서들을 회로도/PCB 완료로 표현하지 않는다.
