@@ -154,7 +154,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("정의되지 않은 동작(undefined behavior, UB)", chapter)
         self.assertIn("DMA는 C11 thread가 아니므로", chapter)
         self.assertIn("실제 AEL-002 fixed-point Q format과 scaling", chapter)
-        self.assertIn("MCU order code·silicon revision", chapter)
+        self.assertIn("MCU 주문 코드·실리콘 리비전", chapter)
 
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
