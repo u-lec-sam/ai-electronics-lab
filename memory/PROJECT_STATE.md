@@ -474,3 +474,15 @@
 - 강의 00~19장과 프로젝트 문서 전체의 문장 단위 한국어화는 아직 완료되지 않았다. 이를 완료로 표현하지 않는다. 다음 작업은 각 장의 제목·첫 요약·본문·표·그림·문제·정답을 순차 감사하고 기술 검토와 함께 한국어 우선으로 교정하는 것이다.
 - 기준 HEAD: 26539ffe7b472b0e47745960a998a578df2a1c06. 이 기록 이후의 문서 변경은 해당 브랜치에서 CI를 다시 실행해야 한다.
 - PR #3은 open/draft/unmerged 상태다. NO STACK / NO POWER 유지.
+
+
+## 2026-11-29 — 한국어 통합 포털 및 문서 1차 전환
+
+- 사용자 요구에 따라 한국어를 저장소의 기본 언어로 재확인했다. 영어는 전문 용어 최초 병기와 표준·데이터시트·API·코드·스키마의 공식 식별자 보존에 사용한다.
+- 최상위 README를 단순 소개가 아닌 통합 포털로 확장했다. 저장소 지도, 00~19장 직접 링크, AEL-001/AEL-002, 펌웨어 계층, 문서·기억·평가·CI·안전·운영 링크를 제공한다.
+- Chapter 19 전체를 한국어로 개정했다. 62바이트 페이로드, 리틀엔디안 필드, CRC-32C, dual-slot 커밋/복구, valid_mask, 출처 등급과 테스트 계약을 보존했다.
+- AEL-001 및 AEL-002 프로젝트 README, docs/ARCHITECTURE.md, ENGINEERING_RULES.md, RECURSIVE_IMPROVEMENT.md, RESEARCH_NOTES.md, memory/README.md, evals/README.md를 한국어 우선으로 개정했다.
+- docs/LANGUAGE_AUDIT.md에 00~19장 및 공통/프로젝트 문서의 현재 상태와 잔여 작업을 기록했다. Chapter 00~18, source register/checklist, 운영 문서의 일부 및 보조 문서는 아직 전체 검수가 끝나지 않았다. 완료로 과장하지 않는다.
+- 한국어 포털·문서 계약 테스트를 보강했다. 기존 C 저장소/코덱 테스트는 유지한다.
+- 다음 우선 작업: Chapter 10~18의 영문 밀도가 높은 본문을 기술 검토와 함께 한국어화하고, AEL-002 BOOSTXL/SENS007 보조 문서 및 Chapter 00~09를 순차 검토한다. 상세 큐는 docs/ONE_BUTTON_OPERATOR_LOOP.md 참조.
+- NO STACK / NO POWER 유지. PR #3은 open/draft/unmerged 상태이며 병합하지 않는다.
