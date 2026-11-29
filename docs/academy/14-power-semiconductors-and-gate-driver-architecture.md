@@ -2,7 +2,7 @@
 
 > **핵심 질문:** MCU의 작은 논리 신호로 어떻게 큰 모터 전류를 안전하게 스위칭할까? 전력 스위치, 게이트 드라이버, 전원, PCB 기생성분, 보호회로를 하나의 동적 시스템으로 이해한다.
 
-이 장은 silicon MOSFET, enhancement-mode GaN HEMT, IGBT의 일반 특성과 게이트 구동을 비교한다. SiC MOSFET은 비교가 필요한 곳에서만 언급한다. 특정 AEL-002 전력소자나 드라이버를 선정하지 않는다. 실제 DC bus, phase current, gate voltage, gate resistance, deadtime, protection threshold, thermal design은 모두 TBD다.
+이 장에서는 실리콘 MOSFET(silicon MOSFET), enhancement-mode GaN HEMT, IGBT의 일반적인 소자 특성과 게이트 구동 방식을 비교한다. SiC MOSFET은 비교가 필요한 범위에서만 다룬다. 특정 AEL-002 전력소자나 드라이버를 선정하지 않는다. 실제 DC 버스 전압, 상전류, 게이트 전압, 게이트 저항, 데드타임, 보호 임계값과 열 설계는 모두 TBD다.
 
 ## 1. 학습 목표와 안전 경계
 
@@ -22,82 +22,82 @@
 
 ## 2. 세 가지 전력 스위치의 차이
 
-전력 스위치는 모터 전류를 흐르게 하거나 막는 전자식 밸브다. Gate driver는 이 밸브의 gate에 필요한 전하를 빠르게 넣고 빼는 구동기다. gate pin의 논리 전압만 맞추면 끝나는 것이 아니라 전하, 전류, 전압 한계, 기생 인덕턴스, 절연, 고장 동작까지 고려해야 한다.
+전력 스위치는 모터 전류의 흐름을 제어하는 전자식 밸브다. 게이트 드라이버(gate driver)는 스위치의 게이트(gate)에 필요한 전하를 빠르게 공급하고 회수한다. 따라서 게이트 핀의 논리 전압뿐 아니라 전하량, 구동 전류, 전압 한계, 기생 인덕턴스, 절연 구조와 고장 시 동작까지 함께 고려해야 한다.
 
 | 특성 | Silicon MOSFET | e-mode GaN HEMT | IGBT |
 |---|---|---|---|
-| 제어 단자 | insulated gate | insulated gate | insulated gate |
+| 제어 단자 | 절연 게이트(insulated gate) | 절연 게이트(insulated gate) | 절연 게이트(insulated gate) |
 | 정상 도통 모델 | \(I^2R_{DS(on)}\) | \(I^2R_{DS(on)}\) | 대략 \(V_{CE(sat)}I\) |
-| 역방향 전류 | body diode/channel | reverse channel conduction; conventional Si body diode와 다름 | 보통 antiparallel diode와 함께 사용 |
-| 스위칭 특성 | gate charge와 diode recovery 영향 | 매우 빠른 edge 가능, low gate margin | tail current 영향으로 MOSFET보다 turn-off가 느릴 수 있음 |
-| 구동 주의 | Qg, Miller, VGS limit, body diode | 좁은 gate voltage window, low threshold, low-inductance loop | VGE, DESAT, short-circuit withstand, soft turn-off |
+| 역방향 전류 | 바디 다이오드(body diode)/채널 | 역방향 채널 도통(reverse channel conduction); 일반적인 Si 바디 다이오드와 구조가 다름 | 보통 역병렬 다이오드(antiparallel diode)와 함께 사용 |
+| 스위칭 특성 | 게이트 전하와 다이오드 역회복 영향 | 매우 빠른 스위칭 에지가 가능하지만 게이트 전압 여유가 작을 수 있음 | 턴오프 꼬리 전류(tail current) 때문에 MOSFET보다 턴오프가 느릴 수 있음 |
+| 구동 시 주의 | Qg, Miller, VGS 한계, 바디 다이오드 | 좁은 게이트 전압 범위, 낮은 문턱전압, 낮은 인덕턴스의 루프 | VGE, DESAT, 단락 내량, 완만한 턴오프 |
 | 일반 적용 경향 | 저·중전압부터 고전압까지 폭넓음 | 고주파·고효율, layout/drive 민감 | 높은 전압·전류 영역에서 활용 |
 
-표는 기술적 경향이며 모든 소자에 대한 보편적인 정격 비교가 아니다. 실제 선택은 exact part의 datasheet, safe operating area, switching energy, thermal impedance, avalanche/repetitive rating, short-circuit data를 확인해야 한다.
+표는 기술적 경향을 요약한 것이며 모든 소자에 적용되는 정격 비교표가 아니다. 실제 부품을 선택할 때는 정확한 부품 번호의 데이터시트에서 안전 동작 영역(SOA), 스위칭 에너지, 과도 열 임피던스, 애벌랜치/반복 정격과 단락 관련 데이터를 확인해야 한다.
 
 ### 2.1 Silicon MOSFET
 
-MOSFET의 on-state conduction은 대략 \(R_{DS(on)}\)으로 모델링한다.
+MOSFET의 온 상태 도통은 대략 \(R_{DS(on)}\)으로 모델링한다.
 
 \[
 P_{cond}\approx I_{D,rms}^{2}R_{DS(on)}(T_J,V_{GS})
 \]
 
-RDS(on)은 junction temperature와 gate voltage에 따라 달라진다. datasheet의 25°C typical 값만 사용해 worst-case 손실을 계산하면 안 된다. body diode reverse recovery와 output capacitance charge/discharge도 switching loss에 영향을 준다.
+RDS(on)은 접합 온도(junction temperature)와 게이트 전압에 따라 달라진다. 데이터시트의 25°C 대표값(typical)만으로 최악 조건의 손실을 계산해서는 안 된다. 바디 다이오드의 역회복(reverse recovery)과 출력 커패시턴스의 충·방전도 스위칭 손실에 영향을 준다.
 
 ### 2.2 Enhancement-mode GaN HEMT
 
-e-mode GaN은 매우 낮은 gate charge와 빠른 switching이 가능하지만 gate voltage 허용 범위가 silicon MOSFET과 다를 수 있다. 일부 device는 권장 on voltage가 약 5 V 수준이고 absolute gate limit이 훨씬 좁다. 이 숫자를 다른 GaN part에 복사하지 않는다.
+Enhancement-mode GaN은 게이트 전하가 작고 빠른 스위칭이 가능하지만, 허용 게이트 전압 범위는 실리콘 MOSFET과 다를 수 있다. 일부 소자는 권장 턴온 전압이 약 5 V 수준이고 절대최대 게이트 전압 범위가 훨씬 좁다. 이 예시 수치를 다른 GaN 부품에 그대로 적용해서는 안 된다.
 
-GaN의 threshold가 낮으면 common-source inductance, ground bounce, Miller current가 만드는 작은 gate disturbance도 false turn-on을 유발할 수 있다. datasheet가 정한 exact gate voltage, clamp, negative bias 허용 여부를 따른다.
+GaN의 문턱전압(threshold)이 낮으면 공통 소스 인덕턴스(common-source inductance), 접지 바운스(ground bounce), Miller 전류가 만드는 작은 게이트 교란만으로도 오동작 턴온(false turn-on)이 발생할 수 있다. 정확한 게이트 전압, 클램프 방식과 음전압 바이어스 허용 여부는 해당 부품 데이터시트를 따라야 한다.
 
-GaN은 silicon MOSFET의 conventional body diode와 동일한 구조가 아니다. reverse conduction voltage가 커질 수 있고, deadtime 동안 reverse conduction이 길면 손실이 증가할 수 있다. 반대로 reverse-recovery charge가 매우 낮은 device도 있지만 COSS charge와 reverse conduction loss가 사라지는 것은 아니다.
+GaN은 실리콘 MOSFET의 일반적인 바디 다이오드와 동일한 구조가 아니다. 역방향 채널 도통 전압이 커질 수 있으므로 데드타임 동안 역방향 도통이 길어지면 손실이 증가할 수 있다. 역회복 전하가 매우 작은 소자도 있지만, 그렇다고 출력 커패시턴스(COSS)의 충·방전 전하와 역방향 도통 손실까지 사라지는 것은 아니다.
 
 ### 2.3 IGBT
 
-IGBT는 gate로 제어하지만 bipolar conduction 특성이 있어 on-state drop을 \(V_{CE(sat)}\)로 표현하는 경우가 많다.
+IGBT는 게이트로 제어하지만 양극성 소수 캐리어 도통 특성을 가지므로 온 상태 전압 강하를 \(V_{CE(sat)}\)로 표현하는 경우가 많다.
 
 \[
 P_{cond}\approx V_{CE(sat)} I_{C,avg}
 \]
 
-정확한 계산은 current waveform과 switching state별 duty를 사용한다. IGBT turn-off tail current, short-circuit withstand time, DESAT blanking, gate turn-off strategy가 중요하다. IGBT용 gate voltage/UVLO/negative bias를 MOSFET이나 GaN에 그대로 적용하지 않는다.
+정확한 손실 계산에는 전류 파형과 스위칭 상태별 듀티를 사용한다. IGBT에서는 턴오프 꼬리 전류, 단락 내량 시간, DESAT 블랭킹 시간과 게이트 턴오프 전략이 중요하다. IGBT용 게이트 전압·UVLO·음전압 바이어스를 MOSFET이나 GaN에 그대로 적용해서는 안 된다.
 
-### 2.4 기술 선택 전에 비교할 데이터
+### 2.4 전력 소자 선택 전에 비교할 데이터
 
-- \(V_{DS}/V_{CE}\) rating과 transient overshoot margin
-- continuous/pulsed current의 case/PCB/temperature 조건
-- RDS(on) 또는 VCE(sat) 대 temperature/current
-- Qg, Qgd, Qgs, Ciss/Coss/Crss와 측정 조건
-- Eon/Eoff, reverse recovery, Qrr, Qoss/Eoss
-- SOA, short-circuit withstand, avalanche 조건
-- thermal resistance/impedance, transient Zth, package/layout
-- gate absolute maximum, recommended on/off bias, leakage
-- driver source/sink capability, propagation delay, CMTI, UVLO
-- lifecycle, qualification, package, supply chain
+- \(V_{DS}/V_{CE}\) 정격과 과도 오버슈트 여유
+- 연속/펄스 전류 정격의 케이스·PCB·온도 조건
+- 온도·전류에 따른 RDS(on) 또는 VCE(sat)
+- Qg, Qgd, Qgs, Ciss/Coss/Crss 및 측정 조건
+- Eon/Eoff, 역회복, Qrr, Qoss/Eoss
+- SOA, 단락 내량, 애벌랜치 조건
+- 열 저항/임피던스, 과도 열 임피던스 Zth, 패키지/레이아웃
+- 게이트 절대최대 정격, 권장 턴온/턴오프 바이어스, 누설
+- 드라이버 소스/싱크 능력, 전파 지연, CMTI, UVLO
+- 제품 수명 주기, 품질 인증, 패키지와 공급망
 
-## 3. Gate charge와 Miller plateau
+## 3. 게이트 전하(gate charge)와 Miller plateau
 
 ### 3.1 Gate는 전하를 요구한다
 
-MOSFET/IGBT gate는 단순한 logic input이 아니라 capacitance와 비선형 charge 특성을 가진다. datasheet는 보통 gate charge curve를 특정 drain/collector voltage, drain/collector current, gate voltage 조건에서 제시한다.
+MOSFET/IGBT의 게이트는 단순한 논리 입력이 아니라 커패시턴스와 비선형 전하 특성을 가진다. 데이터시트의 게이트 전하 곡선(gate charge curve)은 보통 특정 드레인/컬렉터 전압, 드레인/컬렉터 전류와 게이트 전압 조건에서 측정된다.
 
-- \(Q_{GS}\): gate-source charge 구간
-- \(Q_{GD}\): gate-drain Miller charge 구간
-- \(Q_G\): 전체 gate charge
-- \(C_{ISS}, C_{OSS}, C_{RSS}\): 소신호 capacitance 표기. 전압에 따라 달라지며 Qg와 동일한 값이 아니다.
+- \(Q_{GS}\): 게이트-소스 전하 구간
+- \(Q_{GD}\): 게이트-드레인 Miller 전하 구간
+- \(Q_G\): 전체 게이트 전하
+- \(C_{ISS}, C_{OSS}, C_{RSS}\): 소신호 커패시턴스 표기다. 전압에 따라 달라지며 Qg와 같은 값이 아니다.
 
-Miller plateau 동안 gate voltage가 비교적 일정한 동안 drain-source/collector-emitter voltage가 변한다. 이 구간의 driver current가 switching transition time과 loss에 큰 영향을 준다.
+Miller plateau 구간에서는 게이트 전압이 비교적 일정하게 유지되는 동안 드레인-소스/컬렉터-이미터 전압이 변한다. 이 구간에 공급되는 드라이버 전류가 스위칭 전이 시간과 손실에 큰 영향을 준다.
 
-### 3.2 1차 gate current 근사
+### 3.2 게이트 전류의 1차 근사
 
-전체 charge를 transition time에 이동시키는 평균 current의 첫 근사:
+전체 게이트 전하를 전이 시간 동안 이동시키는 평균 전류의 1차 근사는 다음과 같다.
 
 \[
 I_{G,avg}\approx \frac{Q_G}{t_{transition}}
 \]
 
-Miller 구간의 단순 근사:
+Miller 구간의 전류는 다음과 같이 단순 근사할 수 있다.
 
 \[
 I_{G,M}\approx
@@ -109,57 +109,57 @@ I_{G,M}\approx
 t_M\approx\frac{Q_{GD}}{I_{G,M}}
 \]
 
-여기서 driver output resistance는 source/sink 방향과 출력전류·전압·온도에 따라 다르다. 실제 gate waveform은 비선형 Cgd, gate loop inductance, common-source inductance, driver current limit, Miller plateau, parasitic ringing에 의해 달라진다.
+여기서 드라이버 출력 저항은 소스/싱크 방향, 출력 전류·전압·온도에 따라 달라진다. 실제 게이트 파형은 비선형 Cgd, 게이트 루프 인덕턴스, 공통 소스 인덕턴스, 드라이버 전류 제한, Miller plateau와 기생 링잉의 영향을 받는다.
 
-### 3.3 Gate resistor trade-off
+### 3.3 게이트 저항(gate resistor)의 절충 관계
 
-- Rg를 낮추면 gate current가 증가하고 switching이 빨라질 수 있다. switching loss가 줄 수 있지만 dv/dt·di/dt, overshoot, ringing, EMI, false turn-on, diode recovery stress가 커질 수 있다.
-- Rg를 높이면 edge가 느려져 ringing/EMI가 줄 수 있지만 switching transition time과 switching loss가 증가한다.
-- turn-on과 turn-off resistor를 분리하면 서로 다른 최적점을 조정할 수 있다. diode 또는 split-output driver 구조가 필요할 수 있다.
-- external resistor는 가능한 한 gate pin 가까이에 배치하고 Kelvin source/emitter return을 검토한다.
+- Rg를 낮추면 게이트 전류가 증가해 스위칭이 빨라질 수 있다. 스위칭 손실은 줄 수 있지만 dv/dt·di/dt, 오버슈트, 링잉, EMI, 오동작 턴온과 다이오드 역회복 스트레스가 커질 수 있다.
+- Rg를 높이면 스위칭 에지가 느려져 링잉/EMI가 줄 수 있지만 스위칭 전이 시간과 스위칭 손실이 증가한다.
+- 턴온과 턴오프 저항을 분리하면 각 방향의 구동 속도를 독립적으로 조정할 수 있다. 이를 위해 다이오드 또는 분리 출력형 드라이버 구조가 필요할 수 있다.
+- 외부 게이트 저항은 가능한 한 게이트 핀 가까이에 배치하고 Kelvin source/emitter 귀환 경로를 검토한다.
 
-Rg는 계산 한 번으로 확정하지 않는다. exact device, driver, PCB, bus voltage, load current, temperature, switching frequency, EMI 목표에서 측정·검증한다.
+Rg는 계산만으로 확정하지 않는다. 정확한 소자·드라이버·PCB, 버스 전압, 부하 전류, 온도, 스위칭 주파수와 EMI 목표를 반영해 검증해야 한다.
 
-## 4. Gate loop, power loop, Miller false turn-on
+## 4. 게이트 루프·전력 루프와 Miller 오동작 턴온
 
 ### 4.1 서로 연결된 두 loop
 
-**Gate loop:** driver supply bypass → driver output → gate resistor → gate → Kelvin source/emitter return → driver ground.
+**게이트 루프(gate loop):** 드라이버 전원 바이패스 → 드라이버 출력 → 게이트 저항 → 게이트 → Kelvin source/emitter 귀환 → 드라이버 접지.
 
-**Power loop:** DC-link capacitor → high-side/low-side switch → load/commutation path → DC-link capacitor.
+**전력 루프(power loop):** DC 링크 커패시터 → 상측/하측 스위치 → 부하/전류 천이 경로 → DC 링크 커패시터.
 
-두 loop는 gate capacitance와 shared source/emitter inductance를 통해 결합한다. gate return을 power current가 흐르는 길과 공유하면 common-source inductance가 gate reference를 흔든다.
+두 루프는 게이트 커패시턴스와 공유 소스/이미터 인덕턴스를 통해 결합한다. 게이트 귀환 경로를 전력 전류 경로와 공유하면 공통 소스 인덕턴스가 게이트 기준 전위를 흔든다.
 
-### 4.2 Miller current와 source inductance
+### 4.2 Miller 전류와 소스 인덕턴스
 
-Drain voltage가 빠르게 변하면 gate-drain capacitance를 통해 변위 전류가 흐른다.
+드레인 전압이 빠르게 변하면 게이트-드레인 커패시턴스를 통해 변위 전류가 흐른다.
 
 \[
 I_{Miller}\approx C_{GD}\frac{dV_{DS}}{dt}
 \]
 
-Off-state gate impedance에 이 전류가 흐르면 gate voltage가 올라가 false turn-on을 일으킬 수 있다.
+오프 상태 게이트 임피던스에 이 전류가 흐르면 게이트 전압이 상승해 오동작 턴온을 일으킬 수 있다.
 
-Shared source inductance는
+공유 소스 인덕턴스는
 
 \[
 V_L=L_S\frac{di}{dt}
 \]
 
-전압을 만들어 gate-source 기준을 흔든다. 실제 polarity는 current direction과 layout reference에 따라 달라진다.
+전압을 만들어 게이트-소스 기준을 흔든다. 실제 극성은 전류 방향과 레이아웃 기준에 따라 달라진다.
 
-대응책:
-- power source와 Kelvin source/emitter를 분리해 사용
-- gate loop를 짧고 작게 구성
-- driver를 switch 가까이 배치
-- turn-off sink impedance와 Rg,off 검토
-- 필요하면 active Miller clamp 또는 negative off-bias 검토
-- driver CMTI, input filtering, UVLO, output clamp 확인
-- switch-node dv/dt를 gate waveform과 함께 측정
+대응 방법:
+- 전력 소스 경로와 Kelvin source/emitter 경로를 분리
+- 게이트 루프의 길이와 면적 최소화
+- 드라이버를 전력 스위치 가까이에 배치
+- 턴오프 싱크 임피던스와 Rg,off 검토
+- 필요하면 능동 Miller clamp 또는 음의 오프 바이어스 검토
+- 드라이버 CMTI, 입력 필터, UVLO, 출력 클램프 확인
+- 스위치 노드 dv/dt와 게이트 파형을 함께 측정
 
-Negative gate bias는 모든 device에 안전한 해결책이 아니다. gate absolute maximum과 driver supply range를 모두 확인한다.
+음의 게이트 바이어스가 모든 소자에 안전한 해결책은 아니다. 게이트 절대최대 정격과 드라이버 전원 범위를 모두 확인해야 한다.
 
-### 4.3 가상 Miller current 계산
+### 4.3 가상 Miller 전류 계산
 
 가정: \(C_{GD}=40\ pF\), \(dV_{DS}/dt=20\ V/ns\).
 
@@ -167,26 +167,26 @@ Negative gate bias는 모든 device에 안전한 해결책이 아니다. gate ab
 I_M=40\times10^{-12}\times20\times10^9=0.8\ A
 \]
 
-순간적으로 0.8 A 수준의 displacement current가 흐를 수 있다는 단순 계산이다. 실제 current는 voltage-dependent capacitance, layout, driver clamp, gate impedance에 좌우된다. 이 수치는 특정 AEL 소자나 실제 측정값이 아니다.
+이 단순 계산에서는 순간적으로 약 0.8 A의 변위 전류가 흐를 수 있다. 실제 전류는 전압 의존 커패시턴스, 레이아웃, 드라이버 클램프와 게이트 임피던스에 좌우된다. 이 수치는 특정 AEL 소자의 값도 실제 측정값도 아니다.
 
-가상으로 off-path impedance가 1.5 Ω라고 단순화하면 \(V=IR=1.2 V\)가 된다. gate threshold가 낮은 device에서는 큰 disturbance일 수 있으므로 clamp와 layout을 검토해야 한다. 이 단순 모델은 transient waveform 예측을 대체하지 않는다.
+오프 경로 임피던스를 가상으로 1.5 Ω라 단순화하면 \(V=IR=1.2 V\)가 된다. 문턱전압이 낮은 소자에서는 큰 교란일 수 있으므로 클램프와 레이아웃을 검토해야 한다. 이 단순 모델은 과도 파형 예측을 대신하지 않는다.
 
-## 5. Deadtime과 shoot-through
+## 5. 데드타임(deadtime)과 직류단 단락(shoot-through)
 
 ### 5.1 왜 deadtime이 필요한가
 
-Half-bridge의 high-side와 low-side switch가 동시에 도통하면 DC bus를 직접 short하는 shoot-through가 발생할 수 있다. PWM logic의 두 edge가 서로 겹치지 않아도 실제 device turn-off가 늦거나 propagation delay가 다르면 cross-conduction이 생길 수 있다.
+하프 브리지의 상측(high-side)과 하측(low-side) 스위치가 동시에 도통하면 DC 버스가 직접 단락되는 shoot-through가 발생할 수 있다. PWM 논리 신호의 두 에지가 겹치지 않더라도 실제 소자의 턴오프가 늦거나 전파 지연이 서로 다르면 교차 도통(cross-conduction)이 발생할 수 있다.
 
-반대로 deadtime을 너무 길게 하면 load current가 body diode 또는 reverse-conduction path로 흐르는 시간이 길어진다. diode drop/reverse conduction loss, current distortion, torque ripple이 커질 수 있다.
+반대로 데드타임이 지나치게 길면 부하 전류가 바디 다이오드 또는 역방향 도통 경로로 흐르는 시간이 늘어난다. 다이오드 전압 강하와 역방향 도통 손실, 전류 왜곡 및 토크 리플이 커질 수 있다.
 
-### 5.2 Worst-case deadtime budget
+### 5.2 최악 조건 데드타임 예산
 
 정의:
-- \(t_{off,path,max}\): outgoing device의 input command부터 실제 current conduction이 충분히 종료될 때까지 worst-case time
-- \(t_{on,path,min}\): incoming device의 input command부터 conduction이 시작될 때까지 minimum time
-- \(t_{skew}\): driver channel/device propagation mismatch
-- \(t_{jitter}\): timer/logic timing uncertainty
-- \(t_{margin}\): 추가 설계 margin
+- \(t_{off,path,max}\): 턴오프 대상 소자의 입력 명령부터 실제 전류 도통이 충분히 끝날 때까지의 최악 시간
+- \(t_{on,path,min}\): 턴온 대상 소자의 입력 명령부터 도통이 시작될 때까지의 최소 시간
+- \(t_{skew}\): 드라이버 채널/소자 간 전파 지연 불일치
+- \(t_{jitter}\): 타이머/논리 회로의 타이밍 불확실성
+- \(t_{margin}\): 추가 설계 여유
 
 \[
 t_{dead,min}\ge
@@ -194,17 +194,17 @@ t_{off,path,max}-t_{on,path,min}
 +t_{skew}+t_{jitter}+t_{margin}
 \]
 
-이 식은 개념적 worst-case budget이다. datasheet의 propagation delay와 rise/fall time 정의를 읽어 같은 기준점으로 환산해야 한다. device current extinction은 gate voltage threshold 하나만으로 정확히 정의되지 않을 수 있다. 실제 waveform과 load current를 고려한다.
+이 식은 개념적인 최악 조건 시간 예산이다. 데이터시트의 전파 지연과 상승/하강 시간 정의를 확인하고 동일한 기준점으로 환산해야 한다. 소자의 전류가 완전히 끊기는 시점은 게이트 전압 문턱값 하나만으로 정확히 정의되지 않을 수 있으므로 실제 파형과 부하 전류를 함께 고려한다.
 
-Fixed deadtime은 단순하지만 모든 조건에서 충분하면서도 효율적인 값 찾기가 어렵다. Adaptive deadtime은 VGS sensing/handshake를 이용할 수 있으나 센싱 노이즈, blanking, fault behavior와 device-specific timing 검증이 필요하다.
+고정 데드타임은 구현이 단순하지만 모든 조건에서 충분한 안전 여유와 높은 효율을 동시에 확보하기 어렵다. 적응형 데드타임(adaptive deadtime)은 VGS 감지/핸드셰이크를 이용할 수 있지만, 감지 노이즈·블랭킹·고장 동작과 소자별 타이밍을 검증해야 한다.
 
-### 5.3 가상 deadtime 계산
+### 5.3 가상 데드타임 계산
 
 가정:
-- outgoing off path worst case 120 ns
-- incoming on path minimum 65 ns
-- channel skew/jitter 합 25 ns
-- 추가 margin 20 ns
+- 턴오프 대상 경로의 최악 시간: 120 ns
+- 턴온 대상 경로의 최소 시간: 65 ns
+- 채널 지연 불일치와 지터의 합: 25 ns
+- 추가 설계 여유: 20 ns
 
 \[
 t_{dead,min}=120-65+25+20=100\ ns
@@ -212,29 +212,29 @@ t_{dead,min}=120-65+25+20=100\ ns
 
 100 ns는 이 가상 조건에서의 계산 결과다. 실제 AEL-002 deadtime 설정값이 아니다. 실제 값은 exact switch/driver, temperature, current, voltage, gate resistance, PWM timing, propagation tolerance로 결정한다.
 
-## 6. Gate driver topology와 bias supply
+## 6. 게이트 드라이버 토폴로지와 바이어스 전원
 
-### 6.1 Low-side, half-bridge level-shift, isolated driver
+### 6.1 로우사이드·하프 브리지 레벨 시프트·절연형 드라이버
 
 | 구조 | 장점 | 주의점 |
 |---|---|---|
-| Ground-referenced low-side | 단순, low-side MOSFET 구동에 적합 | high-side floating reference에는 직접 사용 불가 |
-| Half-bridge level-shift | high-side/low-side 통합, bootstrap 사용 가능 | duty/on-time refresh 제한, high-side transient/negative VS rating |
-| Isolated single/dual channel | galvanic isolation과 독립 floating supply 가능 | isolation rating/lifetime, CMTI, creepage/clearance, isolated supply |
-| Transformer/pulse drive | isolation 및 high dv/dt 환경에서 활용 가능 | pulse width/duty, reset, magnetics, startup |
+| 접지 기준 로우사이드 | 구조가 단순하고 로우사이드 MOSFET 구동에 적합 | 하이사이드 부유 기준에는 직접 사용할 수 없음 |
+| 하프 브리지 레벨 시프트 | 하이사이드/로우사이드 통합, 부트스트랩 사용 가능 | 듀티/온타임 갱신 제한, 하이사이드 과도/음의 VS 정격 확인 필요 |
+| 단일/이중 채널 절연형 | 갈바닉 절연과 독립 부유 전원 제공 가능 | 절연 정격/수명, CMTI, 연면/공간 거리, 절연 전원 검토 필요 |
+| 변압기/펄스 구동 | 절연 및 높은 dv/dt 환경에서 활용 가능 | 펄스 폭/듀티, 리셋, 자기 부품, 기동 조건 검토 필요 |
 
-Isolation voltage 숫자 하나만으로 working voltage나 안전 절연을 판정하지 않는다. reinforced/basic insulation, creepage, clearance, pollution degree, altitude, material group, transient, lifetime, certification과 PCB 구현을 확인한다.
+절연 전압 숫자 하나만으로 동작 전압이나 안전 절연 적합성을 판정하지 않는다. 강화/기본 절연, 연면 거리, 공간 거리, 오염 등급, 고도, 재료 그룹, 과도 전압, 수명, 인증 및 PCB 구현을 함께 확인해야 한다.
 
-### 6.2 Bootstrap supply
+### 6.2 부트스트랩(bootstrap) 전원
 
-전형적인 bootstrap은 diode와 capacitor로 high-side driver의 floating supply를 만든다. Low-side switch가 on되고 switch node가 낮아질 때 capacitor를 충전한다. High-side가 켜져 switch node가 올라가면 capacitor가 high-side gate driver를 공급한다.
+전형적인 부트스트랩 회로는 다이오드와 커패시터로 하이사이드 드라이버의 부유 전원을 만든다. 로우사이드 스위치가 켜져 스위치 노드 전압이 낮아질 때 커패시터를 충전하고, 하이사이드가 켜져 스위치 노드가 상승하면 커패시터가 하이사이드 게이트 드라이버에 전원을 공급한다.
 
-장점: 간단하고 비용이 낮을 수 있다. 제한:
-- capacitor charge를 refresh할 low-side conduction interval 필요
-- 100% duty 또는 긴 high-side on-time에 제한
-- driver quiescent current, gate charge, level-shift charge, leakage로 전압 droop
-- startup/low-frequency/burst condition에서 UVLO 가능
-- bootstrap diode/resistor의 voltage/current/recovery 조건
+장점은 구조가 간단하고 비용이 낮을 수 있다는 점이다. 주요 제한은 다음과 같다.
+- 커패시터 충전을 갱신할 로우사이드 도통 구간 필요
+- 100% 듀티 또는 긴 하이사이드 온타임에 제약
+- 드라이버 정지 전류, 게이트 전하, 레벨 시프트 전하와 누설로 인한 전압 강하
+- 기동/저주파/버스트 조건에서 UVLO가 발생할 가능성
+- 부트스트랩 다이오드/저항의 전압·전류·역회복 조건
 
 최소 charge budget:
 
@@ -246,7 +246,7 @@ Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}
 C_{BOOT}\ge\frac{Q_{total}}{\Delta V_{BS,allow}}
 \]
 
-실제 설계는 capacitor tolerance/DC bias derating/temperature/aging, ESR, peak recharge current, diode drop, resistor drop, driver UVLO, maximum duty/on-time을 포함한다.
+실제 설계에서는 커패시터 허용오차, DC 바이어스에 따른 용량 감소, 온도·노화, ESR, 최대 재충전 전류, 다이오드·저항 전압 강하, 드라이버 UVLO 및 최대 듀티/온타임을 포함해야 한다.
 
 ### 6.3 가상 bootstrap 계산
 
@@ -268,62 +268,62 @@ C_{BOOT,min}=280nC/1V=280nF
 
 교육용으로 tolerance/derating margin 2배를 가정하면 560 nF 이상의 nominal candidate를 검토할 수 있다. 이는 최종 부품 선택이 아니다. 실제 capacitor의 DC bias derating, ESR, peak current, recharge time, driver vendor equation을 적용해야 한다.
 
-### 6.4 Isolated bias supply
+### 6.4 절연 바이어스 전원
 
-Isolated supply는 high-side 또는 각 switch gate에 독립 bias를 제공할 수 있어 100% duty나 긴 on-time 제약을 완화할 수 있다. 대신 isolation barrier, creepage/clearance, transformer coupling capacitance, CMTI, bias UVLO, startup sequencing, isolated supply fault를 검증한다.
+절연 전원은 하이사이드 또는 각 스위치 게이트에 독립 바이어스를 공급해 100% 듀티나 긴 온타임의 제약을 완화할 수 있다. 대신 절연 장벽, 연면/공간 거리, 변압기 결합 커패시턴스, CMTI, 바이어스 UVLO, 기동 순서와 절연 전원 고장을 검증해야 한다.
 
 ## 7. UVLO, Miller clamp, OCP, DESAT와 soft turn-off
 
-### 7.1 UVLO — Undervoltage Lockout
+### 7.1 저전압 차단(UVLO, Undervoltage Lockout)
 
-Driver supply가 충분하지 않으면 switch를 완전히 켜지 못해 conduction loss와 열이 급증할 수 있다. UVLO는 supply가 threshold 아래일 때 output을 inhibit한다. rising/falling threshold hysteresis, output state, fault pin, recovery behavior를 datasheet에서 확인한다.
+드라이버 전원이 부족하면 스위치를 충분히 켜지 못해 도통 손실과 발열이 급증할 수 있다. UVLO는 전원 전압이 임계값 아래일 때 출력을 차단한다. 상승/하강 임계값의 히스테리시스, 출력 상태, 고장 핀과 복구 동작을 데이터시트에서 확인해야 한다.
 
-MCU reset, driver supply ramp, isolated bias startup 중 gate output은 기본적으로 off가 되도록 설계한다. 입력이 floating/unknown인 상태에서 active-high enable이 우연히 켜지지 않도록 hardware pull state와 input logic를 검토한다.
+MCU 리셋, 드라이버 전원 상승 및 절연 바이어스 기동 중에는 게이트 출력이 기본적으로 꺼진 상태가 되도록 설계한다. 입력이 부동(floating)이거나 미정인 상태에서 active-high 활성화가 우발적으로 발생하지 않도록 하드웨어 풀업/풀다운 상태와 입력 논리를 검토한다.
 
-### 7.2 Active Miller clamp
+### 7.2 능동 Miller 클램프(active Miller clamp)
 
-Gate voltage가 off threshold 아래로 내려간 뒤 low-impedance clamp path를 연결해 Miller current를 sink한다. clamp의 효과는 switch gate와 clamp 사이의 parasitic R/L에 크게 좌우된다. driver 내부 clamp가 멀리 있으면 external clamp보다 덜 효과적일 수 있다.
+게이트 전압이 오프 임계값 아래로 내려간 뒤 낮은 임피던스의 클램프 경로를 연결해 Miller 전류를 흡수한다. 효과는 스위치 게이트와 클램프 사이의 기생 저항·인덕턴스에 크게 좌우된다. 드라이버 내부 클램프가 게이트에서 멀리 떨어져 있으면 외부 클램프보다 효과가 작을 수 있다.
 
-Miller clamp는 layout, turn-off sink, negative bias, device threshold, dv/dt와 함께 평가한다. 모든 design에 필수라고 단정하지 않는다.
+Miller 클램프는 레이아웃, 턴오프 싱크, 음의 바이어스, 소자 문턱전압과 dv/dt를 함께 고려해 평가한다. 모든 설계에 필수라고 단정하지 않는다.
 
-### 7.3 Overcurrent protection
+### 7.3 과전류 보호(overcurrent protection)
 
-가능한 방법:
-- shunt resistor + current-sense amplifier + comparator
-- integrated current sense/MOSFET RDS(on) sensing (device/controller-specific)
-- desaturation (주로 IGBT/SiC driver application)
-- power module internal sensor/diagnostic
+대표적인 구현 방법은 다음과 같다.
+- 션트 저항 + 전류 감지 증폭기 + 비교기
+- 집적 전류 감지 또는 MOSFET RDS(on) 감지(소자/제어기별 구현 확인 필요)
+- 디새추레이션 감지(DESAT, 주로 IGBT/SiC 드라이버 응용)
+- 전력 모듈 내부 센서/진단 기능
 
-Threshold 설정에는 sensor gain/offset, comparator offset, blanking/filter delay, propagation, temperature drift, current rise rate, short-circuit energy, nuisance-trip immunity를 포함한다. Software ADC protection은 hardware fast path를 대체하지 않는다.
+보호 임계값을 정할 때는 센서 이득/오프셋, 비교기 오프셋, 블랭킹/필터 지연, 전파 지연, 온도 드리프트, 전류 상승률, 단락 에너지와 오동작 트립 내성을 포함한다. 소프트웨어 ADC 보호는 하드웨어 고속 보호 경로를 대체하지 않는다.
 
-### 7.4 DESAT
+### 7.4 디새추레이션 감지(DESAT)
 
-DESAT은 switch on-state의 VCE/VDS가 예상보다 높아지는 상태를 감지하는 보호 방식이다. IGBT short-circuit/overcurrent에서 널리 사용되고 일부 SiC driver에도 제공된다. threshold, blanking, filter, high-voltage diode, DESAT capacitor, propagation delay, soft turn-off를 함께 설계한다.
+DESAT은 스위치가 온 상태일 때 VCE/VDS가 예상보다 높아지는 현상을 감지하는 보호 방식이다. IGBT의 단락/과전류 보호에 널리 쓰이며 일부 SiC 드라이버에도 제공된다. 임계값, 블랭킹, 필터, 고전압 다이오드, DESAT 커패시터, 전파 지연과 완만한 턴오프를 함께 설계해야 한다.
 
-DESAT은 모든 low-voltage MOSFET/GaN stage에 자동으로 적용되는 기능이 아니다. low-voltage MOSFET drive는 shunt/comparator OCP가 더 적절할 수 있다. exact driver datasheet와 device short-circuit behavior를 확인한다.
+DESAT은 모든 저전압 MOSFET/GaN 전력단에 자동으로 적용되는 기능이 아니다. 저전압 MOSFET 구동에는 션트/비교기 기반 OCP가 더 적절할 수 있다. 정확한 드라이버 데이터시트와 소자의 단락 동작 특성을 확인해야 한다.
 
-### 7.5 Soft turn-off / two-level turn-off
+### 7.5 완만한 턴오프(soft turn-off)와 2단 턴오프(two-level turn-off)
 
-Fault가 발생했을 때 gate를 매우 빠르게 끄면 높은 di/dt와 stray inductance로 overvoltage가 커질 수 있다.
+고장이 발생했을 때 게이트를 지나치게 빠르게 끄면 큰 di/dt와 누설 인덕턴스로 인해 과전압이 커질 수 있다.
 
 \[
 V_L=L_{stray}\frac{di}{dt}
 \]
 
-Soft turn-off는 gate discharge를 제어해 overvoltage를 줄이지만, switch가 fault current를 흘리는 시간이 늘어나 short-circuit energy가 커질 수 있다. Turn-off speed와 voltage overshoot 사이의 trade-off를 worst-case 조건에서 확인한다. fault energy가 device SOA/short-circuit limit을 초과하지 않는다는 분석이 필요하다.
+완만한 턴오프는 게이트 방전 속도를 제어해 과전압을 줄이지만, 스위치가 고장 전류를 흘리는 시간이 늘어 단락 에너지가 커질 수 있다. 최악 조건에서 턴오프 속도와 전압 오버슈트의 절충 관계를 확인하고, 고장 에너지가 소자의 SOA/단락 한계를 넘지 않는다는 분석이 필요하다.
 
-### 7.6 Gate-driver fault의 안전 권한
+### 7.6 게이트 드라이버 고장의 안전 권한
 
-- Gate driver fault output은 hardware safety manager/MCU trip input으로 연결할 수 있지만 실제 topology와 polarity는 schematic/part datasheet 확인 전 TBD다.
-- Fault 발생 시 PWM input 차단과 gate output inhibit의 독립 경로를 검토한다.
-- Fault status와 first-event capture를 기록하고, repeated event와 queue overflow를 처리한다.
-- Reset/clear는 cause-absent 확인과 supervised re-arm 절차에 묶는다.
-- 통신은 fault를 조회할 수 있어도 driver latch나 system safety latch를 임의 해제할 수 없다.
-- Gate driver의 내부 fault latch와 system-level FAULT_LATCH는 서로 다른 상태다.
+- 게이트 드라이버 고장 출력은 하드웨어 안전 관리자 또는 MCU 트립 입력에 연결할 수 있다. 다만 실제 토폴로지와 극성은 회로도와 부품 데이터시트를 확인하기 전까지 TBD다.
+- 고장 발생 시 PWM 입력 차단과 게이트 출력 억제의 독립 경로를 검토한다.
+- 고장 상태와 최초 이벤트 정보를 기록하고 반복 이벤트 및 큐 오버플로를 처리한다.
+- 리셋/해제는 고장 원인 소멸 확인과 감독된 재활성화 절차에 연결한다.
+- 통신 인터페이스는 고장을 조회할 수 있지만 드라이버 래치나 시스템 안전 래치를 임의로 해제할 수 없다.
+- 게이트 드라이버 내부 고장 래치와 시스템 수준 FAULT_LATCH는 서로 다른 상태다.
 
 ## 8. 손실과 열의 첫 계산
 
-### 8.1 Conduction loss
+### 8.1 도통 손실(conduction loss)
 
 Silicon MOSFET 단순 모델:
 
@@ -339,25 +339,25 @@ P_{cond}\approx V_{CE(sat)}I_{C,avg}
 
 정확한 inverter 손실은 각 switch의 conduction interval, current waveform, modulation, diode/reverse current, temperature를 반영한다.
 
-### 8.2 Switching loss
+### 8.2 스위칭 손실(switching loss)
 
-Datasheet/test bench의 switching energy를 사용할 수 있는 경우:
+데이터시트 또는 시험 장비에서 얻은 스위칭 에너지를 사용할 수 있는 경우:
 
 \[
 P_{sw}=(E_{on}+E_{off})f_{sw}
 \]
 
-Eon/Eoff는 Vbus, current, gate resistance, gate voltage, temperature, commutation diode, test layout에 따라 달라진다. 다른 조건의 Eon/Eoff를 직접 대입하지 않는다.
+Eon/Eoff는 버스 전압, 전류, 게이트 저항·전압, 온도, 전류 천이 다이오드와 시험 레이아웃에 따라 달라진다. 서로 다른 시험 조건의 Eon/Eoff 값을 그대로 대입해서는 안 된다.
 
-### 8.3 Gate-drive power
+### 8.3 게이트 구동 전력(gate-drive power)
 
-한 switch의 1차 gate-drive power:
+스위치 한 개의 게이트 구동 전력은 다음과 같이 1차 근사할 수 있다.
 
 \[
 P_{gate}\approx Q_G V_{drive} f_{sw}
 \]
 
-여러 switch가 있으면 channel별 Qg·Vdrive·fsw를 합산한다. driver quiescent power, isolated supply efficiency, gate resistor/driver output loss를 추가한다. Gate-drive power가 작아 보여도 peak source/sink current와 loop inductance는 switching quality를 결정한다.
+여러 스위치를 사용하는 경우 채널별 Qg·Vdrive·fsw를 합산한다. 드라이버 정지 전력, 절연 전원 효율, 게이트 저항과 드라이버 출력단의 손실도 더해야 한다. 게이트 구동 전력이 작아 보여도 피크 소스/싱크 전류와 루프 인덕턴스가 스위칭 품질을 좌우한다.
 
 ### 8.4 가상 손실 계산
 
@@ -378,9 +378,9 @@ P_{sw}=(0.20+0.15)mJ\times20,000=7.0 W
 P_{device,approx}=7.768 W
 \]
 
-이 예제는 conduction interval과 switching event를 단순화한 가상 계산이다. 실제 3상 인버터에서 모든 switch가 같은 RMS current를 갖거나 매 주기 같은 Eon/Eoff를 갖는다고 가정하면 안 된다.
+이 예제는 도통 구간과 스위칭 이벤트를 단순화한 가상 계산이다. 실제 3상 인버터의 모든 스위치가 같은 RMS 전류를 갖거나 매 주기 동일한 Eon/Eoff를 갖는다고 가정해서는 안 된다.
 
-Gate drive example:
+게이트 구동 전력 예제:
 - \(Q_G=60 nC\)
 - \(V_{drive}=10 V\)
 - \(f_{sw}=20 kHz\)
@@ -389,9 +389,9 @@ Gate drive example:
 P_{gate}=60nC\times10V\times20kHz=12mW
 \]
 
-이상적인 한 channel의 charge energy 근사다. 6개 channel이면 72 mW이며 driver quiescent/isolated supply loss는 별도다.
+이 값은 채널 하나의 이상적인 게이트 충전 에너지 근사다. 6개 채널이면 72 mW이며 드라이버 정지 전력과 절연 전원 손실은 별도로 더해야 한다.
 
-## 9. Fault energy와 보호시간
+## 9. 고장 에너지(fault energy)와 보호 시간
 
 인덕터에 저장된 에너지:
 
@@ -405,19 +405,19 @@ E_L=\frac12 LI^2
 E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 \]
 
-이 에너지는 fault interruption 시 switch, diode, clamp, snubber, bus capacitor 또는 load path로 이동한다. 에너지의 크기만으로 어느 부품이 흡수할지 판단할 수 없다. 회로의 실제 commutation path와 parasitic inductance를 분석한다.
+고장 차단 시 이 에너지는 스위치, 다이오드, 클램프, 스너버, 버스 커패시터 또는 부하 경로로 이동한다. 에너지 크기만으로 어느 부품이 흡수할지 판단할 수 없으므로 실제 회로의 전류 천이 경로와 기생 인덕턴스를 분석해야 한다.
 
-Protection chain:
-1. fault physical quantity rises
-2. sensor/comparator/driver detects it
-3. filter/blanking completes
-4. logic/driver asserts fault
-5. gate output reaches safe off condition
-6. current commutates to defined path
-7. DC bus/other device voltage stays within limits
-8. fault state remains latched until supervised clear
+보호 동작의 연쇄 과정:
+1. 고장을 나타내는 물리량이 상승한다
+2. 센서/비교기/드라이버가 이를 감지한다
+3. 필터/블랭킹 시간이 끝난다
+4. 논리 회로/드라이버가 고장을 선언한다
+5. 게이트 출력이 안전한 오프 상태에 도달한다
+6. 전류가 정의된 경로로 천이한다
+7. DC 버스와 다른 소자의 전압이 한계 안에 머문다
+8. 감독된 해제가 이뤄질 때까지 고장 상태를 래치한다
 
-Detection latency와 device turn-off time만 계산하고 current decay, energy path, bus overvoltage를 생략하면 보호 검증이 불완전하다.
+감지 지연과 소자 턴오프 시간만 계산하고 전류 감쇠, 에너지 전달 경로와 버스 과전압을 생략하면 보호 검증은 불완전하다.
 
 ## 10. 연습문제와 전체 풀이
 
@@ -461,74 +461,74 @@ Detection latency와 device turn-off time만 계산하고 current decay, energy 
 17. switching loss, dv/dt/di/dt, VDS/VCE overshoot, gate ringing, EMI, false turn-on, reverse recovery, driver peak current, thermal stress.
 18. switching energy는 voltage/current, gate bias, Rg, temperature, diode/commutation path, layout에 종속되므로 operating point가 다르면 값이 달라진다.
 
-## 11. AEL-002 gate-drive requirement template
+## 11. AEL-002 게이트 구동 요구사항 서식
 
 | 항목 | 기록 내용 | 현재 상태 |
 |---|---|---|
-| Power device | exact manufacturer/order code/package/revision | TBD |
-| Technology | Si MOSFET / e-mode GaN / IGBT / other | TBD |
-| VDS/VCE and transients | bus, overshoot, repetitive peak | TBD |
-| Current/SOA | RMS/peak/pulse, duration, temperature | TBD |
-| Gate voltage | recommended on/off and absolute limits | TBD |
-| Qg/Qgd | test VDS/ID/VGS and temperature | TBD |
-| Driver | exact part, source/sink, output resistance | TBD |
-| Topology | low-side/level-shift/isolated | TBD |
-| Bias supply | positive/negative rails, UVLO, isolation | TBD |
-| Gate resistor | turn-on/off values and layout | TBD |
-| Deadtime | worst-case path delay/skew/jitter | TBD |
-| Protection | OCP/DESAT/UVLO/Miller clamp/soft-off | TBD |
-| Fault path | detection-to-gate-off and current decay | TBD |
-| Layout | gate/power loop, Kelvin, decoupling | TBD |
-| Thermal | Zth, Rth, cooling, junction margin | TBD |
-| Verification | DPT, waveform, temperature, fault injection | Not authorized |
+| 전력 소자 | 제조사/주문 코드/패키지/리비전 | TBD |
+| 소자 기술 | Si MOSFET / e-mode GaN / IGBT / 기타 | TBD |
+| VDS/VCE 및 과도 조건 | 버스, 오버슈트, 반복 피크 | TBD |
+| 전류/SOA | RMS/피크/펄스, 지속시간, 온도 | TBD |
+| 게이트 전압 | 권장 턴온/턴오프 및 절대최대 한계 | TBD |
+| Qg/Qgd | 시험 VDS/ID/VGS 및 온도 조건 | TBD |
+| 드라이버 | 정확한 부품, 소스/싱크, 출력 저항 | TBD |
+| 토폴로지 | 로우사이드/레벨 시프트/절연형 | TBD |
+| 바이어스 전원 | 양/음 전원 레일, UVLO, 절연 | TBD |
+| 게이트 저항 | 턴온/턴오프 값과 레이아웃 | TBD |
+| 데드타임 | 최악 조건 경로 지연/불일치/지터 | TBD |
+| 보호 | OCP/DESAT/UVLO/Miller 클램프/완만한 턴오프 | TBD |
+| 고장 경로 | 감지부터 게이트 오프 및 전류 감쇠까지 | TBD |
+| 레이아웃 | 게이트/전력 루프, Kelvin, 디커플링 | TBD |
+| 열 설계 | Zth, Rth, 냉각, 접합 온도 여유 | TBD |
+| 검증 | DPT, 파형, 온도, 고장 주입 | 승인되지 않음 |
 
-## 12. Verification matrix
+## 12. 검증 행렬(verification matrix)
 
-| ID | Test/analysis | Expected evidence |
+| ID | 시험/분석 | 필요한 증거 |
 |---|---|---|
-| GD-01 | gate voltage vs absolute/recommended limits | exact datasheet + measured VGS |
-| GD-02 | gate charge/driver current budget | Qg curve + source/sink calculation |
-| GD-03 | gate loop ringing | VGS waveform with probe/layout conditions |
-| GD-04 | switch-node dv/dt false turn-on | VGS(off), complementary device current |
-| GD-05 | common-source inductance | Kelvin layout review + measured source bounce |
-| GD-06 | deadtime worst case | propagation tolerance calculation + double-pulse |
-| GD-07 | reverse conduction/deadtime loss | device-specific loss model + waveform |
-| GD-08 | bootstrap droop/refresh | VBS waveform at max on-time/low refresh |
-| GD-09 | UVLO startup/brownout | driver output safe state and recovery |
-| GD-10 | OCP/DESAT blanking and delay | fault injection + current/voltage waveform |
-| GD-11 | soft turn-off overshoot/energy | VDS/VCE peak and fault energy |
-| GD-12 | gate driver FLT latch/reset | fault status, output inhibit, reset sequence |
-| GD-13 | hardware inhibit independent of MCU | schematic review + controlled target test |
-| GD-14 | thermal loss estimate | device loss model + measured temperature correlation |
-| GD-15 | fault record and re-arm | Chapter 11/13 state trace and negative remote-clear test |
+| GD-01 | 게이트 전압과 절대최대/권장 한계 비교 | 정확한 데이터시트 + 측정 VGS |
+| GD-02 | 게이트 전하/드라이버 전류 예산 | Qg 곡선 + 소스/싱크 계산 |
+| GD-03 | 게이트 루프 링잉 | 프로브/레이아웃 조건을 포함한 VGS 파형 |
+| GD-04 | 스위치 노드 dv/dt에 의한 오동작 턴온 | VGS(off), 상보 소자 전류 |
+| GD-05 | 공통 소스 인덕턴스 | Kelvin 레이아웃 검토 + 측정된 소스 바운스 |
+| GD-06 | 최악 조건 데드타임 | 전파 지연 허용오차 계산 + 이중 펄스 시험 |
+| GD-07 | 역방향 도통/데드타임 손실 | 소자별 손실 모델 + 파형 |
+| GD-08 | 부트스트랩 전압 강하/충전 갱신 | 최대 온타임/최저 갱신 조건의 VBS 파형 |
+| GD-09 | UVLO 기동/전원 저하 | 드라이버 출력 안전 상태와 복구 |
+| GD-10 | OCP/DESAT 블랭킹과 지연 | 고장 주입 + 전류/전압 파형 |
+| GD-11 | 완만한 턴오프 오버슈트/에너지 | VDS/VCE 피크와 고장 에너지 |
+| GD-12 | 게이트 드라이버 FLT 래치/리셋 | 고장 상태, 출력 억제, 리셋 순서 |
+| GD-13 | MCU와 독립된 하드웨어 차단 | 회로도 검토 + 통제된 타깃 시험 |
+| GD-14 | 열 손실 추정 | 소자 손실 모델 + 측정 온도 상관관계 |
+| GD-15 | 고장 기록과 재활성화 | Chapter 11/13 상태 추적 + 원격 해제 거부 시험 |
 
-Physical double-pulse testing and power-stage fault injection are high-energy engineering tests. They require an approved test plan, fixture, instrumentation, risk assessment, independent shutdown, current-limited source, guarding and qualified personnel. This chapter does not authorize or perform them.
+물리적 이중 펄스 시험(double-pulse test)과 전력단 고장 주입은 높은 에너지를 다루는 공학 시험이다. 승인된 시험 계획, 전용 치구, 계측기, 위험성 평가, 독립 차단 장치, 전류 제한 전원, 방호 설비와 자격을 갖춘 인력이 필요하다. 이 장은 해당 시험을 승인하거나 수행하지 않는다.
 
-## 13. Official/professional source cross-check
+## 13. 공식·전문 출처 교차검증
 
-### 13.1 Silicon MOSFET gate physics and drive
+### 13.1 실리콘 MOSFET 게이트 물리와 구동
 - Infineon, [*Gate drive for power MOSFETs in switching applications*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf), AN_2203_PL18_2204_004502, V1.0, 2022-04-20. Sections 2–6 cover gate limits, gate charge, drive current and high-side/isolated drivers. Scope explicitly focuses on silicon MOSFETs; it does not cover IGBT/WBG devices.
 - Infineon, [Gate Driver Requirements for MOSFETs, IGBTs, SiC MOSFETs and GaN HEMTs](https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan) — device-dependent gate voltage, UVLO, source/sink current, CMTI and protection selection overview.
 - onsemi, [AND9987/D](https://www.onsemi.com/pub/collateral/and9987-d.pdf) — Miller capacitance induced turn-on and active Miller clamp example for IGBT. Example values are not universal.
 
-### 13.2 GaN drive and layout
+### 13.2 GaN 구동과 레이아웃
 - TI, [SLUAAM3, *GaN Driver Schematic and Layout Recommendations*](https://www.ti.com/document-viewer/lit/html/SLUAAM3), August 2022 — GaN half-bridge gate driver schematic, bypassing, bootstrap and low-parasitic layout.
 - TI, [SLLA456, *Optimizing Gate Driver Layout for LiDAR Applications*](https://www.ti.com/lit/an/slla456/slla456.pdf), February 2020 — gate/power loop coupling and parasitic inductance; use as layout physics reference, not motor-drive design recipe.
 - EPC, [AN003, *Accurately Measuring High Speed GaN Transistors*](https://epc-co.com/epc/Portals/0/epc/documents/product-training/Using_GaN_r4.pdf) and [*Driving eGaN Transistors for Maximum Performance*](https://epc-co.com/epc/Portals/0/epc/documents/articles/EPC_Driving_eGaN_Transistors_fro_Maximum_Performance.pdf) — GaN-specific gate-drive, measurement and reverse conduction considerations. Device-family specifics must not be generalized.
 - Infineon, [*Optimizing PCB layout for CoolGaN power transistors*](https://www.infineon.com/row/public/documents/24/42/infineon-coolgan-high-voltage-power-transistors-for-pcb-layout-optimization-applicationnotes-en.pdf) — low gate threshold, Miller current and parasitic-induced false turn-on. Manufacturer technology-specific guidance.
 
-### 13.3 Miller clamp, DESAT, OCP and driver fault
+### 13.3 Miller 클램프·DESAT·OCP와 드라이버 고장
 - TI, [SLYA091, *Does My Design Need a Miller Clamp?*](https://www.ti.com/document-viewer/lit/html/SLYA091), December 2024 — clamp selection and parasitic path considerations.
 - ST, [STGAP4S datasheet DS13833 Rev. 6](https://www.st.com/resource/en/datasheet/stgap4s.pdf), December 2024 — one isolated driver example with programmable DESAT/OCP, UVLO/OVLO, soft turn-off, Miller clamp and diagnostic outputs. This part is a reference example, not AEL-002 selection.
 - onsemi, AND9987/D — IGBT parasitic turn-on/Miller clamp.
 - Infineon gate-driver feature and parameter guides — DESAT, soft-off, active shutdown, UVLO, CMTI and propagation-delay selection.
 
-### 13.4 Bootstrap supply
+### 13.4 부트스트랩 전원
 - Infineon, [AN-1123, *Bootstrap Network Analysis*](https://www.infineon.com/dgdl/Infineon-Bootstrap_Network_Analysis-ApplicationNotes-v01_00-EN.pdf?fileId=5546d462533600a40153559692661096), Rev. 1.01, 2024-11-20 — bootstrap charge, refresh limitations, integrated bootstrap behavior.
 - ST, [AN5789 Rev. 1](https://www.st.com/resource/en/application_note/an5789-considerations-on-bootstrap-circuitry-for-gate-drivers-stmicroelectronics.pdf), March 2022 — bootstrap capacitor/diode selection.
 - Infineon, [*Using monolithic high-voltage gate drivers*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-using-monolithic-high-voltage-gate-drivers-applicationnotes-en.pdf) — bootstrap capacitor and high-side bias constraints.
 
-### 13.5 Drive safety standards
+### 13.5 드라이브 안전 표준
 - [IEC 61800-5-1:2022](https://webstore.iec.ch/en/publication/62103), corrected version including corrigenda through 2025-12 — adjustable-speed PDS electrical, thermal, fire, mechanical and energy hazard requirements. Scope catalogue checked; full normative text not reviewed clause-by-clause.
 - [IEC 61800-5-2:2016+AMD1:2026](https://webstore.iec.ch/en/publication/117563) — functional safety of safety-related power drive systems. Scope/catalogue only; no STO implementation, certification or compliance is claimed.
 
@@ -544,7 +544,7 @@ Physical double-pulse testing and power-stage fault injection are high-energy en
 
 AEL-002는 24–48 VDC 단축 servo-drive concept이며 power-stage exact BOM, motor, load, current, cooling, switching frequency and protection architecture are not frozen. BOOSTXL-3PHGANINV is a candidate evaluation platform in prior research, but no assumption is made that a specific switch/driver or gate-drive schematic is part of the AEL-002 product.
 
-Actual:
+현재 확정된 실측 사실:
 - MOSFET/GaN/IGBT order code: TBD
 - gate driver part and bias supply: TBD
 - VGS/VGE on/off values: TBD
