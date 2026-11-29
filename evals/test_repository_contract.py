@@ -327,21 +327,21 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, chapter)
         for invariant in (
-            r"f_{\\mathrm{PLL}}=f_{\\mathrm{ref}}\\frac{N}{M}",
-            r"f_{\\mathrm{tick}}=\\frac{f_{\\mathrm{timer}}}{P}",
-            r"T_{\\mathrm{period}}=(R+1)T_{\\mathrm{tick}}",
-            r"T_{\\mathrm{period}}\\approx2R T_{\\mathrm{tick}}",
-            r"\\Delta C=(C_{\\mathrm{new}}-C_{\\mathrm{old}})\\bmod 2^N",
-            r"\\theta_m=2\\pi\\frac{C}{N_c}",
-            r"\\theta_e=\\operatorname{wrap}_{2\\pi}(p\\theta_m+\\theta_0)",
-            r"n_{\\mathrm{rpm}}=60\\frac{\\Delta C}{N_c\\Delta t}",
-            r"n_{\\mathrm{rps}}=\\frac{K f_t}{N_c\\Delta T}",
-            r"t_{\\mathrm{acq}}\\ge(N+1)\\ln(2)\\tau",
-            r"f_{\\mathrm{PWM}}\\approx\\frac{f_{\\mathrm{TBCLK}}}{2R}",
-            r"\\hat\\theta_e(t_s)=",
-            r"L_{\\max}=",
-            r"U=\\sum_i\\frac{C_i}{T_i}",
-            r"R_i=C_i+B_i+\\sum_{j\\in hp(i)}",
+            r"f_{\mathrm{PLL}}=f_{\mathrm{ref}}\frac{N}{M}",
+            r"f_{\mathrm{tick}}=\frac{f_{\mathrm{timer}}}{P}",
+            r"T_{\mathrm{period}}=(R+1)T_{\mathrm{tick}}",
+            r"T_{\mathrm{period}}\approx2R T_{\mathrm{tick}}",
+            r"\Delta C=(C_{\mathrm{new}}-C_{\mathrm{old}})\bmod 2^N",
+            r"\theta_m=2\pi\frac{C}{N_c}",
+            r"\theta_e=\operatorname{wrap}_{2\pi}(p\theta_m+\theta_0)",
+            r"n_{\mathrm{rpm}}=60\frac{\Delta C}{N_c\Delta t}",
+            r"n_{\mathrm{rps}}=\frac{K f_t}{N_c\Delta T}",
+            r"t_{\mathrm{acq}}\ge(N+1)\ln(2)\tau",
+            r"f_{\mathrm{PWM}}\approx\frac{f_{\mathrm{TBCLK}}}{2R}",
+            r"\hat\theta_e(t_s)=",
+            r"L_{\max}=",
+            r"U=\sum_i\frac{C_i}{T_i}",
+            r"R_i=C_i+B_i+\sum_{j\in hp(i)}",
             "120 MHz",
             "6-channel DMA",
             "3개의 12-bit 4-MSPS ADC",
@@ -369,7 +369,7 @@ class RepositoryContractTests(unittest.TestCase):
         ):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, chapter)
-        self.assertIn("실제 AEL-002 설정이 아니다", chapter)
+        self.assertIn("AEL-002 설정값이 아니다", chapter)
         self.assertIn("빌드 가능한 펌웨어가 아니다", chapter)
         self.assertIn("실제 AEL-002의 MCU", chapter)
 
