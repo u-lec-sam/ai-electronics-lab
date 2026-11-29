@@ -636,3 +636,12 @@
 - Chapter 15 상태는 **부분(1차 기술 교정)**이다. 독립 기술 검토, 정확한 AEL-002 target interface/ADC/PWM timing 검증, 잔여 용어·도식 검토가 남아 있다.
 - 다음 활성 작업: Chapter 10 MCU real-time timing/scheduling 한국어 우선 심층 교정 → BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md → SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md.
 - CI/README validation on the final Chapter 15 HEAD is recorded only after exact final SHA runs complete; earlier SHA #608/#609 success does not transfer to subsequent commits.
+
+
+### Chapter 15 validation checkpoint (2026-11-29)
+
+- Chapter 15 content revision SHA 51bb949f62a9ebf8aa6b9228db0ae1a478b83c33 passed exact-SHA Push CI #644 (run 46239491128) and PR CI #645 (run 46239494593).
+- Scaffold job: **40 Python contract tests passed**; C scaffold syntax, AEL-002 schema/provenance validation, parameter-store host tests, and canonical payload codec host tests passed.
+- KiCad job succeeded with KiCad CLI installation and ERC/DRC steps skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
+- README portal on SHA 51bb949f62a9ebf8aa6b9228db0ae1a478b83c33: 67 Markdown links, 47 unique internal targets, 0 missing.
+- The source-register CI checkpoint was subsequently committed as afab5f9c0a4bbd5eb6478bce2cc9d8005c408d76; therefore CI must be rechecked on the new final HEAD before reporting final validation.
