@@ -154,3 +154,19 @@
 - [x] Empty template contains no invented motor data; valid_mask=0 and every field UNPOPULATED.
 - [ ] Signature/authentication, signer key lifecycle, authorization and anti-rollback policy need a separate threat model.
 - [ ] Exact MCU Flash adapter, target build, ECC/erase/program geometry and physical testing remain deferred. NO STACK / NO POWER.
+
+## N. 임베디드 C·메모리·동시성 (Chapter 11 해당 시)
+- [ ] 승인된 C standard/dialect, compiler version, ABI, startup, linker script 및 build flags를 정확한 타깃 기준으로 고정했다.
+- [ ] integer promotions/usual arithmetic conversions, signedness, implementation-defined/unspecified/undefined behavior를 구분했다.
+- [ ] 모든 덧셈·곱셈·누산·shift·나눗셈·index에 입력과 중간 결과의 범위를 증명했다.
+- [ ] fixed-point의 총 비트 폭, fractional bits, scale, rounding tie, saturation 위치와 단위를 명시했다.
+- [ ] float의 IEEE-754 가정, NaN/Inf/subnormal, fast-math, FPU context 비용을 타깃과 분리해 검토했다.
+- [ ] object lifetime, storage duration, alignment, effective type, strict aliasing, endian 및 struct padding을 검토했다.
+- [ ] const/volatile/atomic의 보장을 구분하고 volatile을 lock/atomic/cache maintenance 대용으로 쓰지 않았다.
+- [ ] atomic width/alignment, lock-free 여부, runtime helper, ISR preemption/deadlock과 generated code를 확인했다.
+- [ ] C CPU memory model과 DMA bus/cache coherency를 구분하고 ownership·completion·barrier/cache API를 정의했다.
+- [ ] ISR/task/DMA producer-consumer 수, buffer ownership, sequence/timestamp, overrun 및 deadline behavior를 명시했다.
+- [ ] stack/heap/sections/startup/linker placement, nested ISR, FPU context와 WCET의 근거를 기록했다.
+- [ ] host fake/fixture와 production adapter의 경계를 분리하고 host test 결과를 target/HIL 증거로 과장하지 않았다.
+- [ ] 실제 MCU·compiler·ABI·SDK·memory map·atomic 구현이 미확정이면 TBD로 유지했다.
+
