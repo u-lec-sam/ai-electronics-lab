@@ -24,7 +24,7 @@
 
 ## 활성 다음 작업
 
-### Chapter 16 — 지연 모델 잔여 감사 및 독립 기술 검토 준비
+### Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사
 
 **범위:** Chapter 16의 d/q plant·decoupling 부호·parallel PI·Forward/Backward Euler/Tustin·SVPWM vector limit·anti-windup을 Chapter 08/10/15 및 BOOSTXL/SENS007 문서와 대조한다. ZOH와 PWM update delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse voltage compensation, phase peak/RMS·slew·thermal current-reference limits, 3-inline/2-shunt/single-DC-link current observability, ADC aperture/sample validity/DMA ownership, SENS007 comparator/OCP/enable/Trip Zone/re-arm 경로를 검토한다.
 
@@ -150,3 +150,6 @@
 
 
 **계약 검사 진단(2026-11-29):** 중간 SHA 0b38c22daf89db355654c2f6f3d373aa16a48989에서 새 회귀 검사의 ZOH 문구가 LaTeX inline delimiter를 포함한 실제 본문과 정확히 일치하지 않아 CI가 실패했다. 본문 기술 계약이나 기존 테스트를 약화하지 않고 assertion을 실제 문구에 맞춰 수정했으며, 최종 Push/PR CI를 다시 확인한다.
+
+
+**검증 완료 기록(2026-11-29):** 콘텐츠 SHA a24661773673c24aa10d3f0eb10ded02dce0497b에서 Push CI #726 / PR CI #727이 모두 성공했다. 8개 README의 로컬 Markdown 링크 96개 중 깨진 링크는 0개다. Chapter 16 계약 회귀, C scaffold, 파라미터 스키마/출처, parameter-store 및 payload-codec Host 테스트가 통과했다. KiCad ERC/DRC는 native design file 부재로 실행되지 않았다. PR #3 Open/Draft/Unmerged, NO STACK / NO POWER 유지. 다음 활성 작업은 Chapter 16 독립 기술 검토와 잔여 표·그림·실습 문장의 한국어 우선 감사다.

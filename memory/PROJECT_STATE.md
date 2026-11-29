@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Last fully validated work SHA at audit start:** `f1938977813b30a48afa8c0981710a7613337d5a` (Push CI #718 / PR CI #719 success)  
+**Latest fully validated content SHA:** `a24661773673c24aa10d3f0eb10ded02dce0497b` (Push CI #726 / PR CI #727 success)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -739,3 +739,15 @@
 
 - 중간 후보 SHA 0b38c22daf89db355654c2f6f3d373aa16a48989의 Push CI #722 / PR CI #723에서 repository structure/table 검사는 통과했으나 새 Chapter 16 계약 테스트가 문서의 LaTeX 괄호 표기와 assertion 문자열이 다른 이유로 실패했다. 기술 식이나 기존 테스트를 약화한 문제가 아니었다.
 - 회귀 검사의 문자열을 문서의 실제 한국어 문구에 맞춰 정정한다. 기존 Chapter 16 테스트 및 다른 모든 테스트는 보존한다. 최종 SHA의 CI 결과는 PR #3 검증 기록에 추가한다.
+
+
+## Chapter 16 지연 예산·회귀 계약 최종 검증 체크포인트 — 2026-11-29
+
+- 검증된 콘텐츠 SHA: a24661773673c24aa10d3f0eb10ded02dce0497b. Push CI #726 (run ID 46242820275) 및 PR CI #727 (run ID 46242824378) 모두 success.
+- Scaffold: 저장소 구조/표 검사, 전체 repository·recursive-improvement Python 계약, C scaffold syntax, AEL-002 parameter schema/provenance, parameter-store host tests, payload-codec host tests 모두 통과.
+- KiCad job은 성공했으나 native schematic/PCB 파일이 없어 CLI 설치/ERC/DRC 단계는 skipped다. 이를 전기적 설계 검증으로 해석하지 않는다.
+- README 8개 파일의 로컬 Markdown 링크 96개를 검사했고 깨진 로컬 링크는 0개였다.
+- Chapter 16 지연 예산은 ADC aperture 중심 이후 이벤트 지연과 aperture 이전 센서/AFE 전달함수·군지연을 분리한다. ZOH, shadow-load, DMA/CPU 중첩 구간의 중복 계상을 방지한다.
+- Chapter 16 한국어/교차 도메인 계약 테스트를 추가했고 기존 테스트는 삭제·약화하지 않았다. PR #3은 Open/Draft/Unmerged이며 병합하지 않았다.
+- 이 기록 이후의 문서 메타데이터 커밋 SHA와 그 SHA의 Push/PR CI는 PR #3 검증 댓글에서 최종 확인한다.
+- 물리 보드 검사·전원 인가·모터 시험·HIL·실제 ADC/PWM/Bode 측정은 수행하지 않았다. **NO STACK / NO POWER** 유지.
