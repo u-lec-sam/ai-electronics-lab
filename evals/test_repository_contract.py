@@ -296,7 +296,7 @@ class RepositoryContractTests(unittest.TestCase):
         ):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, chapter)
-        self.assertIn("해당 EVM의 문서값이며 AEL-002", chapter)
+        self.assertIn("이 값은 해당 EVM 회로의 문서값이며 AEL-002", chapter)
         self.assertIn("실제 trip time, CMTI, EMI", chapter)
         self.assertIn("모든 수치는 교육용 예시", chapter)
 
