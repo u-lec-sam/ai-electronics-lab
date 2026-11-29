@@ -533,6 +533,8 @@ class RepositoryContractTests(unittest.TestCase):
         architecture = (ROOT / "projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md").read_text(encoding="utf-8")
         controller = (ROOT / "projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md").read_text(encoding="utf-8")
         adr = (ROOT / "projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md").read_text(encoding="utf-8")
+        pinmap_path = ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+        pinmap = list(csv.DictReader(pinmap_path.open(encoding="utf-8")))
         for invariant in ("3상 380 VAC", "단상 220 VAC", "네이티브 KiCad", "BOOSTXL"):
             with self.subTest(root=invariant):
                 self.assertIn(invariant, root)
@@ -543,9 +545,17 @@ class RepositoryContractTests(unittest.TestCase):
         for invariant in ("P3", "P1", "650 VDC급", "프리차지", "회생", "TIDA-010025", "NO STACK / NO POWER"):
             with self.subTest(architecture=invariant):
                 self.assertIn(invariant, architecture)
-        for invariant in ("TMS320F280039C", "PZ 100-pin LQFP", "VREGENZ", "0.1 μF", "2.2 μF", "10 μF", "핀 번호", "KiCad"):
+        for invariant in ("TMS320F280039C", "PZ 100-pin LQFP", "VREGENZ", "0.1 μF", "2.2 μF", "10 μF", "핀 번호", "GPIO0 / GPIO1", "ADCINA0", "MCAN_TX", "KiCad"):
             with self.subTest(controller=invariant):
                 self.assertIn(invariant, controller)
+        self.assertEqual(len(pinmap), 100)
+        self.assertEqual([int(row["pin"]) for row in pinmap], list(range(1, 101)))
+        by_pin = {row["pin"]: row["signal"] for row in pinmap}
+        self.assertEqual(by_pin["2"], "XRSn")
+        self.assertEqual(by_pin["23"], "A0,B15,C15,DACA_OUT")
+        self.assertEqual(by_pin["73"], "VREGENZ")
+        self.assertEqual(by_pin["79"], "GPIO0")
+        self.assertEqual(by_pin["89"], "GPIO5")
         self.assertIn("Proposed", adr)
         self.assertIn("단상 220 VAC", adr)
         self.assertIn("3상 380 VAC", adr)
