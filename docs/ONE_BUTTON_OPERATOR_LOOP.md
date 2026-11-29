@@ -24,11 +24,25 @@
 
 ## 활성 다음 작업
 
-### BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md — EVM 인터페이스·시험 계약 기술 감사
+### Chapter 16 — PMSM FOC 전류 루프 설계·튜닝 교차 검증
 
-**선정 이유:** Chapter 10의 timer/QEP/eCAP/ePWM/ADC/DMA/interrupt timing과 F28003x errata를 1차 기술 검토했으므로, 다음은 실제 후보 EVM의 인터페이스 문서·시험 계약을 회로도와 사용자 가이드에 대조한다. BOOSTXL_3PHGANINV의 connector/pinout, phase-current sensing, gate-enable/fault routing, DC-link/precharge, jumper/isolated supplies, test fixture·instrument limits·NO STACK / NO POWER 절차를 확인하되 EVM 값은 AEL-002 확정 설계로 승격하지 않는다. 이후 SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md를 별도 검토한다.
+**선정 이유:** Chapter 10 타이밍·ADC aperture와 Chapter 15 전류 측정 경로, BOOSTXL/SENS007의 문서상 PWM/current/OCP/enable 인터페이스를 검토했다. 다음은 Chapter 16의 PMSM FOC current-loop 수식·좌표계·PI discretization·decoupling·voltage saturation·anti-windup·sample-to-actuation delay·bandwidth separation을 이 문서들의 조건과 교차 검증한다. 실제 AEL-002 motor/MCU/current sensor/PWM/ADC values는 TBD로 유지하고 계산·SIL/host tests를 중심으로 진행한다.
 
 
+
+
+**최신 진행 기록(2026-11-29, BOOSTXL/SENS007):**
+- BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md와 SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md 전체를 TI 공식 guide·schematic·assembly·LaunchPad schematic·SDK release notes·정확한 component datasheet에 대조했다.
+- SPRUJ26A Rev. A/SDK 5.02의 F280039C+BOOSTXL pairing을 확인하고, SDK 6.00.00.00 feature list에서 F280039C가 Universal Motor Control SysConfig Lab named list에 없다는 현재 경계를 추가했다. 이는 6.00에서의 exact project support가 미확인이라는 뜻이며, removal/total incompatibility 증거로 과장하지 않았다.
+- SENS007 J2/J4-11 nEn_uC→LaunchPad Site-1 GPIO23, GPIO22 pin12, DIR pin19→GPIO5_BP, OT pin33→GPIO48을 정정·확정했다. nEnable은 U12 output→U4 OE의 내부 신호다.
+- U16 SN74LVC1G332는 3-input OR, U12 SN74LVC1G32는 2-input OR, U4 SN74AVC8T245 buffer임을 datasheet로 확인했다. TMP302BQDRLRQ1 source를 정확한 TMP302-Q1 SLOS889C Rev. C로 정정했다.
+- EVM 3.5-A SDK table, 7-A RMS product-page claim, 12-A OCP/1-A hysteresis를 서로 다른 vendor evidence로 분리했다. J5/J6, JP1/JP2A/JP2B/JP4–JP7/J101, GND/PGND/USB/earth의 실제 sample state는 미확인이다.
+- OCP는 comparator→U16→IComp→U12→nEnable→U4 OE의 combinational inhibit이며 MCU-visible latch로 입증되지 않았다. R79는 OCP path 0-Ω link이므로 제거/우회 금지. TMP302 hysteresis는 MCU software latch가 아니다.
+- 두 문서에 한국어 요약과 한국어 heading을 추가했고, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST(R), LANGUAGE_AUDIT, PROJECT_STATE를 갱신했다. BOOSTXL/SENS007 documentary contract test를 추가했으며 기존 테스트는 삭제/약화하지 않았다.
+- 실제 보드 pin-1/revision/jumper population/ground path/GPIO23 runtime ownership/OCP·OT dynamic behavior는 NOT INSPECTED / NOT MEASURED. 물리 보드 검사·continuity·stack·power·motor·HIL·protection test는 하지 않았다. NO STACK / NO POWER 유지.
+- BOOSTXL/SENS007은 부분(1차 문서 기술 감사)이며 전체 본문 한국어화, independent review, SDK project/HAL source review, authorized sample-specific inspection은 남아 있다.
+- 다음 순서: Chapter 16 PMSM FOC current-loop cross-review. 그 후 필요에 따라 Chapter 18/19와 전체 아카데미/프로젝트 문서의 independent review를 진행한다.
+- 이 진행 기록과 문서 변경 후의 정확한 최종 SHA Push/PR CI 및 README link validation은 후속 검증에서 확인한다.
 
 **최신 진행 기록(2026-11-29, Chapter 10):**
 - Chapter 15의 정확한 HEAD 736f4f63591838c62bb7a54d8b70d6b72a5cbae2에서 Push CI #648/PR CI #649 성공, Python 계약 테스트 40개 통과, README 링크 67/47/0을 확인한 뒤 Chapter 10을 시작했다.
