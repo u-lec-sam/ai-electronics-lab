@@ -603,3 +603,13 @@
 - CAN bus-load 설명의 잔여 오기인 "평균 52%"도 "평균 62.4%"로 정정했다. Chapter 12 계약 테스트는 260,000 bit/s 및 52% 잔존 표기를 금지하고 312,000 bit/s / 62.4%를 고정한다.
 - Chapter 12 적용 상태에 AEL-002 통신 부품·배선·속도·종단·절연·timeout·stop profile이 TBD / NOT MEASURED임을 명시했다.
 - 이 후속 변경은 기존 COM-01~COM-26, CRC/vector, state/fault 권한, no-auto-resume 및 NO STACK / NO POWER 계약을 유지한다. exact final HEAD Push/PR CI와 README portal link validation은 이 기록 커밋 뒤에 확인한다.
+
+
+## 2026-11-29 — Chapter 12 final technical/source follow-up
+
+- 한국어 우선 표 개정에서 protocol identifiers를 보존하고 13.1~13.5의 설명·표 머리글·fault injection 기대 동작·AEL-002 적용 표·장 완료 기준을 한국어 중심으로 정리했다.
+- RS-485 4-wire full-duplex와 2-wire half-duplex를 구분하고, 외부 fail-safe bias의 중복 병렬 부하를 검토하도록 추가했다.
+- CAN bit timing의 time-quantum 기반 bit-time/sample-point 계산식과 register field의 0-based/N−1 인코딩 차이를 명시했다. CAN FD에서는 controller 지원 시 Transmitter Delay Compensation(TDC)/Secondary Sample Point(SSP)를 검토하되 타깃별 설정을 TBD로 유지한다.
+- 공식 ISO 링크를 ISO 11898-2:2026 발행 페이지로 교정하고 TI AM64x MCU+ SDK 11.00.00.15 CANFD HLD를 TDC/bit-timing 구현 예시로 추가했다. 이 자료는 AEL-002 target/SDK 설정의 근거가 아니다.
+- Chapter 12 회귀 계약은 312,000 bit/s / 62.4% 계산, 기존 260,000 bit/s / 52% 오기 부재, CAN termination, CRC/vector, TDC source, COM-01~COM-26, TBD / NOT MEASURED 및 NO STACK / NO POWER를 확인한다.
+- 이 기록 이후 branch의 정확한 최종 SHA Push/PR CI와 README 내부 링크를 확인한다. 결과는 최종 실행 후 보고한다.
