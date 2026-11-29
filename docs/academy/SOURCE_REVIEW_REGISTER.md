@@ -380,3 +380,15 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 | 입력 통합 전략 | 두 입력 모두 제품 요구 | 단일 SKU dual-input인지 입력별 power module/SKU인지 분석 후 결정; 자동감지/접촉기 인터록 가정 금지 |
 
 이 요구는 사용자가 지정한 제품 요구사항이며 제조사 인증/측정 결과가 아니다. 220√2≈311 VDC와 380√2≈537 V는 이상 피크 참고 계산일 뿐 실제 DC-link 범위/부품 정격 근거가 아니다. BOOSTXL 24–48 VDC는 별도 저전압 제어 평가 보드다. AC 전력단의 정류/PFC/프리차지/방전/회생/절연/PE/EMC/열/보호 설계는 독립 검토가 필요하며 **NO STACK / NO POWER** 유지.
+
+
+## 2026-11-29 — AEL-002 실제 제품 설계 PDR 근거
+
+| Claim / block | 제조사 1차 근거 | 확인된 사실 | AEL 적용 한계 |
+|---|---|---|---|
+| C2000 MCU 후보 | TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C (2023-12), https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | F280039C는 120-MHz C28x/CLA, 16 ePWM, 3×12-bit 4-MSPS ADC, 2 eQEP, 4 CMPSS, DCAN+MCAN/CAN FD 등을 제공. PZ는 100-pin LQFP, nominal 16×16 mm package/body 14×14 mm. §6.12.1.2.4 internal VREG는 VDDIO에서 1.2 V VDD를 생성; §6.12.1.5 VDDIO pin당 0.1 μF, VDDA pin당 2.2 μF, internal VREG VDD total 10 μF minimum. | 후보 근거이지 최종 MCU 승인 아님. exact orderable suffix, pinmux, package land pattern, silicon errata, SDK config, power budget은 추가 확인 필요. |
+| Industrial inverter subsystem | TI TIDA-010025, design guide TIDUEG8A Rev. A, https://www.ti.com/tool/TIDA-010025 | 200–480 VAC drive용 3상 인버터 subsystem, 최대 14 Arms reference; isolated IGBT gate drivers, shunt current sensing, AMC1300B/AMC1311 sensing, C2000 control | reference subsystem이지 AC input PFC/DC-link 전체 제품이 아님. 14 Arms를 AEL rating으로 가져오지 않는다. |
+| Isolated gate driver candidate | TI UCC21520/UCC21520A datasheet SLUSCJ9F Rev. F (2024-11), https://www.ti.com/lit/ds/symlink/ucc21520.pdf | 4-A source / 6-A sink peak, 5.7 kVrms isolation, >125 V/ns CMTI, UVLO/disable/dead-time features | gate charge, switch technology, switching frequency, isolation working voltage, creepage, fault response가 정해지기 전 BOM 확정 불가. |
+| AC input calculations | Model-derived from user input requirements | 220 Vrms × √2 ≈ 311 V peak; 380 Vrms line-line × √2 ≈ 537 V peak; ideal 6-pulse average ≈ 1.35×380 = 513 V | 이상 계산이며 DC-link maximum/rating 아님. input tolerance, ripple, commutation, surge, regen, PFC, thermal 검토 필요. |
+
+**2026-11-29 적용성 제한:** AEL-002는 3상 380 VAC 및 단상 220 VAC 입력을 모두 제품 요구로 유지한다. 입력별 power module + 공통 DC link/inverter/control platform은 Proposed 아키텍처다. native KiCad schematic/PCB, ERC/DRC, electrical simulation, thermal/EMC/isolation analysis, physical test는 아직 수행하지 않았다. **NO STACK / NO POWER**.
