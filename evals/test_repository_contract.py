@@ -181,6 +181,7 @@ class RepositoryContractTests(unittest.TestCase):
             "ISO 11898-1:2024", "ISO 11898-2:2026",
             "SLLA272D", "SLLA486C", "tQ = BRP_divisor / f_CANCLK",
             "4-wire full-duplex", "한 지점에서만 구성",
+            "Transmitter Delay Compensation(TDC)", "AM64x MCU+ SDK 11.00.00.15",
             "TBD", "TBD / NOT MEASURED",
         ):
             with self.subTest(invariant=invariant):
