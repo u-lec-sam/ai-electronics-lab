@@ -265,12 +265,12 @@ t_{acq}\geq (N+1)\ln 2\,\tau
 개념 타임라인:
 
 \`\`\`text
-PWM edge       |---- switching transient ----| stable current window
-CSA output     ~~~~~ ringing/recovery ~~~~~~~|---- settled ----
-ADC S+H        [ wait ]                       [ acquisition ]
-ADC capture                                      ^
-ADC result                                        | conversion -> latch
-FOC update                                                        -> PWM shadow load
+PWM 스위칭 에지 |---- 스위칭 과도 구간 ----| 안정된 전류 관측 창
+전류 증폭기 출력 |~~~~ 링잉·회복 구간 ~~~~~~~|---- 정착 ----
+ADC 표본/유지    [ 대기 ]                       [ 획득 구간 ]
+ADC 포착 시점                                    ^
+ADC 변환 결과                                     | 변환 -> 결과 latch
+FOC 계산 갱신                                                     -> PWM shadow-load
 \`\`\`
 
 샘플 시점이 안정 창 밖이면 숫자가 정상 범위에 있어도 `valid=false`로 처리한다. 보수적인 직렬 시간 예산에서는 유효 전류 벡터의 체류 시간이 \(t_{active}\ge t_{blank}+t_{recovery}+t_{acq}+t_{guard}\)를 만족해야 한다. 각 항은 서로 겹치지 않게 정의해야 하며, 실제 파형에서 블랭킹과 증폭기 회복이 겹친다면 같은 시간을 중복 합산하지 말고 시간축으로 검증한다. 유효 창이 없는 PWM 상태에서는 전류 재구성, 변조 제한, 표본 위치 이동 또는 고장 정책을 명시한다. 이전 샘플을 표시 없이 재사용하지 않는다.
