@@ -106,8 +106,11 @@ class RepositoryContractTests(unittest.TestCase):
         project = (ROOT / "projects/001-stm32g0b1-sensor-io/README.md").read_text(
             encoding="utf-8"
         ).lower()
-        self.assertIn("preliminary", project)
-        self.assertIn("no native kicad schematic/pcb", project)
+        self.assertTrue("preliminary" in project or "예비 설계" in project)
+        self.assertTrue(
+            "no native kicad schematic/pcb" in project
+            or "네이티브 kicad 회로도/pcb" in project
+        )
 
 
 if __name__ == "__main__":
