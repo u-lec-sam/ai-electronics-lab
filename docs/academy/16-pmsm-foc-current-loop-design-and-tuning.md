@@ -442,7 +442,7 @@ x[k+1]=x[k]+K_iT_se[k]
 
 소프트웨어 전류 루프는 ADC/DMA/CPU/PWM 갱신보다 빠른 단락·과전류 보호를 대체하지 않는다. (1) 비동기 comparator/driver protection → hardware inhibit/Trip Zone/driver shutdown, (2) MCU ePWM CBC/OST의 정확한 입력 라우팅·극성·output action·dead-band·flag clear, (3) software FAULT_LATCH, (4) 원인 제거·PWM safe-state·유효 feedback·enable 비활성 확인 뒤 명시적 supervised re-arm을 분리한다. Generic C2000 ePWM 문서는 특정 AEL app의 TZ wiring/configuration 증거가 아니다.
 
-BOOSTXL/SENS007 문서상 OCP는 phase comparator → U16 OR → IComp → U12 OR(nEn_uC 결합) → internal nEnable → U4 active-low OE 경로다. 이는 PWM buffer 출력의 **조합형 inhibit**이며 MCU-visible OCP latch/status나 자동 fault memory가 아니다. Comparator가 해제되고 host nEn_uC가 계속 enable이면 buffer가 다시 enable될 수 있으므로 의심 OCP 이후 host disable을 유지하고 감독된 재무장을 요구한다. 이 경로는 게이트 드라이버의 직접 shutdown, 모든 입력의 safe state 또는 인증 STO를 입증하지 않는다. R79 OCP link를 제거·우회하지 않는다.
+BOOSTXL/SENS007 문서상 OCP는 phase comparator → U16 OR → IComp → U12 OR(nEn_uC 결합) → internal nEnable → U4 active-low OE 경로다. nEn_uC의 문서상 LaunchPad Site-1 대응은 GPIO23(pin 11)이며 GPIO22는 인접 pin 12다. 실제 SDK 앱의 GPIO23 runtime ownership은 미확인이다. 이는 PWM buffer 출력의 **조합형 inhibit**이며 MCU-visible OCP latch/status나 자동 fault memory가 아니다. Comparator가 해제되고 host nEn_uC가 계속 enable이면 buffer가 다시 enable될 수 있으므로 의심 OCP 이후 host disable을 유지하고 감독된 재무장을 요구한다. 이 경로는 게이트 드라이버의 직접 shutdown, 모든 입력의 safe state 또는 인증 STO를 입증하지 않는다. R79 OCP link를 제거·우회하지 않는다.
 
 TMP302 OT는 별도의 active-low 신호(GPIO48)이며 5°C/10°C sensor hysteresis는 MCU software fault latch가 아니다. 실제 F280039C GPIO ownership, ePWM TZ 연결, ISR/flag clear/re-arm은 미확인이다. **NO STACK / NO POWER** 유지.
 
