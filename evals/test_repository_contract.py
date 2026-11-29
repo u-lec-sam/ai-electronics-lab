@@ -123,6 +123,39 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertNotIn("SIL plant should include:", chapter)
         self.assertNotIn("voltage command never exceeds", chapter)
 
+
+    def test_chapter11_korean_first_embedded_c_contract(self):
+        chapter = (
+            ROOT / "docs/academy/11-embedded-c-architecture-and-robust-firmware.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "## 2. 정수형·범위·signedness",
+            "## 4. 고정소수점(fixed-point)과 Q 형식",
+            "## 6. 메모리 모델(memory model)",
+            "## 7. const, volatile, atomic",
+            "### 12.0 C 표준·구현 정의 동작·ABI 계약",
+            "## 11. 단위 시험 경계(unit-test seam)",
+            "## 17. 검증 서식",
+            "## 19. 장 완료 기준",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        for invariant in (
+            "INT32_MAX", "INT32_MIN", "UINT32_MAX", "_Atomic",
+            "<stdatomic.h>", "atomic_load_explicit", "memory_order_release",
+            "memory_order_acquire", "atomic_is_lock_free", "RB_SIZE 8U",
+            "FAULT_ADC_OVERRUN", "PAR-10", "FW-12", "NO STACK / NO POWER",
+            "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/integers-int/int32-c/",
+            "https://en.cppreference.com/w/c/atomic/memory_order",
+            "https://www.ti.com/tool/C2000-CGT",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertIn("정의되지 않은 동작(undefined behavior, UB)", chapter)
+        self.assertIn("DMA는 C11 thread가 아니므로", chapter)
+        self.assertIn("실제 AEL-002 fixed-point Q format과 scaling", chapter)
+        self.assertIn("MCU order code·silicon revision", chapter)
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
