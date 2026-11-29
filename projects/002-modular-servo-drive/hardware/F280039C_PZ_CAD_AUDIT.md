@@ -11,3 +11,13 @@ Candidate pin muxes: ePWM1A/B GPIO0/1 PZ79/78; ePWM2A/B GPIO2/3 PZ77/76; ePWM3A/
 Connector contracts remain TBD: PWM/fault logic levels, polarity, fail-safe state, timing and isolation; ADC range/source impedance/bandwidth/protection/reference; encoder electrical standard/supply/common-mode/termination/frequency/cable; MCAN transceiver/VIO/bitrate/termination/common-mode; JTAG header/target reference/adapter/isolation; external 3.3-V source tolerance/current/sequencing/isolation. No voltage or isolation is guessed.
 
 Next: wire every VDDIO/VDD/VSS/VDDA/VSSA/VREF pin, decoupling, VREGENZ, XRSn supervisor/filter, boot straps and JTAG/cJTAG; then add connector circuits and route after interface contracts and stack-up are approved.
+
+
+## 2026-11-30 electrical/mux/errata update
+
+- Added 100-row pin electrical audit CSV based on SPRSP61C Rev. C Tables 5-1, 5-4 and 5-5.
+- Corrected eQEP1 A/B/INDEX to GPIO6/7/9 PZ97/84/90 mux 5. Selected MCAN GPIO60/61 PZ44/91 mux 3.
+- GPIO50/51 PZ9/10 are valid MCAN mux5 but overlap eQEP1 A/B mux1; they cannot be assigned to both simultaneously. Earlier GPIO20/21/23 eQEP candidate withdrawn.
+- Added power/reset/boot/debug design basis and explicit connector contracts. No circuits have yet been wired in native schematic; no board nets/copper.
+- SPRZ496E Rev. E (2026-08) silicon revision 0 advisories tracked: BOR/XRSn, CMPSS/AGPIO/ADC, ePWM trip/blanking, eQEP index/direction and MCAN same-ID Tx order.
+- cJTAG is supported with TMS/TCK; TDI/TDO can be repurposed as GPIO in cJTAG.
