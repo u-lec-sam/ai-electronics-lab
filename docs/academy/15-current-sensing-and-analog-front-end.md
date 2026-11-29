@@ -24,18 +24,18 @@ I = \frac{dQ}{dt},\qquad V_{sh}=I R_{sh}
 
 \[
 I_{phase}\rightarrow R_{sh}\rightarrow
-\text{analog front end}\rightarrow
-\text{anti-alias / ADC driver}\rightarrow
-\text{ADC S+H}\rightarrow
-\text{calibration}\rightarrow
+\text{아날로그 신호 처리부}\rightarrow
+\text{에일리어싱 방지 필터 / ADC 구동부}\rightarrow
+\text{ADC 표본/유지}\rightarrow
+\text{보정}\rightarrow
 (i_a,i_b,i_c,valid,timestamp)
 \]
 
 별도 보호 경로는 가능한 한 CPU 소프트웨어의 ADC 처리와 독립적으로 설계한다.
 
 \[
-R_{sh}\rightarrow \text{fast comparator}\rightarrow
-\text{hardware trip / gate disable}
+R_{sh}\rightarrow \text{고속 비교기}\rightarrow
+\text{하드웨어 트립 / 게이트 차단}
 \]
 
 ADC 기반 소프트웨어 OCP는 평균·필터·진단·기록에 유용하지만, 변환·인터럽트·태스크 지연을 기다리는 보호 경로로 오인하면 안 된다.
@@ -99,9 +99,9 @@ P_{sh,avg}=I_{rms}^{2}R_{sh}
 - 최대 정상·과도 전류에서 shunt voltage와 amplifier input range
 - 연속 RMS 전류에서 평균 전력과 terminal temperature
 - PWM pulse peak/duration/repetition의 pulse-energy 및 overload curve
-- shunt tolerance, TCR, self-heating, solder/terminal heat flow
+- 션트 공차, TCR, 자체 발열, 납땜부·단자 열 전달
 - parasitic inductance와 전류 edge의 \(L\,di/dt\) 전압
-- amplifier input common-mode, differential range, absolute maximum, clamp current
+- 증폭기 입력 공통 모드 범위, 차동 입력 범위, 절대최대 정격, 클램프 전류
 
 정격 전력 숫자만 보고 선정하지 않는다. 제조사 derating curve, terminal temperature 조건, pulse-load curve, PCB copper 조건을 적용한다.
 
@@ -521,11 +521,11 @@ AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3
 
 ### 다음 장과의 연계
 
-- Chapter 08: phase current → Clarke/Park → \(i_d/i_q\) current controller.
-- Chapter 09: timestamp/validity와 rotor angle prediction의 시간 정합.
-- Chapter 10: ePWM trigger, ADC aperture/result latch, ISR/DMA ownership, WCET.
-- Chapter 11: typed current sample, unit/range/status, saturating arithmetic, fault latch.
-- Chapter 13: requirement traceability, fault injection, evidence grade.
+- Chapter 08: 상전류 → Clarke/Park 변환 → \(i_d/i_q\) 전류 제어기.
+- Chapter 09: timestamp·유효성 정보와 회전자 각도 예측의 시간 정합.
+- Chapter 10: ePWM 트리거, ADC 표본화 구간·결과 latch, ISR/DMA 소유권, 최악 실행 시간(WCET).
+- Chapter 11: 타입이 지정된 전류 표본, 단위·범위·상태, 포화 산술, 고장 래치.
+- Chapter 13: 요구사항 추적성, 고장 주입, 증거 등급.
 - Chapter 14: gate-driver disable path와 hardware safe state.
 
 ## 15. 학습·설계 검토 완료 기준
