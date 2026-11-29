@@ -22,7 +22,7 @@ AEL-002는 계속 **NO STACK / NO POWER**다. 코드 예제는 일반적인 C �
 4. const/volatile/atomic의 보장 범위를 구분한다.
 5. 하드웨어 추상화 계층(HAL)·드라이버·미들웨어·control·application 경계를 설계한다.
 6. 상태기계, 고장 래치, parameter validation/CRC/versioning을 설계한다.
-7. 하드웨어 없이 시험할 수 있는 unit-시험 경계(test seam)을 만든다.
+7. 하드웨어 없이 시험할 수 있는 단위 시험 경계(test seam)을 만든다.
 8. 정적 분석과 코드 리뷰의 증거를 남긴다.
 
 ## 1. 임베디드 C를 안전하게 보는 직관
@@ -35,7 +35,7 @@ MCU 펌웨어는 센서에서 숫자를 받아 계산하고 출력 레지스터�
 - **시점:** 이 값은 어느 측정 시각의 값이고 언제 유효해지는가?
 - **실패:** 범위 초과·통신 오류·마감 시간 초과(deadline miss)가 생기면 어떤 상태로 이동하는가?
 
-비유의 한계: 변수는 단순한 종이 쪽지가 아니다. compiler 최적화, CPU 메모리 접근 순서(메모리 순서ing), 인터럽트 선점(interrupt preemption), DMA, cache, peripheral bus가 실제 관측 순서를 바꿀 수 있다. C 언어의 보장과 MCU 하드웨어 보장을 함께 확인해야 한다.
+비유의 한계: 변수는 단순한 종이 쪽지가 아니다. compiler 최적화, CPU 메모리 접근 순서(메모리 접근 순서 지정), 인터럽트 선점(interrupt preemption), DMA, cache, peripheral bus가 실제 관측 순서를 바꿀 수 있다. C 언어의 보장과 MCU 하드웨어 보장을 함께 확인해야 한다.
 
 ## 2. 정수형·범위·signedness
 
@@ -368,9 +368,9 @@ const는 API가 값을 변경하지 않는다는 계약에 유용하다. const �
 
 위 주소를 AEL-002 레지스터 주소로 사용하면 안 된다. 실제 CMSIS/device header/SDK macro를 쓴다. volatile은 읽기-수정-쓰기(read-modify-write)를 atomic하게 만들지 않고, CPU cache를 invalidate하지 않으며, DMA와 CPU 사이 ownership을 만들지 않는다.
 
-### 7.3 원자 연산(atomic)과 메모리 순서(메모리 순서)
+### 7.3 원자 연산(atomic)과 메모리 순서(memory order)
 
-C11의 <stdatomic.h>는 원자 객체(atomic object)와 메모리 순서(memory order)를 정의한다. memory_order_relaxed는 원자성(atomicity)을 제공하지만 다른 메모리 접근의 선행 관계를 게시(publish)하지 않는다. release/acquire는 생산자(producer)가 데이터를 쓴 뒤 index/flag를 release 저장하고 소비자(consumer)가 acquire 읽기로 관측하여 선행 데이터 쓰기를 안전하게 전달하는 데 쓸 수 있다.
+C11의 <stdatomic.h>는 원자 객체(atomic object)와 메모리 순서(memory order)를 정의한다. memory_order_relaxed는 원자성(atomicity)을 제공하지만 다른 메모리 접근에 대한 동기화 순서를 설정하지 않는다. release/acquire는 생산자(producer)가 데이터를 쓴 뒤 index/flag를 release 저장하고 소비자(consumer)가 acquire 읽기로 관측하여 선행 데이터 쓰기를 안전하게 전달하는 데 쓸 수 있다.
 
 그러나 MCU ISR에서 _Atomic을 사용하려면:
 - 해당 atomic type이 잠금 없는(lock-free)인지 확인
@@ -379,7 +379,7 @@ C11의 <stdatomic.h>는 원자 객체(atomic object)와 메모리 순서(memory 
 - atomic width/alignment와 core instruction을 확인
 - DMA는 C CPU 메모리 모델의 thread가 아니므로 DMA cache/bus 규칙을 별도로 확인
 
-다중 필드 coherent snapshot이 필요하면 Chapter 10의 ownership 또는 검증된 짧은 임계 구역(critical section)을 사용한다. sequence counter로 감싼 non-atomic payload를 C11 data race가 없는 것처럼 취급하면 안 된다. 잠금 없는(lock-free) seqlock은 payload access의 원자성(atomicity)/ordering을 별도로 설계해야 한다.
+다중 필드 coherent snapshot이 필요하면 Chapter 10의 ownership 또는 검증된 짧은 임계 구역(critical section)을 사용한다. sequence counter로 감싼 non-atomic payload를 C11 data race가 없는 것처럼 취급하면 안 된다. 잠금 없는(lock-free) seqlock은 payload access의 원자성(atomicity)/순서 보장을 별도로 설계해야 한다.
 
 ### 7.4 단일 생산자·단일 소비자(SPSC) 링 버퍼 개념 코드
 
@@ -643,7 +643,7 @@ Flash/NVM update는 erase/program granularity와 power-fail behavior를 확인�
 
 이 방식도 flash erase 단위, atomic program width, brownout behavior, endurance, ECC, write protection 확인이 필요하다. NO STACK / NO POWER 상태에서 실제 NVM update를 수행하지 않는다.
 
-## 11. 단위 시험 경계(unit-시험 경계(test seam))와 호스트 시험
+## 11. 단위 시험 경계(단위 시험 경계(test seam))와 호스트 시험
 
 ### 11.1 하드웨어 독립 코어
 
@@ -843,7 +843,7 @@ Timer tick이 100 MHz라면 tick=10 ns다. sensor와 ADC aperture의 차이가 1
 5. 8192/32768=0.25.
 6. 0.5 raw=16384, −0.25 raw=−8192. product=−134,217,728(Q30). Q15 복원은 −4096 raw, 즉 −0.125.
 7. \(1/32768=0.0000305176\). 최대 ideal rounding error 약 \(1/65536=0.0000152588\).
-8. volatile은 access를 관측 가능하게 할 뿐 atomic 읽기-수정-쓰기(read-modify-write), multi-field consistency, mutual exclusion, 메모리 접근 순서(메모리 순서ing)을 보장하지 않는다.
+8. volatile은 access를 관측 가능하게 할 뿐 atomic 읽기-수정-쓰기(read-modify-write), multi-field consistency, mutual exclusion, 메모리 접근 순서(메모리 접근 순서 지정)을 보장하지 않는다.
 9. atomic width/alignment, atomic_is_lock_free, compiler runtime helper, 인터럽트 선점(interrupt preemption)/deadlock, ABI와 target-specific memory barrier를 확인한다.
 10. .data는 flash image 등 초기값 원본에서 RAM으로 복사한다. .bss는 0으로 초기화한다. 실제 startup 순서는 SDK/compiler에 따른다.
 11. CRC는 우발적 오류 검출용이다. 공격자는 payload와 CRC를 함께 다시 계산할 수 있다. 인증에는 MAC/signature와 key management가 필요하다.
