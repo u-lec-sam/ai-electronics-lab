@@ -1,53 +1,61 @@
-# AI Electronics Lab
+# AI Electronics Lab — 한국어 우선 전자·제어 시스템 설계 연구소
 
-AI-first, GitHub-centered electronics design and iterative-improvement workspace. MCP is not required for the current workflow.
+GitHub를 중심으로 전자회로, 모터 제어, 임베디드 펌웨어를 연구·설계·구현·검증하는 프로젝트입니다. MCP는 현재 작업 흐름의 필수 조건이 아닙니다.
 
-## Operating principle
+> **언어 원칙:** 한국어가 기본 언어입니다. 전문 용어와 약어는 처음 등장할 때 한국어와 영어를 함께 표기합니다. 표준·데이터시트·API의 공식 명칭, 코드 식별자와 원문 인용은 정확성을 위해 영어 원문을 유지합니다. 자세한 규칙은 [언어 및 문서화 정책](docs/LANGUAGE_POLICY.md)을 따릅니다.
 
-At the start of every substantive lab session, ChatGPT refreshes and reads the current GitHub repository before planning or editing. The repository is the durable project memory and source of truth. Improvements follow the documented recursive-improvement loop.
+## 연구소 운영 원칙
 
-The improvement target includes both engineering artifacts and the agent scaffold that produces them: retrieval, memory, procedures, tools, CI, and evaluation. This does not modify the hosted ChatGPT model weights.
+실질적인 작업을 시작할 때마다 현재 GitHub 저장소와 프로젝트 상태를 새로 확인합니다. 저장소는 프로젝트의 영속적인 기록이자 기준 정보입니다. 작업은 문서화된 반복 개선 절차에 따라 수행합니다.
 
-**Low-effort operation:** ChatGPT chooses and performs the next safe task, maintains one prioritized next action, and ends substantive progress reports with one **Run next task** button. The button resumes work only when pressed; it is not a background daemon. See [One-Button Operator Loop](docs/ONE_BUTTON_OPERATOR_LOOP.md).
+개선 대상은 설계 산출물뿐 아니라 이를 만드는 작업 체계도 포함합니다. 검색·기억·절차·도구·CI·평가 체계를 함께 개선합니다. 이는 호스팅된 ChatGPT 모델의 가중치를 변경한다는 뜻이 아닙니다.
 
-See:
-- [Architecture](docs/ARCHITECTURE.md)
-- [Recursive Improvement Protocol](docs/RECURSIVE_IMPROVEMENT.md)
-- [Research Notes](docs/RESEARCH_NOTES.md)
-- [Project Memory](memory/README.md)
-- [Evaluation Suite](evals/README.md)
+**사용자 작업 최소화:** 안전한 다음 작업을 스스로 선정하고 수행하며, 우선순위가 가장 높은 다음 작업 하나를 유지합니다. 실질적인 진행 보고의 마지막에는 **다음 작업 실행** 버튼을 제공합니다. 버튼은 사용자가 눌렀을 때 현재 대화에서 후속 작업을 시작하며, 백그라운드 데몬은 아닙니다. [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md)를 참고하세요.
 
-## Supported platforms
+## 먼저 읽을 문서
+
+- [저장소 구조와 시스템 아키텍처](docs/ARCHITECTURE.md)
+- [반복 개선 운영 프로토콜](docs/RECURSIVE_IMPROVEMENT.md)
+- [연구 노트](docs/RESEARCH_NOTES.md)
+- [프로젝트 상태 및 의사결정 기록](memory/README.md)
+- [평가·회귀 테스트 모음](evals/README.md)
+- [한국어 우선 언어 정책](docs/LANGUAGE_POLICY.md)
+- [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md)
+
+## 지원 플랫폼
+
 - STMicroelectronics: STM32
 - Texas Instruments: MSPM0, C2000, MSP430
 - Espressif: ESP32
-- Other MCU families through additional platform profiles
+- 향후 플랫폼 프로파일을 추가해 다른 MCU 계열도 지원
 
-## Projects
+## 프로젝트
 
-- [AEL-001: STM32G0B1 Sensor & I/O Controller](projects/001-stm32g0b1-sensor-io/README.md) — preliminary design brief.
-- [AEL-002: Modular Low-Voltage Servo Drive](projects/002-modular-servo-drive/README.md) — concept/preliminary requirements; 24–48 VDC single-axis prototype scope.
+- [AEL-001: STM32G0B1 센서·입출력 제어기](projects/001-stm32g0b1-sensor-io/README.md) — 예비 설계 개요.
+- [AEL-002: 모듈형 저전압 서보 드라이브](projects/002-modular-servo-drive/README.md) — 개념·요구사항 초안. 외부 24–48 VDC 버스, 단축 프로토타입 범위.
 
-No completed schematic, PCB, ERC/DRC result, flashable firmware, hardware validation, or product certification is claimed for either project.
+두 프로젝트 모두 완성된 회로도·PCB, ERC/DRC 통과 결과, 플래시 가능한 펌웨어, 하드웨어 검증 또는 제품 인증을 완료했다고 주장하지 않습니다.
 
-## Layout
-- `docs/`: architecture, engineering rules, improvement protocol, research, decisions, experiments
-- `memory/`: curated project state and durable memory index
-- `evals/`: repository contracts and future agent/task benchmarks
-- `projects/`: project-specific hardware, firmware, BOM, and validation
-- `platforms/`: MCU family toolchain profiles
-- `.github/workflows/`: automated CI
-- `scripts/`: validation utilities
+## 저장소 구성
 
-## User interaction and safety boundary
+- docs/: 아키텍처, 공학 규칙, 개선 프로토콜, 연구, 의사결정 및 실험 기록
+- memory/: 검토된 프로젝트 상태와 지속 기억 색인
+- evals/: 저장소 규약 및 향후 에이전트·작업 평가
+- projects/: 프로젝트별 하드웨어, 펌웨어, BOM 및 검증 자료
+- platforms/: MCU 계열별 도구체인 프로파일
+- .github/workflows/: 자동화 CI
+- scripts/: 검증 유틸리티
 
-Minimize user effort. The agent should perform repository research, file editing, tests, and evidence recording when supported. Ask the user only for decisions or physical actions that cannot be safely or truthfully completed by the agent. Never access the user's local device or imply local access. Consequential hardware, safety, cost, credential, and public-disclosure actions remain gated.
+## 사용자 상호작용과 안전 경계
 
-## Public repository warning
+사용자의 수작업을 최소화합니다. 연결된 도구로 가능한 저장소 조사, 파일 편집, 테스트 및 근거 기록은 에이전트가 수행합니다. 안전하고 사실에 맞게 대신할 수 없는 의사결정이나 물리적 작업만 사용자에게 요청합니다. 사용자의 로컬 장치에 접근했다고 주장하거나 암시하지 않습니다. 하드웨어 안전, 비용, 자격 증명 및 외부 공개와 관련된 중대한 작업은 적절한 승인과 보호 절차를 거칩니다.
 
-All committed files and history are public. Never commit credentials, private data, or proprietary material without redistribution permission.
+**AEL-002의 현재 제한:** NO STACK / NO POWER. 물리적 보드 결합, 전원 인가, 모터 구동, 물리적 플래시 기록 및 HIL은 수행하지 않습니다. 회로도·PCB·펌웨어·시뮬레이션·호스트 테스트 등 실제 설계 작업은 계속할 수 있습니다.
 
+## 공개 저장소 주의
 
-## Engineering Academy
+커밋된 모든 파일과 이력은 공개됩니다. 재배포 권한이 없는 자격 증명, 개인정보 또는 독점 자료를 커밋하지 마세요.
 
-한국어 기초부터 서보드라이브 설계·제작·검증까지 이어지는 00~19장까지 작성된 통합 강의노트(이론·계산·검증 계획; 실물 검증 완료 의미 아님): [교육과정과 강의노트](docs/academy/README.md).
+## 엔지니어링 아카데미
+
+전자공학 기초부터 서보 드라이브 설계·구현·검증까지 연결하는 한국어 통합 강의노트 00~19장을 제공합니다. 각 장은 직관적 설명과 전문적 정의·수식·계산·검증 기준을 함께 다룹니다. [교육과정과 강의노트](docs/academy/README.md).
