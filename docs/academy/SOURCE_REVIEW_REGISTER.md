@@ -392,3 +392,10 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 | AC input calculations | Model-derived from user input requirements | 220 Vrms × √2 ≈ 311 V peak; 380 Vrms line-line × √2 ≈ 537 V peak; ideal 6-pulse average ≈ 1.35×380 = 513 V | 이상 계산이며 DC-link maximum/rating 아님. input tolerance, ripple, commutation, surge, regen, PFC, thermal 검토 필요. |
 
 **2026-11-29 적용성 제한:** AEL-002는 3상 380 VAC 및 단상 220 VAC 입력을 모두 제품 요구로 유지한다. 입력별 power module + 공통 DC link/inverter/control platform은 Proposed 아키텍처다. native KiCad schematic/PCB, ERC/DRC, electrical simulation, thermal/EMC/isolation analysis, physical test는 아직 수행하지 않았다. **NO STACK / NO POWER**.
+
+
+### F280039C PZ pin map — 2026-11-29
+
+TI SPRSP61C Rev. C §5.1 Figure 5-1 provides the 100-pin PZ package pin diagram; §5.2 Table 5-1 provides peripheral mux assignments. AEL pin-map CSV records all 100 physical pin numbers and the package-visible signal names. Candidate assignments are ePWM1A/B GPIO0/1 on pins 79/78, ePWM2A/B GPIO2/3 on 77/76, ePWM3A/B GPIO4/5 on 75/89; ADCINA0/ADCINB0/ADCINC0 on pins 23/41/20; ADCINA1/ADCINA2 on pins 22/17; eQEP1 A/B/index on GPIO20/21/23 pins 48/49/81; MCAN TX/RX on GPIO50/51 pins 9/10; JTAG TCK/TMS/TDI/TDO on pins 60/62/63/61. See `design/TMS320F280039C_PZ_100PIN_PINMAP.csv` and `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`.
+
+**Limit:** These are datasheet-derived candidate pin selections. SDK SysConfig/HAL ownership, boot/debug interactions, ADC simultaneous sampling/acquisition windows, silicon errata, package land pattern, schematic/PCB ERC/DRC and firmware integration remain pending. Do not claim a finished controller PCB.
