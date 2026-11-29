@@ -613,3 +613,10 @@
 - 공식 ISO 링크를 ISO 11898-2:2026 발행 페이지로 교정하고 TI AM64x MCU+ SDK 11.00.00.15 CANFD HLD를 TDC/bit-timing 구현 예시로 추가했다. 이 자료는 AEL-002 target/SDK 설정의 근거가 아니다.
 - Chapter 12 회귀 계약은 312,000 bit/s / 62.4% 계산, 기존 260,000 bit/s / 52% 오기 부재, CAN termination, CRC/vector, TDC source, COM-01~COM-26, TBD / NOT MEASURED 및 NO STACK / NO POWER를 확인한다.
 - 이 기록 이후 branch의 정확한 최종 SHA Push/PR CI와 README 내부 링크를 확인한다. 결과는 최종 실행 후 보고한다.
+
+
+## 2026-11-29 — Chapter 12 regression-discovered duplicate arithmetic correction
+
+- The first final-HEAD PR CI run executed 39 Python contract tests and exposed one failure: the main CAN bus-load calculation had been corrected to 62.4%, but the repeated worked example in section 11 still contained the old 52% result.
+- Corrected the second occurrence to 312,000 bit/s / 62.4%. The regression assertion intentionally checks that the old 52% result is absent; no assertion was removed or weakened.
+- This is a documented review finding, not a passing CI result. Push/PR CI must be rerun on the new exact final SHA before validation is reported.
