@@ -1,50 +1,52 @@
-# One-Button Operator Loop
+# 원버튼 운영 루프 (One-Button Operator Loop)
 
-**Goal:** the user should not need to plan tasks or manage repository files. The user-facing interaction for routine work is one button: **Run next task**.
+**목표:** 사용자가 매번 작업을 계획하거나 저장소 파일을 직접 관리하지 않아도 되도록 합니다. 일상적인 사용자 조작은 **다음 작업 실행(Run next task)** 버튼 하나를 중심으로 설계합니다.
 
-## Contract for every assistant turn in this project
+## 프로젝트 관련 모든 실질적 응답의 운영 계약
 
-1. **Self-plan first.** Read the live repository and current project state. Select the highest-value safe next task using dependencies, blockers, evidence, and project goals.
-2. **Do useful work now.** A button click starts a work cycle; it is not a substitute for doing work in the current turn.
-3. **Keep one active next task.** Update this file when the priority changes. The task must be concrete, scoped, and include rationale, acceptance criteria, and blockers.
-4. **Make the next action clickable.** End substantive progress reports with one prominent ChatGPT action button labeled **Run next task**. It submits a continuation instruction as a new user turn.
-5. **No false persistence claims.** The button is a conversation action, not a background daemon. It only runs after the user presses it. Refresh GitHub on every activation.
-6. **No repeated setup.** Do not ask the user to paste repo URLs, file contents, shell commands, or test output when connected tools can retrieve them.
-7. **One blocker question at most.** Ask only when a physical action, essential missing requirement, or consequential safety/cost/security decision prevents safe progress.
-8. **Report briefly.** State changes, verified results, unverified items, and the next task.
+1. **먼저 스스로 계획한다.** 최신 GitHub 저장소와 프로젝트 상태를 읽고, 의존성·차단 요인·근거·프로젝트 목표를 바탕으로 가장 가치 있고 안전한 다음 작업을 선정합니다.
+2. **현재 응답에서도 실제 작업을 한다.** 버튼 클릭을 안내하는 것만으로 현재 차례의 작업을 대신하지 않습니다.
+3. **활성 다음 작업은 하나로 유지한다.** 우선순위가 바뀌면 이 문서를 갱신합니다. 작업에는 구체적인 범위, 선정 이유, 완료 기준 및 차단 요인이 있어야 합니다.
+4. **다음 동작을 클릭 가능하게 만든다.** 실질적인 진행 보고의 맨 아래에 **다음 작업 실행** 버튼을 제공합니다. 버튼은 현재 대화에 후속 사용자 메시지를 제출합니다.
+5. **지속 실행을 과장하지 않는다.** 버튼은 백그라운드 데몬이 아닙니다. 사용자가 눌렀을 때만 실행되며, 실행할 때마다 GitHub 최신 상태를 다시 확인합니다.
+6. **같은 설정을 반복해서 요구하지 않는다.** 연결된 도구로 가져올 수 있는 저장소 주소, 파일 내용, 명령어, 테스트 출력을 사용자에게 붙여 넣으라고 하지 않습니다.
+7. **차단 질문은 최대 하나만 한다.** 물리적 작업, 필수 요구사항 누락 또는 중대한 안전·비용·보안 결정으로 안전한 진행이 막힐 때만 질문합니다.
+8. **간결하고 검증 가능하게 보고한다.** 변경 사항, 확인된 결과, 미확인 항목, 다음 작업을 구분합니다.
+9. **한국어를 기본 언어로 사용한다.** 설명·강의·설계 판단·작업 지시·테스트 보고는 한국어 우선이며, 전문 용어와 약어는 최초 등장 시 영어를 병기합니다. 공식 식별자와 원문 인용은 보존합니다. 세부 규칙은 docs/LANGUAGE_POLICY.md를 따릅니다.
 
-## Autonomy boundaries
+## 자율 실행의 경계
 
-- User approval is standing preference for routine, reversible repository work, but does not grant new platform permissions.
-- Do not access my local device or the user's local computer, filesystem, browser profile, or private accounts beyond explicitly connected tools.
-- Do not incur costs, publish sensitive information, expose credentials, change account permissions, or make consequential physical/electrical safety decisions without appropriate authorization and safeguards.
-- Never claim background execution. GitHub Actions runs only configured deterministic workflows.
+- 사용자는 통상적이고 되돌릴 수 있는 저장소 작업을 자율적으로 수행하는 것을 선호합니다. 단, 이 선호가 새로운 플랫폼 권한을 부여하지는 않습니다.
+- 사용자의 로컬 장치·컴퓨터·파일시스템·브라우저 프로필 또는 연결 도구 외부의 비공개 계정에 접근하지 않습니다.
+- 비용을 발생시키거나, 민감한 정보를 공개하거나, 자격 증명을 노출하거나, 계정 권한을 변경하거나, 중대한 물리·전기 안전 결정을 내리기 전에는 적절한 승인과 보호 절차가 필요합니다.
+- 백그라운드 실행을 주장하지 않습니다. GitHub Actions는 설정된 결정론적 워크플로만 실행합니다.
+- **NO STACK / NO POWER:** 물리적 보드 결합·전원 인가·모터 구동·물리적 플래시 기록·HIL을 하지 않습니다. 문서·회로·PCB·펌웨어 설계, 호스트 테스트, SIL/시뮬레이션은 안전한 범위에서 계속합니다.
 
-## Active next task
+## 활성 다음 작업
 
-### AEL-002: signed commissioning package and anti-rollback threat model
+### AEL-002: 서명된 커미셔닝 패키지와 롤백 방지 위협 모델
 
-**Why now:** the 62-byte codec and SHA-256-bound provenance manifest now have host tests. SHA-256 prevents accidental sidecar/payload mix-ups but does not authenticate the signer or prevent an attacker from replaying an older, validly hashed parameter set. Servo parameters affect torque, current, speed and protection behavior, so the trust boundary must be designed before a service/import path is added.
+**선정 이유:** 62바이트 파라미터 코덱과 SHA-256으로 연결된 출처 매니페스트의 호스트 테스트가 완료됐습니다. SHA-256은 페이로드와 매니페스트의 우발적 혼합을 방지하는 콘텐츠 결합 수단이지, 서명자를 인증하거나 공격자의 과거 유효 파라미터 재전송을 막지 않습니다. 서보 파라미터는 토크·전류·속도·보호 동작에 영향을 주므로 서비스/가져오기 인터페이스를 추가하기 전에 신뢰 경계를 설계해야 합니다.
 
-**Scope:**
-- Create a threat model for unauthorized parameter changes, replay/downgrade, stale schema, compromised service tools, lost signing keys and recovery/rollback.
-- Compare standards-based signature choices (EdDSA/Ed25519 and ECDSA P-256) against MCU/bootloader crypto support, secure boot, secure key storage and product service constraints; cite primary standards/vendor documents.
-- Specify canonical package bytes, signed manifest fields, signer identity/role, algorithm agility/versioning, key rotation/revocation and compatibility constraints.
-- Define anti-rollback counter semantics separately from the two-slot sequence number. Identify what must be protected by immutable/secure storage and what cannot be guaranteed before MCU selection.
-- Add host-only negative tests for altered payload, altered manifest, wrong signer, unsupported algorithm/version, stale counter and unsigned package; use ephemeral test keys only.
-- Keep key material out of the public repository. Do not claim authenticity until a trusted target root-of-trust and independent security review exist.
+**작업 범위:**
+- 무단 파라미터 변경, 재전송·다운그레이드, 오래된 스키마, 서비스 도구 침해, 서명키 분실 및 복구를 포함한 위협 모델 작성.
+- 표준 기반 서명 방식(EdDSA/Ed25519, ECDSA P-256)을 MCU·부트로더 암호 기능, 보안 부팅, 키 저장소 및 제품 서비스 제약과 비교하고 1차 출처를 기록.
+- 정규화된 패키지 바이트, 서명 대상 매니페스트 필드, 서명자 식별자/역할, 알고리즘 버전, 키 교체·폐기, 호환성 제약 명세.
+- 롤백 방지 카운터의 의미를 듀얼 슬롯 시퀀스 번호와 분리. 불변·보안 저장소가 필요한 항목과 MCU 선정 전 보장할 수 없는 항목을 구분.
+- 변경된 페이로드, 변경된 매니페스트, 잘못된 서명자, 미지원 알고리즘/버전, 오래된 카운터, 서명 없는 패키지에 대한 호스트 전용 부정 테스트 추가. 테스트용 임시 키만 사용.
+- 운영 키·비밀을 저장소에 넣지 않음. 신뢰할 수 있는 타깃 루트 오브 트러스트와 독립 보안 검토가 마련되기 전에는 인증이 구현됐다고 주장하지 않음.
 
-**Acceptance criteria:** reviewed threat model, standards/source register, deterministic canonicalization, host verifier tests, exact-SHA push/PR CI, explicit residual-risk table and updated release gate.
+**완료 기준:** 검토 가능한 위협 모델, 표준·출처 기록, 결정론적 정규화 규칙, 호스트 검증기 테스트, 정확한 SHA의 Push/PR CI, 잔여 위험 표, 갱신된 릴리스 게이트.
 
-**Blockers:** MCU, boot chain, secure storage capability, service interface and product security level are not frozen. No production signing key or secret may be created/committed.
+**차단 요인:** MCU, 부트 체인, 보안 저장소 기능, 서비스 인터페이스 및 제품 보안 수준이 확정되지 않았습니다. 운영 서명키 또는 비밀을 만들거나 커밋하지 않습니다.
 
-### Deferred hardware work
+### 하드웨어 작업 보류
 
-- AEL-002 physical sample revision/pin-1/jumper inspection, board mating, power application and motor tests remain prohibited.
-- Native schematic/PCB design remains a separate, real engineering workstream; no ERC/DRC pass may be claimed until native KiCad files exist.
+- AEL-002 실물 샘플 리비전·핀 1·점퍼 확인, 보드 결합, 전원 인가 및 모터 시험은 금지 상태입니다.
+- 네이티브 회로도/PCB 설계는 별도의 실제 엔지니어링 작업으로 계속 추진할 수 있습니다. 네이티브 KiCad 파일이 없으므로 ERC/DRC 통과를 주장하지 않습니다.
 
-### AEL-001: verify STM32G0B1CET6 pin map and provisional power tree (deferred)
+### AEL-001: STM32G0B1CET6 핀맵 및 예비 전원 트리 확인 (보류)
 
-**Why deferred:** AEL-002 parameter-store and servo-control dependencies currently have higher priority. Resume after the AEL-002 control/platform interfaces are sufficiently established, unless a concrete dependency changes the priority.
+**보류 이유:** 현재 AEL-002의 파라미터 저장·서보 제어 의존성이 더 높은 우선순위입니다. AEL-002 제어/플랫폼 인터페이스가 충분히 정리된 뒤 재개하되, 구체적인 의존성 변화가 있으면 우선순위를 다시 평가합니다.
 
-**Acceptance criteria:** exact orderable MCU/package, datasheet/reference-manual/errata pin cross-check, reset/boot/debug and power-tree review, source register update, and host/CI checks. No physical power or hardware assembly.
+**완료 기준:** 정확한 주문 가능 MCU/패키지, 데이터시트·레퍼런스 매뉴얼·정오표 핀 교차 확인, 리셋/부트/디버그 및 전원 트리 검토, 출처 기록 갱신, 호스트/CI 검사. 물리적 전원 인가나 하드웨어 조립은 하지 않습니다.
