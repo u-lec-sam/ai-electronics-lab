@@ -526,5 +526,30 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("단상 220 VAC", state)
         self.assertIn("BOOSTXL", state)
 
+
+    def test_ael002_product_design_artifact_contract(self):
+        root = (ROOT / "README.md").read_text(encoding="utf-8")
+        project = (ROOT / "projects/002-modular-servo-drive/README.md").read_text(encoding="utf-8")
+        architecture = (ROOT / "projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md").read_text(encoding="utf-8")
+        controller = (ROOT / "projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md").read_text(encoding="utf-8")
+        adr = (ROOT / "projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md").read_text(encoding="utf-8")
+        for invariant in ("3상 380 VAC", "단상 220 VAC", "네이티브 KiCad", "BOOSTXL"):
+            with self.subTest(root=invariant):
+                self.assertIn(invariant, root)
+        self.assertNotIn("외부 24–48 VDC 버스, 3상 PMSM/BLDC 개념 설계", root)
+        for invariant in ("3상 380 VAC", "단상 220 VAC", "AEL2-IN-3P380", "AEL2-IN-1P220", "design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md"):
+            with self.subTest(project=invariant):
+                self.assertIn(invariant, project)
+        for invariant in ("P3", "P1", "650 VDC급", "프리차지", "회생", "TIDA-010025", "NO STACK / NO POWER"):
+            with self.subTest(architecture=invariant):
+                self.assertIn(invariant, architecture)
+        for invariant in ("TMS320F280039C", "PZ 100-pin LQFP", "VREGENZ", "0.1 μF", "2.2 μF", "10 μF", "pin 번호", "KiCad"):
+            with self.subTest(controller=invariant):
+                self.assertIn(invariant, controller)
+        self.assertIn("Proposed", adr)
+        self.assertIn("단상 220 VAC", adr)
+        self.assertIn("3상 380 VAC", adr)
+        self.assertNotIn("KiCad 회로도/PCB 완료", project)
+
 if __name__ == "__main__":
     unittest.main()
