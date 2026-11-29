@@ -47,6 +47,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y kicad
+      - name: Configure custom footprint library for KiCad CLI
+        if: hashFiles('projects/**/fp-lib-table') != ''
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cat > "$HOME/.config/kicad/9.0/fp-lib-table" <<EOF
+          (fp_lib_table (version 7)
+            (lib (name "AEL_F28003x") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty") (options "") (descr "AI Electronics Lab provisional MCU footprints"))
+          )
+          EOF
       - name: ERC when schematics exist
         if: ${{ hashFiles('projects/**/*.kicad_sch') != '' }}
         shell: bash
