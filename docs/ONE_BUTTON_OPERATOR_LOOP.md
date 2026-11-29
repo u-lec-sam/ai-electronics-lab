@@ -30,7 +30,7 @@
 
 **현재 산출물:** `design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md`, `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`, `design/ADR-002-001-INPUT-MODULE-BOUNDARY.md`. 이들은 예비 설계 문서이며 native KiCad files는 아직 없다. ERC/DRC도 실행되지 않았다.
 
-**완료 기준:** full PZ pin-number audit, exact footprint/land pattern, boot/JTAG/reset/power/decoupling, PWM/ADC/encoder/CAN FD/fault interface 계약을 확정하고 실제 KiCad schematic/PCB를 커밋한다. ERC/DRC를 실행하고 모든 경고/예외를 검토한다. AC front-end는 source-backed calculation, rating/thermal/isolation/EMC/protection review로만 진행한다. 기존 테스트를 삭제·약화하지 않고 설계 산출물 추적성 회귀 테스트를 추가한다. SOURCE_REVIEW_REGISTER, PROJECT_STATE, LANGUAGE_AUDIT 및 이 큐를 갱신하고 최종 SHA Push/PR CI를 확인한다.
+**완료 기준:** F280039C PZ pin map 후보를 기준으로 custom KiCad symbol과 exact footprint/land pattern을 독립 감사하고, boot/JTAG/reset/power/decoupling, PWM/ADC/encoder/CAN FD/fault interface를 확정한 뒤 실제 KiCad schematic/PCB를 커밋한다. ERC/DRC를 실행하고 모든 경고/예외를 검토한다. AC front-end는 source-backed calculation, rating/thermal/isolation/EMC/protection review로만 진행한다. 기존 테스트를 삭제·약화하지 않고 설계 산출물 추적성 회귀 테스트를 추가한다. SOURCE_REVIEW_REGISTER, PROJECT_STATE, LANGUAGE_AUDIT 및 이 큐를 갱신하고 최종 SHA Push/PR CI를 확인한다.
 
 **차단/안전 경계:** motor/output power/current, encoder electrical interface, power tolerance, regen sink, thermal, EMC/safety standard, AC front-end ratings remain TBD. 실제 측정·타깃 빌드·SIL/HIL·물리 시험을 수행했다고 주장하지 않는다. **NO STACK / NO POWER** 유지. PR #3 Open/Draft/Unmerged 유지.
 
@@ -65,3 +65,6 @@
 
 
 **제품 설계 전환 기록(2026-11-29):** 시스템/AC 입력 토폴로지 문서와 F280039C PZ 제어 보드 예비 설계 입력을 추가했다. 다음 활성 작업은 F280039C PZ package pin-by-pin audit 및 native KiCad schematic/PCB 작성이다. 아직 KiCad 파일/ERC/DRC는 없다.
+
+
+**2026-11-29 pin-map update:** F280039C PZ 100-pin package signal map and preliminary ePWM/ADC/eQEP/MCAN/JTAG assignments have been recorded in `design/TMS320F280039C_PZ_100PIN_PINMAP.csv`. Next step is custom KiCad symbol creation and independent package/land-pattern audit, then schematic capture, PCB placement/routing and ERC/DRC. Native KiCad files do not yet exist.
