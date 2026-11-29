@@ -134,7 +134,7 @@ class RepositoryContractTests(unittest.TestCase):
             "## 6. 메모리 모델(memory model)",
             "## 7. const, volatile, atomic",
             "### 12.0 C 표준·구현 정의 동작·ABI 계약",
-            "## 11. 단위 시험 경계(unit-test seam)",
+            "## 11. 단위 시험 경계(test seam)와 호스트 시험",
             "## 17. 검증 서식",
             "## 19. 장 완료 기준",
         ):
