@@ -40,7 +40,7 @@
 MOSFET의 온 상태 도통은 대략 \(R_{DS(on)}\)으로 모델링한다.
 
 \[
-P_{cond}\approx I_{D,rms}^{2}R_{DS(on)}(T_J,V_{GS})
+P_{cond}\approx I_{D,rms,on}^{2}R_{DS(on)}(T_J,V_{GS})
 \]
 
 RDS(on)은 접합 온도(junction temperature)와 게이트 전압에 따라 달라진다. 데이터시트의 25°C 대표값(typical)만으로 최악 조건의 손실을 계산해서는 안 된다. 바디 다이오드의 역회복(reverse recovery)과 출력 커패시턴스의 충·방전도 스위칭 손실에 영향을 준다.
@@ -161,7 +161,7 @@ V_L=L_S\frac{di}{dt}
 
 ### 4.3 가상 Miller 전류 계산
 
-가정: \(C_{GD}=40\ pF\), \(dV_{DS}/dt=20\ V/ns\).
+가정: \(C_{GD,eff}=40\ pF\), \(dV_{DS}/dt=20\ V/ns\).
 
 \[
 I_M=40\times10^{-12}\times20\times10^9=0.8\ A
@@ -258,7 +258,7 @@ C_{BOOT}\ge\frac{Q_{total}}{\Delta V_{BS,allow}}
 - 허용 droop \(\Delta V=1.0\ V\)
 
 \[
-Q_{total}=60nC+(0.2mA)(1ms)+20nC
+Q_{total}=60nC+(0.2mA)(1ms)+20nC+0nC
 =60+200+20=280nC
 \]
 
@@ -424,7 +424,7 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 1. MOSFET conduction loss의 단순식을 쓰고 \(I=5 A, R=20m\Omega\)일 때 계산하라.
 2. \(Q_G=80nC\), transition time=40ns일 때 평균 gate current 근사는?
 3. \(Q_{GD}=24nC\), Miller current=0.8A일 때 Miller time은?
-4. \(C_{GD}=30pF\), \(dv/dt=10V/ns\)일 때 Miller current는?
+4. \(C_{GD,eff}=30pF\), \(dv/dt=10V/ns\)일 때 Miller current는?
 5. \(L=2nH\), \(di/dt=1A/ns\)일 때 inductive voltage는?
 6. \(t_{off,max}=150ns, t_{on,min}=70ns, skew+jitter=30ns, margin=20ns\)이면 deadtime budget은?
 7. Deadtime을 너무 길게 하면 어떤 손실/왜곡이 증가할 수 있는가?
@@ -507,6 +507,7 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 ## 13. 공식·전문 출처 교차검증
 
 ### 13.1 실리콘 MOSFET 게이트 물리와 구동
+- Texas Instruments, [*Fundamentals of MOSFET and IGBT Gate Driver Circuits (Replaces SLUP169)*, SLUA618A Rev. A](https://www.ti.com/lit/ml/slua618a/slua618a.pdf), March 2017, revised October 2018 — 게이트 전하 구간, Miller plateau, 출력 임피던스와 게이트 구동 손실을 다룬다. 보고서가 다루는 소자 유형과 시험 가정에만 적용하며 GaN 전용 설계 지침은 아니다.
 - Infineon, [*Gate drive for power MOSFETs in switching applications*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf), AN_2203_PL18_2204_004502, V1.0, 2022-04-20 — 게이트 한계, 게이트 전하, 구동 전류와 하이사이드/절연형 드라이버를 다룬다. 적용 범위는 실리콘 MOSFET이며 IGBT/WBG 소자에 대한 직접 근거로 사용하지 않는다.
 - Infineon, [Gate Driver Requirements for MOSFETs, IGBTs, SiC MOSFETs and GaN HEMTs](https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan) — 소자별 게이트 전압, UVLO, 소스/싱크 전류, CMTI와 보호 기능 선정 개요.
 - onsemi, [AND9987/D](https://www.onsemi.com/pub/collateral/and9987-d.pdf) — Miller 커패시턴스에 의한 오동작 턴온과 IGBT 능동 Miller 클램프 사례를 설명한다. 예시 수치는 보편값이 아니다.
@@ -521,7 +522,6 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 - TI, [SLYA091, *Does My Design Need a Miller Clamp?*](https://www.ti.com/document-viewer/lit/html/SLYA091), 2024년 12월 — Miller 클램프 선정과 기생 전류 경로의 고려사항을 설명한다.
 - ST, [STGAP4S 데이터시트 DS13833 Rev. 6](https://www.st.com/resource/en/datasheet/stgap4s.pdf), 2024년 12월 — 프로그래밍 가능한 DESAT/OCP, UVLO/OVLO, 완만한 턴오프, Miller 클램프와 진단 출력을 제공하는 절연형 드라이버 사례다. AEL-002 선정 부품이 아닌 기능 비교용 참고 사례다.
 - onsemi, AND9987/D — IGBT의 기생 턴온/Miller 클램프.
-undefined
 
 ### 13.4 부트스트랩 전원
 - Infineon, [AN-1123, *Bootstrap Network Analysis*](https://www.infineon.com/dgdl/Infineon-Bootstrap_Network_Analysis-ApplicationNotes-v01_00-EN.pdf?fileId=5546d462533600a40153559692661096), Rev. 1.01, 2024-11-20 — 부트스트랩 전하, 충전 갱신 제한과 집적 부트스트랩 동작을 다룬다.
@@ -544,15 +544,15 @@ undefined
 
 AEL-002는 24–48 VDC 입력의 단축 서보 드라이브 개념이다. 전력단의 정확한 BOM, 모터, 부하, 전류, 냉각, 스위칭 주파수와 보호 아키텍처는 아직 확정되지 않았다. BOOSTXL-3PHGANINV는 선행 조사에서 검토한 후보 평가 플랫폼일 뿐이며, 특정 스위치·드라이버 또는 게이트 구동 회로가 AEL-002 제품에 포함된다고 가정하지 않는다.
 
-현재 확정된 실측 사실:
-- MOSFET/GaN/IGBT order code: TBD
-- gate driver part and bias supply: TBD
-- VGS/VGE on/off values: TBD
-- gate resistance and split output: TBD
-- deadtime: TBD
-- OCP/DESAT/UVLO thresholds and blanking: TBD
-- hardware inhibit routing and latch: TBD
-- thermal path and junction limits: TBD
-- double-pulse/physical test authorization: NOT AUTHORIZED
+미확정 설계 입력과 실측 상태:
+- MOSFET/GaN/IGBT 주문 코드: TBD / NOT MEASURED
+- 게이트 드라이버 부품과 바이어스 전원: TBD / NOT MEASURED
+- VGS/VGE 턴온·턴오프 값: TBD / NOT MEASURED
+- 게이트 저항과 분리 출력 구성: TBD
+- 데드타임: TBD / NOT MEASURED
+- OCP/DESAT/UVLO 임계값과 블랭킹: TBD
+- 하드웨어 차단 경로와 래치: TBD
+- 열 경로와 접합 한계: TBD / NOT MEASURED
+- 이중 펄스/물리 시험 승인: NOT AUTHORIZED
 
 **안전 상태: NO STACK / NO POWER.**
