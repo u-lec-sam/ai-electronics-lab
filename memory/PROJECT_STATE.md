@@ -558,3 +558,38 @@
 - Chapter 14 remains **partial (first technical revision)**; residual terminology consistency, independent engineering review and exact target-part validation remain. AEL-002 switch/driver BOM, VGS/VGE, Qg, Rg, deadtime, protection thresholds, thermal path and actual measurements remain TBD / NOT MEASURED. No physical double-pulse, gate waveform, power-stage fault injection, stack, power, measurement, HIL or motor motion occurred.
 - PR #3 remains open/draft/unmerged. **NO STACK / NO POWER** remains active.
 - This state record is a subsequent commit; its resulting HEAD must receive its own Push/PR CI confirmation before final validation is claimed.
+
+
+## 2026-11-29 — Engineering Academy Chapter 12 communications and diagnostics Korean-first technical revision
+
+**Baseline**
+- At task start, branch `agent/ael-002-48v-modular-servo-brief` HEAD was `071a2eba1cbcb334273edaf1ad6d43ecea4751bc`.
+- PR #3 remained open, draft and unmerged.
+- Exact baseline Push CI #562 and PR CI #563 both completed successfully on that SHA.
+- Re-read the repository portal, language policy/audit, operator queue, project state, Chapters 00–19, source register, lesson checklist, AEL-001/AEL-002 READMEs, common operating docs and BOOSTXL/SENS007 audit docs.
+
+**Chapter 12 technical changes**
+- Korean-first revision of UART 8-N-1 throughput/framing, RS-485 two-wire half-duplex DE/RE and UART TC sequencing, termination/fail-safe bias/stub constraints, Classical CAN/CAN FD frame and identifier semantics, arbitration, bit timing, error-active/error-passive/bus-off and bounded recovery.
+- Added CAN high-speed physical-layer termination guidance: two physical bus ends, nominal 120 Ω termination for a 120 Ω cable, 60 Ω parallel equivalent, short stubs, split-termination scope and explicit distinction from RS-485 fail-safe bias.
+- Corrected the worked CAN bus-load arithmetic: 130 bit/frame × (2×1,000 + 4×100) frame/s = 312,000 bit/s; at 500 kbit/s this is 62.4%, not 260,000 bit/s / 52%. Average load is not a worst-case response-time proof.
+- Clarified CAN FD CRC length as 17 bit for 0–16 byte payload and 21 bit for 20–64 byte payload; explicitly kept CAN XL outside this chapter's Classical CAN/CAN FD scope.
+- Reviewed the 2024 ISO 11898-1 edition and 2026 ISO 11898-2 edition; ISO 11898-2:2024 is withdrawn and is not used as the latest physical-layer reference.
+- Clarified RS-485 educational bias result: approximately 0.211 V differential, only approximately 11 mV nominal margin over a ±0.200 V receiver threshold before supply/resistor/load/noise tolerances; not a design recommendation.
+- Defined educational application CRC coverage and escape order, payload-length meaning, explicit little-endian serialization, 16-bit sequence wrap with C integer-promotion caution, local monotonic freshness semantics and the fact that CRC/sequence do not authenticate a sender.
+- Preserved COM-01 through COM-26 fault-injection identifiers and added a host/SIL execution procedure and acceptance criteria. No hardware bus test was performed or authorized.
+
+**Files changed**
+- `docs/academy/12-embedded-communications-and-diagnostics.md`
+- `evals/test_repository_contract.py` — added Chapter 12 Korean-first contract regression; no existing tests deleted or weakened.
+- `docs/academy/SOURCE_REVIEW_REGISTER.md`
+- `docs/academy/LESSON_REVIEW_CHECKLIST.md` — new communications/diagnostics section P.
+- `docs/LANGUAGE_AUDIT.md` — Chapter 12 set to partial (first technical revision).
+- `docs/ONE_BUTTON_OPERATOR_LOOP.md` — active next task advanced to Chapter 15; queue Chapter 15 → Chapter 10 → BOOSTXL interface/test plan → SENS007 enable/power-jumper audit.
+- This project state entry.
+
+**Evidence and limitations**
+- All calculations are illustrative/model-derived; no AEL-002 MCU, UART/CAN peripheral, transceiver, pinout, bus rate, network topology, termination, isolation, timeout or stop profile was frozen. Actual values remain TBD / NOT MEASURED.
+- Chapter 12 remains **partial (first technical revision)** pending independent review, residual Korean/table/diagram review and target-specific verification.
+- No actual UART/CAN waveform, bus integrity, EMC, isolation, HIL, board stack, power-up, physical flash, motor motion or hardware measurement was performed.
+- **NO STACK / NO POWER** remains active. PR #3 must remain open/draft/unmerged absent explicit authorization.
+- The post-edit exact HEAD Push/PR CI and README link validation are pending the final documentation commit and will be recorded separately.
