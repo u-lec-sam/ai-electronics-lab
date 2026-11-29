@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest fully validated content SHA:** `402719e66875e34926b353282025d83c42aadb15` (Push CI #728 / PR CI #729 success)  
+**Latest fully validated content SHA before AC-input requirement correction:** `acf50663f2723f4ac73d36602592292d3264937f` (Push CI #730 / PR CI #731 success)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -11,9 +11,9 @@
 - Public GitHub repository; connected GitHub integration has read/write permissions.
 - MCU families in scope: STM32, TI MSPM0, C2000, MSP430, ESP32, and future profiles.
 - AEL-001 remains a preliminary STM32G0B1CET6 LQFP48 sensor/I/O controller brief. No native KiCad schematic/PCB or flashable firmware is claimed.
-- AEL-002 has been added on candidate branch `agent/ael-002-48v-modular-servo-brief` as a preliminary modular low-voltage servo-drive concept; not yet merged at this snapshot.
+- AEL-002 is a preliminary iX7-style modular industrial servo-drive concept; product input requirements are 3-phase 380 VAC and single-phase 220 VAC. Low-voltage 24–48 VDC BOOSTXL work is a separate control-algorithm evaluation path. Not yet merged.
 - AEL-002 benchmark distinguishes LS Mecapion iX7NH network servo from iX7M multi-axis servo.
-- AEL-002 first prototype scope is one axis, external 24–48 VDC bus, three-phase PMSM/BLDC, guarded bench evaluation. No mains power stage or component ratings are frozen.
+- AEL-002 product input requirements: 3-phase 380 VAC and single-phase 220 VAC, three-phase PMSM/BLDC motor output, modular iX7-style architecture. Whether one SKU accepts both inputs or separate input-specific modules/SKUs is TBD. BOOSTXL 24–48 VDC is only a low-voltage control evaluation path, not the product input. No ratings/topology are frozen.
 - Candidate MCU: TI C2000 F280039C/F28003x; alternative: STM32G4. Neither is frozen.
 - AEL-002 candidate PR #3: https://github.com/u-lec-sam/ai-electronics-lab/pull/3 (draft, awaiting review; not merged).
 - Candidate CI run #43 on commit `2f2d47ec1678043966815d1687eabdccd8ce8bf0`: success. Run #41 failed due to a contract regression in the operator document; the assertions were preserved and the document corrected. Run #43 then passed.
@@ -752,3 +752,12 @@
 - Chapter 16 한국어/교차 도메인 계약 테스트를 추가했고 기존 테스트는 삭제·약화하지 않았다. PR #3은 Open/Draft/Unmerged이며 병합하지 않았다.
 - 이 기록 이후의 문서 메타데이터 커밋 SHA와 그 SHA의 Push/PR CI는 PR #3 검증 댓글에서 최종 확인한다.
 - 물리 보드 검사·전원 인가·모터 시험·HIL·실제 ADC/PWM/Bode 측정은 수행하지 않았다. **NO STACK / NO POWER** 유지.
+
+
+## AEL-002 AC input requirement correction — 2026-11-29
+
+- User's explicit product requirement is iX7-style industrial modular servo drive with **3-phase 380 VAC** and **single-phase 220 VAC** input configurations. Previous 24–48 VDC-only product framing was incorrect and is superseded.
+- 24–48 VDC BOOSTXL-3PHGANINV remains only a low-voltage control/FOC/sensing firmware evaluation platform. It does not validate the AC mains front end or high-voltage DC link.
+- Single-phase 220 VAC and three-phase 380 VAC must be treated as distinct input cases. Ideal rectified peaks (311 VDC and 537 VDC respectively) are explanatory calculations only, not design ratings.
+- One universal SKU versus input-specific power modules/SKUs remains an architecture decision. Rectifier/PFC, DC-link ripple, inrush/precharge, input current/derating, phase-loss, regen, discharge, isolation/clearance, PE, EMC, thermal and protection analyses are required.
+- No AC power stage was built or energized. **NO STACK / NO POWER**.
