@@ -437,3 +437,10 @@ The custom symbol/footprint pin numbers are generated from the 100-row repositor
 | Silicon errata | SPRZ496E Rev. E, revised 2026-08 | Revision 0 advisories include BOR/XRSn, CMPSS/AGPIO/ADC, ePWM blanking/trip, eQEP index/direction, MCAN Tx order and ADC behavior. Verify REVID. |
 | Software mux | C2000Ware DriverLib/SysConfig, https://www.ti.com/tool/C2000WARE and https://www.ti.com/tool/SYSCONFIG | Compare generated SysConfig output, GPIO_setPinConfig() and device pin-map headers before freezing mux. No generated SysConfig output or target build yet. |
 
+
+
+## 2026-11-30 — current C2000Ware/SysConfig release baseline
+
+TI lists C2000Ware **26.02.00.00.LTS**, released 2026-09-30. Release notes list F28003x device support and DriverLib at 26.02.00.00, with CCS 21.0.1 / C2000 compiler 25.11.1.LTS as validated minimum. Official SysConfig guide confirms generated device initialization, package-specific PinMux and configuration validation; GPIO DriverLib guide confirms GPIO_setPinConfig() and device pin_map.h mapping constants. Before pinout freeze, select exact TMS320F280039C / F28003x_100PZ in SysConfig, generate output, and compare against SPRSP61C Table 5-1. This repository has not installed the export-controlled package, generated .syscfg output or run target build.
+
+Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html ; https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html ; https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/gpio.html
