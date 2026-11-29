@@ -443,7 +443,7 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 - ISR stack 사용량 증가
 - 우선순위 역전과 starvation
 - 낮은 priority 처리의 무한 지연
-- interrupt storm
+- 인터럽트 폭주
 - peripheral flag와 acknowledge 순서 오류
 
 모든 ISR에서 nesting을 켜는 것이 빠른 설계는 아니다. 최소한의 hard real-time ISR을 짧게 유지하고, 긴 계산·통신·로그는 낮은 우선순위 task 또는 background loop로 이동한다.
@@ -480,12 +480,12 @@ L_{\mathrm{software}}
 빠른 제어 ISR에 적합한 작업:
 
 - ADC 결과·DMA buffer의 유효성 검사
-- timestamp와 상태 snapshot 확보
+- timestamp와 상태 스냅샷 확보
 - 전류 offset/scale 보정
 - Clarke/Park와 전류 PI
 - 전압 제한 및 inverse transform
 - 다음 PWM shadow 값 기록
-- fault 상태 검사 및 제한된 진단 카운터 갱신
+- 고장 상태 검사와 제한된 진단 카운터 갱신
 
 일반적으로 ISR 밖으로 보내야 하는 작업:
 
@@ -553,7 +553,7 @@ C 언어에서 volatile은 최적화 제약을 위한 한정자이지, 여러 �
 - 측정값
 - 측정/취득 기준 timestamp
 - sequence 또는 generation counter
-- validity/status flags
+- 유효성·상태 플래그
 - overflow/timeout/CRC/overrun 진단
 - scale/calibration version 또는 configuration ID
 
@@ -649,7 +649,7 @@ f_{\mathrm{PWM}}\approx\frac{f_{\mathrm{TBCLK}}}{2R}
            |
        제어 ISR
            |
-      PWM compare shadow
+      PWM 비교값 shadow 레지스터
            |
      다음 지정 load 이벤트
            |
@@ -846,7 +846,7 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 
 다음 조건을 만족하지 못하면 angle을 무기한 외삽하지 않는다.
 
-- sensor status valid
+- 센서 상태가 유효함
 - timestamp가 단조 증가하거나 wrap을 올바르게 처리
 - sample age가 허용 범위 이내
 - speed/acceleration 추정값이 유효 범위
@@ -888,9 +888,9 @@ WCET에 영향을 주는 요소:
 - fixed/floating point 명령 및 라이브러리 경로
 - memory wait state와 flash prefetch
 - cache hit/miss가 있는 MCU
-- DMA/bus arbitration
+- DMA·버스 중재
 - interrupt nesting과 masking
-- critical section
+- 임계 구역
 - compiler optimization과 LTO
 - fault/diagnostic 경로
 - input-dependent 알고리즘 반복 횟수
@@ -950,8 +950,8 @@ Overrun을 발견하면 다음을 기록한다.
 - 실행 시작/종료 시간
 - 예상/실제 WCET
 - interrupt nesting 및 pending 상태
-- ADC sequence/ DMA generation
-- sensor sample age
+- ADC 순번·DMA 세대 번호
+- 센서 표본의 경과 시간
 - PWM shadow load deadline 통과 여부
 - fault reason와 counter
 
@@ -1009,8 +1009,8 @@ Watchdog은 소프트웨어가 정상적인 진행을 멈추거나 정해진 시
 - ADC conversion/DMA buffer 정상 완료 확인
 - sensor data freshness 확인
 - scheduler heartbeat 정상 확인
-- no unhandled interrupt storm
-- no repeated deadline miss
+- 처리되지 않은 인터럽트 폭주가 없음
+- 마감 시간 위반이 반복되지 않음
 - safety state가 watchdog feed를 허용하는 상태인지 확인
 
 Watchdog timeout은 CPU clock, low-power mode, peripheral clock domain, oscillator failover와 독립성 조건에 따라 달라질 수 있다. actual timeout은 TBD다.
@@ -1150,7 +1150,7 @@ TI TMS320F28003x Real-Time MCUs Silicon Errata SPRZ496E Rev. E (2026-08)의 advi
 | C28 | Fast Integer Division(FID)·DIVF64 계산 결과 오류 advisory | 해당 명령·라이브러리 사용 여부, compiler/CGT version과 제조사 workaround 확인 |
 | eQEP | PCRM=0에서 index pulse 활성 중 방향이 바뀌면 position counter가 최대 ±4 count 잘못 reset될 수 있음 | index·방향 전이 동시 조건, position reset policy와 error flag 검토 |
 | PIE/CPU | back-to-back PIEACK write와 CPU interrupt mask clear 이후 spurious nested interrupt | 중첩 인터럽트와 acknowledge/critical-section 순서 |
-| ePWM | blanking window 끝에 trip이 활성 상태로 남으면 ePWM glitch 가능 | trip polarity·blanking window·active fault 시 출력 상태 |
+| ePWM | trip source가 blanking window 종료 후 3 ePWM clock 이내에 비활성화되면 ePWM glitch가 발생할 수 있음 | trip polarity·blanking window·active fault 시 출력 상태와 종료 후 3 clock 조건 |
 | ePWM | blanking window 시작 후 첫 3 cycle 동안 trip event가 필터링되지 않음 | 필터 초기 구간을 정상 동작으로 오인하지 않음 |
 | ePWM | one-shot/CBC trip event의 DCxEVTy.force가 trip condition을 설정하지 못하는 조건 | software force를 독립 hardware trip proof로 간주하지 않음 |
 
@@ -1169,13 +1169,13 @@ TI F28003x DriverLib 문서에는 SYSCTL clock configuration, ePWM time-base/eve
 다음 값은 계산 연습용이며 실제 AEL-002 설정이 아니다.
 
 - PWM 주파수: 20 kHz → 주기 50 μs
-- ADC acquisition: 0.5 μs
-- ADC conversion: 0.8 μs
-- DMA publish/ISR entry overhead: 0.7 μs
+- ADC 획득 시간: 0.5 μs
+- ADC 변환 시간: 0.8 μs
+- DMA 데이터 공개·ISR 진입 오버헤드: 0.7 μs
 - FOC 계산 WCET 가정: 5.0 μs
-- PWM shadow write: 0.5 μs
+- PWM shadow 기록 시간: 0.5 μs
 - 다음 active load까지 대기 최악: 20 μs
-- sensor timestamp age at ADC aperture: 30 μs
+- ADC 표본화 시점에서 센서 timestamp의 경과 시간: 30 μs
 - 전기 각속도: 500 rad/s
 
 ADC aperture에서 sensor age가 30 μs라면 일정 속도 가정의 angle correction은
