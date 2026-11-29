@@ -88,6 +88,8 @@ TI SPRSP61C Rev. C §6.12.1.2.4에 따르면 내부 VREG는 VDDIO에서 1.2 V를
 
 ## 6.1 F280039C PZ 100-pin 예비 핀 할당
 
+전체 100-pin package map은 [TMS320F280039C_PZ_100PIN_PINMAP.csv](TMS320F280039C_PZ_100PIN_PINMAP.csv)에 별도 추적한다.
+
 TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table 5-1의 mux table을 대조한 **회로 설계용 후보 핀 할당**이다. 이 표는 datasheet pin assignment와 GPIO mux position을 근거로 한 설계 제안이며, SDK SysConfig/HAL, silicon errata, analog acquisition timing 및 실제 board routing과의 교차 검토 전에는 승인된 PCB netlist가 아니다.
 
 | 기능 | TI GPIO / peripheral | PZ package pin | Mux / analog function | 설계 사용 |
