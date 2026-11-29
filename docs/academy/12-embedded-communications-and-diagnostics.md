@@ -444,104 +444,104 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 
 | 항목 | 정의/결정 | 현재 상태 |
 |---|---|---|
-| PHY | UART/RS-485/CAN/CAN-FD | TBD |
-| Transceiver/order code | exact part/revision | TBD |
-| Connector/pinout | pin, polarity, shield/reference | TBD |
-| UART baud/parity/stop | exact config/tolerance | TBD |
-| CAN nominal/data bit rate | exact timing | TBD |
-| CAN ID map | ID format, priority, cycle, DLC | TBD |
-| Network topology | node count, cable, stub | TBD |
-| Termination/bias | value, location, load calculation | TBD |
-| Isolation/common-mode | barrier, CMTI, grounding | TBD |
-| Protocol version/schema | compatibility, message layout | TBD |
+| 물리계층(PHY) | UART/RS-485/CAN/CAN FD | TBD |
+| 트랜시버·주문 코드 | 정확한 부품 번호와 개정 | TBD |
+| 커넥터·핀 배열 | 핀, 극성, 실드·기준 접지 | TBD |
+| UART baud/parity/stop | 정확한 설정과 허용 오차 | TBD |
+| CAN 명목/데이터 bit rate | 정확한 비트 타이밍 | TBD |
+| CAN ID 할당표 | ID 형식, 우선순위, 주기, DLC | TBD |
+| 네트워크 토폴로지 | 노드 수, 케이블, 분기선 | TBD |
+| 종단·바이어스 | 값, 위치, 부하 계산 | TBD |
+| 절연·공통모드 | 절연 장벽, CMTI, 접지 | TBD |
+| 프로토콜 버전·스키마 | 호환성, 메시지 배치 | TBD |
 | CRC | algorithm, init, reflection, xorout, wire order | TBD |
-| Sequence/session | width, wrap, replay policy | TBD |
-| Timestamp | clock, tick, synchronization, wrap | TBD |
-| Timeout/stop policy | per-message deadline and action | TBD |
-| SDK/driver/compiler | exact target and version | TBD |
-| Safety authority | arm/clear/re-arm owner | TBD |
+| 순번·세션 | 비트 폭, 순환, 재전송 정책 | TBD |
+| 타임스탬프 | clock, tick, 동기화, 순환 | TBD |
+| 시간 초과·정지 정책 | 메시지별 deadline과 응답 | TBD |
+| SDK/driver/compiler | 정확한 타깃과 버전 | TBD |
+| 안전 권한 주체 | arm/clear/re-arm 승인 주체 | TBD |
 
 ### 13.2 메시지 계약
 
-| Field | Required definition |
+| 필드 | 필수 정의 |
 |---|---|
-| Message ID/type | unique and versioned |
-| Producer/direction | node/service |
-| Purpose | command/telemetry/diagnostic/parameter/update |
-| Payload length | min/max/exact |
-| Schema | offset, width, endian, signedness |
-| Unit/scale | SI unit, resolution, valid range |
-| Sequence | source, width, duplicate/out-of-order policy |
-| Timestamp | clock domain, tick, age semantics |
-| Integrity | link CRC + application CRC/MAC as needed |
-| Timeout | deadline and stale action |
-| State permission | states accepting message |
+| 메시지 ID/형식 | 고유하며 버전 관리 |
+| 송신 주체·방향 | 노드/서비스 |
+| 목적 | command/telemetry/diagnostic/parameter/update |
+| 페이로드 길이 | 최소/최대/정확한 길이 |
+| 스키마 | offset, width, endian, signedness |
+| 단위·스케일 | SI 단위, 분해능, 유효 범위 |
+| 순번 | 출처, 비트 폭, 중복·순서 역전 정책 |
+| 타임스탬프 | clock domain, tick, age 의미 |
+| 무결성 | link CRC + 필요 시 application CRC/MAC |
+| 시간 초과 | deadline과 stale 응답 |
+| 상태 권한 | 메시지를 수락할 수 있는 상태 |
 | ACK | received/accepted/applied/rejected |
-| Fault behavior | counter, record, safe state |
-| Verification | test ID, evidence, commit SHA |
+| 고장 응답 | counter, record, 안전 상태 |
+| 검증 | 시험 ID, 증거, commit SHA |
 
 ### 13.3 고장 주입 행렬
 
-| Test | Injection | Expected behavior |
+| 시험 ID | 고장 주입 | 기대 동작 |
 |---|---|---|
-| COM-01 | truncated frame/missing EOF | discard, resync, count |
-| COM-02 | malformed escape | reject, bounded parser memory |
-| COM-03 | payload length too large | reject before access |
-| COM-04 | CRC bit flip | reject, mailbox unchanged |
-| COM-05 | unsupported major version | reject |
-| COM-06 | reserved flag set | reject |
-| COM-07 | duplicate sequence | no double apply |
-| COM-08 | old/replay sequence | reject and count |
-| COM-09 | sequence wrap | modular compare correct |
-| COM-10 | timeout/stale command | invalidate, defined stop/inhibit |
-| COM-11 | RX burst/queue full | bounded drop, no FOC deadline miss |
-| COM-12 | UART overrun/framing/parity | discard affected frame, resync |
-| COM-13 | two RS-485 drivers active | contention prevented by design |
-| COM-14 | DE released before UART TC | truncated byte detected |
-| COM-15 | wrong CAN timing/termination | error counters visible |
-| COM-16 | CAN bus-off | inhibit TX, record, bounded recovery, disarmed |
-| COM-17 | repeated bus-off | retry budget exhausted, lockout |
-| COM-18 | high-priority CAN burst | lower-priority latency measured |
-| COM-19 | DMA ownership violation | consumer rejects snapshot |
-| COM-20 | parameter block loss/reorder | abort/retry, active record unchanged |
-| COM-21 | valid CRC but out-of-range command | application reject |
-| COM-22 | command while fault latched | reject, latch remains |
-| COM-23 | remote fault-clear request | reject, no state transition |
-| COM-24 | link restored after timeout | drive remains DISARMED |
-| COM-25 | link ACK but command not applied | status not falsely marked applied |
-| COM-26 | interrupted firmware update | recovery/rollback, no arm |
+| COM-01 | 잘린 프레임/EOF 누락 | 폐기, 재동기화, 횟수 기록 |
+| COM-02 | 잘못된 escape | 거부, parser 메모리 상한 유지 |
+| COM-03 | payload length 초과 | 메모리 접근 전에 거부 |
+| COM-04 | CRC bit 변조 | 거부, mailbox 불변 |
+| COM-05 | 지원하지 않는 major version | 거부 |
+| COM-06 | 예약 flag 설정 | 거부 |
+| COM-07 | 중복 sequence | 중복 적용 금지 |
+| COM-08 | 과거/재전송 sequence | 거부 및 횟수 기록 |
+| COM-09 | sequence 순환 | modular 비교 정확성 |
+| COM-10 | timeout/stale command | 무효화, 정의된 정지/inhibit |
+| COM-11 | RX burst/queue full | 상한 내 폐기, FOC deadline miss 방지 |
+| COM-12 | UART overrun/framing/parity | 해당 프레임 폐기, 재동기화 |
+| COM-13 | RS-485 driver 2개 동시 활성 | 설계상 bus contention 방지 |
+| COM-14 | UART TC 전 DE 해제 | 잘린 byte 검출 |
+| COM-15 | CAN timing/termination 오류 | 오류 counter 확인 가능 |
+| COM-16 | CAN bus-off | TX inhibit, 기록, 제한된 복구, disarmed |
+| COM-17 | bus-off 반복 | 재시도 예산 소진, lockout |
+| COM-18 | 고우선순위 CAN burst | 저우선순위 지연 측정 |
+| COM-19 | DMA ownership 위반 | consumer가 snapshot 거부 |
+| COM-20 | parameter block 손실/순서 변경 | 중단/재시도, active record 불변 |
+| COM-21 | CRC 정상이나 범위 초과 command | application reject |
+| COM-22 | fault latch 중 command | 거부, latch 유지 |
+| COM-23 | 원격 fault-clear 요청 | 거부, 상태 전이 없음 |
+| COM-24 | timeout 뒤 link 복구 | drive는 DISARMED 유지 |
+| COM-25 | link ACK이나 command 미적용 | applied로 오표시 금지 |
+| COM-26 | firmware update 중단 | recovery/rollback, arm 금지 |
 
 ### 13.4 타이밍·부하 증거
 
 | 항목 | 기록할 증거 |
 |---|---|
-| UART throughput | bytes/s, frame length, escaping, turnaround |
-| RS-485 DE | waveform vs UART TC and transceiver timing |
-| CAN bus load | message matrix, worst-case stuffing/retry assumptions |
-| CAN response time | priority, burst, jitter, blocking, deadline |
-| CAN-FD timing | nominal/data rate, sample point, clock/cable margin |
-| ISR/DMA | latency, ownership, overrun |
-| FOC interference | WCET/deadline at maximum communication load |
-| Timeout | disconnect injection and detection/action time |
-| Recovery | bus-off/restart attempts/final state |
-| Safety | set/clear race, explicit arm, no auto-resume |
+| UART 처리량 | bytes/s, frame 길이, escaping, turnaround |
+| RS-485 DE | UART TC 및 transceiver timing 대비 waveform |
+| CAN bus load | message matrix, worst-case stuffing/retry 가정 |
+| CAN 응답 시간 | priority, burst, jitter, blocking, deadline |
+| CAN FD timing | nominal/data rate, sample point, clock/cable margin |
+| ISR/DMA | 지연, 소유권, overrun |
+| FOC 간섭 | 최대 통신 부하에서 WCET/deadline |
+| 시간 초과 | 연결 끊김 주입과 검출/응답 시간 |
+| 복구 | bus-off/restart 횟수/최종 상태 |
+| 안전 | set/clear race, explicit arm, 자동 재개 금지 |
 
 ### 13.5 합격 확인표
 
-- [ ] PHY, link framing, application protocol이 분리되어 있다.
-- [ ] parser는 bounded length, timeout, escaping, resync를 가진다.
-- [ ] RS-485는 UART TC 후 DE를 해제한다.
-- [ ] CAN ID, bit timing, bus load, worst-case response time을 분석했다.
-- [ ] error-passive/bus-off와 bounded recovery를 검증한다.
-- [ ] CAN ACK를 application completion으로 오해하지 않는다.
-- [ ] endian/version/length/CRC test vector가 고정됐다.
-- [ ] duplicate/old/stale/replay/out-of-range command를 reject한다.
-- [ ] telemetry snapshot과 DMA ownership이 보장된다.
-- [ ] 통신 부하가 Chapter 10 FOC deadline을 침범하지 않는다.
-- [ ] parameter transfer가 active parameter를 부분 갱신하지 않는다.
-- [ ] 통신은 FAULT_LATCH clear/PWM enable 권한이 없다.
-- [ ] link recovery 뒤 새 explicit arm 전까지 DISARMED다.
-- [ ] 실제 설정은 근거가 없으면 TBD다.
+- [ ] 물리계층(PHY), link framing, application protocol이 서로 분리되어 있다.
+- [ ] parser는 최대 길이, timeout, escaping, 재동기화(resync)를 제한한다.
+- [ ] RS-485는 UART transmission-complete(TC) 이후 DE를 해제한다.
+- [ ] CAN ID, bit timing, bus load 및 최악 응답 시간(worst-case response time)을 분석했다.
+- [ ] error-passive/bus-off와 제한된 복구(bounded recovery)를 검증한다.
+- [ ] CAN ACK를 application 명령 완료로 오해하지 않는다.
+- [ ] endian/version/length/CRC 시험 벡터(test vector)를 고정했다.
+- [ ] duplicate/old/stale/replay/out-of-range command를 거부한다.
+- [ ] telemetry snapshot과 DMA buffer 소유권(ownership)이 보장된다.
+- [ ] 통신 부하가 10장 FOC deadline을 침범하지 않는다.
+- [ ] parameter transfer는 active parameter를 부분 갱신하지 않는다.
+- [ ] 통신에는 FAULT_LATCH clear/PWM enable 권한이 없다.
+- [ ] link 복구 뒤 새 explicit arm 전까지 DISARMED 상태를 유지한다.
+- [ ] 실제 설정은 근거가 확인되지 않으면 TBD로 유지한다.
 
 ### 13.6 호스트/SIL 시험 실행 절차
 
