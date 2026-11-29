@@ -43,7 +43,7 @@ CPU clock은 명령을 실행하는 기준 박자다. 그러나 실제 제어 �
 - DMA가 데이터를 메모리로 옮기는 시간
 - interrupt가 CPU에 전달되고 ISR이 시작되는 시간
 - FOC 계산이 끝나는 시간
-- PWM compare shadow 값이 active 값으로 옮겨지는 시간
+- PWM 비교값 shadow 레지스터 값이 active 값으로 옮겨지는 시간
 - gate driver와 전력 스위치가 실제로 반응하는 시간
 
 CPU가 빠르더라도 ADC가 잘못된 시점에 샘플링하거나, interrupt가 오래 지연되거나, PWM update 경계를 놓치면 제어 지연이 커진다. 따라서 실시간 설계는 **주파수 하나가 아니라 이벤트 사이의 최악 시간**을 관리한다.
@@ -64,7 +64,7 @@ CPU가 빠르더라도 ADC가 잘못된 시점에 샘플링하거나, interrupt�
                     |
             +-------+--------+
             |       |        |
-          Timer    ePWM     ADC clock
+          타이머   ePWM     ADC clock
             |
           eCAP/eQEP 등
 
@@ -411,29 +411,29 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 일반적인 경로:
 
-    peripheral event
+    주변장치 이벤트
          |
-    peripheral flag
+    주변장치 상태 플래그
          |
-    interrupt routing/controller
+    인터럽트 라우팅·컨트롤러
          |
-    priority / mask / pending
+    우선순위·마스크·대기 상태
          |
-    CPU exception entry
+    CPU 예외 진입
          |
-    ISR prologue
+    ISR 진입부
          |
-    application handler
+    응용 처리기
          |
-    flag clear / acknowledge
+    플래그 해제·확인 응답
          |
-    ISR return
+    ISR 복귀
 
 주변장치 interrupt flag, interrupt controller pending bit, CPU global mask는 서로 다른 상태일 수 있다. 어떤 flag를 어떤 순서로 clear/acknowledge해야 하는지는 MCU 문서와 SDK 예제로 확인한다.
 
 ### 6.2 우선순위와 중첩(nesting)
 
-높은 priority interrupt가 낮은 priority ISR을 선점할 수 있는지, 동일 priority가 어떤 순서로 처리되는지, nesting enable이 언제 허용되는지 확인한다.
+높은 우선순위 인터럽트가 낮은 우선순위 ISR을 선점할 수 있는지, 동일 우선순위가 어떤 순서로 처리되는지, 중첩 허용 시점이 언제인지 확인한다.
 
 **C28x/ePIE 적용 주의:** Cortex-M NVIC의 임의 priority 숫자·preemption grouping 규칙을 C28x에 그대로 적용하지 않는다. F28003x TRM은 peripheral → ePIE(PIE) → CPU의 interrupt 경로, CPU interrupt group priority와 각 PIE group 내부 channel priority를 별도로 정의한다. 실제 priority 순서·mask·PIEACK·CPU IFR/IER·INTM·nested enable·acknowledge 순서는 정확한 core/TRM와 silicon errata에 따라 검토한다.
 
@@ -588,7 +588,7 @@ DMA가 CPU 부하를 줄여도 데이터 일관성·버스 경쟁·완료 시점
 | READING | CPU | 소비 중, DMA 덮어쓰기 금지 |
 | ERROR | 안전 처리 로직 | overrun 또는 ownership 위반 |
 
-READY buffer가 CPU가 소비하기 전에 다시 채워져야 하는 상황이면 overrun이다. 오래된 데이터를 조용히 덮어쓰지 말고 sequence gap, missed frame, overrun count를 기록하고 제어 영향에 따라 fault 또는 degraded mode를 선택한다.
+READY 버퍼를 CPU가 소비하기 전에 DMA가 다시 채우려는 상황은 overrun이다. 오래된 데이터를 조용히 덮어쓰지 말고 sequence gap, missed frame, overrun count를 기록하고 제어 영향에 따라 fault 또는 degraded mode를 선택한다.
 
 ### 8.3 캐시와 메모리 일관성
 
@@ -635,25 +635,25 @@ f_{\mathrm{PWM}}\approx\frac{f_{\mathrm{TBCLK}}}{2R}
 
 08장에서 정리한 개념 흐름은 다음과 같다.
 
-    ePWM time-base event
+    ePWM 시간 기준 이벤트
            |
-         SOC A/B
+         SOC A/B 시작 이벤트
            |
-       ADC sample-and-hold
+       ADC 표본·유지
            |
-       acquisition window
+       획득 구간
            |
-       ADC conversion
+       ADC 변환
            |
-      result register/DMA
+      결과 레지스터·DMA
            |
-       control ISR
+       제어 ISR
            |
       PWM compare shadow
            |
-     next defined load event
+     다음 지정 load 이벤트
            |
-      active PWM output
+      실제 반영된 PWM 출력
 
 SOC(Start of Conversion)는 변환 요청 이벤트다. SOC event 시각과 실제 입력 sampling aperture가 같은 시각이라고 단정하지 않는다. ADC trigger synchronizer, arbitration, acquisition window, sample-and-hold 동작이 관여할 수 있다.
 
@@ -693,16 +693,16 @@ ADC conversion time은 acquisition 이후 내부 변환이 완료되어 result�
 스위칭 edge 직후에는 전류 센서, 션트, 증폭기, 배선에 transient가 발생할 수 있다. ADC sample은 스위칭 과도와 충분히 떨어진 유효 창에 배치해야 한다.
 
     PWM carrier (center-aligned, 개념)
-    counter: 0  ->  PERIOD  ->  0
+    카운터: 0  ->  주기값  ->  0
     phase:   / rising  \ falling
 
     PWM:     ____|‾‾‾‾‾‾‾|____
                   ^       ^
-               switching edges
+               스위칭 에지
 
-    ADC:          [ acquisition ]
+    ADC:          [ 획득 구간 ]
                        ^
-                  aperture region
+                  표본화 시점(aperture)
 
 실제 3상 인버터에서는 세 상의 duty와 전류 방향, zero vector/active vector 구간, deadtime, 최소 on/off pulse, shunt topology가 유효 샘플 창을 바꾼다. center-aligned라고 언제나 period 중앙이 최적 샘플 지점인 것은 아니다.
 
@@ -876,7 +876,7 @@ Park transform은 측정 전류와 같은 시각의 각도를 써야 한다. 반
 | 진단·통계·로그 | background | 낮음 |
 | 파라미터 저장/유지보수 | 상태 기반 task | 낮음, blocking 금지 |
 
-실제 우선순위는 safety analysis와 deadline에 따라 정한다. 표의 상대 순서는 개념 예시다.
+실제 우선순위는 안전 분석(safety analysis)과 마감 시간(deadline)에 따라 정한다. 표의 상대 순서는 개념 예시다.
 
 ### 11.2 최악 실행 시간(WCET)
 
@@ -935,7 +935,7 @@ U=\frac{5}{50}+\frac{8}{1000}+\frac{40}{2000}
 =0.1+0.008+0.02=0.128
 \]
 
-CPU utilization 근사는 12.8%다. 그러나 이것만으로 50 μs current loop의 deadline이 보장되는 것은 아니다. sensor ISR가 FOC를 선점하는지, 통신 task가 critical section으로 차단하는지, DMA가 버스 지연을 만드는지 분석해야 한다.
+CPU 이용률 근사는 12.8%다. 그러나 이것만으로 50 μs current loop의 deadline이 보장되는 것은 아니다. sensor ISR가 FOC를 선점하는지, 통신 task가 critical section으로 차단하는지, DMA가 버스 지연을 만드는지 분석해야 한다.
 
 ### 11.5 마감 시간 위반과 실행 초과
 
@@ -1346,15 +1346,15 @@ SOC부터 PWM active update까지의 가상 경로는
 
 기준 클록 8 MHz, \(N=30\), \(M=1\), \(D=2\)인 일반 PLL 모델의 SYSCLK를 구하라.
 
-### 문제 2 — Timer tick과 주기
+### 문제 2 — 타이머 tick과 주기
 
 Timer clock 80 MHz, prescaler 80, up-counter period register \(R=999\)일 때 tick 주파수, tick 시간, event 주파수를 구하라.
 
-### 문제 3 — Capture 주기 측정
+### 문제 3 — 캡처로 주기 측정
 
 Timer tick 5 MHz, 두 동일 edge 사이 count 차이가 12,500이다. 입력 주파수를 구하라.
 
-### 문제 4 — Counter wrap
+### 문제 4 — 카운터 순환
 
 16-bit timer에서 이전 capture 65,520, 새 capture 24다. wrap이 한 번만 있었다고 가정할 때 count delta와 tick 2 MHz에서 시간 간격을 구하라.
 
@@ -1366,23 +1366,23 @@ Timer tick 5 MHz, 두 동일 edge 사이 count 차이가 12,500이다. 입력 �
 
 count/rev = 8,192, 10 ms 동안 count 증가량 256이다. rpm을 계산하라.
 
-### 문제 7 — Input filter 지연
+### 문제 7 — 입력 필터 지연
 
 qualification sample period 0.25 μs, 6개의 동일 샘플을 요구하는 단순 필터를 가정한다. 필터 지연 규모를 구하고, 필터가 너무 길 때 생길 수 있는 문제 두 가지를 설명하라.
 
-### 문제 8 — Interrupt latency budget
+### 문제 8 — 인터럽트 지연 예산
 
 가상 latency 요소가 mask 0.6 μs, higher-priority blocking 0.9 μs, exception entry 0.2 μs, peripheral/bus delay 0.3 μs다. ISR 첫 명령까지의 budget을 구하라.
 
-### 문제 9 — Atomic snapshot
+### 문제 9 — 원자적 스냅샷
 
 32-bit MCU에서 64-bit timer timestamp를 main loop가 읽고 ISR이 갱신한다. torn read가 발생할 수 있는 이유와 두 가지 해결법을 설명하라.
 
-### 문제 10 — ADC settling
+### 문제 10 — ADC 정착 시간
 
 12-bit ADC의 단순 RC settling model에서 \(\tau=15\,ns\)다. 0.5 LSB 기준 acquisition time의 근사 하한을 계산하라.
 
-### 문제 11 — Sensor timestamp angle correction
+### 문제 11 — 센서 timestamp 기준 각도 보정
 
 극쌍수 6, 기계 속도 900 rpm, sensor measurement에서 ADC aperture까지 50 μs다. 일정 속도 가정에서 전기각 변화량을 rad와 degree로 구하라.
 
@@ -1566,7 +1566,7 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 
 10. Texas Instruments, [C2000 ePWM Developer's Guide](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — ePWM time-base와 ADC trigger 구조 보충 자료.
 11. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
-12. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
+11. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
 
 ### 적용 범위와 주의사항
 
