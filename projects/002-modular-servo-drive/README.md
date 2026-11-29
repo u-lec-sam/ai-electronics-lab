@@ -1,282 +1,276 @@
 # AEL-002 — 모듈형 저전압 서보 드라이브
 
-> **한국어 안내:** 이 문서는 AEL-002 단축 저전압 서보 드라이브의 요구사항·설계 근거·검증 상태를 기록한다. 아래의 공식 부품명, 표준·문서 제목, 코드 식별자는 원문 추적을 위해 영어로 유지할 수 있으나 설계 판단과 주의사항은 한국어가 기본이다. 현재 상태는 개념/예비 요구사항이며 출시 설계가 아니다.
+<badge>개념·예비 요구사항</badge>
 
-**상태:** 개념 / 예비 요구사항 (출시 설계 아님)  
-**Benchmark:** LS Mecapion iX7NH and iX7M  
-**Prototype boundary:** one axis, externally supplied 24–48 VDC bus, three-phase PMSM/BLDC, guarded bench evaluation
+이 문서는 AEL-002 단축 저전압 서보 드라이브의 제품 의도, 요구사항, 아키텍처, 후보 부품, 검증 게이트, 펌웨어 및 현재 증거 상태를 기록한다. 공식 부품명·표준·데이터시트 제목·코드 식별자는 원문을 유지하되, 설계 판단과 적용 조건은 한국어로 설명한다. **출시 설계나 인증 완료 제품이 아니다.**
 
-## 1. Product intent
+- **벤치마크:** LS Mecapion iX7NH 및 iX7M
+- **첫 시제품 경계:** 단일 축, 외부 공급 24–48 VDC 버스, 3상 PMSM/BLDC
+- **안전 경계:** 현재 **NO STACK / NO POWER**. 실물 보드 결합·전원 인가·모터 구동·물리적 플래시 기록·HIL 금지.
 
-Develop a general-purpose servo-drive platform rather than a controller tied to one motor. The long-term product is a family of drives sharing a motion-control interface, firmware architecture, diagnostics, and motor/feedback configuration model, with power stages sized independently.
+## 1. 제품 목표
 
-The first prototype is deliberately narrower: one low-voltage axis to prove the control loop, feedback abstraction, protection, commissioning, and reproducible test process. It is **not** an industrial mains-input drive and is not claimed to be compatible with every motor or encoder.
+특정 모터 하나에 종속된 컨트롤러가 아니라, 모션 제어 인터페이스·펌웨어 아키텍처·진단·모터/피드백 설정 모델을 공유하고 전력단은 독립적으로 용량을 정할 수 있는 서보 드라이브 제품군을 장기 목표로 한다.
 
-## 2. Benchmark observations
+첫 시제품은 범위를 의도적으로 좁힌다. 단일 저전압 축에서 제어 루프, 피드백 추상화, 보호, 커미셔닝 및 재현 가능한 시험 절차를 검증하는 것이 목적이다. 산업용 AC 입력 드라이브가 아니며 모든 모터·엔코더와 호환된다고 주장하지 않는다.
 
-| Reference | Publicly documented characteristics | Design implication |
+## 2. 상용 제품 벤치마크
+
+| 기준 제품 | 공개 자료에서 확인된 특징 | AEL 설계에 주는 시사점 |
 |---|---|---|
-| LS Mecapion iX7NH | EtherCAT network servo family; LS lists AC 100–120 V and 200–240 V variants and a broad 0.1–15 kW family. Encoder options include BiSS, quadrature, Tamagawa, Panasonic, EnDat 2.2, SSI, Nikon and optional sinusoidal. ETG lists 125 µs position, 62.5 µs speed and 31.25 µs current control cycles for the registered series entry. | Benchmark the complete drive experience: motor/encoder setup, deterministic control, fieldbus, diagnostics, commissioning and protection—not just the inverter. |
-| LS Mecapion iX7M | LS lists a 200–240 VAC EtherCAT multi-axis family, 0.2–1 kW. | Keep multi-axis expansion as a later product-family direction; do not confuse iX7M multi-axis with iX7NH's network single-axis product family. |
+| LS Mecapion iX7NH | EtherCAT 네트워크 서보 제품군. AC 100–120 V 및 200–240 V 모델, 0.1–15 kW 제품군. BiSS, quadrature, Tamagawa, Panasonic, EnDat 2.2, SSI, Nikon 및 선택형 sinusoidal 엔코더 지원. ETG 등록 항목은 위치 125 µs, 속도 62.5 µs, 전류 31.25 µs 제어 주기를 기재 | 인버터만이 아니라 모터/엔코더 설정, 결정론적 제어, 필드버스, 진단, 커미셔닝 및 보호를 포함한 전체 드라이브 경험을 비교 |
+| LS Mecapion iX7M | AC 200–240 V EtherCAT 다축 제품군, 0.2–1 kW | 다축 확장은 후속 제품군 방향으로 유지. iX7M 다축 제품과 iX7NH 네트워크 단축 제품을 혼동하지 않음 |
 
-Sources:
-- [LS Mecapion drive lineup](https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive)
-- [LS Mecapion manuals and current manual listings](https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo)
-- [EtherCAT Technology Group — iX7NH Series](https://www.ethercat.org/en/products/EF21463130D54BA8BC68CC8DC7935633.htm)
-- [LS ELECTRIC iX7NH product page and downloads](https://nahpdev-web.ls-electric.com/product/1715/ix7nh-servo-drives)
+출처: [LS Mecapion 드라이브 제품군](https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive), [LS 매뉴얼](https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo), [EtherCAT Technology Group — iX7NH](https://www.ethercat.org/en/products/EF21463130D54BA8BC68CC8DC7935633.htm), [LS ELECTRIC iX7NH 제품 페이지](https://nahpdev-web.ls-electric.com/product/1715/ix7nh-servo-drives).
 
-These are benchmark facts, not a claim that AEL-002 already matches the commercial product's performance, safety certification, or motor compatibility.
+위 내용은 벤치마크 자료다. AEL-002가 상용 제품의 성능·안전 인증·모터 호환성을 이미 달성했다는 뜻이 아니다.
 
-## 3. First-prototype requirements
+## 3. 첫 시제품 요구사항
 
-### 3.1 Scope and constraints
+### 3.1 범위와 제약
 
-- One motor axis; three-phase PMSM/IPMSM or BLDC with documented electrical parameters.
-- External, isolated, current-limited DC bench supply; nominal operating range 24–48 VDC.
-- Design envelope must explicitly account for bus transients and regenerative energy. A 48 V nominal bus is not a 48 V maximum bus.
-- No AC mains input, onboard mains rectifier, or 200/400 VAC stage in this prototype.
-- No current, power, torque, speed, or thermal rating is assigned until a specific motor, supply, cooling arrangement, and test envelope are selected.
-- Initial operation on a guarded bench with independent emergency power disconnect; no unattended motion.
+- 문서화된 전기 파라미터를 가진 3상 PMSM/IPMSM 또는 BLDC 단일 축.
+- 외부 절연·전류 제한 DC 벤치 전원, 공칭 동작 범위 24–48 VDC.
+- 버스 과도전압과 회생 에너지를 설계에 포함한다. 48 V 공칭 버스는 최대 48 V라는 뜻이 아니다.
+- 시제품에는 AC 주전원 입력, 온보드 정류기 또는 200/400 VAC 전력단을 포함하지 않는다.
+- 모터·전원·냉각·시험 범위가 선택되기 전까지 전류·전력·토크·속도·열 정격을 부여하지 않는다.
+- 초기 시험은 보호된 벤치와 독립 비상 전원 차단 장치를 전제로 한다. 무인 모션은 허용하지 않는다.
 
-### 3.2 Motion and feedback
+### 3.2 모션과 피드백
 
-- Control foundation: field-oriented current control (FOC) for a three-phase synchronous motor.
-- Command modes staged by maturity: torque/current first; velocity second; position third.
-- Initial feedback target: differential incremental encoder A/B/Z. Hall sensors may be used for coarse commutation/startup where appropriate.
-- Feedback abstraction must separate electrical interface, protocol decoder, calibration, commutation alignment, and motor parameter set.
-- Absolute encoder support is an extension point, not a universal compatibility promise. BiSS-C, EnDat, SSI, Tamagawa and other protocols require specific electrical interfaces, timing, licensing/implementation and per-motor validation.
-- Sensorless operation is a future option; it is not a substitute for verified position feedback in the first closed-loop position-control milestone.
+- 제어 기반: 3상 동기 모터의 필드 지향 전류 제어(Field-Oriented Control, FOC).
+- 명령 모드는 성숙도 순서대로 전류/토크 → 속도 → 위치로 확장한다.
+- 초기 피드백 후보는 차동 증분형 엔코더 A/B/Z다. Hall 센서는 적절한 경우 초기 기동·거친 정류에 사용할 수 있다.
+- 피드백 추상화는 전기 인터페이스, 프로토콜 디코더, 보정, 정류 정렬 및 모터 파라미터를 분리한다.
+- 절대형 엔코더는 확장 지점이지 보편적 호환성 약속이 아니다. BiSS-C, EnDat, SSI, Tamagawa 등은 각각 전기 인터페이스·타이밍·라이선스/구현·모터별 검증이 필요하다.
+- 센서리스는 미래 선택지다. 첫 폐루프 위치 제어 단계에서 검증된 위치 피드백을 대체하지 않는다.
 
-### 3.3 Electrical and protection requirements
+### 3.3 전기 및 보호 요구사항
 
-- Three-phase MOSFET inverter with a gate driver suitable for the chosen DC bus and switching device ratings.
-- Three-shunt phase-current sensing is the preferred first measurement topology for observability and bring-up; ADC sampling must be synchronized to PWM and validated over the usable modulation range.
-- Measure DC-bus voltage and at least power-stage temperature; add motor temperature input where the selected motor provides it.
-- Hardware gate-disable path independent of firmware; cycle-by-cycle overcurrent/fault response where supported by the selected gate driver/comparator.
-- Firmware protections: bus over/undervoltage, overcurrent, overtemperature, overspeed, encoder fault, following error, watchdog and power-stage fault.
-- Define fault latching, reset conditions, safe output state, fault history and event timestamps.
-- Regeneration can raise the DC bus. Provide a validated energy path (external braking resistor/chopper or a supply explicitly capable of sinking energy) and independent bus-overvoltage shutdown before enabling deceleration tests.
-- Add input fuse/current limiting, reverse-polarity strategy, bus discharge verification, connector keying, creepage/clearance appropriate to the actual voltage category, and thermal sensing.
-- A prototype hardware inhibit is not certified STO. Do not claim functional-safety compliance.
+- 선택한 DC 버스와 스위치 정격에 적합한 게이트 드라이버를 갖춘 3상 MOSFET 인버터.
+- 첫 계측 구조는 관측 가능성과 초기 검증을 위해 3-shunt 상전류 센싱을 우선한다. ADC 샘플링은 PWM과 동기화하고 사용 가능한 변조 범위 전체에서 검증해야 한다.
+- DC 버스 전압과 최소 전력단 온도를 측정한다. 모터에 센서가 있으면 모터 온도 입력을 추가한다.
+- 펌웨어와 독립된 하드웨어 게이트 차단 경로를 둔다. 선택한 게이트 드라이버/비교기가 지원하면 cycle-by-cycle 과전류·고장 응답을 사용한다.
+- 펌웨어 보호: 버스 과전압/저전압, 과전류, 과온, 과속, 엔코더 오류, 추종 오차, watchdog 및 전력단 고장.
+- 고장 래치, 리셋 조건, 안전 출력 상태, 고장 이력 및 이벤트 타임스탬프를 정의한다.
+- 회생은 DC 버스 전압을 높일 수 있다. 감속 시험 전에 검증된 에너지 경로(외부 제동 저항/초퍼 또는 에너지 흡수가 명시된 전원)와 독립 버스 과전압 차단이 필요하다.
+- 입력 퓨즈/전류 제한, 역극성 대책, 버스 방전 확인, 커넥터 키잉, 실제 전압 범주에 맞는 연면/공간 거리 및 열 센싱을 설계한다.
+- 프로토타입 하드웨어 inhibit는 인증된 STO가 아니다. 기능 안전 적합성을 주장하지 않는다.
 
-### 3.4 Control, configuration and communications
+### 3.4 제어·설정·통신
 
-- Deterministic PWM/ADC/FOC scheduling with measured worst-case execution time and explicit fault latency.
-- Separate fast current loop from slower speed/position loops and supervisory communications.
-- Commissioning data model: motor nameplate/electrical parameters, encoder type/resolution/direction, pole pairs, phase order, current limits, bus limits, loop gains, inertia/load notes and firmware/hardware revisions.
-- Nonvolatile parameter storage with versioning, CRC, defaults, rollback and export/import.
-- First bring-up interface: isolated USB/UART service interface or equivalent safe bench interface; CAN physical interface may be reserved on the control board.
-- CANopen/CiA 402 is a candidate first industrial motion profile after basic control is stable. EtherCAT/CoE/CiA 402 is a later network module/workstream; do not promise a working EtherCAT stack in the first board.
-- Provide telemetry, alarm trace, command/feedback monitor, parameter backup and firmware update with interrupted-update recovery strategy.
+- PWM/ADC/FOC의 결정론적 스케줄링, 측정된 최악 실행 시간(WCET) 및 명시적인 고장 지연시간.
+- 빠른 전류 루프와 느린 속도/위치 루프, 감독 통신을 분리한다.
+- 커미셔닝 데이터 모델: 모터 명판/전기 파라미터, 엔코더 종류·분해능·방향, 극쌍, 상 순서, 전류 제한, 버스 제한, 루프 이득, 관성/부하 정보, 펌웨어·하드웨어 개정.
+- 비휘발성 파라미터 저장에는 버전, CRC, 기본값, 롤백 및 내보내기/가져오기를 포함한다.
+- 첫 서비스 인터페이스는 절연 USB/UART 또는 동등한 안전 벤치 인터페이스로 한다. CAN 물리 인터페이스는 제어 보드에 예약할 수 있다.
+- 기본 제어가 안정된 뒤 CANopen/CiA 402를 첫 산업 모션 프로파일 후보로 검토한다. EtherCAT/CoE/CiA 402는 후속 네트워크 모듈 작업이다. 첫 보드에서 동작하는 EtherCAT 스택을 약속하지 않는다.
+- 텔레메트리, 알람 추적, 명령/피드백 모니터, 파라미터 백업 및 중단 업데이트 복구 전략을 제공한다.
 
-## 4. Proposed architecture
+## 4. 제안 아키텍처
 
-### 4.1 Functional partition
+### 4.1 기능 분할
 
-1. **Control board:** real-time MCU, clock/reset, isolated service interface, CAN interface footprint, nonvolatile memory, encoder input front ends, digital/analog I/O, hardware fault aggregation and a defined inter-board connector.
-2. **Power stage:** DC input protection and bus capacitance, three-phase MOSFET bridge, gate driver, current shunts/amplifiers, bus-voltage measurement, temperature sensing, braking-energy interface and motor connector.
-3. **Feedback interface:** replaceable/option-capable receiver front ends for differential incremental encoder first; future isolated serial absolute-encoder options only after protocol-specific validation.
-4. **Firmware layers:** hardware abstraction → PWM/ADC and fault drivers → motor/encoder abstraction → FOC/current loop → speed/position loops → command/state machine → parameter/diagnostics/communications.
-5. **Tooling and validation:** host-side unit tests and motor-control math tests, static analysis, firmware build with pinned toolchain, HIL/simulation where available, then guarded bench test records.
+1. **제어 보드:** 실시간 MCU, 클록/리셋, 절연 서비스 인터페이스, CAN 인터페이스 풋프린트, 비휘발성 메모리, 엔코더 입력 프런트엔드, 디지털/아날로그 I/O, 하드웨어 고장 집계 및 정의된 보드 간 커넥터.
+2. **전력단:** DC 입력 보호와 버스 커패시터, 3상 MOSFET 브리지, 게이트 드라이버, 전류 션트/증폭기, 버스 전압 측정, 온도 센싱, 제동 에너지 인터페이스 및 모터 커넥터.
+3. **피드백 인터페이스:** 우선 차동 증분형 엔코더 수신부. 프로토콜별 검증 이후 절연 직렬 절대형 엔코더 옵션을 추가한다.
+4. **펌웨어 계층:** 하드웨어 추상화 → PWM/ADC·고장 드라이버 → 모터/엔코더 추상화 → FOC/전류 루프 → 속도/위치 루프 → 명령/상태 머신 → 파라미터·진단·통신.
+5. **도구·검증:** 호스트 단위 테스트와 모터 제어 수학 테스트, 정적 분석, 고정 도구체인 펌웨어 빌드, 가능한 경우 HIL/시뮬레이션, 이후 보호된 벤치 시험 기록.
 
-The control/power split is a product-family direction, not permission to use an unverified generic connector. Define connector pinout, isolation domains, fault polarity, common-mode limits, sequencing, creepage and EMC before schematic capture.
+제어/전력 분리는 제품군 방향일 뿐 검증되지 않은 범용 커넥터 사용을 허가하지 않는다. 회로도 작성 전 커넥터 핀 배열, 절연 도메인, 고장 극성, 공통 모드 한계, 시퀀싱, 연면 거리 및 EMC를 정의해야 한다.
 
-### 4.2 Candidate control MCU
+### 4.2 제어 MCU 후보
 
-**Primary evaluation candidate: TI C2000 F280039C / F28003x family.** TI's current Motor Control SDK documents Universal Motor Control Lab support for sensored and sensorless FOC, incremental encoder and Hall feedback, multiple current-sense topologies, and a sensored FOC servo-drive-with-CAN example for F28003x. This directly reduces uncertainty for a servo-oriented first prototype.
+**우선 평가 후보: TI C2000 F280039C / F28003x 제품군.** TI Motor Control SDK는 센서/센서리스 FOC, 증분형 엔코더와 Hall 피드백, 여러 전류 센싱 구조, F28003x용 센서 기반 FOC 서보 드라이브+CAN 예제를 문서화한다. 서보 지향 첫 시제품의 불확실성을 줄일 수 있다.
 
-**Alternative: STM32G4 (e.g. STM32G474 family).** ST's motor-control ecosystem provides X-CUBE-MCSDK for PMSM/BLDC FOC, motor profiling and monitoring; ST also documents low-voltage three-phase FOC evaluation with an STM32G431RB board. This remains a viable second platform if ecosystem, availability or cost favors it.
+**대안: STM32G4(예: STM32G474 제품군).** ST의 X-CUBE-MCSDK는 PMSM/BLDC FOC, 모터 프로파일링 및 모니터링을 제공한다. ST는 STM32G431RB 기반 저전압 3상 FOC 평가도 문서화한다. 생태계·수급·비용이 유리하면 두 번째 플랫폼으로 유지한다.
 
-The MCU is not frozen. Before selection, compare exact orderable device/package, PWM and ADC timing, encoder peripherals, CAN/Ethernet needs, memory, toolchain/license, development-board availability and lifecycle.
+MCU는 확정되지 않았다. 정확한 주문 코드/패키지, PWM·ADC 타이밍, 엔코더 주변장치, CAN/Ethernet 요구, 메모리, 도구체인/라이선스, 개발 보드 수급 및 수명주기를 비교한 뒤 선정한다.
 
-Sources:
-- [TI C2000 Motor Control SDK guide](https://software-dl.ti.com/C2000/docs/software_guide/mcsdk.html)
-- [TI C2000Ware MotorControl SDK release notes](https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware_sdk/motorcontrolsdk/5_04_00_00/release_notes.html)
-- [ST STM32 Motor Control ecosystem](https://www.st.com/content/st_com/en/ecosystems/stm32-motor-control-ecosystem.html)
-- [ST UM2538 low-voltage three-phase FOC evaluation manual](https://www.st.com/resource/en/user_manual/um2538-stm32-motorcontrol-pack-using-the-foc-algorithm-for-threephase-lowvoltage-and-lowcurrent-motor-evaluation-stmicroelectronics.pdf)
+출처: [TI C2000 Motor Control SDK](https://software-dl.ti.com/C2000/docs/software_guide/mcsdk.html), [TI C2000Ware MotorControl SDK 릴리스 노트](https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware_sdk/motorcontrolsdk/5_04_00_00/release_notes.html), [ST STM32 Motor Control 생태계](https://www.st.com/content/st_com/en/ecosystems/stm32-motor-control-ecosystem.html), [ST UM2538](https://www.st.com/resource/en/user_manual/um2538-stm32-motorcontrol-pack-using-the-foc-algorithm-for-threephase-lowvoltage-and-lowcurrent-motor-evaluation-stmicroelectronics.pdf).
 
-## 5. Development gates
+## 5. 개발 게이트
 
-1. **G0 — requirements freeze:** select a real motor/encoder, supply current limit, mechanical load, cooling, allowed bus range and intended test environment.
-2. **G1 — control platform proof:** run vendor-supported FOC example on evaluation hardware; verify encoder direction/alignment, current measurement, fault shutdown and logging without custom power hardware.
-3. **G2 — power-stage design:** calculate MOSFET/gate-driver ratings, shunt/amplifier range, bus capacitance, switching losses, thermal path, transient/regen clamp and PCB layout; independently review.
-4. **G3 — schematic/PCB:** capture native KiCad files, run ERC/DRC, review isolation/clearance/current loops/thermal/mechanical constraints and BOM lifecycle.
-5. **G4 — guarded bring-up:** first power with current-limited supply and no motor; verify rails, gate disable and fault response; then low-energy motor tests with mechanical restraint and independent disconnect.
-6. **G5 — servo behavior:** characterize current, speed and position loops, feedback-loss behavior, fault recovery, thermal limits, repeatability and communication timing.
-7. **G6 — productization:** only after evidence, add network modules, broader encoder interfaces, multi-axis variants, EMC/environmental tests and applicable safety/compliance assessment.
+1. **G0 — 요구사항 확정:** 실제 모터/엔코더, 전원 전류 제한, 기계 부하, 냉각, 허용 버스 범위 및 시험 환경을 선정한다.
+2. **G1 — 제어 플랫폼 입증:** 평가 하드웨어에서 제조사 FOC 예제를 실행하고, 커스텀 전력 하드웨어 없이 엔코더 방향/정렬, 전류 측정, 고장 차단과 로깅을 확인한다.
+3. **G2 — 전력단 설계:** MOSFET/게이트 드라이버 정격, 션트/증폭기 범위, 버스 커패시턴스, 스위칭 손실, 열 경로, 과도/회생 클램프 및 PCB 레이아웃을 계산하고 독립 검토한다.
+4. **G3 — 회로도/PCB:** 네이티브 KiCad 파일을 작성하고 ERC/DRC를 실행한다. 절연·간격·전류 루프·열·기구 조건과 BOM 수명주기를 검토한다.
+5. **G4 — 보호된 초기 구동:** 전류 제한 전원과 모터 없는 상태에서 전원을 처음 인가하고 전원 레일·게이트 차단·고장 응답을 확인한 뒤, 기계 구속과 독립 차단이 있는 저에너지 모터 시험으로 진행한다. 현재는 금지 상태다.
+6. **G5 — 서보 동작:** 전류·속도·위치 루프, 피드백 상실, 고장 복구, 열 한계, 반복성 및 통신 타이밍을 특성화한다.
+7. **G6 — 제품화:** 근거가 확보된 뒤 네트워크 모듈, 엔코더 인터페이스, 다축 변형, EMC/환경 시험 및 적용 가능한 안전·규격 평가를 추가한다.
 
-## 6. Explicitly unresolved
+## 6. 명시적으로 미해결인 입력
 
-- Motor make/model, phase resistance/inductance, pole pairs, rated/peak current, rated speed, torque constant, back-EMF constant, thermal sensor and encoder electrical/protocol details.
-- Supply voltage tolerance, current limit, ability to sink regenerative energy, cable length and grounding.
-- Mechanical load/inertia, desired speed/torque/position accuracy, duty cycle and cooling.
-- Required communications and target host/controller.
-- Enclosure, connector, environmental, EMC and certification requirements.
-- Budget and availability constraints.
+- 모터 제조사/모델, 상 저항·인덕턴스, 극쌍, 정격/피크 전류, 정격 속도, 토크 상수, 역기전력 상수, 온도 센서 및 엔코더 전기/프로토콜 세부 사항.
+- 전원 전압 허용차, 전류 제한, 회생 에너지 흡수 가능 여부, 케이블 길이와 접지.
+- 기계 부하/관성, 요구 속도·토크·위치 정확도, 듀티 및 냉각.
+- 통신과 상위 호스트/컨트롤러 요구.
+- 외함, 커넥터, 환경, EMC 및 인증 요구사항.
+- 예산과 부품 수급 제약.
 
-These unknowns intentionally block component ratings and final power-stage design. Do not invent them.
+이 미확인 항목은 부품 정격과 최종 전력단 설계를 의도적으로 차단한다. 값을 만들어내지 않는다.
 
-## 7. Acceptance criteria for this preliminary brief
+## 7. 예비 요구사항 문서의 승인 기준
 
-- iX7NH and iX7M are distinguished correctly and benchmark claims have primary/source links.
-- First prototype remains one-axis, external 24–48 VDC, low-voltage only, with no mains stage.
-- FOC, feedback abstraction, control modes, diagnostics, communications and protection are represented.
-- MCU choice remains an evidence-based candidate, not a frozen part.
-- Missing motor/supply/load requirements are explicit.
-- No schematic, PCB, firmware build, safety certification or hardware validation is claimed.
+- iX7NH와 iX7M을 올바르게 구분하고 벤치마크 주장에 출처 링크가 있다.
+- 첫 시제품은 단일 축·외부 24–48 VDC·저전압·주전원 비포함 범위를 유지한다.
+- FOC, 피드백 추상화, 제어 모드, 진단, 통신과 보호를 포함한다.
+- MCU는 근거 기반 후보이며 확정 부품이 아니다.
+- 모터·전원·부하 미확인 요구사항을 명시한다.
+- 회로도·PCB·펌웨어 빌드·안전 인증·하드웨어 검증을 완료했다고 주장하지 않는다.
 
+## 8. 평가 보드 비교 — 제조사 공식 자료
 
-## 7. Evaluation-board comparison (official vendor evidence)
+이 비교는 컨트롤러 전용 평가 플랫폼과 저전압 모터 제어 키트를 구분한다. 두 옵션은 전기적으로 동등하지 않으며 어느 쪽도 완성된 산업용 서보 드라이브가 아니다.
 
-This comparison separates a controller-only evaluation platform from an integrated low-voltage motor-control kit. The two options are not electrically equivalent, and neither is a complete industrial servo drive.
-
-| Item | TI C2000 path | ST STM32G4 path |
+| 항목 | TI C2000 경로 | ST STM32G4 경로 |
 |---|---|---|
-| Controller board | LAUNCHXL-F280039C (TMS320F280039C) | NUCLEO-G431RB in P-NUCLEO-IHM03; NUCLEO-G474RE is a separate higher-resource controller evaluation option |
-| Motor power board | BOOSTXL-3PHGANINV, TI lists it as a 48-V three-phase inverter BoosterPack; separate inverter board | X-NUCLEO-IHM16M1, STSPIN830 three-phase driver board included in P-NUCLEO-IHM03 |
-| MCU features relevant to control | 120-MHz C28x + 120-MHz CLA, 3x 12-bit ADC, 16 PWM channels, 2 eQEP, CAN/CAN-FD, CLB | G431RB: 170-MHz Cortex-M4; G474RE: 170-MHz Cortex-M4, HRTIM (12 PWM outputs), fast ADCs, comparators and op-amps |
-| Feedback/evaluation | LAUNCHXL-F280039C exposes two eQEP connectors; MotorControl SDK and encoder/Hall labs are available | P-NUCLEO-IHM03 supports Hall or encoder input and 1- or 3-shunt current sensing; it is a low-voltage, low-current kit |
-| Power envelope evidence | The BOOSTXL-3PHGANINV is described by TI as a 48-V inverter; exact operating limits, current/thermal derating and board compatibility must be checked in its own user guide before use | X-NUCLEO-IHM16M1 stated nominal range 7–45 VDC, output current up to 1.5 A RMS; this is not a 48-V-rated board |
-| Best use in this project | Stronger candidate for servo-control algorithm and 48-V inverter development; modular controller + inverter separation resembles the intended architecture | Fast, low-energy FOC/encoder learning and bring-up; G474RE can be evaluated for a custom controller but is not the same bundle as the G431RB kit |
-| Main limitation | LaunchPad alone has no motor power stage; BoosterPack does not make the combination a rated industrial servo | P-NUCLEO-IHM03 current and voltage ceiling is below the proposed upper 48-V bus; G431RB kit results do not automatically validate G474RE pin mapping or performance |
+| 컨트롤러 보드 | LAUNCHXL-F280039C (TMS320F280039C) | P-NUCLEO-IHM03의 NUCLEO-G431RB. NUCLEO-G474RE는 별도의 고자원 컨트롤러 평가 선택지 |
+| 모터 전력 보드 | BOOSTXL-3PHGANINV, TI가 48 V 3상 인버터 BoosterPack으로 안내하는 별도 보드 | P-NUCLEO-IHM03에 포함된 X-NUCLEO-IHM16M1, STSPIN830 3상 드라이버 보드 |
+| 제어 관련 MCU 기능 | 120-MHz C28x + 120-MHz CLA, 12비트 ADC 3개, PWM 16채널, eQEP 2개, CAN/CAN-FD, CLB | G431RB: 170-MHz Cortex-M4. G474RE: 170-MHz Cortex-M4, HRTIM(12 PWM 출력), 고속 ADC, 비교기·연산증폭기 |
+| 피드백/평가 | LAUNCHXL-F280039C에 eQEP 커넥터 2개. MotorControl SDK와 엔코더/Hall 실습 제공 | P-NUCLEO-IHM03은 Hall 또는 엔코더 입력, 1-shunt/3-shunt 전류 센싱 지원. 저전압·저전류 키트 |
+| 전력 범위 근거 | BOOSTXL-3PHGANINV는 48 V 인버터로 설명됨. 실제 사용 전 자체 사용자 가이드에서 한계·전류/열 디레이팅·보드 호환성을 확인해야 함 | X-NUCLEO-IHM16M1 명시 공칭 범위 7–45 VDC, 최대 1.5 A RMS. 48 V 정격 보드가 아님 |
+| 프로젝트에서의 장점 | 24–48 V 서보 제어 알고리즘과 인버터 개발 후보. 모듈형 제어기/인버터 분리가 목표 구조와 유사 | 저에너지 FOC·엔코더 학습과 초기 검증. G474RE는 커스텀 제어기로 평가 가능하지만 G431RB 키트와 동일 구성은 아님 |
+| 주요 한계 | LaunchPad 단독으로 모터 전력단이 없음. BoosterPack 조합도 산업용 서보 정격을 보장하지 않음 | P-NUCLEO-IHM03의 전압·전류 한계는 제안된 48 V 상한보다 낮음. G431RB 키트 결과가 G474RE 핀 매핑·성능을 자동 검증하지 않음 |
 
-**Evidence-based recommendation:** use LAUNCHXL-F280039C as the leading control-platform candidate for the 24–48 V architecture, subject to checking the exact BOOSTXL-3PHGANINV user guide, firmware compatibility, connector mapping and thermal/current limits. Keep the ST P-NUCLEO-IHM03 as a separate low-voltage learning/reference platform (operate only within its published 7–45 V and 1.5 A RMS limits). If comparing the MCU itself rather than a ready kit, evaluate NUCLEO-G474RE with a separately engineered and current-limited low-voltage inverter; do not silently treat it as the P-NUCLEO-IHM03 controller.
+**근거 기반 권고:** 24–48 V 아키텍처의 우선 제어 플랫폼 후보로 LAUNCHXL-F280039C를 유지한다. 단, BOOSTXL-3PHGANINV 사용자 가이드, 펌웨어 호환성, 커넥터 매핑 및 열/전류 한계를 확인해야 한다. ST P-NUCLEO-IHM03은 별도의 저전압 학습/참조 플랫폼으로 유지하고 공개된 7–45 V 및 1.5 A RMS 한계 안에서만 평가한다. MCU 자체를 비교하려면 NUCLEO-G474RE와 별도 설계·전류 제한 저전압 인버터를 평가한다. 이를 P-NUCLEO-IHM03 컨트롤러와 혼동하지 않는다.
 
-Vendor sources (accessed 2026-11-27):
-- TI LAUNCHXL-F280039C product and BoosterPack recommendations: https://www.ti.com/tool/LAUNCHXL-F280039C
-- TI TMS320F280039C product data, datasheet and errata: https://www.ti.com/product/TMS320F280039C
-- ST P-NUCLEO-IHM03 product page: https://www.st.com/en/evaluation-tools/p-nucleo-ihm03.html
-- ST P-NUCLEO-IHM03 data brief (X-NUCLEO-IHM16M1 7–45 VDC, up to 1.5 A RMS, encoder/Hall and current sensing): https://www.st.com/resource/en/data_brief/p-nucleo-ihm03.pdf
-- ST NUCLEO-G474RE product page: https://www.st.com/en/evaluation-tools/nucleo-g474re
-- ST STM32G474RE MCU feature summary: https://www.st.com/en/microcontrollers-microprocessors/stm32g474re.html
+제조사 자료(2026-11-27 확인): [TI LAUNCHXL-F280039C](https://www.ti.com/tool/LAUNCHXL-F280039C), [TI TMS320F280039C](https://www.ti.com/product/TMS320F280039C), [ST P-NUCLEO-IHM03](https://www.st.com/en/evaluation-tools/p-nucleo-ihm03.html), [ST P-NUCLEO-IHM03 데이터 브리프](https://www.st.com/resource/en/data_brief/p-nucleo-ihm03.pdf), [ST NUCLEO-G474RE](https://www.st.com/en/evaluation-tools/nucleo-g474re), [ST STM32G474RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g474re.html).
 
-## 8. Requirements intake — values intentionally left open
+## 9. 요구사항 입력표 — 값은 의도적으로 미정
 
-Fill this table from the motor nameplate/datasheet, encoder datasheet, supply specification and mechanical load. Do not substitute guesses. A blank or TBD field is a design blocker for sizing, not permission to choose a convenient value.
+모터 명판/데이터시트, 엔코더 데이터시트, 전원 사양 및 기계 부하에서 값을 가져온다. 추측값으로 대체하지 않는다. TBD는 설계 차단 요인이지 편리한 숫자를 선택하라는 뜻이 아니다.
 
-| Domain | Required input | Units / evidence | Status |
+| 영역 | 필요한 입력 | 단위/근거 | 상태 |
 |---|---|---|---|
-| Motor identity | Manufacturer, exact model, PMSM/BLDC, winding connection | Datasheet/nameplate | TBD |
-| Motor electrical | Rated voltage, rated phase current RMS, peak current and allowed duration | V, A RMS, A peak, s | TBD |
-| Motor performance | Rated/peak torque, rated/max speed, torque constant, back-EMF constant | N·m, rpm, N·m/A, V/krpm | TBD |
-| Motor model | Pole pairs, phase resistance, Ld/Lq or phase inductance, inertia, temperature sensor | Datasheet or measured method | TBD |
-| Thermal | Winding insulation/class, max winding/case temperature, motor cooling | °C, cooling method | TBD |
-| Encoder | Incremental/absolute, electrical interface, supply, resolution, max frequency, index, direction, protocol/revision | PPR/CPR/bits, V, kHz/MHz | TBD |
-| Encoder mechanics | Alignment, mounting, cable length, shield and connector pinout | Drawing/cable spec | TBD |
-| DC supply | Nominal/min/max voltage, current limit, transient response, isolation/earth arrangement | VDC, A, datasheet | TBD |
-| Regeneration | Can the supply sink current? If not, external braking path/resistor/chopper limits | W, J, ohm, duty | TBD |
-| Mechanical load | Load type, reflected inertia, friction, compliance, backlash, external disturbance | kg·m², N·m | TBD |
-| Motion profile | Torque/speed envelope, accel/decel, positioning accuracy, settling time, overspeed limit | N·m, rpm, rad/s², counts/µm, ms | TBD |
-| Duty | Continuous/intermittent, cycle time, peak duration, starts/stops per hour | %, s, cycles/h | TBD |
-| Environment | Ambient temperature, enclosure/IP, altitude, vibration, contamination | °C, IP, m | TBD |
-| Cooling | Natural convection/fan/heatsink/cold plate, allowable surface temperature | °C, W/K or vendor data | TBD |
-| Interfaces | Commissioning interface, CAN/CAN-FD/RS-485/EtherCAT requirement, I/O count and isolation | Protocol, bit rate, count | TBD |
-| Safety | Guarding, emergency stop system, safe torque-off requirement, risk assessment owner | Standards/system requirement | TBD |
-| Commercial | Prototype budget, preferred vendors, lead-time constraints, quantity | Currency, dates, qty | TBD |
+| 모터 식별 | 제조사, 정확한 모델, PMSM/BLDC, 권선 결선 | 데이터시트/명판 | TBD |
+| 모터 전기 | 정격 전압, 상전류 RMS, 피크 전류·허용 시간 | V, A RMS, A peak, s | TBD |
+| 모터 성능 | 정격/피크 토크, 정격/최대 속도, 토크 상수, 역기전력 상수 | N·m, rpm, N·m/A, V/krpm | TBD |
+| 모터 모델 | 극쌍, 상 저항, Ld/Lq 또는 상 인덕턴스, 관성, 온도 센서 | 데이터시트 또는 측정 방법 | TBD |
+| 열 | 권선 절연 등급, 권선/케이스 최대 온도, 냉각 | °C, 냉각 방식 | TBD |
+| 엔코더 | 증분/절대, 전기 인터페이스, 전원, 분해능, 최대 주파수, 인덱스, 방향, 프로토콜/개정 | PPR/CPR/bit, V, kHz/MHz | TBD |
+| 엔코더 기구 | 정렬, 장착, 케이블 길이, 실드, 커넥터 핀 배열 | 도면/케이블 사양 | TBD |
+| DC 전원 | 공칭/최소/최대 전압, 전류 제한, 과도 응답, 절연/접지 | VDC, A, 데이터시트 | TBD |
+| 회생 | 전원이 전류를 흡수할 수 있는지, 아니면 외부 제동 경로/저항/초퍼 한계 | W, J, Ω, 듀티 | TBD |
+| 기계 부하 | 부하 종류, 환산 관성, 마찰, 탄성, 백래시, 외란 | kg·m², N·m | TBD |
+| 모션 프로파일 | 토크/속도 범위, 가감속, 위치 정확도, 정착 시간, 과속 제한 | N·m, rpm, rad/s², count/µm, ms | TBD |
+| 듀티 | 연속/간헐, 주기, 피크 지속시간, 시간당 기동/정지 | %, s, 회/h | TBD |
+| 환경 | 주변 온도, 외함/IP, 고도, 진동, 오염 | °C, IP, m | TBD |
+| 냉각 | 자연대류/팬/방열판/콜드플레이트, 허용 표면 온도 | °C, W/K 또는 제조사 자료 | TBD |
+| 인터페이스 | 커미셔닝, CAN/CAN-FD/RS-485/EtherCAT, I/O 수와 절연 | 프로토콜·비트율·개수 | TBD |
+| 안전 | 가드, 비상 정지, STO 요구, 위험성 평가 책임자 | 규격/시스템 요구 | TBD |
+| 사업 제약 | 시제품 예산, 선호 공급사, 납기, 수량 | 통화·날짜·수량 | TBD |
 
-## 9. Power-stage design review gates (before schematic or part selection)
+## 10. 회로도/부품 선정 전 전력단 설계 검토 게이트
 
-1. **Freeze the electrical envelope from evidence:** derive DC bus min/nominal/max including supply tolerance and regenerative rise; motor phase RMS/peak current and duration; PWM frequency; modulation range; maximum speed and back-EMF. Record assumptions separately from measured values.
-2. **Energy and bus management:** establish whether the bench supply can sink regenerated energy. Calculate worst-case kinetic energy from reflected inertia and speed (E = 1/2 J omega²), repeated-cycle average power, bus capacitor energy headroom, braking resistor pulse/average rating and chopper thermal duty. If these cannot be bounded, prohibit powered deceleration tests.
-3. **Semiconductor and gate-drive margin:** select MOSFET voltage/current ratings from transient bus, switching overshoot, SOA, avalanche/repetitive pulse limits and temperature derating; verify gate-driver UVLO, shoot-through interlock, dead-time, Miller immunity, fault reporting and hardware disable. No rating is selected in this brief.
-4. **Current/voltage measurement:** prefer three phase shunts for first bring-up; define amplifier gain/offset/bandwidth, ADC range, common-mode/transient tolerance, synchronized sample windows, calibration and saturation detection. Measure DC bus independently. Validate sampling at the edges of the intended modulation range.
-5. **Independent protection:** input fuse and current-limited supply, reverse-polarity strategy, hardware overcurrent shutdown, bus over/undervoltage, gate-driver fault, thermal cutout, watchdog and latched fault state. Firmware protection is not the only fast protection path.
-6. **Layout and insulation:** minimize high-di/dt commutation loops, separate power and analog return paths with a deliberate connection strategy, Kelvin-route shunts, protect ADC references, control gate loops, and review creepage/clearance, connector touch safety, PE/shield strategy and EMC against the actual voltage category and applicable standards.
-7. **Thermal validation:** estimate conduction and switching losses using worst-case operating points and temperature-dependent device data; include copper, shunts, driver, connectors and enclosure. Verify heatsink/interface assumptions and perform instrumented thermal tests before continuous rating claims.
-8. **Bring-up sequence:** logic-only power and pin checks → PWM with gate driver disabled → current-sense offset calibration → DC bus with current limit and no motor → low-energy inverter checks → uncoupled motor, low current/speed → encoder direction/commutation checks → guarded load tests. Use an independent emergency stop and physical guarding.
-9. **Safety boundary:** a hardware inhibit/emergency stop circuit in a prototype is not certified STO. No 200/400-V mains input, safety certification, universal encoder support or unattended operation is in scope.
-10. **Release evidence:** signed schematic review, ERC, PCB DRC, creepage/clearance review, BOM lifecycle/derating, firmware build provenance, fault-injection results, thermal measurements and documented test setup are required before release.
+1. **근거 기반 전기 범위 확정:** 전원 허용차와 회생 상승을 포함한 DC 버스 최소/공칭/최대, 모터 상전류 RMS/피크와 지속시간, PWM 주파수, 변조 범위, 최대 속도와 역기전력을 도출한다. 가정은 측정값과 별도로 기록한다.
+2. **에너지와 버스 관리:** 벤치 전원이 회생 에너지를 흡수할 수 있는지 확인한다. 환산 관성과 속도에서 운동 에너지 (E=\frac12J\omega^2), 반복 주기의 평균 전력, 버스 커패시터 에너지 여유, 제동 저항 펄스/평균 정격 및 초퍼 열 듀티를 계산한다. 상한을 정할 수 없으면 전원 인가 감속 시험을 금지한다.
+3. **반도체·게이트 드라이브 여유:** 버스 과도, 스위칭 오버슈트, SOA, avalanche/반복 펄스 한계와 온도 디레이팅으로 MOSFET 정격을 선정한다. 게이트 드라이버 UVLO, shoot-through interlock, dead-time, Miller 내성, 고장 보고 및 하드웨어 차단을 확인한다. 이 예비 문서에서는 정격을 선정하지 않는다.
+4. **전류·전압 계측:** 첫 초기 검증에는 3상 션트를 우선한다. 증폭기 이득/오프셋/대역폭, ADC 범위, 공통 모드·과도 내성, PWM 동기 샘플 시점과 전류 재구성 가능 구간을 정의한다.
+5. **열·PCB:** 도통/스위칭 손실, 션트 손실, 게이트 드라이버 손실, 커패시터 리플 전류, 방열 경로, 구리 두께/폭, 비아, 전류 루프와 센싱 리턴을 계산한다. 실제 PCB 없이 열·전류 성능을 확정하지 않는다.
+6. **고장 경로 독립성:** 펌웨어와 별개인 게이트 차단, 과전류 비교기/드라이버 보호, DC 버스 과전압, 온도 고장, watchdog 및 리셋 상태를 분석한다. 단일 MCU 소프트웨어 고장으로 스위치가 계속 켜질 수 없어야 한다.
+7. **회생·방전:** 전원 흡수 능력과 제동 경로가 입증되기 전 회생 감속을 금지한다. 버스 방전 시간과 잔류 전압 확인 방법을 정의한다.
+8. **검토 증거:** 정확한 부품 데이터시트, 계산서, 회로도, PCB, BOM, ERC/DRC, 열/전류 분석과 독립 검토를 연결한다. 미검증 항목을 통과로 표시하지 않는다.
 
-**Hold point:** no MOSFET, gate driver, shunt, DC-link capacitor, braking resistor, connector, heatsink or continuous-current rating is selected until the intake table has sufficient motor, supply, regeneration, load and cooling data.
+## 11. BOOSTXL-3PHGANINV 호환성 정정 및 인터페이스 계약
 
+초기에는 제품 페이지의 호환 보드 목록만 보고 LAUNCHXL-F280039C 지원이 불명확하다고 판단했으나, 2024년 4월 MotorControl SDK 가이드의 구체적 표를 확인해 그 판단을 정정했다. 자세한 핀·전원·시험 계약은 [BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md](BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md)를 기준으로 한다.
 
-## 10. Compatibility clarification — BOOSTXL-3PHGANINV (superseded by detailed review)
+TI Motor Control SDK Universal Project and Lab guide SPRUJ26A Rev A(2024년 4월) §3.2.12 및 표 3-1은 BOOSTXL-3PHGANINV 조합으로 LAUNCHXL-F280039C, LAUNCHXL-F280025C, LAUNCHXL-F2800137을 명시한다. 따라서 F280039C는 문서화된 SDK 평가 조합이며 우선 후보로 유지한다. TI 제품 페이지는 F280049C, F28379D, F280025C를 기재한다. 두 목록의 차이는 숨기지 않고 별도 기록한다.
 
-The earlier inference that LAUNCHXL-F280039C was not a supported pairing was based only on the product page list and is superseded by the April 2024 MotorControl SDK guide. See the detailed, source-linked interface contract and test plan in [BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md](BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md).
+BOOSTXL-3PHGANINV EVM 가이드 SLUUBP1A Rev A의 주요 정보:
 
-## 11. TI inverter evaluation decision (2026-11-27)
+- 입력 12–60 V
+- 5 mΩ inline shunt, INA240 이득 20 V/V, 중간 기준 1.65 V
+- PWM 6개, 전류 측정 3개, 상전압 3개, VDC, active-low enable, active-low thermal alert
+- OCP 임계 12 A, 히스테리시스 1 A
+- J6의 LaunchPad 3.3 V 공급 최대 300 mA
+- TI 제품 페이지는 7 A RMS/상, SDK 표 3-1은 EVM 3.5 A로 기재한다. 열·시험 조건을 대조하기 전 어느 값도 연속 설계 정격으로 취급하지 않는다.
 
-- TI Motor Control SDK Universal Project and Lab guide SPRUJ26A Rev A (April 2024), §3.2.12 and Table 3-1, explicitly lists LAUNCHXL-F280039C, LAUNCHXL-F280025C and LAUNCHXL-F2800137 for BOOSTXL-3PHGANINV. F280039C remains the leading controller candidate and is a documented SDK evaluation pairing.
-- TI's product page lists F280049C, F28379D and F280025C. The difference from the SDK's specific inverter row is documented, not silently reconciled.
-- BOOSTXL-3PHGANINV EVM guide SLUUBP1A Rev A: 12–60 V input; 5-mΩ inline shunts and INA240 gain 20 V/V with 1.65-V midpoint; 6 PWM, 3 current, 3 phase-voltage, VDC, active-low enable and active-low thermal alert; OCP threshold 12 A with 1-A hysteresis; J6 3.3-V LaunchPad supply max 300 mA.
-- TI product page states 7 A RMS/phase; SDK Table 3-1 states 3.5 A for the EVM. Do not treat either as continuous design rating until thermal/test conditions are reconciled.
-- Exact F280039C GPIO/ADC/ePWM mapping, current feedback calibration/polarity, OCP/thermal dynamic behavior, ground/USB arrangement and hardware revision match remain unverified.
-- No power is to be applied before the V0–V5 document/revision/pin/ground/protection gates and a separately approved, current-limited guarded test plan.
+F280039C GPIO/ADC/ePWM 정확한 매핑, 전류 피드백 보정·극성, OCP/열 경보 동특성, 접지/USB 구성 및 하드웨어 리비전 일치 여부는 미검증이다. V0–V5 문서/리비전/핀/접지/보호 게이트와 별도 승인된 전류 제한·가드 시험 계획 전에는 전원을 인가하지 않는다.
 
+## 12. 서보 상위 루프와 모션 레퍼런스 계약 — 아카데미 17장
 
-## 12. Servo outer-loop and motion-reference contract (Academy Chapter 17)
+개념적 캐스케이드 구조는 다음과 같다.
 
-The control architecture now has an explicit conceptual cascade:
+- 위치 명령/궤적 생성기 → 위치 제어기 → 속도 기준
+- 속도 PI와 모델 기반 가속도/마찰/부하 feed-forward → 토크/전류 기준
+- 16장 PMSM FOC 전류 루프 → 전압 벡터 제한/SVPWM → 인버터
+- 감독 한계 계층에서 토크/전류, 속도, 전압 가능성, 열 듀티, DC 버스 회생 및 기계 이동 범위를 제한
 
-- Position reference/trajectory generator → position controller → speed reference.
-- Speed PI plus model-based acceleration/friction/load feed-forward → torque/current reference.
-- Chapter 16 PMSM FOC current loop → voltage-vector limiter/SVPWM → inverter.
-- Supervisory envelope limits torque/current, speed, voltage feasibility, thermal duty, DC-bus regeneration and mechanical travel.
+일반 기계 플랜트는 (J_\Sigma\dot\omega=T_e-T_L-B\omega-T_c\operatorname{sgn}(\omega)), (dot\theta=\omega)로 둔다. 환산 부하 관성, 토크 상수 및 PI 이득은 실제 모터·전달계·부하 정의가 있어야 한다. 강의의 이상 속도 PI 초기값 식은 실제 지연·포화·비선형을 포함하지 않는다는 한계가 있다.
 
-The generic mechanical plant is \(J_\Sigma\dot\omega=T_e-T_L-B\omega-T_c\operatorname{sgn}(\omega)\), with \(\dot\theta=\omega\). Reflected load inertia, torque constant and PI gains require the actual motor, transmission and load definitions. The lesson derives an ideal speed PI starting point and explicitly excludes real delays, saturation and nonlinearities from that formula.
+모션 명령은 속도·가속도 및 필요한 경우 jerk 제한을 갖는 연속 위치/속도/가속도 기준으로 성형한다. 이동 중 목표가 바뀌면 현재 궤적 상태에서 재계획해 기준 불연속을 만들지 않는다. 기본 교육 구조는 위치 P + 속도 PI다. 위치 적분/미분을 추가하려면 별도 근거와 anti-windup·노이즈 분석이 필요하다.
 
-Motion commands are to be shaped into continuous position/velocity/acceleration references with explicit velocity, acceleration and (where justified) jerk limits. Mid-move target changes must replan from the current trajectory state; they must not create a reference discontinuity. Position P + speed PI is the baseline teaching structure; adding position integral/derivative requires separate justification and anti-windup/noise analysis.
+한 시점에 명령 소유자는 하나만 활성화한다. 하드웨어 고장/inhibit 및 enable 권한이 로컬 서비스와 원격 모션 명령보다 우선한다. 원격 명령은 유효성, 시퀀스/타임스탬프, lease 및 timeout을 확인한다. 모드 변경은 모션 취소/유지/블렌딩 의미와 bumpless 상태 전달을 명시한다. 고장 해제와 재활성화는 분리된 감독 동작이다.
 
-A single command owner is active at a time. Hardware fault/inhibit and enable permissions outrank local service and remote motion commands. Remote commands require validity, sequence/timestamp, lease and timeout checks. Mode changes require explicit motion cancellation/hold/blend semantics and bumpless controller-state transfer. Fault clear and re-arm remain separate, supervised actions.
+**미해결 AEL 입력:** 모터/부하 관성, 마찰, 외란 토크, 토크 상수 전류 규약, 피크/연속 전류·토크 범위, 엔코더 분해능/속도와 이동 한계, 전류/속도/위치 루프 주기·대역폭, 태스크 WCET/jitter, DC 버스·전원 흡수 능력, 회생 경로, 열/듀티 범위 및 승인된 모션 프로파일. 모두 TBD다. 속도/위치 이득, 가속도/jerk, 토크 한계, 제동 저항 및 루프 주기를 선정하지 않았다.
 
-**Unresolved AEL inputs:** motor/load inertia, friction and disturbance torque; torque-constant current convention; peak/continuous current and torque envelope; encoder resolution/rate and travel limits; current/speed/position loop periods and bandwidths; task WCET/jitter; DC bus and supply sink capability; regeneration path; thermal/duty envelope; approved motion profile. All remain **TBD**. No speed/position gains, acceleration/jerk values, torque limits, braking resistor or loop rates are selected.
+17장은 호스트/SIL 시험 사양과 20개 고장 주입 사례를 추가했으나, 해당 작업 당시 실행 가능한 호스트 테스트나 SIL 시뮬레이션을 수행하지 않았다. 타깃 빌드, HIL, 타이밍 캡처, 모터 식별, 물리 시험 및 커미셔닝은 수행하지 않았다. **NO STACK / NO POWER** 유지.
 
-Chapter 17 adds host/SIL test specifications and 20 fault-injection cases, but no executable host tests or SIL simulation were run in this task. No target build, HIL, timing capture, motor identification, physical test or commissioning was performed. **NO STACK / NO POWER** remains mandatory.
+## 13. 파라미터 식별·커미셔닝 계약 — 아카데미 18장
 
+18장은 모터·부하 식별 데이터와 증거 모델을 정의한다. 아래 값은 일반 예제 숫자로 채우면 안 된다.
 
-## 10. Chapter 18 — parameter identification and commissioning contract
-
-Chapter 18 defines the data/evidence model for motor and load identification. The following AEL-002 fields remain unresolved and MUST NOT be filled by generic example values:
-
-| Parameter group | Required values / basis | AEL-002 status |
+| 파라미터 그룹 | 필요한 값/근거 | 상태 |
 |---|---|---|
-| Electrical | \(R_s,L_d,L_q,\psi_f,p\), winding connection, temperature, saturation/frequency range | **TBD** |
-| Torque | \(K_t\), torque/current convention, peak/RMS and phase/dq mapping | **TBD** |
-| Mechanical | \(J_m,J_L,N,J_{ref},B,T_c,T_L\), axis orientation and load profile | **TBD** |
-| Feedback | encoder type, native PPR/CPR or bits, x1/x2/x4, A/B/Z, direction, index, mounting, gearbox | **TBD** |
-| Power/thermal | DC bus min/max/transients, source sink capability, regeneration path, cooling, duty and thermal limits | **TBD** |
-| Measurement | torque/current/voltage/speed/temperature instruments, serials, ranges, calibration and uncertainty | **TBD** |
-| Control | current/speed/position periods, delay, bandwidth, WCET/jitter, gains and motion envelope | **TBD** |
+| 전기 | (R_s,L_d,L_q,\psi_f,p), 권선 결선, 온도, 포화/주파수 범위 | TBD |
+| 토크 | (K_t), 토크/전류 규약, peak/RMS와 phase/dq 매핑 | TBD |
+| 기계 | (J_m,J_L,N,J_{ref},B,T_c,T_L), 축 방향과 부하 프로파일 | TBD |
+| 피드백 | 엔코더 종류, native PPR/CPR 또는 bit, x1/x2/x4, A/B/Z, 방향, 인덱스, 장착, 감속기 | TBD |
+| 전력/열 | DC 버스 최소/최대/과도, 전원 흡수 능력, 회생 경로, 냉각, 듀티·열 한계 | TBD |
+| 측정 | 토크/전류/전압/속도/온도 계측기, 일련번호, 범위, 교정·불확도 | TBD |
+| 제어 | 전류/속도/위치 주기, 지연, 대역폭, WCET/jitter, 이득, 모션 범위 | TBD |
 
-Evidence grades are DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED and MEASURED. Only traceable calibrated physical measurements may be labeled MEASURED. Synthetic host/SIL values never promote to measured. A measurement record must include raw-data hash, method revision, sample and instrument identity, environmental conditions, calibration, uncertainty, software/build, reviewer and acceptance disposition.
+증거 등급은 `DATASHEET_NOMINAL`, `MODEL_DERIVED`, `SIMULATED`, `MEASURED`다. 추적 가능하고 교정된 실제 물리 측정만 MEASURED로 표시할 수 있다. 합성 호스트/SIL 값은 측정값으로 승격되지 않는다. 측정 기록에는 원시 데이터 해시, 방법 개정, 시료·계측기 식별, 환경 조건, 교정, 불확도, 소프트웨어/빌드, 검토자와 승인 처분이 포함되어야 한다.
 
-Commissioning is gated G0–G7 as defined in Academy Chapter 18. The current project is documentary only; no gate beyond document-level G0 is claimed passed. Current/speed/position tuning remains prohibited until the corresponding parameters, feedback scaling, inner-loop response, protection and regeneration/thermal envelope are independently reviewed.
+커미셔닝은 18장의 G0–G7 게이트를 따른다. 현재 프로젝트는 문서 작업 단계이며 문서 수준 G0를 넘어선 게이트를 통과했다고 주장하지 않는다. 파라미터·피드백 스케일·내부 루프 응답·보호·회생/열 범위의 독립 검토 전에는 전류/속도/위치 튜닝을 금지한다.
 
-Parameter persistence requires a schema version, canonical serialization, units/conventions, sequence, CRC, range/cross-field validation, dual-slot atomic update and rollback to the previous committed record. CRC is not authentication or evidence of correctness.
+파라미터 영속 저장에는 스키마 버전, 정규 직렬화, 단위/규약, 시퀀스, CRC, 범위/필드 간 검증, 듀얼 슬롯 원자적 갱신 및 이전 커밋 복구가 필요하다. CRC는 인증이나 데이터의 정확성을 증명하지 않는다.
 
-**Safety:** NO STACK / NO POWER remains in force. No physical inspection, stacking, continuity check, power application, motor motion, instrumentation connection or commissioning was performed or authorized by this chapter. No local device/filesystem access occurred.
+## 14. 파라미터 저장소 구현 상태 — 2026-11-29
 
+플랫폼 독립 C 파라미터 스냅샷 저장소가 `firmware/` 아래에 있다.
 
-## 8. Parameter-store implementation status (2026-11-29)
+- `include/parameter_store.h`
+- `src/parameter_store.c`
+- `tests/test_parameter_store.c`
+- `schema/parameter_payload_v1.json`
 
-A platform-independent C parameter snapshot store is now present under firmware/:
-- include/parameter_store.h
-- src/parameter_store.c
-- tests/test_parameter_store.c
-- schema/parameter_payload_v1.json
+저장 봉투는 독립 소거 가능한 두 슬롯, 리틀엔디안 메타데이터, 페이로드/헤더 CRC-32C, readback 검증 및 마지막에 기록하는 8바이트 커밋 마커를 사용한다. 비활성 슬롯을 소거/프로그램하는 동안 활성 last-known-good 슬롯은 보존한다. 필수 애플리케이션 검증기가 없으면 fail-closed이며, 이전 유효 슬롯으로 복구하면 명시적인 롤백 경고를 반환한다.
 
-The storage envelope uses two independently erasable slots, little-endian metadata, payload/header CRC-32C, readback verification, and an 8-byte commit marker written last. The active last-known-good slot is preserved while the inactive slot is erased/programmed. A mandatory application validator fails closed when absent; fallback to an older valid slot returns an explicit rollback warning.
+이는 호스트 이식 가능한 저장 알고리즘이지 MCU 플래시 어댑터나 타깃 펌웨어 빌드가 아니다. 네이티브 플래시 프로그램 단위, ECC, 소거 섹터, read-while-write, watchdog 타이밍, 수명/보존, 링커 예약 및 정오표는 정확한 MCU 선택 전까지 미해결이다. 물리 플래시 기록은 하지 않았다.
 
-This is a host-portable storage algorithm, **not an MCU flash adapter or target firmware build**. Native flash program granularity, ECC, erase sectors, read-while-write behavior, watchdog timing, endurance/retention, linker reservations and errata are unresolved until the exact MCU is selected. The payload codec and full schema validator remain the next implementation task. No flash was physically programmed; **NO STACK / NO POWER** remains in force.
+## 15. 정규 파라미터 페이로드 v1과 출처 — 2026-11-29
 
+AEL-002에는 호스트 이식 가능한 정확히 62바이트 파라미터 페이로드 v1 코덱이 있다.
 
-## 9. Canonical parameter payload v1 and provenance (2026-11-29)
+- `firmware/include/parameter_payload_v1.h`
+- `firmware/src/parameter_payload_v1.c`
+- `firmware/tests/test_parameter_payload_v1.c`
 
-AEL-002 now has a host-portable 62-byte parameter payload v1 codec:
-- firmware/include/parameter_payload_v1.h
-- firmware/src/parameter_payload_v1.c
-- firmware/tests/test_parameter_payload_v1.c
+인코더/디코더는 고정 폭 정수와 명시적 리틀엔디안 필드 연산을 사용한다. C 구조체나 컴파일러 패딩을 직렬화하지 않는다. 62바이트 레이아웃은 유지하며 스키마 버전 1은 외부 저장 레코드 헤더에 둔다.
 
-The encoder/decoder uses explicit little-endian field operations and fixed-width integer types. It never serializes a C struct or compiler padding. The 62-byte layout remains unchanged; schema version 1 is carried by the outer parameter-store record header.
+검증기는 valid_mask 비트 0–13, 미설정 필드 0, 0이 의미 없는 필드의 비영(非零) 조건, Rs/권선 기준 온도 의존성, psi_f/Kt의 극쌍 문맥, 부호 있는 토크 보존 및 절대 영도 하한을 확인한다. 임의의 모터 전류·속도·열 운전 범위를 만들지 않는다. 선택적 SPM 자석 토크 보조 함수는 검사된 64비트 연산을 사용하며 범용 IPMSM Kt 추정기가 아니다.
 
-The validator enforces valid_mask bits 0–13, zero bytes for unset fields, nonzero requirements for fields where zero is not meaningful, Rs/reference-winding-temperature dependency, pole-pair context for psi_f/Kt, signed torque preservation and an absolute-zero temperature floor. No arbitrary motor current, speed or thermal operating range is invented. The optional SPM magnet torque helper uses checked 64-bit arithmetic and is explicitly not a universal IPMSM Kt estimator.
+별도 출처 스키마/템플릿과 `scripts/validate_parameter_provenance.py`는 각 유효 필드를 정확한 스케일 정수값, 유효성 비트, 단위, 증거 기록 및 정규 페이로드 바이트의 SHA-256에 연결한다.
 
-The separate provenance schema/template and scripts/validate_parameter_provenance.py bind every valid field to its exact scaled integer value, validity bit, unit, evidence record and SHA-256 of the canonical payload bytes. Evidence grades remain distinct:
-- DATASHEET_NOMINAL — exact manufacturer/part/document/revision/conditions
-- MODEL_DERIVED — equation, input record IDs and assumptions
-- SIMULATED — model/revision/solver/test case and inputs
-- MEASURED — measurement record, instrument, calibration and uncertainty
+- `DATASHEET_NOMINAL`: 정확한 제조사/부품/문서/개정/조건
+- `MODEL_DERIVED`: 방정식, 입력 기록 ID와 가정
+- `SIMULATED`: 모델/개정/솔버/시험 사례와 입력
+- `MEASURED`: 측정 기록, 계측기, 교정 및 불확도
 
-The checked-in template intentionally has valid_mask=0 and all fourteen fields UNPOPULATED. No actual AEL-002 motor, encoder, load, current, speed or winding-temperature value is asserted. SHA-256 is a content binding, not a digital signature or authentication mechanism. Signature/key lifecycle/anti-rollback security is a separate next-stage design task.
+저장소 템플릿은 의도적으로 valid_mask=0이며 14개 필드 모두 UNPOPULATED다. 실제 AEL-002 모터·엔코더·부하·전류·속도·권선 온도 값은 주장하지 않는다. SHA-256은 콘텐츠 결합이지 디지털 서명이나 인증이 아니다. 서명/키 수명주기/롤백 방지는 별도 설계 과제다.
 
-CI now builds/runs the codec and dual-slot integration host test with strict C11 warnings, in addition to the existing storage tests and Python provenance/contract tests. These are host-model results only; no MCU flash adapter, target build, physical flash programming or hardware test is claimed. **NO STACK / NO POWER** remains in force.
+CI는 기존 저장소 테스트와 Python 출처/계약 테스트에 더해 엄격한 C11 경고 옵션으로 코덱 및 듀얼 슬롯 통합 호스트 테스트를 빌드·실행한다. 이는 호스트 모델 결과일 뿐 MCU 플래시 어댑터·타깃 빌드·물리 플래시 기록·하드웨어 시험을 의미하지 않는다. **NO STACK / NO POWER** 유지.
+
+---
+
+## 16. 관련 자료 바로가기
+
+- [BOOSTXL-3PHGANINV 인터페이스·시험 계획](BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md)
+- [SENS007 Enable·전원 점퍼 감사](SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md)
+- [아카데미 17장 — 속도·위치 루프](../../docs/academy/17-servo-speed-position-loops-and-motion-reference.md)
+- [아카데미 18장 — 파라미터 식별·커미셔닝](../../docs/academy/18-motor-load-parameter-identification-and-commissioning.md)
+- [아카데미 19장 — 파라미터 저장·무결성·롤백](../../docs/academy/19-parameter-store-schema-integrity-and-rollback-verification.md)
+- [전체 언어 감사표](../../docs/LANGUAGE_AUDIT.md)
