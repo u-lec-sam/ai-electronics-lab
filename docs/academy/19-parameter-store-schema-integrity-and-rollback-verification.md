@@ -1,188 +1,201 @@
-# Chapter 19 — Parameter Store Schema, Integrity and Rollback Verification
+# 19장 — 파라미터 저장소의 스키마·무결성·롤백 검증
 
-> Status: portable storage core and synthetic host fault tests implemented. MCU flash adapter, memory allocation, erase geometry, endurance and target timing are TBD. No target firmware build or hardware test is claimed. **NO STACK / NO POWER**.
+> **현재 구현 상태:** 이식 가능한 저장 코어와 합성 호스트 고장 주입 테스트가 구현되어 있다. MCU 플래시 어댑터, 메모리 배치, 소거 영역 크기, 수명 및 타깃 실행 시간은 미확정(TBD)이다. 타깃 펌웨어 빌드나 하드웨어 시험을 완료했다고 주장하지 않는다. **NO STACK / NO POWER**.
 
-## 1. Goal and design boundary
+## 이번 장의 목표
 
-A servo drive must not boot with a partially written, corrupted, stale-schema or physically implausible parameter set. The store uses two independent erase slots, a canonical record envelope, payload and header CRC-32C, a commit marker written last, modular sequence comparison and an application-supplied semantic validator.
+모터 파라미터를 전원이 꺼졌다 켜져도 안전하게 보존하려면 단순히 값을 플래시에 기록하는 것만으로는 부족하다. 기록 도중 리셋되거나, 일부 바이트가 손상되거나, 예전 스키마의 데이터가 남아 있거나, 값의 조합이 물리적으로 말이 되지 않을 때도 잘못된 설정으로 모터가 동작하지 않아야 한다.
 
-Three layers remain separate:
+이 장에서는 두 개의 독립 소거 슬롯(dual-slot), 정규 레코드 봉투(canonical record envelope), 헤더·페이로드 CRC-32C, 마지막에 기록하는 커밋 마커(commit marker), 모듈러 시퀀스 비교, 애플리케이션 의미 검증기를 조합한다.
 
-1. **Wire format:** portable byte-level record format, independent of C structure padding and MCU endianness.
-2. **Storage algorithm:** two-slot commit/recovery using read/erase/program callbacks.
-3. **Target adapter and policy:** actual flash sectors, programming granularity, ECC, execution stalls, watchdog servicing, interrupt behavior, wear limits, parameter ranges and migration. These require an exact MCU, datasheet, TRM, errata and SDK; they are not guessed here.
+설계는 세 계층으로 분리한다.
 
-This is a two-record parameter snapshot store, not a generic EEPROM-emulation replacement. High-rate telemetry and counters must not use it.
+1. **전송 형식(Wire format):** C 구조체 패딩과 MCU 엔디안에 의존하지 않는 바이트 단위 레코드 형식.
+2. **저장 알고리즘(Storage algorithm):** 읽기·소거·프로그램 콜백을 사용하는 두 슬롯 커밋 및 복구 절차.
+3. **타깃 어댑터와 정책(Target adapter and policy):** 실제 플래시 섹터, 프로그램 단위, ECC, 실행 정지, watchdog 서비스, 인터럽트 동작, 마모 한계, 파라미터 범위와 마이그레이션. 정확한 MCU·데이터시트·TRM·정오표·SDK가 정해져야 하며 추측해서는 안 된다.
 
-## 2. Record format
+이 구현은 두 개의 파라미터 스냅샷을 저장하는 용도다. 범용 EEPROM 에뮬레이션 대체품이 아니며 고속 텔레메트리나 빈번한 카운터 저장에 사용해서는 안 된다.
 
-All integer fields are explicitly little-endian. No compiler struct is written directly to flash.
+## 1. 레코드 형식
 
-| Offset | Width | Field | Rule |
+모든 정수 필드는 명시적인 리틀엔디안(little-endian)으로 저장한다. 컴파일러가 만든 C 구조체를 그대로 플래시에 기록하지 않는다.
+
+| 오프셋 | 폭 | 필드 | 규칙 |
 |---:|---:|---|---|
-| 0 | 4 | Magic AELP | Exact bytes |
-| 4 | 2 | Format version | 1 |
-| 6 | 2 | Application schema version | Exact configured version; migration is explicit |
-| 8 | 4 | Sequence | Unsigned serial number |
-| 12 | 2 | Payload length | 1–256 bytes |
-| 14 | 2 | Reserved | Must be zero |
-| 16 | 4 | Payload CRC-32C | CRC of payload only |
-| 20 | 4 | Header CRC-32C | CRC of bytes 0–19 |
-| 24 | N | Payload | Application-defined canonical bytes |
-| slot end − 8 | 8 | Commit marker | Exact marker bytes, programmed last |
+| 0 | 4바이트 | Magic AELP | 지정된 바이트와 정확히 일치 |
+| 4 | 2바이트 | 형식 버전 | 1 |
+| 6 | 2바이트 | 애플리케이션 스키마 버전 | 설정된 버전과 정확히 일치, 마이그레이션은 명시적으로 수행 |
+| 8 | 4바이트 | 시퀀스 | 부호 없는 직렬 번호 |
+| 12 | 2바이트 | 페이로드 길이 | 1~256바이트 |
+| 14 | 2바이트 | 예약 필드 | 반드시 0 |
+| 16 | 4바이트 | 페이로드 CRC-32C | 페이로드만 계산 |
+| 20 | 4바이트 | 헤더 CRC-32C | 바이트 0~19 계산 |
+| 24 | N바이트 | 페이로드 | 애플리케이션이 정의한 정규 바이트 |
+| 슬롯 끝 − 8 | 8바이트 | 커밋 마커 | 지정 바이트와 정확히 일치해야 하며 마지막에 기록 |
 
-CRC-32C uses reflected Castagnoli polynomial 0x82F63B78, initial value 0xFFFFFFFF and final XOR 0xFFFFFFFF. The standard check vector "123456789" is 0xE3069283. CRC detects accidental corruption; it is not authentication or tamper protection.
+CRC-32C는 반사형 Castagnoli 다항식 `0x82F63B78`, 초기값 `0xFFFFFFFF`, 최종 XOR `0xFFFFFFFF`를 사용한다. 표준 확인 벡터 `"123456789"`의 결과는 `0xE3069283`이다. CRC는 우발적인 데이터 손상을 검출하지만 서명자 인증이나 변조 방지 기능은 제공하지 않는다.
 
-The marker is fixed at the end of the slot so the target adapter can align it to a native programming unit. slot_size must be a multiple of 8 and at least 288 bytes in this implementation. Each slot must map to an independently erasable region. The MCU adapter must enforce the exact part's minimum program unit, ECC write granularity, bank restrictions, read-while-write behavior and flash API sequencing.
+마커는 슬롯 끝의 고정 위치에 둔다. 타깃 어댑터가 MCU의 네이티브 프로그램 단위에 맞춰 정렬할 수 있도록 하기 위함이다. 이 구현에서 `slot_size`는 8의 배수이며 최소 288바이트여야 한다. 각 슬롯은 서로 독립적으로 소거 가능한 영역에 배치해야 한다. MCU 어댑터는 정확한 부품의 최소 프로그램 단위, ECC 쓰기 단위, 플래시 뱅크 제한, read-while-write 동작 및 플래시 API 순서를 준수해야 한다.
 
-## 3. Commit and recovery algorithm
+## 2. 커밋과 복구 알고리즘
 
-### Commit
+### 커밋(Commit)
 
-1. Read and validate both slots; reject I/O errors, unsupported committed schema and ambiguous sequence ordering.
-2. Select the slot other than the newest valid record. With no valid record, start at slot 0 and sequence 1.
-3. Erase only the inactive slot. The currently selected last-known-good slot remains untouched.
-4. Program the complete header and payload.
-5. Read back and byte-compare header and payload.
-6. Program the fixed 8-byte commit marker last.
-7. Re-read and validate the complete new record before reporting success.
+1. 두 슬롯을 읽고 검증한다. I/O 오류, 지원하지 않는 커밋 스키마, 모호한 시퀀스 순서는 거부한다.
+2. 가장 최신의 유효 레코드가 아닌 슬롯을 선택한다. 유효 레코드가 하나도 없으면 슬롯 0, 시퀀스 1부터 시작한다.
+3. 비활성 슬롯만 소거한다. 마지막으로 정상 확인된 슬롯(last-known-good)은 그대로 보존한다.
+4. 헤더와 페이로드 전체를 프로그램한다.
+5. 다시 읽어 헤더와 페이로드를 바이트 단위로 비교한다.
+6. 고정 8바이트 커밋 마커를 마지막에 프로그램한다.
+7. 새 레코드 전체를 다시 읽고 검증한 뒤에만 성공을 반환한다.
 
-A reset or power loss during steps 3–5 leaves the previous slot intact and the candidate without a valid marker. A torn marker is accepted only if every marker byte matches exactly; a completed marker with valid CRCs is a committed record even if reset occurs before the caller receives success.
+3~5단계 중 리셋 또는 전원 상실이 발생하면 이전 슬롯은 보존되고 후보 슬롯에는 유효 마커가 남지 않는다. 마커 기록이 중단된 경우 모든 마커 바이트가 정확히 일치할 때만 유효하다. 마커 기록이 완성되고 CRC도 유효하다면 호출자에게 성공이 전달되기 전에 리셋되더라도 커밋된 레코드로 간주한다.
 
-### Boot selection
+### 부팅 시 슬롯 선택(Boot selection)
 
-- Validate magic, format, reserved bits, lengths, header CRC, payload CRC, commit marker and application validator.
-- If both slots are valid, select the newer unsigned sequence using serial-number arithmetic. Wrap from UINT32_MAX to 0 is valid; equal or exactly half-range-separated values are ambiguous and fail closed.
-- If a committed slot has a schema version different from the configured version, return a schema error. Do not silently reinterpret, downgrade to an older slot or migrate in place.
-- If one slot is corrupt/non-erased but the peer is valid, use the valid record and return AELPS_WARN_ROLLBACK so the supervisory layer can latch/log a recoverable storage diagnostic. A fully erased peer during first commissioning does not generate this warning.
-- If neither slot is valid, do not synthesize a plausible motor configuration. Enter the product-defined inhibited/default-safe state and require explicit commissioning.
+- Magic, 형식 버전, 예약 비트, 길이, 헤더 CRC, 페이로드 CRC, 커밋 마커와 애플리케이션 검증 콜백을 확인한다.
+- 두 슬롯이 모두 유효하면 직렬 번호 산술(serial-number arithmetic)로 더 최신인 부호 없는 시퀀스를 선택한다. `UINT32_MAX`에서 0으로의 래핑은 유효하다. 두 값이 같거나 정확히 절반 범위만큼 떨어져 순서를 판단할 수 없으면 fail-closed로 거부한다.
+- 커밋된 슬롯의 스키마 버전이 설정된 버전과 다르면 스키마 오류를 반환한다. 예전 슬롯으로 조용히 후퇴하거나 데이터를 암묵적으로 재해석·마이그레이션하지 않는다.
+- 한 슬롯이 손상되었거나 비어 있지 않은 비정상 데이터이고 다른 슬롯이 유효하면 유효 슬롯을 사용하고 `AELPS_WARN_ROLLBACK` 경고를 반환한다. 상위 감독 계층은 이를 복구 가능한 저장소 진단으로 래치하거나 로그에 남길 수 있다. 최초 커미셔닝에서 반대 슬롯이 완전히 소거된 상태라면 이 경고를 발생시키지 않는다.
+- 두 슬롯 모두 유효하지 않으면 그럴듯한 모터 설정을 임의로 만들지 않는다. 제품에서 정의한 구동 금지/기본 안전 상태로 들어가고 명시적인 커미셔닝을 요구한다.
 
-## 4. Implemented C API
+## 3. 구현된 C API
 
-Files:
-- firmware/include/parameter_store.h
-- firmware/src/parameter_store.c
-- firmware/tests/test_parameter_store.c
-- firmware/schema/parameter_payload_v1.json
+관련 파일:
 
-The C API uses read, erase and program callbacks; the algorithm owns no MCU register definitions. A caller-supplied validation callback is mandatory and enforces application-level cross-field constraints; a null validator is rejected. The AEL-002 payload schema is 62 bytes and defines integer-scaled SI fields, validity bits, units and reference conventions. A cleared validity bit means the encoded field must be zero; a valid field requires an evidence/provenance entry in the commissioning manifest.
+- `firmware/include/parameter_store.h`
+- `firmware/src/parameter_store.c`
+- `firmware/tests/test_parameter_store.c`
+- `firmware/schema/parameter_payload_v1.json`
 
-The storage library deliberately does not define universal motor-current, speed, temperature or torque ranges. Those limits depend on selected motor, inverter, supply, cooling, load and validated protection paths. Actual motor/encoder parameters remain TBD.
+C API는 읽기·소거·프로그램 콜백을 사용하며 MCU 레지스터 정의를 저장 알고리즘에 포함하지 않는다. 호출자가 제공하는 의미 검증 콜백은 필수이며 애플리케이션 수준의 필드 간 제약을 확인한다. 검증기가 null이면 요청을 거부한다. AEL-002 페이로드 스키마는 62바이트이며 정수 스케일 SI 필드, 유효성 비트, 단위와 기준 규약을 정의한다. 유효성 비트가 0인 필드는 인코딩 값도 반드시 0이어야 한다. 유효한 각 필드는 커미셔닝 출처 매니페스트의 증거 기록과 연결되어야 한다.
 
-## 5. Failure model and limitations
+저장 라이브러리는 보편적인 모터 전류·속도·온도·토크 범위를 임의로 정하지 않는다. 허용 한계는 선택한 모터, 인버터, 전원, 냉각, 부하 및 검증된 보호 경로에 따라 달라진다. 실제 모터·엔코더 파라미터는 아직 미확정(TBD)이다.
 
-Covered by host tests:
-- blank store / no valid record;
-- successful first and second commits;
-- payload corruption and fallback to the prior valid slot;
-- byte-by-byte interruption across header, payload and commit marker;
-- complete commit after the same fault-injection baseline;
-- sequence wrap;
-- application validator rejection and null-validator fail-closed behavior;
-- explicit rollback-warning reporting and successful replacement of the corrupt peer;
-- CRC-32C known-answer vector.
+## 4. 고장 모델과 제한 사항
 
-Not yet covered / target-specific:
-- flash controller ECC faults and double-bit errors;
-- erase/program timeout and watchdog interaction;
-- read-while-write and instruction-fetch stalls;
-- brownout detector threshold/hold-up and power-fail interrupt latency;
-- flash wear/endurance, retention and temperature derating;
-- concurrent readers/writers, DMA/cache coherency, multicore ownership;
-- target linker placement, protected sectors, bootloader overlap and security policy;
-- schema migration, signed/authenticated parameter packages and service export/import.
+### 호스트 테스트로 검증한 항목
 
-The host fake flash models byte-programmable 1→0 flash and independently erasable slots. Real MCUs may require aligned 64/128-bit programming, ECC phrase writes, bank-specific erase sequences or RAM-resident routines. The callback adapter must satisfy exact MCU constraints; passing host tests does not prove the target adapter.
+- 빈 저장소와 유효 레코드 없음
+- 첫 번째·두 번째 커밋 성공
+- 페이로드 손상 후 이전 유효 슬롯으로 복구
+- 헤더·페이로드·커밋 마커의 모든 바이트 위치에서 기록 중단
+- 동일한 고장 주입 기준선에서 커밋 완료
+- 시퀀스 래핑
+- 애플리케이션 검증기 거부 및 null 검증기 fail-closed 동작
+- 명시적 롤백 경고 보고와 손상된 슬롯의 정상 교체
+- CRC-32C 알려진 정답 벡터
 
-## 6. AEL-002 payload v1
+### 아직 검증하지 않았거나 타깃에 종속되는 항목
 
-The machine-readable schema is in firmware/schema/parameter_payload_v1.json. It stores:
-- pole pairs and decoded encoder counts/revolution;
-- phase resistance and d/q inductance;
-- PM flux linkage and torque constant under Chapter 08's amplitude-invariant Park / peak phase-current convention;
-- motor-side equivalent inertia, viscous friction, Coulomb friction and signed load torque;
-- peak phase-current limit, mechanical speed limit and winding reference temperature.
+- 플래시 컨트롤러 ECC 오류 및 2비트 오류
+- 소거·프로그램 타임아웃과 watchdog 상호작용
+- read-while-write 및 명령어 인출 정지
+- 브라운아웃 감지 임계값·홀드업·전원 실패 인터럽트 지연
+- 플래시 마모·데이터 보존·온도 디레이팅
+- 동시 읽기/쓰기, DMA·캐시 일관성, 멀티코어 소유권
+- 타깃 링커 배치, 보호 섹터, 부트로더 영역 중첩 및 보안 정책
+- 스키마 마이그레이션, 서명/인증 파라미터 패키지, 서비스 내보내기/가져오기
 
-Fixed-point scale factors are part of the schema and must not change without incrementing schema version. valid_mask distinguishes unknown values from numeric zero. The payload is not a measurement certificate: every valid parameter must reference an evidence record containing source, method, units, temperature, uncertainty, instrument/calibration data and evidence grade. Synthetic test vectors remain SIMULATED.
+호스트의 가상 플래시는 바이트 단위 1→0 프로그램과 독립 소거 슬롯을 모델링한다. 실제 MCU는 64/128비트 정렬 프로그램, ECC phrase 쓰기, 뱅크별 소거 시퀀스 또는 RAM에서 실행되는 루틴을 요구할 수 있다. 호스트 테스트 통과는 타깃 어댑터의 검증을 의미하지 않는다. 콜백 어댑터는 정확한 MCU 제약을 만족해야 한다.
 
-## 7. Worked integrity example
+## 5. AEL-002 파라미터 페이로드 v1
 
-For the CRC-32C check vector:
-- ASCII bytes: 31 32 33 34 35 36 37 38 39;
-- reflected polynomial: 0x82F63B78;
-- initial and final XOR: 0xFFFFFFFF;
-- expected result: 0xE3069283.
+기계 판독 스키마는 `firmware/schema/parameter_payload_v1.json`에 있다. 다음 값을 저장한다.
 
-For two committed records with sequences 0xFFFFFFFF and 0x00000000, unsigned serial arithmetic gives delta (0 - 0xFFFFFFFF) mod 2^32 = 1; sequence zero is newer. A delta of exactly 0x80000000 has no unambiguous ordering and is rejected.
+- 극쌍 수와 디코딩된 엔코더 회전당 카운트
+- 상 저항과 d/q축 인덕턴스
+- 영구자석 자속 쇄교와 토크 상수(08장의 진폭 불변 Park 변환 / 상전류 첨두값 규약)
+- 모터 측 환산 관성, 점성 마찰, 쿨롱 마찰 및 부호가 있는 부하 토크
+- 상전류 첨두값 제한, 기계적 속도 제한 및 권선 기준 온도
 
-## 8. Verification gates
+고정소수점 스케일 계수는 스키마의 일부이며 변경 시 스키마 버전을 올려야 한다. `valid_mask`는 미지 값과 숫자 0을 구별한다. 이 페이로드는 측정 인증서가 아니다. 유효한 각 파라미터는 출처, 방법, 단위, 온도, 불확도, 계측기·교정 정보와 증거 등급을 포함하는 증거 기록을 참조해야 한다. 합성 테스트 벡터는 `SIMULATED`이며 실제 측정으로 취급하지 않는다.
 
-1. **Host:** compile with strict warnings; execute deterministic C tests and byte-cut fault injection.
-2. **Target adapter design review:** exact MCU order code, flash sector map, erase/program unit, ECC, errata, API revision, linker ownership, timing and watchdog behavior.
-3. **Target build:** pinned compiler, SDK, startup, linker script and flash API; build only after target selection.
-4. **Unpowered design review:** review memory reservation and boot/update interactions without applying power.
-5. **Physical validation:** remains prohibited by current NO STACK / NO POWER instruction; no power-failure or motor test is authorized.
+## 6. 무결성 계산 예제
 
-No parameter value is promoted to MEASURED by a host test. No physical flash was programmed.
+CRC-32C 확인 벡터:
 
-## 9. Review questions
+- ASCII 바이트: `31 32 33 34 35 36 37 38 39`
+- 반사 다항식: `0x82F63B78`
+- 초기값 및 최종 XOR: `0xFFFFFFFF`
+- 기대 결과: `0xE3069283`
 
-1. Why is the active slot never erased before the new slot is verified?
-2. Why is a commit marker insufficient without payload and header CRCs?
-3. Why does CRC not provide authenticity?
-4. Why must schema migration be explicit rather than silently loading an older version?
-5. Which exact MCU facts are needed before writing the flash adapter?
+시퀀스가 `0xFFFFFFFF`와 `0x00000000`인 두 레코드가 있다면 부호 없는 직렬 산술에서 `(0 - 0xFFFFFFFF) mod 2^32 = 1`이므로 시퀀스 0이 더 최신이다. 차이가 정확히 `0x80000000`이면 순서를 모호하게 판단할 수 없으므로 거부한다.
 
-## 10. Completion criteria
+## 7. 검증 게이트
 
-- [x] Portable record format and explicit little-endian encoding.
-- [x] Dual-slot commit, readback, final commit marker and last-known-good recovery.
-- [x] CRC-32C and modular sequence selection.
-- [x] Host fake-flash tests with every-byte interruption injection and explicit rollback-warning behavior.
-- [x] Machine-readable AEL-002 payload schema.
-- [ ] Exact MCU flash adapter and linker reservation (MCU not frozen).
-- [ ] Target build and target timing/errata review.
-- [ ] Independent firmware/storage review.
-- [ ] Physical power-failure testing (prohibited under current instruction).
+1. **호스트 검증:** 엄격한 경고 옵션으로 컴파일하고 결정론적 C 테스트와 바이트 단위 기록 중단 고장 주입을 실행한다.
+2. **타깃 어댑터 설계 검토:** 정확한 MCU 주문 코드, 플래시 섹터 지도, 소거·프로그램 단위, ECC, 정오표, API 버전, 링커 소유권, 실행 시간과 watchdog 동작을 확인한다.
+3. **타깃 빌드:** MCU가 선택된 뒤 컴파일러·SDK·startup·링커 스크립트·플래시 API를 고정하고 빌드한다.
+4. **무전원 설계 검토:** 전원을 인가하지 않고 메모리 예약과 부트/업데이트 상호작용을 검토한다.
+5. **물리 검증:** 현재 NO STACK / NO POWER 지침으로 금지되어 있다. 전원 실패 시험이나 모터 시험은 승인되지 않았다.
 
-## 11. Sources and applicability
+호스트 테스트로 어떤 파라미터도 `MEASURED`로 승격되지 않는다. 실제 플래시에는 어떠한 물리적 기록도 수행하지 않았다.
 
-- STMicroelectronics, **AN4894 Rev. 12, July 2026**, How to use EEPROM emulation on STM32 MCUs. Describes at least two flash pages, page swapping, wear levelling, power-failure/asynchronous-reset robustness, and device-family-specific page/program behavior. It is not a drop-in algorithm for the selected AEL target; MCU selection and exact flash mode remain TBD. https://www.st.com/content/st_com/en/technical-documents/an4894-how-to-use-eeprom-emulation-on-stm32-mcus-stmicroelectronics.html
-- Texas Instruments, **C2000Ware F28003x Driverlib FLASH API guide**, current online API reference. Documents F28003x flash bank/pump power modes, wait states, cache/prefetch and ECC controls. It is not a complete application-level parameter-store algorithm. https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/flash.html
-- Texas Instruments, **C2000 Software Guide — Flash**, current online guide. Describes Flash API erase/program/verify, ECC and flash-kernel examples; exact C2000Ware release and target Flash API still need pinning after MCU selection. https://software-dl.ti.com/C2000/docs/software_guide/c2000ware/flash.html
-- RFC 3385, Internet Protocol Small Computer System Interface (iSCSI) Cyclic Redundancy Check (CRC) Considerations, CRC32C reference/check vector. CRC is error detection, not cryptographic authentication. https://www.rfc-editor.org/rfc/rfc3385
+## 8. 검토 질문
 
-The latest ST AN4894 Rev. 12 was published July 2026. It explicitly covers STM32G0/G4 families but does not justify using STM32 flash page sizes or ECC behavior for a C2000 target. TI's F28003x Flash API reference is the appropriate family-level starting point if C2000 is later selected; exact part and SDK evidence remains required.
+1. 새 슬롯이 검증되기 전에 활성 슬롯을 소거하지 않는 이유는 무엇인가?
+2. 커밋 마커만으로 부족하며 페이로드·헤더 CRC가 필요한 이유는 무엇인가?
+3. CRC가 서명자 인증을 제공하지 못하는 이유는 무엇인가?
+4. 스키마 마이그레이션을 암묵적으로 처리하지 않고 명시해야 하는 이유는 무엇인가?
+5. 플래시 어댑터를 작성하기 전에 정확한 MCU에서 어떤 사실을 확인해야 하는가?
 
-## 12. Canonical payload v1 codec and semantic validation
+## 9. 완료 기준
 
-Implemented files:
-- firmware/include/parameter_payload_v1.h
-- firmware/src/parameter_payload_v1.c
-- firmware/tests/test_parameter_payload_v1.c
-- firmware/schema/parameter_payload_v1.json
-- firmware/schema/parameter_provenance_v1.schema.json
-- firmware/schema/parameter_provenance_v1.template.json
-- scripts/validate_parameter_provenance.py
+- [x] 이식 가능한 레코드 형식과 명시적 리틀엔디안 인코딩
+- [x] 듀얼 슬롯 커밋, readback, 마지막 커밋 마커 및 마지막 정상 슬롯 복구
+- [x] CRC-32C와 모듈러 시퀀스 선택
+- [x] 모든 바이트 위치의 기록 중단 주입과 롤백 경고를 포함한 호스트 가상 플래시 테스트
+- [x] 기계 판독 AEL-002 페이로드 스키마
+- [ ] 정확한 MCU 플래시 어댑터와 링커 메모리 예약(MCU 미확정)
+- [ ] 타깃 빌드 및 타깃 실행 시간·정오표 검토
+- [ ] 독립 펌웨어/저장소 설계 검토
+- [ ] 물리적 전원 실패 시험(현재 지침으로 금지)
 
-The payload remains exactly 62 bytes. The parameter-store envelope carries schema_version=1; the version is not an additional payload field. Encoder/decoder use explicit little-endian operations and never serialize a C structure or its padding.
+## 10. 출처와 적용 범위
 
-Validation rules:
-- Reject unknown valid_mask bits above bit 13.
-- Every unset field must be encoded as zero.
-- pole_pairs, encoder counts, Rs, Ld, Lq, psi_f, Kt, J, peak current and speed limit must be nonzero when marked valid. Zero B, Coulomb friction or load torque may be valid; the mask distinguishes unknown from measured/modelled zero.
-- A valid Rs requires a valid reference winding temperature. Temperature below absolute zero is rejected; no arbitrary upper thermal limit is invented before motor insulation class and design limits are selected.
-- Valid psi_f or Kt requires valid pole-pair count. Both follow Chapter 08 amplitude-invariant Park / peak phase-current convention. No universal Kt=1.5*p*psi_f equality is enforced for IPMSM or vendor-specific torque tests. An optional 64-bit checked helper calculates the SPM magnet torque component and reports u32 overflow; it is not a universal Kt estimator.
-- Signed Tc/TL retain the declared positive mechanical direction; no absolute-value conversion or hidden sign flip occurs.
-- Signed int32 decoding avoids implementation-defined unsigned-to-signed casts.
+- STMicroelectronics, **AN4894 Rev. 12, July 2026**, *How to use EEPROM emulation on STM32 MCUs*. 최소 두 플래시 페이지, 페이지 교체, 마모 분산, 전원 실패·비동기 리셋 내성, 제품군별 페이지·프로그램 동작을 설명한다. AEL 타깃에 그대로 적용되는 알고리즘은 아니다. MCU 선택과 정확한 플래시 동작은 미확정이다. https://www.st.com/content/st_com/en/technical-documents/an4894-how-to-use-eeprom-emulation-on-stm32-mcus-stmicroelectronics.html
+- Texas Instruments, **C2000Ware F28003x Driverlib FLASH API guide**. F28003x 플래시 뱅크/펌프 전원 모드, wait state, 캐시/프리페치 및 ECC 제어를 설명한다. 애플리케이션 파라미터 저장 알고리즘 전체를 정의하지는 않는다. https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/flash.html
+- Texas Instruments, **C2000 Software Guide — Flash**. Flash API 소거/프로그램/검증, ECC 및 flash-kernel 예제를 설명한다. 정확한 C2000Ware 릴리스와 타깃 Flash API는 MCU 선택 후 고정해야 한다. https://software-dl.ti.com/C2000/docs/software_guide/c2000ware/flash.html
+- RFC 3385, *Internet Protocol Small Computer System Interface (iSCSI) Cyclic Redundancy Check (CRC) Considerations*. CRC32C 참조 및 확인 벡터를 제공한다. CRC는 오류 검출이며 암호학적 인증이 아니다. https://www.rfc-editor.org/rfc/rfc3385
 
-Provenance sidecar:
-- The checked-in template intentionally has valid_mask=0, null digest and all fourteen fields UNPOPULATED. No actual AEL-002 value is populated or claimed.
-- When a field is valid, exactly one VALID manifest entry must carry the matching bit, unit and exact scaled integer value.
-- The sidecar SHA-256 binds the exact 62 canonical bytes. This is a content binding, not authenticity; signing, key lifecycle, service authorization and anti-rollback need a separate threat model.
-- DATASHEET_NOMINAL requires exact manufacturer/part/document/revision/location/conditions; MODEL_DERIVED requires equation/input IDs/assumptions; SIMULATED requires model/revision/solver/test case/input IDs; MEASURED requires measurement record, instrument, calibration record and uncertainty.
-- Python validator rejects missing records, duplicate records, wrong mask/value/digest, unset-field evidence and grade substitution. Synthetic fixtures are tests only and are not AEL evidence.
+최신 ST AN4894 Rev. 12는 2026년 7월 발행본이다. STM32G0/G4 제품군을 다루지만 STM32의 플래시 페이지 크기나 ECC 동작을 C2000 타깃에 적용할 근거는 되지 않는다. C2000을 선택한다면 TI F28003x Flash API 자료를 제품군 수준의 출발점으로 사용할 수 있지만 정확한 부품과 SDK 근거가 추가로 필요하다.
 
-Integration: the C validator is exposed with the exact callback signature used by the dual-slot store. End-to-end host tests commit/load a valid 62-byte payload and reject an unknown-mask payload.
+## 11. 정규 파라미터 페이로드 v1 코덱과 의미 검증
 
-No actual motor, encoder, load, current, speed, winding temperature or instrument result is claimed.
+구현 파일:
+
+- `firmware/include/parameter_payload_v1.h`
+- `firmware/src/parameter_payload_v1.c`
+- `firmware/tests/test_parameter_payload_v1.c`
+- `firmware/schema/parameter_payload_v1.json`
+- `firmware/schema/parameter_provenance_v1.schema.json`
+- `firmware/schema/parameter_provenance_v1.template.json`
+- `scripts/validate_parameter_provenance.py`
+
+페이로드는 정확히 62바이트다. `schema_version=1`은 저장소 외부 봉투(envelope)에 있으며 페이로드에 별도 바이트로 추가되지 않는다. 인코더/디코더는 명시적인 리틀엔디안 연산을 사용하며 C 구조체나 패딩을 직렬화하지 않는다.
+
+### 의미 검증 규칙
+
+- 비트 13보다 높은 알 수 없는 `valid_mask` 비트는 거부한다.
+- 유효성 비트가 꺼진 모든 필드는 반드시 0으로 인코딩되어야 한다.
+- `pole_pairs`, 엔코더 카운트, `Rs`, `Ld`, `Lq`, `psi_f`, `Kt`, `J`, 첨두 전류 및 속도 제한은 유효로 표시되었다면 0이 아니어야 한다. `B`, 쿨롱 마찰 또는 부하 토크의 0은 유효할 수 있다. 마스크가 미지 값과 실제 숫자 0을 구분한다.
+- `Rs`가 유효하면 권선 기준 온도도 유효해야 한다. 절대 영도보다 낮은 온도는 거부한다. 모터 절연 등급과 설계 한계가 정해지기 전 임의의 상한 온도를 만들지 않는다.
+- `psi_f` 또는 `Kt`가 유효하면 극쌍 수도 유효해야 한다. 두 값은 08장의 진폭 불변 Park / 상전류 첨두값 규약을 따른다. IPMSM 또는 제조사별 토크 시험에 보편적인 `Kt=1.5*p*psi_f` 등식을 강제하지 않는다. 선택적 보조 함수는 검사된 64비트 중간값으로 SPM 자석 토크 성분을 계산하고 u32 오버플로를 보고한다. 이는 보편적인 `Kt` 추정기가 아니다.
+- 부호가 있는 `Tc/TL`은 선언된 양의 기계 방향을 유지한다. 절댓값 변환이나 숨겨진 부호 반전은 없다.
+- signed int32 디코딩은 구현 정의 동작이 될 수 있는 unsigned-to-signed 캐스팅을 피한다.
+
+### 출처 매니페스트(Provenance sidecar)
+
+- 저장소에 포함된 템플릿은 의도적으로 `valid_mask=0`, digest=null, 14개 필드 모두 `UNPOPULATED`다. 실제 AEL-002 값은 입력되거나 주장되지 않았다.
+- 필드가 유효하면 정확히 하나의 `VALID` 매니페스트 항목이 동일한 비트, 단위 및 스케일 정수값을 가져야 한다.
+- sidecar의 SHA-256은 정확한 62바이트를 연결한다. 이는 콘텐츠 결합이지 진위 인증이 아니다. 서명, 키 수명주기, 서비스 권한 및 롤백 방지는 별도 위협 모델이 필요하다.
+- `DATASHEET_NOMINAL`: 제조사·정확한 부품·문서·개정·위치·조건 필요.
+- `MODEL_DERIVED`: 방정식·입력 기록 ID·가정 필요.
+- `SIMULATED`: 모델·개정·솔버·시험 사례·입력 ID 필요.
+- `MEASURED`: 측정 기록·계측기·교정 기록·불확도 필요.
+- Python 검증기는 누락·중복 기록, 잘못된 마스크/값/digest, 유효하지 않은 필드의 증거 기록, 등급 혼동을 거부한다. 합성 fixture는 테스트일 뿐 AEL의 실제 증거가 아니다.
+
+통합: C 검증기는 듀얼 슬롯 저장소와 정확히 일치하는 콜백 서명으로 제공된다. 종단 간 호스트 테스트는 유효한 62바이트 페이로드를 커밋/로드하고 알 수 없는 마스크의 페이로드를 거부한다.
+
+실제 모터·엔코더·부하·전류·속도·권선 온도 또는 계측 결과를 주장하지 않는다.
