@@ -24,10 +24,22 @@
 
 ## 활성 다음 작업
 
-### Chapter 10 — MCU 실시간 타이밍·스케줄링 한국어 우선 심층 교정
+### BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md — EVM 인터페이스·시험 계약 기술 감사
 
-**선정 이유:** Chapter 15의 전류 측정 체인과 PWM/ADC aperture·FOC deadline 연결을 1차 교정했으므로, 이를 실행하는 MCU 타이밍 경로인 Chapter 10을 다음으로 심층 검토한다. ePWM time-base, timer/ADC trigger, SOC arbitration, interrupt latency, DMA ownership, ISR nesting, WCET/jitter, shadow-load deadline과 fault trip timing을 Chapter 15/16의 샘플-작동 예산과 일치시킨다. 타깃 MCU·클록·주기·실측 latency는 확정 근거가 없으면 TBD로 유지한다.
+**선정 이유:** Chapter 10의 timer/QEP/eCAP/ePWM/ADC/DMA/interrupt timing과 F28003x errata를 1차 기술 검토했으므로, 다음은 실제 후보 EVM의 인터페이스 문서·시험 계약을 회로도와 사용자 가이드에 대조한다. BOOSTXL_3PHGANINV의 connector/pinout, phase-current sensing, gate-enable/fault routing, DC-link/precharge, jumper/isolated supplies, test fixture·instrument limits·NO STACK / NO POWER 절차를 확인하되 EVM 값은 AEL-002 확정 설계로 승격하지 않는다. 이후 SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md를 별도 검토한다.
 
+
+
+**최신 진행 기록(2026-11-29, Chapter 10):**
+- Chapter 15의 정확한 HEAD 736f4f63591838c62bb7a54d8b70d6b72a5cbae2에서 Push CI #648/PR CI #649 성공, Python 계약 테스트 40개 통과, README 링크 67/47/0을 확인한 뒤 Chapter 10을 시작했다.
+- Chapter 10 전체(21개 주요 절), 기존 Chapter 00–19와 공통 운영/프로젝트 문서, Chapter 10 관련 TRM/DriverLib/ePWM/errata 출처를 다시 검토했다.
+- 한국어 우선으로 clock tree/PLL, timer tick/period/overflow, input capture/output compare, QEP x1/x2/x4와 M/T 속도 계산, metastability/qualification, interrupt latency/jitter/C28x ePIE nesting, critical section/atomic snapshot, DMA double-buffer ownership, PWM SOC/ADC aperture·conversion·shadow load, sensor timestamp→Park angle prediction, WCET/response-time·utilization·watchdog를 교정했다.
+- F28003x 후보군의 datasheet/TRM/DriverLib/Peripheral Guide 문서 역할을 구분했다. SPRZ496E Rev. E silicon revision 0의 ADC INTxCONT·fractional ADCCLK·조건부 stale DMA result, PIE nested interrupt, FID/DIVF64, ePWM blanking/trip, eQEP PCRM=0 index-direction advisory를 조건과 함께 추가했다. C2000 ePWM Developer's Guide의 TMS320F28388D 예시를 F28003x 설정 근거로 복사하지 않도록 제한했다.
+- Chapter 10 한국어 계약 회귀 테스트를 추가했으며 기존 테스트를 삭제·약화하지 않았다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT를 갱신했다.
+- AEL-002 MCU/order code/silicon revision/clock/pin mux/peripheral instance/DMA route/interrupt priority/PWM·ADC timing/WCET/watchdog는 모두 TBD / NOT MEASURED다. target build, timing measurement, logic-analyzer, HIL, hardware inspection, power-up, motor test는 수행하지 않았다. NO STACK / NO POWER 유지.
+- Chapter 10은 부분(1차 기술 교정)이며 independent review와 exact target/SDK/silicon applicability가 남아 있다.
+- 다음 순서: BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md → SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md.
+- 이 기록과 문서 변경 후의 정확한 최종 SHA Push/PR CI는 후속 검증에서 확인한다.
 
 **최신 진행 기록(2026-11-29, Chapter 15):**
 - 시작 시 branch HEAD c1867563aae882d765ba6228db0ae1a478b83c33, PR #3(open/draft/unmerged), 정확한 HEAD의 Push CI #608과 PR CI #609 성공을 재확인했다.
