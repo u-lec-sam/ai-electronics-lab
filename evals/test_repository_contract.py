@@ -156,6 +156,40 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("실제 AEL-002 fixed-point Q format과 scaling", chapter)
         self.assertIn("MCU 주문 코드·실리콘 리비전", chapter)
 
+    def test_chapter12_korean_first_communications_contract(self):
+        chapter = (
+            ROOT / "docs/academy/12-embedded-communications-and-diagnostics.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "## 3. RS-485 차동 물리계층과 반이중 통신",
+            "### 4.2 CAN 물리계층과 종단",
+            "### 4.3 비파괴 중재",
+            "## 5. CAN 오류 능동·수동 상태, bus-off와 복구",
+            "## 6. 프레이밍·직렬화·바이트 순서·버전·길이·CRC",
+            "## 7. 순번·타임스탬프·시간 초과·오래된/재전송 프레임 거부",
+            "### 13.3 고장 주입 행렬",
+            "### 13.6 호스트/SIL 시험 실행 절차",
+            "COM-01", "COM-26", "NO STACK / NO POWER",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        for invariant in (
+            "8-N-1", "115200 baud", "120 Ω", "60 Ω", "0.211",
+            "11-bit", "29-bit", "64 byte", "17 bit", "21 bit",
+            "TEC", "REC", "0x1021", "0x29B1", "uint16_t",
+            "312000", "62.4", "30,000 µs", "DISARMED",
+            "ISO 11898-1:2024", "ISO 11898-2:2026",
+            "SLLA272D", "SLLA486C",
+            "TBD", "TBD / NOT MEASURED",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertNotIn("260000", chapter)
+        self.assertNotIn("52\\%", chapter)
+        self.assertIn("CAN ACK는 최소 한 node가 frame을 정상 수신했다는 link-level 확인", chapter)
+        self.assertIn("통신 명령은 FAULT_LATCH를 직접 clear하거나 PWM enable을 set할 수 없다.", chapter)
+        self.assertIn("실제 AEL-002 통신 하드웨어/배선/SDK 구현", chapter)
+
     def test_chapter14_korean_first_power_semiconductor_contract(self):
         chapter = (
             ROOT / "docs/academy/14-power-semiconductors-and-gate-driver-architecture.md"
