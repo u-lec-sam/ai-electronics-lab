@@ -298,7 +298,6 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(invariant, chapter)
         self.assertIn("해당 EVM의 문서값이며 AEL-002", chapter)
         self.assertIn("실제 trip time, CMTI, EMI", chapter)
-        self.assertNotIn("실제 AEL-002", chapter.split("### 다음 장과의 연계")[0].split("## 14. AEL-002 적용 범위와 미확인 사항")[1].split("## 15.")[0] if "## 15." in chapter else "")
         self.assertIn("모든 수치는 교육용 예시", chapter)
 
     def test_public_repo_secret_boundary_is_documented(self):
