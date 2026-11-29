@@ -78,14 +78,14 @@
 - MCU 후보: STM32G0B1CET6, LQFP48. 핀맵·전원·보호 설계는 근거 확인이 필요한 예비 상태.
 - [프로젝트 설명과 예정 산출물](projects/001-stm32g0b1-sensor-io/README.md)
 
-### AEL-002 — 모듈형 저전압 서보 드라이브
-- 목표: 단일 모터에 종속되지 않는 모듈형 서보 드라이브 아키텍처.
-- 범위: 단축, 외부 24–48 VDC 버스, 3상 PMSM/BLDC 개념 설계.
-- 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·의미 검증 호스트 테스트가 존재합니다.
-- 관련 보조 문서: [BOOSTXL 3상 GaN 인버터 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 Enable·전원 점퍼 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
+### AEL-002 — iX7 스타일 모듈형 산업용 서보 드라이브
+- 제품 입력 요구: **3상 380 VAC 및 단상 220 VAC**. 입력별 전력 모듈과 공통 DC 링크/인버터/제어 플랫폼을 우선 검토합니다.
+- 24–48 VDC BOOSTXL은 저전압 FOC·센싱·펌웨어 평가 플랫폼일 뿐 제품 AC 입력이 아닙니다.
+- 현재 산출물은 시스템/전력단 예비 설계와 MCU 제어 보드 설계 입력 문서입니다. **네이티브 KiCad 회로도·PCB는 아직 없으며 ERC/DRC도 실행되지 않았습니다.**
+- 설계 문서: [시스템·AC 입력 전력단 아키텍처](projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md), [저전압 제어 보드 예비 설계](projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md), [입력 모듈 경계 ADR](projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md).
+- 기존 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·호스트 테스트가 있습니다. 이것은 하드웨어 설계 완료를 뜻하지 않습니다.
+- EVB 분석: [BOOSTXL 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 회로 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
 - [AEL-002 상세 README](projects/002-modular-servo-drive/README.md)
-
-**중요:** 저장소에 있는 코드나 시뮬레이션만으로 실물 회로·PCB·제품 적합성·하드웨어 검증을 완료했다고 간주하지 않습니다. 실제 모터·엔코더·부하 값이 확인되지 않았다면 `TBD / NOT MEASURED`로 유지합니다.
 
 ## 5. 설계 근거와 검증 자료
 
