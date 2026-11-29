@@ -335,3 +335,13 @@ Exact CAD baseline SHA: 28bc565f45d69e7be2af149170f0a874a03244c4.
 - [ERC/DRC report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228).
 
 **Interpretation limit:** schematic ERC is zero because this checkpoint contains only the MCU symbol and passive placeholder pin types; it is not a completed electrical schematic. PCB DRC covers only U1 placement and footprint geometry; the board has no nets or routing. The 1.50 × 0.30 mm pads remain provisional, not a TI-recommended land pattern. No power/reset/boot/JTAG/I/O circuits are wired yet. **NO STACK / NO POWER**.
+
+
+## 20. F280039C electrical design basis — 2026-11-30
+
+- [100-pin electrical type audit](hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv)
+- [Power/reset/boot/JTAG/cJTAG design basis](hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md)
+- [PWM/ADC/eQEP/MCAN connector contracts](hardware/F280039C_CONNECTOR_CONTRACTS.md)
+- [CAD audit](hardware/F280039C_PZ_CAD_AUDIT.md)
+
+Corrected mux allocation: eQEP1 GPIO6/7/9 PZ97/84/90; MCAN GPIO60/61 PZ44/91. GPIO50/51 PZ9/10 are valid MCAN alternatives but conflict with eQEP1 A/B. These documents define verified TI constraints and candidate design choices; no circuits have yet been wired in the native schematic, and PCB remains U1-only with no nets or copper. Existing ERC/DRC zero findings apply only to the earlier MCU-only/U1-only checkpoint, not to a completed circuit. NO STACK / NO POWER.
