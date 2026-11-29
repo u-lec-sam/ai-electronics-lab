@@ -425,7 +425,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(required, sens007)
         self.assertNotIn("four-input OR gate", sens007)
         self.assertNotIn("SBOS488E", sens007)
-        self.assertIn("actual sample revision", boostxl.lower())
+        self.assertIn("No board was physically inspected", boostxl)
         self.assertIn("no physical sample inspected", sens007.lower())
 
     def test_public_repo_secret_boundary_is_documented(self):
