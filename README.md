@@ -134,3 +134,8 @@ The low-voltage controller board now has an initial native KiCad symbol, schemat
 ## AEL-002 KiCad checkpoint — ERC/DRC baseline 2026-11-29
 
 KiCad 9 CLI on exact CAD baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: schematic ERC **0 errors / 0 warnings**; PCB DRC **0 violations / 0 unconnected pads / 0 footprint errors**. This is only the current MCU symbol/placement checkpoint: the schematic is not yet wired, the PCB has no nets or copper routing, and the footprint land pattern is provisional. The ERC-neutral symbol uses passive pin types; its zero findings do not prove electrical correctness. See the [CAD audit](projects/002-modular-servo-drive/hardware/F280039C_PZ_CAD_AUDIT.md) and [CI report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228). **NO STACK / NO POWER**.
+
+
+## AEL-002 electrical pin and connector design update — 2026-11-30
+
+The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. These are not yet wired in the native schematic; PCB has no nets or copper. NO STACK / NO POWER.
