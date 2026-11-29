@@ -1,24 +1,24 @@
-# Evaluation Suite
+# 평가·회귀 테스트 안내
 
-This directory tests the agent scaffold and repository contracts, not the intelligence of the hosted foundation model.
+이 디렉터리는 호스팅된 기반 모델의 지능을 측정하는 곳이 아니라, 에이전트 작업 체계와 저장소 계약을 검사한다.
 
-## Evaluation layers
+## 평가 계층
 
-1. **Repository contract:** required project memory, architecture, and safety boundaries remain present.
-2. **Artifact validation:** CSV structure, source syntax, and project completeness checks.
-3. **Task benchmarks:** later add fixed, versioned engineering tasks with expected outputs and scoring rubrics.
-4. **Regression set:** every meaningful failure becomes a reproducible test when feasible.
-5. **Independent review:** important hardware claims require datasheet evidence, simulation, independent review, or measurements as appropriate.
+1. **저장소 계약:** 필수 프로젝트 기억, 아키텍처 및 안전 경계가 유지되는지 확인한다.
+2. **산출물 검증:** CSV 구조, 소스 문법, 프로젝트 문서 완결성 등을 검사한다.
+3. **작업 벤치마크:** 고정·버전 관리된 공학 작업과 기대 출력·채점 기준을 추가한다.
+4. **회귀 테스트:** 중요한 실패는 가능한 한 재현 가능한 테스트로 만든다.
+5. **독립 검토:** 중요한 하드웨어 주장은 적절한 데이터시트 근거, 시뮬레이션, 독립 검토 또는 실제 측정을 요구한다.
 
-## Rules against evaluator gaming
+## 평가기 편향·점수 조작 방지
 
-- Do not delete or weaken a failing test merely to improve a score.
-- Changes to test expectations require a separate rationale and review.
-- Keep old regression cases when adding new ones.
-- Report skipped tests distinctly from passed tests.
-- A passing software test does not establish circuit safety, manufacturability, or physical correctness.
+- 점수를 높이려고 실패 테스트를 삭제하거나 약화하지 않는다.
+- 테스트 기대값을 바꾸려면 별도 근거와 검토를 남긴다.
+- 신규 테스트를 추가해도 기존 회귀 사례를 보존한다.
+- 건너뛴 테스트는 통과 테스트와 구분한다.
+- 소프트웨어 테스트 통과는 회로 안전·제조 가능성·물리적 정확성을 증명하지 않는다.
 
-## Running locally or in CI
+## 로컬 또는 CI 실행
 
 ```bash
 python scripts/validate_project.py
