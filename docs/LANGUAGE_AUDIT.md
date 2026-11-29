@@ -59,8 +59,8 @@
 |---|---|---|
 | AEL-001 README | 완료(이번 개정) | 신규 기능·실제 검증 상태 변경 시 한국어 갱신 |
 | AEL-002 README | 완료(이번 개정) | 요구사항·후속 설계 변경 시 한국어 갱신 |
-| AEL-002 BOOSTXL 인터페이스·시험 계획 | 미착수 | 한국어 설명과 안전 경계 검토 |
-| AEL-002 SENS007 점퍼 감사 | 미착수 | 한국어 설명과 핀·전원 사실 보존 |
+| AEL-002 BOOSTXL 인터페이스·시험 계획 | **부분(1차 기술 감사)** | 한국어 요약·핵심 headings를 추가하고 SPRUJ26A 5.02/2024 pairing과 SDK 6.00.00.00 support list의 차이를 명시했다. nEn_uC J2/J4-11→GPIO23, 내부 nEnable, 3.5-A/7-A/12-A rating 구분, pin-1·점퍼·접지·전원 보류를 갱신했다. 잔여 본문 한국어화와 independent hardware/software review 필요 |
+| AEL-002 SENS007 점퍼 감사 | **부분(1차 기술 감사)** | 한국어 요약·핵심 headings를 추가하고 GPIO23/enable/OCP/TMP302·전원 점퍼 추적을 갱신했다. U16 SN74LVC1G332 3-input OR, U12 SN74LVC1G32 2-input OR, U4 SN74AVC8T245, TMP302-Q1 SLOS889C exact source로 정정했다. SDK 6.00 support list 한계를 명시했다. 잔여 본문 한국어화와 실제 sample revision·pin-1·점퍼·ground 확인은 미완료 |
 | AEL-002 펌웨어 C·JSON 스키마 | 혼합/기계 판독 | 기계 식별자는 영어 유지, 주석·사용 설명 한국어 우선 |
 | `docs/decisions/` | 순차 검토 | 결정 근거·영향·승인 상태를 보존하며 한국어 요약 |
 | `docs/experiments/` | 순차 검토 | 원시 로그 보존, 목적·결과·한계 한국어화 |
