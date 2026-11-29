@@ -58,7 +58,7 @@ GaN은 실리콘 MOSFET의 일반적인 바디 다이오드와 동일한 구조�
 IGBT는 게이트로 제어하지만 양극성 소수 캐리어 도통 특성을 가지므로 온 상태 전압 강하를 \(V_{CE(sat)}\)로 표현하는 경우가 많다. 아래의 \(I_{C,avg,on}\)은 도통 구간 안에서의 평균 전류다. 전체 주기 평균 전류를 사용하는 경우에는 도통 듀티를 별도로 반영해야 한다.
 
 \[
-P_{cond}\approx V_{CE(sat)} I_{C,avg}
+P_{cond}\approx V_{CE(sat)} I_{C,avg,on}
 \]
 
 정확한 손실 계산에는 전류 파형과 스위칭 상태별 듀티를 사용한다. IGBT에서는 턴오프 꼬리 전류, 단락 내량 시간, DESAT 블랭킹 시간과 게이트 턴오프 전략이 중요하다. IGBT용 게이트 전압·UVLO·음전압 바이어스를 MOSFET이나 GaN에 그대로 적용해서는 안 된다.
@@ -135,7 +135,7 @@ Rg는 계산만으로 확정하지 않는다. 정확한 소자·드라이버·PC
 드레인 전압이 빠르게 변하면 게이트-드레인 커패시턴스를 통해 변위 전류가 흐른다. 이 근사식의 \(C_{GD,eff}\)는 해당 전압 구간의 유효 미분 커패시턴스다. 데이터시트의 단일 소신호 C RSS 값을 전압 범위 전체에 상수로 적용하지 말고, 가능하면 게이트 전하 곡선이나 비선형 커패시턴스 자료를 사용한다.
 
 \[
-I_{Miller}\approx C_{GD}\frac{dV_{DS}}{dt}
+I_{Miller}\approx C_{GD,eff}\frac{dV_{DS}}{dt}
 \]
 
 오프 상태 게이트 임피던스에 이 전류가 흐르면 게이트 전압이 상승해 오동작 턴온을 일으킬 수 있다.
@@ -239,7 +239,7 @@ t_{dead,min}=120-65+25+20=100\ ns
 최소 charge budget:
 
 \[
-Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}
+Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}+Q_{other}
 \]
 
 \[
@@ -328,13 +328,13 @@ V_L=L_{stray}\frac{di}{dt}
 Silicon MOSFET 단순 모델:
 
 \[
-P_{cond}=I_{D,rms}^{2}R_{DS(on),hot}
+P_{cond}=I_{D,rms,on}^{2}R_{DS(on),hot}
 \]
 
 IGBT 단순 근사:
 
 \[
-P_{cond}\approx V_{CE(sat)}I_{C,avg}
+P_{cond}\approx V_{CE(sat)}I_{C,avg,on}
 \]
 
 정확한 인버터 손실은 각 스위치의 도통 구간, 전류 파형, 변조 방식, 다이오드/역방향 전류와 온도를 반영한다. 위 MOSFET 식의 RMS 전류는 해당 스위치의 도통 구간을 기준으로 정의해야 하며, 전체 주기 RMS를 사용한다면 도통 듀티를 포함한 별도 적분이 필요하다.
@@ -507,30 +507,30 @@ E_L=0.5\times100\times10^{-6}\times10^2=5mJ
 ## 13. 공식·전문 출처 교차검증
 
 ### 13.1 실리콘 MOSFET 게이트 물리와 구동
-- Infineon, [*Gate drive for power MOSFETs in switching applications*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf), AN_2203_PL18_2204_004502, V1.0, 2022-04-20. Sections 2–6 cover gate limits, gate charge, drive current and high-side/isolated drivers. Scope explicitly focuses on silicon MOSFETs; it does not cover IGBT/WBG devices.
-- Infineon, [Gate Driver Requirements for MOSFETs, IGBTs, SiC MOSFETs and GaN HEMTs](https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan) — device-dependent gate voltage, UVLO, source/sink current, CMTI and protection selection overview.
-- onsemi, [AND9987/D](https://www.onsemi.com/pub/collateral/and9987-d.pdf) — Miller capacitance induced turn-on and active Miller clamp example for IGBT. Example values are not universal.
+- Infineon, [*Gate drive for power MOSFETs in switching applications*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf), AN_2203_PL18_2204_004502, V1.0, 2022-04-20 — 게이트 한계, 게이트 전하, 구동 전류와 하이사이드/절연형 드라이버를 다룬다. 적용 범위는 실리콘 MOSFET이며 IGBT/WBG 소자에 대한 직접 근거로 사용하지 않는다.
+- Infineon, [Gate Driver Requirements for MOSFETs, IGBTs, SiC MOSFETs and GaN HEMTs](https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan) — 소자별 게이트 전압, UVLO, 소스/싱크 전류, CMTI와 보호 기능 선정 개요.
+- onsemi, [AND9987/D](https://www.onsemi.com/pub/collateral/and9987-d.pdf) — Miller 커패시턴스에 의한 오동작 턴온과 IGBT 능동 Miller 클램프 사례를 설명한다. 예시 수치는 보편값이 아니다.
 
 ### 13.2 GaN 구동과 레이아웃
-- TI, [SLUAAM3, *GaN Driver Schematic and Layout Recommendations*](https://www.ti.com/document-viewer/lit/html/SLUAAM3), August 2022 — GaN half-bridge gate driver schematic, bypassing, bootstrap and low-parasitic layout.
-- TI, [SLLA456, *Optimizing Gate Driver Layout for LiDAR Applications*](https://www.ti.com/lit/an/slla456/slla456.pdf), February 2020 — gate/power loop coupling and parasitic inductance; use as layout physics reference, not motor-drive design recipe.
-- EPC, [AN003, *Accurately Measuring High Speed GaN Transistors*](https://epc-co.com/epc/Portals/0/epc/documents/product-training/Using_GaN_r4.pdf) and [*Driving eGaN Transistors for Maximum Performance*](https://epc-co.com/epc/Portals/0/epc/documents/articles/EPC_Driving_eGaN_Transistors_fro_Maximum_Performance.pdf) — GaN-specific gate-drive, measurement and reverse conduction considerations. Device-family specifics must not be generalized.
-- Infineon, [*Optimizing PCB layout for CoolGaN power transistors*](https://www.infineon.com/row/public/documents/24/42/infineon-coolgan-high-voltage-power-transistors-for-pcb-layout-optimization-applicationnotes-en.pdf) — low gate threshold, Miller current and parasitic-induced false turn-on. Manufacturer technology-specific guidance.
+- TI, [SLUAAM3, *GaN Driver Schematic and Layout Recommendations*](https://www.ti.com/document-viewer/lit/html/SLUAAM3), 2022년 8월 — GaN 하프 브리지 게이트 드라이버 회로, 바이패스, 부트스트랩과 기생 성분을 줄이는 레이아웃을 다룬다.
+- TI, [SLLA456, *Optimizing Gate Driver Layout for LiDAR Applications*](https://www.ti.com/lit/an/slla456/slla456.pdf), 2020년 2월 — 게이트/전력 루프 결합과 기생 인덕턴스를 설명한다. 레이아웃 물리의 참고 자료이며 모터 드라이브 설계 처방으로 직접 사용하지 않는다.
+- EPC, [AN003, *Accurately Measuring High Speed GaN Transistors*](https://epc-co.com/epc/Portals/0/epc/documents/product-training/Using_GaN_r4.pdf) 및 [*Driving eGaN Transistors for Maximum Performance*](https://epc-co.com/epc/Portals/0/epc/documents/articles/EPC_Driving_eGaN_Transistors_fro_Maximum_Performance.pdf) — GaN 전용 게이트 구동, 측정과 역방향 도통을 다룬다. 소자 계열별 세부 사항을 일반화해서는 안 된다.
+- Infineon, [*Optimizing PCB layout for CoolGaN power transistors*](https://www.infineon.com/row/public/documents/24/42/infineon-coolgan-high-voltage-power-transistors-for-pcb-layout-optimization-applicationnotes-en.pdf) — 낮은 게이트 문턱전압, Miller 전류와 기생 성분에 의한 오동작 턴온을 설명하는 제조사 기술별 지침.
 
 ### 13.3 Miller 클램프·DESAT·OCP와 드라이버 고장
-- TI, [SLYA091, *Does My Design Need a Miller Clamp?*](https://www.ti.com/document-viewer/lit/html/SLYA091), December 2024 — clamp selection and parasitic path considerations.
-- ST, [STGAP4S datasheet DS13833 Rev. 6](https://www.st.com/resource/en/datasheet/stgap4s.pdf), December 2024 — one isolated driver example with programmable DESAT/OCP, UVLO/OVLO, soft turn-off, Miller clamp and diagnostic outputs. This part is a reference example, not AEL-002 selection.
-- onsemi, AND9987/D — IGBT parasitic turn-on/Miller clamp.
-- Infineon, [Gate Driver Features: DESAT, Miller Clamp, UVLO](https://www.infineon.com/product-information/gate-driver-features-explained) 및 [Gate Driver Parameters Explained](https://www.infineon.com/product-information/gate-driver-parameters-explained) — DESAT, 소프트 턴오프, 능동 차단, UVLO, CMTI와 전파 지연 선정 기준을 설명한다.
+- TI, [SLYA091, *Does My Design Need a Miller Clamp?*](https://www.ti.com/document-viewer/lit/html/SLYA091), 2024년 12월 — Miller 클램프 선정과 기생 전류 경로의 고려사항을 설명한다.
+- ST, [STGAP4S 데이터시트 DS13833 Rev. 6](https://www.st.com/resource/en/datasheet/stgap4s.pdf), 2024년 12월 — 프로그래밍 가능한 DESAT/OCP, UVLO/OVLO, 완만한 턴오프, Miller 클램프와 진단 출력을 제공하는 절연형 드라이버 사례다. AEL-002 선정 부품이 아닌 기능 비교용 참고 사례다.
+- onsemi, AND9987/D — IGBT의 기생 턴온/Miller 클램프.
+undefined
 
 ### 13.4 부트스트랩 전원
-- Infineon, [AN-1123, *Bootstrap Network Analysis*](https://www.infineon.com/dgdl/Infineon-Bootstrap_Network_Analysis-ApplicationNotes-v01_00-EN.pdf?fileId=5546d462533600a40153559692661096), Rev. 1.01, 2024-11-20 — bootstrap charge, refresh limitations, integrated bootstrap behavior.
-- ST, [AN5789 Rev. 1](https://www.st.com/resource/en/application_note/an5789-considerations-on-bootstrap-circuitry-for-gate-drivers-stmicroelectronics.pdf), March 2022 — bootstrap capacitor/diode selection.
-- Infineon, [*Using monolithic high-voltage gate drivers*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-using-monolithic-high-voltage-gate-drivers-applicationnotes-en.pdf) — bootstrap capacitor and high-side bias constraints.
+- Infineon, [AN-1123, *Bootstrap Network Analysis*](https://www.infineon.com/dgdl/Infineon-Bootstrap_Network_Analysis-ApplicationNotes-v01_00-EN.pdf?fileId=5546d462533600a40153559692661096), Rev. 1.01, 2024-11-20 — 부트스트랩 전하, 충전 갱신 제한과 집적 부트스트랩 동작을 다룬다.
+- ST, [AN5789 Rev. 1](https://www.st.com/resource/en/application_note/an5789-considerations-on-bootstrap-circuitry-for-gate-drivers-stmicroelectronics.pdf), 2022년 3월 — 게이트 드라이버용 부트스트랩 커패시터/다이오드 선정을 다룬다.
+- Infineon, [*Using monolithic high-voltage gate drivers*](https://www.infineon.com/assets/row/public/documents/24/42/infineon-using-monolithic-high-voltage-gate-drivers-applicationnotes-en.pdf) — 부트스트랩 커패시터와 하이사이드 바이어스의 제약을 설명한다.
 
 ### 13.5 드라이브 안전 표준
-- [IEC 61800-5-1:2022](https://webstore.iec.ch/en/publication/62103), corrected version including corrigenda through 2025-12 — adjustable-speed PDS electrical, thermal, fire, mechanical and energy hazard requirements. Scope catalogue checked; full normative text not reviewed clause-by-clause.
-- [IEC 61800-5-2:2016+AMD1:2026](https://webstore.iec.ch/en/publication/117563) — functional safety of safety-related power drive systems. Scope/catalogue only; no STO implementation, certification or compliance is claimed.
+- [IEC 61800-5-1:2022](https://webstore.iec.ch/en/publication/62103), 2025년 12월까지의 정오표가 반영된 판 — 가변속 전력 구동 시스템(PDS)의 전기·열·화재·기계 및 에너지 위험 요구사항을 다룬다. 공개된 규격 범위/목록만 확인했으며 규범 본문을 조항별로 검토하지 않았다.
+- [IEC 61800-5-2:2016+AMD1:2026](https://webstore.iec.ch/en/publication/117563) — 안전 관련 전력 구동 시스템의 기능 안전을 다룬다. 공개된 범위/목록만 확인했으며 STO 구현, 인증 또는 적합성을 주장하지 않는다.
 
 출처 적용 원칙:
 1. Infineon silicon MOSFET note를 GaN/IGBT의 세부 정격 근거로 사용하지 않는다.
