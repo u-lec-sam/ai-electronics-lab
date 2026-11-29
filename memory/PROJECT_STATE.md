@@ -508,3 +508,15 @@
 - 언어 감사표는 Chapter 16을 완료가 아닌 **부분(1차 기술 교정)**으로 표시했다. 혼합 전문 용어와 표/그림/실습 설명의 추가 검토가 남아 있다.
 - 다음 작업은 Chapter 11 심층 한국어 교정이다. 이후 14·12·15·10장, BOOSTXL 인터페이스·시험 계획, SENS007 점퍼 감사 문서를 순차 진행한다.
 - PR #3은 open/draft/unmerged로 유지한다. NO STACK / NO POWER 유지. 보드 결합, 전원 인가, 물리적 측정, HIL, 모터 구동은 수행하지 않았다.
+
+
+## 2026-11-29 live state — Chapter 11 Korean-first technical revision
+
+- Revalidated PR #3 as open/draft/unmerged on branch agent/ael-002-48v-modular-servo-brief. Before this documentation batch, exact SHA `4c29ae71de702c4cdd212ee15f7e320cd30caffc` had both Push CI #502 (run 46208926287) and PR CI #503 (run 46208931203) completed successfully. These results apply only to that SHA; the Chapter 11 documentation/test changes below require fresh CI on their resulting HEAD.
+- Chapter 11 `docs/academy/11-embedded-c-architecture-and-robust-firmware.md` received a first Korean-first technical revision. It covers C integer range/promotions/signedness/overflow, checked arithmetic, fixed-point Q scaling and rounding, floating-point limits, object lifetime and memory layout, startup/linker, const/volatile/C11 atomics, SPSC release/acquire, DMA/cache ownership, firmware layering, fault latch, parameter CRC/versioning, host-test seams, static analysis, reproducible build and verification templates.
+- Added an explicit C standard/implementation-defined/unspecified/undefined behavior and ABI explanation. C11 atomic semantics are not presented as DMA coherency; volatile is not presented as atomicity. Exact MCU, compiler, ABI, SDK, startup, linker map, memory regions, cache policy and lock-free atomic implementation remain TBD.
+- Preserved code/API/type names, formulas, units, numeric examples, Q15 rounding behavior, SPSC ring capacity and ownership contract, PAR/FW test IDs, source URLs and NO STACK / NO POWER. Actual target build, target timing, HIL, physical inspection, measurements and motor operation were not performed.
+- Added Chapter 11 Korean-first assertions to `evals/test_repository_contract.py`; no existing tests were removed or weakened. Added Chapter 11 review prompts to `docs/academy/LESSON_REVIEW_CHECKLIST.md` and source scope/limitations to `docs/academy/SOURCE_REVIEW_REGISTER.md`.
+- Updated `docs/LANGUAGE_AUDIT.md`: Chapter 11 is **partial (first technical revision)**, not complete. Updated `docs/ONE_BUTTON_OPERATOR_LOOP.md` to activate the next sequence: Chapter 14 → 12 → 15 → 10 → BOOSTXL interface/test plan → SENS007 enable/power-jumper audit.
+- README portal was re-read; its Chapter 11 and supporting-document links match the repository paths. Full link validation and exact-new-HEAD CI are still required after this batch.
+- PR #3 remains unmerged. **NO STACK / NO POWER** remains active. No local device access, board stacking, power application, physical flash programming, HIL, measurements or motor movement occurred.
