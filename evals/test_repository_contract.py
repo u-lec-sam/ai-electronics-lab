@@ -156,6 +156,50 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("실제 AEL-002 fixed-point Q format과 scaling", chapter)
         self.assertIn("MCU 주문 코드·실리콘 리비전", chapter)
 
+    def test_chapter14_korean_first_power_semiconductor_contract(self):
+        chapter = (
+            ROOT / "docs/academy/14-power-semiconductors-and-gate-driver-architecture.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "## 3. 게이트 전하(gate charge)와 Miller plateau",
+            "## 5. 데드타임(deadtime)과 직류단 단락(shoot-through)",
+            "## 6. 게이트 드라이버 토폴로지와 바이어스 전원",
+            "## 7. UVLO·Miller 클램프·OCP·DESAT·완만한 턴오프",
+            "## 11. AEL-002 게이트 구동 요구사항 서식",
+            "## 12. 검증 행렬(verification matrix)",
+            "## 13. 공식·전문 출처 교차검증",
+            "GD-01", "GD-15", "NO STACK / NO POWER",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        for invariant in (
+            "I_{G,avg}\\\\approx",
+            "Q_{GD}",
+            "C_{GD,eff}\\\\frac{dV_{DS}}{dt}",
+            "t_{dead,min}",
+            "Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}+Q_{other}",
+            "C_{BOOT}",
+            "V_L=L_{stray}\\\\frac{di}{dt}",
+            "P_{sw}=(E_{on}+E_{off})f_{sw}",
+            "P_{gate}\\\\approx Q_G V_{drive} f_{sw}",
+            "100 ns",
+            "280nF",
+            "7.768 W",
+            "72 mW",
+            "SLUA618A",
+            "SLUAAM3",
+            "STGAP4S",
+            "IEC 61800-5-1:2022",
+            "TBD / NOT MEASURED",
+            "NOT AUTHORIZED",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertIn("실제 부품을 선택할 때는 정확한 부품 번호의 데이터시트", chapter)
+        self.assertIn("이 장은 해당 시험을 승인하거나 수행하지 않는다.", chapter)
+        self.assertNotIn("undefined\\n", chapter)
+        self.assertNotIn("현재 확정된 실측 사실", chapter)
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
