@@ -1,7 +1,7 @@
 # 저장소 전체 한국어화 감사표
 
 **기준 정책:** [언어 및 문서화 정책](LANGUAGE_POLICY.md)  
-**감사 기준:** 2026-11-29 재감사에서 HEAD `db1d053e131ff50b80df00654a4615c6098187ff`를 기준으로 정책·포털·강의 00~19장·출처 기록부·체크리스트·AEL 문서와 공통 운영 문서를 확인했다. Chapter 11·13·14·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 14는 전력 소자 비교, 게이트 구동, 보호·손실 계산과 GD 시험 행렬을 1차 개정했으며 정확한 타깃 부품 검증과 독립 검토가 남아 있다. 이번 개정의 자동 검증은 새 최종 SHA의 Push/PR CI 확인 후 별도 기록한다.
+**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `071a2eba1cbcb334273edaf1ad6d43ecea4751bc`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 11·12·13·14·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 12의 기술 변경·출처·시험 계약은 아래 표와 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
 
 **상태 정의**
 - **완료:** 한국어 우선 설명을 검토하고 링크·기술 계약을 확인했다.
