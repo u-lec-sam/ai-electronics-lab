@@ -233,3 +233,14 @@ Official references accessed 2026-11-29:
 - RFC 3385: https://www.rfc-editor.org/rfc/rfc3385
 
 SHA-256 in the provenance manifest binds the sidecar to exact payload bytes and prevents accidental mix-up; it is not a signature. Authentication, signer identity, key storage/rotation, service authorization and anti-rollback policy remain a separate security design gate.
+
+## 2026-11-29 — Chapter 11 embedded C source-scope review
+
+| Claim group | Chapter reference | Evidence role | Applicability / limitation |
+|---|---|---|---|
+| Signed integer overflow, conversion and unsigned wrap | SEI CERT C INT32-C, INT02-C, INT30-C, INT31-C | Secure-coding guidance for C integer semantics | Supports general coding rules; does not replace the selected compiler's C standard conformance documentation or target-specific tests. |
+| C atomic memory-order concepts | cppreference C atomic memory order: https://en.cppreference.com/w/c/atomic/memory_order | Secondary language-reference explanation | Conceptual reference only. It does not prove that a particular MCU/compiler atomic type is lock-free or safe in an ISR. |
+| C2000 compiler, assembler and linker toolchain | Texas Instruments C2000 Code Generation Tools: https://www.ti.com/tool/C2000-CGT | Manufacturer toolchain landing page | Tool-family discovery only. No AEL-002 compiler release, ABI, startup, linker command file or SDK has been selected or approved. |
+| Safety-related C coding guidance | MISRA official site: https://www.misra.org.uk/ | Coding-guideline publisher | No MISRA edition, compliance claim, checker, deviation process or project adoption is asserted. |
+
+Chapter 11 keeps C language semantics separate from MCU implementation behavior. In particular, C11 atomics do not establish DMA cache coherency or bus ordering; volatile does not provide atomicity; and a host compiler pass does not establish target ABI, ISR timing or peripheral behavior. Exact MCU, compiler, ABI, SDK, startup, linker map, memory regions and lock-free atomic support remain **TBD**. The cited chapter sources are conceptual guidance, not target sign-off.
