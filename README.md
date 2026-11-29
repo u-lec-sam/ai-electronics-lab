@@ -1,61 +1,126 @@
 # AI Electronics Lab — 한국어 우선 전자·제어 시스템 설계 연구소
 
-GitHub를 중심으로 전자회로, 모터 제어, 임베디드 펌웨어를 연구·설계·구현·검증하는 프로젝트입니다. MCP는 현재 작업 흐름의 필수 조건이 아닙니다.
+전자회로, 전력변환, 모터 제어, 임베디드 펌웨어를 **학습 → 요구사항 정의 → 설계 → 구현 → 검증 → 기록 → 개선**의 한 흐름으로 연결하는 공개 엔지니어링 연구소입니다.
 
-> **언어 원칙:** 한국어가 기본 언어입니다. 전문 용어와 약어는 처음 등장할 때 한국어와 영어를 함께 표기합니다. 표준·데이터시트·API의 공식 명칭, 코드 식별자와 원문 인용은 정확성을 위해 영어 원문을 유지합니다. 자세한 규칙은 [언어 및 문서화 정책](docs/LANGUAGE_POLICY.md)을 따릅니다.
+> **언어 원칙:** 한국어가 기본입니다. 전문 용어·약어는 처음 나올 때 영어를 병기합니다. 표준·데이터시트·API의 공식 명칭, 코드·파일·스키마 식별자와 원문 인용은 정확한 추적성을 위해 영어 원문을 유지합니다. 모든 설명과 설계 판단은 한국어로 제공합니다. [언어 및 문서화 정책](docs/LANGUAGE_POLICY.md)
 
-## 연구소 운영 원칙
+---
 
-실질적인 작업을 시작할 때마다 현재 GitHub 저장소와 프로젝트 상태를 새로 확인합니다. 저장소는 프로젝트의 영속적인 기록이자 기준 정보입니다. 작업은 문서화된 반복 개선 절차에 따라 수행합니다.
+## 1. 처음 방문했다면 — 여기서 시작하세요
 
-개선 대상은 설계 산출물뿐 아니라 이를 만드는 작업 체계도 포함합니다. 검색·기억·절차·도구·CI·평가 체계를 함께 개선합니다. 이는 호스팅된 ChatGPT 모델의 가중치를 변경한다는 뜻이 아닙니다.
+| 하고 싶은 일 | 바로가기 | 무엇을 얻을 수 있나 |
+|---|---|---|
+| 연구소 전체 구조와 역할 이해 | [시스템 아키텍처](docs/ARCHITECTURE.md) | ChatGPT·GitHub·CI·설계 도구의 역할과 경계 |
+| 현재 작업과 다음 작업 확인 | [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md) | 활성 작업, 선정 이유, 완료 기준, 안전 제한 |
+| 처음부터 전자·모터 제어 학습 | [아카데미 목차](docs/academy/README.md) | 00~19장 학습 순서와 프로젝트 연결 |
+| AEL-002 서보 드라이브 이해 | [AEL-002 프로젝트](projects/002-modular-servo-drive/README.md) | 목표, 시스템 구성, 요구사항, 설계·검증 상태 |
+| AEL-001 MCU 제어기 이해 | [AEL-001 프로젝트](projects/001-stm32g0b1-sensor-io/README.md) | STM32G0B1 기반 센서·입출력 제어기 예비 설계 |
+| 설계 규칙·안전 경계 확인 | [공학 설계 규칙](docs/ENGINEERING_RULES.md) | 부품·전원·핀맵·검증·증거의 필수 규칙 |
+| 출처와 기술 주장 검토 | [출처 교차검증 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md) | 표준·제조사 1차 자료·학술 근거 및 적용 한계 |
+| 프로젝트 결정·기억 확인 | [프로젝트 기억 안내](memory/README.md) · [현재 상태](memory/PROJECT_STATE.md) | 결정, 실험, 실패, 현재 검증된 상태 |
+| 자동 검사와 회귀 테스트 확인 | [평가·테스트 안내](evals/README.md) | 저장소 계약, C/호스트 테스트, 회귀 평가 |
+| 연구소의 반복 개선 방식 이해 | [반복 개선 프로토콜](docs/RECURSIVE_IMPROVEMENT.md) | 읽기부터 구현·검증·메타 검토까지의 절차 |
 
-**사용자 작업 최소화:** 안전한 다음 작업을 스스로 선정하고 수행하며, 우선순위가 가장 높은 다음 작업 하나를 유지합니다. 실질적인 진행 보고의 마지막에는 **다음 작업 실행** 버튼을 제공합니다. 버튼은 사용자가 눌렀을 때 현재 대화에서 후속 작업을 시작하며, 백그라운드 데몬은 아닙니다. [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md)를 참고하세요.
+## 2. 저장소 지도 — 어떤 자료가 어디에 있나?
 
-## 먼저 읽을 문서
+| 경로 | 역할 | 주요 링크 |
+|---|---|---|
+| `README.md` | 연구소 통합 시작 페이지 | 현재 문서 |
+| `docs/` | 공통 아키텍처, 규칙, 운영, 연구, 의사결정, 실험 | [docs 전체](docs/) |
+| `docs/academy/` | 전자·전력·모터·펌웨어 통합 강의 00~19장 | [강의 목차](docs/academy/README.md) |
+| `docs/decisions/` | 설계 선택과 변경의 근거·결정 기록 | [결정 기록 폴더](docs/decisions/) |
+| `docs/experiments/` | 실행한 실험, 테스트 결과, 실패와 재현 절차 | [실험 기록 폴더](docs/experiments/) |
+| `memory/` | 검토된 프로젝트 상태와 누적 지식 | [기억 안내](memory/README.md) |
+| `projects/001-stm32g0b1-sensor-io/` | AEL-001 MCU 센서·입출력 제어기 | [AEL-001](projects/001-stm32g0b1-sensor-io/README.md) |
+| `projects/002-modular-servo-drive/` | AEL-002 모듈형 서보 드라이브 | [AEL-002](projects/002-modular-servo-drive/README.md) |
+| `projects/002-modular-servo-drive/firmware/include/` | 펌웨어 공개 인터페이스와 타입 | [헤더 폴더](projects/002-modular-servo-drive/firmware/include/) |
+| `projects/002-modular-servo-drive/firmware/src/` | 이식 가능한 C 구현 | [소스 폴더](projects/002-modular-servo-drive/firmware/src/) |
+| `projects/002-modular-servo-drive/firmware/tests/` | C 호스트 단위·통합 테스트 | [펌웨어 테스트](projects/002-modular-servo-drive/firmware/tests/) |
+| `projects/002-modular-servo-drive/firmware/schema/` | 기계 판독 파라미터·출처 스키마 | [스키마 폴더](projects/002-modular-servo-drive/firmware/schema/) |
+| `evals/` | 저장소 규약과 회귀 테스트 | [평가 안내](evals/README.md) |
+| `scripts/` | 검증·자동화 스크립트 | [스크립트 폴더](scripts/) |
+| `platforms/` | MCU 계열별 도구체인·플랫폼 프로파일 | [플랫폼 폴더](platforms/) |
+| `.github/workflows/` | GitHub Actions 자동 검증 | [워크플로 폴더](.github/workflows/) |
 
-- [저장소 구조와 시스템 아키텍처](docs/ARCHITECTURE.md)
-- [반복 개선 운영 프로토콜](docs/RECURSIVE_IMPROVEMENT.md)
-- [연구 노트](docs/RESEARCH_NOTES.md)
-- [프로젝트 상태 및 의사결정 기록](memory/README.md)
-- [평가·회귀 테스트 모음](evals/README.md)
-- [한국어 우선 언어 정책](docs/LANGUAGE_POLICY.md)
-- [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md)
+폴더 링크는 GitHub에서 해당 디렉터리의 실제 파일 목록을 엽니다. 세부 산출물은 프로젝트 README의 링크와 각 폴더를 기준으로 탐색하세요.
 
-## 지원 플랫폼
+## 3. 엔지니어링 아카데미 — 00~19장 학습 경로
 
-- STMicroelectronics: STM32
-- Texas Instruments: MSPM0, C2000, MSP430
-- Espressif: ESP32
-- 향후 플랫폼 프로파일을 추가해 다른 MCU 계열도 지원
+| 순서 | 주제 | 강의 |
+|---:|---|---|
+| 00 | 학습 방법·안전·검증의 경계 | [00장](docs/academy/00-learning-and-safety.md) |
+| 01 | 전기와 회로의 기초 | [01장](docs/academy/01-electricity-and-circuits.md) |
+| 02 | 공학 수학·물리·SI 단위 | [02장](docs/academy/02-mathematics-and-physics-for-engineers.md) |
+| 03 | RC/RL 회로와 과도응답 | [03장](docs/academy/03-rc-rl-transient-response.md) |
+| 04 | 교류·삼상 전력·고조파 | [04장](docs/academy/04-ac-circuits-and-three-phase-power.md) |
+| 05 | 자기장·전자기 유도·모터 원리 | [05장](docs/academy/05-magnetism-induction-and-motor-fundamentals.md) |
+| 06 | 모터 전기·기계·열 모델 | [06장](docs/academy/06-motor-electrical-mechanical-and-thermal-models.md) |
+| 07 | DC 링크·삼상 인버터 | [07장](docs/academy/07-dc-link-and-three-phase-inverter.md) |
+| 08 | Clarke/Park 변환·PMSM FOC | [08장](docs/academy/08-clarke-park-pmsm-foc.md) |
+| 09 | 엔코더·Hall·Resolver 피드백 | [09장](docs/academy/09-rotor-position-sensors-and-feedback.md) |
+| 10 | MCU 타이밍·실시간 스케줄링 | [10장](docs/academy/10-mcu-real-time-timing-and-scheduling.md) |
+| 11 | 임베디드 C·견고한 펌웨어 | [11장](docs/academy/11-embedded-c-architecture-and-robust-firmware.md) |
+| 12 | 임베디드 통신·진단 | [12장](docs/academy/12-embedded-communications-and-diagnostics.md) |
+| 13 | 시스템 통합·검증 아키텍처 | [13장](docs/academy/13-system-integration-and-verification-architecture.md) |
+| 14 | 전력 반도체·게이트 드라이버 | [14장](docs/academy/14-power-semiconductors-and-gate-driver-architecture.md) |
+| 15 | 전류 센싱·아날로그 프런트엔드 | [15장](docs/academy/15-current-sensing-and-analog-front-end.md) |
+| 16 | PMSM FOC 전류 루프 설계·튜닝 | [16장](docs/academy/16-pmsm-foc-current-loop-design-and-tuning.md) |
+| 17 | 속도·위치 루프·모션 레퍼런스 | [17장](docs/academy/17-servo-speed-position-loops-and-motion-reference.md) |
+| 18 | 모터·부하 파라미터 식별·커미셔닝 | [18장](docs/academy/18-motor-load-parameter-identification-and-commissioning.md) |
+| 19 | 파라미터 저장·무결성·롤백 검증 | [19장](docs/academy/19-parameter-store-schema-integrity-and-rollback-verification.md) |
 
-## 프로젝트
+강의의 기술 품질은 [강의 검토 체크리스트](docs/academy/LESSON_REVIEW_CHECKLIST.md)로 확인하고, 외부 근거는 [출처 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md)에서 추적합니다. 전체 한국어화 진행 상태는 [언어 감사표](docs/LANGUAGE_AUDIT.md)에서 확인합니다.
 
-- [AEL-001: STM32G0B1 센서·입출력 제어기](projects/001-stm32g0b1-sensor-io/README.md) — 예비 설계 개요.
-- [AEL-002: 모듈형 저전압 서보 드라이브](projects/002-modular-servo-drive/README.md) — 개념·요구사항 초안. 외부 24–48 VDC 버스, 단축 프로토타입 범위.
+## 4. 프로젝트 현황과 설계 산출물
 
-두 프로젝트 모두 완성된 회로도·PCB, ERC/DRC 통과 결과, 플래시 가능한 펌웨어, 하드웨어 검증 또는 제품 인증을 완료했다고 주장하지 않습니다.
+### AEL-001 — STM32G0B1 센서·입출력 제어기
+- 목표: 센서, 직렬 통신, GPIO 실험을 위한 범용 저전압 제어기.
+- MCU 후보: STM32G0B1CET6, LQFP48. 핀맵·전원·보호 설계는 근거 확인이 필요한 예비 상태.
+- [프로젝트 설명과 예정 산출물](projects/001-stm32g0b1-sensor-io/README.md)
 
-## 저장소 구성
+### AEL-002 — 모듈형 저전압 서보 드라이브
+- 목표: 단일 모터에 종속되지 않는 모듈형 서보 드라이브 아키텍처.
+- 범위: 단축, 외부 24–48 VDC 버스, 3상 PMSM/BLDC 개념 설계.
+- 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·의미 검증 호스트 테스트가 존재합니다.
+- 관련 보조 문서: [BOOSTXL 3상 GaN 인버터 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 Enable·전원 점퍼 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
+- [AEL-002 상세 README](projects/002-modular-servo-drive/README.md)
 
-- docs/: 아키텍처, 공학 규칙, 개선 프로토콜, 연구, 의사결정 및 실험 기록
-- memory/: 검토된 프로젝트 상태와 지속 기억 색인
-- evals/: 저장소 규약 및 향후 에이전트·작업 평가
-- projects/: 프로젝트별 하드웨어, 펌웨어, BOM 및 검증 자료
-- platforms/: MCU 계열별 도구체인 프로파일
-- .github/workflows/: 자동화 CI
-- scripts/: 검증 유틸리티
+**중요:** 저장소에 있는 코드나 시뮬레이션만으로 실물 회로·PCB·제품 적합성·하드웨어 검증을 완료했다고 간주하지 않습니다. 실제 모터·엔코더·부하 값이 확인되지 않았다면 `TBD / NOT MEASURED`로 유지합니다.
 
-## 사용자 상호작용과 안전 경계
+## 5. 설계 근거와 검증 자료
 
-사용자의 수작업을 최소화합니다. 연결된 도구로 가능한 저장소 조사, 파일 편집, 테스트 및 근거 기록은 에이전트가 수행합니다. 안전하고 사실에 맞게 대신할 수 없는 의사결정이나 물리적 작업만 사용자에게 요청합니다. 사용자의 로컬 장치에 접근했다고 주장하거나 암시하지 않습니다. 하드웨어 안전, 비용, 자격 증명 및 외부 공개와 관련된 중대한 작업은 적절한 승인과 보호 절차를 거칩니다.
+- [시스템 아키텍처](docs/ARCHITECTURE.md) — 구성 요소와 책임 분리
+- [공학 설계 규칙](docs/ENGINEERING_RULES.md) — 설계·검토·검증 기본 규칙
+- [반복 개선 프로토콜](docs/RECURSIVE_IMPROVEMENT.md) — 근거 기반 작업 사이클
+- [연구 노트](docs/RESEARCH_NOTES.md) — 에이전트·도구·평가 방식 조사
+- [출처 교차검증 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md) — 표준과 제조사 자료
+- [강의 품질 체크리스트](docs/academy/LESSON_REVIEW_CHECKLIST.md) — 교육·수식·단위·출처·한국어 품질
+- [프로젝트 상태](memory/PROJECT_STATE.md) — 최신으로 확인된 상태와 미해결 사항
+- [실험 기록](docs/experiments/) · [설계 결정 기록](docs/decisions/)
 
-**AEL-002의 현재 제한:** NO STACK / NO POWER. 물리적 보드 결합, 전원 인가, 모터 구동, 물리적 플래시 기록 및 HIL은 수행하지 않습니다. 회로도·PCB·펌웨어·시뮬레이션·호스트 테스트 등 실제 설계 작업은 계속할 수 있습니다.
+## 6. 자동 검증과 현재 상태 확인
 
-## 공개 저장소 주의
+GitHub의 **Actions** 탭에서 Push/PR 워크플로 결과를 확인할 수 있습니다. 각 CI 결과는 실행된 정확한 커밋 SHA에 대해서만 유효합니다. 새 커밋이 만들어지면 이전 SHA의 성공 결과를 새 버전의 성공으로 간주하지 않습니다.
 
-커밋된 모든 파일과 이력은 공개됩니다. 재배포 권한이 없는 자격 증명, 개인정보 또는 독점 자료를 커밋하지 마세요.
+- [최근 워크플로 실행](../../actions)
+- [열린 Pull Request](../../pulls)
+- [저장소 이슈](../../issues)
 
-## 엔지니어링 아카데미
+CI 통과는 실행된 자동 검사만 통과했다는 뜻입니다. KiCad 네이티브 회로도·PCB가 없거나 도구 실행이 건너뛰어진 경우 ERC/DRC 통과를 주장하지 않습니다.
 
-전자공학 기초부터 서보 드라이브 설계·구현·검증까지 연결하는 한국어 통합 강의노트 00~19장을 제공합니다. 각 장은 직관적 설명과 전문적 정의·수식·계산·검증 기준을 함께 다룹니다. [교육과정과 강의노트](docs/academy/README.md).
+## 7. 안전·증거·공개 저장소 원칙
+
+- **NO STACK / NO POWER:** 현재 AEL-002 지침에 따라 실물 보드 결합, 전원 인가, 모터 구동, 물리적 플래시 기록 및 HIL을 수행하지 않습니다.
+- 문서·회로·PCB 설계, 펌웨어, 정적 분석, 호스트 테스트, SIL/시뮬레이션은 안전한 범위에서 계속합니다.
+- 증거 등급은 `DATASHEET_NOMINAL`(제조사 명목값), `MODEL_DERIVED`(모델 계산값), `SIMULATED`(시뮬레이션), `MEASURED`(추적 가능한 실제 측정값)로 엄격히 구분합니다.
+- 사용자의 로컬 장치에 접근했다고 주장하지 않습니다. 실제 측정이 필요한 값은 임의로 채우지 않습니다.
+- 공개 저장소이므로 비밀키·토큰·개인정보·재배포 권한이 없는 자료를 커밋하지 않습니다.
+
+## 8. 연구소 운영과 참여 방법
+
+1. [원버튼 운영 루프](docs/ONE_BUTTON_OPERATOR_LOOP.md)에서 활성 작업과 완료 기준을 확인합니다.
+2. 기술 질문은 해당 강의·프로젝트 문서와 출처 기록부를 함께 확인합니다.
+3. 설계 변경은 근거·영향·시험을 기록하고 CI를 실행합니다.
+4. 실질적인 작업 보고에는 현재 검증 결과와 다음 작업 실행 경로를 제공합니다.
+
+**현재 기본 언어는 한국어입니다.** 영문 자료가 필요한 경우에도 한국어 해설과 설계 적용 범위를 함께 제공합니다.
