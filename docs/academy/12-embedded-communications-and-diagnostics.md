@@ -22,7 +22,7 @@
 
 ## 2. UART 비동기 직렬 통신
 
-### 2.1 8-N-1 frame
+### 2.1 8-N-1 프레임
 
 UART(Universal Asynchronous Receiver/Transmitter)는 별도 clock 선 없이 송수신기가 약속한 baud rate와 frame 형식으로 bit를 주고받는다.
 
@@ -32,7 +32,7 @@ Baud는 symbol/s다. 일반적인 UART NRZ에서는 1 symbol=1 bit이므로 bit/
 
 UART peripheral은 byte stream을 제공할 뿐 응용 message 경계를 자동으로 정의하지 않는다. 고정 길이, length prefix, delimiter+escaping, COBS 등으로 frame을 정의해야 한다. parity/framing/overrun error와 application CRC error는 각각 별도 카운터로 관리한다. overrun은 byte 손실 가능성이 있으므로 현재 frame을 이어 붙이지 말고 parser를 재동기화한다.
 
-## 3. RS-485 차동 물리계층과 half-duplex
+## 3. RS-485 차동 물리계층과 반이중 통신
 
 ### 3.1 차동 전송
 
@@ -40,7 +40,7 @@ RS-485는 차동 전기 인터페이스다. 수신기는 두 선 사이의 차�
 
 트랜시버는 MCU TX/RX 논리 신호와 차동 버스 신호를 변환한다. A/B 이름의 극성은 자료마다 혼동될 수 있으므로 정확한 부품의 진리표와 회로 net name을 확인한다.
 
-### 3.2 Half-duplex 방향 제어
+### 3.2 반이중 방향 제어
 
 2-wire half-duplex는 하나의 차동 pair를 송신과 수신이 시간 분할해 공유한다. 일반적인 제어 신호는 DE(Driver Enable), /RE(Receiver Enable; active-low 표기가 흔함)다. 실제 polarity는 선택한 transceiver datasheet로 확인한다.
 
@@ -54,7 +54,7 @@ RS-485는 차동 전기 인터페이스다. 수신기는 두 선 사이의 차�
 
 FIFO empty만 보고 DE를 내리면 마지막 byte가 잘릴 수 있다. 반대로 DE를 오래 유지하면 peer 응답을 막는다. 둘 이상의 driver가 동시에 활성화되면 contention이 발생한다.
 
-### 3.3 종단·bias·stub
+### 3.3 종단·유휴 바이어스·분기선
 
 - 케이블 특성 임피던스에 맞춘 종단으로 반사를 줄인다. 일반적인 trunk는 양 끝 종단을 검토한다. 모든 node에 종단을 달면 부하가 과도해진다.
 - stub를 짧게 유지한다. 허용 길이는 edge rise time과 cable propagation에 좌우된다.
@@ -81,9 +81,9 @@ I=5/(680+60+680)=3.52\ mA
 V_{diff}=I\times60=0.211\ V
 \]
 
-약 211 mV다. 수신기 threshold와 저항·전원 공차를 고려하면 margin이 부족할 수 있다. 이 예제는 교육용 단순 모델이며 실제 bias 저항 선정값이 아니다.
+약 211 mV다. 일반적인 ±200 mV 수신기 판정 경계를 단순 비교하면 명목 여유는 약 11 mV뿐이다. 이는 전원 최소값, 저항 공차, receiver loading, 케이블 잡음 및 transceiver 입력 조건을 반영하기 전 값이므로 실무 bias 설계로 채택할 수 없다. 제조사 설계 가이드는 최악 조건 차동 전압과 잡음 여유를 함께 계산하도록 한다. 이 예제는 교육용 단순 모델이며 실제 bias 저항 선정값이 아니다.
 
-## 4. CAN frame, identifier와 arbitration
+## 4. CAN 프레임, 식별자와 중재
 
 ### 4.1 기본 개념
 
@@ -91,7 +91,15 @@ CAN(Controller Area Network)은 multi-master broadcast bus다. identifier는 주
 
 Classical CAN은 최대 8 byte payload, 11-bit base identifier 또는 29-bit extended identifier를 지원한다. frame은 SOF, arbitration, control, data, CRC, ACK, EOF 등의 field로 구성된다. 실제 길이는 ID format, DLC, bit stuffing에 따라 달라진다.
 
-### 4.2 Non-destructive arbitration
+### 4.2 CAN 물리계층과 종단
+
+고속 CAN 물리계층(ISO 11898-2 계열)은 일반적으로 특성 임피던스가 약 120 Ω인 꼬임쌍선(CAN_H/CAN_L)을 사용한다. 전송선 반사를 줄이기 위해 버스의 **물리적 양 끝**에 케이블 특성 임피던스에 맞는 종단을 둔다. 일반적인 120 Ω 케이블 예에서는 양 끝에 각각 120 Ω을 연결하며, 두 종단의 단순 병렬 등가 저항은 60 Ω이다. 이는 RS-485의 종단·유휴 바이어스 설계와 구분해야 한다.
+
+분기선(stub)은 가능한 짧게 유지한다. 노드 수, 케이블 길이, 분기 길이, transceiver 지연·비대칭, 신호 상승/하강 시간, 공통모드 범위와 접지 기준이 신호 품질에 영향을 준다. 분할 종단(split termination)은 각 끝의 저항을 나누고 중간점을 커패시터로 결합하는 EMC 선택지지만, 값과 접지 연결은 실제 네트워크·제조사 지침으로 검토한다. 종단이 이미 내장된 케이블·보드가 중복되지 않도록 네트워크 전체에서 종단 위치를 관리한다.
+
+CAN의 recessive idle은 RS-485 외부 fail-safe bias 저항을 그대로 복사해 구현하는 항목이 아니다. CAN transceiver의 입력 fail-safe, 공통모드·절연·접지 요건과 네트워크 종단을 해당 부품 데이터시트 및 ISO 11898-2 적용 판본으로 검토한다. CAN FD의 빠른 data phase는 nominal phase보다 전파 지연·stub·ringing·clock tolerance 여유가 더 민감하므로 bit timing만 독립적으로 확정하지 않는다.
+
+### 4.3 비파괴 중재
 
 CAN bus에서 dominant bit는 recessive bit를 덮는다. 여러 node가 동시에 전송하면 각 node가 송신 bit와 bus bit를 비교한다. arbitration field에서 recessive를 보냈는데 dominant를 읽은 node는 전송을 멈추고 수신자로 남는다. 우선순위가 높은 frame은 중단 없이 계속된다.
 
@@ -99,7 +107,7 @@ CAN bus에서 dominant bit는 recessive bit를 덮는다. 여러 node가 동시�
 
 ID 설계에서는 시간 민감 제어/보호 상태 메시지를 높은 우선순위로, 대량 진단 dump와 parameter transfer를 낮은 우선순위로 배치하고 낮은 우선순위의 worst-case delay도 계산한다. CAN ACK는 최소 한 node가 frame을 정상 수신했다는 link-level 확인이다. 의도한 application peer가 명령을 실행했다는 확인이 아니므로 application ACK를 별도 정의한다.
 
-### 4.3 Bit timing
+### 4.4 비트 타이밍
 
 Nominal bit time은 개념적으로 다음 구간의 합이다.
 
@@ -109,15 +117,15 @@ t_{bit}=t_{SYNC}+t_{PROP}+t_{PH1}+t_{PH2}
 
 SYNC_SEG는 edge 동기화, PROP_SEG는 cable/transceiver propagation 보상, PHASE_SEG1/2는 sample point 전후의 위상 보정에 쓰인다. 실제 prescaler, time quantum, SJW, sample point, oscillator tolerance, transceiver delay, cable topology를 MCU reference manual과 network design으로 확인한다. bitrate 숫자만 맞춘다고 통신이 안정적이지 않다.
 
-### 4.4 CAN-FD
+### 4.5 CAN FD
 
-CAN FD(Flexible Data-rate)는 최대 64 byte payload를 지원한다. BRS(Bit Rate Switch)를 사용하면 arbitration phase의 nominal bit rate와 data phase의 faster bit rate를 분리할 수 있다. FDF, BRS, ESI 등 확장 control field가 있으며 CAN FD는 remote frame을 지원하지 않는다.
+CAN FD(Flexible Data-rate)는 최대 64 byte payload를 지원한다. 이 장의 범위는 Classical CAN과 CAN FD이며, ISO 11898-1:2024에 추가된 CAN XL(최대 2048 byte data field)은 다루지 않는다. BRS(Bit Rate Switch)를 사용하면 arbitration phase의 nominal bit rate와 data phase의 faster bit rate를 분리할 수 있다. FDF, BRS, ESI 등 확장 control field가 있으며 CAN FD는 remote frame을 지원하지 않는다.
 
-ISO CAN FD의 CRC는 payload 길이에 따라 17 bit 또는 21 bit다. FD CRC 영역에는 고정 stuff bit 등 추가 보호가 있다. 따라서 CAN-FD는 단순히 Classical CAN payload 길이만 늘린 형식이 아니다. Controller와 transceiver의 ISO CAN-FD 지원, topology, cable, sample point margin을 확인한다. Classical-only node와 FD node의 혼합 운용은 상호운용성을 검토하지 않고 가정하지 않는다.
+ISO CAN FD의 CRC는 payload 길이 0~16 byte에서 17 bit, 20~64 byte에서 21 bit를 사용한다. FD CRC 영역에는 고정 stuff bit count 및 고정 stuff bit 등 추가 보호가 있다. 따라서 CAN-FD는 단순히 Classical CAN payload 길이만 늘린 형식이 아니다. Controller와 transceiver의 ISO CAN-FD 지원, topology, cable, sample point margin을 확인한다. Classical-only node와 FD node의 혼합 운용은 상호운용성을 검토하지 않고 가정하지 않는다.
 
 CAN FD data phase 속도는 controller뿐 아니라 모든 node transceiver, cable, topology, ringing과 clock tolerance가 지원해야 한다. CiA의 CAN FD system design 자료는 bit timing과 clock tolerance를 별도 설계 항목으로 다룬다.
 
-### 4.5 Bus load 근사
+### 4.6 버스 부하 근사
 
 \[
 L=\frac{\sum_i N_i f_i}{R}
@@ -125,18 +133,18 @@ L=\frac{\sum_i N_i f_i}{R}
 
 N_i는 stuffing 등을 반영한 frame wire bit 수, f_i는 초당 전송 frame 수, R은 bus bit/s다.
 
-교육용으로 Classical CAN frame 한 개를 stuffing 포함 130 bit라 가정한다. 500 kbit/s bus에서 1 kHz 메시지 2개와 100 Hz 메시지 4개가 있다면
+교육용으로 Classical CAN frame 한 개를 stuffing 포함 130 bit라 가정한다. 500 kbit/s bus에서 1 kHz 메시지 2개와 100 Hz 메시지 4개가 있다면 초당 전송량은 2×1,000+4×100=2,400 frame/s다.
 
 \[
-B=130(2\times1000+4\times100)=260000\ bit/s
+B=130(2\times1000+4\times100)=312000\ bit/s
 \]
 \[
-L=260000/500000=0.52=52\%
+L=312000/500000=0.624=62.4\%
 \]
 
 이 값은 평균 부하 근사다. 실제 worst-case response time에는 arbitration, release jitter, burst, stuffing worst case, retransmission, error frame, intermission과 priority blocking을 반영한다. 평균 52%만으로 deadline 충족을 증명할 수 없다. CAN FD는 nominal/data phase bit 수를 각 bitrate로 나눠 전송시간을 계산한다.
 
-## 5. CAN error-active, error-passive, bus-off와 recovery
+## 5. CAN 오류 능동·수동 상태, bus-off와 복구
 
 CAN controller는 TEC(Transmit Error Counter), REC(Receive Error Counter)로 error confinement을 관리한다. 대표 상태는:
 - Error-active: 정상 오류 신호를 낼 수 있는 상태.
@@ -159,7 +167,7 @@ Bus-off recovery 정책:
 
 통신 controller의 bus-off 해제는 motor safety fault clear가 아니다.
 
-## 6. Framing, serialization, endian, version, length, CRC
+## 6. 프레이밍·직렬화·바이트 순서·버전·길이·CRC
 
 ### 6.1 Frame 경계
 
@@ -169,7 +177,7 @@ UART/RS-485는 byte stream이므로 parser가 frame 경계를 복원해야 한�
 
 ### 6.2 교육용 wire schema
 
-모든 multi-byte integer는 little-endian이라고 가정한다. C struct를 그대로 memcpy하여 wire format으로 사용하지 않는다. padding, alignment, compiler ABI, enum width, endian이 달라질 수 있기 때문이다.
+모든 multi-byte integer는 little-endian이라고 가정한다. `payload_length`는 escape 처리 전 payload byte 수로 정의한다. 이 교육용 예제의 CRC-16은 `protocol_version`부터 payload 마지막 byte까지 계산하며 SOF/EOF와 전송용 escape byte는 포함하지 않는다. CRC를 계산한 뒤 delimiter escaping을 적용하고, 수신 측은 unescape한 원본 byte열로 동일한 CRC를 검증한다. C struct를 그대로 memcpy하여 wire format으로 사용하지 않는다. padding, alignment, compiler ABI, enum width, endian이 달라질 수 있기 때문이다.
 
 | 순서 | 필드 | 크기 | 설명 |
 |---|---|---:|---|
@@ -186,7 +194,7 @@ UART/RS-485는 byte stream이므로 parser가 frame 경계를 복원해야 한�
 
 CRC 교육용 선택은 CRC-16/CCITT-FALSE: polynomial 0x1021, init 0xFFFF, refin/refout=false, xorout=0x0000. ASCII "123456789"의 check value는 0x29B1이다. CRC byte wire order도 명시해야 하며 이 예제에서는 high byte first로 전송한다. 실제 구현은 test vector를 코드와 문서에서 고정한다.
 
-CRC는 우발적 손상 검출용이며 sender 인증이 아니다. 공격자는 payload와 CRC를 함께 다시 계산할 수 있다. 위협 모델에 따라 MAC/서명, key lifecycle, replay protection, secure boot와 signed update를 별도로 설계한다.
+CRC는 우발적 손상 검출용이며 송신자 인증이 아니다. 공격자는 payload와 CRC를 함께 다시 계산할 수 있다. 위협 모델에 따라 송신자 인증(MAC/서명), key lifecycle, session binding, replay protection, secure boot와 signed update를 별도로 설계한다. CRC 또는 sequence counter만으로 악의적 명령의 출처를 인증할 수 없다.
 
 ### 6.3 Parser 검증 순서
 
@@ -203,7 +211,7 @@ CRC는 우발적 손상 검출용이며 sender 인증이 아니다. 공격자는
 
 length 확인 전에 payload를 읽거나 CRC 범위를 계산하지 않는다. unaligned byte buffer를 struct pointer로 cast하지 않는다. major version 불일치는 reject한다. unknown message type은 무시하고 카운터를 남긴다. reserved flags는 정의된 값만 허용한다. protocol version과 parameter schema version은 별개다.
 
-## 7. Sequence, timestamp, timeout, stale/replay reject
+## 7. 순번·타임스탬프·시간 초과·오래된/재전송 프레임 거부
 
 ### 7.1 Sequence wrap
 
@@ -213,7 +221,7 @@ length 확인 전에 payload를 읽거나 CRC 범위를 계산하지 않는다. 
 \Delta=(new-old)\bmod 2^{16}
 \]
 
-0<Δ<32768이면 new가 앞선 것으로 판단한다. Δ=0은 duplicate, Δ=32768은 모호하므로 reject, Δ>32768은 old/replay로 취급한다. 이 방식은 비교 사이 sequence gap이 half-range보다 작다는 가정이 필요하다. 장시간 단절 뒤에는 새 session/handshake로 baseline을 재설정한다.
+0<Δ<32768이면 new가 앞선 것으로 판단한다. Δ=0은 duplicate, Δ=32768은 모호하므로 reject, Δ>32768은 old/replay로 취급한다. C 구현에서는 두 피연산자의 정수 승격과 signed modulo 동작에 기대지 말고, 차이를 `uint16_t`로 명시 변환해 16-bit 순환 결과를 만든다. 이 방식은 비교 사이 sequence gap이 half-range보다 작다는 가정이 필요하다. 장시간 단절 뒤에는 새 session/handshake로 baseline을 재설정한다.
 
 가상 예: old=65530, new=4이면 Δ=10이므로 새 frame이다. old=100, new=99이면 Δ=65535이므로 old frame이다.
 
@@ -253,7 +261,7 @@ Chapter 11의 magic, schema version, length, CRC, range, cross-field validation�
 
 Firmware update는 parameter transfer와 별도 subsystem이다. signed image, authenticated boot chain, anti-rollback, power-fail-safe slot, compatibility, recovery bootloader가 필요하다. CRC만으로 authenticity를 보장하지 않는다. update 중 drive는 DISARMED/PWM inhibit 상태여야 한다.
 
-## 9. Safe command semantics와 state machine
+## 9. 안전한 명령 의미와 상태 기계
 
 ### 9.1 ACK의 세 단계
 
@@ -331,7 +339,7 @@ FAULT_LATCH -- supervised clear only ------------> DISARMED
 
 이전 setpoint를 자동 재생하지 않는다.
 
-## 10. Chapter 08~11 실시간 통합
+## 10. 08~11장 실시간 통합
 
 - **Chapter 08 FOC:** 통신 task는 PWM/ADC schedule과 독립이다. command를 current/voltage/thermal/speed limits와 sign convention에 맞춰 변환한다. 통신 ISR에서 PI integrator나 PWM compare를 수정하지 않는다.
 - **Chapter 09 sensor:** telemetry는 angle/count와 함께 validity, timestamp, sensor mode, diagnostic flags를 제공한다. stale encoder, Hall invalid sector, Resolver amplitude fault를 정상값처럼 전송하지 않는다.
@@ -356,16 +364,16 @@ T=380/115200=0.0032986\ s\approx3.30\ ms
 
 ### C — CAN load
 
-frame=130 bit, 500 kbit/s, 1 kHz 메시지 2개, 100 Hz 메시지 4개:
+frame=130 bit, 500 kbit/s, 1 kHz 메시지 2개, 100 Hz 메시지 4개(총 2,400 frame/s):
 
 \[
-B=130(2\times1000+4\times100)=260000\ bit/s
+B=130(2\times1000+4\times100)=312000\ bit/s
 \]
 \[
-L=260000/500000=52\%
+L=312000/500000=52\%
 \]
 
-남은 48%가 전부 가용한 것은 아니다. error/retry/burst와 response-time margin을 확보해야 한다.
+남은 37.6%가 전부 가용한 것은 아니다. error/retry/burst와 response-time margin을 확보해야 한다.
 
 ### D — CAN-FD 구간별 전송시간
 
@@ -430,9 +438,9 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 14. 아니다. 전체 length/version/schema/CRC/range/cross-field/hardware compatibility를 검사하고 inactive NVM slot write/read-back/commit 후 safe state에서 적용한다.
 15. 통신 peer는 fault cause, hardware trip release, sensor/DC bus/thermal/current 안전을 보증할 수 없다. supervised clear만 허용하고 clear 후에도 DISARMED에 머문다.
 
-## 13. Fault injection 및 검증 템플릿
+## 13. 고장 주입 및 검증 서식
 
-### 13.1 Protocol definition record
+### 13.1 프로토콜 정의 기록
 
 | 항목 | 정의/결정 | 현재 상태 |
 |---|---|---|
@@ -453,7 +461,7 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 | SDK/driver/compiler | exact target and version | TBD |
 | Safety authority | arm/clear/re-arm owner | TBD |
 
-### 13.2 Message contract
+### 13.2 메시지 계약
 
 | Field | Required definition |
 |---|---|
@@ -472,7 +480,7 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 | Fault behavior | counter, record, safe state |
 | Verification | test ID, evidence, commit SHA |
 
-### 13.3 Fault injection matrix
+### 13.3 고장 주입 행렬
 
 | Test | Injection | Expected behavior |
 |---|---|---|
@@ -503,7 +511,7 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 | COM-25 | link ACK but command not applied | status not falsely marked applied |
 | COM-26 | interrupted firmware update | recovery/rollback, no arm |
 
-### 13.4 Timing/load evidence
+### 13.4 타이밍·부하 증거
 
 | 항목 | 기록할 증거 |
 |---|---|
@@ -518,7 +526,7 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 | Recovery | bus-off/restart attempts/final state |
 | Safety | set/clear race, explicit arm, no auto-resume |
 
-### 13.5 Acceptance checklist
+### 13.5 합격 확인표
 
 - [ ] PHY, link framing, application protocol이 분리되어 있다.
 - [ ] parser는 bounded length, timeout, escaping, resync를 가진다.
@@ -534,6 +542,19 @@ CRC-16/CCITT-FALSE: poly=0x1021, init=0xFFFF, refin/refout=false, xorout=0. "123
 - [ ] 통신은 FAULT_LATCH clear/PWM enable 권한이 없다.
 - [ ] link recovery 뒤 새 explicit arm 전까지 DISARMED다.
 - [ ] 실제 설정은 근거가 없으면 TBD다.
+
+### 13.6 호스트/SIL 시험 실행 절차
+
+아래 절차는 byte-buffer parser, protocol service, command state policy를 대상으로 하는 **호스트 시험 또는 명시적 모델 기반 SIL 절차**다. 실물 버스 연결·보드 결합·전원 인가·모터 구동을 포함하지 않는다.
+
+1. **기준선 고정:** protocol schema/version, frame 최대 길이, CRC test vector, sequence/session 규칙, message 주기·timeout, state transition과 COM-01~COM-26 기대 결과를 시험 입력으로 고정한다.
+2. **정상 경로 확인:** 정상 frame의 serialize→escape→parse 왕복, 모든 필드 offset/width/endian, CRC-16/CCITT-FALSE `0x29B1`, sequence 증가·wrap, 각 ACK 상태를 확인한다.
+3. **경계·손상 주입:** 최소/최대/초과 길이, 잘린 frame, malformed escape, CRC bit flip, 예약 flag, unknown type/version, duplicate·old·half-range sequence, timeout 경계 전후를 결정론적으로 주입한다.
+4. **자원·스케줄 주입:** RX burst, bounded queue full, DMA ownership 위반, UART overrun, CAN FIFO overflow, 높은 우선순위 CAN burst를 모델로 주입하고 메모리 상한·drop counter·FOC deadline 보호를 확인한다.
+5. **권한·복구 확인:** DISARMED/ARM_PENDING/ARMED_IDLE/RUNNING/FAULT_LATCH 각 상태에서 command·arm·clear 요청을 시험한다. bus-off/timeout 뒤 link가 복구되어도 이전 setpoint 자동 재개와 통신발 fault clear가 발생하지 않아야 한다.
+6. **결과 보존:** 입력 seed, frame bytes, expected/actual, counter, state trace, 실행 도구·버전, commit SHA를 기록한다. 호스트/SIL 통과를 실제 UART 파형·CAN 신호 무결성·EMC·절연·안전 검증으로 확대 해석하지 않는다.
+
+**합격 기준:** malformed/oversize/stale/replay frame은 control mailbox를 바꾸지 않고, 유효하지 않은 명령은 적용되지 않으며, 큐·버퍼 사용량은 상한을 넘지 않는다. 통신 오류·복구는 drive를 DISARMED 또는 분석된 safe state로 유지하고, 명시적 arm 전 자동 재개하지 않는다. 정확한 AEL-002 timeout·stop profile과 FOC deadline은 실제 요구사항·모델 검증 전까지 TBD다.
 
 ## 14. AEL-002 적용 상태 — TBD 유지
 
@@ -565,11 +586,14 @@ F280039C 또는 STM32G4가 후보라는 사실만으로 UART/CAN instance, pin m
 2. Texas Instruments, [Fail-safe biasing design](https://www.ti.com/document-viewer/lit/html/SSZT656) — open/short/idle bus와 receiver bias.
 3. CAN in Automation, [CAN FD — the basic idea](https://can-cia.org/can-knowledge/can-fd-the-basic-idea) — payload, BRS, arbitration/data phase, CRC.
 4. CAN in Automation, [Technical documents](https://can-cia.org/cia-groups/technical-documents) — CiA 601 CAN-FD physical interface/controller/system design과 bit timing/clock tolerance.
-5. ISO 11898-1:2024, CAN data link layer and physical coding sublayer — 적용 edition과 관련 정오표를 확인한 뒤 frame/arbitration/error confinement의 normative 근거로 사용한다. 공개 CiA 자료는 표준 원문을 대체하지 않는다.
+5. ISO, [ISO 11898-1:2024 — Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical coding sublayer](https://www.iso.org/standard/86384.html) — 현재 확인된 Part 1 발행 판본이다. 이 판본은 CAN XL도 포함하므로 본 장의 Classical CAN/CAN FD 범위와 구분한다. 이전 ISO 11898-1:2015를 최신 판본으로 인용하지 않는다. 표준 원문은 정식 판본과 정오표를 확인한다.
 6. Microchip, [MCP25xxFD Family Reference Manual](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP251XXFD-CAN-FD-Controller-Module-Family-Reference-Manual-20005678B.pdf) — CAN FD controller의 TEC/REC와 error-active/error-passive/bus-off 구현 예. 2015 edition과 해당 controller family에 한정된 구현 참고자료다.
 7. TI, [ISO15/ISO35 RS-485 transceiver datasheet](https://www.ti.com/lit/ds/symlink/iso15.pdf) — half/full-duplex topology, enable pins, termination application example. 해당 부품군의 예시이지 AEL-002 BOM 근거가 아니다.
 8. TI, [RS-485 transceiver FAQ](https://www.ti.com/document-viewer/lit/html/SSZT500) — termination, cable impedance matching에 대한 보조 설명.
 9. CAN in Automation, [CiA 601 series: CAN FD guidelines and recommendations](https://can-cia.org/can-knowledge/cia-601-series-can-fd-guidelines-and-recommendations) — physical interface, controller, system design, clock tolerance와 bit-timing evaluation. Technical report와 later drafts의 publication status를 구분한다.
+10. ISO, [ISO 11898-2:2026 — Road vehicles — Controller area network (CAN) — Part 2: High-speed physical medium attachment (PMA) sublayer](https://www.iso.org/standard/90697.html) — 2026년 5월 발행된 고속 CAN 물리 인터페이스 판본. ISO 11898-2:2024는 철회된 판본이므로 최신 규범 근거로 쓰지 않는다.
+11. Texas Instruments, [Top Design Questions About Isolated CAN Bus Design (SLLA486C Rev. C)](https://www.ti.com/lit/an/slla486c/slla486c.pdf) — CAN 버스 종단, 물리적 양 끝 배치, 반사와 분할 종단의 설계 설명. 절연형 CAN 응용 문서이며 AEL-002 특정 부품 선정 근거는 아니다.
+12. Texas Instruments, [TCAN1043xx-Q1 Automotive Low-Power Fault Protected CAN Transceiver with CAN FD and Wake datasheet (SLLSEV0G Rev. G)](https://www.ti.com/lit/ds/symlink/tcan1043-q1.pdf) — CAN 종단·stub 설명의 제조사 부품 예시. AEL-002에 해당 부품이 선정되었다는 뜻은 아니다.
 
 일반 원리 출처는 AEL-002의 실제 MCU peripheral, transceiver, pin mux, wiring, network bit rate, isolation, SDK integration을 입증하지 않는다.
 
