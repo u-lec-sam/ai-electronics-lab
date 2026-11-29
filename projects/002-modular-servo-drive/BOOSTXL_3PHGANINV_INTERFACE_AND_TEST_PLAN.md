@@ -1,5 +1,12 @@
 # AEL-002 — BOOSTXL-3PHGANINV 컨트롤러 인터페이스·안전 검증 계획
 
+## 한국어 요약
+
+- TI MotorControl SDK 5.02와 SPRUJ26A Rev. A(2024-04)는 LAUNCHXL-F280039C + BOOSTXL-3PHGANINV 조합을 명시적으로 문서화한다. 다만 2026-03-31 최신 SDK 6.00.00.00의 Universal Motor Control SysConfig Lab 기능 목록에는 F280039C가 명시되지 않는다. SDK 6.00에서 해당 조합이 계속 지원되는지는 확인되지 않았다.
+- EVM의 전류 센싱·PWM·enable·OT·OCP·전원 인터페이스는 TI 공식 사용자 가이드와 SENS007 Rev. A 회로도로 추적했다. nEn_uC는 EVM J2/J4-11에서 LaunchPad Site-1 GPIO23으로 연결되며, nEnable은 내부 U12 출력이다.
+- EVM 3.5 A SDK 표와 제품 페이지 7 A RMS 표기는 조건이 다른 문서 값이다. 12 A OCP threshold는 연속 운전 정격이 아니다.
+- 물리 보드 revision·pin-1·점퍼 상태·접지·SDK 프로젝트별 GPIO23 소유권·OCP/OT 실제 동작은 미확인이다. **NO STACK / NO POWER 유지.** 실제 조립·측정·전원 인가·모터 시험은 수행하지 않았다.
+
 **근거 확인일:** 2026-11-29  
 **Power board:** BOOSTXL-3PHGANINV, schematic SENS007 Rev A (2018-01-24), EVM guide SLUUBP1A Rev A (2018-04)  
 **SDK evidence:** Motor Control SDK Universal Project and Lab, SPRUJ26A Rev A (2024-04)  
@@ -223,7 +230,7 @@ See [SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md](SENS007_ENABLE_AND_POWER_JUMPER_A
 
 ## 14. SDK 소스 경계와 고장 복구 요구사항 (2026-11-29)
 
-- TI 5.02 release notes list F28003x Universal Lab + LAUNCHXL-F280039C + BOOSTXL-3PHGANINV. TI advertises SDK 6.00.00.00 (2026-03-31), but its export-controlled installer was not inspected.
+- TI 5.02 release notes list F28003x Universal Lab + LAUNCHXL-F280039C + BOOSTXL-3PHGANINV. TI's latest advertised MotorControl SDK 6.00.00.00 (2026-03-31) feature list says Universal Motor Control SysConfig Lab supports F280013x, F280015x, F28P55x, F28P65x and F28E12x; it does not list F280039C in that specific support statement. This is not proof that F280039C was removed or is wholly incompatible, but current 6.00 F280039C + BOOSTXL project support is unconfirmed. The export-controlled installer was not inspected.
 - Inspected public TI motor-control-sdk full tree has no F28003x Universal Lab project/HAL/SysConfig. Exact GPIO23 ownership, target ePWM TZ sources/actions/ISR and re-arm flow are unverified.
 - SENS007 nEn_uC physically maps to GPIO23 at Site-1 pin 11; GPIO22 is pin 12. Generic command-switch example configures GPIO23 input and conflicts if used simultaneously; reserve GPIO23 for nEn_uC, relocate/disable command switch in future source-reviewed firmware.
 - ePWM CBC/OST semantics in SPRAD12A are generic only, not proof of target app configuration.
