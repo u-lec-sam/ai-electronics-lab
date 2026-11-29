@@ -645,3 +645,17 @@
 - KiCad job succeeded with KiCad CLI installation and ERC/DRC steps skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
 - README portal on SHA 51bb949f62a9ebf8aa6b9228db0ae1a478b83c33: 67 Markdown links, 47 unique internal targets, 0 missing.
 - The source-register CI checkpoint was subsequently committed as afab5f9c0a4bbd5eb6478bce2cc9d8005c408d76; therefore CI must be rechecked on the new final HEAD before reporting final validation.
+
+
+## 2026-11-29 — Chapter 10 Korean-first MCU timing and real-time scheduling revision
+
+- Chapter 15 exact final validation SHA 736f4f63591838c62bb7a54d8b70d6b72a5cbae2 passed Push CI #648 / run 46239597795 and PR CI #649 / run 46239601695; 40 Python contract tests passed. README links were 67 total / 47 unique internal / 0 missing. KiCad CLI/ERC/DRC remained skipped because native KiCad files are absent.
+- Chapter 10 entire lesson (21 major sections) was reviewed after the Chapter 15 task. Korean-first revision covers PLL/clock tree, timer tick/prescaler/period/overflow, capture/compare, QEP quadrature x1/x2/x4 and M/T speed estimation, synchronizer/metastability/digital qualification, interrupt priority/nesting/latency/jitter, critical sections/atomic snapshots, DMA double-buffer ownership, PWM time-base/ADC SOC/acquisition/aperture/conversion/shadow-load, sensor timestamp-to-Park angle prediction, WCET/response-time/utilization/deadline, watchdog and overrun/fault behavior.
+- Added a C28x/ePIE-specific caution: do not transplant Cortex-M NVIC priority assumptions; verify peripheral/ePIE/CPU flag, enable, PIEACK and mask semantics in the exact TRM and silicon errata.
+- Added F28003x candidate datasheet capability context without selecting the MCU or pin route. Added SPRZ496E Rev. E silicon revision 0 advisory conditions: ADC INTxCONT stop, fractional ADCCLK performance, stale ADCRESULT DMA read only under the specified late-interrupt/ADCCLK/DMA conditions, PIE nested interrupt sequence, FID/DIVF64, ePWM blanking/trip and eQEP PCRM=0 index/direction interaction.
+- Added official source references: C2000 Peripheral Reference Guide SPRU566V Rev. V (2026-07), F28003x TRM SPRUIW9C Rev. C (2024-03), datasheet SPRSP61C Rev. C (2023-12), silicon errata SPRZ496E Rev. E (2026-08), and C2000 ePWM Developer's Guide SPRAD12A Rev. A. The ePWM guide's TMS320F28388D example is explicitly not an F28003x target configuration.
+- Added test_chapter10_korean_first_realtime_timing_contract to evals/test_repository_contract.py; it asserts equations, official sources, errata applicability, TBD and NO STACK / NO POWER. Existing tests remain unchanged.
+- Updated SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST (new Chapter 10 section Q), LANGUAGE_AUDIT and ONE_BUTTON_OPERATOR_LOOP. Chapter 10 remains **partial (first technical revision)** pending independent review and exact target/SDK/silicon applicability.
+- AEL-002 exact MCU/order code/silicon revision/clock/pin mux/peripheral route/DMA/interrupt priority/PWM·ADC timing/WCET/watchdog remain TBD / NOT MEASURED. No target build, logic-analyzer/timing measurement, HIL, hardware inspection, power-up or motor test was performed. NO STACK / NO POWER remains active.
+- Next queue: BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md → SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md.
+- Chapter 10 metadata and regression-test commits require exact final HEAD Push/PR CI verification before claiming pass.
