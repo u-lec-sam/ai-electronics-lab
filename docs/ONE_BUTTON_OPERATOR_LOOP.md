@@ -75,3 +75,10 @@
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
 **다음 활성 작업:** electrical pin type + C2000Ware/SysConfig/errata audit, TI package land pattern review, then wire the complete power/reset/boot/debug circuit and add connector blocks with explicit TBD contracts. Do not claim completion of the requested power circuit or routing. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.
+
+
+## 2026-11-29 — native KiCad baseline verified
+
+MCU-only native schematic and U1-only PCB placement exist. KiCad 9 exact baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: ERC 0 errors/0 warnings; DRC 0 violations/0 unconnected pads/0 footprint errors; Push #838 and PR #839 both passed. The zero ERC result is only an ERC-neutral parse baseline because all MCU pins are temporarily passive and no circuits are wired. DRC is only for U1 placement; there are no board nets or copper routes. Report artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228.
+
+**Next active work:** electrical pin type and GPIO mux audit against SPRSP61C/C2000Ware/SysConfig/errata; complete VDDIO/VDD/VDDA/VSS/VSSA/VREF power and decoupling, VREGENZ, XRSn, boot and JTAG/cJTAG circuits; then add PWM/ADC/eQEP/MCAN circuits under explicit TBD connector contracts. Route only after net definitions, stack-up and return-current constraints are approved. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.

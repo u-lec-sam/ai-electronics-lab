@@ -574,12 +574,22 @@ class RepositoryContractTests(unittest.TestCase):
         footprint = fp.read_text(encoding="utf-8")
         self.assertEqual(symbol.count('(number "'), 100)
         self.assertEqual(footprint.count('(pad "'), 100)
-        self.assertIn("NO NETS OR ROUTING", pcb.read_text(encoding="utf-8"))
+        board = pcb.read_text(encoding="utf-8")
+        self.assertEqual(board.count('(pad "'), 100)
+        self.assertIn("NO NETS OR ROUTING", board)
+        self.assertTrue((base / "fp-lib-table").is_file())
+        self.assertTrue((base / "sym-lib-table").is_file())
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
         pinmap = list(csv.DictReader((ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv").read_text(encoding="utf-8").splitlines()))
         self.assertEqual(len(pinmap), 100)
-        for pin in range(1, 101):
-            self.assertIn(f'(number "{pin}"', symbol)
+        symbol_pin_lines = [line.strip() for line in symbol.splitlines() if line.strip().startswith("(pin passive line")]
+        self.assertEqual(len(symbol_pin_lines), 100)
+        for row in pinmap:
+            pin_line = next((line for line in symbol_pin_lines if f'(number "{row["pin"]}"' in line), None)
+            self.assertIsNotNone(pin_line, row["pin"])
+            self.assertIn(f'(name "{row["signal"]}"', pin_line)
+            self.assertIn(f'(pad "{row["pin"]}"', footprint)
+            self.assertIn(f'(pad "{row["pin"]}"', board)
 
 if __name__ == "__main__":
     unittest.main()

@@ -411,3 +411,15 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1 provides the 100-pin PZ package pin diagram;
 | 1.50 × 0.30 mm pads in provisional footprint | AEL CAD calculation placeholder | Not specified as TI-recommended PCB pad dimensions; requires IPC-7351 goal, assembly capability and supplier review. | Provisional only; not for fabrication |
 
 Access date: 2026-11-29. CAD checkpoint SHA: f35cb42aa33ba3ca2d2126250d2f91cda0c6b52e. No physical measurement or assembly performed.
+
+
+## 2026-11-29 — F280039C PZ package / KiCad verification update
+
+| Claim | Primary source | Limitation | Disposition |
+|---|---|---|---|
+| 100-pin PZ top-view pin numbering and nominal package dimensions | TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §5.1 Figure 5-1 and package table, https://www.ti.com/lit/ds/sprsp61c/sprsp61c.pdf | Exact F280039C pin map and nominal 16 × 16 mm envelope / 14 × 14 mm body. | Verified for symbol numbering |
+| 0.50 mm lead pitch and lead geometry | TI official package drawing PZ (S-PQFP-G100), 4040149/B, included in TI MSPM0G1519 datasheet, https://www.ti.com/lit/ds/symlink/mspm0g1519.pdf | Generic TI PZ package drawing cross-reference, not an F280039C-specific recommended land-pattern file. | Package outline cross-check only |
+| Provisional 1.50 × 0.30 mm pad dimensions | AEL preliminary CAD geometry | Not specified by the TI package outline as a recommended PCB land pattern; IPC-7351 toe/heel/side goals, assembly capability and exact current supplier data remain to be reviewed. | Provisional; not fabrication-approved |
+| KiCad ERC/DRC baseline | GitHub Actions Push #838 and PR #839, exact SHA 28bc565f45d69e7be2af149170f0a874a03244c4 | ERC-neutral passive pin placeholders and U1-only board; no wired circuits, nets or routing. | 0 ERC findings; 0 DRC violations, limited scope |
+
+The custom symbol/footprint pin numbers are generated from the 100-row repository CSV and match the TI SPRSP61C Figure 5-1 top-view sequence. Candidate mux functions remain subject to C2000Ware/SysConfig, silicon errata and resource-conflict review. No physical assembly or measurement performed.

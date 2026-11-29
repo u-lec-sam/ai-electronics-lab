@@ -323,3 +323,15 @@ BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널�
 - [Pin, package, footprint and connector-contract audit](hardware/F280039C_PZ_CAD_AUDIT.md)
 
 The symbol and footprint each contain 100 numbered pins/pads generated from the existing CSV. The package outline is checked against TI SPRSP61C Rev. C and TI PZ mechanical drawing 4040149/B. The footprint pad dimensions are **provisional**, not a TI-recommended land pattern. The schematic currently places the MCU symbol only; power/decoupling/reset/boot/JTAG and PWM/ADC/eQEP/MCAN circuits are not yet wired. The PCB currently places U1 only; it has no nets or copper routing. Connector electrical levels, isolation and pinouts remain TBD. Do not fabricate or energize. **NO STACK / NO POWER**.
+
+
+## 19. KiCad CLI validation baseline — 2026-11-29
+
+Exact CAD baseline SHA: 28bc565f45d69e7be2af149170f0a874a03244c4.
+
+- Push CI #838 and PR CI #839: both success on the exact SHA.
+- KiCad 9 schematic ERC: 0 errors, 0 warnings.
+- KiCad 9 PCB DRC: 0 violations, 0 unconnected pads, 0 footprint errors.
+- [ERC/DRC report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228).
+
+**Interpretation limit:** schematic ERC is zero because this checkpoint contains only the MCU symbol and passive placeholder pin types; it is not a completed electrical schematic. PCB DRC covers only U1 placement and footprint geometry; the board has no nets or routing. The 1.50 × 0.30 mm pads remain provisional, not a TI-recommended land pattern. No power/reset/boot/JTAG/I/O circuits are wired yet. **NO STACK / NO POWER**.

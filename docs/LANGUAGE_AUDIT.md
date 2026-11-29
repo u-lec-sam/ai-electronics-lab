@@ -121,3 +121,8 @@
 ## AEL-002 native CAD status — 2026-11-29
 
 The initial native KiCad files and 100-pin symbol/pad map have been added. This is a **partial capture**: MCU symbol and PCB placement only. Power/reset/boot/JTAG wiring, external connectors, nets, copper routing and final land-pattern approval remain incomplete. The provisional pad size is not a manufacturer-approved land pattern. KiCad ERC/DRC and exact-SHA Push/PR CI status must be reported separately; a job being skipped is not a pass. **NO STACK / NO POWER**.
+
+
+## AEL-002 native KiCad status — 2026-11-29
+
+Native files now exist: MCU-only schematic, U1-only PCB placement, 100-pin custom symbol, 100-pad provisional footprint and local library tables. KiCad 9 on exact baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4 reported ERC 0 errors/0 warnings and DRC 0 violations/0 unconnected pads/0 footprint errors; Push #838 and PR #839 both passed. This is a limited CAD parse/placement baseline only: pin electrical types are passive placeholders, no power/reset/boot/JTAG/I/O circuits are wired, and no nets or copper routing exist. The footprint is not a manufacturer-approved land pattern. **NO STACK / NO POWER**.

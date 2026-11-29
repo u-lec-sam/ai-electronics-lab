@@ -793,3 +793,15 @@
 - Exact SHA CI runs: Push #802 and PR #803 were started; results pending at this snapshot. Earlier PR #801 passed scaffold tests but skipped KiCad CLI/ERC/DRC because no CAD files existed.
 - CAD is deliberately incomplete: schematic U1 symbol placement only; no power/reset/boot/JTAG wiring; PCB U1 placement only; no nets or routing. Footprint pads are provisional; TI drawing is package outline, not recommended land pattern.
 - No physical work or power-up. **NO STACK / NO POWER**. PR #3 remains Open/Draft/Unmerged.
+
+
+## 2026-11-29 — native KiCad CAD and CLI verification (supersedes earlier “no native CAD” notes)
+
+- CAD baseline commit: 28bc565f45d69e7be2af149170f0a874a03244c4.
+- Exact baseline CI: Push #838 (run 46270289018) success; PR #839 (run 46270292427) success. PR #3 remains Open/Draft/Unmerged.
+- KiCad 9 ERC: 0 errors / 0 warnings. Important limit: current schematic is MCU-symbol-only with passive placeholder pin types, so this is a parse/ERC baseline, not electrical validation of a finished circuit.
+- KiCad 9 DRC: 0 violations / 0 unconnected pads / 0 footprint errors. Important limit: current PCB is U1-only placement, no netlist and no copper routing.
+- Report artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228.
+- Added custom 100-pin symbol, 100-pad provisional footprint, native .kicad_sch/.kicad_pcb and CLI report artifact retention. TI PZ outline drawing confirms package geometry/pitch but is not a manufacturer-recommended PCB land pattern; pad dimensions remain provisional.
+- Still outstanding: power and all VDDIO/VDDA/VDD decoupling; VREGENZ, XRSn, boot, JTAG/cJTAG circuits; PWM/ADC/eQEP/MCAN connector circuits; approved interface contracts; component placement beyond U1; nets and routing; C2000Ware/SysConfig/errata and electrical pin-type review.
+- No physical assembly, energization, motor operation, HIL, thermal/EMC/isolation testing or certification. **NO STACK / NO POWER**.
