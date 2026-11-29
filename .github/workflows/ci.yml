@@ -55,6 +55,7 @@ jobs:
           files=(projects/**/*.kicad_sch)
           for f in "${files[@]}"; do
             kicad-cli sch erc --exit-code-violations "$f"
+            cat "${f%.kicad_sch}-erc.rpt"
           done
       - name: DRC when boards exist
         if: ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
@@ -64,4 +65,15 @@ jobs:
           files=(projects/**/*.kicad_pcb)
           for f in "${files[@]}"; do
             kicad-cli pcb drc --exit-code-violations "$f"
+            cat "${f%.kicad_pcb}-drc.rpt"
           done
+
+      - name: Upload KiCad ERC/DRC reports
+        if: always() && hashFiles('projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-validation-reports-${{ github.sha }}
+          path: |
+            projects/**/*-erc.rpt
+            projects/**/*-drc.rpt
+          if-no-files-found: warn
