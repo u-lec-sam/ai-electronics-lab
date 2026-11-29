@@ -86,3 +86,15 @@ Not yet captured. Current native schematic is MCU-symbol-only and PCB is U1-only
 - TI, TMS320F28003x Real-Time MCUs Silicon Errata, SPRZ496E Rev. E, August 2026: https://www.ti.com/lit/er/sprz496e/sprz496e.pdf
 - TI C2000Ware: https://www.ti.com/tool/C2000WARE
 - TI SysConfig: https://www.ti.com/tool/SYSCONFIG
+
+
+## C2000Ware / SysConfig version baseline
+
+As of 2026-11-30, TI's latest listed release is **C2000Ware 26.02.00.00.LTS** (2026-09-30). TI release notes list both F28003x device support and DriverLib at 26.02.00.00; validated toolchain minimum is CCS 21.0.1 and C2000 compiler 25.11.1.LTS. SysConfig example files in this release use modern v2CliArgs; the selected exact orderable part/package must be set in Device View (TMS320F280039C / F28003x_100PZ) rather than generic device-only defaults.
+
+The official C2000 SysConfig guide states that SysConfig generates device initialization, validates unsupported settings and includes package-specific PinMux. DriverLib GPIO_setPinConfig() selects one mux function per pin; mapping constants are provided in device pin_map.h. Therefore, before freezing the netlist, create a real .syscfg project for TMS320F280039C / 100PZ, generate code with the pinned 26.02 LTS toolchain, and compare every selected GPIO/mux against SPRSP61C Table 5-1 and the board pin allocation. No C2000Ware installer was downloaded/installed, no .syscfg output generated and no target build performed in this checkpoint; the external TI download currently requires export approval/login.
+
+References:
+- C2000Ware 26.02.00.00.LTS release notes: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html
+- C2000 SysConfig guide: https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html
+- F28003x GPIO DriverLib API guide: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/gpio.html
