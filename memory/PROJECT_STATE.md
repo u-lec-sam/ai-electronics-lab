@@ -593,3 +593,13 @@
 - No actual UART/CAN waveform, bus integrity, EMC, isolation, HIL, board stack, power-up, physical flash, motor motion or hardware measurement was performed.
 - **NO STACK / NO POWER** remains active. PR #3 must remain open/draft/unmerged absent explicit authorization.
 - The post-edit exact HEAD Push/PR CI and README link validation are pending the final documentation commit and will be recorded separately.
+
+
+## 2026-11-29 — Chapter 12 Korean-first review follow-up
+
+- 추가 검토에서 Chapter 12 표의 설명 열·시험 행렬·AEL-002 적용 상태·장 완료 기준을 한국어 우선으로 다듬었다. protocol field, message ID, state name, API/standard identifiers는 기계·프로토콜 추적성을 위해 보존했다.
+- RS-485 2-wire half-duplex와 4-wire full-duplex를 구분하고, 외부 fail-safe bias network의 중복 병렬 부하를 검토하도록 명시했다.
+- CAN bit timing에 실제 time-quantum 개수 기준의 bit-time/sample-point 계산식을 추가하고, MCU 레지스터의 0-based/N−1 인코딩 차이를 경고했다.
+- CAN bus-load 설명의 잔여 오기인 "평균 52%"도 "평균 62.4%"로 정정했다. Chapter 12 계약 테스트는 260,000 bit/s 및 52% 잔존 표기를 금지하고 312,000 bit/s / 62.4%를 고정한다.
+- Chapter 12 적용 상태에 AEL-002 통신 부품·배선·속도·종단·절연·timeout·stop profile이 TBD / NOT MEASURED임을 명시했다.
+- 이 후속 변경은 기존 COM-01~COM-26, CRC/vector, state/fault 권한, no-auto-resume 및 NO STACK / NO POWER 계약을 유지한다. exact final HEAD Push/PR CI와 README portal link validation은 이 기록 커밋 뒤에 확인한다.
