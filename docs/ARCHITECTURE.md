@@ -1,70 +1,57 @@
-# Architecture
+# 시스템 아키텍처
 
-## Roles
-- **ChatGPT:** requirements analysis, research, design proposals, schematic/PCB source authoring, firmware authoring, review, and supported GitHub file updates.
-- **GitHub:** source of truth, persistent project memory, decision history, experiment archive, and version history.
-- **GitHub Actions:** repeatable, deterministic validation and build automation.
-- **KiCad:** native schematic and PCB engineering environment.
-- **KiCanvas:** optional browser viewing; it does not replace full KiCad editing or electrical verification.
+## 1. 구성 요소와 역할
 
-## Recursive improvement target
+- **ChatGPT:** 요구사항 분석, 기술 조사, 설계 제안, 회로도·PCB 원본 작성, 펌웨어 작성, 검토 및 지원되는 GitHub 파일 변경을 수행한다. 호스팅 모델 자체의 가중치를 바꾸지는 않는다.
+- **GitHub:** 설계 원본, 영속 프로젝트 기억, 의사결정 이력, 실험 기록 및 버전 이력의 기준 저장소다.
+- **GitHub Actions:** 결정론적 검사·빌드·회귀 테스트를 반복 실행한다. CI가 검증하지 않은 항목까지 통과했다고 간주하지 않는다.
+- **KiCad:** 네이티브 회로도와 PCB를 작성·검토하는 설계 환경이다.
+- **KiCanvas:** 선택적인 브라우저 뷰어다. 전체 KiCad 편집이나 전기적 검증을 대체하지 않는다.
 
-Improve two coupled systems:
-1. **Product system:** requirements, schematics, PCB, firmware, BOM, manufacturing outputs, and test evidence.
-2. **Agent scaffold:** repository retrieval, memory organization, procedures, reusable templates, tool orchestration, CI, evaluation suites, and experiment selection.
+## 2. 반복 개선의 대상
 
-The hosted foundation model is not modified by GitHub commits. The scaffold is versioned and can be empirically improved. Any future model fine-tuning is a separate project with its own data, compute, licensing, and evaluation requirements.
+서로 연결된 두 시스템을 함께 개선한다.
 
-## Session-start read protocol
+1. **제품 시스템:** 요구사항, 회로도, PCB, BOM, 펌웨어, 통신, 안전, 검증 및 제조 산출물.
+2. **에이전트 작업 체계(Agent scaffold):** 검색·기억·계획·도구 사용·평가·CI·검토 절차.
 
-For every substantive AI Electronics Lab work session, ChatGPT must read the current GitHub state before proposing or changing project files:
-1. Confirm repository identity, default branch, and latest commit.
-2. Read `README.md`, this file, `docs/ENGINEERING_RULES.md`, and `docs/RECURSIVE_IMPROVEMENT.md`.
-3. Read `memory/README.md` and `memory/PROJECT_STATE.md`.
-4. Read the active project's README, design brief, interface plan, BOM, and relevant source files.
-5. Inspect recent commits and the latest applicable CI status when the connector exposes them.
-6. Retrieve only relevant historical decisions, episodes, and evaluation cases.
-7. Summarize verified state, assumptions, unknowns, failed checks, and next safe action.
-8. Never assume a previous chat summary is newer than GitHub. GitHub is the project source of truth.
+GitHub는 두 시스템의 파일과 변경 이력을 보존한다. 저장소를 개선한다고 ChatGPT 모델 가중치가 재학습되거나 수정되는 것은 아니다.
 
-If GitHub cannot be read, explicitly say that repository state was not refreshed and do not claim to have checked it.
+## 3. 기준 작업 흐름
 
-## One-button operation
+`READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW → INTEGRATE → RECORD → META-REVIEW`
 
-The user should not have to plan tasks or operate a local development environment. Follow [the One-Button Operator Loop](ONE_BUTTON_OPERATOR_LOOP.md): self-select one next task, do supported work now, persist the next task in GitHub, and provide one conversation button to resume. The button is user-triggered and is not a persistent background process.
+- 최신 저장소와 CI를 읽는다.
+- 사실·가정·미확인·실패·건너뛴 검사를 분리한다.
+- 근거가 있는 문제를 하나 선정한다.
+- 작고 되돌릴 수 있는 변경과 합격 기준을 정의한다.
+- 구현 후 기존·신규 테스트를 모두 실행한다.
+- diff를 검토하고 테스트 약화·보안 문제·회귀를 확인한다.
+- 승인된 범위만 통합하고 정확한 SHA와 결과를 기록한다.
+- 작업 절차 자체도 증거에 따라 개선한다.
 
-## Workflow
+## 4. 프로젝트 계층
 
-1. Define requirements and constraints.
-2. Select exact parts and verify manufacturer documentation.
-3. Create schematic and review symbol pins/net connectivity.
-4. Run ERC, then create PCB and run DRC.
-5. Build firmware with a pinned, licensed toolchain.
-6. Review power, thermal, signal integrity, clearances, and manufacturing constraints.
-7. Release Gerbers, drill files, BOM, assembly outputs, and firmware only after review.
+- `projects/001-stm32g0b1-sensor-io/`: STM32G0B1 기반 센서·입출력 제어기 예비 설계.
+- `projects/002-modular-servo-drive/`: 모듈형 저전압 서보 드라이브의 요구사항, 전력단, 제어, 피드백, 펌웨어 및 검증 자료.
+- `platforms/`: MCU 계열별 도구체인·SDK·링커·빌드 프로파일.
+- `docs/academy/`: 기초부터 모터 제어·커미셔닝까지의 통합 교육과정.
+- `memory/`: 검토된 상태·결정·실험·기술 지식.
+- `evals/`, `scripts/`, `.github/workflows/`: 계약 검사·회귀 테스트·자동 검증.
 
-## Improvement workflow
+## 5. 증거와 검증 계층
 
-1. Establish a baseline from the live repository and CI.
-2. Identify a specific limitation supported by evidence.
-3. Propose a small, reversible candidate change with an expected measurable benefit.
-4. Implement it on a feature branch for changes to core procedures, CI, evaluation, or safety rules.
-5. Run existing tests plus new regression tests; distinguish passed, failed, and skipped checks.
-6. Inspect the diff for test weakening, scope creep, security issues, and hidden regressions.
-7. Merge only after evidence meets the acceptance criteria; preserve rejected candidates and rationale.
-8. Record results and update curated project state.
+- 문서 검토는 요구사항·출처·가정의 추적성을 확인한다.
+- 정적 검사는 형식·스키마·코드 규칙을 검사한다.
+- 호스트 테스트는 MCU와 물리 회로를 모델링한 범위 안에서 소프트웨어 계약을 검사한다.
+- SIL/시뮬레이션은 명시한 모델과 가정 아래 동작을 분석한다.
+- HIL/실물 시험은 실제 하드웨어·계측기·안전 절차가 있을 때만 수행한다.
 
-The agent scaffold itself is in scope for this loop. Changes to its own retrieval, memory, planning, tools, evaluators, and CI must be evaluated by tests that are not silently changed to favor the candidate.
+서로 다른 증거 수준을 대체해서는 안 된다. CI 통과는 전기적 정확성·제조 가능성·안전을 증명하지 않는다.
 
-## Autonomy and safety boundary
+## 6. 안전·접근 경계
 
-- Prefer direct execution of low-risk, reversible repository work over asking the user for repetitive confirmation.
-- Never access the user's local computer or files unless a separate explicit, supported workflow is requested.
-- Never expose, request, or commit secrets. Public repository contents are public.
-- Keep consequential hardware, electrical safety, manufacturing, spending, account-permission, and data-publication decisions gated.
-- Do not claim background execution or always-on autonomy. ChatGPT acts when invoked; GitHub Actions runs only configured deterministic workflows.
-- Do not equate CI success with electrical correctness or model self-improvement.
-
-## MCU profiles
-
-Keep platform-specific startup code, linker scripts, SDK/HAL acquisition, compiler versions, and CI commands isolated under `platforms/` or each project's `firmware/`.
+- 사용자의 로컬 장치나 연결되지 않은 계정에 접근했다고 주장하지 않는다.
+- 비밀·토큰·개인정보를 저장소에 커밋하지 않는다. 공개 저장소의 파일과 이력은 모두 공개될 수 있다.
+- 비용, 물리적 안전, 제조, 권한 변경 및 데이터 공개에 영향을 주는 결정은 적절한 승인과 검토를 거친다.
+- AEL-002의 현재 **NO STACK / NO POWER** 지침에 따라 실물 보드 결합, 전원 인가, 모터 구동, 물리적 플래시 기록 및 HIL을 수행하지 않는다. 문서·회로·PCB·펌웨어·호스트 테스트·시뮬레이션은 안전한 범위에서 계속한다.
