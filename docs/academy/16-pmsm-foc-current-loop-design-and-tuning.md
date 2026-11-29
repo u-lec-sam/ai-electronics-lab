@@ -1,6 +1,8 @@
 # 16장 — PMSM FOC 전류 루프의 이산 설계와 튜닝
 
-> **수식 읽는 법:** 이 문서의 수식은 GitHub에서 렌더링되는 `$...(문장 안 수식)와 `$...$`(독립 수식)를 사용한다. 핵심 식 아래에는 기호 뜻·단위·부호의 물리적 의미를 한국어 문장으로 설명한다. 수식 원문이 보이는 경우에는 바로 뒤의 평문 설명을 기준으로 이해한다.
+> **수식 읽는 법:** 이 문서의 수식은 GitHub에서 렌더링되는 `$...# 16장 — PMSM FOC 전류 루프의 이산 설계와 튜닝
+
+> **수식 읽는 법:** 이 문서의 수식은 GitHub에서 렌더링되는 (문장 안 수식)와 `$...$`(독립 수식)를 사용한다. 핵심 식 아래에는 기호 뜻·단위·부호의 물리적 의미를 한국어 문장으로 설명한다. 수식 원문이 보이는 경우에는 바로 뒤의 평문 설명을 기준으로 이해한다.
 
 > **핵심 질문:** 측정된 $i_d,i_q$를 목표값으로 추종시키는 PI 전류 제어기를 어떻게 유도하고, 인버터의 전압 한계·계산 지연·모델 오차 안에서도 포화와 불안정에 빠지지 않게 만들까?
 
@@ -45,29 +47,29 @@
 
 PMSM 자속 쇄교량:
 
-$
+$$
 \psi_d=L_di_d+\psi_f,\qquad \psi_q=L_qi_q
-$
+$$
 
 고정자 전압 방정식:
 
-$
+$$
 v_d=R_si_d+L_d\frac{di_d}{dt}-\omega_eL_qi_q
-$
+$$
 
-$
+$$
 v_q=R_si_q+L_q\frac{di_q}{dt}+\omega_e(L_di_d+\psi_f)
-$
+$$
 
 따라서 상태 방정식은
 
-$
+$$
 \frac{di_d}{dt}=\frac{v_d-R_si_d+\omega_eL_qi_q}{L_d}
-$
+$$
 
-$
+$$
 \frac{di_q}{dt}=\frac{v_q-R_si_q-\omega_eL_di_d-\omega_e\psi_f}{L_q}
-$
+$$
 
 핵심 부호·모델 조건:
 - $d$축 전류 변화에는 $+\omega_eL_qi_q$ 항이 들어간다.
@@ -83,33 +85,33 @@ $
 
 원하는 d/q 전류 동역학을 독립 RL plant로 만들기 위해 PI 출력 $u_d,u_q$를 다음과 같이 정의한다.
 
-$
+$$
 v_d^*=u_d-\omega_eL_qi_q
-$
+$$
 
-$
+$$
 v_q^*=u_q+\omega_eL_di_d+\omega_e\psi_f
-$
+$$
 
 이를 PMSM 전압식에 대입하면
 
-$
+$$
 L_d\frac{di_d}{dt}=u_d-R_si_d
-$
+$$
 
-$
+$$
 L_q\frac{di_q}{dt}=u_q-R_si_q
-$
+$$
 
 따라서 이상적인 축간 결합 제거(decoupled) 플랜트는
 
-$
+$$
 G_d(s)=\frac{I_d(s)}{U_d(s)}=\frac{1}{L_ds+R_s}
-$
+$$
 
-$
+$$
 G_q(s)=\frac{I_q(s)}{U_q(s)}=\frac{1}{L_qs+R_s}
-$
+$$
 
 가 된다. PI 제어기가 보상할 대상은 각 축의 RL 플랜트이며, 교차 결합 항과 영구자석 역기전력은 선행 보상으로 먼저 상쇄한다.
 
@@ -119,16 +121,16 @@ $
 
 실제 제어기는 추정 파라미터 $\hat L_d,\hat L_q,\hat\psi_f$를 사용한다. d축 잔류 교차항 크기는
 
-$
+$$
 |\Delta v_{d,cpl}|=|\omega_e(\hat L_q-L_q)i_q|
-$
+$$
 
 q축 잔류항은
 
-$
+$$
 \Delta v_{q,cpl}=\omega_e(\hat L_d-L_d)i_d+
 \omega_e(\hat\psi_f-\psi_f)
-$
+$$
 
 로 평가한다.
 
@@ -142,30 +144,30 @@ $
 
 두 축의 decoupled plant를 일반형으로 쓴다.
 
-$
+$$
 G(s)=\frac{1}{Ls+R}
-$
+$$
 
 병렬형 PI 제어기:
 
-$
+$$
 C(s)=K_p+\frac{K_i}{s}
 =K_p\frac{s+K_i/K_p}{s}
-$
+$$
 
 PI 영점(zero)을 플랜트 극점(pole)과 일치시키는 이상적인 상쇄 조건은
 
-$
+$$
 \frac{K_i}{K_p}=\frac{R}{L}
-$
+$$
 
 이다. 그러면
 
-$
+$$
 C(s)G(s)=
 K_p\frac{s+R/L}{s}\frac{1}{Ls+R}
 =\frac{K_p}{Ls}
-$
+$$
 
 가 되어 이상 모델에서 plant의 $R/L$ pole이 상쇄된다. 이 결과는 정확한 $R,L$, 무시할 수 있는 지연, 충분한 전압 여유, 선형 동작을 가정한다. 실제 시스템에서 완전한 pole-zero cancellation을 보장하는 공식은 아니다.
 
@@ -173,30 +175,30 @@ $
 
 총 지연을 $T_d$로 근사하고, 이상적인 지연이 없는 개루프 전달함수가 $K_p/(Ls)$라면 지연을 포함한 개루프 전달함수는
 
-$
+$$
 L_o(s)\approx\frac{K_p}{Ls}e^{-sT_d}
-$
+$$
 
 이다. 이득 교차 각주파수는 $\omega_c=K_p/L$이고, 교차점 위상은 $-90^\circ-\omega_cT_d$다. 크기 최적법(magnitude optimum) 초기값
 
-$
+$$
 K_p=\frac{L}{2T_d},\qquad
 K_i=\frac{R}{2T_d}
-$
+$$
 
 을 선택하면
 
-$
+$$
 \omega_c=\frac{1}{2T_d},\qquad
 f_c=\frac{1}{4\pi T_d}
-$
+$$
 
 이고, 이상화한 위상 여유는
 
-$
+$$
 PM\approx90^\circ-0.5\text{ rad}\times\frac{180^\circ}{\pi}
 \approx61.35^\circ
-$
+$$
 
 이다.
 
@@ -204,15 +206,15 @@ $
 
 d/q 축별 초기 이득:
 
-$
+$$
 K_{p,d}=\frac{L_d}{2T_d},\quad
 K_{i,d}=\frac{R_s}{2T_d}
-$
+$$
 
-$
+$$
 K_{p,q}=\frac{L_q}{2T_d},\quad
 K_{i,q}=\frac{R_s}{2T_d}
-$
+$$
 
 단위 검산: $K_p=L/T_d$는 H/s = $\Omega$ = V/A, $K_i=R/T_d$는 $\Omega/s$ = V/(A·s)다.
 
@@ -220,9 +222,9 @@ $
 
 지연이 충분히 작고 목표 전류 루프 각대역폭 $\omega_{ci}$를 설계 변수로 선택하는 경우, 극점 상쇄를 바탕으로
 
-$
+$$
 K_p=L\omega_{ci},\qquad K_i=R\omega_{ci}
-$
+$$
 
 를 얻는다. 단, $\omega_{ci}$를 무작정 높이지 않는다. $T_d$, 센서 대역폭, PWM 주파수, ADC 타이밍, 잡음, 전류 리플, 전압 포화 및 강인성 여유이 허용하는 범위 안에서 정한다. $f_{ci}$가 PWM frequency의 일정 비율 이하여야 한다는 단일 보편 규칙으로 안정성을 보장할 수는 없다.
 
@@ -230,27 +232,27 @@ $
 
 $e[k]=i^*[k]-i[k]$, integral state $x[k]$, controller output $u[k]$라 둔다.
 
-$
+$$
 u[k]=K_pe[k]+x[k]
-$
+$$
 
 ### 4.1 전진 오일러(Forward Euler, 명시적 방식)
 
-$
+$$
 \frac{1}{s}\approx\frac{T_s}{z-1}
-$
+$$
 
 이전 샘플의 오차를 적분:
 
-$
+$$
 x[k]=x[k-1]+K_iT_se[k-1]
-$
+$$
 
 증분형:
 
-$
+$$
 u[k]=u[k-1]+K_p(e[k]-e[k-1])+K_iT_se[k-1]
-$
+$$
 
 - 장점: 계산량과 구현이 단순하다.
 - 단점: 명시적 적분기의 이산 안정성/위상 특성이 불리할 수 있으며, 인덱싱과 한 샘플 지연을 명확히 해야 한다.
@@ -258,20 +260,20 @@ $
 
 ### 4.2 후진 오일러(Backward Euler, 암시적 방식)
 
-$
+$$
 \frac{1}{s}\approx\frac{T_sz}{z-1}
 =\frac{T_s}{1-z^{-1}}
-$
+$$
 
 현재 샘플의 오차를 적분:
 
-$
+$$
 x[k]=x[k-1]+K_iT_se[k]
-$
+$$
 
-$
+$$
 u[k]=u[k-1]+K_p(e[k]-e[k-1])+K_iT_se[k]
-$
+$$
 
 - 안정성 면에서 보수적이며 구현이 간단하다.
 - 현재 샘플의 오차를 사용하므로 출력 계산 순서와 안티 와인드업 갱신 순서를 고정해야 한다.
@@ -279,21 +281,21 @@ $
 
 ### 4.3 Tustin 변환(쌍선형 변환, bilinear transform)
 
-$
+$$
 \frac{1}{s}\approx\frac{T_s}{2}\frac{1+z^{-1}}{1-z^{-1}}
-$
+$$
 
-$
+$$
 x[k]-x[k-1]=\frac{K_iT_s}{2}(e[k]+e[k-1])
-$
+$$
 
 따라서
 
-$
+$$
 u[k]=u[k-1]+
 \left(K_p+\frac{K_iT_s}{2}\right)e[k]
 +\left(-K_p+\frac{K_iT_s}{2}\right)e[k-1]
-$
+$$
 
 - 연속시간 안정 영역을 이산시간 단위원 내부로 사상하는 쌍선형 변환이다.
 - 주파수 왜곡(frequency warping)이 있으므로 정규화 주파수가 높은 영역에서는 사전 왜곡(prewarping)이나 직접 이산시간 설계를 고려한다.
@@ -311,33 +313,33 @@ $
 
 PI와 feed-forward를 합친 unsaturated voltage를
 
-$
+$$
 \mathbf v_{dq,u}=
 \begin{bmatrix}v_{d,u}\\v_{q,u}\end{bmatrix}
-$
+$$
 
 라고 한다. 2레벨 전압형 인버터(VSI)의 선형 SVPWM에서 진폭 불변 Clarke/Park 규약을 적용한 이상적인 상-중성점 피크 전압 벡터 한계는
 
-$
+$$
 V_{lim,ideal}=\frac{V_{dc}}{\sqrt3}
-$
+$$
 
 이다. 실제 한계는 데드타임, 최소 펄스 폭, DC 링크 리플, 소자 전압 강하, 변조 구현, 과변조 정책 및 필요한 여유에 따라 더 낮아질 수 있다.
 
 ### 5.1 벡터 크기 조정(Vector scaling, d/q 비율 보존)
 
-$
+$$
 V_u=\sqrt{v_{d,u}^2+v_{q,u}^2}
-$
+$$
 
-$
+$$
 \gamma=\min\left(1,\frac{V_{lim}}{\max(V_u,\epsilon)}\right)
-$
+$$
 
-$
+$$
 v_{d,sat}=\gamma v_{d,u},\qquad
 v_{q,sat}=\gamma v_{q,u}
-$
+$$
 
 이는 전압 벡터 방향을 유지한다. $\epsilon$은 0 나눗셈 방지용 수치 보호값이며 물리적 최소 전압이 아니다.
 
@@ -345,25 +347,25 @@ $
 
 특정 운전 모드에서는 q축 토크 전압 또는 d축 자속/약계자(field-weakening) 전압에 우선권이 필요할 수 있다. 예를 들어 q축 우선 정책이면 먼저
 
-$
+$$
 v_{q,sat}=\operatorname{clip}(v_{q,u},-V_{lim},V_{lim})
-$
+$$
 
-$
+$$
 V_{d,avail}=\sqrt{\max(0,V_{lim}^2-v_{q,sat}^2)}
-$
+$$
 
-$
+$$
 v_{d,sat}=\operatorname{clip}(v_{d,u},-V_{d,avail},V_{d,avail})
-$
+$$
 
 로 제한한다. d축 우선 정책은 두 축의 역할을 바꾼다. 축 우선순위는 토크/자속 목표와 운전 영역에 맞춰 요구사항으로 결정해야 하며, 무조건 q축을 우선하는 것이 정답은 아니다.
 
 ### 5.3 DC 링크 전압 변화
 
-$
+$$
 V_{lim}(k)=m\frac{V_{dc,meas}(k)}{\sqrt3}
-$
+$$
 
 여기서 $0<m<1$은 설계 여유(design reserve)다. DC 링크 전압 측정값이 오래되었거나 무효이면 마지막 값을 무한정 신뢰하지 말고 정의된 보수적 대체값 또는 고장 정책를 사용한다. $m$, Vdc 범위 및 ADC 스케일은 AEL-002 TBD다.
 
@@ -380,9 +382,9 @@ $
 실제 평균 상전압은 데드타임(deadtime), 상·하단 소자 전파 지연 차이, 스위칭 천이, 최소 펄스 폭 제거, 소자 도통 전압 강하 및 DC 링크 측정 오차의 영향을 받는다. 이 오차는 전류 극성·변조 구간·전류 크기에 따라 달라지며 저속에서 전류 왜곡과 토크 리플을 만들 수 있다.
 
 단순한 2레벨 pole-voltage 근사에서 데드타임에 의한 평균 상전압 오차의 크기는 대략
-$
+$$
 |\Delta v_{x,dt}|\approx V_{dc}\frac{t_{dt,eff}}{T_{PWM}},\qquad x\in\{a,b,c\}
-$
+$$
 이다. $t_{dt,eff}$는 dead-band 설정값 하나가 아니라 상·하단 경로의 유효 비대칭 지연을 포함한다. 위 식은 크기 근사식이다. 부호는 전류 방향 정의, PWM 극성, 드라이버/소자 전파 지연 및 환류 경로에 따라 결정되므로 실제 스위칭 상태로 별도 유도한다. 부호를 확인하지 않은 채 sign(i_x) 보상식을 복사하지 않는다.
 
 상별 오차 모델을 정의하고 공통 모드 성분을 제거한 뒤 동일한 Clarke/Park 규약으로 d/q에 변환한다. 보상 전압은 feed-forward 합산 후 최종 벡터 제한기와 실제 변조기 한계를 통과시킨다. 전류가 0 부근이거나 부호 신뢰도가 낮으면 히스테리시스/블렌딩/보상 동결을 적용한다. PWM minimum-pulse clipping, duty clamp, device drop 및 bus-voltage error를 포함한 실제 적용 전압 추정값을 anti-windup 잔차에 반영한다.
@@ -392,9 +394,9 @@ PWM/MCU 라이브러리가 같은 효과를 이미 보상한다면 중복 적용
 ### 5.6 전류 지령의 크기·변화율·운전영역 제한
 
 전류 PI 앞단에 독립적인 전류 지령 감독기(current-reference supervisor)를 둔다. 진폭 불변 Park 변환에서 균형 3상 정현파의 $i_d,i_q$는 상전류 피크와 같은 진폭 규약을 사용하므로 기본 원형 한계는
-$
+$$
 \sqrt{i_d^{*2}+i_q^{*2}}\le I_{dq,pk,max}
-$
+$$
 이다. 상전류 RMS 기준이면 $I_{phase,pk}=\sqrt2 I_{phase,rms}$ 변환을 명시한다. 센서 full-scale, ADC 범위, 인버터/션트/증폭기 선형 범위, 모터 연속·피크 전류, 열 시정수 및 전원 제한 중 가장 보수적인 한계를 적용한다. RMS·peak·phase·dq 값을 혼동하지 않는다.
 
 IPMSM의 MTPA/약계자 운전에서는 허용 $i_d$, 자석 감자 한계, 전압 타원, 속도 및 온도 한계를 함께 적용한다. 전압 포화가 지속되면 지령 감독기가 $i_q^*$를 낮추거나 승인된 약계자 정책을 적용한다. 샘플마다 $|i_q^*[k]-i_q^*[k-1]|\le \dot I_{q,max}T_s$와 같은 slew 제한을 적용하되 상위 루프 제한과 중복되는지 확인한다. 실제 vector/phase peak/RMS, slew, continuous/peak duration 및 derating은 AEL-002 TBD다.
@@ -405,19 +407,19 @@ IPMSM의 MTPA/약계자 운전에서는 허용 $i_d$, 자석 감자 한계, 전�
 
 병렬형 PI의 적분 상태가 전압 단위인 경우:
 
-$
+$$
 u_{PI,u}[k]=K_pe[k]+x[k],\qquad
 v_{dq,u}[k]=u_{PI,u}[k]+v_{FF}[k]
-$
+$$
 
-$
+$$
 v_{dq,s}[k]=\operatorname{VectorLimit}(v_{dq,u}[k])
-$
+$$
 
-$
+$$
 x[k+1]=x[k]+K_iT_se[k]
 +\frac{T_s}{T_t}(v_{dq,s}[k]-v_{dq,u}[k])
-$
+$$
 
 $T_t$는 추종 시정수(tracking time constant)이며 $K_{aw}=1/T_t$다. 선행 보상을 포함한 전체 비포화 전압 벡터와 실제 적용 가능한 포화 전압 벡터의 차이를 잔차(residual)로 사용한다. 두 축의 적분 상태에는 각각 해당 d/q 잔차를 반영한다. 구현에 따라 안티 와인드업 잔차를 PI 단독 영역으로 환산한다면 그 변환식을 명시하고 검증한다.
 
@@ -458,17 +460,17 @@ TMP302 OT는 별도의 active-low 신호(GPIO48)이며 5°C/10°C sensor hystere
 
 정확한 표본-작동 지연(sample-to-actuation delay)은 ADC 표본 취득 구간(aperture)의 중심부터 해당 표본에 대응하는 전압 명령이 인버터에 유효하게 적용되는 시점까지의 이벤트 지연으로 정의한다. 센서와 아날로그 필터는 ADC 표본 이전에 신호에 위상 지연을 만들므로, 이를 이벤트 지연과 구분한다.
 
-$
+$$
 T_{d,event}=T_{ADC,rem}+T_{transfer}+T_{compute}
 +T_{write}+T_{PWM,event}+T_{switch}
-$
+$$
 
 위 합은 실제 타이밍 도표(timing diagram)에서 직렬로 이어지는 구간만 포함한다. DMA 전송과 CPU 계산처럼 겹쳐 실행되는 구간은 중복 합산하지 않는다. 센서/AFE 필터를 순수 지연으로 근사하는 경우에만 교차 주파수에서 다음 등가 지연을 사용한다.
 
-$
+$$
 T_{d,eq}(\omega_c)=T_{d,event}
 +\tau_{g,sensor}(\omega_c)+\tau_{g,AFE}(\omega_c)
-$
+$$
 
 필터를 전달함수로 직접 모델링하면 해당 군지연을 $T_{d,event}$에 다시 더하지 않는다. PI 크기 최적법의 $T_d$에는 이 등가 지연을 쓰거나, 센서/AFE 전달함수를 명시적으로 포함한 전체 개루프 모델로 설계한다.
 
@@ -484,13 +486,13 @@ $
 
 순수 지연이 추가하는 위상:
 
-$
+$$
 \phi_d(\omega)=-\omega T_d\quad[\mathrm{rad}]
-$
+$$
 
-$
+$$
 \phi_d[{}^\circ]=-360^\circ fT_d
-$
+$$
 
 예를 들어 $f_c=1.0\,\mathrm{kHz}$, $T_d=75\,\mu s$이면 지연 위상은 $-27.0^\circ$다. $T_d$가 125 µs이면 같은 crossover에서 $-45^\circ$다. 플랜트와 필터의 다른 위상 지연을 더해야 실제 위상 여유가 된다.
 
@@ -502,9 +504,9 @@ $
 ### 7.3 PWM 영차 유지(ZOH)와 이산시간 주파수 응답
 
 PWM 명령은 다음 갱신까지 유지된다. 이상적인 한 주기 ZOH 응답은
-$
+$$
 H_{ZOH}(j\omega)=e^{-j\omega T_s/2}\frac{\sin(\omega T_s/2)}{\omega T_s/2}
-$
+$$
 이며 Nyquist 아래에서 sinc가 양수인 범위의 위상 지연은 $-\omega T_s/2$다. 이 위상을 등가 $T_d$에 이미 포함했다면 다시 더하지 않는다. Center-aligned/single-double update/shadow-load event에 따라 hold와 sample-to-actuation delay를 분리한다. 안정성은 discrete controller, sampled plant, integer/fractional computation delay, ZOH, sensor/AFE filter 및 PWM update event를 포함한 개루프 응답으로 검토한다.
 
 **지연 예산의 경계와 중복 계상 방지:**
@@ -564,81 +566,81 @@ $
 
 **가정:** 아래 수치는 계산법 설명만을 위한 임의 예제다. 실제 AEL-002 모터·전원·전류 제한·PWM 주기·제어 이득과 무관하다.
 
-$
+$$
 R_s=0.35\,\Omega,\quad L_d=0.80\,mH,\quad
 L_q=1.00\,mH,\quad \psi_f=0.035\,Wb
-$
+$$
 
-$
+$$
 T_s=50\,\mu s,\quad T_d=75\,\mu s,\quad
 V_{dc}=48\,V,\quad m=0.90
-$
+$$
 
 ### 예제 1 — d/q PI 이득
 
-$
+$$
 K_{p,d}=\frac{0.0008}{2(75\times10^{-6})}
 =\frac{0.0008}{0.00015}=5.333\,V/A
-$
+$$
 
-$
+$$
 K_{p,q}=\frac{0.0010}{0.00015}=6.667\,V/A
-$
+$$
 
-$
+$$
 K_{i,d}=K_{i,q}=\frac{0.35}{0.00015}
 =2333.3\,V/(A\cdot s)
-$
+$$
 
 플랜트 시정수:
 
-$
+$$
 \tau_d=\frac{L_d}{R_s}=\frac{0.0008}{0.35}=2.286\,ms
-$
+$$
 
-$
+$$
 \tau_q=\frac{L_q}{R_s}=\frac{0.0010}{0.35}=2.857\,ms
-$
+$$
 
 이상화한 교차 주파수:
 
-$
+$$
 \omega_c=\frac{1}{2T_d}=6666.7\,rad/s
-$
+$$
 
-$
+$$
 f_c=\frac{6666.7}{2\pi}=1061\,Hz
-$
+$$
 
 순수 지연만 고려한 이상화 위상 여유:
 
-$
+$$
 PM\approx90^\circ-0.5\frac{180^\circ}{\pi}=61.35^\circ
-$
+$$
 
 **해석:** 이 값은 $e^{-sT_d}$만 추가한 pole-cancelled ideal model 결과다. 실제 loop PM이라고 부르면 안 된다.
 
 ### 예제 2 — Tustin 계수
 
-$
+$$
 K_iT_s/2=2333.3(50\times10^{-6})/2=0.05833
-$
+$$
 
 d축:
 
-$
+$$
 b_{0,d}=K_{p,d}+K_iT_s/2=5.3917
-$
+$$
 
-$
+$$
 b_{1,d}=-K_{p,d}+K_iT_s/2=-5.2750
-$
+$$
 
 q축:
 
-$
+$$
 b_{0,q}=6.7250,\qquad b_{1,q}=-6.6083
-$
+$$
 
 따라서 $u[k]=u[k-1]+b_0e[k]+b_1e[k-1]$이며, 실제 구현에서는 saturation과 anti-windup state를 별도로 유지한다.
 
@@ -648,49 +650,49 @@ $
 
 가상의 운전점:
 
-$
+$$
 \omega_e=600\,rad/s,\quad i_d=-1\,A,\quad i_q=4\,A
-$
+$$
 
-$
+$$
 v_{d,FF}=-\omega_eL_qi_q
 =-600(0.001)(4)=-2.40\,V
-$
+$$
 
-$
+$$
 v_{q,FF}=\omega_eL_di_d+\omega_e\psi_f
 =600(0.0008)(-1)+600(0.035)
 =-0.48+21=20.52\,V
-$
+$$
 
 **검산:** $L\cdot A\cdot rad/s$는 H·A/s = V이며 $\omega_e\psi_f$도 V다. $v_q$의 PM back-EMF가 q축 전압 여유 대부분을 차지할 수 있음을 보여주는 예다.
 
 ### 예제 4 — SVPWM 전압 한계 원
 
-$
+$$
 V_{lim}=m\frac{V_{dc}}{\sqrt3}
 =0.9\frac{48}{1.73205}=24.942\,V
-$
+$$
 
 PI+feed-forward가 만든 가상 요청이
 
-$
+$$
 v_{d,u}=18\,V,\quad v_{q,u}=20\,V
-$
+$$
 
 라면
 
-$
+$$
 V_u=\sqrt{18^2+20^2}=\sqrt{724}=26.907\,V
-$
+$$
 
-$
+$$
 \gamma=24.942/26.907=0.9270
-$
+$$
 
-$
+$$
 v_{d,sat}=16.686\,V,\qquad v_{q,sat}=18.540\,V
-$
+$$
 
 벡터 크기는 $24.942\,V$로 제한되고 방향은 유지된다.
 
@@ -698,31 +700,31 @@ $
 
 가상 tracking time constant $T_t=2\,ms$, $T_s=50\,\mu s$라면
 
-$
+$$
 K_{aw}=1/T_t=500\,s^{-1}
-$
+$$
 
-$
+$$
 \alpha_{aw}=T_s/T_t=0.025
-$
+$$
 
-$
+$$
 \Delta x_d=0.025(16.686-18)=-0.0329\,V
-$
+$$
 
-$
+$$
 \Delta x_q=0.025(18.540-20)=-0.0365\,V
-$
+$$
 
 다음 적분기 갱신에 포화 잔차가 반영되어 비포화 지령 방향으로 계속 누적되는 와인드업을 줄인다. $T_t$는 튜닝 변수이며 이 예의 2 ms를 AEL-002에 복사하지 않는다.
 
 ### 예제 6 — 지연 위상
 
-$
+$$
 \phi_d=-360^\circ fT_d
 =-360^\circ(1000)(75\times10^{-6})
 =-27^\circ
-$
+$$
 
 $T_d=125\,\mu s$라면 $-45^\circ$다. 1 kHz 교차 주파수에서 지연이 50 µs 증가하면 위상 여유를 추가로 18° 소모한다.
 
@@ -730,22 +732,22 @@ $T_d=125\,\mu s$라면 $-45^\circ$다. 1 kHz 교차 주파수에서 지연이 50
 
 $\psi_f$ nominal $0.035\,Wb$, hypothetical error ±10%, $\omega_e=600\,rad/s$:
 
-$
+$$
 |\Delta v_{q,\psi}|=\omega_e|\Delta\psi_f|
 =600(0.0035)=2.10\,V
-$
+$$
 
 $L_q$ error ±10%, $i_q=4A$라면 d축 축간 결합 잔차의 크기:
 
-$
+$$
 |\Delta v_{d,Lq}|=600(0.0001)(4)=0.24\,V
-$
+$$
 
 $L_d$ error ±10%, $|i_d|=1A$라면 q-axis inductive residual:
 
-$
+$$
 |\Delta v_{q,Ld}|=600(0.00008)(1)=0.048\,V
-$
+$$
 
 이는 한 번에 하나의 오차를 바꾼 민감도 계산이며 total worst-case는 부호·상관관계를 포함해 corner별로 합산한다.
 
@@ -771,13 +773,13 @@ $L_q=0.75\,mH$, $R_s=0.42\,\Omega$, $T_d=60\,\mu s$인 가상 플랜트의 크�
 
 **풀이**
 
-$
+$$
 K_{p,q}=0.00075/(120\times10^{-6})=6.25\,V/A
-$
+$$
 
-$
+$$
 K_{i,q}=0.42/(120\times10^{-6})=3500\,V/(A\cdot s)
-$
+$$
 
 ### 문제 2 — 목표 대역폭에서 이득 계산
 
@@ -785,17 +787,17 @@ $L=1.2\,mH$, $R=0.3\,\Omega$, $f_{ci}=800\,Hz$를 가정한다. pole cancellatio
 
 **풀이**
 
-$
+$$
 \omega_{ci}=2\pi(800)=5026.55\,rad/s
-$
+$$
 
-$
+$$
 K_p=L\omega_{ci}=0.0012(5026.55)=6.032\,V/A
-$
+$$
 
-$
+$$
 K_i=R\omega_{ci}=0.3(5026.55)=1508.0\,V/(A\cdot s)
-$
+$$
 
 이 값은 delay 검토 전 후보이며, $T_d$가 커서 목표 crossover에서 phase margin이 부족하면 bandwidth를 낮춘다.
 
@@ -805,13 +807,13 @@ $K_p=4.0$, $K_i=1200$, $T_s=100\,\mu s$일 때 incremental Tustin 계수를 구�
 
 **풀이**
 
-$
+$$
 K_iT_s/2=1200(0.0001)/2=0.06
-$
+$$
 
-$
+$$
 b_0=4.06,\quad b_1=-3.94
-$
+$$
 
 따라서 $u[k]=u[k-1]+4.06e[k]-3.94e[k-1]$다.
 
@@ -821,9 +823,9 @@ $\omega_e=400\,rad/s$, $L_q=0.8\,mH$, $i_q=5A$에서 d축 feed-forward를 구하
 
 **풀이**
 
-$
+$$
 v_{d,FF}=-400(0.0008)(5)=-1.6\,V
-$
+$$
 
 d축 plant의 $+\omega_eL_qi_q$를 상쇄하므로 음수다.
 
@@ -833,9 +835,9 @@ $\omega_e=500\,rad/s$, $\psi_f=0.04\,Wb$일 때 q축 영구자석 선행 보상 
 
 **풀이**
 
-$
+$$
 v_{q,PM}=\omega_e\psi_f=500(0.04)=20\,V
-$
+$$
 
 단위는 rad/s·Wb = V다.
 
@@ -845,9 +847,9 @@ $V_{lim}=20V$, $v_{d,u}=12V$, $v_{q,u}=16V$일 때 vector scaling 결과를 구�
 
 **풀이**
 
-$
+$$
 V_u=\sqrt{144+256}=20V
-$
+$$
 
 이미 한계와 같으므로 $\gamma=1$, 출력은 $12V,16V$다.
 
@@ -857,13 +859,13 @@ $V_{lim}=24V$, q축 우선 $v_{q,u}=20V$, $v_{d,u}=15V$일 때 제한된 d축 �
 
 **풀이**
 
-$
+$$
 V_{d,avail}=\sqrt{24^2-20^2}=\sqrt{176}=13.266V
-$
+$$
 
-$
+$$
 v_{d,sat}=13.266V
-$
+$$
 
 q축은 20 V로 유지하고 d축만 제한한다.
 
@@ -873,9 +875,9 @@ $f=1.5kHz$, $T_d=80\,\mu s$일 때 delay phase를 계산하라.
 
 **풀이**
 
-$
+$$
 \phi=-360(1500)(80\times10^{-6})=-43.2^\circ
-$
+$$
 
 이는 전체 플랜트의 위상 여유가 아니라 순수 지연이 소모하는 위상이다.
 
@@ -885,9 +887,9 @@ $\omega_e=800rad/s$, 자속 쇄교량 불확도가 ±5 mWb일 때 q축 전압 �
 
 **풀이**
 
-$
+$$
 |\Delta v_q|=\omega_e|\Delta\psi|=800(0.005)=4V
-$
+$$
 
 속도가 높을수록 자속 추정 오차가 전압 여유에 크게 반영된다.
 
@@ -897,9 +899,9 @@ $
 
 **풀이**
 
-$
+$$
 R_{hot}=0.4(1.25)=0.5\Omega
-$
+$$
 
 기존 nominal $K_i/K_p=R_{nom}/L$는 hot plant의 pole $R_{hot}/L$와 일치하지 않는다. 따라서 pole-zero cancellation이 완전하지 않고, 저항성 voltage drop 및 loop response가 달라진다. 실제 튜닝은 hot/cold corner에서 재평가한다.
 
@@ -909,9 +911,9 @@ $V_{dc}=36V$, $m=0.92$에서 ideal SVPWM circle에 reserve를 적용한 한계�
 
 **풀이**
 
-$
+$$
 V_{lim}=0.92(36)/\sqrt3=19.122V
-$
+$$
 
 실제 구현에서는 DC 링크 측정 오차, 데드타임, 최소 펄스 폭 및 변조 정책을 추가로 반영한다.
 
