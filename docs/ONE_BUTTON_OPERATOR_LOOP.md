@@ -82,3 +82,16 @@
 MCU-only native schematic and U1-only PCB placement exist. KiCad 9 exact baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: ERC 0 errors/0 warnings; DRC 0 violations/0 unconnected pads/0 footprint errors; Push #838 and PR #839 both passed. The zero ERC result is only an ERC-neutral parse baseline because all MCU pins are temporarily passive and no circuits are wired. DRC is only for U1 placement; there are no board nets or copper routes. Report artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228.
 
 **Next active work:** electrical pin type and GPIO mux audit against SPRSP61C/C2000Ware/SysConfig/errata; complete VDDIO/VDD/VDDA/VSS/VSSA/VREF power and decoupling, VREGENZ, XRSn, boot and JTAG/cJTAG circuits; then add PWM/ADC/eQEP/MCAN circuits under explicit TBD connector contracts. Route only after net definitions, stack-up and return-current constraints are approved. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.
+
+
+## 2026-11-30 — next electrical design checkpoint
+
+1. Use the 100-row pin electrical audit; eQEP1 GPIO6/7/9 PZ97/84/90; MCAN GPIO60/61 PZ44/91 to avoid GPIO50/51 eQEP conflict.
+2. Capture VDDIO/VDDA/VDD/VSS/VSSA/VREF, decoupling and VREGENZ using TI SPRSP61C values.
+3. Capture XRSn with 2.2–10 kΩ pull-up and ≤100 nF filter; external reset open-drain only; never distribute raw XRSn to other ICs due SPRZ496E BOR erratum.
+4. Capture JTAG/cJTAG; retain debugger header contract TBD.
+5. Preserve zero-pin Flash boot until USER OTP and recovery/security policy are defined.
+6. Add PWM/ADC/eQEP/MCAN circuits only after interface voltage, direction, protection, termination and isolation contracts are approved.
+7. Current native schematic/PCB remain MCU-only/U1-only without nets or copper; do not claim circuit capture/routing. Run exact-HEAD ERC/DRC after each native capture step.
+
+Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
