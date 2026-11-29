@@ -34,9 +34,11 @@
 
 ## Active project queue
 
-1. **Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사.** d/q plant·PI·지연/ZOH·포화·전류 관측·ADC validity·fault-trip 경계를 독립 검토한다. 진행 규칙과 완료 기준은 `docs/ONE_BUTTON_OPERATOR_LOOP.md`를 따른다.
-2. **AEL-002 요구사항 수집은 보류 상태로 유지.** 모터·전원 회생 흡수·부하/관성·냉각·전류 한계 등 필수 입력이 확보되기 전 정격/이득을 확정하지 않는다.
-3. **AEL-001은 후순위 보류.** AEL-002 제어·플랫폼 인터페이스가 안정된 뒤 STM32G0B1CET6 LQFP48 핀맵/예비 전원 트리 검토를 재개한다.
+1. **AEL-002 — 산업용 입력 아키텍처 정정/요구사항 추적.** 3상 380 VAC 및 단상 220 VAC 입력, 단일 SKU 대 입력별 power module/SKU, 정류/PFC/DC-link/precharge/회생/방전/절연/PE/EMC/열/보호를 비교한다. BOOSTXL 24–48 VDC는 저전압 제어 검증용으로 분리한다.
+2. **Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사.** d/q plant·PI·지연/ZOH·포화·전류 관측·ADC validity·fault-trip 경계를 독립 검토한다.
+3. **AEL-001은 후순위 보류.** AEL-002 제어·전력 모듈 인터페이스가 안정된 뒤 STM32G0B1CET6 LQFP48 핀맵/예비 전원 트리 검토를 재개한다.
+
+제품 정격·부품·고전압 전력단 topology는 입력/모터/부하/냉각 요구와 독립 검토가 완료되기 전 확정하지 않는다. **NO STACK / NO POWER**.
 
 ## Evidence and limitations
 
