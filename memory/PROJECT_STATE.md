@@ -774,3 +774,13 @@
 - MCU 후보는 TMS320F280039C PZ 100-pin LQFP로 좁혀 데이터시트 전원·기능을 조사했다. 전체 package pin audit, pinmux, land pattern, BOM은 미완료.
 - 네이티브 KiCad schematic/PCB는 아직 생성하지 않았다. ERC/DRC는 미실행이며 통과 주장 금지.
 - AC front-end, inverter switch rating, bus voltage, power/current, PFC, regen, thermal, isolation/EMC/safety ratings는 요구사항과 독립 검토 전 TBD. **NO STACK / NO POWER**.
+
+
+## 2026-11-29 — F280039C PZ pin-map and CI checkpoint
+
+- TI SPRSP61C Rev. C Figure 5-1 / Table 5-1 기반 PZ 100-pin package map CSV를 추가하고 100개 pin number 연속성 및 key assignment를 회귀 테스트로 검증했다.
+- 예비 control pin assignment: ePWM1A/B GPIO0/1 (PZ pins 79/78), ePWM2A/B GPIO2/3 (77/76), ePWM3A/B GPIO4/5 (75/89); current ADC A0/B0/C0 (23/41/20), bus A1 (22), temperature A2 (17); eQEP1 A/B/index GPIO20/21/23 (48/49/81); MCAN TX/RX GPIO50/51 (9/10); JTAG TCK/TMS/TDI/TDO pins 60/62/63/61.
+- 이 pin map은 datasheet pin/mux candidate assignment이며 SDK SysConfig/HAL, silicon errata, ADC timing, exact land pattern 및 physical PCB design review 전에는 승인된 schematic/netlist가 아니다.
+- 정확한 HEAD `69cc43f4188df078f2632d54c4a072a892f4bc9b`의 Push/PR workflow #796 (run ID 46245269176) success. Scaffold contract tests 46개 통과, C scaffold, parameter schema/provenance, parameter-store/payload-codec host tests 통과.
+- KiCad job은 native .kicad_sch/.kicad_pcb가 없어 CLI 설치/ERC/DRC가 skipped. 이는 성공한 ERC/DRC가 아니다.
+- PR #3 Open/Draft/Unmerged. **NO STACK / NO POWER**.
