@@ -1,7 +1,7 @@
 # 저장소 전체 한국어화 감사표
 
 **기준 정책:** [언어 및 문서화 정책](LANGUAGE_POLICY.md)  
-**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `c1867563aae882d765ba6228db0ae1a478b83c33`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
+**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `c1867563aae882d765ba6228db0ae1a478b83c33`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 10·11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
 
 **상태 정의**
 - **완료:** 한국어 우선 설명을 검토하고 링크·기술 계약을 확인했다.
@@ -24,7 +24,7 @@
 | 07 | DC 링크·인버터 | 부분 | 전력전자 용어와 회로 동작 설명 교정 |
 | 08 | Clarke/Park·PMSM FOC | 부분 | 좌표계·변환·부호 규약을 보존하며 교정 |
 | 09 | 위치 센서·피드백 | 부분 | 센서·카운트·각도 용어와 표 한국어화 |
-| 10 | MCU 실시간 타이밍 | 부분, 영문 밀도 높음 | 타이머·동기화·인터럽트·실시간 분석 절 우선 |
+| 10 | MCU 시간 기반 주변장치·실시간 FOC 실행 | **부분(1차 기술 교정)** | PLL/clock tree·timer tick/overflow·capture/compare·QEP/eCAP·동기화/qualification·C28x/ePIE interrupt priority/nesting·latency/jitter·atomic snapshot·DMA ownership·PWM SOC/ADC aperture·timestamp angle prediction·WCET/response time·watchdog·F28003x Rev. E silicon advisory를 한국어 우선으로 교정했다. exact MCU/SDK/silicon revision/pin route/clock/ISR WCET 검증과 독립 리뷰는 미완료 |
 | 11 | 임베디드 C·견고한 펌웨어 | **부분(1차 기술 교정)** | 정수 범위·signedness·UB·고정소수점·C 표준/ABI·메모리 모델·volatile/atomic·ISR/DMA 소유권·계층 구조·고장 래치·파라미터 검증·호스트 시험 절차를 한국어 우선으로 교정했다. 수식·단위·코드/API 심볼·SPSC 계약·PAR/FW 시험 ID·출처 링크를 보존했다. 잔여 표/도식 라벨과 용어 일관성, 독립 기술 검토 및 타깃별 ABI/atomic 확인은 미완료.
 | 12 | 통신·진단 | **부분(1차 기술 교정)** | UART/RS-485·CAN/CAN FD 물리·링크 계층, 종단·bias, arbitration·bit timing·error confinement, wire schema/CRC, sequence·timestamp·timeout, command 권한·상태기계와 COM-01~COM-26 검증 절차를 한국어 우선으로 교정했다. CAN 부하 계산(62.4%), CAN 종단, ISO 11898-1:2024/11898-2:2026 판본, CRC 범위·escape 순서를 명확히 했다. 잔여 용어·표/도식 2차 검토, 독립 검토 및 실제 타깃 적용성 확인은 미완료 |
 | 13 | 시스템 통합·검증 | 부분(1차 기술 교정) | 요구사항·추적성·V&V·타이밍·인터페이스·고장 경로·시험 기록 설명과 표/도식의 한국어를 보강했다. 잔여 영문 설명·시험 행렬·그림 라벨의 2차 검토 필요 |
@@ -71,7 +71,7 @@
 1. 저장소 첫 화면 포털과 모든 핵심 문서 링크 유지
 2. Chapter 19 전체 한국어 개정 및 저장소/코덱 테스트 계약 보존
 3. AEL-002·AEL-001 README와 보조 설계 문서
-4. Chapter 10~18 중 영문 밀도가 높은 절부터 전문 검토(11장·13장·14장·16장 1차 기술 교정, 전체 완료 아님)
+4. Chapter 10~18 중 영문 밀도가 높은 절부터 전문 검토(10장·11장·12장·13장·14장·15장·16장 1차 기술 교정, 전체 완료 아님)
 5. Chapter 00~09의 용어·표·그림·연습문제 검토
 6. 아키텍처·공학 규칙·반복 개선·연구·기억·평가 문서
 7. 결정·실험 기록과 코드 주석·자동화 안내
