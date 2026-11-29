@@ -124,6 +124,30 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertNotIn("voltage command never exceeds", chapter)
 
 
+    def test_chapter16_delay_and_cross_domain_contract(self):
+        chapter = (
+            ROOT / "docs/academy/16-pmsm-foc-current-loop-design-and-tuning.md"
+        ).read_text(encoding="utf-8")
+        for invariant in (
+            "지연 예산의 경계와 중복 계상 방지",
+            "aperture 중심",
+            "군지연",
+            "대역폭 역수나 10–90% 정착 시간",
+            "ZOH를 동시에 중복 적용하지 않는다",
+            "전류 루프를 속도 루프보다 약 5~10배 빠르게",
+            "FOC-IL-001", "FOC-IL-012", "FI16-01", "FI16-25",
+            "3개의 INA240 인라인", "GPIO23", "U16", "U12", "U4", "R79",
+            "NO STACK / NO POWER", "TBD / NOT MEASURED",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, chapter)
+        self.assertIn("H_{ZOH}(j\\omega)", chapter)
+        self.assertIn("Chapter 10", chapter)
+        self.assertIn("Chapter 15", chapter)
+
+
+
+
     def test_chapter11_korean_first_embedded_c_contract(self):
         chapter = (
             ROOT / "docs/academy/11-embedded-c-architecture-and-robust-firmware.md"

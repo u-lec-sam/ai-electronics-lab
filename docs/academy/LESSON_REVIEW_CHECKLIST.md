@@ -262,7 +262,8 @@
 ## S. PMSM FOC 전류 루프·샘플 관측·PWM 비이상성 (Chapter 16 해당 시)
 - [ ] PMSM d/q 전압식, Chapter 08 Park 부호/정규화, \(\omega_e=p\omega_m\), pole-pair 정의를 대입 검산했다.
 - [ ] PI가 parallel form인지 normalized form인지 확인하고, Forward Euler/Backward Euler/Tustin의 상태·인덱스·초기화·포화 갱신식을 서로 섞지 않았다.
-- [ ] Magnitude-optimum 초기 이득의 pure-delay/exact-cancellation 가정, ZOH의 \(e^{-j\omega T_s/2}\mathrm{sinc}(\omega T_s/2)\), PWM shadow-load 및 sample-to-actuation 지연을 중복 합산하지 않았다.
+- [ ] AFE/센서 필터의 주파수 의존 위상을 전달함수 또는 교차 주파수 군지연으로 모델링하고, 대역폭 역수·정착 시간·겹치는 DMA/CPU 구간을 순수 지연에 중복 합산하지 않았다.
+- [ ] 크기 최적법(magnitude optimum) 초기 이득의 순수 지연/극점 상쇄 가정, ZOH의 \(e^{-j\omega T_s/2}\mathrm{sinc}(\omega T_s/2)\), PWM shadow-load 및 sample-to-actuation 지연을 중복 합산하지 않았다.
 - [ ] discrete open-loop 주파수 응답으로 PM/GM·민감도·폐루프 응답을 검토하고, 5–10× cascade bandwidth 분리는 초기 휴리스틱으로만 취급했다.
 - [ ] vector saturation, axis priority, Vdc reserve, modulation/minimum-pulse clipping 및 실제 적용 전압 추정값을 anti-windup residual에 반영했다.
 - [ ] deadtime/device propagation/device drop/minimum-pulse voltage error의 크기·부호·current polarity·zero-current hysteresis를 검토하고 기존 PWM library compensation과 중복되지 않게 했다.

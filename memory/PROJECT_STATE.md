@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Last fully validated work SHA:** `c5fa23a19a87472d7239937506455563f6818533`  
+**Last fully validated work SHA at audit start:** `f1938977813b30a48afa8c0981710a7613337d5a` (Push CI #718 / PR CI #719 success)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -722,3 +722,14 @@
 - Chapter 16 remains **partial** pending independent review and residual Korean-first table/figure/prose audit. AEL-002 motor/MCU/SDK/current/voltage/timing/deadtime/PI/bandwidth/protection settings remain TBD / NOT MEASURED.
 - An earlier intermediate commit 073dc89c56fe5437378696a2e0e2d578dacebfde failed the new contract test because the Chapter 16 narrative omitted the documented GPIO23 cross-reference. The mapping was added; final checkpoint c5fa23a passes both workflows. No existing test was removed or weakened.
 - No target build, simulation, Bode/ADC timing capture, physical current measurement, OCP/OT injection, board inspection, stack, power-up, motor test or HIL was performed. **NO STACK / NO POWER**.
+
+
+## Chapter 16 지연 모델 정밀 검토 — 2026-11-29
+
+- 감사 시작 시점의 branch HEAD는 f1938977813b30a48afa8c0981710a7613337d5a였고 PR #3은 Open/Draft/Unmerged였다. 해당 SHA의 Push CI #718 및 PR CI #719는 모두 성공했다.
+- Chapter 16의 sample-to-actuation 지연 경계를 ADC aperture 중심→유효 PWM 전압 적용으로 구체화했다. 중첩 DMA/CPU 실행 구간은 중복 합산하지 않는다.
+- 센서/AFE 필터의 주파수 의존 위상은 전달함수로 모델링하고, 순수 지연 근사는 교차 주파수 군지연으로 제한한다. 필터 대역폭 역수나 settling time을 그대로 순수 지연으로 더하지 않는다.
+- PWM shadow-load 이벤트 대기와 ZOH hold 응답을 분리하고, 정확한 이산시간 모델에서 ZOH를 포함하면 Ts/2 등가 지연을 다시 더하지 않도록 명시했다.
+- 5~10배 cascade 분리는 전류 루프가 속도 루프보다 빠르다는 방향을 명확히 한 초기 휴리스틱이다. AEL-002의 실제 대역폭·PM/GM은 TBD / NOT MEASURED.
+- Chapter 16 및 교차 문서의 정적 검토와 계약 회귀 테스트만 수행한다. 타깃 빌드·SIL/HIL·Bode 측정·ADC/PWM 캡처·물리 시험은 수행하지 않았다. **NO STACK / NO POWER**.
+- 이번 개정의 최종 SHA 및 정확한 Push/PR CI 결과는 PR #3의 최신 검증 기록을 기준으로 한다.

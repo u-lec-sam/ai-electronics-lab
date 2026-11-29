@@ -24,7 +24,7 @@
 
 ## 활성 다음 작업
 
-### Chapter 16 — PMSM FOC 전류 루프 교차 검증 및 한국어 기술 보강
+### Chapter 16 — 지연 모델 잔여 감사 및 독립 기술 검토 준비
 
 **범위:** Chapter 16의 d/q plant·decoupling 부호·parallel PI·Forward/Backward Euler/Tustin·SVPWM vector limit·anti-windup을 Chapter 08/10/15 및 BOOSTXL/SENS007 문서와 대조한다. ZOH와 PWM update delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse voltage compensation, phase peak/RMS·slew·thermal current-reference limits, 3-inline/2-shunt/single-DC-link current observability, ADC aperture/sample validity/DMA ownership, SENS007 comparator/OCP/enable/Trip Zone/re-arm 경로를 검토한다.
 
@@ -138,3 +138,12 @@
 **보류 이유:** 현재 AEL-002의 파라미터 저장·서보 제어 의존성이 더 높은 우선순위입니다. AEL-002 제어/플랫폼 인터페이스가 충분히 정리된 뒤 재개하되, 구체적인 의존성 변화가 있으면 우선순위를 다시 평가합니다.
 
 **완료 기준:** 정확한 주문 가능 MCU/패키지, 데이터시트·레퍼런스 매뉴얼·정오표 핀 교차 확인, 리셋/부트/디버그 및 전원 트리 검토, 출처 기록 갱신, 호스트/CI 검사. 물리적 전원 인가나 하드웨어 조립은 하지 않습니다.
+
+
+**추가 진행 기록(2026-11-29, Chapter 16 지연 모델 정밀 검토):**
+- 기준 HEAD f1938977813b30a48afa8c0981710a7613337d5a와 PR #3 Open/Draft/Unmerged, Push CI #718 및 PR CI #719 성공을 확인했다.
+- Chapter 16의 sample-to-actuation 지연 정의를 ADC aperture 중심부터 유효 전압 적용까지로 구체화했다. 겹치는 DMA/CPU 구간의 중복 합산을 금지하고, AFE/센서 필터의 주파수 의존 위상은 전달함수 또는 교차 주파수 군지연으로 취급하도록 보강했다.
+- PWM shadow-load 대기와 ZOH hold 응답을 별도 요소로 명확히 구분했다. ZOH를 이산시간 모델에 직접 포함하면 Ts/2 등가 지연을 중복 적용하지 않는다. 전류 루프가 속도 루프보다 빠른 5~10배 분리는 초기 휴리스틱으로만 표시했다.
+- 기존 Chapter 16 계약 검사와 FOC-IL-001~012/FI16-01~25를 유지하고, 지연·교차 도메인 계약 회귀 검사를 추가했다. 기존 테스트 삭제·약화 없음.
+- Chapter 16은 **부분**으로 유지한다. 독립 검토, 표/그림의 잔여 한국어 문장 감사, 정확한 MCU/SDK/ADC/PWM/AFE 설정 근거 확인이 남아 있다.
+- 정적 문서·계약 검토만 수행했다. 타깃 빌드, Bode 측정, ADC/PWM 타이밍 캡처, current reconstruction 측정, OCP/OT injection, board inspection, stacking, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.

@@ -492,9 +492,15 @@ H_{ZOH}(j\omega)=e^{-j\omega T_s/2}\frac{\sin(\omega T_s/2)}{\omega T_s/2}
 \]
 이며 Nyquist 아래에서 sinc가 양수인 범위의 위상 지연은 \(-\omega T_s/2\)다. 이 위상을 등가 \(T_d\)에 이미 포함했다면 다시 더하지 않는다. Center-aligned/single-double update/shadow-load event에 따라 hold와 sample-to-actuation delay를 분리한다. 안정성은 discrete controller, sampled plant, integer/fractional computation delay, ZOH, sensor/AFE filter 및 PWM update event를 포함한 개루프 응답으로 검토한다.
 
+**지연 예산의 경계와 중복 계상 방지:**
+- PI 초기 이득식의 \(T_d\)는 전류 표본의 aperture 중심에서 해당 표본에 대응하는 전압 명령이 인버터에 유효하게 적용되는 시점까지의 등가 지연이다. 각 지연 항목은 실제 이벤트 타임라인에서 직렬로 이어지는 구간만 합산한다. DMA 전송과 CPU 계산처럼 겹쳐 실행되는 구간은 단순 합산하지 않는다.
+- 센서와 아날로그 프런트엔드(analog front end, AFE)의 필터는 일반적으로 순수 지연이 아니라 주파수 의존 전달함수다. 가능하면 \(H_{sensor}(s)H_{AFE}(s)\)를 개루프 모델에 직접 포함한다. 순수 지연으로 근사할 때는 교차 주파수에서 군지연 \(\tau_g(\omega_c)=-\frac{d}{d\omega}\arg H(j\omega)|_{\omega_c}\)을 사용하고, 대역폭 역수나 10–90% 정착 시간을 그대로 \(T_d\)에 더하지 않는다.
+- PWM shadow-load까지의 이벤트 대기 시간과 한 주기 동안 명령을 유지하는 ZOH 응답은 서로 다른 모델 요소다. 정확한 이산시간 모델에서는 ZOH를 명시하고 그 위상 효과를 다시 순수 지연에 넣지 않는다. 연속시간 근사에서 ZOH를 \(T_s/2\)의 등가 지연으로 치환했다면 \(H_{ZOH}\)를 동시에 중복 적용하지 않는다.
+- \(T_{PWM}\)은 특정 갱신 이벤트까지의 실제 대기 구간을 뜻하며, PWM 주기 전체를 자동으로 더한다는 의미가 아니다. Center-aligned PWM, single/double update 및 shadow-load 시점에 따라 실제 대기 시간이 달라지므로 Chapter 10의 이벤트 정의와 일치시킨다.
+
 ### 7.4 전류 루프 대역폭과 외부 루프 분리
 
-전류 루프 \(f_{ci}\)는 PWM/ADC sample rate, ZOH, sensor/AFE bandwidth, delay, voltage reserve, ripple 및 noise로 제한된다. PWM 주파수의 단일 고정 비율은 안정성을 보장하지 않는다. 외부 속도 루프를 충분히 느리게 두고, 17장의 5~10배 cascade bandwidth 분리는 초기 휴리스틱일 뿐 규격이나 안정성 증명이 아니다. PM/GM, sensitivity, closed-loop peaking, overshoot 및 tracking error를 요구사항으로 정하고 \(R_s,L_d,L_q,\psi_f,\omega_e,V_{dc},T_d\), ADC phase와 센서 대역폭의 최악 조건에서 discrete loop를 검증한다. AEL-002 목표 대역폭·PM/GM은 TBD다.
+전류 루프 대역폭 \(f_{ci}\)는 PWM/ADC 표본화율, ZOH, 센서·AFE 대역폭, 총 지연, 전압 여유, 전류 리플 및 측정 잡음으로 제한된다. PWM 주파수의 단일 고정 비율만으로 안정성을 보장할 수 없다. 일반적인 캐스케이드 제어의 초기 출발점으로 전류 루프를 속도 루프보다 약 5~10배 빠르게 둘 수 있지만, 이는 17장의 예비 휴리스틱일 뿐 규격이나 안정성 증명이 아니다. 실제 분리 비율은 이산시간 개루프 응답과 위상 여유(phase margin, PM), 이득 여유(gain margin, GM), 민감도(sensitivity), 폐루프 피킹(closed-loop peaking), 오버슈트 및 추종 오차로 결정한다. \(R_s,L_d,L_q,\psi_f,\omega_e,V_{dc},T_d\), ADC 표본 위상과 센서 대역폭의 최악 조건에서 검증하며, AEL-002 목표 대역폭·PM·GM은 TBD다.
 
 ## 8. 파라미터 불확도와 강인 튜닝
 
