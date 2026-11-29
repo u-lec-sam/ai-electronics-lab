@@ -240,3 +240,20 @@
 - [ ] F28003x candidate datasheet/TRM/DriverLib/ePWM guide의 part/revision/SDK scope를 구분하고 다른 MCU family의 peripheral semantics를 복사하지 않았다.
 - [ ] TIM-01~TIM-09 및 RT-01~RT-12 식별자를 유지하고 host/SIL/계측 evidence와 아직 수행하지 않은 물리 시험을 구분했다.
 - [ ] AEL-002의 exact MCU·silicon revision·clock·pin mux·QEP/eCAP/ePWM/ADC route·DMA·interrupt priority·PWM/ADC frequency·WCET·watchdog 값은 근거 전까지 TBD / NOT MEASURED로 유지하고 NO STACK / NO POWER를 지켰다.
+
+
+## R. BOOSTXL-3PHGANINV / SENS007 인터페이스·전원 점퍼 문서 감사
+- [ ] SPRUJ26A Rev. A §3.2.12/Table 3-1/Figure 3-14와 MotorControl SDK 5.02 release notes의 F280039C + BOOSTXL pairing 근거를 확인했다.
+- [ ] SDK 6.00.00.00 최신 feature list에서 Universal Motor Control SysConfig Lab의 named device list와 F280039C의 부재를 기록하되, 이 사실을 제거·비호환 증거로 과장하지 않았다.
+- [ ] TI BOOSTXL user guide SLUUBP1A, SENS007 Rev. A schematic SLURAY0A, assembly SLURAY2/PCB SLURAY3, LaunchPad SPRR444A Rev. A를 board revision과 sheet/page별로 대조했다.
+- [ ] EVM J1/J3 analog/power/ground와 J2/J4 six-PWM pin crosswalk를 LaunchPad Site-1 J1/J3/J4/J2와 일치시켰고, connector designator 충돌을 board-qualified name으로 표기했다.
+- [ ] SENS007 J2/J4-11 nEn_uC → LaunchPad Site-1 J4/J2-11 = GPIO23, GPIO22=pin12, J2/J4-19 DIR=GPIO5_BP, pin33 OT=GPIO48을 구분했다.
+- [ ] nEnable은 내부 U12 output→U4 OE이며 connector pin이 아님을 명시했다. U4 package pin 22와 header pin 22를 혼동하지 않았다.
+- [ ] U16 SN74LVC1G332는 3-input positive OR, U12 SN74LVC1G32는 2-input positive OR, U4 SN74AVC8T245는 DIR/OE-controlled bus transceiver임을 정확한 datasheet로 확인했다.
+- [ ] R79 0-Ω OCP path는 제거·우회하지 않고, comparator/OR/U12/U4 경로를 combinational inhibit로 구분했다. OCP latch·MCU status·fault recovery가 검증되었다고 주장하지 않았다.
+- [ ] TMP302BQDRLRQ1에 정확한 TMP302-Q1 SLOS889C datasheet를 사용하고 OUT active-low/open-drain, 5°C/10°C hysteresis와 actual resistor population/TMP threshold 미확인을 분리했다.
+- [ ] EVM J5 schematic feed, guide J6 label, LaunchPad JP1/JP2A/JP2B/JP4–JP7/J101의 기능을 구분하고 actual shunt population을 추정하지 않았다.
+- [ ] EVM 3.5-A SDK table, product-page 7-A RMS rating, guide 12-A OCP/1-A hysteresis를 조건이 다른 vendor claims로 구분했다. OCP threshold를 continuous rating으로 사용하지 않았다.
+- [ ] USB/XDS110/MCU GND, PGND, signal GND, instrument earth, regenerative sink, supply limits와 pin-1 orientation의 physical inspection hold를 유지했다.
+- [ ] Actual board revision, pin-1, jumper population, continuity, GPIO23 firmware ownership, OCP/OT dynamic behavior, current/thermal ratings는 NOT INSPECTED / NOT MEASURED로 유지했다.
+- [ ] No physical stacking, power, motor, HIL, continuity or protection test was performed. NO STACK / NO POWER remains active.
