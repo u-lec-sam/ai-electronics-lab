@@ -179,7 +179,8 @@ class RepositoryContractTests(unittest.TestCase):
             "TEC", "REC", "0x1021", "0x29B1", "uint16_t",
             "312000", "62.4", "30,000 µs", "DISARMED",
             "ISO 11898-1:2024", "ISO 11898-2:2026",
-            "SLLA272D", "SLLA486C",
+            "SLLA272D", "SLLA486C", "tQ = BRP_divisor / f_CANCLK",
+            "4-wire full-duplex", "한 지점에서만 구성",
             "TBD", "TBD / NOT MEASURED",
         ):
             with self.subTest(invariant=invariant):
