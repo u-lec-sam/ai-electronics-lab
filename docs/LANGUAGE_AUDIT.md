@@ -1,7 +1,7 @@
 # 저장소 전체 한국어화 감사표
 
 **기준 정책:** [언어 및 문서화 정책](LANGUAGE_POLICY.md)  
-**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `071a2eba1cbcb334273edaf1ad6d43ecea4751bc`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 11·12·13·14·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 12의 기술 변경·출처·시험 계약은 아래 표와 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
+**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `c1867563aae882d765ba6228db0ae1a478b83c33`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
 
 **상태 정의**
 - **완료:** 한국어 우선 설명을 검토하고 링크·기술 계약을 확인했다.
@@ -29,7 +29,7 @@
 | 12 | 통신·진단 | **부분(1차 기술 교정)** | UART/RS-485·CAN/CAN FD 물리·링크 계층, 종단·bias, arbitration·bit timing·error confinement, wire schema/CRC, sequence·timestamp·timeout, command 권한·상태기계와 COM-01~COM-26 검증 절차를 한국어 우선으로 교정했다. CAN 부하 계산(62.4%), CAN 종단, ISO 11898-1:2024/11898-2:2026 판본, CRC 범위·escape 순서를 명확히 했다. 잔여 용어·표/도식 2차 검토, 독립 검토 및 실제 타깃 적용성 확인은 미완료 |
 | 13 | 시스템 통합·검증 | 부분(1차 기술 교정) | 요구사항·추적성·V&V·타이밍·인터페이스·고장 경로·시험 기록 설명과 표/도식의 한국어를 보강했다. 잔여 영문 설명·시험 행렬·그림 라벨의 2차 검토 필요 |
 | 14 | 전력 반도체·게이트 드라이버 | **부분(1차 기술 교정)** | Si MOSFET/e-mode GaN/IGBT 비교, gate charge·Miller, 루프 기생성분, 데드타임, 부트스트랩, UVLO/OCP/DESAT/soft turn-off, 손실·열 계산, 요구사항 서식과 GD-01~15 검증 행렬의 설명·표를 한국어 우선으로 교정했다. 전압 의존 Cgd, 턴온/턴오프 전류 경로, 데드타임 지연 중복, 도통 구간 평균/RMS와 손실 포함 범위를 기술적으로 명확히 했다. TI/Infineon 등 공식 출처의 적용 범위를 보강했다. 잔여 혼합 용어·독립 기술 검토 및 정확한 타깃 부품 검증은 미완료 |
-| 15 | 전류 센싱·아날로그 | 부분 | 회로 토폴로지·오차·대역폭 설명 한국어화 |
+| 15 | 전류 측정·아날로그 프런트엔드 | **부분(1차 기술 교정)** | 저측/상 직렬/DC 링크/절연형 측정 토폴로지와 관측 창, 션트 부담 전압·손실·TCR·Kelvin 배선, amplifier CMRR/CMTI·이득·오프셋·대역폭·회복, anti-alias RC·ADC S+H 정착/킥백, PWM aperture·유효 표본 창, 보정·불확도·비교기 고속 OCP와 CS-01~CS-16 행렬을 한국어 우선으로 교정했다. INA240 SBOS662C 데이터시트 수치와 BOOSTXL EVM의 약 2 µs 과도 설명/9.6 µs 데이터시트 settling metric을 서로 다른 조건으로 구분했다. 독립 검토, 정확한 AEL-002 부품·ADC·PWM 타이밍 적용성 검증과 잔여 용어·도식 검토는 미완료 |
 | 16 | FOC 전류 루프 | 부분(1차 기술 교정) | 좌표계·부호·PMSM 모델, PI 연속/이산화, 전압 벡터 포화, 안티 와인드업, 지연·강인성 스윕, 가상 예제, Host/SIL 시험·고장 주입 행렬의 본문과 표 설명을 한국어 우선으로 교정했다. 공식 자료 제목·식별자와 코드 심볼은 보존했다. 잔여 혼합 용어 및 도식/시험 문구의 후속 검토 필요 |
 | 17 | 속도·위치 루프 | 부분 | 제어 구조·한계·궤적 설명 정리 |
 | 18 | 파라미터 식별·커미셔닝 | 부분 | 식별법·증거 등급·시험 절차 한국어화 |
