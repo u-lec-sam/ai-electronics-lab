@@ -362,3 +362,10 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 - AFE/센서 필터의 주파수 의존 위상은 가능하면 전달함수로 모델링하고, 순수 지연 근사가 필요할 때는 교차 주파수의 군지연을 사용하도록 정리했다. 필터 대역폭 역수나 정착 시간을 순수 지연으로 오인하지 않는다.
 - PWM shadow-load 이벤트 대기와 ZOH hold 응답을 별도 요소로 구분했다. 이산시간 모델에서 ZOH를 직접 포함하는 경우 Ts/2 등가 지연을 다시 더하지 않는다.
 - 기존 근거 범위 유지: imperix TN105/PN142/TN111/TN106, MathWorks *PMSM Current Controller* R2026b, TI Chapter 10/15 및 BOOSTXL/SENS007 문서. 이 검토는 문서·수식·정적 계약 검토이며 target Bode/timing capture나 물리 시험이 아니다.
+
+
+## 2026-11-29 — Chapter 16 sample-to-actuation 지연 경계 정밀화
+
+- 이벤트 지연은 ADC aperture 중심 이후의 변환 완료·전송·계산·PWM shadow-load 대기·전력단 적용 경로로 정의하고, 센서/AFE 필터의 주파수 의존 위상은 별도 전달함수 또는 교차 주파수 군지연으로 처리한다.
+- 센서/AFE 전달함수를 개루프 모델에 직접 포함하면 그 군지연을 등가 순수 지연에 다시 더하지 않는다. DMA/CPU 중첩 구간, ADC acquisition/aperture, PWM ZOH와 shadow-load 대기를 중복 계산하지 않는다.
+- imperix TN105/PN142, MathWorks *PMSM Current Controller* R2026b, Chapter 10/15 및 BOOSTXL/SENS007의 기존 공식 근거와 적용 범위는 유지한다. 정확한 AEL-002 타이밍은 TBD / NOT MEASURED다.
