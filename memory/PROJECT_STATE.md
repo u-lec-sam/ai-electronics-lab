@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest fully validated content SHA:** `a24661773673c24aa10d3f0eb10ded02dce0497b` (Push CI #726 / PR CI #727 success)  
+**Latest fully validated content SHA:** `402719e66875e34926b353282025d83c42aadb15` (Push CI #728 / PR CI #729 success)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -34,8 +34,9 @@
 
 ## Active project queue
 
-1. **AEL-002 — resolve motor/supply/load requirements and compare control MCU evaluation paths.** See `docs/ONE_BUTTON_OPERATOR_LOOP.md`.
-2. AEL-001 — verify STM32G0B1CET6 LQFP48 pin map and establish a provisional power tree after AEL-002's first requirements pass.
+1. **Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사.** d/q plant·PI·지연/ZOH·포화·전류 관측·ADC validity·fault-trip 경계를 독립 검토한다. 진행 규칙과 완료 기준은 `docs/ONE_BUTTON_OPERATOR_LOOP.md`를 따른다.
+2. **AEL-002 요구사항 수집은 보류 상태로 유지.** 모터·전원 회생 흡수·부하/관성·냉각·전류 한계 등 필수 입력이 확보되기 전 정격/이득을 확정하지 않는다.
+3. **AEL-001은 후순위 보류.** AEL-002 제어·플랫폼 인터페이스가 안정된 뒤 STM32G0B1CET6 LQFP48 핀맵/예비 전원 트리 검토를 재개한다.
 
 ## Evidence and limitations
 
