@@ -1,7 +1,7 @@
 # 저장소 전체 한국어화 감사표
 
 **기준 정책:** [언어 및 문서화 정책](LANGUAGE_POLICY.md)  
-**감사 기준:** 2026-11-29 작업 시작 시 PR 작업 브랜치 HEAD `5a69cf3b023d28cc6fc41b26e22c046b1b52beab`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 10·11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
+**감사 기준:** 2026-11-29 작업 시작 시 PR 작업 브랜치 최종 검증 SHA `c5fa23a19a87472d7239937506455563f6818533`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 10·11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
 
 **상태 정의**
 - **완료:** 한국어 우선 설명을 검토하고 링크·기술 계약을 확인했다.
@@ -88,3 +88,6 @@
 
 
 **2026-11-29 Chapter 16 교차 검토 추가:** Chapter 16의 1차 한국어 교정 이후 Chapter 10/15, BOOSTXL/SENS007와 재대조했다. ZOH 위상, 전류 지령 peak/RMS/열 제한, deadtime 전압 오차 부호, 토폴로지별 current observability, ADC/DMA sample validity, 조합형 OCP inhibit와 재무장 한계를 추가했다. Chapter 16 상태는 **부분**이며 독립 검토와 정확한 MCU/SDK/ADC/PWM/driver 설정 검증이 남아 있다.
+
+
+**최종 검증 체크포인트(2026-11-29):** PR #3 작업 브랜치 SHA `c5fa23a19a87472d7239937506455563f6818533`에서 Push CI #716과 PR CI #717이 모두 성공했다. 주요 README 8개 파일의 Markdown 링크 117개를 검사해 깨진 로컬 링크 0개를 확인했다. Chapter 16은 독립 기술 검토와 잔여 한국어 우선 감사가 남아 있어 **부분**이다.

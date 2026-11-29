@@ -351,3 +351,6 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 - Cross-checked BOOSTXL's documented three INA240 inline channels against SENS007 OCP logic. OCP chain is a combinational buffer inhibit; it is not a documented latched MCU status. Comparator deassertion may permit automatic re-enable if host enable remains asserted. R79 must remain fitted; supervised host disable and explicit re-arm are required by the controller design.
 - Separated hardware comparator/inhibit, MCU ePWM CBC/OST, software FAULT_LATCH, thermal GPIO48 and supervised re-arm. Exact application routing and downstream gate-driver safe state remain unverified.
 - No target build, Bode analysis, discrete-time simulation, Host/SIL execution, ADC timing capture, current reconstruction measurement, OCP/OT injection, board inspection, stack, power-up or motor test was performed. **NO STACK / NO POWER** remains active.
+
+
+- Final validation checkpoint for Chapter 16 cross-review: SHA `c5fa23a19a87472d7239937506455563f6818533`; Push CI #716 / run 46241802960 and PR CI #717 / run 46241806730 both succeeded. Eight README files and 117 Markdown links were checked; zero broken local links. KiCad ERC/DRC were skipped because native design files are absent. Chapter 16 remains partial pending independent review and residual language audit.

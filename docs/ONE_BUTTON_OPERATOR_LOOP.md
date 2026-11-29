@@ -40,7 +40,7 @@
 - FOC-IL-009~012와 FI16-21~25를 추가하고 기존 식별자·시험을 유지했다. Chapter 16 한국어 계약 회귀 테스트를 추가했다.
 - Chapter 16, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, PROJECT_STATE 및 BOOSTXL/SENS007/AEL-002 README 교차 참조를 갱신했다. 기존 테스트는 삭제·약화하지 않았다.
 - 문서/계산/정적 계약만 검토했다. Host/SIL 실행, target build, Bode/ADC timing capture, current reconstruction measurement, OCP/OT injection, board inspection, stacking, power-up, motor test 및 HIL은 수행하지 않았다. **NO STACK / NO POWER** 유지.
-- 이 개정의 최종 SHA Push/PR CI 및 README 링크 검증은 실행 후 기록한다. PR #3은 Open/Draft/Unmerged 유지한다.
+- 최종 검증: SHA `c5fa23a19a87472d7239937506455563f6818533`에서 Push CI #716과 PR CI #717 성공. README 8개 파일/117 링크/깨진 로컬 링크 0개. Chapter 16은 독립 검토 전까지 부분 상태다. PR #3은 Open/Draft/Unmerged 유지한다.
 
 **최신 진행 기록(2026-11-29, BOOSTXL/SENS007):**
 - BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md와 SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md 전체를 TI 공식 guide·schematic·assembly·LaunchPad schematic·SDK release notes·정확한 component datasheet에 대조했다.

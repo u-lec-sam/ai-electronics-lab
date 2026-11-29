@@ -268,6 +268,7 @@ CI는 기존 저장소 테스트와 Python 출처/계약 테스트에 더해 엄
 
 ## 16. 관련 자료 바로가기
 
+- [아카데미 16장 — PMSM FOC 전류 루프 설계·튜닝](../../docs/academy/16-pmsm-foc-current-loop-design-and-tuning.md)
 - [BOOSTXL-3PHGANINV 인터페이스·시험 계획](BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md)
 - [SENS007 Enable·전원 점퍼 감사](SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md)
 - [아카데미 17장 — 속도·위치 루프](../../docs/academy/17-servo-speed-position-loops-and-motion-reference.md)

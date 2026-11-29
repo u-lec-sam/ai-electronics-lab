@@ -1,7 +1,9 @@
 # Current Project State
 
-**Snapshot date:** 2026-11-27 (updated after live branch review)  
+**Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
 **Default branch:** `main`  
+**Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
+**Last fully validated work SHA:** `c5fa23a19a87472d7239937506455563f6818533`  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -708,3 +710,15 @@
 - Updated Chapter 16, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, AEL-002 README and BOOSTXL/SENS007 documentary cross-reference sections.
 - No target build, simulation, Bode analysis, ADC timing capture, physical current measurement, OCP/OT injection, board inspection, stacking, power-up, motor test or HIL was performed. All AEL-002 hardware/target parameters remain TBD / NOT MEASURED. **NO STACK / NO POWER**.
 - This state note is a work record, not final validation. Exact final SHA Push/PR CI and README link validation must be confirmed after the commit.
+
+
+## 2026-11-29 — Chapter 16 validation checkpoint
+
+- Validated candidate branch commit: c5fa23a19a87472d7239937506455563f6818533.
+- PR #3 remains Open/Draft/Unmerged.
+- Exact commit Push CI #716 (run 46241802960) and Pull Request CI #717 (run 46241806730): success. Repository validation, Python contract tests, C syntax, AEL-002 parameter-store host tests and payload codec host tests passed.
+- KiCad job completed successfully with ERC/DRC skipped because native KiCad schematic/PCB files are absent; this is not electrical verification.
+- README link scan: 8 README files, 117 Markdown links, 0 broken local targets.
+- Chapter 16 remains **partial** pending independent review and residual Korean-first table/figure/prose audit. AEL-002 motor/MCU/SDK/current/voltage/timing/deadtime/PI/bandwidth/protection settings remain TBD / NOT MEASURED.
+- An earlier intermediate commit 073dc89c56fe5437378696a2e0e2d578dacebfde failed the new contract test because the Chapter 16 narrative omitted the documented GPIO23 cross-reference. The mapping was added; final checkpoint c5fa23a passes both workflows. No existing test was removed or weakened.
+- No target build, simulation, Bode/ADC timing capture, physical current measurement, OCP/OT injection, board inspection, stack, power-up, motor test or HIL was performed. **NO STACK / NO POWER**.
