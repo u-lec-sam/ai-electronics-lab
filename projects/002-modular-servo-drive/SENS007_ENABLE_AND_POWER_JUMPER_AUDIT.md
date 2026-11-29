@@ -115,7 +115,7 @@ The official public MotorControl SDK documentation establishes board pairing and
 
 SENS007 Rev A sheet 4 documents three current comparator channels:
 - IA/IB/IC each enter a filtered comparator input path (20-ohm input resistor, 2.2-nF filter capacitor, 10-kΩ series resistor, 332-kΩ positive-feedback resistor).
-- U13/U14/U15 comparator outputs ICompA/B/C feed U16, an SN74LVC1G332 three-input OR gate, whose output is `IComp`.
+- U13/U14/U15 comparator outputs ICompA/B/C feed U16, an SN74LVC1G332 three-input positive-OR gate, whose output is `IComp`. U12 is an SN74LVC1G32 two-input positive-OR gate; U4 is an SN74AVC8T245 octal bus transceiver with active-low OE and DIR-controlled A/B direction.
 - The comparator reference is `CompRef`, derived from VREF through R78=54.9-kΩ and R77=274-kΩ, with C71=2.2-nF.
 - Schematic annotation gives comparator thresholds 2.75-V and 2.85-V (100-mV hysteresis window). The EVM guide separately states a nominal 12-A trip threshold and 1-A hysteresis. These are source-described protection values, not a continuous motor-current rating; the guide value should not be extrapolated to arbitrary board revision, thermal conditions or motor operating limits.
 - On sheet 5, U12 ORs `nEn_uC` and `IComp` to produce `nEnable`; U12 output drives U4 active-low OE. In normal logic, host request low and no OCP output low permit buffer enable; either host disable high or OCP high forces U12 output high and disables the PWM buffer. R79 is the 0-ohm OCP path; TI's schematic note says removing R79 disables OCP. **Do not remove/bypass R79.**
