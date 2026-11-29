@@ -286,6 +286,8 @@ class RepositoryContractTests(unittest.TestCase):
             "12 A",
             "1 A hysteresis",
             "2 µs",
+            "132 dB", "93 dB", "400 kHz", "9.6 µs", "9.8 µs",
+            "0.20%", "250 nV/°C", "2.5 ppm/°C",
             "SPRACT6A",
             "SPRZ496E Rev. E",
             "Understanding and Using SAR ADC SPICE Micromodel",
