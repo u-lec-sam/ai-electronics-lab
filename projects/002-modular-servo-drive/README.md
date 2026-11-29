@@ -1,6 +1,8 @@
-# AEL-002 — Modular Low-Voltage Servo Drive
+# AEL-002 — 모듈형 저전압 서보 드라이브
 
-**Status:** concept / preliminary requirements (not a released design)  
+> **한국어 안내:** 이 문서는 AEL-002 단축 저전압 서보 드라이브의 요구사항·설계 근거·검증 상태를 기록한다. 아래의 공식 부품명, 표준·문서 제목, 코드 식별자는 원문 추적을 위해 영어로 유지할 수 있으나 설계 판단과 주의사항은 한국어가 기본이다. 현재 상태는 개념/예비 요구사항이며 출시 설계가 아니다.
+
+**상태:** 개념 / 예비 요구사항 (출시 설계 아님)  
 **Benchmark:** LS Mecapion iX7NH and iX7M  
 **Prototype boundary:** one axis, externally supplied 24–48 VDC bus, three-phase PMSM/BLDC, guarded bench evaluation
 
