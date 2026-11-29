@@ -435,6 +435,8 @@ n_{\mathrm{rps}}=\frac{4\times10^6}{10000\times20000}
 
 높은 priority interrupt가 낮은 priority ISR을 선점할 수 있는지, 동일 priority가 어떤 순서로 처리되는지, nesting enable이 언제 허용되는지 확인한다.
 
+**C28x/ePIE 적용 주의:** Cortex-M NVIC의 임의 priority 숫자·preemption grouping 규칙을 C28x에 그대로 적용하지 않는다. F28003x TRM은 peripheral → ePIE(PIE) → CPU의 interrupt 경로, CPU interrupt group priority와 각 PIE group 내부 channel priority를 별도로 정의한다. 실제 priority 순서·mask·PIEACK·CPU IFR/IER·INTM·nested enable·acknowledge 순서는 정확한 core/TRM와 silicon errata에 따라 검토한다.
+
 중첩을 허용하면 긴 ISR이 중요한 이벤트를 막는 시간을 줄일 수 있지만, 다음 문제가 생긴다.
 
 - 공유 변수에 대한 재진입
@@ -1132,6 +1134,26 @@ Watchdog timeout은 CPU clock, low-power mode, peripheral clock domain, oscillat
 | watchdog source/window/timeout | **TBD** | clock tree, TRM, fault safety requirements |
 | overrun response/re-arm policy | **TBD** | system hazard analysis and verification |
 
+### F28003x 후보군의 문서상 기능과 적용 한계
+
+TI TMS320F28003x datasheet SPRSP61C Rev. C는 제품군 문서에서 C28x 120 MHz core, CPU timer 0/1/2, ePIE, 6-channel DMA, 3개의 12-bit 4-MSPS ADC, 16 ePWM channel, 3 eCAP, 2 eQEP, windowed watchdog, missing-clock detection과 DCC를 열거한다. 이는 후보 제품군의 데이터시트 기능 정보다. AEL-002의 최종 MCU 주문 코드·패키지·실제 GPIO pin mux·보드 배선·SDK 설정을 확정하지 않으며, 모든 변형에서 모든 핀/기능이 동일하다는 뜻도 아니다.
+
+### F28003x Silicon Errata 적용 검토
+
+TI TMS320F28003x Real-Time MCUs Silicon Errata SPRZ496E Rev. E (2026-08)의 advisory matrix는 silicon revision 0을 대상으로 표시한다. 후보 F280039C의 실제 silicon revision과 해당 errata 적용 여부를 확인하기 전에는 아래 항목을 해결되었다고 가정하지 않는다.
+
+| 모듈 | 공식 advisory 예시 | 실시간 설계에서 확인할 점 |
+|---|---|---|
+| ADC | INTxCONT 미설정 시 ADC interrupt 중단 가능성 | interrupt continuation mode와 실제 ISR/acknowledge 흐름 |
+| ADC | fractional ADCCLK divider에서 성능 저하 | 정확한 divider 선택과 ADC 성능 조건 |
+| ADC/DMA | DMA가 오래된 ADCRESULT를 읽을 수 있음 | trigger·late interrupt·DMA timing·result read sequence |
+| PIE/CPU | back-to-back PIEACK write와 CPU interrupt mask clear 이후 spurious nested interrupt | 중첩 인터럽트와 acknowledge/critical-section 순서 |
+| ePWM | blanking window 끝에 trip이 활성 상태로 남으면 ePWM glitch 가능 | trip polarity·blanking window·active fault 시 출력 상태 |
+| ePWM | blanking window 시작 후 첫 3 cycle 동안 trip event가 필터링되지 않음 | 필터 초기 구간을 정상 동작으로 오인하지 않음 |
+| ePWM | one-shot/CBC trip event의 DCxEVTy.force가 trip condition을 설정하지 못하는 조건 | software force를 독립 hardware trip proof로 간주하지 않음 |
+
+표는 적용성 검토를 위한 advisory 요약이지, 임의 workaround 또는 특정 보드의 해결 완료를 선언하는 것이 아니다. 정확한 silicon revision·TRM·errata 개정·SDK release note를 함께 확인하고, 해당 advisory가 적용되면 제조사가 명시한 조건과 workaround를 그대로 검토한다.
+
 ### 후보 TI C2000 자료를 읽을 때의 주의
 
 기존 AEL-002 연구에서 F280039C가 후보로 언급되었다고 해서, 이번 장의 일반식이 해당 LaunchPad·BOOSTXL 보드에 이미 구성되었다는 뜻은 아니다. 정확한 package pin, board routing, jumper, SDK version, peripheral instance와 interrupt route를 함께 검증해야 한다.
@@ -1532,15 +1554,19 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 
 ### 제조사 1차 자료
 
-1. Texas Instruments, [C2000 Real-Time Control Peripheral Reference Guide, SPRU566 Rev. V](https://www.ti.com/lit/ug/spru566v/spru566v.pdf) — C2000 계열 주변장치 개요. 문서의 peripheral availability table과 실제 주문 코드 일치 여부를 확인해야 한다.
-2. Texas Instruments, [F28003x DriverLib API Guide — SYSCTL](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/sysctl.html) — clock configuration API 개념.
-3. Texas Instruments, [F28003x DriverLib API Guide — ePWM](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/epwm.html) — time-base, compare, event trigger 및 ADC SOC 관련 API.
-4. Texas Instruments, [F28003x DriverLib API Guide — ADC](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html) — SOC trigger, channel, sample window와 ADC API.
-5. Texas Instruments, [TMS320F28003x product documentation](https://www.ti.com/product/TMS320F280039C) — 정확한 device datasheet, TRM, silicon errata와 관련 문서의 최신 개정 확인 진입점.
+1. Texas Instruments, [C2000 Real-Time Control Peripheral Reference Guide, SPRU566V Rev. V (revised 2026-07)](https://www.ti.com/lit/ug/spru566v/spru566v.pdf) — C2000 계열 주변장치 선택표와 기능 개요. 제품군 공통표만으로 정확한 주문 코드의 peripheral availability를 추정하지 않는다.
+2. Texas Instruments, [TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C (revised 2024-03)](https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf) — clock/interrupt/timer/watchdog(Ch. 3), ePWM(Ch. 20), eCAP(Ch. 22), eQEP(Ch. 23) 및 ADC/DMA 관련 장의 타깃별 동작을 확인한다.
+3. Texas Instruments, [TMS320F28003x Real-Time Microcontrollers datasheet, SPRSP61C Rev. C (revised 2023-12)](https://www.ti.com/lit/ds/symlink/tms320f280034.pdf) — 후보군의 clock/core/peripheral capability와 electrical/timing 조건. exact device variant와 package pinout을 함께 확인한다.
+4. Texas Instruments, [TMS320F28003x Real-Time MCUs Silicon Errata, SPRZ496E Rev. E (revised 2026-08)](https://www.ti.com/lit/er/sprz496e/sprz496e.pdf) — silicon revision 0 advisory matrix 및 ADC/PIE/ePWM timing/trip 주의사항.
+5. Texas Instruments, [C2000 ePWM Developer's Guide, SPRAD12A Rev. A (2022-07, revised 2023-02)](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — Type-4 ePWM의 time-base·compare·dead-band·trip-zone 설정 예시. 가이드의 예시 MCU는 TMS320F28388D이므로 F28003x의 exact register/API/pin route 근거로 복사하지 않는다.
+6. Texas Instruments, [F28003x DriverLib API Guide — SYSCTL](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/sysctl.html) — clock configuration API 개념.
+7. Texas Instruments, [F28003x DriverLib API Guide — ePWM](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/epwm.html) — time-base, compare, event trigger 및 ADC SOC 관련 API.
+8. Texas Instruments, [F28003x DriverLib API Guide — ADC](https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html) — SOC trigger, channel, sample window와 ADC API.
+9. Texas Instruments, [TMS320F28003x product documentation](https://www.ti.com/product/TMS320F280039C) — 정확한 device datasheet, TRM, silicon errata와 관련 문서의 최신 개정 확인 진입점.
 
-6. Texas Instruments, [C2000 ePWM Developer's Guide](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — ePWM time-base와 ADC trigger 구조 보충 자료.
-7. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
-8. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
+10. Texas Instruments, [C2000 ePWM Developer's Guide](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — ePWM time-base와 ADC trigger 구조 보충 자료.
+11. Texas Instruments, [Optimizing Real Time Control Applications (AM263Px MCU+ SDK)](https://software-dl.ti.com/mcu-plus-sdk/esd/AM263PX/09_02_00_56/exports/docs/api_guide_am263px/OPTIMIZING_REAL_TIME_CONTROL_APPLICATIONS.html) — sensing/processing/PWM 경로와 실시간 성능 분석 관점. AM263Px의 ARM R5F cycle 수나 peripheral semantics를 C2000/STM32에 일반화하지 않는다.
+12. Arm, [Cortex-M exception entry and return](https://developer.arm.com/documentation/dui0552/a/the-cortex-m3-processor/exception-model/exception-entry-and-return) — Cortex-M exception model 참고이며 C28x 또는 다른 core의 latency 수치 근거가 아니다.
 
 ### 적용 범위와 주의사항
 
