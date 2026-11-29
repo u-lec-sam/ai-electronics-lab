@@ -156,3 +156,40 @@ KiCad schematic/PCB를 만들기 전:
 - TI, *UCC21520, UCC21520A 4A, 6A, 5.7kVRMS Isolated Dual-Channel Gate Drivers*, SLUSCJ9F Rev. F: https://www.ti.com/lit/ds/symlink/ucc21520.pdf
 
 **검증 경계:** 문서 기반 설계 검토만 수행했다. KiCad 회로도/PCB 캡처, ERC/DRC, firmware target build, hardware measurement, stack, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
+
+
+## 9. SPRSP61C per-pin electrical type and mux audit — 2026-11-30
+
+See ../hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv (100 rows). GPIO pins are I/O in GPIO mode; alternate peripheral functions can be input, output or open-drain and must be checked against selected mux. XRSn is I/OD, VREGENZ input, TCK input, TMS I/O, TDI input and TDO output/tri-state. Power pins are supply/ground, not ordinary digital inputs.
+
+**Corrected mux allocation**
+
+| Function | GPIO | PZ pin | Mux |
+|---|---:|---:|---:|
+| ePWM1 A/B | 0/1 | 79/78 | 1 |
+| ePWM2 A/B | 2/3 | 77/76 | 1 |
+| ePWM3 A/B | 4/5 | 75/89 | 1 |
+| eQEP1 A/B/INDEX | 6/7/9 | 97/84/90 | 5 |
+| MCAN TX/RX | 60/61 | 44/91 | 3 |
+
+GPIO50/51 at PZ9/10 are valid MCAN TX/RX mux 5 but also eQEP1_A/B mux 1; do not allocate both functions simultaneously. The earlier GPIO20/21/23 eQEP candidate is withdrawn.
+
+## 10. Power/reset/boot/debug design basis
+
+- VDDIO pins 3/47/70/88: 3.3 V, TI typical 0.1 µF per pin.
+- VDDA pin 34: 3.3 V, TI typical 2.2 µF per pin; TI recommends tying 3.3-V VDDIO and VDDA rails to one source unless filtering is justified.
+- VDD pins 4/46/71/87: internal VREG 1.2 V when VREGENZ pin 73 is low. TI internal-VREG VDD capacitance: 10 µF typical, 26.8 µF maximum. Proposed 4 × 3.3 µF is only a candidate pending derating.
+- VSS pins 5/45/72/86; VSSA pin 33; VREFHI 24/25; VREFLO 26/27. Analog return and reference topology must be resolved in layout and reference-mode design.
+- XRSn pin 2: pull-up 2.2–10 kΩ, optional capacitor ≤100 nF, external reset must be open-drain. SPRZ496E Rev. E warns raw XRSn can pulse when VDDIO is 2.45–3.0 V; do not use it directly to reset other ICs.
+- TI confirms four-wire JTAG and two-wire cJTAG (TMS/TCK); TDI/TDO can be reused as GPIO in cJTAG. TMS external 2.2 kΩ pull-up recommended.
+- Preserve zero-pin Flash boot until USER OTP BMSP/boot table, recovery/update policy and JTAGLOCK lifecycle are defined.
+
+Detailed candidate netlist and TBD component selections: ../hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md.
+
+## 11. Silicon errata / software review
+
+TI SPRZ496E Rev. E (revised August 2026), silicon revision 0: BOR/XRSn 2.45–3.0 V multiple pulses; CMPSS/AGPIO/ADC interaction; ePWM trip/blanking edge cases; eQEP index/direction counter reset; MCAN same-ID Tx order inversion; ADC interrupt/fractional-divider/DMA advisories. Check actual REVID and apply documented firmware workarounds. C2000Ware DriverLib and SysConfig generated pin mapping still need to be checked against the selected mux; this repository has not generated SysConfig output or run a firmware target build.
+
+## 12. Native CAD scope
+
+Current native schematic remains U1-only with passive placeholder pin types; PCB remains U1-only with no nets/copper. The above is a design basis, not a claim that circuits are already wired. Exact-HEAD ERC/DRC must be rerun after native circuit capture.
