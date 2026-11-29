@@ -24,9 +24,18 @@
 
 ## 활성 다음 작업
 
-### 전체 문서 한국어화 — 아카데미 00~18장 및 보조 문서 심층 교정
+### Chapter 14 — 전력 반도체·게이트 드라이버 한국어 우선 심층 교정
 
 **선정 이유:** 이번 차례에 저장소 첫 화면을 통합 포털로 개편하고, Chapter 19, AEL-001/AEL-002 README, 아키텍처, 공학 규칙, 반복 개선 프로토콜, 연구 노트, 기억 안내 및 평가 안내를 한국어 중심으로 전환했다. 00~18장은 대부분 한국어 제목과 도입부를 갖지만, 파일별 확인 결과 특히 10~16장에는 영문 설명 비중이 높다. 제목만 한국어인 상태를 전체 한국어화 완료로 간주하지 않는다.
+
+**최신 진행 기록(2026-11-29, Chapter 11):**
+- 작업 시작 시 PR #3 HEAD `4c29ae71de702c4cdd212ee15f7e320cd30caffc`, PR(open/draft/unmerged), Push CI #502와 PR CI #503을 재확인했다. 두 CI 모두 정확히 동일한 SHA에서 성공했다.
+- README 포털, 언어 정책·감사표·운영 큐·프로젝트 상태, Chapters 00–19, 출처 기록부, 품질 체크리스트, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 보조 문서를 재검토했다.
+- Chapter 11의 정수 표현/승격/signedness/overflow, 단위·범위 계약, Q-format과 rounding/saturation, IEEE-754 한계, object lifetime·메모리 배치·startup/linker, const/volatile/C11 atomic, release/acquire SPSC, CPU 메모리 모델과 DMA/cache ownership, 계층 구조, fault latch, CRC/versioned parameter, host-test seam, 정적 분석·재현 빌드, 검토표·연습문제·시험 행렬을 한국어 우선으로 교정했다. C standard/implementation-defined/UB/ABI 설명을 보강했다.
+- 코드 심볼·API·레지스터 예시·수식·단위·정수 경계·Q15 결과·SPSC 용량·PAR/FW 시험 ID·표준/출처 링크와 NO STACK / NO POWER 경계를 보존했다. MCU/compiler/ABI/SDK/메모리 맵/atomic lock-free 및 DMA coherency의 타깃 적용성은 TBD로 남겼다.
+- `evals/test_repository_contract.py`에 Chapter 11 한국어 계약 검사를 추가하고, 기존 검사는 삭제·약화하지 않았다. Chapter 11은 **부분(1차 기술 교정)**이며 잔여 용어/표/도식 라벨, 독립 기술 검토, 정확한 타깃 적용성 검증은 남아 있다.
+- Chapter 11과 함께 언어 감사표, 임베디드 C 검토 체크리스트, 출처 범위 기록부를 갱신했다. 프로젝트 상태는 최종 SHA/CI 결과 확인 후 동기화한다.
+- **다음 작업 순서:** Chapter 14 → Chapter 12 → Chapter 15 → Chapter 10 → BOOSTXL 인터페이스·시험 계획 → SENS007 Enable·전원 점퍼 감사.
 
 **이번 진행 기록(2026-11-29):**
 - 시작 시 최신 PR #3 HEAD `ee05db1c28441746a5b3f7202a2cd79372b74e8a`, PR 상태(open/draft/unmerged), 기존 Push/PR CI 성공을 재확인했다.
@@ -45,7 +54,7 @@
 - README 포털의 링크가 모든 주요 문서와 실제 저장소 경로를 가리키는지 확인하고 새 문서 추가 시 링크를 갱신한다.
 - 기존 테스트를 삭제하거나 약화하지 않고 언어 계약을 추가한다. 문서 변경 후 정확한 SHA의 Push/PR CI를 확인한다.
 
-**완료 기준:** 00~19장 전체 언어 감사와 잔여 목록, 10~18장 기술 검토가 포함된 한국어 교정, 공통·프로젝트 문서의 한국어 우선 전환, 포털 링크 검증, 기존/신규 회귀 테스트 통과, 정확한 HEAD의 Push/PR CI 성공.
+**현재 배치 완료 기준:** Chapter 14·12·15·10과 BOOSTXL/SENS007 문서의 본문·표·도식·시험 절차 한국어 우선 교정, 기술 계약·출처·링크 검토, 기존 테스트 보존 및 언어 계약 회귀 테스트, README 링크 검증, 정확한 최종 SHA의 Push/PR CI 성공. 전체 00~19장 및 모든 프로젝트 문서의 완료 판정은 별도 전수 감사 후에만 부여한다.
 
 **차후 보류:** 서명된 커미셔닝 패키지 및 롤백 방지 위협 모델은 문서 한국어화가 충분히 정리된 뒤 재개한다. MCU·부트 체인·보안 저장소 미확정 상태를 유지한다.
 
