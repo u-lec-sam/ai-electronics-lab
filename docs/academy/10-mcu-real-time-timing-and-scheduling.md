@@ -1146,7 +1146,7 @@ TI TMS320F28003x Real-Time MCUs Silicon Errata SPRZ496E Rev. E (2026-08)의 advi
 |---|---|---|
 | ADC | INTxCONT 미설정 시 ADC interrupt 중단 가능성 | interrupt continuation mode와 실제 ISR/acknowledge 흐름 |
 | ADC | fractional ADCCLK divider에서 성능 저하 | 정확한 divider 선택과 ADC 성능 조건 |
-| ADC/DMA | DMA가 오래된 ADCRESULT를 읽을 수 있음 | trigger·late interrupt·DMA timing·result read sequence |
+| ADC/DMA | ADC late interrupt mode, ADCCLK PRESCALE > 2, ADCINT-triggered DMA, DMA idle 및 ADCRESULT 즉시 첫 읽기 조건이 모두 맞으면 DMA가 오래된 결과를 읽을 수 있음 | 해당 조건 조합·tINT(LATE) 대 tLAT·DMA 첫 transaction 지연을 정확한 errata로 검증 |
 | PIE/CPU | back-to-back PIEACK write와 CPU interrupt mask clear 이후 spurious nested interrupt | 중첩 인터럽트와 acknowledge/critical-section 순서 |
 | ePWM | blanking window 끝에 trip이 활성 상태로 남으면 ePWM glitch 가능 | trip polarity·blanking window·active fault 시 출력 상태 |
 | ePWM | blanking window 시작 후 첫 3 cycle 동안 trip event가 필터링되지 않음 | 필터 초기 구간을 정상 동작으로 오인하지 않음 |
@@ -1567,7 +1567,7 @@ U=\frac4{40}+\frac{10}{1000}+\frac{30}{2000}
 ### 제조사 1차 자료
 
 1. Texas Instruments, [C2000 Real-Time Control Peripheral Reference Guide, SPRU566V Rev. V (revised 2026-07)](https://www.ti.com/lit/ug/spru566v/spru566v.pdf) — C2000 계열 주변장치 선택표와 기능 개요. 제품군 공통표만으로 정확한 주문 코드의 peripheral availability를 추정하지 않는다.
-2. Texas Instruments, [TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C (revised 2024-03)](https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf) — clock/interrupt/timer/watchdog(Ch. 3), ePWM(Ch. 20), eCAP(Ch. 22), eQEP(Ch. 23) 및 ADC/DMA 관련 장의 타깃별 동작을 확인한다.
+2. Texas Instruments, [TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C (revised 2024-03)](https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf) — clock/interrupt/timer/watchdog(Ch. 3), ePWM(Ch. 20), eCAP(Ch. 21), eQEP(Ch. 23) 및 ADC/DMA 관련 장의 타깃별 동작을 확인한다.
 3. Texas Instruments, [TMS320F28003x Real-Time Microcontrollers datasheet, SPRSP61C Rev. C (revised 2023-12)](https://www.ti.com/lit/ds/symlink/tms320f280034.pdf) — 후보군의 clock/core/peripheral capability와 electrical/timing 조건. exact device variant와 package pinout을 함께 확인한다.
 4. Texas Instruments, [TMS320F28003x Real-Time MCUs Silicon Errata, SPRZ496E Rev. E (revised 2026-08)](https://www.ti.com/lit/er/sprz496e/sprz496e.pdf) — silicon revision 0 advisory matrix 및 ADC/PIE/ePWM timing/trip 주의사항.
 5. Texas Instruments, [C2000 ePWM Developer's Guide, SPRAD12A Rev. A (2022-07, revised 2023-02)](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf) — Type-4 ePWM의 time-base·compare·dead-band·trip-zone 설정 예시. 가이드의 예시 MCU는 TMS320F28388D이므로 F28003x의 exact register/API/pin route 근거로 복사하지 않는다.
