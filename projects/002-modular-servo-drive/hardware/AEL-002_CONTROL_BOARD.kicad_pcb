@@ -14,6 +14,7 @@
 (sheetname "AEL-002_CONTROL_BOARD")
 (sheetfile "AEL-002_CONTROL_BOARD.kicad_sch")
 (attr smd)
+(fp_circle (center -5.8 -5.8) (end -5.5 -5.8) (stroke (width 0.12) (type default)) (fill none) (layer "F.SilkS") (uuid "a1002000-0000-4000-8000-000000000210"))
 (fp_line (start -7 -7) (end 7 -7) (stroke (width 0.1) (type default)) (layer "F.Fab") (uuid "a1002000-0000-4000-8000-000000000211"))
 (fp_line (start 7 -7) (end 7 7) (stroke (width 0.1) (type default)) (layer "F.Fab") (uuid "a1002000-0000-4000-8000-000000000212"))
 (fp_line (start 7 7) (end -7 7) (stroke (width 0.1) (type default)) (layer "F.Fab") (uuid "a1002000-0000-4000-8000-000000000213"))
