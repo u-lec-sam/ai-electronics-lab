@@ -620,3 +620,19 @@
 - The first final-HEAD PR CI run executed 39 Python contract tests and exposed one failure: the main CAN bus-load calculation had been corrected to 62.4%, but the repeated worked example in section 11 still contained the old 52% result.
 - Corrected the second occurrence to 312,000 bit/s / 62.4%. The regression assertion intentionally checks that the old 52% result is absent; no assertion was removed or weakened.
 - This is a documented review finding, not a passing CI result. Push/PR CI must be rerun on the new exact final SHA before validation is reported.
+
+
+## 2026-11-29 — Chapter 15 Korean-first current-sensing and analog-front-end revision
+
+- 작업 시작 시 branch HEAD c1867563aae882d765ba6228db0ae1a478b83c33, PR #3 open/draft/unmerged, 동일 SHA Push CI #608 및 PR CI #609 success를 확인했다. README 포털과 LANGUAGE_POLICY/AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서 및 BOOSTXL/SENS007 문서를 재검토했다.
+- Chapter 15를 한국어 우선으로 1차 기술 교정했다. 저측 1/2/3-shunt, inline phase 3-shunt, DC-link shunt, isolated shunt/Hall topology와 관측 창, shunt burden voltage·삽입 손실·RMS/pulse 열 예산·TCR·Kelvin force/sense·기생 L, CSA/difference/instrumentation/isolated amplifier/Hall trade-off, CMRR와 CMTI 구분, gain/offset/reference·ADC clipping, anti-alias RC·잡음·군지연, ADC S+H settling/kickback/source impedance, PWM aperture·timestamp·FOC deadline, calibration·phase matching·uncertainty, comparator fast OCP와 software diagnostic을 검토했다.
+- 전류 극성 기준을 IN+→IN−로 명시하고 2-shunt의 i_a+i_b+i_c=0은 동시 표본화·3선식·중성선 부재 가정에 의존한다고 보완했다. 1-shunt/DC-link의 독립 활성 벡터 표본·blind window 및 보수적인 blanking/recovery/acquisition/guard 시간 예산을 명시했다. CMRR 소신호 dB 환산은 CMTI/대전압 PWM transient response와 구분했다.
+- INA240 SBOS662C Rev. C 데이터시트에서 −4 V~80 V common-mode, DC CMRR 120 dB min/132 dB typical, 50 kHz AC CMRR 93 dB, 20/50/100/200 V/V gain options, ±25 µV maximum input offset, 0.20% maximum gain error, 2.5 ppm/°C maximum gain drift, 250 nV/°C maximum offset drift, 400 kHz −3 dB bandwidth, 9.6/9.8 µs A1/A4 output settling to 0.5% final value를 확인해 문서에 넣었다.
+- BOOSTXL-3PhGaNInv guide SLUUBP1A Rev. A의 EVM 예시(3×5 mΩ inline shunt, INA240 20 V/V, 1.65 V midpoint, 3.3 V reference, TLV3201 OCP 12 A/1 A hysteresis, 약 2 µs transient recovery 설명)와 SENS007 Rev. A schematic을 AEL-002의 확정 설계와 구분했다. Guide의 약 2 µs transient 설명과 INA240 datasheet의 9.6/9.8 µs 0.5% settling metric은 시험 조건·정의가 달라 서로 평균·대체하지 않는다.
+- TI SPRACT6A Rev. A와 SBAA531의 정확한 공식 제목 *Understanding and Using SAR ADC SPICE Micromodel*을 검증했다. SPRACT6A/SBAA531은 설계·모델링 지침이며 exact MCU ADC input model, datasheet minimum ACQPS, TRM, silicon errata 또는 bench 결과를 대체하지 않는다.
+- F28003x SPRZ496E Rev. E errata의 silicon revision 0 applicability와 ADC DMA stale result, CMPSS latch clear, ADC/AGPIO comparator glitch advisory를 확인하도록 적용 범위를 제한했다. F280039C는 candidate일 뿐이고 exact silicon revision/SDK/driverlib은 미확정이다.
+- Chapter 15의 가상 계산과 CS-01~CS-16 fault-injection IDs를 보존하고 evals/test_repository_contract.py에 한국어 계약 회귀 테스트를 추가했다. 기존 테스트를 삭제하거나 약화하지 않았다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT 및 ONE_BUTTON_OPERATOR_LOOP를 갱신했다.
+- AEL-002 실제 shunt·amplifier·isolated/Hall sensor·ADC route·MCU revision·gain/reference·PWM timing·current limits·OCP threshold·calibration constants·board revision은 TBD / NOT MEASURED다. SPICE run, target build, bench measurement, HIL, CMTI/EMI/thermal/short-circuit/OCP physical tests는 수행하지 않았다. NO STACK / NO POWER 유지.
+- Chapter 15 상태는 **부분(1차 기술 교정)**이다. 독립 기술 검토, 정확한 AEL-002 target interface/ADC/PWM timing 검증, 잔여 용어·도식 검토가 남아 있다.
+- 다음 활성 작업: Chapter 10 MCU real-time timing/scheduling 한국어 우선 심층 교정 → BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md → SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md.
+- CI/README validation on the final Chapter 15 HEAD is recorded only after exact final SHA runs complete; earlier SHA #608/#609 success does not transfer to subsequent commits.
