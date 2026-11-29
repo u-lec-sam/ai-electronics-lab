@@ -818,3 +818,8 @@
 - Footprint remains provisional; official PZ outline drawing is not a recommended land pattern.
 - **Exact current branch HEAD:** a26b4c7ef0f70858a9780dd7c91c3a7cf429e94e. Push CI pending; PR CI has not yet been observed for this SHA. Prior test failure at SHA f19d163 was a test-path/old-mux-doc assertion and is addressed in this HEAD; confirm exact-HEAD CI before declaring success.
 - PR #3 remains Open/Draft/Unmerged. **NO STACK / NO POWER**. No physical testing claimed.
+
+
+## 2026-11-30 — C2000Ware/SysConfig source baseline
+
+Latest TI listed SDK is C2000Ware 26.02.00.00.LTS (2026-09-30); release notes list F28003x device_support and DriverLib 26.02.00.00, validated minimum CCS 21.0.1 / compiler 25.11.1.LTS. Official SysConfig documentation confirms package-specific PinMux and generated initialization; GPIO_setPinConfig() uses pin_map.h constants. Download is export-controlled; this session did not install SDK, generate .syscfg output or build target firmware. Next gate: exact TMS320F280039C / F28003x_100PZ SysConfig project and compare generated pinmux to SPRSP61C Table 5-1.
