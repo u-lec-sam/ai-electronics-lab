@@ -24,9 +24,20 @@
 
 ## 활성 다음 작업
 
-### Chapter 12 — 임베디드 통신·진단 서비스 한국어 우선 심층 교정
+### Chapter 15 — 전류 센싱·아날로그 프런트엔드 한국어 우선 심층 교정
 
-**선정 이유:** 이번 차례에 저장소 첫 화면을 통합 포털로 개편하고, Chapter 19, AEL-001/AEL-002 README, 아키텍처, 공학 규칙, 반복 개선 프로토콜, 연구 노트, 기억 안내 및 평가 안내를 한국어 중심으로 전환했다. 00~18장은 대부분 한국어 제목과 도입부를 갖지만, 파일별 확인 결과 특히 10~16장에는 영문 설명 비중이 높다. 제목만 한국어인 상태를 전체 한국어화 완료로 간주하지 않는다.
+**선정 이유:** Chapter 12 통신·진단 장의 1차 기술 교정과 회귀 계약을 추가했으므로, 다음 의존성인 Chapter 15 전류 측정 경로를 검토한다. Chapter 15의 션트·증폭기·필터·ADC 샘플링·PWM 동기화는 Chapter 08/10/14/16의 제어 및 전력단 타이밍과 직접 연결된다. 수치·부품은 출처와 조건을 확인하고 AEL-002 실제 값은 근거가 없으면 TBD로 유지한다.
+
+**최신 진행 기록(2026-11-29, Chapter 12):**
+- 시작 시 branch HEAD `071a2eba1cbcb334273edaf1ad6d43ecea4751bc`, PR #3(open/draft/unmerged), 정확한 HEAD의 Push CI #562와 PR CI #563 성공을 재확인했다.
+- README 포털, LANGUAGE_POLICY/AUDIT, 원버튼 큐, PROJECT_STATE, Chapters 00–19, 출처 기록부, 품질 체크리스트, AEL-001/AEL-002 README, 공통 운영 문서 및 BOOSTXL/SENS007 문서를 재검토했다.
+- Chapter 12의 UART 8-N-1, RS-485 half-duplex DE/RE·TC·종단·bias, Classical CAN/CAN FD frame·identifier·arbitration·bit timing·error confinement, framing/serialization/endian/version/length/CRC, sequence/timestamp/timeout/replay, command 권한·상태기계·fault response를 검토했다.
+- CAN 평균 부하 예제에서 산술 오류를 발견해 130 bit/frame × 2,400 frame/s = 312,000 bit/s, 500 kbit/s 대비 62.4%로 수정했다. CAN 물리계층 양 끝 종단과 RS-485 fail-safe bias 차이를 추가하고, RS-485 680 Ω 예제의 명목 11 mV noise margin만 남는 한계를 명시했다.
+- ISO 11898-1:2024와 ISO 11898-2:2026 판본 및 CAN XL 범위를 구분했다. CAN FD CRC 17/21 bit payload 범위, CRC coverage와 escape 순서, 16-bit sequence의 C 정수 승격 주의사항, 송신자 인증 한계를 명확히 했다.
+- COM-01~COM-26 기존 시험 ID를 보존하고 호스트/SIL 시험 실행 절차를 추가했다. Chapter 12는 **부분(1차 기술 교정)**이며 독립 기술 검토, 잔여 한국어·표·도식 검토, 정확한 타깃 적용성 검증이 남아 있다.
+- `evals/test_repository_contract.py`에 Chapter 12 한국어 계약 회귀 테스트를 추가했다. 기존 테스트는 삭제하거나 약화하지 않았다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT를 갱신했다.
+- 실제 AEL-002 통신 MCU/peripheral/transceiver/pinout/bit rate/network/termination/timeout/stop profile은 TBD / NOT MEASURED다. 버스·EMC·절연·HIL·모터 물리 시험은 수행하지 않았다. **NO STACK / NO POWER** 유지.
+- **다음 순서:** Chapter 15 → Chapter 10 → BOOSTXL 인터페이스·시험 계획 → SENS007 Enable·전원 점퍼 감사.
 
 **최신 진행 기록(2026-11-29, Chapter 14):**
 - 시작 시 PR #3 HEAD `db1d053e131ff50b80df00654a4615c6098187ff`, PR(open/draft/unmerged), Push CI #536과 PR CI #537의 정확한 SHA 성공을 재확인했다.
