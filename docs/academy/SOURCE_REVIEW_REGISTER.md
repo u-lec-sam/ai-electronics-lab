@@ -369,3 +369,14 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 - 이벤트 지연은 ADC aperture 중심 이후의 변환 완료·전송·계산·PWM shadow-load 대기·전력단 적용 경로로 정의하고, 센서/AFE 필터의 주파수 의존 위상은 별도 전달함수 또는 교차 주파수 군지연으로 처리한다.
 - 센서/AFE 전달함수를 개루프 모델에 직접 포함하면 그 군지연을 등가 순수 지연에 다시 더하지 않는다. DMA/CPU 중첩 구간, ADC acquisition/aperture, PWM ZOH와 shadow-load 대기를 중복 계산하지 않는다.
 - imperix TN105/PN142, MathWorks *PMSM Current Controller* R2026b, Chapter 10/15 및 BOOSTXL/SENS007의 기존 공식 근거와 적용 범위는 유지한다. 정확한 AEL-002 타이밍은 TBD / NOT MEASURED다.
+
+
+## AEL-002 산업용 AC 입력 요구사항 — 2026-11-29
+
+| 요구사항 | 1차 요구 | 설계/검증 경계 |
+|---|---|---|
+| AEL2-IN-3P380 | 3상 380 VAC 입력 | 정류/PFC, DC-link ripple, 결상/불평형, surge, precharge, regen, input current/EMC/thermal은 topology와 rating 확정 전 TBD |
+| AEL2-IN-1P220 | 단상 220 VAC 입력 | 입력 RMS current, 2×line-frequency ripple, output derating, rectifier/PFC thermal, inrush/precharge는 TBD |
+| 입력 통합 전략 | 두 입력 모두 제품 요구 | 단일 SKU dual-input인지 입력별 power module/SKU인지 분석 후 결정; 자동감지/접촉기 인터록 가정 금지 |
+
+이 요구는 사용자가 지정한 제품 요구사항이며 제조사 인증/측정 결과가 아니다. 220√2≈311 VDC와 380√2≈537 V는 이상 피크 참고 계산일 뿐 실제 DC-link 범위/부품 정격 근거가 아니다. BOOSTXL 24–48 VDC는 별도 저전압 제어 평가 보드다. AC 전력단의 정류/PFC/프리차지/방전/회생/절연/PE/EMC/열/보호 설계는 독립 검토가 필요하며 **NO STACK / NO POWER** 유지.
