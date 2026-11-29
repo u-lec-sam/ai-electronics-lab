@@ -1,6 +1,6 @@
 # Current Project State
 
-**Snapshot date:** 2026-11-29 (verified against PR #3 candidate branch)  
+**Snapshot date:** 2026-11-29 (product-design transition; verified against PR #3 candidate branch)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
 **Latest fully validated content SHA before AC-input requirement correction:** `acf50663f2723f4ac73d36602592292d3264937f` (Push CI #730 / PR CI #731 success)  
@@ -34,9 +34,9 @@
 
 ## Active project queue
 
-1. **AEL-002 — 산업용 입력 아키텍처 정정/요구사항 추적.** 3상 380 VAC 및 단상 220 VAC 입력, 단일 SKU 대 입력별 power module/SKU, 정류/PFC/DC-link/precharge/회생/방전/절연/PE/EMC/열/보호를 비교한다. BOOSTXL 24–48 VDC는 저전압 제어 검증용으로 분리한다.
-2. **Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사.** d/q plant·PI·지연/ZOH·포화·전류 관측·ADC validity·fault-trip 경계를 독립 검토한다.
-3. **AEL-001은 후순위 보류.** AEL-002 제어·전력 모듈 인터페이스가 안정된 뒤 STM32G0B1CET6 LQFP48 핀맵/예비 전원 트리 검토를 재개한다.
+1. **AEL-002 실제 제품 설계.** 제품 입력 요구 3상 380 VAC 및 단상 220 VAC를 기준으로 입력별 전력 모듈, 공통 DC 링크/인버터/제어 경계를 설계한다. 신규 예비 설계 문서: `design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md`, `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`, `design/ADR-002-001-INPUT-MODULE-BOUNDARY.md`. 다음은 F280039C PZ package pin audit와 실제 KiCad 제어 보드 schematic/PCB 캡처다. BOOSTXL 24–48 VDC는 저전압 평가용으로 분리한다.
+2. **Chapter 16 — 독립 기술 검토는 제품 설계 후순위.**
+3. **AEL-001은 후순위 보류.** AEL-002 제어/전력 모듈 인터페이스가 안정된 뒤 STM32G0B1CET6 LQFP48 핀맵/예비 전원 트리 검토를 재개한다.
 
 제품 정격·부품·고전압 전력단 topology는 입력/모터/부하/냉각 요구와 독립 검토가 완료되기 전 확정하지 않는다. **NO STACK / NO POWER**.
 
@@ -763,3 +763,14 @@
 - Single-phase 220 VAC and three-phase 380 VAC must be treated as distinct input cases. Ideal rectified peaks (311 VDC and 537 VDC respectively) are explanatory calculations only, not design ratings.
 - One universal SKU versus input-specific power modules/SKUs remains an architecture decision. Rectifier/PFC, DC-link ripple, inrush/precharge, input current/derating, phase-loss, regen, discharge, isolation/clearance, PE, EMC, thermal and protection analyses are required.
 - No AC power stage was built or energized. **NO STACK / NO POWER**.
+
+
+## 2026-11-29 — 제품 설계 중심 전환 / AEL-002 PDR
+
+- 사용자 요청에 따라 강의 문서 추가를 주 작업에서 내리고 실제 제품 설계 산출물을 우선한다.
+- 기준 HEAD `49033511a4dbcec12e80c3f7b6f7a4d33500e84a`의 PR CI #751 success와 이전 검증 기록의 Push CI #750 success를 확인했다. 이 변경 이후 새 SHA의 CI는 별도 재실행해야 한다.
+- 신규 산출물: 시스템·AC 입력 전력단 예비 설계, 저전압 제어 보드 예비 설계, 입력 모듈 경계 ADR.
+- 입력별 전력 모듈 + 공통 DC 링크/인버터/제어 플랫폼을 제안하되 ADR은 Proposed이며 단일 SKU 여부는 승인 전이다.
+- MCU 후보는 TMS320F280039C PZ 100-pin LQFP로 좁혀 데이터시트 전원·기능을 조사했다. 전체 package pin audit, pinmux, land pattern, BOM은 미완료.
+- 네이티브 KiCad schematic/PCB는 아직 생성하지 않았다. ERC/DRC는 미실행이며 통과 주장 금지.
+- AC front-end, inverter switch rating, bus voltage, power/current, PFC, regen, thermal, isolation/EMC/safety ratings는 요구사항과 독립 검토 전 TBD. **NO STACK / NO POWER**.
