@@ -63,12 +63,12 @@ size_t는 객체 크기/배열 길이, ptrdiff_t는 포인터 차이를 표현�
 
 | 타입 예 | 폭 가정 시 범위 예 | 사용 주의 |
 |---|---:|---|
-| uint8_t | 0…255 | byte field, 작은 counter |
+| uint8_t | 0…255 | 바이트 필드, 작은 계수기 |
 | int16_t | −32768…32767 | ADC 보정값, 곱셈 중간 폭 확인 |
-| uint16_t | 0…65535 | raw sample, bit field |
+| uint16_t | 0…65535 | 원시 샘플, 비트 필드 |
 | int32_t | −2,147,483,648…2,147,483,647 | 누산기, 위치 누적값 |
-| uint32_t | 0…4,294,967,295 | 시각 정보(timestamp) tick, modular counter |
-| size_t | 구현 정의 | object size/index |
+| uint32_t | 0…4,294,967,295 | 타이머 tick, 모듈러 계수기 |
+| size_t | 구현 정의 | 객체 크기/배열 인덱스 |
 
 ### 2.2 부호 있는 정수와 부호 없는 정수를 혼합할 때의 문제
 
@@ -140,13 +140,13 @@ int32_t saturate_i64_to_i32(int64_t x)
 
 | 신호 | 표현 예 | 계약 예 |
 |---|---|---|
-| ADC raw | uint16_t | 0…ADC code max, sample 시각 정보(timestamp) 포함 |
-| phase current | int32_t 또는 float | A, polarity와 gain 정의 |
-| electrical angle | fixed-point/float | rad 또는 turn, wrap convention 명시 |
-| speed | fixed-point/float | rad/s 또는 rpm, 기계/전기 기준 명시 |
+| ADC 원시값 | uint16_t | 0…ADC 코드 최댓값, 샘플 시각 정보 포함 |
+| 상전류 | int32_t 또는 float | A, 극성과 이득 정의 |
+| 전기각 | 고정소수점/부동소수점 | rad 또는 turn, 순환 규약 명시 |
+| 속도 | 고정소수점/부동소수점 | rad/s 또는 rpm, 기계/전기 기준 명시 |
 | 시각 정보(timestamp) | uint32_t | timer tick, clock source/version 명시 |
-| duty | normalized/fixed-point | 0…1 또는 0…Qmax, PWM polarity 명시 |
-| status | enum/bit mask | valid/fault flags 분리 |
+| 듀티 | 정규화 값/고정소수점 | 0…1 또는 0…Qmax, PWM 극성 명시 |
+| 상태 | enum/비트 마스크 | 유효/고장 플래그 분리 |
 
 raw ADC code를 Ampere로 바꾸는 한 가지 이상 모델은
 
@@ -266,9 +266,9 @@ int16_t q15_mul(int16_t a, int16_t b)
 | 스택(stack)                | 함수 프레임, 지역 변수, 반환 상태
 |       ↓ 또는 구현별 방향   |
 |                           |
-|       free space          |
+|       여유 공간          |
 |                           |
-| 힙(heap, 사용 시)             | dynamic allocation
+| 힙(heap, 사용 시)         | 동적 메모리 할당
 |                           |
 | .bss / .data              | 정적·전역 객체
 | .rodata                   | 읽기 전용 상수
@@ -350,9 +350,9 @@ malloc/free는 단편화(fragmentation), 실패, 실행시간 변동, ownership 
 | 키워드 | 보장/의미 | 보장하지 않는 것 |
 |---|---|---|
 | const | 해당 lvalue를 통한 수정 금지 | 물리 메모리가 ROM이라는 뜻 아님 |
-| volatile | volatile access를 observable side effect로 취급 | 원자성(atomicity), lock, inter-thread ordering |
-| _Atomic | C atomic object와 메모리 순서 규칙 | 타깃에서 잠금 없는(lock-free), 인터럽트 서비스 루틴(ISR)에서 안전한 보장 |
-| static | scope/linkage/저장 기간(storage duration)에 따라 의미 | 자동으로 thread-safe 아님 |
+| volatile | volatile 접근을 관측 가능한 부수 효과로 취급 | 원자성, 잠금, 스레드 간 순서 보장 아님 |
+| _Atomic | C 원자 객체와 메모리 순서 규칙 | 타깃의 잠금 없는 구현 또는 ISR 안전성을 자동 보장하지 않음 |
+| static | 범위/linkage/저장 기간에 따라 의미 | 자동으로 스레드 안전하지 않음 |
 
 ### 7.1 const 한정자
 
@@ -452,12 +452,12 @@ MCU 레지스터 / 실리콘 / 보드 배선
 
 | 계층 | 책임 | 금지할 행위 |
 |---|---|---|
-| Application | mode/command, system policy, state transition | register 직접 조작 |
-| Control | FOC, PI, estimator, saturation | 통신 parser나 flash write |
-| Middleware | CAN/UART protocol, NVM, logger, scheduler service | 제어 상태를 임의 변경 |
-| Driver | ADC/PWM/QEP/DMA peripheral API | 제품 운전 정책 결정 |
-| 하드웨어 추상화 계층(HAL)/Platform | board/MCU binding, time, IRQ, reset, memory barrier | motor-control algorithm |
-| 보드 지원 패키지(BSP)/Board config | pin/connector/clock routing evidence | 근거 없는 pin assumption |
+| 응용 계층 | 모드/명령, 시스템 정책, 상태 전이 | 레지스터 직접 조작 |
+| 제어 계층 | FOC, PI, 추정기, 포화 | 통신 파서나 Flash 기록 |
+| 미들웨어 | CAN/UART 프로토콜, NVM, 로거, 스케줄러 서비스 | 제어 상태를 임의 변경 |
+| 드라이버 | ADC/PWM/QEP/DMA 주변장치 API | 제품 운전 정책 결정 |
+| 하드웨어 추상화 계층(HAL)/플랫폼 | 보드/MCU 연결, 시간, IRQ, 리셋, 메모리 장벽 | 모터 제어 알고리즘 |
+| 보드 지원 패키지(BSP)/보드 설정 | 핀/커넥터/클록 연결 근거 | 근거 없는 핀 가정 |
 
 하드웨어 추상화 계층(HAL)은 보편적인 API를 제공하고, LL/드라이버는 더 낮은 수준의 장치 기능을 제공한다. 추상화가 지나치면 timing/feature가 숨겨질 수 있으므로 fast current loop에서는 명시적인 target-specific path를 허용하되 그 구현을 platform layer에 격리한다.
 
@@ -671,15 +671,15 @@ int32_t pi_step_q15(const pi_config_t *cfg,
 
 ### 11.2 이식 경계(port seam)
 
-| 기능 | production adapter | host 가짜 구현(fake) |
+| 기능 | 실제 제품 어댑터 | 호스트 가짜 구현(fake) |
 |---|---|---|
-| ADC | peripheral 드라이버 + DMA | 배열에서 가상 sample 제공 |
+| ADC | 주변장치 드라이버 + DMA | 배열에서 가상 샘플 제공 |
 | PWM | ePWM 드라이버 | duty command 기록 |
 | QEP | 하드웨어 카운터 스냅샷 | 가상 위치/시각 정보 |
-| clock | timer/cycle counter | deterministic 가짜 구현(fake) time |
-| 임계 구역(critical section) | target IRQ mask/atomic | host mutex/test lock |
-| NVM | flash 드라이버 | RAM byte array |
-| communication | CAN/UART 드라이버 | injected frame |
+| clock | 타이머/사이클 카운터 | 결정론적 가상 시각 |
+| 임계 구역(critical section) | 타깃 IRQ mask/atomic | 호스트 mutex/시험 잠금 |
+| NVM | Flash 드라이버 | RAM 바이트 배열 |
+| 통신 | CAN/UART 드라이버 | 주입된 프레임 |
 | 고장 출력 | 독립 하드웨어 인터페이스 | 상태 전이 단언 |
 
 Control module은 MCU 레지스터 함수를 직접 호출하지 않고 정의된 input snapshot을 받아 output command를 반환하도록 설계한다.
@@ -774,14 +774,14 @@ AEL-002의 실제 compiler/SDK/build system은 TBD다. 현재 저장소 CI의 GC
 - [ ] 모든 overflow, divide-by-zero, shift, index, length가 검토됐는가?
 - [ ] pointer lifetime, alignment, aliasing, struct padding이 안전한가?
 
-### Concurrency와 real-time
+### 동시성과 실시간성
 - [ ] ISR/task/DMA ownership이 명시됐는가?
 - [ ] volatile을 atomic/mutex 대용으로 쓰지 않았는가?
 - [ ] atomic 잠금 없는(lock-free)/인터럽트 서비스 루틴(ISR)에서 안전한 근거가 있는가?
 - [ ] 임계 구역(critical section) 길이와 interrupt latency를 검토했는가?
 - [ ] WCET/deadline/overrun 경로를 검토했는가?
 
-### Control과 safety
+### 제어와 안전
 - [ ] Chapter 08 normalization/phase order/current sign과 일치하는가?
 - [ ] Chapter 09 angle direction/offset/시각 정보(timestamp)/validity와 일치하는가?
 - [ ] Chapter 10 ADC aperture/DMA ownership/PWM update deadline과 일치하는가?
@@ -853,20 +853,20 @@ Timer tick이 100 MHz라면 tick=10 ns다. sensor와 ADC aperture의 차이가 1
 
 | 항목 | 상태 | 확정에 필요한 근거 |
 |---|---|---|
-| MCU order code·silicon revision | TBD | BOM/실물 마킹/datasheet |
-| Compiler·version·ABI·C standard | TBD | 승인된 toolchain manifest |
-| SDK version·commit | TBD | 실제 설치/프로젝트 source |
-| startup/vector table/runtime | TBD | SDK startup source와 linker entry |
-| flash/RAM/TCM/CLA/DMA 메모리 맵(memory map) | TBD | exact MCU TRM + linker map |
-| stack/heap size·ISR stack | TBD | 호출 그래프(call graph), map, compiler report |
-| FPU/CLA support와 context cost | TBD | exact MCU + 컴파일러 ABI |
-| atomic 잠금 없는(lock-free)/ISR behavior | TBD | compiler docs + generated code |
-| fixed-point Q format/scaling | TBD | motor/sensor range와 error budget |
-| linker sections/DMA alignment/cache | TBD | linker file + TRM |
-| 하드웨어 추상화 계층(HAL)/드라이버 peripheral mapping | TBD | board schematic + exact SDK |
-| fault output/reset/재활성화(re-arm) policy | TBD | 회로도, gate 드라이버 datasheet, safety review |
-| parameter NVM layout/CRC/version | TBD | memory technology + schema decision |
-| build flags/static-analysis profile | TBD | toolchain and project policy |
+| MCU 주문 코드·실리콘 리비전 | TBD | BOM/실물 마킹/데이터시트 |
+| 컴파일러·버전·ABI·C 표준 | TBD | 승인된 도구체인 명세 |
+| SDK 버전·커밋 | TBD | 실제 설치/프로젝트 소스 |
+| 시작 코드/벡터 테이블/런타임 | TBD | SDK 시작 코드와 링커 진입점 |
+| Flash/RAM/TCM/CLA/DMA 메모리 맵 | TBD | 정확한 MCU TRM + 링커 맵 |
+| 스택/힙 크기·ISR 스택 | TBD | 호출 그래프, 맵 파일, 컴파일러 보고서 |
+| FPU/CLA 지원과 문맥 전환 비용 | TBD | 정확한 MCU + 컴파일러 ABI |
+| atomic 잠금 없는 구현/ISR 동작 | TBD | 컴파일러 문서 + 생성 코드 |
+| 고정소수점 Q 형식/스케일 | TBD | 모터/센서 범위와 오차 예산 |
+| 링커 섹션/DMA 정렬/캐시 | TBD | 링커 파일 + TRM |
+| 하드웨어 추상화 계층(HAL)/드라이버 주변장치 연결 | TBD | 보드 회로도 + 정확한 SDK |
+| 고장 출력/리셋/재활성화 정책 | TBD | 회로도, 게이트 드라이버 데이터시트, 안전 검토 |
+| 파라미터 NVM 배치/CRC/버전 | TBD | 메모리 기술 + 스키마 결정 |
+| 빌드 플래그/정적 분석 설정 | TBD | 도구체인 및 프로젝트 정책 |
 
 F280039C가 이전 프로젝트 맥락에서 후보로 언급되었더라도, 정확한 보드 revision·compiler·SDK 조합을 다시 확인하기 전에는 위 항목을 확정하지 않는다. 다른 플랫폼의 C ABI·startup·atomic 구현을 혼용하지 않는다.
 
