@@ -116,3 +116,8 @@
 - 수식은 Markdown math로 표시하고 바로 아래 한국어 평문으로 의미·단위·가정을 설명한다. 이상 피크 계산과 설계 정격을 구분한다.
 - TI 공식 문서 제목·문서번호·부품명·API/핀 식별자는 원문 보존, 설계 판단과 적용 한계는 한국어로 기록한다.
 - 네이티브 KiCad 파일이 아직 없으므로 회로도/PCB 완료 및 ERC/DRC 통과로 표시하지 않는다.
+
+
+## AEL-002 native CAD status — 2026-11-29
+
+The initial native KiCad files and 100-pin symbol/pad map have been added. This is a **partial capture**: MCU symbol and PCB placement only. Power/reset/boot/JTAG wiring, external connectors, nets, copper routing and final land-pattern approval remain incomplete. The provisional pad size is not a manufacturer-approved land pattern. KiCad ERC/DRC and exact-SHA Push/PR CI status must be reported separately; a job being skipped is not a pass. **NO STACK / NO POWER**.

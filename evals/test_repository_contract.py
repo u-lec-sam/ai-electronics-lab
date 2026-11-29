@@ -1,6 +1,7 @@
 """Guard critical AI Electronics Lab repository and operating contracts."""
 from pathlib import Path
 import csv
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]

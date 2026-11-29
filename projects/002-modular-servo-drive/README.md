@@ -312,3 +312,14 @@ CI는 기존 저장소 테스트와 Python 출처/계약 테스트에 더해 엄
 BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널을 갖지만, F280039C의 실제 ADC SOC 동시 샘플링·DMA route·aperture·calibration은 미확정이다. SENS007 OCP는 comparator/OR/U12/U4 OE의 조합형 PWM-buffer inhibit이며 MCU-visible latch나 직접 gate-driver shutdown으로 입증되지 않는다. R79를 유지하고 의심 OCP 이후 host disable 및 감독 재무장을 요구한다.
 
 실제 Rs/Ld/Lq/psi_f/p/Iphase/Vdc/Ts/Td/tdead/fPWM/ADC route/PI gains/PM/GM 및 보호 한계는 모두 TBD / NOT MEASURED다. 16장의 FOC-IL-001~012와 FI16-01~25는 설계/Host/SIL 시험 사양이며 물리 시험 완료를 뜻하지 않는다. **NO STACK / NO POWER**.
+
+
+## 18. Native KiCad controller-board capture — 2026-11-29
+
+- [Native schematic](hardware/AEL-002_CONTROL_BOARD.kicad_sch)
+- [Native PCB placement checkpoint](hardware/AEL-002_CONTROL_BOARD.kicad_pcb)
+- [Custom F280039C PZ symbol](hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym)
+- [Provisional PZ LQFP100 footprint](hardware/AEL_F28003x.pretty/TMS320F280039C_PZ_LQFP100_PROVISIONAL.kicad_mod)
+- [Pin, package, footprint and connector-contract audit](hardware/F280039C_PZ_CAD_AUDIT.md)
+
+The symbol and footprint each contain 100 numbered pins/pads generated from the existing CSV. The package outline is checked against TI SPRSP61C Rev. C and TI PZ mechanical drawing 4040149/B. The footprint pad dimensions are **provisional**, not a TI-recommended land pattern. The schematic currently places the MCU symbol only; power/decoupling/reset/boot/JTAG and PWM/ADC/eQEP/MCAN circuits are not yet wired. The PCB currently places U1 only; it has no nets or copper routing. Connector electrical levels, isolation and pinouts remain TBD. Do not fabricate or energize. **NO STACK / NO POWER**.

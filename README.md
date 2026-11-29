@@ -124,3 +124,8 @@ CI 통과는 실행된 자동 검사만 통과했다는 뜻입니다. KiCad 네�
 4. 실질적인 작업 보고에는 현재 검증 결과와 다음 작업 실행 경로를 제공합니다.
 
 **현재 기본 언어는 한국어입니다.** 영문 자료가 필요한 경우에도 한국어 해설과 설계 적용 범위를 함께 제공합니다.
+
+
+## AEL-002 native KiCad checkpoint
+
+The low-voltage controller board now has an initial native KiCad symbol, schematic placement and PCB placement checkpoint. See [CAD audit and connector contracts](projects/002-modular-servo-drive/hardware/F280039C_PZ_CAD_AUDIT.md). This is preliminary and explicitly not a complete wired design or fabrication release; no nets or routing are claimed. **NO STACK / NO POWER**.

@@ -784,3 +784,12 @@
 - 정확한 HEAD `69cc43f4188df078f2632d54c4a072a892f4bc9b`의 Push/PR workflow #796 (run ID 46245269176) success. Scaffold contract tests 46개 통과, C scaffold, parameter schema/provenance, parameter-store/payload-codec host tests 통과.
 - KiCad job은 native .kicad_sch/.kicad_pcb가 없어 CLI 설치/ERC/DRC가 skipped. 이는 성공한 ERC/DRC가 아니다.
 - PR #3 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## 2026-11-29 — native KiCad checkpoint
+
+- Verified starting HEAD: 24020f2406c8ebc68460ce8dd055b9b20c75c8ca; PR #3 Open/Draft/Unmerged.
+- Added native KiCad schematic/PCB placement files, 100-pin custom symbol, 100-pad provisional footprint, package/pin audit and a regression test. New checkpoint SHA: f35cb42aa33ba3ca2d2126250d2f91cda0c6b52e.
+- Exact SHA CI runs: Push #802 and PR #803 were started; results pending at this snapshot. Earlier PR #801 passed scaffold tests but skipped KiCad CLI/ERC/DRC because no CAD files existed.
+- CAD is deliberately incomplete: schematic U1 symbol placement only; no power/reset/boot/JTAG wiring; PCB U1 placement only; no nets or routing. Footprint pads are provisional; TI drawing is package outline, not recommended land pattern.
+- No physical work or power-up. **NO STACK / NO POWER**. PR #3 remains Open/Draft/Unmerged.

@@ -68,3 +68,10 @@
 
 
 **2026-11-29 pin-map update:** F280039C PZ 100-pin package signal map and preliminary ePWM/ADC/eQEP/MCAN/JTAG assignments have been recorded in `design/TMS320F280039C_PZ_100PIN_PINMAP.csv`. Next step is custom KiCad symbol creation and independent package/land-pattern audit, then schematic capture, PCB placement/routing and ERC/DRC. Native KiCad files do not yet exist.
+
+
+## 2026-11-29 — AEL-002 native CAD checkpoint
+
+**산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
+
+**다음 활성 작업:** electrical pin type + C2000Ware/SysConfig/errata audit, TI package land pattern review, then wire the complete power/reset/boot/debug circuit and add connector blocks with explicit TBD contracts. Do not claim completion of the requested power circuit or routing. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.

@@ -399,3 +399,15 @@ The Chapter 14 GD verification matrix distinguishes document/model work from any
 TI SPRSP61C Rev. C §5.1 Figure 5-1 provides the 100-pin PZ package pin diagram; §5.2 Table 5-1 provides peripheral mux assignments. AEL pin-map CSV records all 100 physical pin numbers and the package-visible signal names. Candidate assignments are ePWM1A/B GPIO0/1 on pins 79/78, ePWM2A/B GPIO2/3 on 77/76, ePWM3A/B GPIO4/5 on 75/89; ADCINA0/ADCINB0/ADCINC0 on pins 23/41/20; ADCINA1/ADCINA2 on pins 22/17; eQEP1 A/B/index on GPIO20/21/23 pins 48/49/81; MCAN TX/RX on GPIO50/51 pins 9/10; JTAG TCK/TMS/TDI/TDO on pins 60/62/63/61. See `design/TMS320F280039C_PZ_100PIN_PINMAP.csv` and `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`.
 
 **Limit:** These are datasheet-derived candidate pin selections. SDK SysConfig/HAL ownership, boot/debug interactions, ADC simultaneous sampling/acquisition windows, silicon errata, package land pattern, schematic/PCB ERC/DRC and firmware integration remain pending. Do not claim a finished controller PCB.
+
+
+## 2026-11-29 — F280039C PZ KiCad source review
+
+| Claim | Primary source | Cross-check / limitation | Disposition |
+|---|---|---|---|
+| PZ is 100-pin LQFP, nominal 16 × 16 mm envelope and 14 × 14 mm body | TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §5.1 / package table, https://www.ti.com/lit/ds/sprsp61c/sprsp61c.pdf | Figure 5-1 is top-view pin map; package table provides nominal dimensions. | Confirmed as package outline only |
+| PZ lead pitch and lead geometry | TI mechanical drawing PZ (S-PQFP-G100), 4040149/B 11/96, https://www.ti.com/lit/ml/mtqf013/mtqf013.pdf | 0.50 mm pitch, 0.17–0.27 mm lead width, 0.45–0.75 mm lead length, 13.80–14.20 mm body, 15.80–16.20 mm lead span. Generic PZ drawing is package outline, not recommended land pattern. | Conditional; verify exact current package data |
+| Candidate ePWM/ADC/eQEP/MCAN mux | SPRSP61C Rev. C Tables 5-1/5-3 | Must reconcile exact C2000Ware/SysConfig, silicon revision/errata and board-level conflicts. | Candidate, not frozen |
+| 1.50 × 0.30 mm pads in provisional footprint | AEL CAD calculation placeholder | Not specified as TI-recommended PCB pad dimensions; requires IPC-7351 goal, assembly capability and supplier review. | Provisional only; not for fabrication |
+
+Access date: 2026-11-29. CAD checkpoint SHA: f35cb42aa33ba3ca2d2126250d2f91cda0c6b52e. No physical measurement or assembly performed.
