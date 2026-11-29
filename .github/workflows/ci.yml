@@ -54,8 +54,10 @@ jobs:
           shopt -s globstar nullglob
           files=(projects/**/*.kicad_sch)
           for f in "${files[@]}"; do
-            kicad-cli sch erc --exit-code-violations "$f"
+            rc=0
+            kicad-cli sch erc --exit-code-violations "$f" || rc=$?
             cat "$(basename "${f%.kicad_sch}")-erc.rpt"
+            exit "$rc"
           done
       - name: DRC when boards exist
         if: ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
@@ -64,12 +66,14 @@ jobs:
           shopt -s globstar nullglob
           files=(projects/**/*.kicad_pcb)
           for f in "${files[@]}"; do
-            kicad-cli pcb drc --exit-code-violations "$f"
+            rc=0
+            kicad-cli pcb drc --exit-code-violations "$f" || rc=$?
             cat "$(basename "${f%.kicad_pcb}")-drc.rpt"
+            exit "$rc"
           done
 
       - name: Upload KiCad ERC/DRC reports
-        if: always() && hashFiles('projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
+        if: always() && hashFiles('*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
         uses: actions/upload-artifact@v4
         with:
           name: kicad-validation-reports-${{ github.sha }}
