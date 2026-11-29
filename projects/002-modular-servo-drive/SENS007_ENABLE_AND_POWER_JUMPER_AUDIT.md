@@ -186,3 +186,12 @@ TMP302 OUT is open-drain active-low and remains low after threshold crossing unt
 - SN74LVC1G332 Single 3-Input Positive-OR Gate datasheet SCES489E: https://www.ti.com/lit/ds/symlink/sn74lvc1g332.pdf
 - SENS007 Rev A schematic: https://www.ti.com/lit/df/sluray0a/sluray0a.pdf
 - BOOSTXL-3PHGANINV User Guide: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
+
+
+## 11. Chapter 16 전류 루프·재무장 요구사항과의 교차 검토
+
+- SENS007의 OCP chain은 IA/IB/IC comparator → U16 3-input OR → IComp → U12 2-input OR with nEn_uC → internal nEnable → U4 active-low OE다. 이 문서상 경로는 조합형 PWM-buffer inhibit이며 MCU-visible OCP latch/status가 아니다.
+- Comparator가 deassert되고 host nEn_uC가 enable 상태로 남으면 U4 buffer가 다시 enable될 가능성이 있다. Controller requirement: suspected OCP 이후 host disable 유지, software FAULT_LATCH 기록, PWM safe-state 확인, 원인 제거 및 supervised explicit re-arm. 실제 자동 재활성화/응답시간은 동적 시험하지 않았다.
+- Chapter 16의 current-loop invalid-sample/overcurrent logic은 이 보드 OCP chain을 대체하지 않는다. ePWM CBC/OST routing·output action·ISR·flag clear·re-arm은 F280039C target project source에서 확인되지 않았으며 generic SPRAD12A 설명만으로 설정을 추정하지 않는다.
+- R79 0-Ω OCP link는 제거·우회하지 않는다. TMP302 OT(GPIO48)는 별도 active-low thermal alert이며 sensor hysteresis는 software fault latch가 아니다.
+- No board inspection, continuity check, comparator injection, thermal test, PWM output observation, stacking or power-up was performed. **NO STACK / NO POWER**.

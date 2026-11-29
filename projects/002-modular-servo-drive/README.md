@@ -274,3 +274,12 @@ CI는 기존 저장소 테스트와 Python 출처/계약 테스트에 더해 엄
 - [아카데미 18장 — 파라미터 식별·커미셔닝](../../docs/academy/18-motor-load-parameter-identification-and-commissioning.md)
 - [아카데미 19장 — 파라미터 저장·무결성·롤백](../../docs/academy/19-parameter-store-schema-integrity-and-rollback-verification.md)
 - [전체 언어 감사표](../../docs/LANGUAGE_AUDIT.md)
+
+
+## 17. PMSM FOC 전류 루프 교차 검토 — 아카데미 16장
+
+16장은 Chapter 08 좌표계, Chapter 10 PWM/ADC 실시간 경로, Chapter 15 전류 센싱 및 BOOSTXL/SENS007 인터페이스를 연결한다. 전류 지령 감독기, deadtime/전압 오차 보상, PWM ZOH, sample-to-actuation delay, 전류 재구성 관측 가능성, ADC validity, anti-windup 및 독립 trip/re-arm 요구사항을 다룬다.
+
+BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널을 갖지만, F280039C의 실제 ADC SOC 동시 샘플링·DMA route·aperture·calibration은 미확정이다. SENS007 OCP는 comparator/OR/U12/U4 OE의 조합형 PWM-buffer inhibit이며 MCU-visible latch나 직접 gate-driver shutdown으로 입증되지 않는다. R79를 유지하고 의심 OCP 이후 host disable 및 감독 재무장을 요구한다.
+
+실제 Rs/Ld/Lq/psi_f/p/Iphase/Vdc/Ts/Td/tdead/fPWM/ADC route/PI gains/PM/GM 및 보호 한계는 모두 TBD / NOT MEASURED다. 16장의 FOC-IL-001~012와 FI16-01~25는 설계/Host/SIL 시험 사양이며 물리 시험 완료를 뜻하지 않는다. **NO STACK / NO POWER**.

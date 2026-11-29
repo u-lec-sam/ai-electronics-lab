@@ -693,3 +693,18 @@
 - KiCad job succeeded; CLI installation, ERC and DRC were skipped because native KiCad schematic/PCB files are absent. No ERC/DRC pass is claimed.
 - README portal on exact SHA eee11a36818ee3829fccb21ca724ad1c59783559: 67 Markdown links, 47 unique internal targets, 0 missing.
 - This project-state ledger update creates a new branch HEAD; exact Push/PR CI must be rechecked on that final metadata commit before the work is reported fully validated.
+
+
+## 2026-11-29 — Chapter 16 PMSM FOC current-loop cross-review
+
+- 작업 기준: PR #3 branch agent/ael-002-48v-modular-servo-brief HEAD 5a69cf3b023d28cc6fc41b26e22c046b1b52beab; PR #3 Open/Draft/Unmerged. 당시 정확한 SHA의 Push CI #712와 PR CI #713은 모두 success였다.
+- Chapter 16의 d/q plant·decoupling signs·parallel PI·Euler/Tustin·SVPWM voltage limit·anti-windup을 다시 검토하고, Chapter 10 PWM/ADC event path와 Chapter 15 amplifier/ADC validity를 연결했다.
+- ZOH frequency response, equivalent delay 중복 계상 방지, inner/outer loop bandwidth hierarchy, phase/gain margin 및 uncertainty review를 보강했다. 5–10× cascade ratio는 initial heuristic으로만 명시했다.
+- Deadtime/device propagation/device drop/minimum-pulse voltage error를 bounded feed-forward로 다루고, 근사식은 magnitude only로 제한했다. 보상 부호는 actual current direction/PWM polarity로 유도하며 중복 보상을 금지했다.
+- Current-reference supervisor에 dq vector, phase peak/RMS conversion, sensor/ADC/motor/thermal/voltage feasibility, slew 및 field-weakening/MTPA constraints를 추가했다. 실제 limits는 TBD.
+- Current observability를 3 inline / 2 shunt / single DC-link shunt로 분리했다. ADC aperture, amplifier settling, PWM blanking, channel skew, DMA ownership, timestamp/sample age, rank-deficient measurement windows에서 invalid sample을 reject하도록 명시했다.
+- BOOSTXL user guide/SENS007 schematic 기준 3 INA240 inline channels와 OCP comparator→U16→U12→U4 OE 경로를 교차 검토했다. OCP는 combinational PWM-buffer inhibit이며 MCU-visible latch/direct driver shutdown/TZ route/STO로 입증되지 않는다. Comparator deassert 시 host enable이 유지되면 재활성화될 수 있어 host disable 및 supervised re-arm 필요. R79 유지.
+- Added FOC-IL-009~012 and FI16-21~25; added Chapter 16 Korean-first cross-domain regression test. Existing tests preserved without weakening.
+- Updated Chapter 16, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, AEL-002 README and BOOSTXL/SENS007 documentary cross-reference sections.
+- No target build, simulation, Bode analysis, ADC timing capture, physical current measurement, OCP/OT injection, board inspection, stacking, power-up, motor test or HIL was performed. All AEL-002 hardware/target parameters remain TBD / NOT MEASURED. **NO STACK / NO POWER**.
+- This state note is a work record, not final validation. Exact final SHA Push/PR CI and README link validation must be confirmed after the commit.

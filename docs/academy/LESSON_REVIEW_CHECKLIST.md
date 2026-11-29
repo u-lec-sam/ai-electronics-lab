@@ -257,3 +257,21 @@
 - [ ] USB/XDS110/MCU GND, PGND, signal GND, instrument earth, regenerative sink, supply limits와 pin-1 orientation의 physical inspection hold를 유지했다.
 - [ ] Actual board revision, pin-1, jumper population, continuity, GPIO23 firmware ownership, OCP/OT dynamic behavior, current/thermal ratings는 NOT INSPECTED / NOT MEASURED로 유지했다.
 - [ ] No physical stacking, power, motor, HIL, continuity or protection test was performed. NO STACK / NO POWER remains active.
+
+
+## S. PMSM FOC 전류 루프·샘플 관측·PWM 비이상성 (Chapter 16 해당 시)
+- [ ] PMSM d/q 전압식, Chapter 08 Park 부호/정규화, \(\omega_e=p\omega_m\), pole-pair 정의를 대입 검산했다.
+- [ ] PI가 parallel form인지 normalized form인지 확인하고, Forward Euler/Backward Euler/Tustin의 상태·인덱스·초기화·포화 갱신식을 서로 섞지 않았다.
+- [ ] Magnitude-optimum 초기 이득의 pure-delay/exact-cancellation 가정, ZOH의 \(e^{-j\omega T_s/2}\mathrm{sinc}(\omega T_s/2)\), PWM shadow-load 및 sample-to-actuation 지연을 중복 합산하지 않았다.
+- [ ] discrete open-loop 주파수 응답으로 PM/GM·민감도·폐루프 응답을 검토하고, 5–10× cascade bandwidth 분리는 초기 휴리스틱으로만 취급했다.
+- [ ] vector saturation, axis priority, Vdc reserve, modulation/minimum-pulse clipping 및 실제 적용 전압 추정값을 anti-windup residual에 반영했다.
+- [ ] deadtime/device propagation/device drop/minimum-pulse voltage error의 크기·부호·current polarity·zero-current hysteresis를 검토하고 기존 PWM library compensation과 중복되지 않게 했다.
+- [ ] current reference의 dq vector/phase peak/RMS, sensor/ADC range, motor continuous/peak/thermal derating, voltage feasibility 및 slew limit를 별도 감독 계층에서 정의했다.
+- [ ] 3-inline/2-shunt/single-DC-link 토폴로지별 current observability, measurement matrix rank, active-vector window, amplifier settling, ADC aperture, sample skew 및 reconstruction assumption을 구분했다.
+- [ ] ADC validity에는 timestamp/age, saturation, overrun, channel coherence, DMA buffer ownership, PWM sector/sample window와 calibration status가 포함된다. Invalid data를 0 A 또는 stale value로 정상 피드백 처리하지 않는다.
+- [ ] BOOSTXL의 3 INA240 inline channels와 실제 F280039C ADC SOC/DMA/ISR mapping을 구분하고, 후자는 target evidence 전까지 TBD로 유지했다.
+- [ ] SENS007 comparator→U16→U12→U4 OE path를 combinational PWM-buffer inhibit로 기술하고 MCU-visible latch, direct driver shutdown, TZ route 또는 STO라고 과장하지 않았다.
+- [ ] Hardware comparator/inhibit, MCU CBC/OST, software FAULT_LATCH, thermal OT and supervised explicit re-arm are separate safety layers; comparator deassert does not authorize automatic restart.
+- [ ] FOC-IL-001~012 및 FI16-01~25의 ID·기대 증거를 유지하고, host/SIL/model evidence와 physical protection evidence를 구분했다.
+- [ ] Motor parameters, phase/dq current limits, bus range, PWM/ADC timing, deadtime, voltage compensation, bandwidth and PM/GM remain TBD / NOT MEASURED until source/target evidence exists.
+- [ ] No target build, physical current measurement, OCP/OT injection, board stacking, power-up, motor test or HIL is claimed; **NO STACK / NO POWER** remains active.

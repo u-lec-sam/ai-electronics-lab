@@ -461,5 +461,29 @@ class RepositoryContractTests(unittest.TestCase):
         )
 
 
+    def test_chapter16_cross_domain_current_loop_contract(self):
+        chapter = (
+            ROOT / "docs/academy/16-pmsm-foc-current-loop-design-and-tuning.md"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "### 5.5 PWM 비이상 전압 오차와 데드타임 보상",
+            "### 5.6 전류 지령의 크기·변화율·운전영역 제한",
+            "### 6.4 전류 샘플 유효성과 전류 재구성 관측 가능성",
+            "### 6.5 독립 하드웨어 차단·고장 래치·재무장 경로",
+            "### 7.3 PWM 영차 유지(ZOH)와 이산시간 주파수 응답",
+            "### 7.4 전류 루프 대역폭과 외부 루프 분리",
+            "H_{ZOH}(j\\omega)", "I_{dq,pk,max}",
+            "FOC-IL-009", "FOC-IL-010", "FOC-IL-011", "FOC-IL-012",
+            "FI16-21", "FI16-22", "FI16-23", "FI16-24", "FI16-25",
+            "SPRACT7", "TIDA-00778", "SPRAD12A",
+            "U16 OR", "U12 OR", "U4 active-low OE",
+            "NO STACK / NO POWER", "TBD",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, chapter)
+        self.assertIn("GPIO23", chapter)
+        self.assertIn("R79", chapter)
+
+
 if __name__ == "__main__":
     unittest.main()

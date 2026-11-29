@@ -24,12 +24,23 @@
 
 ## 활성 다음 작업
 
-### Chapter 16 — PMSM FOC 전류 루프 설계·튜닝 교차 검증
+### Chapter 16 — PMSM FOC 전류 루프 교차 검증 및 한국어 기술 보강
 
-**선정 이유:** Chapter 10 타이밍·ADC aperture와 Chapter 15 전류 측정 경로, BOOSTXL/SENS007의 문서상 PWM/current/OCP/enable 인터페이스를 검토했다. 다음은 Chapter 16의 PMSM FOC current-loop 수식·좌표계·PI discretization·decoupling·voltage saturation·anti-windup·sample-to-actuation delay·bandwidth separation을 이 문서들의 조건과 교차 검증한다. 실제 AEL-002 motor/MCU/current sensor/PWM/ADC values는 TBD로 유지하고 계산·SIL/host tests를 중심으로 진행한다.
+**범위:** Chapter 16의 d/q plant·decoupling 부호·parallel PI·Forward/Backward Euler/Tustin·SVPWM vector limit·anti-windup을 Chapter 08/10/15 및 BOOSTXL/SENS007 문서와 대조한다. ZOH와 PWM update delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse voltage compensation, phase peak/RMS·slew·thermal current-reference limits, 3-inline/2-shunt/single-DC-link current observability, ADC aperture/sample validity/DMA ownership, SENS007 comparator/OCP/enable/Trip Zone/re-arm 경로를 검토한다.
 
+**완료 기준:** 수식·단위·부호·API/코드 심볼·공식 문서 제목/링크·FOC-IL/FI16 시험 ID를 보존하고, 새 계약 회귀 테스트를 추가하며 기존 테스트를 삭제·약화하지 않는다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, PROJECT_STATE 및 이 큐를 실제 상태로 갱신한다. README 링크를 검사하고 최종 정확한 SHA의 Push/PR CI를 확인한다.
 
+**차단/안전 경계:** AEL-002 motor/MCU/SDK/current sensor/ADC/PWM/deadtime/current limit/PI gain/bandwidth/PM/GM은 TBD / NOT MEASURED다. 타깃 빌드, 측정, SIL/HIL 또는 물리 보호 시험을 수행했다고 주장하지 않는다. **NO STACK / NO POWER** 유지. PR #3은 Draft/Open으로 유지하고 병합하지 않는다.
 
+**최신 진행 기록(2026-11-29, Chapter 16):**
+- 작업 시작 시 PR #3 작업 브랜치 HEAD `5a69cf3b023d28cc6fc41b26e22c046b1b52beab`, PR(open/draft/unmerged), Push CI #712 및 PR CI #713 성공을 확인했다.
+- Chapter 16의 기존 1차 한국어 교정을 Chapter 10 PWM/ADC event timing, Chapter 15 analog/current-sample validity, BOOSTXL 3x INA240 inline channels, SENS007 OCP/enable schematic path와 교차 검토했다.
+- ZOH 주파수 응답과 이중 지연 계상 방지, deadtime/device-drop/minimum-pulse voltage error compensation, phase peak/RMS·slew·thermal envelope, 3-inline/2-shunt/single-DC-link observability, ADC timestamp/age/DMA ownership 및 fault-trip/re-arm 경계를 추가했다.
+- SENS007 comparator→U16→U12→U4 OE는 조합형 PWM-buffer inhibit이며 MCU-visible latch, direct gate-driver shutdown 또는 STO로 입증되지 않는다고 명시했다. Comparator deassert 시 host enable이 유지되면 재활성화될 수 있으므로 host disable 및 감독 재무장을 요구했다.
+- FOC-IL-009~012와 FI16-21~25를 추가하고 기존 식별자·시험을 유지했다. Chapter 16 한국어 계약 회귀 테스트를 추가했다.
+- Chapter 16, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, PROJECT_STATE 및 BOOSTXL/SENS007/AEL-002 README 교차 참조를 갱신했다. 기존 테스트는 삭제·약화하지 않았다.
+- 문서/계산/정적 계약만 검토했다. Host/SIL 실행, target build, Bode/ADC timing capture, current reconstruction measurement, OCP/OT injection, board inspection, stacking, power-up, motor test 및 HIL은 수행하지 않았다. **NO STACK / NO POWER** 유지.
+- 이 개정의 최종 SHA Push/PR CI 및 README 링크 검증은 실행 후 기록한다. PR #3은 Open/Draft/Unmerged 유지한다.
 
 **최신 진행 기록(2026-11-29, BOOSTXL/SENS007):**
 - BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md와 SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md 전체를 TI 공식 guide·schematic·assembly·LaunchPad schematic·SDK release notes·정확한 component datasheet에 대조했다.

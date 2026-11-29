@@ -241,3 +241,12 @@ See [SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md](SENS007_ENABLE_AND_POWER_JUMPER_A
 - SENS007 OCP comparator/OR/U12/U4 path is combinational inhibit, not a documented MCU-visible latch; comparator deassertion may permit re-enable if host enable remains asserted. R79 must remain fitted. Require host disable and supervised explicit re-arm.
 - TMP302 active-low OUT has sensor 5°C/10°C hysteresis, not software latch. GPIO48 handling and firmware recovery are unverified; require software-latched OT, PWM safe state, host disable and explicit acknowledgement/re-arm after cooling.
 - Detailed source links and caveats in `SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md` §10. No source package, firmware, tests or CI definitions changed. No hardware activity. **NO STACK / NO POWER** remains.
+
+
+## 15. Chapter 16 전류 루프와의 인터페이스 교차 검토
+
+- EVM 가이드 SLUUBP1A Rev. A와 SENS007 Rev. A는 세 상의 INA240 인라인 전류 피드백 채널을 문서화한다. 이는 3-inline sensing topology다. Chapter 16의 single-DC-link-shunt 두 active-vector reconstruction 규칙을 이 EVM에 적용하지 않는다.
+- 세 채널이 실제 MCU에서 동시 샘플되는지, ADC SOC trigger/sequence, acquisition window, DMA buffer, sample-to-PWM update latency 및 current polarity/calibration은 정확한 F280039C SDK application source와 타깃 설정으로 확인해야 한다. 현재 확인되지 않았으므로 TBD다.
+- EVM의 3.5-A SDK table, product-page 7-A RMS/phase claim 및 guide의 12-A OCP/1-A hysteresis는 서로 다른 조건/목적의 자료다. Chapter 16 current-reference supervisor의 AEL current/thermal limits로 사용하지 않는다.
+- SENS007 OCP comparator chain은 U16/U12 logic을 통해 U4 PWM buffer OE를 제어한다. 이를 MCU-visible latched fault, ePWM Trip Zone input, direct gate-driver shutdown 또는 STO로 표현하지 않는다. Chapter 16에서 요구하는 host disable, software fault latch, downstream safe-state 확인 및 explicit re-arm은 별도 펌웨어/시스템 요구사항이다.
+- No actual ADC aperture, current reconstruction, PWM delay, deadtime, OCP response, thermal limit or current rating was measured. **NO STACK / NO POWER**.

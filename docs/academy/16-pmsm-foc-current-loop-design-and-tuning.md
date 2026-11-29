@@ -368,6 +368,31 @@ V_{lim}(k)=m\frac{V_{dc,meas}(k)}{\sqrt3}
 - SVPWM 듀티 제한, 최소 펄스 폭 및 데드타임 보상이 후단에서 적용되면 PI가 계산한 포화 잔차가 실제 구동기 잔차와 달라질 수 있다.
 - 안티 와인드업은 가능하면 **실제로 적용 가능한 d/q 전압 추정값**을 기준으로 피드백한다. 역변조(inverse modulation)/전압 재구성의 정확도와 갱신 timestamp도 명시한다.
 
+
+### 5.5 PWM 비이상 전압 오차와 데드타임 보상
+
+실제 평균 상전압은 데드타임(deadtime), 상·하단 소자 전파 지연 차이, 스위칭 천이, 최소 펄스 폭 제거, 소자 도통 전압 강하 및 DC 링크 측정 오차의 영향을 받는다. 이 오차는 전류 극성·변조 구간·전류 크기에 따라 달라지며 저속에서 전류 왜곡과 토크 리플을 만들 수 있다.
+
+단순한 2레벨 pole-voltage 근사에서 데드타임에 의한 평균 상전압 오차의 크기는 대략
+\[
+|\Delta v_{x,dt}|\approx V_{dc}\frac{t_{dt,eff}}{T_{PWM}},\qquad x\in\{a,b,c\}
+\]
+이다. \(t_{dt,eff}\)는 dead-band 설정값 하나가 아니라 상·하단 경로의 유효 비대칭 지연을 포함한다. 위 식은 크기 근사식이다. 부호는 전류 방향 정의, PWM 극성, 드라이버/소자 전파 지연 및 환류 경로에 따라 결정되므로 실제 스위칭 상태로 별도 유도한다. 부호를 확인하지 않은 채 sign(i_x) 보상식을 복사하지 않는다.
+
+상별 오차 모델을 정의하고 공통 모드 성분을 제거한 뒤 동일한 Clarke/Park 규약으로 d/q에 변환한다. 보상 전압은 feed-forward 합산 후 최종 벡터 제한기와 실제 변조기 한계를 통과시킨다. 전류가 0 부근이거나 부호 신뢰도가 낮으면 히스테리시스/블렌딩/보상 동결을 적용한다. PWM minimum-pulse clipping, duty clamp, device drop 및 bus-voltage error를 포함한 실제 적용 전압 추정값을 anti-windup 잔차에 반영한다.
+
+PWM/MCU 라이브러리가 같은 효과를 이미 보상한다면 중복 적용하지 않는다. BOOSTXL-3PHGANINV의 정확한 deadtime·driver propagation·minimum pulse·보상 구현은 TBD다. Host/SIL 검증 계획만 정의하며 물리 파형을 확인했다고 간주하지 않는다.
+
+### 5.6 전류 지령의 크기·변화율·운전영역 제한
+
+전류 PI 앞단에 독립적인 전류 지령 감독기(current-reference supervisor)를 둔다. 진폭 불변 Park 변환에서 균형 3상 정현파의 \(i_d,i_q\)는 상전류 피크와 같은 진폭 규약을 사용하므로 기본 원형 한계는
+\[
+\sqrt{i_d^{*2}+i_q^{*2}}\le I_{dq,pk,max}
+\]
+이다. 상전류 RMS 기준이면 \(I_{phase,pk}=\sqrt2 I_{phase,rms}\) 변환을 명시한다. 센서 full-scale, ADC 범위, 인버터/션트/증폭기 선형 범위, 모터 연속·피크 전류, 열 시정수 및 전원 제한 중 가장 보수적인 한계를 적용한다. RMS·peak·phase·dq 값을 혼동하지 않는다.
+
+IPMSM의 MTPA/약계자 운전에서는 허용 \(i_d\), 자석 감자 한계, 전압 타원, 속도 및 온도 한계를 함께 적용한다. 전압 포화가 지속되면 지령 감독기가 \(i_q^*\)를 낮추거나 승인된 약계자 정책을 적용한다. 샘플마다 \(|i_q^*[k]-i_q^*[k-1]|\le \dot I_{q,max}T_s\)와 같은 slew 제한을 적용하되 상위 루프 제한과 중복되는지 확인한다. 실제 vector/phase peak/RMS, slew, continuous/peak duration 및 derating은 AEL-002 TBD다.
+
 ## 6. 안티 와인드업, 적분기 초기화 및 무효 데이터
 
 ### 6.1 역계산 방식(Back-calculation)
@@ -402,6 +427,25 @@ x[k+1]=x[k]+K_iT_se[k]
 - 전류 지령 계단 변화는 토크/전류 변화율 제한기(slew limiter)와 전류 제한 감독기가 PI 앞단에서 제한한다.
 - 고장 해제 시 통신 명령만으로 적분기와 드라이브 고장을 해제/재무장(clear/re-arm)하지 않는다. 11~14장의 감독된 명시적 확인/재무장 계약을 유지한다.
 
+
+### 6.4 전류 샘플 유효성과 전류 재구성 관측 가능성
+
+각 샘플에는 ADC aperture timestamp, PWM 주기/섹터 식별자, 채널별 valid/saturated 상태, 변환 완료 및 DMA buffer sequence/ownership 정보가 연결되어야 한다. Aperture가 switching edge/blanking/amplifier settling과 겹치거나, ADC acquisition이 source impedance·S+H 정착보다 짧거나, DMA가 이전 buffer를 읽거나, channel timestamp skew/age가 한계를 넘거나, ADC overrun/clipping/amplifier recovery/calibration fault가 있으면 해당 tick을 무효 처리한다. PWM 섹터/듀티에서 재구성 방정식의 독립 전류 자유도를 구분할 rank가 부족한 경우도 무효다.
+
+- **3상 인라인 션트:** 각 상 전류를 직접 관측할 수 있지만 세 채널의 동시성, 허용 시간차, PWM 공통모드 천이 후 증폭기 정착을 확인해야 한다. BOOSTXL-3PHGANINV 문서는 3개의 INA240 인라인 채널을 제시하지만 F280039C ADC SOC 동시 샘플·DMA·aperture는 확정하지 않는다.
+- **2션트:** \(i_a+i_b+i_c=0\)으로 세 번째 전류를 재구성하려면 3선식 모터, 동일 시점의 두 상 샘플, 극성/offset 보정이 필요하다. Neutral/zero-sequence 경로를 무시할 수 없으면 식을 무조건 적용하지 않는다.
+- **단일 DC 링크 션트:** switching state에 따라 DC link current가 특정 상전류 조합을 나타낸다. 보통 서로 구분되는 두 active-vector 구간의 유효 샘플로 두 독립 자유도를 재구성한다. 각 창은 sensor/amplifier settling, blanking, ADC acquisition aperture 및 여유를 만족해야 한다. 짧은 벡터·섹터 경계·최소 펄스 제거로 두 방정식이 퇴화하거나 창이 사라지면 관측 불가다. PWM duty/phase compensation은 전압 왜곡과 대역폭 영향을 함께 평가한다.
+
+관측 불가 샘플을 이전 값, 0 A 또는 단일 측정값 복제로 정상 피드백처럼 대체하지 않는다. PI 적분 갱신과 PWM 요청은 정의된 hold/disable/fault 정책을 따르며 필요하면 상위 전류 지령을 0으로 천이시킨다. 허용 sample-age, channel skew, aperture, blanking 및 reconstruction rank 기준은 타깃 설정 확인 전까지 TBD다.
+
+### 6.5 독립 하드웨어 차단·고장 래치·재무장 경로
+
+소프트웨어 전류 루프는 ADC/DMA/CPU/PWM 갱신보다 빠른 단락·과전류 보호를 대체하지 않는다. (1) 비동기 comparator/driver protection → hardware inhibit/Trip Zone/driver shutdown, (2) MCU ePWM CBC/OST의 정확한 입력 라우팅·극성·output action·dead-band·flag clear, (3) software FAULT_LATCH, (4) 원인 제거·PWM safe-state·유효 feedback·enable 비활성 확인 뒤 명시적 supervised re-arm을 분리한다. Generic C2000 ePWM 문서는 특정 AEL app의 TZ wiring/configuration 증거가 아니다.
+
+BOOSTXL/SENS007 문서상 OCP는 phase comparator → U16 OR → IComp → U12 OR(nEn_uC 결합) → internal nEnable → U4 active-low OE 경로다. 이는 PWM buffer 출력의 **조합형 inhibit**이며 MCU-visible OCP latch/status나 자동 fault memory가 아니다. Comparator가 해제되고 host nEn_uC가 계속 enable이면 buffer가 다시 enable될 수 있으므로 의심 OCP 이후 host disable을 유지하고 감독된 재무장을 요구한다. 이 경로는 게이트 드라이버의 직접 shutdown, 모든 입력의 safe state 또는 인증 STO를 입증하지 않는다. R79 OCP link를 제거·우회하지 않는다.
+
+TMP302 OT는 별도의 active-low 신호(GPIO48)이며 5°C/10°C sensor hysteresis는 MCU software fault latch가 아니다. 실제 F280039C GPIO ownership, ePWM TZ 연결, ISR/flag clear/re-arm은 미확인이다. **NO STACK / NO POWER** 유지.
+
 ## 7. ADC-to-PWM 지연과 위상 여유
 
 총 지연은 CPU 실행 시간 하나만으로 결정되지 않는다.
@@ -430,7 +474,7 @@ T_d=T_{sensor}+T_{AFE}+T_{ADC}+T_{transfer}
 \]
 
 \[
-\phi_d[^\circ]=-360^\circ fT_d
+\phi_d[{}^\circ]=-360^\circ fT_d
 \]
 
 예를 들어 \(f_c=1.0\,\mathrm{kHz}\), \(T_d=75\,\mu s\)이면 지연 위상은 \(-27.0^\circ\)다. \(T_d\)가 125 µs이면 같은 crossover에서 \(-45^\circ\)다. 플랜트와 필터의 다른 위상 지연을 더해야 실제 위상 여유가 된다.
@@ -438,6 +482,19 @@ T_d=T_{sensor}+T_{AFE}+T_{ADC}+T_{transfer}
 ### 7.2 타이밍 지터(Timing jitter)
 
 지연의 평균만으로 충분하지 않다. \(T_d\in[T_{d,min},T_{d,max}]\)이면 최악 위상 지연은 최대 지연에서 계산한다. 지터가 확률적이든 결정론적 상한을 갖든 샘플 취득부터 작동 적용까지의 timestamp 분포를 보존하고 WCET/마감시간을 별도로 검증한다.
+
+
+### 7.3 PWM 영차 유지(ZOH)와 이산시간 주파수 응답
+
+PWM 명령은 다음 갱신까지 유지된다. 이상적인 한 주기 ZOH 응답은
+\[
+H_{ZOH}(j\omega)=e^{-j\omega T_s/2}\frac{\sin(\omega T_s/2)}{\omega T_s/2}
+\]
+이며 Nyquist 아래에서 sinc가 양수인 범위의 위상 지연은 \(-\omega T_s/2\)다. 이 위상을 등가 \(T_d\)에 이미 포함했다면 다시 더하지 않는다. Center-aligned/single-double update/shadow-load event에 따라 hold와 sample-to-actuation delay를 분리한다. 안정성은 discrete controller, sampled plant, integer/fractional computation delay, ZOH, sensor/AFE filter 및 PWM update event를 포함한 개루프 응답으로 검토한다.
+
+### 7.4 전류 루프 대역폭과 외부 루프 분리
+
+전류 루프 \(f_{ci}\)는 PWM/ADC sample rate, ZOH, sensor/AFE bandwidth, delay, voltage reserve, ripple 및 noise로 제한된다. PWM 주파수의 단일 고정 비율은 안정성을 보장하지 않는다. 외부 속도 루프를 충분히 느리게 두고, 17장의 5~10배 cascade bandwidth 분리는 초기 휴리스틱일 뿐 규격이나 안정성 증명이 아니다. PM/GM, sensitivity, closed-loop peaking, overshoot 및 tracking error를 요구사항으로 정하고 \(R_s,L_d,L_q,\psi_f,\omega_e,V_{dc},T_d\), ADC phase와 센서 대역폭의 최악 조건에서 discrete loop를 검증한다. AEL-002 목표 대역폭·PM/GM은 TBD다.
 
 ## 8. 파라미터 불확도와 강인 튜닝
 
@@ -864,12 +921,12 @@ on_current_control_tick:
     theta = validated_electrical_angle_at_sample_aperture()
     idq = park(clarke(sample.ia, sample.ib, sample.ic), theta)
 
-    refs = current_reference_supervisor()
+    refs = current_reference_supervisor()  # vector, phase peak/RMS, slew and thermal limits
     error_d = refs.id - idq.id
     error_q = refs.iq - idq.iq
 
-    vd_pi = pi_d.update(error_d, applied_voltage_feedback, enable=true)
-    vq_pi = pi_q.update(error_q, applied_voltage_feedback, enable=true)
+    vd_pi = pi_d.proportional_plus_integral(error_d)
+    vq_pi = pi_q.proportional_plus_integral(error_q)
 
     vd_ff = -omega_e * Lq_hat * idq.iq
     vq_ff =  omega_e * (Ld_hat * idq.id + psi_hat)
@@ -879,11 +936,12 @@ on_current_control_tick:
 
     v_limit = validated_bus_voltage_limit(vdc, modulation_policy)
     vdq_sat = vector_or_priority_limit(vd_unsat, vq_unsat, v_limit)
-
-    pi_d.apply_anti_windup(vdq_sat.d - vd_unsat)
-    pi_q.apply_anti_windup(vdq_sat.q - vq_unsat)
-
     duty = inverse_park_and_svpwm(vdq_sat, theta)
+    v_applied_est = reconstruct_applied_voltage_from_final_pwm(
+        duty, vdc, deadtime_model, device_drop_model, min_pulse_policy
+    )
+    pi_d.apply_anti_windup(v_applied_est.d - vd_unsat)
+    pi_q.apply_anti_windup(v_applied_est.q - vq_unsat)
     if !pwm_shadow_deadline_available():
         latch_control_deadline_fault()
         request_defined_safe_output()
@@ -939,6 +997,10 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 | FOC-IL-006 | 제어 출력이 PWM 갱신 마감시간을 만족함 | 최악 샘플 취득부터 shadow 기록까지의 시간 | 타깃 타이밍 캡처(Host 추정값 불가) |
 | FOC-IL-007 | 파라미터 불일치에도 정의된 안정성 여유를 유지함 | 최악 조건 위상/이득 여유(PM/GM) | 스윕 보고서 |
 | FOC-IL-008 | 파라미터 갱신 중 d/q 계수가 찢어진 혼합 상태로 노출되지 않음 | 이전 또는 신규 파라미터 집합만 원자적으로 관측 | 동시성 시험 |
+| FOC-IL-009 | PWM 섹터·듀티·센서 창에 따라 전류 재구성 관측 가능성을 판정함 | 유효 샘플 창, 측정 행렬 rank, sample age/skew | 섹터별 Host/SIL 속성 시험 |
+| FOC-IL-010 | 전류 지령이 peak/RMS·센서·모터·열·전압 한계를 초과하지 않음 | 벡터 크기, 상전류 피크/RMS, slew 및 derating | 지령 감독기 경계 시험 |
+| FOC-IL-011 | deadtime·소자 강하·최소 펄스 전압 보상이 부호·크기 제한을 만족함 | 상별 오차 부호, 공통모드 제거, 실제 적용 전압 잔차 | 모델/변조기 Host 시험 |
+| FOC-IL-012 | 하드웨어 trip 이후 comparator deassert만으로 PWM이 자동 재활성화되지 않음 | host disable, fault latch, supervised re-arm 상태 전이 | 회로 기반 논리 검토 및 별도 승인 시험 계획 |
 
 실제 합격 수치(최소 PM/GM, 최대 오버슈트, 정착 시간, 전류 추종 오차, 허용 포화 지속 시간, WCET 마감시간)는 시스템 요구사항과 증거가 확정되기 전까지 TBD다.
 
@@ -966,6 +1028,11 @@ SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라
 | FI16-18 | 루프 교차 주파수 부근 센서 잡음 | 잡음 이득/응답이 요구사항 범위 내 유지 | 스펙트럼/SIL 결과 |
 | FI16-19 | 고온 \(R_s\), 낮은 \(L\), 최대 지연의 동시 조건 | 강인성 여유 유지 또는 성능 저감 | 최악 조건 보고서 |
 | FI16-20 | 낮은 DC 링크 전압, 고속, 최대 토크 지령 | 전압 포화 감독기가 전류 지령 제한 | 포화 지속 시간 기록 |
+| FI16-21 | PWM 섹터/듀티에서 유효 전류 샘플 창 소실 | 해당 tick의 재구성 거부, PI 정상 갱신 금지 | 섹터별 valid-mask/rank 기록 |
+| FI16-22 | 단일 션트 두 측정 벡터의 rank 저하/중복 | 전류 벡터 관측 불가 처리 | 재구성 행렬 속성 시험 |
+| FI16-23 | 영전류 부근 deadtime 보상 부호 chatter | 보상 블렌딩/동결 및 전압 제한 | 전류 부호 경계 sweep |
+| FI16-24 | 전류 지령이 센서 full-scale 또는 열 derating 초과 | 감독기에서 제한/거부, PI에 비현실 지령 전달 금지 | 경계·slew 회귀 시험 |
+| FI16-25 | OCP comparator deassert, host enable은 계속 asserted | 자동 PWM 재활성화 금지; host disable과 명시 재무장 필요 | SENS007 논리 상태 추적 |
 
 Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 또는 인버터의 물리 동작이 입증되지는 않는다.
 
@@ -993,7 +1060,10 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 
 - Imperix TN111/TN106/TN105/PN142는 전문 응용·기술 노트다. 일반적인 PMSM 방정식, RL 플랜트 근사, 축간 결합 보상, 크기 최적법 예제, 이산 PI 대안 및 타이밍 분해를 뒷받침한다. 규범 표준은 아니며 각 문서의 제어 하드웨어와 구현 가정을 사용하므로 AEL-002에 그대로 적용할 수 없다.
 - MathWorks R2026b PMSM Current Controller 문서는 후진 오일러 PI, 선행 보상, 전압 포화 및 안티 와인드업의 독립 구현 참고 자료다. 수치 이득을 비교하기 전에 해당 블록의 가정과 신호 규약을 확인해야 한다.
-- TI C2000 Software Guide는 MC SDK에 센서 기반 FOC, 여러 전류 센싱 기법 및 Fast Current Loop 예제가 포함되어 있다고 설명한다. 이 자료는 AEL-002의 F280039C 구성을 인증하지 않으며 이 프로젝트의 PI 이득을 지정하지도 않는다.
+- TI C2000 Software Guide는 MC SDK에 센서 기반 FOC, 여러 전류 센싱 기법 및 Fast Current Loop 예제가 포함되어 있다고 설명한다. BOOSTXL-3PHGANINV의 3개 INA240 인라인 션트 채널은 보드 문서상 구조이며 타깃 ADC 동시 샘플링/trigger route는 별도 확인 대상이다.
+- TI SPRACT7은 단일 DC-link 션트의 두 active-vector 샘플, 최소 유효 벡터 폭 및 duty/phase-shift PWM compensation을 다룬다. 이는 single-shunt reconstruction에 한정되며 3-shunt inline ADC timing을 대신하지 않는다.
+- TI TIDA-00778은 1/2/3-shunt FOC의 짧은 active-vector 구간 센서 정착과 과전류 응답을 다룬다. 성능 수치는 해당 보드/회로/시험 조건의 결과이며 AEL-002 목표가 아니다.
+- TI SPRAD12A의 ePWM CBC/OST는 일반 trip mechanism 설명이다. SENS007 OCP는 comparator/OR/U12/U4 OE 조합형 PWM-buffer inhibit이며 MCU-visible latch/TZ route가 확인된 것은 아니다. 이 자료는 AEL-002의 F280039C 구성을 인증하지 않으며 이 프로젝트의 PI 이득을 지정하지도 않는다.
 - 2025년 Energies 논문은 파라미터·지연 식별과 주파수 스윕 튜닝 방법 및 실험 결과를 보고한다. 명목 파라미터를 그대로 신뢰하지 말고 모델과 지연을 검증해야 한다는 근거로 활용할 수 있지만, 제안된 방법이 모든 시스템에 통하는 보편적 보장은 아니다.
 - IEC 61800-5-1:2022(2025-12 정정본)는 전기·열·에너지 및 관련 드라이브 시스템 위험을 다룬다. IEC 61800-5-2:2016+AMD1:2026은 안전 관련 PDS의 기능 안전을 다룬다. 이 표준들은 이 장의 PI 이득 공식을 제공하지 않는다. 공개 카탈로그의 적용 범위 설명은 조항별 적합성 평가를 대신하지 않는다.
 - 이 교육용 장만으로 AEL-002 설계 확정, 안전 적합성, STO 인증 또는 물리적 검증이 성립하는 것은 아니다.
@@ -1008,6 +1078,12 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 7. Lan, Yang and Shang, “Design of a High-Performance Current Controller for Permanent Magnet Synchronous Motors via Multi-Frequency Sweep Adjustment”, Energies 2025, 18(16), 4306, DOI 10.3390/en18164306; §§1, 2.3, 3.1~3.2 및 방정식 (6)~(12): https://www.mdpi.com/1996-1073/18/16/4306
 8. IEC 61800-5-1:2022, Edition 3.0, 2025-12 정정본, 공식 발행 범위: https://webstore.iec.ch/en/publication/62103
 9. IEC 61800-5-2:2016+AMD1:2026 CSV, Edition 2.1, 발행일 2026-10-30, 공식 발행 범위: https://webstore.iec.ch/en/publication/117563
+10. Texas Instruments, *Sensorless-FOC for PMSM With Single DC-Link Shunt*, SPRACT7 (2020-08): https://www.ti.com/lit/an/spract7/spract7.pdf
+11. Texas Instruments, *Current Sensing With <1-µs Settling for 1-, 2- & 3-Shunt FOC in 3-Phase Inverter Reference Design*, TIDA-00778: https://www.ti.com/tool/TIDA-00778
+12. Texas Instruments, *Cost Optimized, <1% Accurate Current Sensing and Protection for 3-Phase Inverter*, TIDA-010023: https://www.ti.com/tool/TIDA-010023
+13. Texas Instruments, *BOOSTXL-3PhGaNInv Evaluation Module User Guide*, SLUUBP1A Rev. A: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
+14. Texas Instruments, *BOOSTXL-3PhGaNInv Schematic*, SENS007 Rev. A: https://www.ti.com/lit/df/sluray0a/sluray0a.pdf
+15. Texas Instruments, *ePWM Developer's Guide*, SPRAD12A Rev. A: https://www.ti.com/lit/an/sprad12a/sprad12a.pdf
 
 
 ## 16. 장 완료 기준
@@ -1023,6 +1099,10 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 - [ ] \(R_s,L_d,L_q,\psi_f,V_{dc},T_d\) 최악 조건 스윕을 정의할 수 있다.
 - [ ] Host/SIL/고장 주입 시험의 증거 범위와 한계를 설명할 수 있다.
 - [ ] AEL-002 미확정 값은 TBD로 유지하고 **NO STACK / NO POWER** 제한을 준수한다.
+- [ ] 3-shunt/2-shunt/single-DC-link current reconstruction의 관측 조건과 무효 샘플 정책을 구분한다.
+- [ ] PWM deadtime·device-drop·minimum-pulse 전압 오차의 부호/크기와 중복 보상 방지를 검증한다.
+- [ ] 전류 지령의 phase peak/RMS, dq 벡터, slew, thermal 및 voltage feasibility 한계를 분리한다.
+- [ ] 하드웨어 comparator/inhibit, MCU Trip Zone, software FAULT_LATCH 및 supervised re-arm을 서로 다른 경로로 설명한다.
 
 **현재 판정:** 16장은 이론·가상 계산·검증 설계 자료다. 실제 AEL-002 모터 파라미터, 전류 한계, PWM/ADC 타이밍, 타깃 PI 계수, 제어기 안정성 여유, 펌웨어 빌드, SIL/HIL, 모터 시험 또는 하드웨어 안전 검증을 수행했다고 주장하지 않는다.
 

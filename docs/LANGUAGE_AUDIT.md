@@ -1,7 +1,7 @@
 # 저장소 전체 한국어화 감사표
 
 **기준 정책:** [언어 및 문서화 정책](LANGUAGE_POLICY.md)  
-**감사 기준:** 2026-11-29 작업 시작 시 branch HEAD `c1867563aae882d765ba6228db0ae1a478b83c33`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 10·11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
+**감사 기준:** 2026-11-29 작업 시작 시 PR 작업 브랜치 HEAD `5a69cf3b023d28cc6fc41b26e22c046b1b52beab`를 기준선으로 삼아 README 포털, LANGUAGE_POLICY, 기존 LANGUAGE_AUDIT, ONE_BUTTON_OPERATOR_LOOP, PROJECT_STATE, Chapters 00–19, SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, AEL-001/AEL-002 README, 공통 운영 문서와 BOOSTXL/SENS007 문서를 재검토했다. Chapter 10·11·12·13·14·15·16은 1차 기술 교정 상태이며 완료가 아닌 부분으로 관리한다. Chapter 15의 션트 토폴로지·부담 전압·증폭기 오차/CMRR·ADC 정착·PWM 관측 창·보호 경로·INA240 EVM/데이터시트 조건은 아래 표와 출처 기록부를 참조한다. 새 최종 SHA의 Push/PR CI 및 README 링크 검증 결과는 프로젝트 상태와 PR #3 기록에서 확인한다.
 
 **상태 정의**
 - **완료:** 한국어 우선 설명을 검토하고 링크·기술 계약을 확인했다.
@@ -30,7 +30,7 @@
 | 13 | 시스템 통합·검증 | 부분(1차 기술 교정) | 요구사항·추적성·V&V·타이밍·인터페이스·고장 경로·시험 기록 설명과 표/도식의 한국어를 보강했다. 잔여 영문 설명·시험 행렬·그림 라벨의 2차 검토 필요 |
 | 14 | 전력 반도체·게이트 드라이버 | **부분(1차 기술 교정)** | Si MOSFET/e-mode GaN/IGBT 비교, gate charge·Miller, 루프 기생성분, 데드타임, 부트스트랩, UVLO/OCP/DESAT/soft turn-off, 손실·열 계산, 요구사항 서식과 GD-01~15 검증 행렬의 설명·표를 한국어 우선으로 교정했다. 전압 의존 Cgd, 턴온/턴오프 전류 경로, 데드타임 지연 중복, 도통 구간 평균/RMS와 손실 포함 범위를 기술적으로 명확히 했다. TI/Infineon 등 공식 출처의 적용 범위를 보강했다. 잔여 혼합 용어·독립 기술 검토 및 정확한 타깃 부품 검증은 미완료 |
 | 15 | 전류 측정·아날로그 프런트엔드 | **부분(1차 기술 교정)** | 저측/상 직렬/DC 링크/절연형 측정 토폴로지와 관측 창, 션트 부담 전압·손실·TCR·Kelvin 배선, amplifier CMRR/CMTI·이득·오프셋·대역폭·회복, anti-alias RC·ADC S+H 정착/킥백, PWM aperture·유효 표본 창, 보정·불확도·비교기 고속 OCP와 CS-01~CS-16 행렬을 한국어 우선으로 교정했다. INA240 SBOS662C 데이터시트 수치와 BOOSTXL EVM의 약 2 µs 과도 설명/9.6 µs 데이터시트 settling metric을 서로 다른 조건으로 구분했다. 독립 검토, 정확한 AEL-002 부품·ADC·PWM 타이밍 적용성 검증과 잔여 용어·도식 검토는 미완료 |
-| 16 | FOC 전류 루프 | 부분(1차 기술 교정) | 좌표계·부호·PMSM 모델, PI 연속/이산화, 전압 벡터 포화, 안티 와인드업, 지연·강인성 스윕, 가상 예제, Host/SIL 시험·고장 주입 행렬의 본문과 표 설명을 한국어 우선으로 교정했다. 공식 자료 제목·식별자와 코드 심볼은 보존했다. 잔여 혼합 용어 및 도식/시험 문구의 후속 검토 필요 |
+| 16 | FOC 전류 루프 | **부분(1차 교정 + 2차 교차 검토)** | d/q 부호·PI 이산화·SVPWM 포화·anti-windup에 더해 ZOH, sample-to-actuation delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse 보상, current-reference peak/RMS/slew/thermal limits, 3-inline/2-shunt/single-shunt observability, ADC validity/DMA ownership, BOOSTXL/SENS007 OCP·enable 경로를 보강했다. FOC-IL-001~012와 FI16-01~25를 유지/확장했다. 독립 검토와 실제 타깃 ADC/PWM/driver 설정 검증은 미완료 |
 | 17 | 속도·위치 루프 | 부분 | 제어 구조·한계·궤적 설명 정리 |
 | 18 | 파라미터 식별·커미셔닝 | 부분 | 식별법·증거 등급·시험 절차 한국어화 |
 | 19 | 파라미터 저장·무결성·롤백 | 완료(이번 개정) | 후속 수정 시 동일 기술 계약 유지 |
@@ -59,8 +59,8 @@
 |---|---|---|
 | AEL-001 README | 완료(이번 개정) | 신규 기능·실제 검증 상태 변경 시 한국어 갱신 |
 | AEL-002 README | 완료(이번 개정) | 요구사항·후속 설계 변경 시 한국어 갱신 |
-| AEL-002 BOOSTXL 인터페이스·시험 계획 | **부분(1차 기술 감사)** | 한국어 요약·핵심 headings를 추가하고 SPRUJ26A 5.02/2024 pairing과 SDK 6.00.00.00 support list의 차이를 명시했다. nEn_uC J2/J4-11→GPIO23, 내부 nEnable, 3.5-A/7-A/12-A rating 구분, pin-1·점퍼·접지·전원 보류를 갱신했다. 잔여 본문 한국어화와 independent hardware/software review 필요 |
-| AEL-002 SENS007 점퍼 감사 | **부분(1차 기술 감사)** | 한국어 요약·핵심 headings를 추가하고 GPIO23/enable/OCP/TMP302·전원 점퍼 추적을 갱신했다. U16 SN74LVC1G332 3-input OR, U12 SN74LVC1G32 2-input OR, U4 SN74AVC8T245, TMP302-Q1 SLOS889C exact source로 정정했다. SDK 6.00 support list 한계를 명시했다. 잔여 본문 한국어화와 실제 sample revision·pin-1·점퍼·ground 확인은 미완료 |
+| AEL-002 BOOSTXL 인터페이스·시험 계획 | **부분(1차 기술 감사 + Chapter 16 교차 검토)** | 기존 3 INA240 inline-current channel, PWM interface 및 OCP/enable 문서 사실을 Chapter 16의 sample observability, ADC timing, current-reference and trip path와 대조했다. 실제 simultaneous SOC/DMA route, sample aperture, current calibration 및 driver response는 미확정이다. 잔여 본문 한국어화와 independent hardware/software review 필요 |
+| AEL-002 SENS007 점퍼 감사 | **부분(1차 기술 감사 + Chapter 16 교차 검토)** | 기존 GPIO23/enable/OCP/TMP302·전원 점퍼 추적을 Chapter 16의 hardware trip/re-arm 요구와 대조했다. OCP는 조합형 PWM-buffer inhibit이며 MCU latch/status 또는 direct gate-driver shutdown으로 입증되지 않는다. R79 유지, host disable 및 명시적 재무장 요구를 반영했다. 잔여 본문 한국어화와 실제 sample revision·pin-1·점퍼·ground 확인은 미완료 |
 | AEL-002 펌웨어 C·JSON 스키마 | 혼합/기계 판독 | 기계 식별자는 영어 유지, 주석·사용 설명 한국어 우선 |
 | `docs/decisions/` | 순차 검토 | 결정 근거·영향·승인 상태를 보존하며 한국어 요약 |
 | `docs/experiments/` | 순차 검토 | 원시 로그 보존, 목적·결과·한계 한국어화 |
@@ -85,3 +85,6 @@
 - [ ] 기존 테스트를 삭제하거나 약화하지 않음
 - [ ] 문서 변경 뒤 정확한 HEAD의 Push/PR CI 확인
 - [ ] 미확인·미번역 구간을 완료로 과장하지 않음
+
+
+**2026-11-29 Chapter 16 교차 검토 추가:** Chapter 16의 1차 한국어 교정 이후 Chapter 10/15, BOOSTXL/SENS007와 재대조했다. ZOH 위상, 전류 지령 peak/RMS/열 제한, deadtime 전압 오차 부호, 토폴로지별 current observability, ADC/DMA sample validity, 조합형 OCP inhibit와 재무장 한계를 추가했다. Chapter 16 상태는 **부분**이며 독립 검토와 정확한 MCU/SDK/ADC/PWM/driver 설정 검증이 남아 있다.
