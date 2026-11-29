@@ -193,13 +193,13 @@
 
 - [ ] UART baud와 bit/s를 구분하고, 8-N-1 start/data/parity/stop bit 수와 payload throughput을 계산했다.
 - [ ] UART byte stream과 application framing을 구분하고, overrun/framing/parity error 후 bounded resynchronization을 정의했다.
-- [ ] RS-485 2-wire half-duplex의 DE/RE polarity를 정확한 transceiver datasheet로 확인하고, FIFO empty가 아닌 UART transmission-complete(TC) 이후 DE를 해제한다.
-- [ ] RS-485 termination은 cable impedance·node loading·stub·receiver fail-safe·bias noise margin·저항/전원 공차를 함께 계산했다.
+- [ ] RS-485 2-wire half-duplex와 4-wire full-duplex의 배선·driver 충돌 차이를 구분하고, DE/RE polarity를 정확한 transceiver datasheet로 확인하며 FIFO empty가 아닌 UART transmission-complete(TC) 이후 DE를 해제한다.
+- [ ] RS-485 termination은 cable impedance·node loading·stub·receiver fail-safe·bias noise margin·저항/전원 공차를 함께 계산하고, 외부 bias network의 중복 병렬 부하를 검토했다.
 - [ ] CAN/CAN FD physical layer의 CAN_H/CAN_L, transceiver common-mode, cable topology, stub와 물리적 양 끝 termination을 검토했다.
 - [ ] CAN termination을 RS-485 fail-safe bias와 혼동하지 않고, 내장 termination/terminated cable의 중복을 방지한다.
 - [ ] Classical CAN 8-byte와 11/29-bit identifier, CAN FD 64-byte와 BRS/nominal-data phase, CAN XL 범위를 구분했다.
 - [ ] Arbitration은 dominant/recessive bit와 base/extended frame 형식의 arbitration field 전체를 고려했다.
-- [ ] CAN bit timing에서 time quantum, prescaler, sample point, SJW, propagation delay, oscillator tolerance와 CAN FD TDC를 검토했다.
+- [ ] CAN bit timing에서 time quantum, prescaler, sample point, SJW, propagation delay, oscillator tolerance와 CAN FD TDC를 검토하고 레지스터 인코딩의 N−1/0-based 차이를 확인했다.
 - [ ] 평균 bus load와 worst-case response time을 구분하고 arbitration, burst, stuffing, retry, error frame, priority blocking을 포함한다.
 - [ ] TEC/REC threshold와 error-active/error-passive/bus-off 상태를 구분하고 controller별 counter update/recovery 규칙을 확인했다.
 - [ ] Bus-off 복구는 bounded retry, fault record, peer/session/heartbeat 재검증을 포함하며 복구 뒤 DISARMED를 유지한다.
