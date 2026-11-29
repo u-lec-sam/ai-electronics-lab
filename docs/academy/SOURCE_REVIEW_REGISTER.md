@@ -423,3 +423,17 @@ Access date: 2026-11-29. CAD checkpoint SHA: f35cb42aa33ba3ca2d2126250d2f91cda0c
 | KiCad ERC/DRC baseline | GitHub Actions Push #838 and PR #839, exact SHA 28bc565f45d69e7be2af149170f0a874a03244c4 | ERC-neutral passive pin placeholders and U1-only board; no wired circuits, nets or routing. | 0 ERC findings; 0 DRC violations, limited scope |
 
 The custom symbol/footprint pin numbers are generated from the 100-row repository CSV and match the TI SPRSP61C Figure 5-1 top-view sequence. Candidate mux functions remain subject to C2000Ware/SysConfig, silicon errata and resource-conflict review. No physical assembly or measurement performed.
+
+
+## 2026-11-30 — F280039C electrical/mux/errata source review
+
+| Topic | Primary TI source | Design impact |
+|---|---|---|
+| GPIO50/51 MCAN/eQEP multiplexing | SPRSP61C Rev. C Table 5-1, https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | GPIO50/51 support MCAN_TX/RX mux5 and eQEP1_A/B mux1; cannot allocate both simultaneously. Selected MCAN GPIO60/61 PZ44/91 mux3; selected eQEP GPIO6/7/9 PZ97/84/90 mux5. |
+| Power pins/decoupling | SPRSP61C Rev. C Tables 5-4/5-5; §6.12.1 | VDDIO 3.3V, VDDA 3.3V, VDD 1.2V; internal VREG when VREGENZ low; 0.1 µF typical per VDDIO pin, 2.2 µF typical per VDDA pin, VDD total 10 µF typical / 26.8 µF max. |
+| Reset | SPRSP61C Rev. C §5.3.4/§6.12.2 | XRSn open-drain I/O; pull-up 2.2–10 kΩ; optional capacitor ≤100 nF; external reset source open-drain. |
+| JTAG/cJTAG | SPRSP61C Rev. C §6.12.6 | Four-wire JTAG and two-wire cJTAG supported; cJTAG uses TMS/TCK and can free TDI/TDO GPIOs. |
+| Boot/security | SPRUIW9C Rev. C §4.4–4.5; SPRZ496E Rev. E §3.1.4 | Boot pins configurable; zero-pin Flash boot/JTAGLOCK are production security choices. |
+| Silicon errata | SPRZ496E Rev. E, revised 2026-08 | Revision 0 advisories include BOR/XRSn, CMPSS/AGPIO/ADC, ePWM blanking/trip, eQEP index/direction, MCAN Tx order and ADC behavior. Verify REVID. |
+| Software mux | C2000Ware DriverLib/SysConfig, https://www.ti.com/tool/C2000WARE and https://www.ti.com/tool/SYSCONFIG | Compare generated SysConfig output, GPIO_setPinConfig() and device pin-map headers before freezing mux. No generated SysConfig output or target build yet. |
+
