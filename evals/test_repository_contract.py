@@ -135,7 +135,7 @@ class RepositoryContractTests(unittest.TestCase):
             "aperture 중심",
             "군지연",
             "대역폭 역수나 10–90% 정착 시간",
-            "H_{ZOH}를 동시에 중복 적용하지 않는다",
+            "연속시간 근사에서 ZOH를",
             "전류 루프를 속도 루프보다 약 5~10배 빠르게",
             "FOC-IL-001", "FOC-IL-012", "FI16-01", "FI16-25",
             "3개의 INA240 인라인 채널", "GPIO23", "U16", "U12", "U4", "R79",

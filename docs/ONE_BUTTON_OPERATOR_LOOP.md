@@ -147,3 +147,6 @@
 - 기존 Chapter 16 계약 검사와 FOC-IL-001~012/FI16-01~25를 유지하고, 지연·교차 도메인 계약 회귀 검사를 추가했다. 기존 테스트 삭제·약화 없음.
 - Chapter 16은 **부분**으로 유지한다. 독립 검토, 표/그림의 잔여 한국어 문장 감사, 정확한 MCU/SDK/ADC/PWM/AFE 설정 근거 확인이 남아 있다.
 - 정적 문서·계약 검토만 수행했다. 타깃 빌드, Bode 측정, ADC/PWM 타이밍 캡처, current reconstruction 측정, OCP/OT injection, board inspection, stacking, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
+
+
+**계약 검사 진단(2026-11-29):** 중간 SHA 0b38c22daf89db355654c2f6f3d373aa16a48989에서 새 회귀 검사의 ZOH 문구가 LaTeX inline delimiter를 포함한 실제 본문과 정확히 일치하지 않아 CI가 실패했다. 본문 기술 계약이나 기존 테스트를 약화하지 않고 assertion을 실제 문구에 맞춰 수정했으며, 최종 Push/PR CI를 다시 확인한다.

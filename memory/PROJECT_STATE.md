@@ -733,3 +733,9 @@
 - 5~10배 cascade 분리는 전류 루프가 속도 루프보다 빠르다는 방향을 명확히 한 초기 휴리스틱이다. AEL-002의 실제 대역폭·PM/GM은 TBD / NOT MEASURED.
 - Chapter 16 및 교차 문서의 정적 검토와 계약 회귀 테스트만 수행한다. 타깃 빌드·SIL/HIL·Bode 측정·ADC/PWM 캡처·물리 시험은 수행하지 않았다. **NO STACK / NO POWER**.
 - 이번 개정의 최종 SHA 및 정확한 Push/PR CI 결과는 PR #3의 최신 검증 기록을 기준으로 한다.
+
+
+## Chapter 16 계약 검사 진단·수정 — 2026-11-29
+
+- 중간 후보 SHA 0b38c22daf89db355654c2f6f3d373aa16a48989의 Push CI #722 / PR CI #723에서 repository structure/table 검사는 통과했으나 새 Chapter 16 계약 테스트가 문서의 LaTeX 괄호 표기와 assertion 문자열이 다른 이유로 실패했다. 기술 식이나 기존 테스트를 약화한 문제가 아니었다.
+- 회귀 검사의 문자열을 문서의 실제 한국어 문구에 맞춰 정정한다. 기존 Chapter 16 테스트 및 다른 모든 테스트는 보존한다. 최종 SHA의 CI 결과는 PR #3 검증 기록에 추가한다.
