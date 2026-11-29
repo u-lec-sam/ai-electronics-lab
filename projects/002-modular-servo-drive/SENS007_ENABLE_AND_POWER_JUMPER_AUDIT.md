@@ -124,7 +124,7 @@ This is a documentary logic trace only. Comparator polarity, analog trip calibra
 
 ### 8.4 TMP302 과열 경보
 
-SENS007 Rev A sheet 2 identifies U6 as TMP302BQDRLRQ1; OUT pin 3 drives net OT with R48=10-kΩ pull-up to 3V3. The LaunchPad Site-1 J4/J2-33 route is GPIO48. TMP302 datasheet SBOS488E specifies open-drain, active-low OUT and selectable trip points/hysteresis. The schematic's TRIPSET0/TRIPSET1 resistor network and HYSTSET configuration must be checked against the released BOM/as-built resistor population before claiming the actual board trip temperature/hysteresis. The schematic also states R54 (GND) is default and R53 (PGND) is DNP for the TMP302 ground reference; sample population remains unverified.
+SENS007 Rev A sheet 2 identifies U6 as TMP302BQDRLRQ1; OUT pin 3 drives net OT with R48=10-kΩ pull-up to 3V3. The LaunchPad Site-1 J4/J2-33 route is GPIO48. TMP302-Q1 datasheet SLOS889C Rev. C specifies open-drain, active-low OUT and selectable trip points/hysteresis. The schematic's TRIPSET0/TRIPSET1 resistor network and HYSTSET configuration must be checked against the released BOM/as-built resistor population before claiming the actual board trip temperature/hysteresis. The schematic also states R54 (GND) is default and R53 (PGND) is DNP for the TMP302 ground reference; sample population remains unverified.
 
 Firmware should treat OT low as a latched thermal fault and inhibit PWM; clearing must require the alert to deassert plus an explicit safe reset policy. This is a proposed control requirement, not behavior proven in the supplied TI firmware. TMP302 itself returns high only after the configured hysteresis window is crossed on cooling; the MCU latch/restart policy is not established by the sensor datasheet.
 
@@ -139,8 +139,10 @@ The SPRUJ26A F280039C setup section says JP1, JP2 and J101 are to be installed f
 - C2000Ware core SDK official repository (F28003x driverlib and board metadata): https://github.com/TexasInstruments/c2000ware-core-sdk
 - SENS007 Rev A sheets 2/4/5: https://www.ti.com/lit/df/sluray0a/sluray0a.pdf
 - BOOSTXL-3PHGANINV User Guide SLUUBP1A Rev A: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
-- TMP302 datasheet SBOS488E Rev E: https://www.ti.com/lit/ds/symlink/tmp302.pdf
-- SN74LVC1G332 Single 3-Input Positive-OR Gate datasheet SCES489E: https://www.ti.com/lit/ds/symlink/sn74lvc1g332.pdf
+- TMP302-Q1 datasheet SLOS889C Rev. C: https://www.ti.com/lit/ds/symlink/tmp302.pdf
+- SN74LVC1G332 Single 3-Input Positive-OR Gate datasheet SCES489F Rev. F (2026-11): https://www.ti.com/lit/ds/symlink/sn74lvc1g332.pdf
+- SN74LVC1G32 Single 2-Input Positive-OR Gate datasheet SCES219W Rev. W (2026-08): https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf
+- SN74AVC8T245 8-Bit Dual-Supply Bus Transceiver datasheet SCES517K Rev. K (2023-11): https://www.ti.com/lit/ds/symlink/sn74avc8t245.pdf
 - MotorControl SDK 6.00.00.00 current product/release information (2026-03-31): https://www.ti.com/tool/C2000WARE-MOTORCONTROL-SDK
 - TLV3201 datasheet SBOS561C Rev C: https://www.ti.com/lit/ds/symlink/tlv3201.pdf
 
@@ -180,7 +182,7 @@ TMP302 OUT is open-drain active-low and remains low after threshold crossing unt
 - TI C2000Ware core SDK: https://github.com/TexasInstruments/c2000ware-core-sdk
 - F28003x GPIO Driverlib API: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/gpio.html
 - ePWM Developer's Guide SPRAD12A (CBC/OST): https://www.ti.com/lit/an/sprad12a/sprad12a.pdf
-- TMP302 datasheet SBOS488E: https://www.ti.com/lit/ds/symlink/tmp302.pdf
+- TMP302-Q1 datasheet SLOS889C Rev. C: https://www.ti.com/lit/ds/symlink/tmp302-q1.pdf
 - SN74LVC1G332 Single 3-Input Positive-OR Gate datasheet SCES489E: https://www.ti.com/lit/ds/symlink/sn74lvc1g332.pdf
 - SENS007 Rev A schematic: https://www.ti.com/lit/df/sluray0a/sluray0a.pdf
 - BOOSTXL-3PHGANINV User Guide: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf
