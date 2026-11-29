@@ -1,0 +1,108 @@
+# AEL-002 저전압 제어 보드 예비 설계
+
+**상태:** 회로 캡처 전 설계 입력 / Preliminary  
+**주 MCU 후보:** TI TMS320F280039C, PZ 100-pin LQFP  
+**전원 경계:** 외부에서 공급되는 규정된 저전압 3.3-V 제어 레일만 다룸. AC 주전원/DC-link와 물리적으로 분리.  
+**안전:** **NO STACK / NO POWER**. 이 문서는 제작·전원 인가 지시가 아니다.
+
+## 1. MCU 후보 선정 근거
+
+TI TMS320F280039C는 120-MHz C28x CPU, 120-MHz CLA, FPU/TMU, 16 ePWM 채널, 3개의 12-bit 4-MSPS ADC, 2 eQEP, 4 CMPSS, 2 CAN 계열 인터페이스(DCAN + MCAN/CAN FD), 8 SDFM 채널을 제공한다. PMSM FOC와 fast trip 경로를 구성하기에 적합한 후보지만, AEL-002 최종 MCU로 승인된 것은 아니다.
+
+이번 예비 회로 캡처 후보는 **TMS320F280039CPZ (PZ 100-pin LQFP, nominal package 16 × 16 mm / body 14 × 14 mm)**로 한정해 핀 매핑과 회로 검토를 진행한다. 실제 주문 코드·가용성·온도 등급·패키지 suffix는 BOM 작성 시 TI orderable table로 다시 확인한다. PZ가 아닌 PN/PM 패키지로 바뀌면 핀 수와 신호 가용성이 달라지므로 회로/PCB 변경 관리 대상이다.
+
+## 2. 제어 보드 경계와 신호 도메인
+
+```mermaid
+flowchart TB
+  SUP["외부 규정 3.3 V 저전압 공급"] --> PWR["전원 입력 보호·필터·분배"]
+  PWR --> MCU["TMS320F280039C PZ"]
+  MCU --> PWM["6 PWM + fault/enable"]
+  MCU <-- ADC["3상 전류·DC bus·온도 ADC"]
+  MCU <-- ENC["차동 A/B/Z 엔코더 수신부"]
+  MCU <--> CAN["CAN FD 물리계층"]
+  MCU <--> DBG["JTAG/cJTAG 디버그"]
+  MCU <--> SVC["절연 서비스 인터페이스(외부 모듈)"]
+  PWM --> PWRIF["전력 보드 인터페이스 커넥터"]
+  ADC --> PWRIF
+  ENC --> MOTOR["모터 엔코더"]
+  CAN <--> HOST["상위 제어기"]
+  DBG <--> TOOL["디버그 도구"]
+```
+
+**핵심 설계 규칙:** 제어 보드의 3.3-V ground와 전력 보드의 HV reference는 자동으로 공통이라고 가정하지 않는다. PWM/ADC/FAULT/ENABLE 및 통신 경계는 절연 여부, working voltage, CMTI, creepage/clearance, return path를 확정한 뒤 커넥터 핀 배열을 정의한다. 전력단 커넥터의 핀 번호는 이 문서에서 부여하지 않는다.
+
+## 3. 전원 트리 초안
+
+| 레일 | 출처 | MCU 연결 | 회로 캡처 요구 |
+|---|---|---|---|
+| 3V3_DIG | 외부 규정 저전압 전원 모듈(별도 설계) | VDDIO 및 GPIO 도메인 | 입력 역극성/과전류/ESD·필터·측정점·bulk/고주파 decoupling |
+| 3V3_A | 3V3_DIG에서 필요 시 ferrite/π filter | VDDA, VREFHI 관련 analog domain | TI가 허용하는 rail ganging을 우선; 별도 필터는 noise evidence가 있을 때만 |
+| 1V2_CORE | MCU internal VREG | VDD pins | VREGENZ low로 내부 VREG 사용; VDD decoupling은 데이터시트 조건 준수 |
+| GND | 저전압 제어 보드 reference | VSS/VSSA | AGND/DGND 분할을 무조건 만들지 말고 datasheet layout/return-current 요구에 따름 |
+
+TI SPRSP61C Rev. C §6.12.1.2.4에 따르면 내부 VREG는 VDDIO에서 1.2 V를 생성해 VDD를 공급한다. VREGENZ를 low로 두면 내부 VREG를 사용한다. 이 모드에서도 VDD 디커플링은 필요하다. §6.12.1.4는 3.3-V VDDIO와 VDDA의 공급 레일을 함께 묶는 구성을 권고하고, §6.12.1.5는 VDDIO pin당 최소 0.1 μF, VDDA pin당 최소 2.2 μF, 내부 VREG 모드 VDD total 10 μF minimum을 제시한다. 정확한 핀별 커패시터 배치와 DC bias/temperature derating은 PCB 캡처 전 다시 계산한다.
+
+전원 입력 모듈을 24 VDC나 AC에 직접 연결하지 않는다. 이번 제어 보드의 3.3-V 입력은 별도의 규정된 저전압 공급 장치가 제공한다는 인터페이스 가정이다. 입력 전원 모듈은 아직 AEL-002 설계 대상에서 분리되어 있다.
+
+## 4. MCU 회로도 시트 계획
+
+| 시트 | 포함 회로 | 반드시 포함할 내용 | 현재 상태 |
+|---|---|---|---|
+| 01_POWER_RESET | 3V3 input, decoupling, XRSn, VREGENZ | 모든 VDDIO/VDDA/VDD/VSS/VSSA 핀, reset pull-up, ≤100 nF reset filter, power ramp | 설계 요구 조사 |
+| 02_MCU_CORE | F280039C PZ 100-pin | exact symbol pin-number mapping, boot straps, unused pin treatment, JTAG/cJTAG | pin-by-pin capture 전 |
+| 03_PWM_FAULT | 6 complementary PWM, nFAULT, gate-enable | reset/boot default inhibit, hardware pull state, independent external trip return | interface contract TBD |
+| 04_ANALOG | IA/IB/IC, VBUS, temperature | ADC range, input RC, anti-alias, clamp, source impedance, sample aperture | sensor/gain TBD |
+| 05_ENCODER | A/B/Z differential receiver | RS-422 receiver candidate, termination/bias, cable ESD, voltage range | encoder TBD |
+| 06_COMMS_DEBUG | CAN FD, JTAG/cJTAG, service | transceiver isolation, termination, connector mapping, debug access | interface TBD |
+
+## 5. 회로 블록별 후보와 선정 보류
+
+| 블록 | 후보/방향 | 선정 근거 | 선정 전 확인 |
+|---|---|---|---|
+| MCU | TMS320F280039C PZ | TI SPRSP61C Rev. C, FOC peripherals | orderable code, pin map, silicon errata, SDK release support |
+| 3.3-V supply | externally regulated 3.3 V input | control domain separated from hazardous power | total rail current, tolerance, ramp rate, source isolation |
+| Reset | TI datasheet recommended pull-up 2.2–10 kΩ; reset capacitor ≤100 nF | SPRSP61C §6.12.2.2.3 | actual supervisor/open-drain load and reset timing |
+| Decoupling | VDDIO ≥0.1 μF per pin; VDDA ≥2.2 μF per pin; VDD total ≥10 μF in internal VREG mode | SPRSP61C §6.12.1.5 | capacitor DC-bias derating, placement, loop inductance |
+| Encoder receiver | RS-422 differential receiver candidate | differential cable interface | encoder supply/output level, common-mode, max frequency, isolation |
+| CAN FD | 3.3-V CAN FD transceiver candidate | MCU MCAN/CAN FD peripheral | bus topology, bitrate, common-mode, isolation, termination |
+| Service/debug | JTAG/cJTAG header + isolated service adapter off-board | avoids assuming USB/PC ground is safe | exact TI debug header pinout, isolation boundary, cable |
+| Hardware trip | external fault input to ePWM Trip Zone + separate gate-driver disable | software-independent inhibit path | exact gate driver, fault polarity, pulse width, latch/re-arm |
+
+이 표의 후보는 BOM 승인이 아니다. 특히 encoder receiver/CAN transceiver는 실제 motor/host electrical specification이 정해지기 전 주문 코드를 확정하지 않는다.
+
+## 6. 초기 MCU 핀 그룹 계획 (핀 번호 미할당)
+
+| 기능 | 필요한 MCU 자원 | 계획 신호 수 | 핀 번호 |
+|---|---|---:|---|
+| 3상 상보 PWM | ePWM outputs | 6 | TBD |
+| 하드웨어 Trip/Enable | ePWM Trip Zone/XBAR/GPIO | 2–4 | TBD |
+| 3상 전류 | ADC | 3 | TBD |
+| DC bus / temperature | ADC | 2–4 | TBD |
+| 증분 엔코더 | eQEP | A/B/Z 3 | TBD |
+| CAN FD | MCAN TX/RX | 2 | TBD |
+| JTAG/cJTAG | debug pins | TI standard set | TBD |
+| fault/ready/status | GPIO | 4–8 | TBD |
+
+**중요:** 위 기능 그룹은 pinmux assignment가 아니다. F280039C PZ의 package pin diagram, pin attributes, pin mux, boot mode, JTAG, analog channel mapping, LaunchPad/SDK resource conflicts 및 silicon errata를 하나씩 대조한 뒤 실제 pin number를 기입한다.
+
+## 7. KiCad 캡처 전 필수 작업과 금지 사항
+
+KiCad schematic/PCB를 만들기 전:
+1. PZ 100-pin symbol을 TI SPRSP61C Rev. C pin diagram/table에 대조해 자체 라이브러리로 만든다.
+2. symbol pin number와 TI package pin number 1:1 audit를 수행한다.
+3. exact footprint body/pitch/land pattern을 TI package drawing과 대조한다. LQFP100은 nominal package 16 × 16 mm, body 14 × 14 mm이나 pad geometry는 package drawing으로 확인해야 한다.
+4. all power pins, VREGENZ, XRSn, boot pins, JTAG, analog references, decoupling을 독립 검토한다.
+5. external 3V3 source isolation and power sequencing, external interfaces, ESD and return paths를 정한다.
+6. 회로도 작성 후 ERC, PCB layout 후 DRC, pin-to-pad audit, schematic/PCB consistency, BOM audit를 수행한다.
+
+**아직 KiCad 파일이 없는 이유를 숨기지 않는다:** 현재 공식 자료로 확인된 것은 MCU 기능·패키지 옵션·전원 구조와 reset/decoupling 요구다. 100-pin full pin mapping, exact package land pattern, encoder/transceiver choice, external interface electrical levels와 isolation boundary는 아직 회로 캡처 승인 수준으로 검증되지 않았다. 미확인 pin number나 footprint를 임의로 채워 “회로도 완성”이라고 만드는 것은 안전하지 않다. 다음 단계는 이 자료를 기준으로 symbol/pin audit와 실제 KiCad schematic capture를 수행하는 것이다.
+
+## 8. 검토 근거
+
+- TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, 2023-12: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+  - §5.1 package pin diagrams; §5.2 pin attributes; §5.4 pin mux; §6.12.1 power; §6.12.2 reset.
+- TI TMS320F280039C product page and package options: https://www.ti.com/product/TMS320F280039C
+- TI, *UCC21520, UCC21520A 4A, 6A, 5.7kVRMS Isolated Dual-Channel Gate Drivers*, SLUSCJ9F Rev. F: https://www.ti.com/lit/ds/symlink/ucc21520.pdf
+
+**검증 경계:** 문서 기반 설계 검토만 수행했다. KiCad 회로도/PCB 캡처, ERC/DRC, firmware target build, hardware measurement, stack, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
