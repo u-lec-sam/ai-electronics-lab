@@ -8,7 +8,7 @@
 - 모든 숫자는 **가상 계산 예제**다. 실제 모터 데이터시트·식별값·DC bus 범위·전류 한계·PWM/ADC 타이밍·MCU/SDK 설정이 아니다.
 - AEL-002의 \(R_s,L_d,L_q,\psi_f\), pole pairs, current envelope, bus voltage, switching frequency, controller period, ADC aperture, computation time, PWM update mode, voltage margin, current-loop bandwidth, PI gains는 전부 **TBD**다.
 - 수학적 유도와 host/SIL 검증 계획을 제공한다. target firmware build, simulation execution, HIL, motor test, physical measurement 또는 safety certification을 수행했다고 주장하지 않는다.
-- **NO STACK / NO POWER.**
+- **NO STACK / NO POWER(실물 결합 금지 / 전원 인가 금지).**
 
 ## 학습 목표
 
@@ -39,13 +39,13 @@
 | \(T_s\) | current-controller sample period | s |
 | \(T_d\) | equivalent sample-to-actuation delay | s |
 
-PMSM flux linkages:
+PMSM 자속 쇄교량:
 
 \[
 \psi_d=L_di_d+\psi_f,\qquad \psi_q=L_qi_q
 \]
 
-Stator voltage equations:
+고정자 전압 방정식:
 
 \[
 v_d=R_si_d+L_d\frac{di_d}{dt}-\omega_eL_qi_q
@@ -140,7 +140,7 @@ q축 잔류항은
 G(s)=\frac{1}{Ls+R}
 \]
 
-Parallel PI:
+병렬형 PI 제어기:
 
 \[
 C(s)=K_p+\frac{K_i}{s}
@@ -163,7 +163,7 @@ K_p\frac{s+R/L}{s}\frac{1}{Ls+R}
 
 가 되어 이상 모델에서 plant의 \(R/L\) pole이 상쇄된다. 이 결과는 정확한 \(R,L\), 무시 가능한 delay, 충분한 voltage headroom, 선형 동작을 가정한다. 실제 시스템에서 완전한 pole-zero cancellation을 보장하는 공식은 아니다.
 
-### 3.1 Delay-aware magnitude-optimum 초기값
+### 3.1 지연을 고려한 크기 최적법(magnitude optimum) 초기값
 
 총 지연을 \(T_d\)로 근사하고, 이상적인 delay-free open-loop가 \(K_p/(Ls)\)라면 delay를 포함한 open-loop는
 
@@ -228,7 +228,7 @@ K_p=L\omega_{ci},\qquad K_i=R\omega_{ci}
 u[k]=K_pe[k]+x[k]
 \]
 
-### 4.1 Forward Euler (explicit)
+### 4.1 전진 오일러(Forward Euler, 명시적 방식)
 
 \[
 \frac{1}{s}\approx\frac{T_s}{z-1}
@@ -250,7 +250,7 @@ u[k]=u[k-1]+K_p(e[k]-e[k-1])+K_iT_se[k-1]
 - 단점: explicit integrator의 discrete stability/phase 특성이 불리할 수 있고, indexing과 한 sample 지연을 명확히 해야 한다.
 - saturating actuator에서는 anti-windup 없이는 누적 오차가 커질 수 있다.
 
-### 4.2 Backward Euler (implicit)
+### 4.2 후진 오일러(Backward Euler, 암시적 방식)
 
 \[
 \frac{1}{s}\approx\frac{T_sz}{z-1}
@@ -271,7 +271,7 @@ u[k]=u[k-1]+K_p(e[k]-e[k-1])+K_iT_se[k]
 - 현재 sample error를 사용하므로 output calculation order와 anti-windup update order를 고정해야 한다.
 - MathWorks PMSM Current Controller R2026b는 first-order simplicity/stability를 이유로 backward Euler form을 명시한다. 이것은 특정 block implementation 설명이지 모든 drive에 대한 최선의 선택 선언이 아니다.
 
-### 4.3 Tustin (bilinear)
+### 4.3 Tustin 변환(쌍선형 변환, bilinear transform)
 
 \[
 \frac{1}{s}\approx\frac{T_s}{2}\frac{1+z^{-1}}{1-z^{-1}}
@@ -318,7 +318,7 @@ V_{lim,ideal}=\frac{V_{dc}}{\sqrt3}
 
 이다. 실제 limit은 deadtime, minimum pulse, bus ripple, device drop, modulation implementation, overmodulation policy, required reserve에 따라 더 낮아질 수 있다.
 
-### 5.1 Vector scaling (d/q 비율 보존)
+### 5.1 벡터 크기 조정(Vector scaling, d/q 비율 보존)
 
 \[
 V_u=\sqrt{v_{d,u}^2+v_{q,u}^2}
@@ -335,7 +335,7 @@ v_{q,sat}=\gamma v_{q,u}
 
 이는 전압 벡터 방향을 유지한다. \(\epsilon\)은 0 나눗셈 방지용 numerical guard이며 물리적 minimum voltage가 아니다.
 
-### 5.2 Axis priority
+### 5.2 축 우선순위(Axis priority)
 
 특정 operating mode에서 q축 torque voltage 또는 d축 flux/field-weakening voltage에 우선권이 필요할 수 있다. 예를 들어 q-axis 우선이면 먼저
 
@@ -370,7 +370,7 @@ V_{lim}(k)=m\frac{V_{dc,meas}(k)}{\sqrt3}
 
 ## 6. Anti-windup, integrator reset 및 invalid data
 
-### 6.1 Back-calculation
+### 6.1 역계산 방식(Back-calculation)
 
 Parallel PI의 integral state가 voltage 단위인 경우:
 
@@ -390,7 +390,7 @@ x[k+1]=x[k]+K_iT_se[k]
 
 \(T_t\)는 tracking time constant이며 \(K_{aw}=1/T_t\)다. Feed-forward를 포함한 전체 unsaturated voltage vector와 실제 적용 가능한 saturated vector의 차이를 residual로 사용한다. 두 축의 integral state에는 각각 해당 d/q residual을 반영한다. 구현에 따라 anti-windup residual을 PI-only domain으로 환산한다면 그 변환식을 명시하고 검증한다.
 
-### 6.2 Conditional integration
+### 6.2 조건부 적분(Conditional integration)
 
 포화 중 error가 더 깊은 포화를 유발하는 방향이면 integrator update를 막는다. Error가 포화에서 빠져나오도록 돕는 방향이면 적분을 허용한다. Vector limiter에서는 d/q 각 축을 독립 clip하는 방식이 vector direction을 깨뜨릴 수 있으므로, vector saturation residual 또는 constrained integrator update를 권장한다.
 
@@ -413,15 +413,15 @@ T_d=T_{sensor}+T_{AFE}+T_{ADC}+T_{transfer}
 
 실제 일부 항목은 서로 겹치거나 같은 지연을 다른 이름으로 표현할 수 있으므로 timing diagram으로 **중복 합산하지 않는다**. Chapter 10의 event chain과 Chapter 15의 analog filter/sensor delay를 기준으로 sample aperture부터 실제 inverter voltage update까지 추적한다.
 
-- sensor/AFE delay: sensor bandwidth, analog pole, digital filter, group delay.
-- ADC: aperture, conversion complete, result visibility, DMA transfer.
-- compute: interrupt latency, control calculation, worst-case execution time.
-- PWM: shadow register write deadline, shadow-load event, carrier update semantics, single/double update.
-- power stage: driver propagation, deadtime and switching transition (small-signal model applicability).
+- 센서/아날로그 프런트엔드 지연: 센서 대역폭, 아날로그 극점, 디지털 필터 및 군지연
+- ADC: 샘플 취득 구간(aperture), 변환 완료, 결과 레지스터 반영 시점 및 DMA 전송
+- 계산: 인터럽트 지연, 제어 연산 및 최악 실행 시간
+- PWM: shadow register 기록 마감, shadow-load 이벤트, 반송파 갱신 시점의 의미 및 단일/이중 갱신 방식
+- 전력단: 게이트 드라이버 전파 지연, deadtime 및 스위칭 천이(소신호 모델 적용 가능 범위)
 
 Single-rate triangular PWM update에서 sample phase와 compute completion에 따라 control delay가 \(0.5T_s,T_s,1.5T_s\)처럼 달라질 수 있다. Imperix PN142는 sampling, acquisition, processing, write, modulator delay를 분리해 예를 든다. 이 값들을 AEL-002 timing으로 복사하지 않는다.
 
-### 7.1 Delay phase
+### 7.1 지연에 의한 위상 지연
 
 Pure delay의 phase contribution:
 
@@ -435,7 +435,7 @@ Pure delay의 phase contribution:
 
 예를 들어 \(f_c=1.0\,\mathrm{kHz}\), \(T_d=75\,\mu s\)이면 delay phase는 \(-27.0^\circ\)다. \(T_d\)가 125 µs이면 같은 crossover에서 \(-45^\circ\)다. 다른 plant/filter phase lag를 더해야 실제 phase margin이 된다.
 
-### 7.2 Timing jitter
+### 7.2 타이밍 지터(Timing jitter)
 
 지연의 평균만으로 충분하지 않다. \(T_d\in[T_{d,min},T_{d,max}]\)이면 worst-case phase lag는 최대 delay에서 계산한다. Jitter가 random이든 bounded deterministic이든 sample-to-actuation timestamp 분포를 보존하고 WCET/deadline을 따로 검증한다.
 
@@ -449,11 +449,11 @@ Pure delay의 phase contribution:
 - \(V_{dc}\): source impedance, ripple, regen, supply range에 따라 변한다.
 - \(T_d\): PWM update phase, compute load, filtering, ADC/DMA route에 따라 변한다.
 
-### 8.1 Corner set
+### 8.1 최악 조건 조합(Corner set)
 
 최소한 아래 조합을 평가한다.
 
-| Parameter | Example sweep only | Main effect |
+| 파라미터 | 예시 스윕 범위(교육용) | 주요 영향 |
 |---|---|---|
 | \(R_s\) | 0.8, 1.0, 1.2 × nominal | electrical pole, resistive drop, PI zero mismatch |
 | \(L_d,L_q\) | 0.8, 1.0, 1.2 × nominal | current plant gain/time constant, decoupling residual |
@@ -463,22 +463,22 @@ Pure delay의 phase contribution:
 | \(\omega_e\) | min, nominal, max operating points | coupling and back-EMF |
 | sensor gain/offset | calibrated tolerance corners | current feedback error/noise |
 
-The multipliers are educational sweep suggestions, not AEL tolerance or environmental limits. If measured/model uncertainty is asymmetric, use evidence-based min/max rather than symmetric percentages.
+이 배율은 교육용 민감도 스윕의 예시일 뿐 AEL의 허용오차나 환경 한계가 아니다. 측정값 또는 모델 불확도가 비대칭이면 대칭 백분율을 임의로 적용하지 말고 근거가 있는 최소·최대값을 사용한다.
 
-### 8.2 Robust evaluation outputs
+### 8.2 강인성 평가 결과 항목
 
-For each corner, store:
-- open-loop gain/phase and crossover;
-- phase/gain margin and delay phase;
-- closed-loop current step overshoot/settling and tracking error;
-- noise gain and current ripple;
-- vector saturation duration and integrator state;
-- voltage headroom and modulation clipping;
-- feed-forward residual;
-- worst-case CPU/WCET and PWM deadline margin;
-- invalid sensor/current sample reaction and fault latency.
+각 운전 조건 조합(corner)마다 다음 결과를 저장한다:
+- 개루프 이득·위상 및 교차 주파수
+- 위상 여유·이득 여유 및 지연 위상
+- 폐루프 전류 계단 응답의 오버슈트·정착 시간 및 추종 오차
+- 잡음 이득 및 전류 리플
+- 전압 벡터 포화 지속 시간 및 적분기 상태
+- 전압 여유 및 변조 제한 발생 여부
+- 선행 보상 잔차
+- 최악 조건 CPU 실행 시간(WCET) 및 PWM 마감 여유
+- 센서·전류 샘플 무효 시 반응 및 고장 응답 지연
 
-A nominally excellent response is not robust if one plausible hot-resistance/high-speed/low-bus corner causes sustained saturation or negative phase margin.
+명목 조건의 응답이 아무리 좋아도, 현실적으로 가능한 고온 저항·고속·저 DC 링크 전압 조합 중 하나에서 지속 포화나 음의 위상 여유가 발생한다면 강인한 설계가 아니다.
 
 ---
 
@@ -496,7 +496,7 @@ T_s=50\,\mu s,\quad T_d=75\,\mu s,\quad
 V_{dc}=48\,V,\quad m=0.90
 \]
 
-### Example 1 — d/q PI gains
+### 예제 1 — d/q PI 이득
 
 \[
 K_{p,d}=\frac{0.0008}{2(75\times10^{-6})}
@@ -512,7 +512,7 @@ K_{i,d}=K_{i,q}=\frac{0.35}{0.00015}
 =2333.3\,V/(A\cdot s)
 \]
 
-Plant time constants:
+플랜트 시정수:
 
 \[
 \tau_d=\frac{L_d}{R_s}=\frac{0.0008}{0.35}=2.286\,ms
@@ -522,7 +522,7 @@ Plant time constants:
 \tau_q=\frac{L_q}{R_s}=\frac{0.0010}{0.35}=2.857\,ms
 \]
 
-Idealized crossover:
+이상화한 교차 주파수:
 
 \[
 \omega_c=\frac{1}{2T_d}=6666.7\,rad/s
@@ -532,7 +532,7 @@ Idealized crossover:
 f_c=\frac{6666.7}{2\pi}=1061\,Hz
 \]
 
-Idealized delay-only phase margin:
+순수 지연만 고려한 이상화 위상 여유:
 
 \[
 PM\approx90^\circ-0.5\frac{180^\circ}{\pi}=61.35^\circ
@@ -540,7 +540,7 @@ PM\approx90^\circ-0.5\frac{180^\circ}{\pi}=61.35^\circ
 
 **해석:** 이 값은 \(e^{-sT_d}\)만 추가한 pole-cancelled ideal model 결과다. 실제 loop PM이라고 부르면 안 된다.
 
-### Example 2 — Tustin coefficients
+### 예제 2 — Tustin 계수
 
 \[
 K_iT_s/2=2333.3(50\times10^{-6})/2=0.05833
@@ -566,7 +566,7 @@ b_{0,q}=6.7250,\qquad b_{1,q}=-6.6083
 
 Backward Euler의 integral increment는 \(K_iT_s=0.11667\)이고, d축 incremental coefficients는 \(b_0=5.4500,b_1=-5.3333\)이다. Tustin 계수와 섞어 쓰지 않는다.
 
-### Example 3 — decoupling voltage
+### 예제 3 — 축간 결합 보상 전압
 
 가상 operating point:
 
@@ -587,7 +587,7 @@ v_{q,FF}=\omega_eL_di_d+\omega_e\psi_f
 
 **검산:** \(L\cdot A\cdot rad/s\)는 H·A/s = V이며 \(\omega_e\psi_f\)도 V다. \(v_q\)의 PM back-EMF가 q축 전압 여유 대부분을 차지할 수 있음을 보여주는 예다.
 
-### Example 4 — SVPWM voltage circle
+### 예제 4 — SVPWM 전압 한계 원
 
 \[
 V_{lim}=m\frac{V_{dc}}{\sqrt3}
@@ -616,7 +616,7 @@ v_{d,sat}=16.686\,V,\qquad v_{q,sat}=18.540\,V
 
 벡터 크기는 \(24.942\,V\)로 제한되고 방향은 유지된다.
 
-### Example 5 — back-calculation anti-windup
+### 예제 5 — 역계산 방식 안티 와인드업
 
 가상 tracking time constant \(T_t=2\,ms\), \(T_s=50\,\mu s\)라면
 
@@ -638,7 +638,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 
 다음 integral update에 saturation residual이 반영되어 unsaturated request 방향으로 계속 누적되는 windup을 줄인다. \(T_t\)는 튜닝 변수이며 이 예의 2 ms를 AEL-002에 복사하지 않는다.
 
-### Example 6 — delay phase
+### 예제 6 — 지연 위상
 
 \[
 \phi_d=-360^\circ fT_d
@@ -648,7 +648,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 
 \(T_d=125\,\mu s\)라면 \(-45^\circ\)다. 1 kHz crossover에서 delay가 50 µs 늘면 phase margin을 추가로 18° 소모한다.
 
-### Example 7 — feed-forward uncertainty
+### 예제 7 — 선행 보상 불확도
 
 \(\psi_f\) nominal \(0.035\,Wb\), hypothetical error ±10%, \(\omega_e=600\,rad/s\):
 
@@ -671,7 +671,7 @@ K_{aw}=1/T_t=500\,s^{-1}
 
 이는 한 번에 하나의 오차를 바꾼 민감도 계산이며 total worst-case는 부호·상관관계를 포함해 corner별로 합산한다.
 
-### Example 8 — DC bus variation
+### 예제 8 — DC 링크 전압 변화
 
 같은 \(m=0.9\)에서:
 
@@ -904,32 +904,32 @@ on_current_control_tick:
 
 ### 12.1 Host deterministic unit tests
 
-- Continuous plant derivative equation sign tests.
-- d/q decoupling sign and unit tests.
-- Euler/Backward Euler/Tustin golden-vector tests.
-- PI reset, enable, freeze, saturation, anti-windup recurrence tests.
+- 연속시간 플랜트 미분 방정식의 부호 시험
+- d/q 축간 결합 보상의 부호·단위 시험
+- 전진 오일러/후진 오일러/Tustin 기준 벡터(golden vector) 시험
+- PI 초기화·활성화·동결·포화·안티 와인드업 차분식 시험
 - vector scaling invariant: \(\|\mathbf v_{sat}\|\le V_{lim}\).
-- axis priority invariant: priority axis remains within scalar limit and secondary axis fits remaining circle.
-- finite/NaN/Inf/range checks; division-by-zero and square-root guard.
-- current sample validity, timestamp monotonicity and stale rejection.
-- coefficient update versioning and atomic parameter snapshot.
-- fixed-point overflow/saturation and rounding tests if target uses fixed point.
+- 축 우선순위 불변조건: 우선 축은 스칼라 한계 안에 있고 나머지 축은 잔여 전압 원 안에 들어간다.
+- 유한값/NaN/Inf/범위 검사 및 0 나눗셈·제곱근 입력 보호
+- 전류 샘플 유효성, timestamp 단조 증가 및 오래된 샘플 거부
+- 계수 버전 관리 및 원자적 파라미터 스냅샷
+- 타깃이 고정소수점을 사용한다면 오버플로·포화·반올림 시험
 
 ### 12.2 SIL model tests
 
-SIL plant should include:
-- d/q PMSM electrical equations, mechanical speed trajectory and electrical angle;
-- PWM/ZOH and sample-to-actuation delay;
-- sensor gain/offset/noise, analog filter and quantization;
-- voltage circle, DC bus ripple, deadtime/voltage drop approximation;
-- parameter sweeps and operating-point changes;
-- current/voltage limit supervisor and invalid sensor fault path.
+SIL 플랜트에는 다음 모델을 포함해야 한다:
+- d/q PMSM 전기 방정식, 기계 속도 궤적 및 전기각
+- PWM/ZOH 및 샘플 취득부터 작동 적용까지의 지연
+- 센서 이득/오프셋/잡음, 아날로그 필터 및 양자화
+- 전압 한계 원, DC 링크 리플, deadtime/전압 강하 근사
+- 파라미터 스윕 및 운전점 변화
+- 전류/전압 제한 감독기 및 센서 무효 고장 경로
 
-SIL is a model-level result. It does not validate actual board parasitics, gate driver, ADC pin mux, sensor CMTI, thermal performance, physical current limits or STO.
+SIL은 모델 수준의 결과다. 실제 보드 기생 성분, 게이트 드라이버, ADC 핀 멀티플렉싱, 센서 CMTI, 열 성능, 물리적 전류 한계 또는 STO를 검증하지 않는다.
 
 ### 12.3 Acceptance criteria template
 
-| ID | Requirement | Test / metric | Evidence required |
+| ID | 요구사항 | 시험/측정 지표 | 필요한 증거 |
 |---|---|---|---|
 | FOC-IL-001 | d/q current loop stable over approved parameter corners | gain/phase margin, bounded response | model hash, parameter set, Bode data |
 | FOC-IL-002 | current step follows approved response envelope | overshoot, settling, steady error | test vector and waveform |
@@ -944,7 +944,7 @@ SIL is a model-level result. It does not validate actual board parasitics, gate 
 
 ## 13. Fault injection matrix
 
-| ID | Injected condition | Expected detection / response | Evidence |
+| ID | 주입 조건 | 기대 감지/응답 | 증거 |
 |---|---|---|---|
 | FI16-01 | \(R_s\) low/high mismatch | gain/response deviation bounded; diagnostic sweep | corner log |
 | FI16-02 | \(L_d\) ± range | d-axis plant/coupling residual bounded | Bode/step sweep |
@@ -967,11 +967,11 @@ SIL is a model-level result. It does not validate actual board parasitics, gate 
 | FI16-19 | hot \(R_s\), low \(L\), max delay combined | robust corner remains within margin or derates | worst-corner report |
 | FI16-20 | low bus, high speed, max torque request | voltage saturation supervisor limits current request | saturation duration log |
 
-Host/SIL fault injection does not prove physical OCP, gate disable, STO, EMC immunity or actual inverter behavior.
+Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 또는 인버터의 물리 동작이 입증되지는 않는다.
 
-## 14. AEL-002 design intake — all unresolved
+## 14. AEL-002 설계 입력 — 모든 항목 미확정
 
-| Parameter / decision | Current status | Evidence required |
+| 파라미터/결정 | 현재 상태 | 필요한 증거 |
 |---|---|---|
 | Motor exact model and winding connection | TBD | nameplate + manufacturer datasheet |
 | \(R_s\) and measurement temperature | TBD | exact datasheet or approved identification report |
@@ -989,16 +989,16 @@ Host/SIL fault injection does not prove physical OCP, gate disable, STO, EMC imm
 | minimum phase/gain margin and response limits | TBD | system requirements/risk analysis |
 | safety function and independent inhibit path | TBD | separate safety architecture and applicable conformity assessment |
 
-## 15. Claim/source boundary
+## 15. 기술 주장과 출처의 적용 범위
 
-- Imperix TN111/TN106/TN105/PN142 are professional application/technical notes. They support conventional PMSM equations, RL plant approximation, decoupling, magnitude-optimum example, discrete PI alternatives and timing decomposition; they are not normative standards and use their own controller hardware.
-- MathWorks R2026b PMSM Current Controller documentation is an independent implementation reference for backward-Euler PI, feed-forward, voltage saturation and anti-windup. Its block assumptions and signal conventions must be checked before comparing numeric gains.
-- TI C2000 Software Guide documents that MC SDK includes sensored FOC, multiple current-sensing techniques and Fast Current Loop examples. It does not certify an AEL-002 F280039C configuration or prescribe our gains.
-- The 2025 Energies article reports a parameter/delay identification and frequency-sweep tuning method with experimental results. It supports the need to verify model and delay rather than blindly trust nominal parameters; its proposed method is not a universal guarantee.
-- IEC 61800-5-1:2022 (corrected 2025-12) concerns electrical, thermal, energy and related drive-system hazards. IEC 61800-5-2:2016+AMD1:2026 concerns functional safety of safety-related PDS. These standards do **not** provide the PI gain formulas in this chapter. Public catalogue scope is not a clause-by-clause compliance assessment.
-- No AEL-002 design, safety compliance, STO certification or physical validation is established by this educational chapter.
+- Imperix TN111/TN106/TN105/PN142는 전문 응용·기술 노트다. 일반적인 PMSM 방정식, RL 플랜트 근사, 축간 결합 보상, 크기 최적법 예제, 이산 PI 대안 및 타이밍 분해를 뒷받침한다. 규범 표준은 아니며 각 문서의 제어 하드웨어와 구현 가정을 사용하므로 AEL-002에 그대로 적용할 수 없다.
+- MathWorks R2026b PMSM Current Controller 문서는 후진 오일러 PI, 선행 보상, 전압 포화 및 안티 와인드업의 독립 구현 참고 자료다. 수치 이득을 비교하기 전에 해당 블록의 가정과 신호 규약을 확인해야 한다.
+- TI C2000 Software Guide는 MC SDK에 센서 기반 FOC, 여러 전류 센싱 기법 및 Fast Current Loop 예제가 포함됨을 설명한다. 이 자료는 AEL-002의 F280039C 구성을 인증하지 않으며 이 프로젝트의 PI 이득을 지정하지도 않는다.
+- 2025년 Energies 논문은 파라미터·지연 식별과 주파수 스윕 튜닝 방법 및 실험 결과를 보고한다. 명목 파라미터를 그대로 신뢰하지 말고 모델과 지연을 검증해야 한다는 근거로 활용할 수 있지만, 제안된 방법이 모든 시스템에 통하는 보편적 보장은 아니다.
+- IEC 61800-5-1:2022(2025-12 정정본)는 전기·열·에너지 및 관련 드라이브 시스템 위험을 다룬다. IEC 61800-5-2:2016+AMD1:2026은 안전 관련 PDS의 기능 안전을 다룬다. 이 표준들은 이 장의 PI 이득 공식을 제공하지 않는다. 공개 카탈로그의 적용 범위 설명은 조항별 적합성 평가를 대신하지 않는다.
+- 이 교육용 장만으로 AEL-002 설계 확정, 안전 적합성, STO 인증 또는 물리적 검증이 성립하는 것은 아니다.
 
-### References used in this chapter
+### 이 장에서 사용한 참고 자료
 1. imperix, TN111, *Field oriented control (FOC) of permanent magnet synchronous machine (PMSM)*, posted 2021-03-23; online equations (1)–(7), sections “Plant model” and “Field oriented control implementation”: https://imperix.com/doc/implementation/field-oriented-control-of-pmsm
 2. imperix, TN106, *Vector current control*, posted 2021-03-23, updated 2023-01-19; equations (1)–(5), “System-level modeling” and “Tuning and performance evaluation”: https://imperix.com/doc/implementation/vector-current-control
 3. imperix, TN105, *Discrete PI controller implementation*, posted 2023-05-04, updated 2025-06-15; equations (1)–(12), “Digital implementation”, “PI controller tuning strategies” and “Integrator wind-up and anti-windup methods”: https://imperix.com/doc/implementation/pi-controller
@@ -1012,20 +1012,20 @@ Host/SIL fault injection does not prove physical OCP, gate disable, STO, EMC imm
 
 ## 16. 장 완료 기준
 
-- [ ] PMSM d/q equations and sign convention can be re-derived.
-- [ ] Decoupling feed-forward signs can be checked from the plant equations.
-- [ ] Continuous PI gains and their units can be derived.
-- [ ] Forward Euler, Backward Euler and Tustin recurrences can be implemented without mixing states.
-- [ ] Voltage vector limit and axis priority can be calculated from a validated bus voltage.
-- [ ] Anti-windup and integrator reset/freeze semantics are explicit.
-- [ ] Sensor/ADC/compute/PWM delay is decomposed without double counting.
-- [ ] Pure delay phase and actual loop margin are distinguished.
+- [ ] PMSM d/q 방정식과 부호 규약을 처음부터 다시 유도할 수 있다.
+- [ ] 플랜트 방정식으로 축간 결합 선행 보상 항의 부호를 검산할 수 있다.
+- [ ] 연속시간 PI 이득과 단위를 유도할 수 있다.
+- [ ] 전진 오일러·후진 오일러·Tustin 차분식을 서로 다른 상태 갱신 규칙으로 구분해 구현할 수 있다.
+- [ ] 검증된 DC 링크 전압으로 전압 벡터 한계와 축 우선순위를 계산할 수 있다.
+- [ ] 안티 와인드업과 적분기 초기화/동결의 동작 의미가 명시되어 있다.
+- [ ] 센서/ADC/연산/PWM 지연을 중복 합산 없이 분해할 수 있다.
+- [ ] 순수 지연의 위상 기여와 실제 루프 여유를 구분할 수 있다.
 - [ ] \(R_s,L_d,L_q,\psi_f,V_{dc},T_d\) corner sweeps are defined.
-- [ ] Host/SIL/fault-injection evidence boundaries are understood.
-- [ ] AEL-002 unresolved values remain TBD and **NO STACK / NO POWER** is maintained.
+- [ ] Host/SIL/고장 주입 시험의 증거 범위와 한계를 설명할 수 있다.
+- [ ] AEL-002 미확정 값은 TBD로 유지하고 **NO STACK / NO POWER** 제한을 준수한다.
 
 **현재 판정:** Chapter 16은 이론·가상 계산·검증 설계 자료다. 실제 AEL-002 motor parameters, current limits, PWM/ADC timing, target PI coefficients, controller stability margin, firmware build, SIL/HIL, motor test 또는 hardware safety verification을 수행했다고 주장하지 않는다.
 
-**다음 장 연결:** Chapter 17은 speed/position outer loops, trajectory/reference shaping, torque/current limiting and command arbitration를 다루며, Chapter 16 current-loop contract 위에 cascade control을 구축한다. 실제 inertia, torque/current envelope, encoder limits and loop rates remain TBD.
+**다음 장 연결:** 17장은 속도/위치 외부 루프, 궤적·지령 형상화, 토크/전류 제한 및 명령 중재를 다루며, 이 장의 전류 루프 계약 위에 캐스케이드 제어를 구축한다. 실제 관성, 토크/전류 범위, 엔코더 한계와 각 루프 주기는 계속 TBD로 둔다.
 
 **안전 상태: NO STACK / NO POWER.**
