@@ -99,6 +99,30 @@ class RepositoryContractTests(unittest.TestCase):
             ROOT / "memory/PROJECT_STATE.md"
         ).read_text(encoding="utf-8"))
 
+    def test_chapter16_korean_first_current_loop_contract(self):
+        chapter = (
+            ROOT / "docs/academy/16-pmsm-foc-current-loop-design-and-tuning.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("## 2. 축간 결합 보상(Decoupling)", chapter)
+        self.assertIn("## 4. PI 이산화:", chapter)
+        self.assertIn("## 7. ADC-to-PWM 지연과 위상 여유", chapter)
+        self.assertIn("## 12. Host/SIL 검증 전략", chapter)
+        self.assertIn("## 13. 고장 주입 행렬", chapter)
+        self.assertIn("K_p=\\frac{L}{2T_d}", chapter)
+        self.assertIn("K_i=\\frac{R}{2T_d}", chapter)
+        self.assertIn("V_{lim,ideal}=\\frac{V_{dc}}{\\sqrt3}", chapter)
+        self.assertIn("FI16-20", chapter)
+        self.assertIn("FOC-IL-008", chapter)
+        self.assertIn("IEC 61800-5-1:2022", chapter)
+        self.assertIn("IEC 61800-5-2:2016+AMD1:2026 CSV", chapter)
+        self.assertIn("https://imperix.com/doc/implementation/pi-controller", chapter)
+        self.assertIn("TBD", chapter)
+        self.assertIn("NO STACK / NO POWER", chapter)
+        self.assertIn("실제 AEL-002 모터 파라미터", chapter)
+        self.assertNotIn("rotor-frame stator current", chapter)
+        self.assertNotIn("SIL plant should include:", chapter)
+        self.assertNotIn("voltage command never exceeds", chapter)
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
