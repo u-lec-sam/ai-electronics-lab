@@ -22,7 +22,7 @@ AEL-002는 계속 **NO STACK / NO POWER**다. 코드 예제는 일반적인 C �
 4. const/volatile/atomic의 보장 범위를 구분한다.
 5. 하드웨어 추상화 계층(HAL)·드라이버·미들웨어·control·application 경계를 설계한다.
 6. 상태기계, 고장 래치, parameter validation/CRC/versioning을 설계한다.
-7. 하드웨어 없이 시험할 수 있는 단위 시험 경계(test seam)을 만든다.
+7. 하드웨어 없이 시험할 수 있는 단위 시험 경계(test seam)를 만든다.
 8. 정적 분석과 코드 리뷰의 증거를 남긴다.
 
 ## 1. 임베디드 C를 안전하게 보는 직관
@@ -508,7 +508,7 @@ FOC task는:
 
 센서 시각 정보(timestamp), ADC aperture, ISR entry, PWM shadow write, 실제 PWM active load는 서로 다른 시각이다. 측정 시각을 ISR 실행 시각으로 바꾸어 기록하지 않는다.
 
-## 9. 상태기계와 고장 래치(고장 래치)
+## 9. 상태기계와 고장 래치(fault latch)
 
 ### 9.1 상태기계의 목적
 
@@ -537,7 +537,7 @@ READY
 
 이것은 정책 예시다. AEL-002의 실제 hardware inhibit polarity, gate-드라이버 enable, reset state, fault reaction은 확인되지 않았다.
 
-### 9.2 고장은 이벤트(이벤트)와 래치(latch)를 구분한다
+### 9.2 고장은 이벤트(event)와 래치(latch)를 구분한다
 
 - **Event:** 순간적으로 관측된 이상(ADC overrun, sensor CRC fail)
 - **Active condition:** 현재도 이상이 지속되는 상태
@@ -643,7 +643,7 @@ Flash/NVM update는 erase/program granularity와 power-fail behavior를 확인�
 
 이 방식도 flash erase 단위, atomic program width, brownout behavior, endurance, ECC, write protection 확인이 필요하다. NO STACK / NO POWER 상태에서 실제 NVM update를 수행하지 않는다.
 
-## 11. 단위 시험 경계(단위 시험 경계(test seam))와 호스트 시험
+## 11. 단위 시험 경계(test seam)와 호스트 시험
 
 ### 11.1 하드웨어 독립 코어
 
@@ -791,7 +791,7 @@ AEL-002의 실제 compiler/SDK/build system은 TBD다. 현재 저장소 CI의 GC
 
 ### 유지보수와 증거
 - [ ] 계층 경계를 침범하지 않는가?
-- [ ] 단위 시험(unit test) seam과 실패 테스트가 있는가?
+- [ ] 단위 시험 경계(unit-test seam)과 실패 테스트가 있는가?
 - [ ] warning/static-analysis finding이 설명됐는가?
 - [ ] 빌드 명세(manifest)와 commit SHA가 기록됐는가?
 - [ ] 교육용 수치와 실제 정격이 구분됐는가?
@@ -960,7 +960,7 @@ Record commit SHA, toolchain version, command line, warnings, static-analysis ru
 - [ ] 하드웨어 추상화 계층(HAL)/드라이버/미들웨어/control/application 경계를 설계한다.
 - [ ] fault 이벤트/active/latched/clear/재활성화(re-arm)을 구분한다.
 - [ ] CRC/version/length/range/cross-field 검증과 power-fail-safe update를 설명한다.
-- [ ] hardware-independent 단위 시험(unit test) seam을 만든다.
+- [ ] hardware-independent 단위 시험 경계(unit-test seam)을 만든다.
 - [ ] static analysis, 빌드 명세(manifest), code review evidence를 기록한다.
 - [ ] Chapter 08–10의 sign/normalization/시각 정보(timestamp)/aperture/DMA/ISR contract를 유지한다.
 - [ ] 실제 AEL-002 MCU/SDK/compiler/build/memory/numeric settings를 근거 없이 확정하지 않는다.
