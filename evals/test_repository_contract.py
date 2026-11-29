@@ -80,6 +80,25 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("# 19장 —", chapter19)
         self.assertIn("62바이트", chapter19)
 
+    def test_chapter13_korean_first_contract_preserves_engineering_invariants(self):
+        chapter = (
+            ROOT / "docs/academy/13-system-integration-and-verification-architecture.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("## 4. 종단 간 제어 타이밍 예산", chapter)
+        self.assertIn("## 5. 인터페이스 계약", chapter)
+        self.assertIn("## 6. 고장에서 안전 상태까지의 추적", chapter)
+        self.assertIn("## 7. 시험 아키텍처", chapter)
+        self.assertIn("## 13. 출처 교차검증", chapter)
+        self.assertIn("T_{sample\\to active}=t_u-t_s", chapter)
+        self.assertIn("Fault_{next}=Fault_{set}", chapter)
+        self.assertIn("NO STACK / NO POWER", chapter)
+        self.assertIn("TIM-001", chapter)
+        self.assertIn("INT-16", chapter)
+        self.assertIn("IEEE 1012-2024", chapter)
+        self.assertIn("977056cc0a5562ced3308bf2225f7df6ecae69ac", (
+            ROOT / "memory/PROJECT_STATE.md"
+        ).read_text(encoding="utf-8"))
+
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
             encoding="utf-8"
