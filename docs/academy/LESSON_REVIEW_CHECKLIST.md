@@ -53,16 +53,21 @@
 - [ ] 출처 전문을 확인하지 못했으면 공개 초록/범위 이상으로 주장하지 않는다.
 - [ ] 출처를 확인하지 못한 사실을 출처가 있는 것처럼 쓰지 않는다.
 
-## H. 전류 센싱·아날로그 프런트엔드 (해당 장에 적용)
-- [ ] shunt 위치별 전류 관측 창과 blind window를 PWM 상태별로 검토했다.
-- [ ] shunt 전력·pulse energy·TCR·공차·terminal temperature·기생 인덕턴스를 검토했다.
-- [ ] Kelvin sense node와 differential input routing, 입력 RC 대칭성을 검토했다.
-- [ ] amplifier common-mode/transient/CMTI, recovery, output swing, bandwidth, offset/gain drift를 정확한 조건으로 검토했다.
-- [ ] anti-alias filter phase delay와 ADC S+H settling/kickback/source impedance를 함께 계산했다.
-- [ ] PWM edge/blanking/valid sample window/ADC capture timestamp/FOC deadline을 연결했다.
-- [ ] offset/gain/polarity/phase calibration과 uncertainty budget의 가정을 기록했다.
-- [ ] fast hardware comparator trip과 ADC/software diagnostic을 분리하고 latch/re-arm을 검토했다.
+## H. 전류 측정·아날로그 프런트엔드 (Chapter 15 해당 시)
+- [ ] 저측 1/2/3션트, 상 직렬 3션트, DC 링크 션트, 절연형 션트/홀 센서의 전류 경로와 관측 가능 구간을 PWM 상태별로 검토했다.
+- [ ] 2션트 재구성은 3선식·중성선 경로 부재·동시 표본화 가정을 명시하고, 1션트/DC 링크 재구성은 독립 활성 벡터 표본과 blind window를 검증했다.
+- [ ] 션트 부담 전압·삽입 손실·연속 RMS 전력·펄스 에너지·TCR·공차·자기발열·단자 온도·기생 인덕턴스를 검토했다.
+- [ ] Kelvin force/sense 분리, sense node 위치, 병렬 션트의 전류 분배·동일 길이 라우팅, 차동 입력 및 RC 대칭성을 검토했다.
+- [ ] amplifier 입력 공통 모드·차동 범위·절대최대 정격·CMRR·CMTI·과도 응답·회복·출력 swing·대역폭·슬루율·오프셋/이득 드리프트를 데이터시트 조건으로 구분했다.
+- [ ] CMRR의 소신호 dB 환산을 CMTI/대전압 PWM step 회복과 혼동하지 않았고, 출력 정착 허용오차·측정 지점을 명시했다.
+- [ ] anti-alias filter의 감쇠·위상/군지연과 ADC S+H acquisition settling·kickback·source impedance·채널 전환 이력을 함께 계산했다.
+- [ ] PWM edge·blanking·증폭기 회복·유효 표본 창·ADC aperture/capture timestamp·FOC deadline을 연결하고 중복 지연 계상을 방지했다.
+- [ ] offset/gain/polarity/phase calibration과 uncertainty budget의 독립성·상관관계·최악값 가정을 기록했다.
+- [ ] fast hardware comparator trip과 ADC/software diagnostic을 분리하고, 공유 센서 경로의 common-cause fault·latch/re-arm·filter delay를 검토했다.
 - [ ] exact MCU datasheet/TRM/errata 및 silicon revision 적용성을 확인하거나 TBD로 남겼다.
+- [ ] BOOSTXL EVM 문서의 5 mΩ/INA240 20 V/V/1.65 V/12 A OCP 값과 AEL-002 설계값을 구분했다. EVM 약 2 µs transient 설명과 INA240 datasheet 0.5% settling metric을 서로 대체하지 않았다.
+- [ ] CS-01~CS-16 고장 주입 계약을 유지하고 host/replay/SIL과 실제 계측·CMTI·열·OCP 시험의 증거 등급을 분리했다.
+- [ ] 실제 AEL-002 shunt·amplifier·ADC·PWM·current limit·OCP threshold·보정 상수는 근거 전까지 TBD / NOT MEASURED로 유지하고 NO STACK / NO POWER를 지켰다.
 
 ## I. FOC 전류 루프·디지털 제어기 (해당 장에 적용)
 - [ ] PMSM d/q 부호·Park convention·극쌍수·전기각속도 규약을 고정했다.
