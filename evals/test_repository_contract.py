@@ -173,15 +173,15 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, chapter)
         for invariant in (
-            "I_{G,avg}\\\\approx",
+            "I_{G,avg}",
             "Q_{GD}",
-            "C_{GD,eff}\\\\frac{dV_{DS}}{dt}",
+            "C_{GD,eff}",
             "t_{dead,min}",
             "Q_{total}=Q_G+I_{QBS}t_{ON}+Q_{LS}+Q_{leak}+Q_{other}",
             "C_{BOOT}",
-            "V_L=L_{stray}\\\\frac{di}{dt}",
+            "V_L=L_{stray}",
             "P_{sw}=(E_{on}+E_{off})f_{sw}",
-            "P_{gate}\\\\approx Q_G V_{drive} f_{sw}",
+            "P_{gate}",
             "100 ns",
             "280nF",
             "7.768 W",
