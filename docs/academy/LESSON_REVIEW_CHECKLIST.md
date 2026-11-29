@@ -170,3 +170,20 @@
 - [ ] host fake/fixture와 production adapter의 경계를 분리하고 host test 결과를 target/HIL 증거로 과장하지 않았다.
 - [ ] 실제 MCU·compiler·ABI·SDK·memory map·atomic 구현이 미확정이면 TBD로 유지했다.
 
+
+
+## O. 전력 반도체·게이트 드라이버 (Chapter 14 해당 시)
+- [ ] Si MOSFET, e-mode GaN HEMT, IGBT의 도통·역방향 전류·스위칭 특성을 일반 경향과 부품별 보장값으로 구분했다.
+- [ ] RDS(on), VCE(sat), Qg/Qgd/Qgs, Ciss/Coss/Crss, Eon/Eoff, Qrr/Qoss, SOA, Zth의 시험 조건·온도·바이어스를 기록했다.
+- [ ] 게이트 전압 권장값과 절대최대 정격, threshold, negative bias 허용 범위를 각 부품 데이터시트에서 확인했다.
+- [ ] Miller 전류 계산은 전압 의존 유효 Cgd 또는 gate-charge 자료를 사용하고 단일 소신호 Crss를 무조건 상수로 취급하지 않았다.
+- [ ] 게이트 구동 전류·저항 계산에서 source/sink 방향, 드라이버 출력 저항, 외부/내부 Rg와 전압 기준을 구분했다.
+- [ ] gate loop/power loop, Kelvin source/emitter, 공통 인덕턴스, dv/dt·di/dt, CMTI와 측정 프로브 영향을 검토했다.
+- [ ] 데드타임 예산은 경로 지연 기준점·최악/최소 공차·채널 불일치·지터를 정의하고 지연 중복 계상을 방지했다.
+- [ ] bootstrap 전하 예산에 Qg, 바이어스 전류×온타임, level-shift/leakage/other charge, 유효 커패시턴스 derating, refresh 조건을 반영했다.
+- [ ] UVLO, OCP, DESAT, Miller clamp, soft-off/TLTO의 적용 가능성과 blanking·전파 지연·고장 에너지 trade-off를 소자별로 구분했다.
+- [ ] 도통·스위칭·게이트 구동·다이오드/역방향 도통·Coss/recovery·열 손실의 포함/제외 범위를 명시했다.
+- [ ] DPT·게이트 파형·전력단 고장 주입 등 물리 시험은 별도 승인·위험성 평가 없이는 수행하지 않으며 NO STACK / NO POWER를 유지했다.
+- [ ] AEL-002 부품 코드·게이트 전압·Rg·deadtime·보호 임계값·열 경로·실측값을 추정하지 않고 TBD / NOT MEASURED로 유지했다.
+- [ ] 공식 제조사 문서의 제목·개정판·링크·적용 소자 범위와 IEC 공개 범위/규범 본문 검토 여부를 구분했다.
+
