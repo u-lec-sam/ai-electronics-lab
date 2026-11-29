@@ -276,3 +276,13 @@
 - [ ] FOC-IL-001~012 및 FI16-01~25의 ID·기대 증거를 유지하고, host/SIL/model evidence와 physical protection evidence를 구분했다.
 - [ ] Motor parameters, phase/dq current limits, bus range, PWM/ADC timing, deadtime, voltage compensation, bandwidth and PM/GM remain TBD / NOT MEASURED until source/target evidence exists.
 - [ ] No target build, physical current measurement, OCP/OT injection, board stacking, power-up, motor test or HIL is claimed; **NO STACK / NO POWER** remains active.
+
+
+## AEL-002 산업용 입력 요구 계약
+- [ ] 제품 입력 요구사항에 3상 380 VAC와 단상 220 VAC가 모두 명시되어 있다.
+- [ ] 24–48 VDC BOOSTXL은 저전압 제어 알고리즘 평가 경로로만 분류되고 제품 입력 사양으로 오인되지 않는다.
+- [ ] 단상/3상 정류 후 DC 링크, ripple, input current, derating, inrush/precharge, regen, discharge, isolation/clearance, PE, EMC 및 thermal 검토가 분리되어 있다.
+- [ ] 단일 SKU dual-input 여부와 입력별 power module/SKU 여부를 근거 없이 확정하지 않는다.
+- [ ] 이상 정류 피크 계산을 DC-link rating이나 safety spacing으로 사용하지 않는다.
+- [ ] 220/380 VAC의 위험을 반영하고 NO STACK / NO POWER를 유지한다.
+- [ ] GitHub 문서 수식은 렌더링 가능한 math delimiter를 쓰고 핵심 결과에 평문 풀이를 병기한다.
