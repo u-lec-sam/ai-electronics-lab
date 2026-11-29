@@ -126,3 +126,8 @@ The initial native KiCad files and 100-pin symbol/pad map have been added. This 
 ## AEL-002 native KiCad status — 2026-11-29
 
 Native files now exist: MCU-only schematic, U1-only PCB placement, 100-pin custom symbol, 100-pad provisional footprint and local library tables. KiCad 9 on exact baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4 reported ERC 0 errors/0 warnings and DRC 0 violations/0 unconnected pads/0 footprint errors; Push #838 and PR #839 both passed. This is a limited CAD parse/placement baseline only: pin electrical types are passive placeholders, no power/reset/boot/JTAG/I/O circuits are wired, and no nets or copper routing exist. The footprint is not a manufacturer-approved land pattern. **NO STACK / NO POWER**.
+
+
+## AEL-002 pin electrical/mux audit update — 2026-11-30
+
+SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected candidate allocation: eQEP1 GPIO6/7/9 (PZ97/84/90); MCAN GPIO60/61 (PZ44/91). GPIO50/51 PZ9/10 can mux to MCAN but also eQEP1_A/B, so they are not used for both. cJTAG is supported using TMS/TCK. Power/reset design basis is documented but not yet captured as native wires/components. KiCad MCU-only schematic and U1-only PCB are not a complete controller board.
