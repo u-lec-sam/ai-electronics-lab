@@ -486,3 +486,13 @@
 - 한국어 포털·문서 계약 테스트를 보강했다. 기존 C 저장소/코덱 테스트는 유지한다.
 - 다음 우선 작업: Chapter 10~18의 영문 밀도가 높은 본문을 기술 검토와 함께 한국어화하고, AEL-002 BOOSTXL/SENS007 보조 문서 및 Chapter 00~09를 순차 검토한다. 상세 큐는 docs/ONE_BUTTON_OPERATOR_LOOP.md 참조.
 - NO STACK / NO POWER 유지. PR #3은 open/draft/unmerged 상태이며 병합하지 않는다.
+
+
+## 2026-11-29 — Chapter 13 한국어 우선 기술 교정 1차
+
+- 작업 시작 시 PR #3 최신 상태를 재확인했다. 시작 HEAD는 `ee05db1c28441746a5b3f7202a2cd79372b74e8a`, PR #3은 open/draft/unmerged였고 해당 SHA의 Push CI #471 및 PR CI #472는 성공 상태였다.
+- Chapter 10~18의 영문 전용 행 비율을 비교했다. 단순 탐지 기준 Chapter 13 약 37%, Chapter 11 약 28%, Chapter 16 약 29%였다. 코드·수식·표준 식별자 행이 포함되므로 이 수치는 우선순위 보조 지표일 뿐 완료 기준이 아니다.
+- Chapter 13에서 요구사항 문장, traceability graph, V&V 증거 수준, end-to-end timing budget, interface contract, fault-to-safe-state 경로, 시험 아키텍처/기록, fault-injection, 출처 계층과 release gate의 설명·표·도식 라벨을 한국어 우선으로 개정했다. 수식, 단위, 기호, E0~E6 분류, requirement/test IDs, 공식 표준·자료 제목 및 링크를 유지했다.
+- Chapter 13 개정 커밋: `977056cc0a5562ced3308bf2225f7df6ecae69ac`. 잔여 영문 라벨/문장과 표의 후속 검토가 있어 docs/LANGUAGE_AUDIT.md 상태는 완료가 아닌 부분으로 유지한다.
+- 아직 Chapter 11/16/14/12/15/10과 BOOSTXL/SENS007 문서 개정은 수행하지 않았다. 다음 우선 작업은 11장과 16장 중 영문 설명이 높은 장의 본문·표·예제·시험 절차를 기술 검토하는 것이다.
+- 물리 보드 검사/결합, 전원 인가, 펌웨어 타깃 빌드/다운로드, HIL, 모터 구동은 수행하지 않았다. NO STACK / NO POWER 유지. 실제 측정값을 만들지 않았다.
