@@ -219,3 +219,24 @@
 - [ ] COM-01~COM-26 fault injection ID와 호스트/SIL 시험 절차·합격 기준을 유지한다.
 - [ ] 제조사·ISO/CiA 공식 문서의 정확한 제목·개정·링크·적용 범위를 확인하고, MCU/transceiver/network 실측 미확인 항목은 TBD / NOT MEASURED로 유지한다.
 - [ ] 실제 UART/CAN 신호, EMC, 절연, HIL 및 모터 시험을 수행했다고 주장하지 않고 NO STACK / NO POWER를 유지한다.
+
+
+## Q. MCU 실시간 타이밍·스케줄링 (Chapter 10 해당 시)
+- [ ] SYSCLK와 각 peripheral clock domain을 분리하고, oscillator·PLL·divider·clock failure 경로를 정확한 MCU TRM/datasheet로 확인했다.
+- [ ] prescaler encoding(P 또는 P−1), inclusive/exclusive counter endpoint, up/down count, overflow/wrap 횟수와 capture delta를 계산했다.
+- [ ] input capture timestamp와 ISR entry timestamp를 구분하고, compare shadow/active register 및 load event를 확인했다.
+- [ ] QEP x1/x2/x4 decode, PPR/CPR/counts-per-rev 정의, index reset policy, eCAP timestamp 및 최대 edge rate를 확인했다.
+- [ ] 비동기 입력 synchronizer·A/B 채널 지연 일치·digital qualification/filter의 glitch reject와 정상 pulse 지연을 함께 검토했다.
+- [ ] C28x/ePIE와 Cortex-M NVIC의 interrupt priority/nesting semantics를 혼동하지 않고 peripheral flag·PIEACK·CPU mask/IFR/IER의 순서를 exact TRM/errata로 확인했다.
+- [ ] ISR latency/jitter의 측정 기준, critical-section blocking, higher-priority interference, memory/bus wait와 WCET 상한을 구분했다.
+- [ ] volatile과 atomicity를 혼동하지 않고 sequence counter/double-buffer의 memory ordering·single-writer·bounded retry·ownership을 검토했다.
+- [ ] DMA request route·priority/arbitration·pipeline/overrun·buffer reuse·cache/coherency·in-flight reset을 검토했다.
+- [ ] PWM event→ADC SOC→acquisition aperture→result latch/EOC→DMA/ISR→PWM shadow write→active load의 시각을 구분했다.
+- [ ] ADC acquisition settling의 source impedance·S+H model·channel switching·late interrupt·SOC arbitration을 확인하고 0.5-LSB 근사식을 exact device minimum과 혼동하지 않았다.
+- [ ] sensor measurement timestamp와 ADC effective aperture timestamp의 clock domain·offset·drift·sample age를 정합하고 Park angle prediction을 검증했다.
+- [ ] CPU utilization과 deadline guarantee를 구분하고 release jitter·blocking·response-time recurrence·overrun policy를 검토했다.
+- [ ] watchdog feed가 필수 task progress를 확인하고, independent hardware trip과 CPU ISR/fault logging/re-arm을 분리했다.
+- [ ] F28003x Rev. E silicon revision 0 errata의 ADC INTxCONT/fractional ADCCLK/stale DMA, PIE nested interrupt, FID/DIVF64, ePWM blanking/trip, eQEP index advisory 적용성을 exact silicon revision으로 확인했다.
+- [ ] F28003x candidate datasheet/TRM/DriverLib/ePWM guide의 part/revision/SDK scope를 구분하고 다른 MCU family의 peripheral semantics를 복사하지 않았다.
+- [ ] TIM-01~TIM-09 및 RT-01~RT-12 식별자를 유지하고 host/SIL/계측 evidence와 아직 수행하지 않은 물리 시험을 구분했다.
+- [ ] AEL-002의 exact MCU·silicon revision·clock·pin mux·QEP/eCAP/ePWM/ADC route·DMA·interrupt priority·PWM/ADC frequency·WCET·watchdog 값은 근거 전까지 TBD / NOT MEASURED로 유지하고 NO STACK / NO POWER를 지켰다.
