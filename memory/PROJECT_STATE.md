@@ -464,3 +464,13 @@
 - No target build, physical Flash programming, board stack, power application, HIL or motor motion. NO STACK / NO POWER remains active.
 - Experiment: docs/experiments/2026-11-29-chapter19-payload-codec-provenance.md.
 - Next active task in docs/ONE_BUTTON_OPERATOR_LOOP.md: signed commissioning package and anti-rollback threat model, with ephemeral-key host tests only and no production keys.
+
+
+## 2026-11-29 — 한국어 우선 문서 정책 재정립
+
+- 사용자의 언어 선호와 교육 목적에 맞춰 저장소 전체의 기본 언어를 한국어로 확정했다. 영어는 전문 용어·약어·표준·데이터시트·API·코드의 정확한 식별을 위한 병기/원문 보존 언어로 사용한다.
+- 새 정책: docs/LANGUAGE_POLICY.md. 최상위 README.md를 한국어 중심으로 재작성하고, docs/ONE_BUTTON_OPERATOR_LOOP.md의 운영 계약과 활성 작업 지시도 한국어로 전환했다.
+- 아카데미 목차·강의노트 검토 체크리스트·출처 기록부의 제목과 언어 규칙을 보강했다. AEL-002 프로젝트 첫 화면에는 한국어 요약과 영어 원문 보존 원칙을 추가했다.
+- 강의 00~19장과 프로젝트 문서 전체의 문장 단위 한국어화는 아직 완료되지 않았다. 이를 완료로 표현하지 않는다. 다음 작업은 각 장의 제목·첫 요약·본문·표·그림·문제·정답을 순차 감사하고 기술 검토와 함께 한국어 우선으로 교정하는 것이다.
+- 기준 HEAD: 26539ffe7b472b0e47745960a998a578df2a1c06. 이 기록 이후의 문서 변경은 해당 브랜치에서 CI를 다시 실행해야 한다.
+- PR #3은 open/draft/unmerged 상태다. NO STACK / NO POWER 유지.
