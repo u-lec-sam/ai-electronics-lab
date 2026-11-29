@@ -42,7 +42,7 @@ RS-485는 차동 전기 인터페이스다. 수신기는 두 선 사이의 차�
 
 ### 3.2 반이중 방향 제어
 
-2-wire half-duplex는 하나의 차동 pair를 송신과 수신이 시간 분할해 공유한다. 일반적인 제어 신호는 DE(Driver Enable), /RE(Receiver Enable; active-low 표기가 흔함)다. 실제 polarity는 선택한 transceiver datasheet로 확인한다.
+2-wire half-duplex는 하나의 차동 pair를 송신과 수신이 시간 분할해 공유한다. 4-wire full-duplex는 송신 pair와 수신 pair를 분리하지만, 각 pair의 driver 충돌과 종단은 별도로 검토해야 한다. 일반적인 제어 신호는 DE(Driver Enable), /RE(Receiver Enable; active-low 표기가 흔함)다. 실제 polarity는 선택한 transceiver datasheet로 확인한다.
 
 송신 순서:
 1. bus가 idle이고 프로토콜이 송신 권한을 허용하는지 확인한다.
@@ -58,7 +58,7 @@ FIFO empty만 보고 DE를 내리면 마지막 byte가 잘릴 수 있다. 반대
 
 - 케이블 특성 임피던스에 맞춘 종단으로 반사를 줄인다. 일반적인 trunk는 양 끝 종단을 검토한다. 모든 node에 종단을 달면 부하가 과도해진다.
 - stub를 짧게 유지한다. 허용 길이는 edge rise time과 cable propagation에 좌우된다.
-- idle/open/short에서 수신 출력이 불확정이 되지 않도록 receiver fail-safe 또는 bias network를 검토한다.
+- idle/open/short에서 수신 출력이 불확정이 되지 않도록 receiver fail-safe 또는 bias network를 검토한다. 외부 bias를 사용한다면 보통 한 지점에서만 구성하고, 여러 bias network의 병렬 부하와 내장 fail-safe 동작을 함께 계산한다.
 - bias 저항은 종단, receiver load, driver load, idle differential margin과 저항 공차를 함께 계산한다.
 - shield, signal reference, chassis/earth 결선은 EMC·절연 설계의 일부다. 접지 방식은 보편 규칙 하나로 단정하지 않는다.
 
@@ -115,7 +115,7 @@ Nominal bit time은 개념적으로 다음 구간의 합이다.
 t_{bit}=t_{SYNC}+t_{PROP}+t_{PH1}+t_{PH2}
 \]
 
-SYNC_SEG는 edge 동기화, PROP_SEG는 cable/transceiver propagation 보상, PHASE_SEG1/2는 sample point 전후의 위상 보정에 쓰인다. 실제 prescaler, time quantum, SJW, sample point, oscillator tolerance, transceiver delay, cable topology를 MCU reference manual과 network design으로 확인한다. bitrate 숫자만 맞춘다고 통신이 안정적이지 않다.
+SYNC_SEG는 edge 동기화, PROP_SEG는 cable/transceiver propagation 보상, PHASE_SEG1/2는 sample point 전후의 위상 보정에 쓰인다. 디코딩된 분주비와 segment 수를 기준으로 time quantum은 `tQ = BRP_divisor / f_CANCLK`, bit time은 `tbit = (1 + N_PROP + N_PH1 + N_PH2) × tQ`, sample point는 `(1 + N_PROP + N_PH1) / (1 + N_PROP + N_PH1 + N_PH2)`로 계산한다. 여기서 `N_*`는 실제 time quantum 개수이며, 레지스터 필드가 0-based 또는 N−1로 인코딩되는 방식은 MCU마다 다르다. 실제 prescaler, time quantum, SJW, sample point, oscillator tolerance, transceiver delay, cable topology를 MCU reference manual과 network design으로 확인한다. bitrate 숫자만 맞춘다고 통신이 안정적이지 않다.
 
 ### 4.5 CAN FD
 
