@@ -24,11 +24,11 @@
 
 ## 활성 다음 작업
 
-### Chapter 16 — 독립 기술 검토 및 잔여 표·그림 한국어 감사
+### AEL-002 — 220/380 VAC 입력 아키텍처 요구사항 정정 및 추적
 
-**범위:** Chapter 16의 d/q plant·decoupling 부호·parallel PI·Forward/Backward Euler/Tustin·SVPWM vector limit·anti-windup을 Chapter 08/10/15 및 BOOSTXL/SENS007 문서와 대조한다. ZOH와 PWM update delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse voltage compensation, phase peak/RMS·slew·thermal current-reference limits, 3-inline/2-shunt/single-DC-link current observability, ADC aperture/sample validity/DMA ownership, SENS007 comparator/OCP/enable/Trip Zone/re-arm 경로를 검토한다.
+**범위:** 사용자 제품 요구를 3상 380 VAC 및 단상 220 VAC 입력으로 정정한다. AEL-002 README/PROJECT_STATE/설계 요구사항/회귀 계약에서 이전 24–48 VDC 제품 입력 프레이밍을 제거하고, BOOSTXL 24–48 VDC는 저전압 제어 평가 플랫폼으로 분리한다. 단일 SKU 대 입력별 모듈/SKU, 정류/PFC, DC-link, inrush/precharge, 단상 derating, 결상, 회생, 방전, 절연/PE/EMC/열/보호를 비교한다. 이후 Chapter 16 독립 기술 검토를 이어간다. ZOH와 PWM update delay, cascade bandwidth separation, deadtime/device-drop/minimum-pulse voltage compensation, phase peak/RMS·slew·thermal current-reference limits, 3-inline/2-shunt/single-DC-link current observability, ADC aperture/sample validity/DMA ownership, SENS007 comparator/OCP/enable/Trip Zone/re-arm 경로를 검토한다.
 
-**완료 기준:** 수식·단위·부호·API/코드 심볼·공식 문서 제목/링크·FOC-IL/FI16 시험 ID를 보존하고, 새 계약 회귀 테스트를 추가하며 기존 테스트를 삭제·약화하지 않는다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, PROJECT_STATE 및 이 큐를 실제 상태로 갱신한다. README 링크를 검사하고 최종 정확한 SHA의 Push/PR CI를 확인한다.
+**완료 기준:** 3상 380 VAC/단상 220 VAC 요구사항이 README·PROJECT_STATE·요구사항 표·계약 테스트에 일관되게 반영되고, 24–48 VDC가 저전압 평가 플랫폼으로만 표현된다. 정류 후 이상 피크 계산은 설계 정격과 분리한다. 수식은 GitHub에서 렌더링되는 Markdown math로 쓰고 핵심 결과에는 평문 풀이를 병기한다. 기존 테스트를 삭제·약화하지 않는다. SOURCE_REVIEW_REGISTER, LESSON_REVIEW_CHECKLIST, LANGUAGE_AUDIT, PROJECT_STATE 및 이 큐를 실제 상태로 갱신한다. README 링크를 검사하고 최종 정확한 SHA의 Push/PR CI를 확인한다.
 
 **차단/안전 경계:** AEL-002 motor/MCU/SDK/current sensor/ADC/PWM/deadtime/current limit/PI gain/bandwidth/PM/GM은 TBD / NOT MEASURED다. 타깃 빌드, 측정, SIL/HIL 또는 물리 보호 시험을 수행했다고 주장하지 않는다. **NO STACK / NO POWER** 유지. PR #3은 Draft/Open으로 유지하고 병합하지 않는다.
 
@@ -153,3 +153,6 @@
 
 
 **검증 완료 기록(2026-11-29):** 콘텐츠 SHA a24661773673c24aa10d3f0eb10ded02dce0497b에서 Push CI #726 / PR CI #727이 모두 성공했다. 8개 README의 로컬 Markdown 링크 96개 중 깨진 링크는 0개다. Chapter 16 계약 회귀, C scaffold, 파라미터 스키마/출처, parameter-store 및 payload-codec Host 테스트가 통과했다. KiCad ERC/DRC는 native design file 부재로 실행되지 않았다. PR #3 Open/Draft/Unmerged, NO STACK / NO POWER 유지. 다음 활성 작업은 Chapter 16 독립 기술 검토와 잔여 표·그림·실습 문장의 한국어 우선 감사다.
+
+
+**사용자 요구 정정(2026-11-29):** 제품 입력 요구사항은 3상 380 VAC 및 단상 220 VAC다. 이전 24–48 VDC 단독 제품 범위는 잘못된 해석으로 폐기하고, 24–48 VDC BOOSTXL은 저전압 제어 검증 플랫폼으로만 분리한다. 현재 우선 작업은 AEL-002 요구사항/아키텍처/회귀 테스트의 정정이다. 버튼은 매 실질 응답 맨 아래에 표시한다.
