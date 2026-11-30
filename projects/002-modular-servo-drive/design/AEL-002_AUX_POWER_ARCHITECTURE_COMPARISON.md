@@ -126,3 +126,17 @@ D 아키텍처의 upstream isolated auxiliary는 1번을 해결할 수 있지만
 - Native design boundary: `hardware/AEL-002_CONTROL_BOARD.kicad_sch`, `hardware/AEL-002_CONTROL_BOARD.kicad_pcb`; exact-head CI artifact [46381290175](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381290175/artifacts/15357994403).
 
 **결론:** +3V3_MCU는 필수, +5V_IF와 +5V_BUS_ISO는 선택적 부하/절연 요구에 따라 추가한다. 실제 upstream source, voltage envelope, power budget, isolation relationship가 정해지지 않아 A–E 중 최종 선택과 전원 회로 부품 선정은 보류한다. **NO STACK / NO POWER.**
+
+
+## Reference product correction and research direction (2026-11-30)
+
+**Reference family: LS Mecapion iX7 series** — explicitly confirmed by the user. AEL-002 target input remains three-phase 380 VAC and single-phase 220 VAC as previously specified. Do not ask the user to repeat the reference family.
+
+Official LS Mecapion product-family information distinguishes iX700M (AC 380–480 V), iX7M (AC 200–240 V), and iX7NH (AC 100–120/200–240 V). Official iX7NH manual extracts show separate main-power and control-power input terminals and model-dependent AC control-power ranges. Treat this as a precedent for separate main/control power domains, not as a universal iX7-family spec or a direct AEL-002 component contract. Research the exact variant and revision before importing any voltage/current/power/isolation rating. Auxiliary source type, output power, hold-up/transient envelope and isolation boundary for the AEL-002 controller remain to be established from the applicable iX7 manuals or explicitly left TBD.
+
+Official references found in this research pass:
+- LS Mecapion servo-drive product family page: https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive
+- Official LS Mecapion manual library (iX7M and iX7NH manuals): https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo
+- iX7NH Korean manual PDF: https://asseti.ls-electric.com/uploads/document/16401412453260/%5BLSMecapion%5D%2BiX7NH_KOR_Ver1.1_210830.pdf
+
+Do not infer the exact iX7NH control-power ratings apply to iX700M or iX7M. Do not infer galvanic isolation merely from separate C1/C2 control-power terminals. NO STACK / NO POWER.
