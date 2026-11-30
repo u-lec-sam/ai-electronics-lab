@@ -992,3 +992,16 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Always distinguish the last verified engineering baseline from documentation-only commits and the actual latest branch HEAD. A prior SHA's CI success is not evidence for a later SHA. Empty workflow/status results are **unverified**, not pass.
 - The current AEL-002 working branch is `agent/ael-002-48v-modular-servo-brief`; the last engineering baseline checked before dashboard/readability policy edits was `9d7804005e1402f767d8dc74633866f73032e758`. The dashboard, README, engineering rules and operator instructions were subsequently changed on this same feature branch; refresh the exact resulting HEAD before claiming current branch status.
 - Preserve PR #3 as open/draft/unmerged and NO STACK / NO POWER.
+
+
+## 2026-12-01 — Engineering Academy Chapter 03 RC/RL closeout
+
+- Session-start refresh: main HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819`; AEL-002 branch `agent/ael-002-48v-modular-servo-brief` HEAD `3f96d90704cdcc9e320b9ed9f1c61af14748ce88`; PR #3 metadata head matched branch ref; PR #3 Open/Draft/Unmerged. Branch compare: 645 ahead / 2 behind main, merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`; main is 2 commits ahead of PR base and 0 behind. No merge/rebase.
+- Session-start exact-head Push CI run #1091 (`46426185220`) on `3f96d907...` completed successfully; scaffold and KiCad jobs succeeded. This is pre-change baseline evidence, not proof for subsequent Chapter 03 commits. Separate PR-triggered CI for that SHA was not observed.
+- Read Chapter 03 original source in full, sections 1–13, and rewrote as Korean-first mobile-readable notes. Nineteen core equation groups now show explicit Unicode/plain-text formulas and each has reading, symbols/units, conditions, semantic review, why it matters and AEL-002 application. Preserved calculation examples, component data-sheet considerations, exercises/answers and safety notes.
+- Source cross-check: OpenStax University Physics Vol. 2 §10.5 RC Circuits and §14.4 RL Circuits; RC/RL initial/final behavior, exponential solutions, time constants and inductor energy were compared. This is a first-pass technical/source review, not external expert sign-off.
+- Re-fetched Chapter 03 from GitHub: 15,521 characters; zero backslashes/LaTeX; 19 formula labels and 19 each of explicit display formulas, readings, symbol/unit notes, conditions, semantic reviews, learning rationales and AEL-002 applications.
+- Updated `evals/test_academy_equation_readability.py` with Chapter 03 regression tests for no LaTeX, 19 complete equation annotation groups, key topic coverage and equation families. Tests have not yet been executed locally; exact final HEAD CI must determine pass/fail.
+- Updated the chapter equation audit, Academy review checklist, source review register, project dashboard and operator continuation task. All are on this branch; final re-fetch and exact-head CI remain closeout gates.
+- Academy conversion status: 3/20 chapters (01, 02, 03); Chapter 00 and 04–19 remain incomplete. Next task: Chapter 04 AC circuits and three-phase power.
+- **NO STACK / NO POWER** remains in force. No physical assembly, power application, motor drive, HIL or hardware testing was performed.
