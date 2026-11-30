@@ -12,6 +12,7 @@
 6. **No repeated setup.** Do not ask the user to paste repo URLs, file contents, shell commands, or test output when connected tools can retrieve them.
 7. **One blocker question at most.** If work is blocked by an essential unknown or a real-world action, ask only the single most important question. Otherwise continue with safe independent tasks.
 8. **Report briefly.** State what changed, what was verified, what remains unverified, and the next task. Avoid long plans unless requested.
+9. **Mandatory persistence closeout.** Before calling substantive work complete, follow [SESSION_CLOSEOUT.md](SESSION_CLOSEOUT.md): write durable outcomes to the right GitHub records, add regression coverage for repeatable failures, commit, re-fetch and verify the exact content, and inspect exact-HEAD CI. If any step is incomplete, say **INCOMPLETE / NOT PERSISTED** and name the blocker.
 
 ## Autonomy boundaries
 
@@ -23,35 +24,24 @@
 
 ## Active next task
 
-### AEL-001: verify MCU package pins and establish power-tree proposal
+### AEL-002: export native KiCad netlist and verify schematic-to-PCB pad mapping
 
-**Why now:** the recursive memory and CI scaffold is in place. The active hardware project remains a preliminary brief; exact LQFP48 pin allocation and power design are prerequisites to trustworthy KiCad capture.
+**Why now:** PR #3 is the active hardware workstream and records native schematic power/reset/debug capture. The previously recorded next action is to verify actual schematic connectivity and propagate it to the PCB. This task is not complete merely because ERC/DRC passed: the current PR explicitly states the PCB is still U1-only and has no netlist transfer or passive placement.
 
 **Scope:**
-- Retrieve current official STM32G0B1xE datasheet/reference manual and package pinout evidence.
-- Confirm STM32G0B1CET6 exact package and pin availability, power pins, decoupling requirements, reset/boot/debug pins, and candidate alternate functions.
-- Draft a source-linked pin-allocation table and a power-tree proposal with explicit assumptions and unresolved requirements.
-- Do not create fabrication claims or guess pins/footprints.
+- Refresh PR #3 head and exact-head Push/PR CI before editing.
+- Export the native KiCad schematic netlist from the committed source files.
+- Verify every U1 pin-to-net connection and C1-C10/R1 reference-to-pad net mapping against the schematic and exported netlist.
+- Propagate the verified netlist to the PCB and place passive footprints only where package, courtyard, assembly, and placement evidence supports them.
+- Rerun schematic ERC and PCB DRC; preserve the known limitation that passive MCU symbol pin electrical types may still be placeholders.
+- Do not add copper or routing until stack-up, supply source, AGND/GND tie strategy, and return-path plan are approved.
 
 **Acceptance criteria:**
-- Each assigned MCU signal maps to an exact datasheet pin and supported alternate function.
-- Power pins, grounds, decoupling, reset, boot, and SWD are accounted for from official documentation.
-- Conflicts and unverified details are clearly marked.
-- BOM and interface plan remain consistent.
-- Results are committed to GitHub and tested where applicable.
+- Netlist export is generated from the exact candidate schematic and retained as reproducible evidence or a documented command/artifact.
+- U1 pin-to-net map matches the intended schematic connections with no unexplained missing or extra connections.
+- Every C1-C10/R1 pad maps to the expected net; pin/pad mismatches are zero.
+- PCB contains the corresponding footprints and net assignments; no copper routing is claimed.
+- ERC/DRC results and all limitations are recorded against the exact commit.
+- CI and repository regression tests pass.
 
-**Dependencies / blockers:** input voltage/current and board load budget are not yet specified. Use conservative explicitly marked provisional assumptions; do not finalize regulator selection or thermal claims without a budget.
-
-
-## User-facing progress and latency reporting
-
-- Do not leave the user waiting silently during GitHub or other tool operations. When a repository lookup, CI run, file inspection, or multi-step operation is taking noticeable time, send a concise progress message in the conversation as soon as practical.
-- Work incrementally and report useful verified findings while continuing. Do not withhold all results until a long workflow finishes.
-- Explicitly identify the current stage (for example: repository/HEAD lookup, file review, implementation, validation, commit/PR) and distinguish a slow response from an actual tool/API failure.
-- If an operation is blocked, times out, is cancelled, or cannot be verified, say so promptly. Never imply that a cancelled or uncompleted operation succeeded.
-- Before claiming that an instruction or decision is persisted, verify the corresponding GitHub file/commit. Conversation text alone is not repository persistence.
-- Keep progress reports concise and factual; do not send repetitive status-only messages when there is no new information.
-
-## 2026-11-30 — communication reliability requirement
-
-The user explicitly requires prompt notification when GitHub lookups or other long-running work cause delay. This requirement is now part of the operator contract: communicate delays and the reason when known, share independently useful intermediate findings, and clearly report cancellation/failure/unverified status. Do not silently keep the user waiting.
+**Dependencies / blockers:** use the native CAD files and exact PR head; do not infer net mapping from prose. NO STACK / NO POWER. No physical assembly or energization.
