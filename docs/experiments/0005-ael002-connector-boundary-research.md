@@ -12,3 +12,12 @@
 - Validation: source cross-check completed. GitHub CI for latest documentation-only branch head must still be checked; no electrical sign-off or hardware test is claimed.
 - Next: create block-level interface architecture options and a requirement-gap table for PWM/fault, ADC sensing, encoder and CAN-FD; keep component selection gated on external requirements.
 - Safety: NO STACK / NO POWER.
+
+
+## Follow-up — block architecture output
+
+- Created `projects/002-modular-servo-drive/design/AEL-002_EXTERNAL_INTERFACE_BLOCK_ARCHITECTURE.md`.
+- Added functional paths and candidate block functions for PWM/enable, trip/fault, ADC sensing, encoder/eQEP, MCAN/CAN-FD and debug.
+- Added a requirement-gap table covering external voltage, output stage, bandwidth/rate, cable/connector, isolation and fault/transient behavior.
+- No external part numbers or component values were selected because the external signal standards and equipment requirements remain unknown.
+- Next: research source-backed interface IC candidates and compare their supply/logic ranges, data rates, protection and isolation options without selecting a final part until the external contract is defined.
