@@ -106,14 +106,24 @@ class RepositoryContractTests(unittest.TestCase):
         operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
             encoding="utf-8"
         ).lower()
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
+        closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
+            encoding="utf-8"
+        ).lower()
         for required in (
             "run next task", "copy for new chat",
             "same complete continuation instruction",
             "newly opened chat", "no physical assembly",
             "no stack / no power",
         ):
-            with self.subTest(text=required):
+            with self.subTest(document="operator", text=required):
                 self.assertIn(required, operator)
+        self.assertIn("copy for new chat", protocol)
+        self.assertIn("copy for new chat", readme)
+        self.assertIn("copy for new chat", closeout)
 
 
 if __name__ == "__main__":
