@@ -101,3 +101,12 @@
 - GitHub 재조회 결과: 16,462자, 역슬래시/LaTeX 0개, 수식 라벨 19개, 명시적 표기 19개, 독음 19개, 기호·단위 19개, 조건 19개, 의미 검토 19개, 학습 이유 19개, AEL-002 적용 19개.
 - 출처 교차검토: OpenStax University Physics Vol. 2 §10.5 RC Circuits 및 §14.4 RL Circuits의 충전/방전, 시간상수, 초기·최종 상태, 전류/전압 지수응답과 대조했다. 수식 의미는 일치한다. 이는 1차 기술 검토이며 독립 전문가 승인이나 실물 검증이 아니다.
 - GitHub Actions Push CI run #1102 (`46514155225`), exact SHA `fff23401f2e904facbc44992a2f49ebc9b493854`: 전체 workflow success. scaffold unittest **70 tests, OK**; Chapter 03 신규 검사 4개 모두 `ok`. KiCad job도 success: schematic netlist 43 pin-to-net assignments / 13 components; PCB와 43개 연결이 13개 footprint에서 일치; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 37 unconnected pads (NO STACK / NO POWER 배치 단계에서 명시적으로 예상), 0 footprint errors. 아티팩트 `15424316245`. PR-triggered CI는 이 SHA에서 별도로 확인되지 않았다.
+
+
+## Chapter 04 착수 상태 — 2026-12-01
+
+- Chapter 04 원문을 전체 재조회했다. AC 파형/RMS, 페이저, RLC, Y/Δ, P/Q/S, 고조파, THD, 진역률, 예제·연습문제·답을 포함한다.
+- AEL-002 적용 절의 오래된 “첫 24~48 VDC 입력 프로토타입” 표현을 수정했다. 이제 LS메카피온 iX7 series 참조, 단상 220 VAC와 삼상 380 VAC 별도 요구, 모델별 공식 매뉴얼 확인 전 SKU/상수 TBD, BOOSTXL 저전압 평가 경로 분리를 명시한다.
+- OpenStax University Physics Vol. 2 §§15.2–15.4 및 DOE-HDBK-1011/3-92 ES-09 pp.17–20와 1차 대조를 SOURCE_REVIEW_REGISTER에 기록했다. LS메카피온 공식 제품 목록/매뉴얼 목록으로 계열별 전압 범위를 확인했으며 상수/결선 지원까지 확인한 것은 아니다.
+- **Chapter 04 수식 가독성 변환은 아직 미완료**다. 기존 LaTeX 표기, 독음·기호·단위·조건·의미 검토의 장별 완성도 검토와 수치 회귀 테스트가 남아 있다. 따라서 04장을 변환 완료로 집계하지 않는다.
+- 다음 순서: 수식 목록 작성 → 평문/Unicode 표기·한국어 독음·기호/단위·조건·의미 검토·학습 이유·AEL-002 적용 → 예제/정답 재계산 → 자동 회귀 테스트 → GitHub 재조회 및 exact-head CI.
