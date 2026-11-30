@@ -92,3 +92,6 @@ Once the interface parts and requirements are fixed, calculate worst-case static
 - Conditional interface devices and their exact rails are listed in [AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md](AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md).
 
 **Decision:** the current control board has MCU supply nets and internal VREG configuration but no implemented supply source or external interface power tree. Keep all external rails and ground ties TBD until the product contract is defined. **NO STACK / NO POWER.**
+
+
+Candidate source architectures for the unimplemented +3V3_MCU, +5V_IF and optional +5V_BUS_ISO rails are compared in [AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md](AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md). No upstream voltage or regulator is assumed.
