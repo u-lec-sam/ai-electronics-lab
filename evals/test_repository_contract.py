@@ -619,6 +619,14 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("AEL_Passives:C_0603_1608Metric", board)
         self.assertNotIn("(segment ", board)
         self.assertNotIn("(zone ", board)
+    def test_ael002_symbol_pin_type_audit_is_ci_enforced(self):
+        validator = ROOT / "scripts/validate_ael002_symbol_pin_types.py"
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertTrue(validator.is_file())
+        self.assertIn("python scripts/validate_ael002_symbol_pin_types.py", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
