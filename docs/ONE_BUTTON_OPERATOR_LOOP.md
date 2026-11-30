@@ -195,7 +195,7 @@ The control-board power-entry topology cannot be selected without the actual ups
 - Exact PR #3 candidate baseline `0aebc886bccfca4ffa68a76e3581913e5a63b320`, Push run `46381290175`: scaffold + KiCad jobs passed. Netlist has 43 connected assignments across 13 components; ERC 0/0; DRC 0 geometric violations, 37 expected unrouted pads, 0 footprint errors. PR CI for this SHA not observed.
 - Compared five upstream auxiliary source architectures and separated the mandatory/conditional rail functions in `design/AEL-002_AUX_POWER_ARCHITECTURE_COMPARISON.md`; experiment 0006 records the baseline and evidence.
 
-### Next active task — obtain upstream auxiliary power contract
+### Deferred product blocker — obtain upstream auxiliary power contract (after Chapter 04)
 
 **Scope:** ask for the actual source type and nominal/minimum/maximum voltage, available continuous/peak power, and isolation relationship to the HV DC link, PE/chassis and external interfaces. Then derive the power tree and rail budgets. Do not assume 24 V, 48 V or mains-derived power.
 
@@ -242,3 +242,11 @@ The user has explicitly identified the LS Mecapion iX7 series as the reference p
 **Scope:** preserve AC peak/RMS/phase/phasor meanings, frequency/period, impedance and power-factor definitions, balanced three-phase line/phase relationships, active/reactive/apparent power, sign conventions and all applicability assumptions. Use Korean plain-text/Unicode equations and per-equation reading, symbols, units, conditions, semantic check, why it matters and AEL-002 application. Distinguish educational examples from product ratings.
 
 **Acceptance:** full source comparison; source register update; chapter-specific audit/checklist; regression tests; GitHub re-fetch of changed files; exact final HEAD CI verified. Report only tests actually executed. PR #3 remains Open/Draft/Unmerged; no rebase/merge without explicit approval. **NO STACK / NO POWER**.
+
+## 2026-12-01 — Chapter 04 execution correction
+
+The active Academy task remains Chapter 04 AC circuits and three-phase power. The upstream auxiliary power source contract is a deferred AEL-002 product blocker, not the current active task. Do not allow the older auxiliary-power heading to override the latest Chapter 04 queue entry.
+
+Chapter 04 was fully re-read. Its previous AEL-002 text incorrectly described a first 24–48 VDC prototype as the product baseline. The chapter's AEL-002 section, exercises and answers were corrected to the LS Mecapion iX7 series reference and the separate single-phase 220 VAC / three-phase 380 VAC product requirements. Exact SKU and phase capability remain TBD pending model-specific official manuals. BOOSTXL low-voltage evaluation context is kept separate.
+
+The Chapter 04 source register, review checklist and equation audit were updated. A regression test was added. First run #1109 exposed an assertion wording mismatch (the test expected bold markdown not present in the actual heading); the assertion was corrected in the next commit. Do not claim the corrected test passes until exact-head CI for the corrected SHA completes.
