@@ -624,3 +624,8 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - 47개 표시 수식과 38개 인라인 수식을 변환하고, 20개 핵심 수식 카드에 읽기·기호/단위·조건·검산·학습 이유·AEL-002 적용을 기록했다.
 - 자기력 성분 F=q(v×B)와 전체 로렌츠 힘 F=q(E+v×B)를 구분하고, 앙페르 적분식은 정자기/준정적 조건으로 한정했다. μ₀ CODATA 2022 권고값과 4π×10^(-7) 근사를 분리했다.
 - 독립 전문가 승인, 모터 SKU 확인, 시뮬레이션·물리 측정·하드웨어 검증은 수행하지 않았다. **NO STACK / NO POWER**.
+
+
+### 유도전동기 슬립 주파수 보충 — Chapter 05
+- MIT OpenCourseWare, 6.685 *Electric Machines*, Class Notes 10 “Induction Machine Control and Simulation”: https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/d834469bd6c3f56c6bec451d76176156_MIT6_685F13_chapter10.pdf — 회전자 상대 전기 각속도 ω_s = ω − pΩ_m와 동기 회전자계 기준의 slip 모델을 대조했다.
+- Thomson/Wiley, *Motor Current Signature Analysis for Condition Monitoring of Cage Induction Motors*, Chapter 1 excerpt: https://catalogimages.wiley.com/images/db/pdf/9781119029595.excerpt.pdf — f₂ = (n_s−n_r)p/60 = s f_s 관계를 직접 확인했다. Chapter 05는 동기 회전자 위치의 전기 주파수 p·n/60과 유도전동기 회전자 전류 주파수 s·f_s를 구분한다.
