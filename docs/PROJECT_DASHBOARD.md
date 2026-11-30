@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이 대시보드 갱신 직전 활성 HEAD | `391a8964f5dd35be7bfd6041be059c8b5e2af04f` |
+| 이 대시보드 갱신 직전 활성 HEAD | `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
