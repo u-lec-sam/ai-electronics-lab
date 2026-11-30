@@ -9,6 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_01 = ROOT / "docs/academy/01-electricity-and-circuits.md"
 CHAPTER_02 = ROOT / "docs/academy/02-mathematics-and-physics-for-engineers.md"
+CHAPTER_03 = ROOT / "docs/academy/03-rc-rl-transient-response.md"
 
 
 class TestAcademyEquationReadability(unittest.TestCase):
@@ -53,6 +54,29 @@ class TestAcademyEquationReadability(unittest.TestCase):
         import re
         headings = [line for line in text.splitlines() if any(line.startswith(f"## {number}.") for number in range(3, 14))]
         self.assertEqual(len(headings), 11)
+
+    def test_chapter_03_has_no_latex_markup(self):
+        text = CHAPTER_03.read_text(encoding="utf-8")
+        self.assertNotIn(chr(92), text)
+
+    def test_chapter_03_each_formula_has_all_readability_annotations(self):
+        text = CHAPTER_03.read_text(encoding="utf-8")
+        formulas = text.count("**수식 ")
+        self.assertEqual(formulas, 19)
+        for label in ("- 읽기:", "- 기호·단위:", "- 적용 조건:", "- 의미 검토:", "- 왜 배워야 하는가:", "- AEL-002 적용:"):
+            self.assertEqual(text.count(label), formulas, label)
+
+    def test_chapter_03_covers_original_rc_rl_topics(self):
+        text = CHAPTER_03.read_text(encoding="utf-8")
+        for heading in ("## 1. 과도응답", "## 5. RC 직렬", "## 6. RC 방전", "## 8. RL 전류 상승", "## 9. RL 전류 감쇠", "## 10. 실제 부품", "## 11. AEL-002", "## 13. 연습문제", "## 14. 정답"):
+            self.assertIn(heading, text)
+        for token in ("유도성 킥", "ESR", "DCR", "NO STACK / NO POWER", "0.1034 s", "1.264 A"):
+            self.assertIn(token, text)
+
+    def test_chapter_03_preserves_key_equation_families(self):
+        text = CHAPTER_03.read_text(encoding="utf-8")
+        for token in ("Q = C × V_C", "i_C = dQ/dt", "E_C", "v_L = L × di_L/dt", "E_L", "τ_RC = R × C", "τ_RL = L/R", "exp(−t/τ_RC)", "exp(−t/τ_RL)", "P_Cu = I_RMS² × DCR"):
+            self.assertIn(token, text)
 
     def test_units_are_present_for_core_electrical_quantities(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
