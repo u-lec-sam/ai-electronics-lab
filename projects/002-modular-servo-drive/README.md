@@ -377,3 +377,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ### Low-voltage power topology options
 
 - [AEL-002 low-voltage power topology options](design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md): compares externally regulated 3.3-V, 5-V input, higher-voltage auxiliary and isolated-domain architectures. No upstream source or regulator is assumed or selected.
+
+
+### Upstream auxiliary power decision
+
+- [AEL-002 upstream control-board auxiliary power source decision](design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md): compares externally regulated 3.3/5-V, low-voltage DC auxiliary, isolated auxiliary and mains/DC-link-derived isolated supply options. This is a product-level input required before regulator selection.
