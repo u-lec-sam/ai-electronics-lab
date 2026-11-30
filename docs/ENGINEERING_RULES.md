@@ -21,3 +21,6 @@
 18. 입력 전압, 출력 전력, 모터/부하, 냉각, isolation category, EMC/safety requirements가 미정이면 전력 소자·퓨즈·DC-link·절연 부품 정격을 임의로 확정하지 않는다.
 
 19. PCB connectivity validation must compare every connected native PCB pad directly with the netlist exported from the native schematic in the same CI run; a duplicated hard-coded expected map alone is not evidence that the schematic and PCB agree.
+
+
+20. **수식 가독성 규칙:** 사용자용 한국어 문서와 채팅에서는 raw LaTeX 명령어만 제시하지 않는다. Unicode/일반 텍스트 수식을 기본으로 쓰고, 각 수식에 한국어 읽기·기호 정의·단위·적용 조건을 제공한다. 복잡한 LaTeX는 보조 렌더링으로만 사용하고 동일한 일반 텍스트 수식을 병기한다. 기존 수식을 바꿀 때는 첨자·부호·괄호·단위·조건을 보존하며 의미 검토 없이 일괄 치환하지 않는다.
