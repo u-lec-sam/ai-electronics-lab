@@ -616,6 +616,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(f'"{ref}"', board)
         self.assertIn('(net 2 "+3V3_MCU")', board)
         self.assertIn('(net 1 "+1V2_CORE")', board)
+        self.assertIn("AEL_Passives:C_0603_1608Metric", board)
         self.assertNotIn("(segment ", board)
         self.assertNotIn("(zone ", board)
 

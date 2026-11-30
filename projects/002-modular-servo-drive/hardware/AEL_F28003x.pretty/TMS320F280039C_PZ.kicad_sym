@@ -108,7 +108,7 @@
   (exclude_from_sim no) (in_bom yes) (on_board yes)
   (property "Reference" "C" (at 2.54 1.27 0) (effects (font (size 1.0 1.0)) (justify left)))
   (property "Value" "C" (at 2.54 -1.27 0) (effects (font (size 1.0 1.0)) (justify left)))
-  (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1 1)) hide))
+  (property "Footprint" "AEL_Passives:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1 1)) hide))
   (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1 1)) hide))
   (symbol "C_0_1"
     (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.254) (type default)) (fill (type none)))
@@ -124,7 +124,7 @@
   (exclude_from_sim no) (in_bom yes) (on_board yes)
   (property "Reference" "R" (at 2.54 0 90) (effects (font (size 1 1)) (justify left)))
   (property "Value" "R" (at 0 0 90) (effects (font (size 1 1))))
-  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1 1)) hide))
+  (property "Footprint" "AEL_Passives:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1 1)) hide))
   (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1 1)) hide))
   (symbol "R_0_1"
     (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))
