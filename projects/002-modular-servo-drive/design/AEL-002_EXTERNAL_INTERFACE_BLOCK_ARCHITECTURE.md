@@ -191,3 +191,8 @@ Absolute maximum limits are not operating targets. Follow the datasheet sequenci
 6. Run KiCad ERC/DRC and record exact-head CI; do not add copper until stack-up, AGND/GND tie and return-current plan are approved.
 
 **Current decision:** MCU-side constraints are known; external-side requirements are not. Architecture blocks may be drawn, but exact IC selection and values remain blocked by missing external specifications. **NO STACK / NO POWER.**
+
+
+## Candidate IC research
+
+The source-backed candidate comparison is maintained separately in [AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md](AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md). The shortlist is conditional and does not authorize any part or footprint selection.
