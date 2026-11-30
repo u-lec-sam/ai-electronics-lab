@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이 대시보드 갱신 직전 활성 HEAD | `e938aa054b0accdb0f79dce42205fc6732090c57` |
+| 이 대시보드 갱신 직전 활성 HEAD | `391a8964f5dd35be7bfd6041be059c8b5e2af04f` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -42,8 +42,8 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 
 - 이 대시보드 갱신 직전 HEAD `e938aa054b0accdb0f79dce42205fc6732090c57`에는 Chapter 04 전체 수식 변환과 전용 회귀 테스트가 포함되어 있다.
 - 이 갱신 직전 HEAD에 대한 exact-head Push CI는 새로 실행·확인해야 한다. 대시보드 커밋 후 생성되는 새 HEAD도 동일하게 별도 확인한다.
-- CI 디버깅 이력: #1123은 카드 제목 기호 총량을 잘못 기대해 실패했고, #1124는 정규식 escape 오류로 실패했다. #1125에서는 scaffold 75개 테스트가 통과했으나 후속 커밋으로 KiCad job이 취소됐다. #1126에서는 카드 번호 구두점 기대가 실제 `**1.` 제목과 달라 실패했으며, 최신 테스트 코드는 실제 번호/마침표 형식으로 수정했다.
-- #1127은 SHA `e938aa054b0accdb0f79dce42205fc6732090c57`에서 queued/pending으로 확인했다. 최종 결과는 대시보드 업데이트 후 생성되는 새 HEAD의 exact-head Push CI에서 다시 확인한다.
+- CI 디버깅 이력: #1123은 카드 제목 기호 총량을 잘못 기대해 실패했고, #1124는 정규식 escape 오류로 실패했다. #1125에서는 scaffold 75개 테스트가 통과했으나 후속 커밋으로 KiCad job이 취소됐다. #1126은 다음 커밋으로 취소되어 테스트 실패로 분류하지 않는다. 카드 제목은 실제 `**1.` 형식이며 최신 테스트는 이를 직접 센다.
+- #1127은 후속 대시보드 갱신으로 취소되었다. #1128은 SHA `391a8964f5dd35be7bfd6041be059c8b5e2af04f`에서 실행 중이었으나, 이 정정 커밋으로 superseded된다. 이 커밋의 새 HEAD에서 Push CI를 다시 확인한다.
 - PR-triggered CI는 현재 확인된 결과가 없다. Push CI 성공과 PR CI 성공을 혼동하지 않는다.
 - 빈 결과, 조회 실패, queued/in-progress, cancelled는 성공이 아니라 미검증이다.
 
