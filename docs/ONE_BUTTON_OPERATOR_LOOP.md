@@ -7,7 +7,7 @@
 1. **먼저 스스로 계획한다.** 최신 GitHub 저장소와 프로젝트 상태를 읽고, 의존성·차단 요인·근거·프로젝트 목표를 바탕으로 가장 가치 있고 안전한 다음 작업을 선정합니다.
 2. **현재 응답에서도 실제 작업을 한다.** 버튼 클릭을 안내하는 것만으로 현재 차례의 작업을 대신하지 않습니다.
 3. **활성 다음 작업은 하나로 유지한다.** 우선순위가 바뀌면 이 문서를 갱신합니다. 작업에는 구체적인 범위, 선정 이유, 완료 기준 및 차단 요인이 있어야 합니다.
-4. **다음 동작을 클릭 가능하게 만든다.** 실질적인 진행 보고의 맨 아래에 **다음 작업 실행** 버튼을 제공합니다. 버튼은 현재 대화에 후속 사용자 메시지를 제출합니다.
+4. **두 가지 이어가기 동작을 함께 제공한다.** 실질적인 진행 보고의 맨 아래에 **Run next task**와 **Copy for new chat** 버튼을 함께 제공합니다. 두 버튼은 동일한 canonical continuation prompt를 사용합니다. 첫 버튼은 현재 대화에 후속 메시지를 제출하고, 두 번째는 새 대화창에 붙여 넣을 수 있도록 같은 문구를 복사합니다.
 5. **지속 실행을 과장하지 않는다.** 버튼은 백그라운드 데몬이 아닙니다. 사용자가 눌렀을 때만 실행되며, 실행할 때마다 GitHub 최신 상태를 다시 확인합니다.
 6. **같은 설정을 반복해서 요구하지 않는다.** 연결된 도구로 가져올 수 있는 저장소 주소, 파일 내용, 명령어, 테스트 출력을 사용자에게 붙여 넣으라고 하지 않습니다.
 7. **차단 질문은 최대 하나만 한다.** 물리적 작업, 필수 요구사항 누락 또는 중대한 안전·비용·보안 결정으로 안전한 진행이 막힐 때만 질문합니다.
@@ -184,3 +184,29 @@ For each option, record the required input range, isolation boundary, available 
 ## 2026-11-30 — product-level blocker requiring one user decision
 
 The control-board power-entry topology cannot be selected without the actual upstream auxiliary source and its voltage range/isolation relationship. The main 3-phase 380-VAC / single-phase 220-VAC drive input specification does not establish that the control board receives 24 V, 48 V, regulated 5 V, or a mains-derived isolated rail. The exact blocker and alternatives are documented in `design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md`. Do not infer this requirement.
+
+
+## 2026-11-30 — active task and verified power architecture comparison
+
+### Completed in current turn
+- Re-fetched the repository identity, active PRs, operating protocol, PR #4 closeout document, current AEL-002 power-domain documents and native KiCad CI artifact.
+- Exact PR #3 candidate baseline `0aebc886bccfca4ffa68a76e3581913e5a63b320`, Push run `46381290175`: scaffold + KiCad jobs passed. Netlist has 43 connected assignments across 13 components; ERC 0/0; DRC 0 geometric violations, 37 expected unrouted pads, 0 footprint errors. PR CI for this SHA not observed.
+- Compared five upstream auxiliary source architectures and separated the mandatory/conditional rail functions in `design/AEL-002_AUX_POWER_ARCHITECTURE_COMPARISON.md`; experiment 0006 records the baseline and evidence.
+
+### Next active task — obtain upstream auxiliary power contract
+
+**Scope:** ask for the actual source type and nominal/minimum/maximum voltage, available continuous/peak power, and isolation relationship to the HV DC link, PE/chassis and external interfaces. Then derive the power tree and rail budgets. Do not assume 24 V, 48 V or mains-derived power.
+
+**Why:** A regulator/input protection design cannot be calculated without the source envelope. The 220/380-VAC product input does not define the control-board auxiliary rail.
+
+**Acceptance:** source and voltage range explicit; available power and isolation boundary explicit; startup/brownout/transient environment specified or left as named TBDs; no regulator/fuse/connector/isolation component selected without evidence; exact-head CI and file re-fetch verified.
+
+**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
+
+## Cross-chat continuation controls
+
+Every substantive response must include both buttons with identical prompt text:
+
+```text
+Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently obtain the AEL-002 control-board upstream auxiliary source type, voltage range, available power and isolation relationship, then derive the +3V3_MCU, optional +5V_IF and optional isolated +5V_BUS_ISO architecture. Do not assume 24 V, 48 V or mains-derived auxiliary power; record missing requirements and preserve NO STACK / NO POWER. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+```
