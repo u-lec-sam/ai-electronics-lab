@@ -196,3 +196,6 @@ Absolute maximum limits are not operating targets. Follow the datasheet sequenci
 ## Candidate IC research
 
 The source-backed candidate comparison is maintained separately in [AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md](AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md). The shortlist is conditional and does not authorize any part or footprint selection.
+
+
+Power-domain requirements and candidate rail options are maintained in [AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md](AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md). No rail source or isolation domain is approved yet.
