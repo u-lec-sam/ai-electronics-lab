@@ -24,7 +24,7 @@ def extract_symbol_unit(text: str) -> str:
         if quoted:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 quoted = False
@@ -45,7 +45,7 @@ def main() -> int:
     actual = {
         number: (pin_type, name)
         for pin_type, name, number in re.findall(
-            r'\\(pin ([a-z_]+) line.*?\\(name "([^"]+)".*?\\(number "([0-9]+)"',
+            r'\(pin ([a-z_]+) line.*?\\(name "([^"]+)".*?\\(number "([0-9]+)"',
             unit,
         )
     }
@@ -65,7 +65,7 @@ def main() -> int:
                 f"Pin {number} ({name}): symbol={actual_type}, audit={expected_type}"
             )
     if errors:
-        print("\\n".join(f"ERROR: {error}" for error in errors))
+        print("\n".join(f"ERROR: {error}" for error in errors))
         return 1
     print("PASS: all 100 MCU symbol pin electrical types match the reviewed audit CSV")
     return 0
