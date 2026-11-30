@@ -74,7 +74,7 @@
 
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
-**다음 활성 작업:** AEL-002 PWM/fault, ADC sensing, encoder/eQEP, MCAN/CAN-FD 인터페이스의 블록 수준 회로 아키텍처와 요구사항 gap table을 작성한다. MCU 측 TI 한계와 외부 장비 계약을 분리하고, 부품 선정은 외부 전압·표준·케이블·센서·절연 요구가 확정된 후로 제한한다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
+**다음 활성 작업:** AEL-002 인터페이스 후보 IC를 공식 데이터시트 기준으로 조사해 전원·logic level·속도·fault·protection·isolation 옵션을 비교한다. CAN-FD transceiver, differential encoder receiver, analog front-end, PWM buffer/isolator, fault receiver의 후보군과 필수 외부 요구사항을 분리해 기록하되, 미확정 외부 계약에 대해 최종 부품/값을 선택하지 않는다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
 
 
 ## 2026-11-29 — native KiCad baseline verified
@@ -144,3 +144,14 @@ Create block-level interface options and a requirement-gap table for:
 5. debug/JTAG/cJTAG connector boundary.
 
 Use the MCU-side limits now recorded in `F280039C_CONNECTOR_CONTRACTS.md`. Do not assume external voltage, signal standard, cable, connector, sensor output, CAN-FD data rate, isolation rating or termination. Each block should show the MCU-side pins/domain, external-side boundary, protection/translation/isolation function, power domains, fault behavior and unresolved inputs. Do not place an external IC until its exact datasheet and required interface contract are known.
+
+
+## 2026-11-30 — next task: source-backed interface IC candidate review
+
+Research candidate families and, where evidence is sufficient, exact parts for:
+- CAN/CAN-FD transceiver (MCAN logic-side VIO, bus common-mode, data rate, standby/wakeup, ESD/surge, optional isolation);
+- differential encoder receiver (RS-422 A/B/Z) versus single-ended buffer alternatives;
+- ADC front-end options (precision amplifier, current-sense amplifier, differential/isolated amplifier) matched to still-TBD sensor topology;
+- PWM logic buffer/digital isolator and fault receiver.
+
+For each candidate, capture exact orderable part/package, supply rails, logic thresholds, data-rate/bandwidth, output drive, protection, isolation rating, temperature range, fail-safe behavior, errata and official datasheet revision. Do not choose a final component or value until the external equipment requirements and power/isolation domains are defined.
