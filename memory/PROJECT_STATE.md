@@ -982,3 +982,13 @@ The user explicitly reiterated that the product example/reference already suppli
 Use official LS Mecapion iX7-series manuals and product-family pages as primary research sources. Distinguish model variants: official product listings identify iX700M as AC 380–480 V (multi-axis modular family), iX7M as AC 200–240 V, and iX7NH as AC 100–120/200–240 V. The iX7NH manual search extract identifies separate main-power and control-power inputs, with model-dependent control supply ranges (100–120 V or 200–240 V AC); this is a useful architecture precedent, not proof that all iX7 models share one control-power contract. Record model, manual revision, page/table and exact applicability before transferring any numerical rating to AEL-002.
 
 The assistant's previous request for the user to restate the product example was an error. Future work must first research the known iX7 reference documentation. Only ask the user about genuinely product-specific decisions not inferable from the reference manuals or previously supplied AEL-002 requirements. Preserve NO STACK / NO POWER.
+
+
+## User feedback — readable equations and visible project status (2026-11-30)
+
+The user reported that LaTeX source-style formulas are not readable and asked how to inspect project progress, current status and active branch. Treat this as a permanent user-facing documentation requirement:
+- User-facing Korean explanations and academy chapters must show plain-text/Unicode equations by default, plus a Korean verbal reading, symbol definitions, units and assumptions. LaTeX rendering may be supplementary only; never leave raw LaTeX commands as the sole representation.
+- A repository landing page must link to `docs/PROJECT_DASHBOARD.md`, which records branch/HEAD/PR relationships, project-by-project maturity, exact-head CI status, unresolved blockers, next task and smartphone navigation steps.
+- Always distinguish the last verified engineering baseline from documentation-only commits and the actual latest branch HEAD. A prior SHA's CI success is not evidence for a later SHA. Empty workflow/status results are **unverified**, not pass.
+- The current AEL-002 working branch is `agent/ael-002-48v-modular-servo-brief`; the last engineering baseline checked before dashboard/readability policy edits was `9d7804005e1402f767d8dc74633866f73032e758`. The dashboard, README, engineering rules and operator instructions were subsequently changed on this same feature branch; refresh the exact resulting HEAD before claiming current branch status.
+- Preserve PR #3 as open/draft/unmerged and NO STACK / NO POWER.
