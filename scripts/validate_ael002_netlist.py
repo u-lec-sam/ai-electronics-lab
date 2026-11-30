@@ -15,7 +15,7 @@ def main():
         for number in numbers: expected[(ref,str(number))]=net
     pins("U1",[3,47,70,88,34],"+3V3_MCU");pins("U1",[4,46,71,87],"+1V2_CORE")
     pins("U1",[5,45,72,86],"GND");pins("U1",[33,26,27],"AGND")
-pins("U1",[2],"MCU_XRSN");pins("U1",[73],"GND")
+    pins("U1",[2],"MCU_XRSN");pins("U1",[73],"GND")
     pins("U1",[60],"JTAG_TCK");pins("U1",[62],"JTAG_TMS");pins("U1",[61],"JTAG_TDO");pins("U1",[63],"JTAG_TDI")
     for ref in ("C1","C2","C3","C4"): pins(ref,[1],"+3V3_MCU");pins(ref,[2],"GND")
     pins("C5",[1],"+3V3_MCU");pins("C5",[2],"AGND")
