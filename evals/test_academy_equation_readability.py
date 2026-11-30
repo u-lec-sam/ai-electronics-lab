@@ -51,7 +51,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_02_sections_03_to_13_are_present(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
         import re
-        headings = re.findall(r"^## (?:[3-9]|1[0-3])\\.", text, flags=re.MULTILINE)
+        headings = [line for line in text.splitlines() if any(line.startswith(f"## {number}.") for number in range(3, 14))]
         self.assertEqual(len(headings), 11)
 
     def test_units_are_present_for_core_electrical_quantities(self):
