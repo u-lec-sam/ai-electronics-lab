@@ -19,6 +19,8 @@
 | AEL-002 서보 드라이브 이해 | [AEL-002 프로젝트](projects/002-modular-servo-drive/README.md) | 목표, 시스템 구성, 요구사항, 설계·검증 상태 |
 | AEL-001 MCU 제어기 이해 | [AEL-001 프로젝트](projects/001-stm32g0b1-sensor-io/README.md) | STM32G0B1 기반 센서·입출력 제어기 예비 설계 |
 | 설계 규칙·안전 경계 확인 | [공학 설계 규칙](docs/ENGINEERING_RULES.md) | 부품·전원·핀맵·검증·증거의 필수 규칙 |
+| GitHub 문서·수식 읽기 기준 | [문서 가독성 표준](docs/GITHUB_DOCUMENTATION_STANDARD.md) | 모바일 가독성, 일반 텍스트 수식, 이론을 배워야 하는 이유 |
+| 매 작업 운영 확인 기준 | [운영 확인 매트릭스](docs/OPERATING_CHECK_MATRIX.md) | 상시 확인과 작업별 추가 확인 항목 |
 | 출처와 기술 주장 검토 | [출처 교차검증 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md) | 표준·제조사 1차 자료·학술 근거 및 적용 한계 |
 | 프로젝트 결정·기억 확인 | [프로젝트 기억 안내](memory/README.md) · [현재 상태](memory/PROJECT_STATE.md) | 결정, 실험, 실패, 현재 검증된 상태 |
 | 자동 검사와 회귀 테스트 확인 | [평가·테스트 안내](evals/README.md) | 저장소 계약, C/호스트 테스트, 회귀 평가 |
