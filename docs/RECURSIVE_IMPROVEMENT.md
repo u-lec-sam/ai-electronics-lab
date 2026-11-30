@@ -122,3 +122,12 @@
 - [ ] 근거를 바탕으로 작업 흐름 자체를 메타 검토
 
 - When the user has already specified a reference product family, preserve it as a standing requirement and research its official documentation before asking them to restate it. For AEL-002, the confirmed reference is LS Mecapion iX7 series; keep the user's 3-phase 380 VAC / single-phase 220 VAC target distinct from ratings of individual iX7 variants.
+
+
+## 사용자용 문서 가독성 및 운영 확인 개선 — 2026-11-30
+
+- GitHub는 단순 저장소가 아니라 사용자가 스마트폰에서 직접 읽고 현재 상태를 파악하는 기본 문서 포털이다. 모든 설명은 한국어 우선, 짧은 문단, 적절한 제목·목록·최소 열 표로 작성한다.
+- 수식은 일반 텍스트/Unicode를 기본으로 한다. 핵심 수식마다 읽기, 기호 정의, 단위, 적용 조건, 원문 의미 동등성, 설계 사용 예를 제공한다. LaTeX 소스만 제시하지 않는다.
+- 각 주요 이론·법칙·수학 도구·부품 특성에는 왜 배워야 하는지, 실제 설계에서 어디에 쓰는지, 어떻게 확인하는지, 한계가 무엇인지 설명한다.
+- 상시 확인(기본 브랜치/작업 HEAD/PR #3/exact-head CI/공통 운영 문서/안전 경계/최근 미완료 기록)과 상황별 확인(교육·수식·회로·PCB·펌웨어·부품·CI·출처 조사)을 분리해 [운영 확인 매트릭스](OPERATING_CHECK_MATRIX.md)에 기록했다.
+- 세부 작성 기준은 [GitHub 문서 가독성 표준](GITHUB_DOCUMENTATION_STANDARD.md)을 따른다. 변경한 파일은 GitHub에서 다시 읽고 검증 수준을 분리해 기록한다.
