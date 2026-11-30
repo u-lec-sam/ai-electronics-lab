@@ -81,7 +81,7 @@
 ### AEL-002 — iX7 스타일 모듈형 산업용 서보 드라이브
 - 제품 입력 요구: **3상 380 VAC 및 단상 220 VAC**. 입력별 전력 모듈과 공통 DC 링크/인버터/제어 플랫폼을 우선 검토합니다.
 - 24–48 VDC BOOSTXL은 저전압 FOC·센싱·펌웨어 평가 플랫폼일 뿐 제품 AC 입력이 아닙니다.
-- 시스템/전력단 예비 설계와 함께 F280039C 제어 보드 네이티브 KiCad 회로도에 전원·디커플링·리셋·VREGENZ·JTAG/cJTAG net 및 부품을 1차 캡처했습니다. PCB는 아직 U1 배치만 있고 netlist 반영·수동소자 배치·배선은 후속 단계입니다. 최신 SHA의 ERC/DRC 범위와 한계는 아래 CAD 체크포인트를 참조하세요.
+- 현재 산출물은 시스템/전력단 예비 설계와 MCU 제어 보드 설계 입력 문서입니다. **네이티브 KiCad 회로도·PCB는 아직 없으며 ERC/DRC도 실행되지 않았습니다.**
 - 설계 문서: [시스템·AC 입력 전력단 아키텍처](projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md), [저전압 제어 보드 예비 설계](projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md), [입력 모듈 경계 ADR](projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md).
 - 기존 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·호스트 테스트가 있습니다. 이것은 하드웨어 설계 완료를 뜻하지 않습니다.
 - EVB 분석: [BOOSTXL 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 회로 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
@@ -138,4 +138,4 @@ KiCad 9 CLI on exact CAD baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: 
 
 ## AEL-002 electrical pin and connector design update — 2026-11-30
 
-The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. The native schematic now captures MCU supply, decoupling, XRSn pull-up/filter, VREGENZ, VREF and JTAG/cJTAG nets. PCB remains U1-only with no nets or copper; do not infer routing or a fabrication-ready design. NO STACK / NO POWER.
+The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. These are not yet wired in the native schematic; PCB has no nets or copper. NO STACK / NO POWER.

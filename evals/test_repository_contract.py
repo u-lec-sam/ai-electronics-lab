@@ -620,5 +620,12 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Zero-pin Flash boot", sch)
         self.assertIn("External reset driver must be open-drain", sch)
 
+    def test_ael002_symbol_pin_types_are_not_passive_placeholders(self):
+        sym = (ROOT / "projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym").read_text(encoding="utf-8")
+        for token in ('(pin open_collector line', '(pin power_in line', '(pin input line', '(pin bidirectional line'):
+            with self.subTest(pin_type=token):
+                self.assertIn(token, sym)
+        self.assertIn('"2.2k"', (ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch").read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()

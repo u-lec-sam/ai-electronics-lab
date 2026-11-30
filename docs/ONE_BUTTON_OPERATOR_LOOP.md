@@ -95,10 +95,3 @@ MCU-only native schematic and U1-only PCB placement exist. KiCad 9 exact baselin
 7. Current native schematic/PCB remain MCU-only/U1-only without nets or copper; do not claim circuit capture/routing. Run exact-HEAD ERC/DRC after each native capture step.
 
 Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
-
-진행 기록(2026-11-30, AEL-002 native power/reset/debug capture):
-- Branch HEAD 6464ef0d3dbdb77b6a01f91839f387938bc8a9ec, PR #3 Open/Draft/Unmerged.
-- Native AEL-002_CONTROL_BOARD.kicad_sch에 C1-C10/R1 실제 심볼 인스턴스와 MCU 전원/리셋/레퍼런스/JTAG net을 캡처했다. C10은 DNP 선택 필터이며, 3.3V source/AGND-GND tie point/reset supervisor는 TBD다.
-- Push run 46334572236 및 PR run 46334577679 성공. KiCad 9 ERC 0 errors/0 warnings, DRC 0 violations/0 unconnected pads/0 footprint errors. ERC는 U1 passive pin-type placeholder 때문에 전기적 sign-off가 아니다. DRC는 U1-only PCB baseline이다.
-- 아직 PCB netlist 전달, decoupling footprint placement, power/return copper, electrical pin type refinement, connector I/O circuits, exact-part SysConfig generation이 남아 있다. C2000Ware 26.02 installer는 export approval-gated, 미설치.
-- 다음 활성 작업: KiCad schematic netlist를 명시적으로 export/검증하고, U1 pin↔net 및 C1-C10/R1 reference↔pad net 매핑을 PCB에 전달한다. 0603 passive placement를 U1 근접 배치 후보로 시작하되, plane/tie-point/stack-up 승인 전 copper routing은 금지한다. 이후 electrical pin type/Power flags를 정리해 ERC를 다시 실행한다. NO STACK / NO POWER; PR #3 Open/Draft/Unmerged.
