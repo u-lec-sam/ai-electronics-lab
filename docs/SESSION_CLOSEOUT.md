@@ -36,3 +36,8 @@ Do not leave the user waiting silently during GitHub lookups, CI, or multi-step 
 ## Scope and safety
 
 This gate does not authorize local-device access, credentials, paid services, public disclosure of sensitive data, consequential electrical decisions, physical assembly, energization, or tests outside the established safety boundaries. User approval and the one-button workflow do not override tool permissions or safety constraints.
+
+
+## Cross-chat continuation controls
+
+Every substantive final response must include both **Run next task** and **Copy for new chat** controls, using the identical canonical continuation prompt in `docs/ONE_BUTTON_OPERATOR_LOOP.md`. The copy control is required for starting a new conversation; do not rely on the old conversation's action button carrying over. The copied prompt is a user-pasted instruction, not a transfer of hidden chat state or background execution.
