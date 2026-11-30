@@ -120,3 +120,5 @@
 - [ ] 정확한 후보 HEAD의 Push/PR CI를 확인하고 미확인·건너뜀을 명시
 - [ ] 반복 가능한 절차 실패에 회귀 테스트 추가
 - [ ] 근거를 바탕으로 작업 흐름 자체를 메타 검토
+
+- When the user has already specified a reference product family, preserve it as a standing requirement and research its official documentation before asking them to restate it. For AEL-002, the confirmed reference is LS Mecapion iX7 series; keep the user's 3-phase 380 VAC / single-phase 220 VAC target distinct from ratings of individual iX7 variants.
