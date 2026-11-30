@@ -905,3 +905,15 @@ This entry supersedes earlier statements in this file that the native schematic 
 - Main drive input is specified as 3-phase 380 VAC and single-phase 220 VAC, but the control-board auxiliary source is not specified. It is unknown whether the board receives regulated 3.3/5 V, a separate low-voltage DC auxiliary rail, an isolated output from the main power module, or derives isolated power from mains/DC link.
 - This is a material product/safety/EMC decision. Do not infer a 24-V or 48-V rail and do not select regulators/fuses/connectors/isolation ratings until the source contract is confirmed.
 - One concise user decision is required before a power-entry circuit can be finalized. NO STACK / NO POWER.
+
+
+## 2026-11-30 — latest exact-head validation and architecture persistence
+
+- Latest PR #3 head at this checkpoint: `4d69b22be3917ebfed3e0f21ea9a9cac3615253d`.
+- Push CI [46381073348](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381073348): **success** on the exact head. Scaffold and KiCad jobs both passed.
+- Scaffold: 100-pin symbol/library/embedded-schematic/audit validator passed; repository and recursive-improvement tests passed; AEL-002 parameter schema/provenance and host codec tests passed.
+- KiCad: netlist export and strict connectivity validators passed; ERC 0 errors / 0 warnings; DRC 0 geometric violations, 37 unconnected pads, 0 footprint errors.
+- Artifact [15357584707](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381073348/artifacts/15357584707) re-inspected: 43 connected pin-to-net assignments across 13 components; DRC's 37 unrouted pad connections are expected for placement-only, no-copper PCB.
+- PR-triggered CI for this exact SHA was not observed. Push CI exact-head pass is confirmed; do not claim PR CI passed.
+- Added external interface architecture, candidate IC shortlist, power-domain plan, low-voltage topology options and upstream auxiliary source decision. The source decision remains a user/product input; no 24-V/48-V assumption or power-entry component selection.
+- PR #3 remains Open/Draft/Unmerged. NO STACK / NO POWER.
