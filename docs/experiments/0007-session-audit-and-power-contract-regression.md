@@ -28,9 +28,9 @@ Updating the Korean RIP and queue together, and adding contract tests, will prev
 
 ## Validation
 
-- GitHub write operations and file re-fetch verification: pending this commit sequence's final closeout.
-- Python regression suite: not run in this environment.
-- Exact-head Push/PR CI: not available for the new tip at experiment creation; do not claim pass.
+- GitHub write operations and file re-fetch verification: all changed files re-fetched successfully after the sequential commits; final branch-tip verification is recorded in the appended project-state closeout.
+- Python regression suite: not run in this environment; new assertions were reviewed in source but remain unexecuted until an exact-head CI run is observable.
+- Exact-head Push/PR CI: connected GitHub lookup returned no PR-triggered runs and no combined status entries for the candidate SHA; the connector available in this session does not expose a repository-wide Push-run listing. Exact-head CI is **UNVERIFIED**; do not claim pass or failure.
 - Native schematic review: re-fetched branch file; `+3V3_MCU`, `+1V2_CORE`, `VREGENZ` present; `+5V_IF` and `+5V_BUS_ISO` absent, consistent with optional rails not yet implemented.
 
 ## Decision and next step
@@ -38,3 +38,9 @@ Updating the Korean RIP and queue together, and adding contract tests, will prev
 Keep the source-neutral rail partition. Do not select regulator, fuse, connector, input protection, isolation working voltage or topology until the actual upstream source contract is known. Obtain source type, nominal/minimum/maximum voltage, available continuous/peak power, isolation relationship, startup/hold-up/brownout and transient/EMI envelope.
 
 **NO STACK / NO POWER.** No physical assembly, energization, motor drive, HIL or hardware tests.
+
+
+## Follow-up correction
+
+- Reviewed the newly added regression assertions and tightened the stale-input check: the operator queue must state `Do not assume 24 V, 48 V` and must not contain the old phrase `separate 24-V or 48-V DC auxiliary source`.
+- The test source was updated accordingly. This is a source-level correction only; execution is still pending exact-head CI.
