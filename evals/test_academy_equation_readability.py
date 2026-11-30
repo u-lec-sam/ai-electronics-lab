@@ -38,6 +38,22 @@ class TestAcademyEquationReadability(unittest.TestCase):
         self.assertGreaterEqual(section.count("**읽기:**"), 6)
         self.assertEqual(section.count("**왜 알아야 하는가:**"), 4)
 
+    def test_chapter_02_has_no_latex_markup(self):
+        text = CHAPTER_02.read_text(encoding="utf-8")
+        self.assertNotIn(chr(92), text)
+
+    def test_chapter_02_equations_have_readings_and_learning_rationale(self):
+        text = CHAPTER_02.read_text(encoding="utf-8")
+        self.assertEqual(text.count("**수식"), 55)
+        self.assertEqual(text.count("**읽기:**"), 55)
+        self.assertGreaterEqual(text.count("**왜 알아야 하는가:**"), 13)
+
+    def test_chapter_02_sections_03_to_13_are_present(self):
+        text = CHAPTER_02.read_text(encoding="utf-8")
+        import re
+        headings = re.findall(r"^## (?:[3-9]|1[0-3])\\.", text, flags=re.MULTILINE)
+        self.assertEqual(len(headings), 11)
+
     def test_units_are_present_for_core_electrical_quantities(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
         for unit in ("전류(A)", "전압(V)", "저항(Ω)", "전력(W)", "전하량(C)", "에너지 변화량(J)"):
