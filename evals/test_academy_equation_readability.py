@@ -90,6 +90,45 @@ class TestAcademyEquationReadability(unittest.TestCase):
         self.assertNotIn("첫 AEL-002 프로토타입", text)
         self.assertNotIn("AEL-002의 24~48 VDC 입력 저전압 인버터", text)
 
+    def test_chapter_04_has_no_latex_and_all_display_equations_are_readable(self):
+        text = CHAPTER_04.read_text(encoding="utf-8")
+        self.assertNotIn(chr(92), text)
+        self.assertEqual(text.count("**식:**"), 81)
+        self.assertIn("∫", text)
+        self.assertIn("√", text)
+        self.assertIn("V̲", text)
+
+    def test_chapter_04_core_equations_have_complete_reading_cards(self):
+        text = CHAPTER_04.read_text(encoding="utf-8")
+        guide = text.split("## 16. 핵심 수식 읽기", 1)[1].split("## 완료 기준", 1)[0]
+        self.assertEqual(guide.count("**"), 42)
+        self.assertEqual(guide.count("- 읽기:"), 21)
+        self.assertEqual(guide.count("- 기호·단위:"), 21)
+        self.assertEqual(guide.count("- 조건·검산:"), 21)
+        self.assertEqual(guide.count("- 왜 중요한가 / AEL-002:"), 21)
+
+    def test_chapter_04_preserves_ix7_manual_uncertainty_and_safety_boundary(self):
+        text = CHAPTER_04.read_text(encoding="utf-8")
+        for token in ("iX700M DRIVE 400[V] 매뉴얼 Ver1.4", "iX7M DRIVE 매뉴얼 Ver1.3",
+                      "iX7NH DRIVE 200[V] 매뉴얼 Ver1.7", "첨부 PDF 다운로드 요청",
+                      "단상 220 VAC", "삼상 380 VAC", "BOOSTXL-3PHGANINV",
+                      "NO STACK / NO POWER"):
+            self.assertIn(token, text)
+        self.assertIn("TBD", text)
+
+    def test_chapter_04_recomputed_three_phase_example(self):
+        import math
+        apparent = math.sqrt(3) * 208 * 10
+        real = apparent * 0.8
+        reactive = apparent * 0.6
+        self.assertAlmostEqual(apparent, 3602.66, delta=0.02)
+        self.assertAlmostEqual(real, 2882.13, delta=0.02)
+        self.assertAlmostEqual(reactive, 2161.60, delta=0.02)
+        text = CHAPTER_04.read_text(encoding="utf-8")
+        self.assertIn("S ≈ 3.603 kVA", text)
+        self.assertIn("P ≈ 2.882 kW", text)
+        self.assertIn("Q ≈ 2.162 kvar", text)
+
     def test_units_are_present_for_core_electrical_quantities(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
         for unit in ("전류(A)", "전압(V)", "저항(Ω)", "전력(W)", "전하량(C)", "에너지 변화량(J)"):
