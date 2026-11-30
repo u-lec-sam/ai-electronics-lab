@@ -215,3 +215,8 @@ Continue AI Electronics Lab autonomously from the latest GitHub state. First ref
 ## 2026-11-30 — native schematic/PCB cross-check requirement
 
 The native PCB currently contains 13 footprints and 43 connected pad-net assignments at the audited starting revision. That is a PCB-only observation, not a schematic-to-PCB match. CI must pass the netlist exported from the native schematic into the PCB validator and compare the complete connected pin/pad mapping in both directions. The former static PCB expectation table was removed from the cross-check path; its regression tests and exact-head CI remain pending until the current branch tip is validated.
+
+
+## AEL-002 reference product — do not ask again
+
+The user has explicitly identified the LS Mecapion iX7 series as the reference product family. Research official iX7 variant manuals first; distinguish iX700M (380–480 VAC family), iX7M (200–240 VAC), and iX7NH (100–120/200–240 VAC). AEL-002's stated target remains three-phase 380 VAC and single-phase 220 VAC. Do not apply one variant's ratings to another or assume control-power isolation from terminal separation alone. Never ask the user again which product example they meant.
