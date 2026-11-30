@@ -1,10 +1,9 @@
 """Regression checks for the Academy equation readability contract.
 
-This test deliberately covers only chapters explicitly marked as transformed.
-It does not claim mathematical equivalence for unreviewed chapters.
+These checks cover only chapter sections explicitly marked as transformed.
+They do not claim mathematical equivalence for unreviewed chapters.
 """
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,9 +14,9 @@ CHAPTER_02 = ROOT / "docs/academy/02-mathematics-and-physics-for-engineers.md"
 class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_01_has_no_latex_markup(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
-        self.assertIsNone(re.search(r"\\[A-Za-z]+|\\\[|\\\]|\\\(|\\\)", text))
+        self.assertNotIn(chr(92), text)
 
-    def test_each_display_equation_has_reading_and_conditions(self):
+    def test_chapter_01_equations_have_readings_and_conditions(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
         self.assertEqual(text.count("**수식:**"), 9)
         self.assertEqual(text.count("**읽기:**"), 9)
@@ -30,12 +29,12 @@ class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_02_converted_si_section_has_no_latex(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
         section = text.split("## 2. SI 단위와 차원", 1)[1].split("## 3. 대수와 식 정리", 1)[0]
-        self.assertNotIn("\\\\", section)
+        self.assertNotIn(chr(92), section)
 
     def test_chapter_02_si_equations_have_readings(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
         section = text.split("## 2. SI 단위와 차원", 1)[1].split("## 3. 대수와 식 정리", 1)[0]
-        self.assertEqual(len(re.findall(r"\\*\\*수식(?: \\d+)?:\\*\\*", section)), 6)
+        self.assertEqual(section.count("**수식"), 6)
         self.assertGreaterEqual(section.count("**읽기:**"), 6)
         self.assertEqual(section.count("**왜 알아야 하는가:**"), 4)
 
