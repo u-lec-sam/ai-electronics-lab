@@ -357,3 +357,8 @@ TI SPRSP61C Rev. C Table 5-1 identifies the selected signal pin types; §6.13 do
 ### MCU-side connector electrical boundaries
 
 TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface architecture: digital VIH ≥2.0 V, VIL ≤0.8 V; 4-mA output-level test conditions; rail-relative digital/analog input limits; and ADC acquisition behavior dependent on source impedance, reference mode and channel capacitance. These are MCU-side limits only. They do not approve direct 5-V, RS-422, 24-V, CAN-bus, sensor or gate-driver connections. See [connector contracts](hardware/F280039C_CONNECTOR_CONTRACTS.md) and [source review register](../../docs/academy/SOURCE_REVIEW_REGISTER.md).
+
+
+### External interface architecture
+
+- [AEL-002 external interface block architecture](design/AEL-002_EXTERNAL_INTERFACE_BLOCK_ARCHITECTURE.md): PWM/fault, ADC sensing, encoder/eQEP, MCAN/CAN-FD and debug interface boundaries, candidate blocks and requirement gaps. Architecture only; external specifications and exact component selections remain TBD.
