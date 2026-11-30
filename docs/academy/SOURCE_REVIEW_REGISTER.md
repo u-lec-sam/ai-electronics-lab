@@ -498,3 +498,18 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - External supervisor with internal VREG is not supported per the datasheet note; any reset/supply monitoring strategy must respect the selected internal/external VREG mode.
 
 **Review decision:** do not assume a board power source or use +1V2_CORE to power external circuits. The power source, 5-V rail, isolated supply, AGND/GND tie and sequencing remain TBD.
+
+
+## 2026-12-01 — Engineering Academy Chapter 03 RC/RL transient-response source cross-check
+
+**Primary educational sources reviewed:**
+
+- OpenStax, *University Physics Volume 2*, §10.5 “RC Circuits”: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits
+- OpenStax, *University Physics Volume 2*, §14.4 “RL Circuits”: https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits
+- OpenStax, *Calculus Volume 2*, §4.5 “First-Order Linear Equations”: https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations
+
+**Cross-check scope:** RC charge/discharge loop equations, exponential charge/current/voltage responses, τ_RC = R × C, RL current rise/decay, τ_RL = L/R, inductor stored energy and the first-order differential-equation solution structure.
+
+**Review result:** the chapter's derived equations and initial/final-value behavior agree with the cited RC/RL treatments. The chapter adds explicit sign-convention discussion, unit checks, component non-idealities, AEL-002 context and safety boundaries. The source pages are general educational references, not AEL-002 component specifications or product validation.
+
+**Limit:** this is a first-pass source and equation consistency review. It is not independent expert approval, manufacturer component qualification, simulation, target firmware validation or hardware testing. NO STACK / NO POWER remains active.
