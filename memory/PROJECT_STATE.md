@@ -890,3 +890,10 @@ This entry supersedes earlier statements in this file that the native schematic 
 - TI SPRSP61C Rev. C §6.12.1.2.4–6.12.1.2.5 confirms internal VREG is powered from VDDIO, generates 1.2-V VDD, and is enabled by VREGENZ low. The native schematic connects U1 pin 73 VREGENZ to GND; +1V2_CORE is therefore the internal MCU core rail and decoupling, not a general external rail.
 - The current PCB has no implemented 3.3-V source/regulator. Conditional interface parts may require 5-V or isolated 5-V domains; none are implemented.
 - GND/AGND tie, external 3.3-V source, 5-V rail, isolated supply, sensor excitation and sequencing remain TBD. No regulator or supply source selected. NO STACK / NO POWER.
+
+
+## 2026-11-30 — low-voltage power topology options
+
+- Created `design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md` comparing four source architectures: external regulated 3.3 V, external 5 V plus local 3.3 V, higher-voltage auxiliary rail plus local conversion, and isolated control/bus domains.
+- No 24-V, 48-V or AC/DC auxiliary input is assumed. +3V3_MCU source, +5V_IF, optional isolated +5V_BUS_ISO, regulator ratings, input protection and ground/AGND/chassis relationships remain TBD.
+- The internal 1.2-V VREG configuration is fixed by VREGENZ low; +1V2_CORE is not treated as an external supply.
