@@ -151,3 +151,10 @@
 - GitHub에서 02장 전체를 다시 읽어 역슬래시/LaTeX 패턴 0개를 확인했다.
 - 장별 수식 감사표에서 02장을 완료로 갱신했다. 현재 완전 변환 완료는 01·02장 2/20이다. 00장 및 03~19장은 미완료다.
 - `evals/test_academy_equation_readability.py`를 02장 전체 기준으로 확장했다. 테스트 소스 재조회는 했으나 실행하지 않았으므로 통과로 표시하지 않는다.
+
+
+## Chapter 02 회귀 테스트 결과 — 2026-11-30
+
+- GitHub Actions run #1089: [electronics-lab-ci](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46425971174), 실행 HEAD `13ccb554dd2a74bd7efb47a21dd592b056b2ca4f`.
+- `scaffold` job의 unittest 단계에서 **66 tests, OK** 확인. Chapter 02의 LaTeX 부재, 수식/독음 개수, 학습 이유, 3~13절 존재 검사가 모두 통과했다.
+- `kicad` job은 조회 시점에 진행 중이었다. 따라서 이 기록은 unittest/scaffold 성공만 뜻하며 workflow 전체 성공으로 해석하지 않는다.
