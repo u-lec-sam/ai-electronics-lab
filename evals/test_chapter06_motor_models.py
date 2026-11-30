@@ -44,6 +44,7 @@ class Chapter06MotorModelContractTests(unittest.TestCase):
                 self.assertIn(item, self.chapter)
         self.assertNotIn("첫 단계는 외부 24–48 VDC 버스를 사용하는", self.chapter)
         self.assertNotIn("산업용 200/400 VAC 입력단", self.chapter)
+        self.assertIn("η = 300 / 375 = 0.8 = 80%", self.chapter)
 
 
 if __name__ == "__main__":
