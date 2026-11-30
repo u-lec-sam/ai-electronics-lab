@@ -1,0 +1,128 @@
+# AEL-002 저전압 보조전원 아키텍처 비교
+
+**상태:** 예비 아키텍처 비교(Preliminary). 상위 보조전원 계약이 미정이므로 입력 토폴로지·레귤레이터·퓨즈·커넥터·절연 부품·정격은 선택하지 않는다. **NO STACK / NO POWER.**
+
+## 1. 결정 범위와 현재 확인된 기준선
+
+이 문서는 제어 보드의 다음 전원 도메인만 비교한다.
+
+- `+3V3_MCU`: F280039C VDDIO/VDDA에 필요한 제어측 3.3-V 레일.
+- `+5V_IF`: 5-V 동작이 필요한 인터페이스 부품을 실제 채택할 때만 필요한 선택 레일.
+- `+5V_BUS_ISO`: ISO1042 등 절연 통신 인터페이스를 채택할 때만 필요한 버스측 절연 5-V 레일.
+- `+1V2_CORE`: VREGENZ low로 설정된 F280039C 내부 VREG가 VDDIO에서 생성하는 MCU 코어 레일. 외부 전원 입력이나 범용 보조전원 출력이 아니다.
+
+네이티브 회로도/netlist에서 확인된 것은 `+3V3_MCU`, `+1V2_CORE`, `GND`, `AGND` 등의 연결뿐이다. +3V3_MCU의 실제 입력 커넥터·보호·레귤레이터·전원원은 구현되지 않았다. +5V_IF와 +5V_BUS_ISO도 구현되지 않았다. 3상 380 VAC / 단상 220 VAC 제품 입력 사양만으로 제어 보드의 보조전원 입력을 추론할 수 없다.
+
+## 2. 공통 전원 도메인 구조
+
+아래는 전원원 중립적인 기능 분할이다. 실제 입력과 절연 경계는 상위 제품 계약이 정해진 뒤에만 연결한다.
+
+```text
+상위 보조전원 계약 (종류 / 범위 / 전력 / 절연 TBD)
+  -> 입력 경계 보호·필터 (소스에 맞춰 설계, 부품/정격 TBD)
+  -> 제어측 전원 도메인 (GND_CTRL; HV/PE와의 관계 TBD)
+       +3V3_MCU  -> F280039C VDDIO / VDDA
+                    -> 내부 VREG -> +1V2_CORE -> U1 VDD decoupling
+       +5V_IF    -> 선택된 5-V 인터페이스 부품만
+       [선택] 절연 DC/DC -> +5V_BUS_ISO / GND_BUS
+                              -> ISO1042 VCC2 등 버스측 부하
+```
+
+전원 레일의 이름은 기능을 나타낼 뿐, 전원원·전압 허용오차·전류·절연 내력을 확정하지 않는다. `GND_CTRL`과 `AGND`의 물리적 연결점/임피던스는 ADC 반환전류와 레이아웃 검토 전까지 TBD다. `GND_BUS`는 절연 경계 반대편의 독립 반환점이며, `GND_CTRL`과 구리로 연결하지 않는다. Chassis/shield/PE의 결합도 별도 시스템 EMC·안전 설계 항목이다.
+
+## 3. 상위 입력 아키텍처 비교
+
+| 아키텍처 | 제어 보드 입력 | +3V3_MCU 생성 | +5V_IF 생성 | +5V_BUS_ISO 생성 | 주요 장점 | 주요 부담 / 미확인 사항 |
+|---|---|---|---|---|---|---|
+| A. 외부 규정 3.3 V | 외부 regulated 3.3 V | 입력 보호·필터 뒤 직접 공급 가능(허용오차/리플 확인 필요) | 별도 5-V 입력 또는 boost 변환이 필요할 수 있음 | 별도 절연 DC/DC 필요 | 보드 변환단 최소, MCU 레일 단순 | upstream 3.3-V 정밀도·전류·시퀀스·절연 책임이 외부에 있음; 5-V 부하를 자동 지원하지 않음 |
+| B. 외부 규정 5 V | 외부 regulated 5 V | 3.3-V buck 또는 LDO | 입력을 조건 확인 후 직접 사용 가능 | 5-V 입력에서 절연 DC/DC | 5-V 인터페이스와 MCU 전압을 함께 공급하기 쉬움 | 5-V 입력 공차/과도, 3.3-V 변환 손실·열, 부하 전류/리플·시퀀스 검증 필요 |
+| C. 별도 저전압 DC 보조 레일 | DC 입력, 실제 범위 TBD | buck 또는 buck 후 저잡음 후단 | 필요 시 별도 buck | 입력 또는 중간 레일에서 절연 DC/DC | 모듈형 전원 공급, 보드가 입력 변동을 관리할 수 있음 | 실제 최소/최대 입력·서지·역극성·EMI·전력·열 범위 없이는 토폴로지/부품 선정 불가; 24 V/48 V 가정 금지 |
+| D. 주전력 모듈의 절연 보조 출력 | 메인 전력 모듈이 제공하는 절연 저전압 출력 | 출력 사양에 맞춰 직접 또는 후단 변환 | 필요 시 생성 | CAN 절연을 선택하면 별도 절연 출력이 여전히 필요할 수 있음 | 위험 전력단의 오프라인 변환을 제어 보드 밖에 둘 수 있고 모듈 경계가 명확해질 수 있음 | upstream 모듈의 절연 working voltage, 강화/기본 절연, 출력 공차·전력·fault·시퀀스·커넥터 계약 필요 |
+| E. 주전원/DC-link 파생 오프라인 절연 전원 | AC 또는 DC-link 유래 에너지 | 오프라인 절연 변환 후 후단 레귤레이션 | 필요 시 후단 변환 | 별도 절연 출력 또는 추가 절연 DC/DC | 전원 모듈 외부 의존성을 줄일 수 있는 통합 옵션 | 제어 보드가 위험 전압 전원 설계의 일부가 됨; surge/inrush/EMI/절연협조/creepage/clearance/열/고장분석/인증 부담이 가장 큼. 이 단계에서는 개념 비교만 허용 |
+
+**판정:** 현재 정보로 A–E 중 하나를 고를 수 없다. 특히 제품 입력이 220/380 VAC라는 사실은 E를 선택했다는 뜻이 아니며, D의 절연 보조 출력이 존재한다는 뜻도 아니다.
+
+## 4. 레일별 선택 논리
+
+### 4.1 +3V3_MCU — 필수
+
+- F280039C의 VDDIO/VDDA 전원 요구를 만족해야 한다.
+- TI SPRSP61C Rev. C의 권장 동작 범위, ramp, decoupling, sequencing 조건과 실제 회로 부하를 기준으로 검토한다.
+- 현재 native schematic의 `+3V3_MCU`는 전원 net 이름/연결일 뿐, 보드에서 생성되는 전원원이 아니다.
+- +3V3_MCU가 유효하기 전에 MCU I/O가 외부에서 구동되어 back-power되는 상황을 막아야 한다.
+- 전원 입력이 3.3 V가 아니면 변환단이 필요하지만, 그 변환단의 부품·정격은 입력 범위와 전력 예산이 정해지기 전에는 선택하지 않는다.
+
+### 4.2 +5V_IF — 선택
+
+- TCAN1044AV-Q1의 VCC는 4.5–5.5 V이며 VIO는 1.7–5.5 V다. VIO는 로직 레벨 도메인이고 절연이 아니다.
+- ISO1042의 VCC1은 1.71–5.5 V, VCC2는 4.5–5.5 V다. VCC2는 절연된 버스측 공급이다.
+- 따라서 +5V_IF는 정확한 비절연 5-V 인터페이스 부품이 채택될 때만 생성한다. ISO1042의 버스측 VCC2 요구를 +5V_IF와 동일한 비절연 레일로 연결해서는 안 된다.
+- CAN 트랜시버 후보가 최종 선정되지 않았으므로 +5V_IF의 부하/전류/필요 여부도 확정되지 않았다.
+
+### 4.3 +5V_BUS_ISO — 선택, 절연 통신을 채택할 때
+
+- ISO1042처럼 분리된 VCC1/VCC2 도메인을 갖는 부품을 채택하면 버스측 VCC2용 4.5–5.5-V 공급이 필요하다.
+- 이 레일은 절연 DC/DC 또는 시스템에서 명시적으로 정의된 별도 절연 출력에서 공급해야 한다. 단순히 5-V를 하나 더 만든다고 절연이 생기는 것은 아니다.
+- `GND_BUS`는 `GND_CTRL`과 연결하지 않는다. 커넥터 실드·케이블 shield·chassis/PE 연결은 별도 EMC/안전 검토 사항이다.
+- ISO1042의 isolation withstand/working-voltage 수치만으로 보드의 creepage/clearance, pollution degree, overvoltage category, surge, insulation coordination 또는 제품 안전성을 승인할 수 없다.
+- CAN 절연을 선택하지 않는다면 +5V_BUS_ISO는 필요하지 않다.
+
+## 5. 시스템 절연 경계에서 구분해야 할 두 문제
+
+1. **주전력단 ↔ 제어 보드 절연:** 메인 모듈이 절연 보조전원을 제공하는지, 제어 보드가 HV/DC-link에서 직접 에너지를 취하는지의 문제다.
+2. **제어 보드 ↔ 외부 통신 버스 절연:** CAN/외부 케이블을 MCU 제어 도메인에서 갈바닉 절연할지의 문제다.
+
+D 아키텍처의 upstream isolated auxiliary는 1번을 해결할 수 있지만, 그 자체로 2번을 해결하지 않는다. 반대로 ISO1042 + isolated DC/DC는 CAN 버스 경계를 만들 수 있지만, 주전력단과 제어 보드 사이의 전체 시스템 절연 설계를 대신하지 않는다. 두 경계를 하나의 “절연 전원 있음” 문장으로 합치지 않는다.
+
+## 6. 보호·시동·고장 상태 비교 항목
+
+| 항목 | A: 3.3-V 입력 | B: 5-V 입력 | C: DC auxiliary | D: isolated module output | E: offline AC/DC |
+|---|---|---|---|---|---|
+| 입력 보호 | source current limit, reverse/backfeed, transient | 5-V 공차·역류·과도 | 입력 범위 기반 fuse/reverse/surge/EMI | upstream module 보호와 board-side interface 보호의 책임 경계 | mains/DC-link fuse, surge, inrush, discharge 등 별도 안전 설계 |
+| 전력 변환 열 | 최소일 수 있으나 실제 부하/입력 조건 필요 | 5→3.3 변환 방식/부하에 좌우 | 입력 범위와 출력전력에 좌우 | upstream module과 local post-regulator 손실 분담 | 제어 보드 내 전원 변환·절연·필터 열부하 가장 큼 |
+| startup/brownout | 외부 3.3-V source의 ramp/hold-up 의존 | 5-V source와 3.3-V regulator 순서 | 입력 범위/UVLO/hold-up 정의 필요 | module startup/fault/hold-up contract 필요 | offline converter startup, brownout, discharge/fault analysis 필요 |
+| EMI/노이즈 | 외부 source 품질과 board filter | switching regulator coupling/return current | 입력 케이블 및 변환단 EMI | module converter switching/noise 전달 | conducted/radiated EMI와 HV switching coupling 검토 범위 확대 |
+| 절연 | source가 제공하는 수준에 종속 | source가 제공하는 수준에 종속 | source가 제공하는 수준에 종속 | upstream barrier 사양을 시스템 기준으로 검증 | 설계자가 전체 offline barrier를 책임져야 함 |
+| 검증 전제 | source spec + MCU rail validation | 5-V source + converter thermal/sequence | full DC input envelope | module isolation/supply interface contract | 별도 offline power safety/EMC design review |
+
+위 표는 필요한 검토 항목이며, 어떤 옵션의 보호 회로·정격·열 성능이 이미 검증되었다는 뜻이 아니다.
+
+## 7. 현재 단계의 권장 설계 방침
+
+**부품을 고르지 않고 레일 경계만 먼저 고정하는 것이 합리적이다.**
+
+1. `+3V3_MCU`를 필수 제어측 레일로 유지한다. 공급원은 upstream contract가 정해질 때까지 TBD.
+2. `+5V_IF`는 선택된 인터페이스 부품의 실제 VCC 요구가 있을 때만 추가한다.
+3. `+5V_BUS_ISO`는 ISO1042 등 절연 버스 인터페이스가 선택되고 시스템 isolation review가 끝날 때만 별도 절연 도메인으로 추가한다.
+4. `+1V2_CORE`는 내부 VREG 전용으로 유지한다.
+5. `GND_CTRL`, `AGND`, `GND_BUS`, chassis/shield/PE의 결합을 net 이름만으로 결정하지 않는다.
+6. 상위 보조전원 입력은 별도 제품 인터페이스 계약으로 관리하고, 입력 커넥터·보호·레귤레이터·퓨즈·정격을 추정하지 않는다.
+
+이는 **rail partitioning recommendation**이지 A–E 중 상위 전원원을 선택한 결정이 아니다.
+
+## 8. 다음 설계 단계에 필요한 최소 입력 계약
+
+필수 입력:
+- upstream source type: regulated 3.3 V / regulated 5 V / separate DC auxiliary / isolated output from main module / mains or DC-link derived / other;
+- nominal, minimum and maximum voltage;
+- continuous and peak available power/current;
+- isolation relationship to HV DC link, PE/chassis and external connectors;
+- startup ramp, hold-up, brownout and power-off behavior;
+- transient/surge/ripple/EMI envelope and ambient/cooling assumptions.
+
+별도 선택 입력:
+- non-isolated 5-V interface load가 필요한 부품/기능인지;
+- isolated CAN/other isolated bus interface가 실제 요구되는지;
+- isolated bus-side load current/power budget.
+
+위 정보가 없으면 regulator VIN, topology, inductor, fuse, connector, creepage/clearance 또는 thermal margin 계산은 진행하지 않는다.
+
+## 9. 출처 및 관련 설계 문서
+
+- TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §6.12.1.2.4–6.12.1.2.5: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI, *TCAN1044A-Q1 / TCAN1044AV-Q1*, SLLSFJ3D Rev. D: https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf
+- TI, *ISO1042*, SLLSF09F Rev. F: https://www.ti.com/lit/ds/symlink/iso1042.pdf
+- Repository evidence: `AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md`, `AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`, `AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md`, `AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md`.
+- Native design boundary: `hardware/AEL-002_CONTROL_BOARD.kicad_sch`, `hardware/AEL-002_CONTROL_BOARD.kicad_pcb`; exact-head CI artifact [46381290175](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381290175/artifacts/15357994403).
+
+**결론:** +3V3_MCU는 필수, +5V_IF와 +5V_BUS_ISO는 선택적 부하/절연 요구에 따라 추가한다. 실제 upstream source, voltage envelope, power budget, isolation relationship가 정해지지 않아 A–E 중 최종 선택과 전원 회로 부품 선정은 보류한다. **NO STACK / NO POWER.**
