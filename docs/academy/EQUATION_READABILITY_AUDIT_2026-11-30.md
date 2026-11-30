@@ -1,0 +1,48 @@
+# Engineering Academy 00–19 수식 표기 현황 감사
+
+- 감사 시각: 2026-11-30 19:38 KST
+- 대상 브랜치: `agent/ael-002-48v-modular-servo-brief`
+- 대상: `docs/academy/00-*.md`부터 `19-*.md`까지 20개 강의 파일
+- 방법: GitHub에서 각 파일의 전체 UTF-8 본문을 해당 브랜치 ref로 다시 가져온 뒤 LaTeX 명령어/구분자 패턴을 기계적으로 탐색
+- 판정: **전체 LaTeX 가독성 변환 완료 아님.**
+
+## 장별 탐지 결과
+
+아래 "명령어 패턴 수"는 정규식으로 탐지된 LaTeX 명령어 토큰의 개수이며, 수식 개수나 수정 완료율이 아니다. 파일별 수식 의미 검토 및 사람이 읽는 형태로의 변환 완료를 뜻하지 않는다.
+
+| 장 | 파일 | LaTeX 명령어 패턴 수 | 구분자 메모 |
+|---:|---|---:|---|
+| 00 | 00-learning-and-safety.md | 0 | 명령어 패턴 미탐지 |
+| 01 | 01-electricity-and-circuits.md | 19 | \\( \\) 패턴 존재 |
+| 02 | 02-mathematics-and-physics-for-engineers.md | 156 | \\( \\) / \\[ \\] 패턴 존재 |
+| 03 | 03-rc-rl-transient-response.md | 101 | LaTeX 구분자 존재 |
+| 04 | 04-ac-circuits-and-three-phase-power.md | 424 | LaTeX 구분자 존재 |
+| 05 | 05-magnetism-induction-and-motor-fundamentals.md | 216 | LaTeX 구분자 존재 |
+| 06 | 06-motor-electrical-mechanical-and-thermal-models.md | 316 | LaTeX 구분자 존재 |
+| 07 | 07-dc-link-and-three-phase-inverter.md | 263 | LaTeX 구분자 존재 |
+| 08 | 08-clarke-park-pmsm-foc.md | 365 | LaTeX 구분자 존재 |
+| 09 | 09-rotor-position-sensors-and-feedback.md | 288 | LaTeX 구분자 존재 |
+| 10 | 10-mcu-real-time-timing-and-scheduling.md | 313 | LaTeX 구분자 존재 |
+| 11 | 11-embedded-c-architecture-and-robust-firmware.md | 10 | LaTeX 구분자 존재 |
+| 12 | 12-embedded-communications-and-diagnostics.md | 16 | LaTeX 구분자 존재 |
+| 13 | 13-system-integration-and-verification-architecture.md | 35 | LaTeX 구분자 존재 |
+| 14 | 14-power-semiconductors-and-gate-driver-architecture.md | 44 | LaTeX 구분자 존재 |
+| 15 | 15-current-sensing-and-analog-front-end.md | 95 | LaTeX 구분자 존재 |
+| 16 | 16-pmsm-foc-current-loop-design-and-tuning.md | 317 | dollar-sign 수식 구분자 사용 |
+| 17 | 17-servo-speed-position-loops-and-motion-reference.md | 218 | LaTeX 구분자 존재 |
+| 18 | 18-motor-load-parameter-identification-and-commissioning.md | 128 | LaTeX 구분자 존재 |
+| 19 | 19-parameter-store-schema-integrity-and-rollback-verification.md | 0 | 명령어 패턴 미탐지 |
+
+## 요약
+
+- 확인한 강의 파일: **20/20**
+- LaTeX 명령어 패턴이 남아 있는 파일: **18/20**
+- 탐지된 LaTeX 명령어 토큰: **3,324**
+- 장별 수식의 의미·단위·조건을 보존한 변환: **미실시 / 미검증**
+- 따라서 전체 강의 변환 완료율을 산출하거나 완료로 표시하지 않는다.
+
+## 한계와 다음 단계
+
+이 패턴 검사는 잔존 LaTeX를 찾는 1차 정적 감사다. 일반 텍스트 수식, HTML/Markdown 수식, 표 안의 수식, escape 처리 등을 모두 의미적으로 분류하지 않는다. 반대로 00장과 19장에서 명령어 패턴이 0이라는 사실도 수식이 없거나 변환이 완료됐다는 증거가 아니다.
+
+다음 단계는 장별로 수식 목록을 추출하고, 각 수식마다 (1) 일반 텍스트/Unicode 표기, (2) 한국어 읽기, (3) 기호 정의, (4) 단위·적용 조건, (5) 원문과의 의미 동등성 검토를 기록하는 것이다. 한 장씩 수정·검증하고 장별 검사표를 갱신한다. 자동 치환으로 첨자, 벡터, 미분, 적분, 단위 또는 부호를 손상시키지 않는다.
