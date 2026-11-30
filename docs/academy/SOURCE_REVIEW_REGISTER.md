@@ -484,3 +484,17 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - **INA240**, SBOS662C: https://www.ti.com/lit/ds/symlink/ina240.pdf. 2.7–5.5-V supply, −4 to +80-V common-mode, 400-kHz bandwidth, gains 20/50/100/200 and enhanced PWM rejection. Candidate only for shunt topologies within its common-mode range; not a generic high-side amplifier for a high-voltage DC bus.
 
 **Review decision:** all devices remain conditional candidates. No exact orderable package, footprint, connector or component value is selected. Power rails, external signal standards, data rate, sensor range, cable, ambient temperature and isolation requirement remain TBD.
+
+
+## 2026-11-30 — F280039C internal VREG and power-domain interpretation
+
+**Primary source:** TI SPRSP61C Rev. C, §6.12.1.2.4–6.12.1.2.5 and §6.12.1.3.1: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+
+- Internal VREG is supplied from VDDIO and generates the 1.2-V VDD core rail.
+- VREGENZ low enables internal VREG; VREGENZ high disables it for external VDD supply mode.
+- The current PZ schematic connects U1 pin 73 (VREGENZ) to GND, therefore the intended configuration is internal VREG. The +1V2_CORE net is the MCU core rail and its decoupling, not a general-purpose external 1.2-V output.
+- Decoupling remains required on VDD for VREG stability/transients.
+- Current schematic includes +3V3_MCU and +1V2_CORE nets but no implemented 3.3-V regulator/source. External interface 5-V and isolated 5-V rails are also not implemented.
+- External supervisor with internal VREG is not supported per the datasheet note; any reset/supply monitoring strategy must respect the selected internal/external VREG mode.
+
+**Review decision:** do not assume a board power source or use +1V2_CORE to power external circuits. The power source, 5-V rail, isolated supply, AGND/GND tie and sequencing remain TBD.
