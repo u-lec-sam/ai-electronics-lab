@@ -233,7 +233,7 @@ The user has explicitly identified the LS Mecapion iX7 series as the reference p
 - 세부 작성 기준은 [GitHub 문서 가독성 표준](GITHUB_DOCUMENTATION_STANDARD.md)을 따른다. 변경한 파일은 GitHub에서 다시 읽고 검증 수준을 분리해 기록한다.
 
 
-## 2026-12-01 — next active Academy task: Chapter 04
+## 2026-12-01 — Chapter 04 active task (equation conversion complete; final exact-head CI pending)
 
 **Task:** Continue the sequential Engineering Academy readability and technical review with Chapter 04, AC circuits and three-phase power.
 
@@ -250,3 +250,17 @@ The active Academy task remains Chapter 04 AC circuits and three-phase power. Th
 Chapter 04 was fully re-read. Its previous AEL-002 text incorrectly described a first 24–48 VDC prototype as the product baseline. The chapter's AEL-002 section, exercises and answers were corrected to the LS Mecapion iX7 series reference and the separate single-phase 220 VAC / three-phase 380 VAC product requirements. Exact SKU and phase capability remain TBD pending model-specific official manuals. BOOSTXL low-voltage evaluation context is kept separate.
 
 The Chapter 04 source register, review checklist and equation audit were updated. A regression test was added. First run #1109 exposed an assertion wording mismatch (the test expected bold markdown not present in the actual heading); the assertion was corrected in the next commit. Do not claim the corrected test passes until exact-head CI for the corrected SHA completes.
+
+## 2026-12-01 — Chapter 04 conversion closeout and next queue
+
+**Current state:** the full Chapter 04 readability conversion is now implemented and GitHub-re-fetched. All 81 display-math blocks and 107 inline math expressions were converted to plain-text/Unicode. The chapter contains 21 core-equation reading cards with Korean reading, symbols/units, applicability, semantic/dimensional check, learning rationale and AEL-002 application. The examples and answer values were recomputed.
+
+**CI distinction:** Push CI #1112 passed at exact SHA `da01e3f210ae3f42992158c86c93704a2305a433` with 71 tests and KiCad checks. That SHA predates the full Chapter 04 conversion and the four new conversion regression tests. The new tests have been added but must not be marked passed until Push CI for the final current SHA completes. PR-triggered CI remains a separate check; a missing PR run is not success.
+
+**Product-source limitation:** LS Mecapion official product listings and model-specific manual post metadata for iX700M Ver1.4, iX7M Ver1.3 and iX7NH Ver1.7 were found. The manufacturer PDF download endpoint returned an invalid-access error, so model-specific input phase/wiring and exact SKU tables remain unverified and TBD. Do not claim PDF-body review. AEL-002 remains the user's iX7-series product reference with separate single-phase 220 VAC and three-phase 380 VAC input requirements; no single-SKU dual-input assumption. BOOSTXL 24–48 VDC remains separate.
+
+**Immediate active task:** refresh the final branch HEAD, run status, Push/PR workflows and logs; wait for exact-head Push CI on the latest SHA; fix any genuine test failures; re-fetch all modified files and reconcile the dashboard/state/checklist with that exact SHA. Do not advance the active task while this CI/closeout is unresolved.
+
+**Next Academy task after CI closeout:** Chapter 05 — magnetism, induction and motor fundamentals. Re-read the complete chapter, source register, checklist, related AEL-002 motor/encoder docs and adjacent chapters before editing. Apply the same full equation readability and source cross-check standard.
+
+PR #3 stays Open/Draft/Unmerged; no rebase/merge. **NO STACK / NO POWER**.
