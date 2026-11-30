@@ -74,7 +74,7 @@
 
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
-**다음 활성 작업:** 최신 PR #3 HEAD에서 강화된 netlist/PCB mapping validator와 100-pin symbol electrical-type validator의 CI 결과를 확인한다. 통과 후 외부 PWM/ADC/eQEP/MCAN connector contracts를 교차 검토하고, 근거가 확정된 저전압 인터페이스 회로만 추가한다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
+**다음 활성 작업:** AEL-002 외부 PWM/ADC/eQEP/MCAN connector contracts를 TI datasheet 및 선택 후보 부품의 공식 자료와 대조하고, 근거가 확정된 저전압 인터페이스 회로의 블록·보호·전원·절연 경계를 설계한다. 외부 전압·표준·케이블·센서가 정해지지 않은 값은 TBD로 유지하고, 실제 회로 입력을 임의로 가정하지 않는다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
 
 
 ## 2026-11-29 — native KiCad baseline verified
@@ -111,3 +111,24 @@ Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
 ### 2026-11-30 ERC follow-up
 
 The first updated candidate head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b` failed KiCad ERC due to one `lib_symbol_mismatch` warning after the external U1 symbol pin types changed but the schematic's embedded symbol copy remained stale. The embedded copy has now been synchronized, and the validator checks library/embedded/audit pin signatures. Latest candidate head `f09caa9f097b1c55c3893168f6a74850149b039f`; exact-head CI is pending. Do not report completion until Push/PR CI and ERC/DRC evidence are inspected.
+
+
+## 2026-11-30 — next engineering task after native CAD verification
+
+### AEL-002: review and design external low-voltage connector interfaces
+
+**Scope:**
+- Review the current PWM/gate-driver, trip/fault, ADC/sensing, encoder/eQEP, MCAN/CAN-FD and debug contracts.
+- Check the F280039C electrical limits, mux assignments, analog input requirements, GPIO drive/thresholds, and applicable errata against official TI sources.
+- Define candidate interface blocks (driver/buffer, fault receiver, analog protection/filter, differential encoder receiver, CAN transceiver, isolation and connector protection) only where source-backed requirements support them.
+- Keep external equipment voltage, encoder standard, sensor ranges, cable length, isolation working voltage, connector family and termination values as TBD until the user/product requirement or selected part datasheet supports a value.
+- Update schematic only for circuits whose electrical contract is sufficiently defined; otherwise record the missing requirement and design alternatives.
+
+**Acceptance criteria:**
+- Every interface signal has MCU pin/mux, direction, electrical domain, absolute/operating range, source/sink/current or analog range, frequency/bandwidth, protection and fail-safe requirements documented where known.
+- Each proposed external IC has an exact part number and official datasheet/errata review before placement.
+- No 5-V tolerance, encoder standard, isolation rating, CAN data rate, connector pinout or cable assumptions are invented.
+- Open questions and decisions are explicit; no copper until stack-up, return path and AGND/GND strategy are approved.
+- CI, ERC/DRC and GitHub persistence closeout are inspected on the exact candidate HEAD.
+
+**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL, or hardware tests.
