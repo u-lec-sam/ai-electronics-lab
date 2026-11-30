@@ -74,7 +74,7 @@
 
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
-**다음 활성 작업:** AEL-002의 +3V3_MCU, 후보 5V_IF, 선택적 isolated 5V rail에 대해 전원 입력 옵션·regulator topology·sequencing·fault state를 비교한다. 외부 auxiliary supply가 정해지지 않았으므로 24V/48V/AC-DC 입력을 확정하지 말고, 조건별 topology와 missing requirements를 기록한다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
+**다음 활성 작업:** AEL-002 제어보드의 upstream auxiliary power contract를 정리한다. 24V/48V DC auxiliary, externally regulated 5V/3.3V, 별도 isolated auxiliary, mains-derived isolated supply의 조건별 장단점·절연·보호·열·sequencing을 비교하고, 입력 레일이 확정되지 않은 상태에서는 regulator/부품을 선택하지 않는다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
 
 
 ## 2026-11-29 — native KiCad baseline verified
@@ -168,3 +168,14 @@ Develop source-backed options for the low-voltage control-board power tree:
 - sequencing, reset release, back-power prevention and safe PWM default state.
 
 Do not assume the system provides 24 V, 48 V, or an auxiliary AC/DC rail. Compare possible source architectures and mark dependencies. Do not choose a regulator, input range, isolation working voltage or connector until the upstream power contract is known.
+
+
+## 2026-11-30 — next task: upstream auxiliary power contract
+
+Compare possible upstream sources for the control board without assuming one exists:
+- externally regulated 3.3 V / 5 V;
+- separate 24-V or 48-V DC auxiliary source;
+- isolated auxiliary supply from the main power-conversion assembly;
+- mains-derived isolated AC/DC supply (conceptual only; no offline power-stage design or safety claim).
+
+For each option, record the required input range, isolation boundary, available power/current, startup/brownout behavior, surge/EMI environment, thermal and service implications. Do not select a regulator, fuse, connector, or isolation component until the actual upstream source contract is known. Ask the user only if this unresolved product-level source decision is the sole blocker to further safe work.
