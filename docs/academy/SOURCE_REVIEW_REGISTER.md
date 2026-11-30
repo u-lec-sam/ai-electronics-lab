@@ -471,3 +471,16 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - These are MCU-side boundaries only. External gate-driver, encoder, sensor, fault, CAN bus, cable, isolation and connector specifications remain TBD pending selected equipment/parts.
 
 **Review decision:** use these limits to constrain candidate interface blocks, but do not select component values or claim compatibility without the external source/sink and fault requirements.
+
+
+## 2026-11-30 — AEL-002 external interface IC candidates
+
+**Official TI sources reviewed:**
+
+- **TCAN1044A-Q1 / TCAN1044AV-Q1**, SLLSFJ3D Rev. D: https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf. Table 4-1 and Table 5-1 distinguish pin 5: the plain A variant has NC, while AV has VIO. VIO range is 1.7–5.5 V; VCC is 4.5–5.5 V; CAN-FD 2/5 Mbps optimized, up to 8 Mbps in simpler networks; ±58-V bus fault and ±12-V receiver common-mode. The VIO pin is logic-level translation, not isolation.
+- **ISO1042**, SLLSF09F Rev. F: https://www.ti.com/lit/ds/symlink/iso1042.pdf. CAN-FD up to 5 Mbps, VCC1 1.71–5.5 V, VCC2 4.5–5.5 V, ±70-V bus fault, ±30-V common-mode, 5000-VRMS withstand and 1060-VRMS working-voltage rating; isolated bus-side supply required. System isolation suitability cannot be inferred from withstand rating alone.
+- **AM26LV32E**, SLLS849E Rev. E: https://www.ti.com/lit/ds/symlink/am26lv32e.pdf. Four TIA/EIA-422-B / V.11 differential receivers, 3.3-V supply, up to 32 MHz, ±7-V common-mode, ±200-mV sensitivity, open-circuit fail-safe, 3-state outputs and Ioff. It is not isolated; device temperature range and cable/ESD requirements need comparison with the product.
+- **SN74LVC244A**, SCAS414AG: https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf. Eight-channel 3-state buffer, 1.65–3.6-V supply, inputs to 5.5 V, maximum propagation delay 5.9 ns at 3.3 V. It is not a gate driver, isolator or safety interlock.
+- **INA240**, SBOS662C: https://www.ti.com/lit/ds/symlink/ina240.pdf. 2.7–5.5-V supply, −4 to +80-V common-mode, 400-kHz bandwidth, gains 20/50/100/200 and enhanced PWM rejection. Candidate only for shunt topologies within its common-mode range; not a generic high-side amplifier for a high-voltage DC bus.
+
+**Review decision:** all devices remain conditional candidates. No exact orderable package, footprint, connector or component value is selected. Power rails, external signal standards, data rate, sensor range, cable, ambient temperature and isolation requirement remain TBD.
