@@ -1,0 +1,14 @@
+# Experiment 0005 — AEL-002 MCU-side connector boundary review
+
+- Date: 2026-11-30
+- Baseline branch: `agent/ael-002-48v-modular-servo-brief`
+- Baseline KiCad validation: PR #3 code-bearing head `def82a0728414e29e9adb8adc6bd59ea92221eb8`, Push CI success, ERC 0/0, DRC 0 geometric violations / 37 unrouted pads / 0 footprint errors.
+- Problem: external PWM, fault, ADC, encoder, MCAN and debug contracts are intentionally TBD. A safe circuit architecture still needs explicit MCU-side boundaries to avoid assuming 5-V tolerance, encoder standard, sensor range or gate-driver compatibility.
+- Source: TI SPRSP61C Rev. C §6.4, §6.6, §6.13.3.2.3, Tables 6-13/6-14, official PDF https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf.
+- Verified constraints: digital VIH min 2.0 V / VIL max 0.8 V; output-level conditions at −4 mA source / 4 mA sink; rail-relative digital and analog input bounds; ADC input model with reference-mode-dependent switch resistance and sample capacitance; channel-dependent analog pin capacitance; ADC overvoltage above VDDA+0.3 V can disturb shared CMPSS mux paths.
+- Changes: extended `F280039C_CONNECTOR_CONTRACTS.md` with MCU-side boundaries and candidate block implications; added source review entry; updated project memory.
+- Hypothesis: separating known MCU-side limits from unknown external-side requirements prevents unsafe direct-connect assumptions and allows useful circuit architecture work without inventing values.
+- Acceptance: every interface separates MCU constraints from external source/sink requirements; no external standard, voltage, isolation, connector or termination is assumed; official source references are recorded.
+- Validation: source cross-check completed. GitHub CI for latest documentation-only branch head must still be checked; no electrical sign-off or hardware test is claimed.
+- Next: create block-level interface architecture options and a requirement-gap table for PWM/fault, ADC sensing, encoder and CAN-FD; keep component selection gated on external requirements.
+- Safety: NO STACK / NO POWER.
