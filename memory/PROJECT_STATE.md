@@ -846,3 +846,14 @@ This entry supersedes earlier statements in this file that the native schematic 
 - Corrected the embedded U1 symbol block in `AEL-002_CONTROL_BOARD.kicad_sch` from the updated external library and extended `validate_ael002_symbol_pin_types.py` to compare the embedded schematic symbol pin map against the library and the 100-row audit CSV.
 - Latest candidate head after the fix: `f09caa9f097b1c55c3893168f6a74850149b039f`. Push CI was pending at the time of this entry; exact-head ERC result not yet known.
 - Recovery: inspect exact-head Push/PR CI and ERC report; if any warning remains, fix source consistency rather than suppressing the warning.
+
+
+## 2026-11-30 — exact-head AEL-002 KiCad validation completed
+
+- Latest PR #3 candidate HEAD: `def82a0728414e29e9adb8adc6bd59ea92221eb8`.
+- Push CI run [46379606437](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46379606437): **success** on the exact HEAD. Scaffold and KiCad jobs passed, including the 100-pin symbol validator, netlist export, ERC and DRC.
+- Exact-head artifact [15357942377](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46379606437/artifacts/15357942377): XML netlist; ERC 0 errors / 0 warnings; DRC 0 geometric violations, 37 unconnected pads, 0 footprint errors.
+- Netlist contains 43 connected pin-to-net assignments across 13 components. Strengthened validator rejects unexpected connected pins and unexpected component refs; PCB validator rejects unexpected pad nets and unexpected footprint refs. Scaffold CI confirms symbol library, embedded schematic symbol and 100-row audit CSV pin signatures match.
+- PR-triggered CI for this exact SHA was not observed; combined status API returned no status contexts. Do not claim PR CI passed. Push CI exact-head evidence is verified.
+- PR #3 remains Open/Draft/Unmerged. The native PCB remains placement-only, no copper or zones. NO STACK / NO POWER.
+- Next active engineering task: review external PWM/ADC/eQEP/MCAN connector contracts and produce source-backed low-voltage interface circuit architecture without inventing external signal standards or values.
