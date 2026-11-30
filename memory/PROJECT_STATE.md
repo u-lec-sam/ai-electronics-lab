@@ -1076,3 +1076,16 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR #3 remains Open / Draft / Unmerged. PR #4 remains Open / Draft / Unmerged. No merge/rebase.
 - Chapter 04 full equation conversion and first-pass source/numerical review is complete. Exact iX7 model/SKU input phase, wiring and rating remain TBD because official manual PDF body downloads were blocked. The next Academy task is Chapter 05 after this closeout.
 - NO STACK / NO POWER. CI/CAD checks do not validate physical hardware or authorize assembly, power application, motor drive or HIL.
+
+
+## 2026-12-01 — Chapter 05 자기장·전자기 유도·모터 기초 기록
+
+- Baseline active branch HEAD: `dfee578b567b6a8a9917d8e3fc48ebcfd58005a1`; baseline Push CI #1136 / run `46532347196` success. Scaffold 75 tests; KiCad 43 schematic pin-to-net assignments across 13 components and 43/43 PCB pad-net matches; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 expected unconnected pads, 0 footprint errors. This CI predates Chapter 05 changes.
+- Re-read Chapter 05 (734 lines), adjacent Chapter 06, AEL-002 system/BOOSTXL documentation, source register, lesson checklist, language policy/audit and dashboard.
+- Corrected the stale product boundary: AEL-002 is based on the LS Mecapion iX7 series reference, with separate single-phase 220 VAC and three-phase 380 VAC product input variants. Do not assume one SKU supports both. BOOSTXL-3PHGANINV 24–48 VDC is a separate low-voltage FOC/sensing/PWM evaluation path, not product AC input or AC front-end validation.
+- Converted 47 display-math blocks and 38 inline math expressions to plain-text/Unicode. Added 20 core-equation reading cards with Korean reading, symbols/units, conditions, semantic/dimensional checks, learning rationale and AEL-002 application.
+- Distinguished magnetic Lorentz force q(v×B) from total Lorentz force q(E+v×B); scoped the H integral Ampère equation to magnetostatic/quasi-static conditions; distinguished CODATA 2022 μ₀ from 4π×10^(-7) H/m approximation; cross-checked PMSM torque formula with imperix TN111 under amplitude-invariant, phase-peak d/q convention.
+- Source register/checklist updated; four Chapter 05 regression tests added. Language audit keeps Chapter 05 partial for remaining table/terminology localization and independent review.
+- Exact AEL-002 motor SKU and datasheet-defined Ke/Kt/Ld/Lq/current/torque/speed/encoder/thermal values remain TBD. iX7 model-specific manual PDF body is not yet available for page/table review. No independent expert sign-off or physical validation is claimed.
+- NO STACK / NO POWER. No local-device access, physical assembly, energization, motor drive or HIL.
+- Changed-head Push CI and PR-triggered CI remain to be verified after commit. Next Academy task: Chapter 06 — motor electrical, mechanical and thermal models.

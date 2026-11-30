@@ -11,6 +11,7 @@ CHAPTER_01 = ROOT / "docs/academy/01-electricity-and-circuits.md"
 CHAPTER_02 = ROOT / "docs/academy/02-mathematics-and-physics-for-engineers.md"
 CHAPTER_03 = ROOT / "docs/academy/03-rc-rl-transient-response.md"
 CHAPTER_04 = ROOT / "docs/academy/04-ac-circuits-and-three-phase-power.md"
+CHAPTER_05 = ROOT / "docs/academy/05-magnetism-induction-and-motor-fundamentals.md"
 
 
 class TestAcademyEquationReadability(unittest.TestCase):
@@ -137,3 +138,34 @@ class TestAcademyEquationReadability(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_chapter_05_has_no_latex_and_all_display_equations_are_readable(self):
+        text = CHAPTER_05.read_text(encoding="utf-8")
+        self.assertNotIn(chr(92), text)
+        self.assertEqual(text.count("**식:**"), 47)
+        self.assertIn("Φ = B × A × cos θ", text)
+        self.assertIn("T_e = (3/2) × p", text)
+
+    def test_chapter_05_core_equation_cards_are_complete(self):
+        text = CHAPTER_05.read_text(encoding="utf-8")
+        guide = text.split("## 17. 핵심 수식 읽기", 1)[1].split("## 완료 기준", 1)[0]
+        self.assertEqual(sum(guide.count(f"**{number}.") for number in range(1, 21)), 20)
+        for label in ("- 읽기:", "- 기호·단위:", "- 조건·검산:", "- 왜 중요한가 / AEL-002:"):
+            self.assertEqual(guide.count(label), 20, label)
+
+    def test_chapter_05_preserves_ix7_product_and_boostxl_boundary(self):
+        text = CHAPTER_05.read_text(encoding="utf-8")
+        for token in ("LS메카피온 iX7 series", "단상 220 VAC", "삼상 380 VAC",
+                      "BOOSTXL-3PHGANINV", "별도 저전압 평가 경로", "단일 SKU"):
+            self.assertIn(token, text)
+        self.assertNotIn("첫 AEL-002 프로토타입은 외부 **24~48 VDC**", text)
+        self.assertNotIn("산업용 200/400 VAC 삼상 입력은 첫 시제품의 범위가 아니다", text)
+
+    def test_chapter_05_separates_magnetic_lorentz_force_and_codata_mu0(self):
+        text = CHAPTER_05.read_text(encoding="utf-8")
+        self.assertIn("전체 로렌츠 힘", text)
+        self.assertIn("F = q(E + v × B)", text)
+        self.assertIn("1.256 637 061 27", text)
+        self.assertIn("4π × 10^(-7)", text)
+        self.assertIn("정자기 또는 변위전류가 무시 가능한 준정적 조건", text)

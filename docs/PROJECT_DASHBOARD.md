@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이 대시보드 갱신 직전 활성 HEAD | `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2` |
+| 이 대시보드 갱신 직전 활성 HEAD | `dfee578b567b6a8a9917d8e3fc48ebcfd58005a1` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -50,7 +50,7 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 
 ## 3. Engineering Academy 진행 현황
 
-<badge color="success">4 / 20장 수식 가독성 변환 및 1차 검토 완료</badge>
+<badge color="success">5 / 20장 수식 가독성 변환 및 1차 검토 완료</badge>
 
 | 장 | 상태 | 확인된 범위 |
 |---:|---|---|
@@ -96,11 +96,11 @@ LS메카피온 공식 드라이브 목록은 iX700M AC 380–480 V, iX7M AC 200�
 
 ## 5. 다음 실행 순서
 
-1. 대시보드 업데이트로 생성된 최신 HEAD와 exact-head Push CI를 확인한다. 신규 Chapter 04 회귀 테스트 4개가 실제 실행·통과하는지 로그를 확인한다.
+1. Chapter 05 변경 커밋의 exact-head Push CI를 확인하고, 신규 4개 회귀 테스트가 실제 실행·통과하는지 로그를 확인한다.
 2. PR 이벤트 CI는 별도로 조회하고, 없으면 미확인으로 보고한다.
 3. 실패가 있으면 로그로 원인을 분리해 수정하고 새 SHA CI를 재확인한다.
-4. CI closeout 후 다음 Academy 작업은 **Chapter 05 — 자성, 전자기 유도, 모터 기초**다.
-5. iX7 모델별 PDF 원문 접근이 가능해지면 입력 상수·결선·정격을 페이지/표 단위로 확인한다. 접근 불가면 미검증/TBD로 유지한다.
+4. Chapter 05 closeout 후 다음 Academy 작업은 **Chapter 06 — 모터 전기·기계·열 모델**이다.
+5. AEL-002 정확한 모터 SKU가 선정되면 Ke/Kt, Ld/Lq, 전류·토크·속도, 엔코더와 열 조건을 공식 데이터시트 표/페이지 단위로 검토한다. 모터 선정 전까지 TBD로 유지한다.
 
 ## 6. 모바일에서 직접 확인하기
 
@@ -123,3 +123,15 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 ---
 
 **최종 상태 보고 원칙:** GitHub에 기록한 사실, GitHub에서 다시 읽어 확인한 사실, 자동 테스트 통과, KiCad 파일 검사, 실제 하드웨어 검증은 서로 다른 수준이다. 확인된 수준만 완료로 보고한다. GitHub 조회 지연/실패는 즉시 알리고, 빈 CI 응답을 성공으로 해석하지 않는다.
+
+
+## 8. Chapter 05 closeout — 2026-12-01
+
+- 표시 수식 47개와 인라인 수식 38개를 일반 텍스트/Unicode로 변환하고, 20개 핵심 수식 카드에 읽기·기호/단위·조건·검산·학습 이유·AEL-002 적용을 기록했다.
+- 물리 교정: 자기력 성분 F=q(v×B)와 전체 로렌츠 힘 F=q(E+v×B)를 구분했다. 앙페르 적분식의 정자기/준정적 조건을 명시했다. μ₀ CODATA 2022 권고값과 4π×10^(-7) 근사값을 구분했다.
+- 제품 경계: LS메카피온 iX7 series 참조, 단상 220 VAC 및 삼상 380 VAC 별도 입력 변형, 한 SKU 양쪽 지원 미가정, BOOSTXL 24~48 VDC 별도 저전압 평가 경로.
+- 출처 대조: OpenStax University Physics Vol. 2 §§11.4, 11.5, 12.5–12.7, 13.1–13.3, 13.6; NIST/CODATA 2022; imperix TN111; TI C2000Ware MotorControl SDK.
+- 정확한 모터 SKU 데이터시트는 미확보/미선정. 전류·토크·속도·Ke/Kt·Ld/Lq·열 조건은 TBD. 외부 전문가 승인·물리 시험 없음.
+- Baseline HEAD: `dfee578b567b6a8a9917d8e3fc48ebcfd58005a1`. Push CI #1136 / run `46532347196`: success, 75 tests, KiCad 43/43, ERC 0/0, DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. This predates Chapter 05 changes.
+- Changed-head Push CI and PR-triggered CI remain to be verified after commit. PR-triggered CI is not inferred from Push CI.
+- Next task: Chapter 06 — motor electrical, mechanical and thermal models. **NO STACK / NO POWER**.

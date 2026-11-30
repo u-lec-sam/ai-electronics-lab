@@ -271,3 +271,14 @@ PR #3 stays Open/Draft/Unmerged; no rebase/merge. **NO STACK / NO POWER**.
 Push CI #1129 completed successfully on exact branch HEAD `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`: 75 tests passed, all Chapter 04 checks passed, and KiCad netlist/ERC/DRC jobs passed. Artifact ID `15432032747`. PR-triggered CI was not observed. The dashboard, checklist, audit and project state have been reconciled with this evidence.
 
 **Next active task:** Chapter 05 — magnetism, electromagnetic induction and motor fundamentals. Keep the LS Mecapion iX7 series product reference and separate single-phase 220 VAC / three-phase 380 VAC requirements. Continue NO STACK / NO POWER. Do not claim model-specific iX7 manual review until the PDF body is accessible.
+
+
+## 2026-12-01 — Chapter 05 closeout and next task
+
+Chapter 05 was reviewed against OpenStax University Physics Vol. 2 §§11.4, 11.5, 12.5–12.7 and 13.1–13.3/13.6, NIST CODATA 2022, imperix TN111 and TI C2000Ware MotorControl SDK documentation. The chapter now uses readable plain-text/Unicode equations (47 display blocks and 38 inline expressions converted) and 20 complete core-equation reading cards.
+
+AEL-002 product correction: the reference product is LS Mecapion iX7 series; product input requirements are separate single-phase 220 VAC and three-phase 380 VAC variants. Do not assume a single SKU supports both. BOOSTXL-3PHGANINV 24–48 VDC remains a separate low-voltage evaluation path, not the product input. Exact iX7 SKU input wiring and motor parameters remain TBD until official model-specific source material is available.
+
+The full Lorentz-force expression and magnetic-force component are distinguished; Ampère's integral form is scoped to magnetostatic/quasi-static conditions; μ₀ CODATA 2022 and the conventional engineering approximation are distinguished. No physical testing was performed. **NO STACK / NO POWER**.
+
+The next active Academy task is **Chapter 06 — Motor Electrical, Mechanical and Thermal Models**. Read the full Chapter 06 source, Chapters 04–05, source register, checklist, AEL-002 motor/system documents, motor/encoder evidence and current exact-head CI before editing.

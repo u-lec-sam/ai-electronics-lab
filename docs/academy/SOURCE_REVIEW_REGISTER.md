@@ -599,3 +599,28 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - KiCad: 43/43 schematic pin-to-net assignments matched PCB pad nets across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations / 37 unconnected pads expected at placement-only NO STACK / NO POWER checkpoint / 0 footprint errors. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46532072433/artifacts/15432032747.
 - No PR-triggered CI was observed for the exact SHA. Push CI is confirmed; PR CI is not.
 - This is automated documentation/code/CAD validation, not external expert sign-off or hardware validation.
+
+
+## 2026-12-01 — Engineering Academy Chapter 05 자기장·전자기 유도·모터 기초 교차 검토
+
+### 물리 법칙과 자기회로
+- OpenStax, *University Physics Volume 2*, §11.4 “Magnetic Force on a Current-Carrying Conductor”: https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor — 도체 힘의 벡터 방향과 크기 관계.
+- OpenStax, §11.5 “Force and Torque on a Current Loop”: https://openstax.org/books/university-physics-volume-2/pages/11-5-force-and-torque-on-a-current-loop — 자기 쌍극자 모멘트와 코일 토크.
+- OpenStax, §12.5 “Ampère’s Law”: https://openstax.org/books/university-physics-volume-2/pages/12-5-amperes-law — 정자기/준정적 앙페르 적분과 긴 직선 도선.
+- OpenStax, §12.6 “Solenoids and Toroids”: https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids — 긴 솔레노이드 중앙부의 균일장 근사.
+- OpenStax, §12.7 “Magnetism in Matter”: https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter — 자성체, 자구, 포화 및 히스테리시스.
+- OpenStax, §§13.1–13.3 “Faraday’s Law”, “Lenz’s Law”, “Motional Emf”: https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law ; https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law ; https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf — 자속쇄교수, 유도 방향, 운동 기전력 및 에너지 보존.
+- OpenStax, §13.6 “Electric Generators and Back Emf”: https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf — 역기전력과 발전 동작.
+
+### 물리 상수 및 PMSM 토크
+- NIST/CODATA 2022, *Recommended values of the fundamental physical constants*: https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf — μ₀ = 1.256 637 061 27(20) × 10^(-6) N/A², 상대 표준 불확도 1.6 × 10^(-10). 4π × 10^(-7) N/A²는 매우 가까운 공학 근사이며 SI 정의상 정확한 값으로 취급하지 않는다.
+- imperix, TN111, *Field oriented control (FOC) of permanent magnet synchronous machine (PMSM)*: https://imperix.com/doc/implementation/field-oriented-control-of-pmsm — ψ_d = L_d i_d + ψ_PM, ψ_q = L_q i_q 및 T_em = (3/2)p(ψ_d i_q − ψ_q i_d)를 대조했다. 이를 전개하면 Chapter 05의 T_e = (3/2)p[λ_m i_q + (L_d−L_q)i_d i_q]와 일치한다. 전류·변환 정규화와 d/q 부호 관례를 일치시켜야 한다.
+- TI, *C2000Ware MotorControl SDK*, version 6.00.00.00, release 2026-03-31: https://www.ti.com/tool/C2000WARE-MOTORCONTROL-SDK — C2000 모터 제어 도구 문서의 범위를 확인했다. 이 제품 페이지는 F280039C의 SDK 6.00 Universal Motor Control SysConfig Lab 지원을 증명하지 않으며 AEL-002 하드웨어 동작 근거가 아니다.
+
+### AEL-002 제품 경계 및 검토 한계
+- 제품 참조는 LS메카피온 iX7 series이며 단상 220 VAC와 삼상 380 VAC는 별도 입력 변형으로 추적한다. 한 SKU가 양쪽을 모두 지원한다고 가정하지 않는다.
+- BOOSTXL-3PHGANINV 24~48 VDC는 별도 저전압 FOC·센싱·PWM 평가 경로이며 제품 AC 입력 정격이나 고전압 전력단 검증이 아니다.
+- 모터 모델·극쌍수·상 저항·Ld/Lq·Ke/Kt·엔코더·부하·냉각·정격은 근거 확보 전까지 TBD다.
+- 47개 표시 수식과 38개 인라인 수식을 변환하고, 20개 핵심 수식 카드에 읽기·기호/단위·조건·검산·학습 이유·AEL-002 적용을 기록했다.
+- 자기력 성분 F=q(v×B)와 전체 로렌츠 힘 F=q(E+v×B)를 구분하고, 앙페르 적분식은 정자기/준정적 조건으로 한정했다. μ₀ CODATA 2022 권고값과 4π×10^(-7) 근사를 분리했다.
+- 독립 전문가 승인, 모터 SKU 확인, 시뮬레이션·물리 측정·하드웨어 검증은 수행하지 않았다. **NO STACK / NO POWER**.

@@ -134,3 +134,14 @@
 - Scaffold: 75 tests, OK. Chapter 04 tests all passed: no LaTeX/81 equation labels, 21 complete equation cards, iX7 manual uncertainty/safety, three-phase numeric recomputation, and iX7 input-boundary regression.
 - KiCad: 43 pin-to-net assignments across 13 components; 43/43 matched PCB pad nets across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations / 37 expected unconnected pads / 0 footprint errors. No copper routing. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46532072433/artifacts/15432032747.
 - PR-triggered CI for this SHA was not observed. Push CI success is confirmed; PR CI is not claimed.
+
+
+## Chapter 05 — 자기장·전자기 유도·모터 기초 1차 변환 기록 (2026-12-01)
+
+- 원문 05장에서 표시 수식 47개와 인라인 수식 38개를 목록화해 본문·계산 예제·연습문제·정답·완료 기준까지 일반 텍스트/Unicode로 변환했다.
+- 변환 후 회귀 검사 기준은 LaTeX 잔존 0개, 표시 수식 라벨 47개, 핵심 수식 카드 20개다.
+- 핵심군: 자속·투자율·자기저항, 앙페르·솔레노이드, 패러데이·렌츠·자속쇄교, 로렌츠 힘·운동 기전력, 도체 힘·코일 토크, 역기전력·에너지 변환, 전기각·극쌍수·슬립, 회전 자계, PMSM d/q 토크.
+- 전체 로렌츠 힘과 자기력 성분, 앙페르 법칙의 정자기/준정적 범위, μ₀ CODATA 2022 권고값과 공학 근사값을 분리했다.
+- AEL-002를 iX7 series 참조, 단상 220 VAC / 삼상 380 VAC 별도 입력 변형, 단일 SKU 양쪽 지원 미가정, BOOSTXL 24~48 VDC 별도 평가 경로로 바로잡았다.
+- OpenStax §§11.4, 11.5, 12.5–12.7, 13.1–13.3, 13.6; NIST/CODATA 2022; imperix TN111; TI MotorControl SDK와 교차 대조했다.
+- 정확한 모터 SKU 데이터시트, 독립 리뷰, 시뮬레이션·물리 검증은 미완료/TBD. **NO STACK / NO POWER**.
