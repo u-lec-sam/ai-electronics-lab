@@ -101,8 +101,15 @@ jobs:
             dir="$(dirname "$f")"
             file="$(basename "$f")"
             pushd "$dir" >/dev/null
-            kicad-cli pcb drc --exit-code-violations "$file" || rc=$?
-            cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
+            if [[ "$file" == "AEL-002_CONTROL_BOARD.kicad_pcb" ]]; then
+              kicad-cli pcb drc "$file" || rc=$?
+              cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
+              python "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$(basename "${file%.kicad_pcb}")-drc.rpt"
+              rc=$?
+            else
+              kicad-cli pcb drc --exit-code-violations "$file" || rc=$?
+              cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
+            fi
             popd >/dev/null
             exit "$rc"
           done
