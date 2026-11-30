@@ -1,9 +1,9 @@
 # Current Project State
 
-**Snapshot date:** 2026-11-29 (product-design transition; verified against PR #3 candidate branch)  
+**Snapshot date:** 2026-12-01 (refreshed against GitHub; Chapter 04 full equation conversion recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest fully validated content SHA before AC-input requirement correction:** `acf50663f2723f4ac73d36602592292d3264937f` (Push CI #730 / PR CI #731 success)  
+**Last exact-head CI verified SHA:** `da01e3f210ae3f42992158c86c93704a2305a433` (Push CI #1112 success; later Chapter 04 equation conversion commits require their own exact-head CI)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1024,3 +1024,42 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Added regression test for the iX7/220-VAC/380-VAC product boundary. Exact-head CI #1109 failed because the assertion expected a bold-markup phrase that the actual chapter did not use; corrected the assertion in commit 2ae79d7ff4fd51a31c030734000d66d26b789752. CI #1110 for that exact SHA is running; outcome must be verified before marking this correction validated.
 - Chapter 04 is not counted as equation-readability converted. Its LaTeX equations, Korean verbal readings, symbol/unit annotations, assumptions, semantic checks, learning rationales and AEL-002 applications still require systematic conversion.
 - Safety remains NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware validation was performed.
+
+## 2026-12-01 — Exact-head CI #1112 and Chapter 04 full equation conversion
+
+### Repository/PR baseline rechecked
+- Default branch: `main`, HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Working branch: `agent/ael-002-48v-modular-servo-brief`.
+- PR #3 and PR #4 remain Open / Draft / Unmerged. PR #3 must not be merged or rebased without explicit user approval.
+- At baseline before the Chapter 04 equation-conversion changes, working branch SHA was `da01e3f210ae3f42992158c86c93704a2305a433`, 666 commits ahead / 2 behind main, merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`.
+
+### Run #1112 — exact SHA verified
+- Push CI run #1112, ID `46516871713`, exact SHA `da01e3f210ae3f42992158c86c93704a2305a433`, completed success; both `scaffold` and `kicad` jobs succeeded.
+- Scaffold: 71 unittest tests, OK; the iX7 product-boundary regression test passed.
+- KiCad: 43 pin-to-net assignments verified across 13 components; all 43 exported schematic assignments matched native PCB pad nets across 13 footprints; no copper routing.
+- ERC: 0 errors / 0 warnings.
+- DRC: 0 geometry violations, 37 unconnected pads expected at the NO STACK / NO POWER placement checkpoint, 0 footprint errors.
+- Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46516871713/artifacts/15424233443
+- No separate PR-triggered workflow run was returned for this SHA. Push CI success is not represented as PR CI success.
+- Run #1109 failed because the new assertion expected the literal Markdown string `LS메카피온 **iX7 series**`, while the chapter correctly contained `LS메카피온 iX7 series`. The test was corrected to match the actual text; the corrected iX7 boundary test passed in #1112.
+
+### Chapter 04 full equation conversion — recorded work
+- File: `docs/academy/04-ac-circuits-and-three-phase-power.md`.
+- Converted all 81 display-math blocks and 107 inline math expressions to readable plain-text/Unicode notation, including examples, practical exercises, exercises, answer keys and completion criteria.
+- GitHub re-fetch after conversion confirmed 0 backslashes/LaTeX markers and 81 readable display-equation labels.
+- Added 21 core-equation reading cards, each containing Korean verbal reading, symbol/unit definitions, applicability assumptions, semantic/dimensional check, why it matters, and AEL-002 application.
+- Covered sinusoidal waveforms, period/frequency/angular frequency/phase, balanced three-phase 120° waveforms, RMS and rectified average, phasors/complex impedance, R/L/C, series RLC/resonance, Y/Δ vector relations, P/Q/S, balanced three-phase power, harmonics/THD/DPF/true PF.
+- Recomputed worked examples and answer values. Balanced three-phase 208-V/10-A/PF 0.8 example now reports S≈3.603 kVA, P≈2.882 kW, Q≈2.162 kvar.
+- Added 4 Chapter 04 regression tests: no LaTeX and 81 readable equations; 21 complete equation cards; iX7 manual-access uncertainty and safety boundaries; independent three-phase arithmetic.
+- **These 4 newly added conversion tests have not yet run on an exact-head CI for the converted chapter SHA.** Do not mark them passed until the final current branch SHA Push CI completes.
+
+### Source review and product uncertainty
+- Cross-checked OpenStax University Physics Vol. 2 §§15.2–15.4 and DOE-HDBK-1011/3-92 ES-09 pp.17–20 and 23–26.
+- LS Mecapion official product table lists iX700M AC 380–480 V, iX7M AC 200–240 V, iX7NH AC 100–120 / 200–240 V.
+- Official manual posts were located: iX700M DRIVE 400[V] Ver1.4 (post 12652), iX7M DRIVE Ver1.3 (post 12633), iX7NH DRIVE 200[V] Ver1.7 (post 12433). The manufacturer attachment download endpoint returned “잘못된 접근” during this review, so PDF body content was not inspected. Exact model/SKU input phase, terminal wiring, frequency, ratings, control supply and DC-link/regen details remain TBD.
+- AEL-002 remains LS Mecapion iX7 series referenced. User-required single-phase 220 VAC and three-phase 380 VAC input variants remain separate requirements. Never assume one SKU supports both. BOOSTXL 24–48 VDC remains a separate evaluation platform, not the product AC input.
+
+### Safety and validation limits
+- **NO STACK / NO POWER**. No physical assembly, energization, motor drive, HIL or hardware testing.
+- CI/KiCad results are software-file checks, not physical validation, production readiness or safety certification.
+- The exact-head CI result #1112 predates the Chapter 04 equation-conversion changes. A new CI run for the final current SHA is required.
