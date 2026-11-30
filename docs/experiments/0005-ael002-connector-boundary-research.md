@@ -21,3 +21,10 @@
 - Added a requirement-gap table covering external voltage, output stage, bandwidth/rate, cable/connector, isolation and fault/transient behavior.
 - No external part numbers or component values were selected because the external signal standards and equipment requirements remain unknown.
 - Next: research source-backed interface IC candidates and compare their supply/logic ranges, data rates, protection and isolation options without selecting a final part until the external contract is defined.
+
+
+## Follow-up — interface IC shortlist and power domains
+
+- Added `design/AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md` with conditional source-backed candidates for non-isolated/isolated CAN-FD, differential encoder reception, local PWM logic buffering and shunt current sensing. No final part is selected.
+- Added `design/AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`. TI SPRSP61C confirms VREGENZ low enables internal VREG from VDDIO to generate 1.2-V VDD; current +1V2_CORE is not a general external rail. The board still has no implemented 3.3-V source, 5-V interface supply or isolated 5-V supply.
+- Exact external voltage, encoder, sensor, CAN bitrate, isolation, cable and connector requirements remain TBD.
