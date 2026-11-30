@@ -361,5 +361,5 @@
 (gr_line (start 120 80) (end 120 120) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a1002000-0000-4000-8000-000000000204"))
 (gr_line (start 120 120) (end 80 120) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a1002000-0000-4000-8000-000000000205"))
 (gr_line (start 80 120) (end 80 80) (stroke (width 0.05) (type default)) (layer "Edge.Cuts") (uuid "a1002000-0000-4000-8000-000000000206"))
-(gr_text "NO NETS OR ROUTING — placement checkpoint only" (at 100 75 0) (layer "Dwgs.User") (effects (font (size 1.5 1.5))) (uuid "a1002000-0000-4000-8000-000000000203"))
+(gr_text "NO COPPER / PLACEMENT CHECKPOINT ONLY — provisional footprint" (at 100 75 0) (layer "Dwgs.User") (effects (font (size 1.5 1.5))) (uuid "a1002000-0000-4000-8000-000000000203"))
 )
