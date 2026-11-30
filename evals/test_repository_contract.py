@@ -572,7 +572,8 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertTrue(path.is_file(), str(path))
         symbol = sym.read_text(encoding="utf-8")
         footprint = fp.read_text(encoding="utf-8")
-        self.assertEqual(symbol.count('(number "'), 100)
+        mcu_symbol = symbol[symbol.index('(symbol "TMS320F280039C_PZ_1_1"'):symbol.index('(symbol "AEL_MCU:C"')]
+        self.assertEqual(mcu_symbol.count('(number "'), 100)
         self.assertEqual(footprint.count('(pad "'), 100)
         board = pcb.read_text(encoding="utf-8")
         self.assertEqual(board.count('(pad "'), 100)
@@ -582,7 +583,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
         pinmap = list(csv.DictReader((ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv").read_text(encoding="utf-8").splitlines()))
         self.assertEqual(len(pinmap), 100)
-        symbol_pin_lines = symbol.split("(pin ")[1:]
+        symbol_pin_lines = mcu_symbol.split("(pin ")[1:]
         self.assertEqual(len(symbol_pin_lines), 100)
         for row in pinmap:
             pin_line = next((line for line in symbol_pin_lines if f'(number "{row["pin"]}"' in line), None)
