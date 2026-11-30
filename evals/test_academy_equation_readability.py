@@ -101,8 +101,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_04_core_equations_have_complete_reading_cards(self):
         text = CHAPTER_04.read_text(encoding="utf-8")
         guide = text.split("## 16. 핵심 수식 읽기", 1)[1].split("## 완료 기준", 1)[0]
-        import re
-        self.assertEqual(len(re.findall(r"^\\*\\*\\d+\\.", guide, re.MULTILINE)), 21)
+        self.assertEqual(sum(guide.count(f"**{number}.") for number in range(1, 22)), 21)
         self.assertEqual(guide.count("- 읽기:"), 21)
         self.assertEqual(guide.count("- 기호·단위:"), 21)
         self.assertEqual(guide.count("- 조건·검산:"), 21)
