@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (refreshed against GitHub; Chapter 04 full equation conversion recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Last exact-head CI verified SHA:** `da01e3f210ae3f42992158c86c93704a2305a433` (Push CI #1112 success; later Chapter 04 equation conversion commits require their own exact-head CI)  
+**Latest exact-head CI verified SHA:** `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2` (Push CI #1129 success; scaffold + KiCad success)  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1063,3 +1063,16 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - **NO STACK / NO POWER**. No physical assembly, energization, motor drive, HIL or hardware testing.
 - CI/KiCad results are software-file checks, not physical validation, production readiness or safety certification.
 - The exact-head CI result #1112 predates the Chapter 04 equation-conversion changes. A new CI run for the final current SHA is required.
+
+
+## 2026-12-01 — Chapter 04 final exact-head validation closeout
+
+- Final branch / PR #3 HEAD at closeout: `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`.
+- Push CI #1129, run ID `46532072433`, completed SUCCESS on that exact SHA. Both scaffold and KiCad jobs succeeded.
+- Scaffold: 75 tests, OK. All Chapter 04 checks passed: 81 display equations/no LaTeX, 21 full equation cards, iX7 manual-access uncertainty and NO STACK / NO POWER boundary, independent three-phase arithmetic, and the earlier iX7 input boundary regression.
+- KiCad: 43 schematic pin-to-net assignments / 13 components; all 43 match PCB pad nets / 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 37 unconnected pads expected at placement-only checkpoint, 0 footprint errors. No copper routing.
+- Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46532072433/artifacts/15432032747.
+- No PR-triggered workflow run was observed for this SHA; Push CI is confirmed, PR CI is unverified.
+- PR #3 remains Open / Draft / Unmerged. PR #4 remains Open / Draft / Unmerged. No merge/rebase.
+- Chapter 04 full equation conversion and first-pass source/numerical review is complete. Exact iX7 model/SKU input phase, wiring and rating remain TBD because official manual PDF body downloads were blocked. The next Academy task is Chapter 05 after this closeout.
+- NO STACK / NO POWER. CI/CAD checks do not validate physical hardware or authorize assembly, power application, motor drive or HIL.
