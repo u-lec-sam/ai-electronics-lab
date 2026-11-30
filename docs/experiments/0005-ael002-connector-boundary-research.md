@@ -35,3 +35,10 @@
 - Created `design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md` comparing external regulated 3.3-V, 5-V input, higher-voltage auxiliary and isolated control/bus supply architectures.
 - Confirmed `+1V2_CORE` is internal VREG output, not an external rail. `+3V3_MCU` source, +5V_IF, optional isolated +5V_BUS_ISO, all input ranges and power budgets remain unimplemented/TBD.
 - No upstream 24-V, 48-V or AC/DC source was assumed; regulator selection remains blocked on the product power-entry contract.
+
+
+## Follow-up — upstream power-source decision
+
+- Added `design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md` to compare regulated 3.3/5-V, low-voltage DC auxiliary, isolated auxiliary and mains/DC-link-derived isolated supply options.
+- The known 3-phase 380-VAC / single-phase 220-VAC main input does not define the control-board auxiliary source. The actual source type, voltage range, available power and isolation relationship remain a product-level input.
+- No 24-V/48-V assumption, regulator, fuse, connector or isolation component is selected. The user must identify the intended upstream source before the power-entry circuit can be finalized.
