@@ -125,3 +125,12 @@
 - LS Mecapion 공식 제품 목록 및 iX700M/iX7M/iX7NH 모델별 매뉴얼 게시글 메타데이터를 확인했다. 첨부 PDF는 제조사 다운로드 경로가 “잘못된 접근”을 반환해 본문 표/페이지 검증을 하지 못했다. 따라서 정확한 SKU별 상수·단상/삼상 결선·정격은 TBD로 남겼다.
 - 회귀 테스트 소스에 Chapter 04 전용 4개 검사를 추가했다. **이 신규 4개 테스트는 변환 후 SHA의 exact-head CI가 아직 실행되지 않았으므로 통과 처리하지 않는다.** 이전 Push CI #1112는 SHA `da01e3f210ae3f42992158c86c93704a2305a433`에서 71개 테스트와 KiCad 검증이 통과했지만, 이 전체 변환 이전의 SHA다.
 - 검토 한계: 1차 출처 대조 및 수치/차원 일관성 검토이며 외부 전문가 승인, 시뮬레이션 또는 하드웨어 검증이 아니다. **NO STACK / NO POWER**.
+
+
+## Chapter 04 final exact-head CI closeout — 2026-12-01
+
+- Final verified branch/PR #3 HEAD at closeout: `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`.
+- Push CI run #1129 (`46532072433`): completed SUCCESS; scaffold and kicad jobs both succeeded.
+- Scaffold: 75 tests, OK. Chapter 04 tests all passed: no LaTeX/81 equation labels, 21 complete equation cards, iX7 manual uncertainty/safety, three-phase numeric recomputation, and iX7 input-boundary regression.
+- KiCad: 43 pin-to-net assignments across 13 components; 43/43 matched PCB pad nets across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations / 37 expected unconnected pads / 0 footprint errors. No copper routing. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46532072433/artifacts/15432032747.
+- PR-triggered CI for this SHA was not observed. Push CI success is confirmed; PR CI is not claimed.
