@@ -54,3 +54,14 @@
 ## Confidence and limitations
 
 This snapshot is a dated summary, not a substitute for live repository reads. Refresh it from GitHub before relying on it. No schematic, PCB, firmware build, or hardware measurement is claimed.
+
+
+## 2026-11-30 — session persistence failure and corrective action
+
+- User identified a recurring process failure: workflow improvements and commitments were being discussed in chat without being consistently propagated into the repository's governing behavior rules and regression suite.
+- Root cause confirmed by inspection: the recursive-improvement protocol described a record step, but completion was not gated on verified GitHub persistence; repository contract tests checked document existence/wording, not session closeout behavior.
+- Corrective candidate branch: `agent/mandatory-session-closeout`.
+- Changes: mandatory closeout gate in `docs/RECURSIVE_IMPROVEMENT.md`; persistence rules in `docs/ENGINEERING_RULES.md`; closeout contract and active AEL-002 next task in `docs/ONE_BUTTON_OPERATOR_LOOP.md`; new `docs/SESSION_CLOSEOUT.md`; regression assertions in `evals/test_repository_contract.py`.
+- Candidate validation: pending GitHub Actions for the exact PR head at the time of this record. Do not claim tests passed until CI reports the result.
+- Verification status: source writes returned commit SHAs; full branch/PR content re-fetch and exact-head CI inspection remain required before calling this corrective action complete.
+- Safety: NO STACK / NO POWER remains unchanged.
