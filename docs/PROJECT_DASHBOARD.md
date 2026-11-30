@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-01 (GitHub 재조회 기준)  
+**갱신 기준:** 2026-12-01 (GitHub 재조회; 이 문서 커밋 직전 HEAD 기준)  
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,51 +12,60 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 활성 브랜치 / PR #3 HEAD | `e7074e0bfa25b9b7120afd3858cf7f5d1b7688a4` |
+| 이 대시보드 갱신 직전 활성 HEAD | `db8a03c7e103f656f37ba2b291b82a43dc4aabd2` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 | 657 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
-PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다.
+PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
 
-## 2. 정확한 HEAD의 검증 결과
+## 2. 정확한 HEAD CI와 검증 범위
 
-| 항목 | 확인된 결과 |
+### 마지막으로 완료 확인된 Push CI
+
+| 항목 | 결과 |
 |---|---|
-| Push CI | [run #1103](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46514504704) — SHA `e7074e0bfa25b9b7120afd3858cf7f5d1b7688a4`, completed / success |
-| CI jobs | `scaffold` success, `kicad` success |
-| 회귀 테스트 | `python -m unittest discover -s evals -p 'test_*.py' -v` — 70 tests, OK |
-| KiCad netlist | 43 pin-to-net assignments / 13 components; PCB의 43 connected assignments와 모두 일치 |
+| Push CI | [run #1112](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46516871713) |
+| 정확한 SHA | `da01e3f210ae3f42992158c86c93704a2305a433` |
+| 상태 | Completed / Success |
+| Jobs | `scaffold` success, `kicad` success |
+| 회귀 테스트 | 71 tests, OK; 기존 iX7 제품 경계 회귀 테스트 포함 |
+| KiCad netlist | 43 pin-to-net assignments / 13 components; PCB pad nets 43/43 일치 / 13 footprints |
 | ERC | 0 errors / 0 warnings |
 | DRC | 0 geometry violations / 37 unconnected pads / 0 footprint errors |
-| 보고서 artifact | [KiCad validation reports](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46514504704/artifacts/15424571029) |
-| PR-triggered CI | 이번 확인에서 해당 SHA의 PR 이벤트 실행은 확인되지 않음. Push CI 성공과 혼동하지 않는다. |
+| 보고서 artifact | [KiCad validation reports](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46516871713/artifacts/15424233443) |
 
-**검증 범위:** 위 결과는 자동화된 소프트웨어·KiCad 파일 검사다. 37개 미배선 pad는 placement-only 설계 단계에서 의도적으로 남아 있다. 이 결과는 PCB 배선 완성, 전기적 안전성, 제조 적합성, 실물 동작 또는 인증을 의미하지 않는다. MCU 심벌의 전기 핀 타입 검증과 netlist 대조는 KiCad 검사 범위 안에서 확인한 것이며, 보드 전체 설계 승인과는 다르다.
+**중요한 SHA 구분:** #1112는 Chapter 04의 전체 수식 변환 이전 SHA `da01e3f…`를 검증했다. 이후 Chapter 04 전체 수식 변환, 신규 회귀 테스트 4개, 출처·체크리스트·상태 문서 변경이 추가되었다. 따라서 #1112 성공을 최신 문서 변경의 테스트 통과로 간주하지 않는다.
 
-## 3. 프로젝트 진행 현황
+### 최신 문서 변경의 CI 상태
 
-| 영역 | 상태 | 완료·확인된 산출물 | 남은 핵심 |
-|---|---|---|---|
-| 공통 운영 / 재귀 개선 | 진행 중 | GitHub 상태 재조회 규칙, 검증·closeout 기록, 안전 경계 | 상태판 자동 일관성 검사와 세션 종료 회귀 강화 |
-| Engineering Academy | 진행 중 | 01·02·03장 수식 가독성 변환 및 장별 검토 완료 (3/20) | 00장 검토, 04~19장 수식·의미·출처 검토 |
-| AEL-001 | 예비 설계 | STM32G0B1 센서·I/O 제어기 요구사항/설계 브리프 | 회로·PCB·펌웨어 상세 구현 및 검증 |
-| AEL-002 제품 기준 | 진행 중 | LS Mecapion **iX7 series** 제품 참조; 3상 380 VAC 및 단상 220 VAC 입력 목표를 별도 변형으로 취급 | 정확한 모델/SKU별 공식 사양·입력 범위·제어전원 계약 대조 |
-| AEL-002 AC/전력 아키텍처 | 예비 설계 | 입력 모듈 경계, 정류/PFC/DC link/회생/인버터의 문서 기반 아키텍처 | 모델별 전력·열·보호·절연 요구사항과 공식 자료 연결 |
-| F280039C 제어 보드 | 진행 중 | native KiCad schematic/PCB, 사용자 정의 심벌, 핀·전기 특성 감사, 전원/리셋/부트/JTAG 일부 | 전체 회로·외부 인터페이스 회로·전원 계약·풋프린트 최종화 |
-| PCB 연결 검증 | 자동 검사 통과 / 설계 미완성 | exact-head netlist-to-PCB 43개 연결 대조, ERC/DRC 결과 확인 | 배치·배선·stack-up·리턴 경로는 미착수 또는 미승인 |
-| AEL-002 펌웨어 | 진행 중 | parameter store, canonical 62-byte payload v1, schema/provenance, host tests | 타깃 MCU 빌드·실리콘 리비전·실제 SDK/SysConfig 확인 |
-| 보조전원 | 대기 | 전원 도메인 비교와 상위 공급원 결정 문서 | 실제 upstream source, 전압 범위, 전력, 절연 관계가 확인될 때까지 부품 선정 보류 |
+- 이 대시보드 갱신 직전 HEAD `db8a03c7e103f656f37ba2b291b82a43dc4aabd2`에는 Chapter 04 전체 수식 변환과 전용 회귀 테스트가 포함되어 있다.
+- 이 갱신 직전 HEAD에 대한 exact-head Push CI는 새로 실행·확인해야 한다. 대시보드 커밋 후 생성되는 새 HEAD도 동일하게 별도 확인한다.
+- PR-triggered CI는 현재 확인된 결과가 없다. Push CI 성공과 PR CI 성공을 혼동하지 않는다.
+- 빈 결과, 조회 실패, queued/in-progress, cancelled는 성공이 아니라 미검증이다.
 
-## 4. Engineering Academy — 현재 상태와 품질 기준
+## 3. Engineering Academy 진행 현황
 
-- 전체 범위: 00~19장, 20개 파일.
-- 수식 가독성 변환 완료: **01·02·03장, 3/20**.
-- Chapter 03: 19개 핵심 RC/RL 수식에 일반 텍스트/Unicode 표기, 한국어 독음, 기호·단위, 적용 조건, 의미 검토, 학습 이유, AEL-002 적용을 기록했다. GitHub 재조회에서 LaTeX 잔존 패턴 0개를 확인했다.
-- Chapter 03 회귀 검사는 exact-head run #1103의 70개 전체 테스트에 포함되어 통과했다.
-- 00장 및 04~19장은 완료로 표시하지 않는다. 다음 Academy 작업은 **Chapter 04 — AC 회로와 3상 전력**이다.
-- 출처는 제조사·표준·대학 교재 원문을 우선하며, 문서 번호/개정/페이지·표/조건·한계를 SOURCE_REVIEW_REGISTER에 기록한다. 1차 대조를 외부 전문가 승인이나 실물 검증으로 표현하지 않는다.
+<badge color="success">4 / 20장 수식 가독성 변환 및 1차 검토 완료</badge>
+
+| 장 | 상태 | 확인된 범위 |
+|---:|---|---|
+| 00 | 미완료 | 수식 패턴이 없어도 의미·독음·조건 검토 전 |
+| 01 | 완료 | 9개 수식의 평문/Unicode, 독음·기호·단위·조건 |
+| 02 | 완료 | 52개 수식 표기, 53개 읽기 주석, 13개 학습 이유 |
+| 03 | 완료 | RC/RL 19개 핵심 수식, 각 식별 독음·기호·단위·조건·의미·학습 이유·AEL-002 적용 |
+| 04 | 완료(표기 변환 및 1차 의미·수치 검토) | 표시 수식 81개 + 인라인 수식 107개 변환, LaTeX 0개, 핵심 수식 읽기 카드 21개 |
+| 05–19 | 미완료 | 전체 수식 목록화·변환·원문 대조·장별 검증 필요 |
+
+### Chapter 04 — 2026-12-01
+
+- 전체 81개 표시 수식 블록과 107개 인라인 수식 표현을 본문, 예제, 실습, 문제, 정답, 완료 기준에서 일반 텍스트/Unicode로 변환했다.
+- GitHub 재조회에서 역슬래시/LaTeX 잔존 0개와 표시 수식 라벨 81개를 확인했다.
+- 21개 핵심 수식 읽기 카드 각각에 한국어 독음, 기호·단위, 적용 조건, 의미/차원 검토, 학습 이유, AEL-002 적용을 기록했다.
+- 예제·정답을 재계산했다. 평형 삼상 208 V·10 A·PF 0.8 예제: S≈3.603 kVA, P≈2.882 kW, Q≈2.162 kvar.
+- OpenStax University Physics Vol. 2 §§15.2–15.4 및 DOE-HDBK-1011/3-92 ES-09 pp.17–20, 23–26과 1차 대조했다.
+- Chapter 04 전용 회귀 테스트 4개를 추가했다. **변환 후 최신 SHA의 CI에서 이 4개 테스트가 실행·통과했는지는 아직 미검증**이다.
 
 관련 문서:
 - [Engineering Academy portal](academy/README.md)
@@ -64,33 +73,40 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 - [Source review register](academy/SOURCE_REVIEW_REGISTER.md)
 - [Equation readability audit](academy/EQUATION_READABILITY_AUDIT_2026-11-30.md)
 
-## 5. AEL-002 — 미완료 / 차단 항목
+## 4. AEL-002 — iX7 제품 기준 및 검증 한계
 
-1. 전체 F280039C 제어 보드 회로 및 외부 PWM/fault, ADC, eQEP, MCAN 인터페이스 회로.
-2. 제어 보드 상위 보조전원의 실제 종류·전압 범위·가용 전력·절연 관계. 근거 없이 24 V 또는 48 V를 가정하지 않는다.
-3. iX7 모델별 200/400 V 계열과 입력 변형, 제어전원, 단자·보호 사양의 공식 매뉴얼 교차 대조.
-4. 공식 패키지/land pattern 근거에 따른 F280039C PZ 풋프린트 최종 승인.
-5. PCB 배치·배선·stack-up·AGND/GND 결합 전략. 사용자 승인 및 선행 계약이 없으므로 copper routing은 하지 않는다.
-6. 실제 하드웨어 제작·전원 인가·모터 구동·HIL·열/EMC/절연 시험·인증은 모두 금지/미수행.
+**제품 기준:** LS메카피온 **iX7 series** 참조. 사용자 요구는 **단상 220 VAC 입력 변형**과 **삼상 380 VAC 입력 변형**으로 구분한다. 한 SKU가 두 입력을 모두 지원한다고 가정하지 않는다.
 
-**제품 정체성:** AEL-002는 LS Mecapion **iX7 series**를 참조하는 산업용 서보 드라이브 제품 설계다. 3상 380 VAC와 단상 220 VAC는 하나의 임의 입력 조건으로 합치지 않고 변형별로 검토한다. BOOSTXL-3PHGANINV의 24–48 VDC는 별도의 저전압 평가 플랫폼이며 iX7의 AC 입력 사양이 아니다.
+LS메카피온 공식 드라이브 목록은 iX700M AC 380–480 V, iX7M AC 200–240 V, iX7NH AC 100–120 V 및 AC 200–240 V로 표시한다. 이는 계열별 전압 범위이며 정확한 모델의 단상/삼상 결선 지원을 입증하지 않는다.
 
-## 6. 다음 실행 순서
+모델별 공식 매뉴얼 게시글은 확인했다.
+- iX700M DRIVE 400[V] Ver1.4 (게시글 12652)
+- iX7M DRIVE Ver1.3 (게시글 12633)
+- iX7NH DRIVE 200[V] Ver1.7 (게시글 12433)
 
-1. Chapter 04의 AC 회로·3상 전력 수식과 원문 의미를 교차 검토하고, 일반 텍스트/Unicode 수식 + 한국어 독음 + 기호/단위/조건 + 학습 이유 + AEL-002 적용으로 작성한다.
-2. Chapter 04 회귀 검사를 추가·실행하고 SOURCE_REVIEW_REGISTER와 LESSON_REVIEW_CHECKLIST를 갱신한다.
-3. iX7 모델별 공식 매뉴얼에서 220 VAC/380 VAC 입력 변형과 제어전원 사양을 표·페이지 단위로 대조한다.
-4. 보조전원 upstream source는 실제 요구사항 근거가 확보되기 전까지 미결정으로 둔다.
-5. 변경 후 GitHub에서 수정 파일을 재조회하고, 새 HEAD의 Push CI와 PR 이벤트 CI를 각각 구분해 확인한다.
+그러나 제조사 첨부 PDF 다운로드가 “잘못된 접근” 오류를 반환해 PDF 본문은 읽지 못했다. 정확한 SKU·입력 상수·단자 결선·주파수·정격 입력전류·제어전원·DC 링크·회생 사양은 **TBD**다. 매뉴얼 본문을 표/페이지 단위로 검토하기 전까지 확정하지 않는다.
 
-## 7. 모바일에서 직접 확인하기
+- BOOSTXL-3PHGANINV 및 관련 LaunchPad/SENS007은 별도의 저전압 제어 알고리즘·센싱·게이트 구동 평가 플랫폼이다. 24–48 VDC 평가 범위를 AEL-002 제품 AC 입력으로 옮기지 않는다.
+- AEL-002 AC/전력 아키텍처, F280039C 제어보드, native KiCad schematic/PCB, parameter payload v1은 진행 중인 문서·CAD·펌웨어 산출물이다.
+- KiCad 43개 net mapping/ERC/DRC 결과는 파일 검사이지, 배선 완료·전기적 안전·제조 적합성·실물 동작·인증이 아니다.
+- 보조전원 upstream source, 전압/전력/절연 관계, 정확한 SKU, 모터·엔코더·부하 파라미터는 근거 확보 전까지 TBD다.
+
+## 5. 다음 실행 순서
+
+1. 대시보드 업데이트로 생성된 최신 HEAD와 exact-head Push CI를 확인한다. 신규 Chapter 04 회귀 테스트 4개가 실제 실행·통과하는지 로그를 확인한다.
+2. PR 이벤트 CI는 별도로 조회하고, 없으면 미확인으로 보고한다.
+3. 실패가 있으면 로그로 원인을 분리해 수정하고 새 SHA CI를 재확인한다.
+4. CI closeout 후 다음 Academy 작업은 **Chapter 05 — 자성, 전자기 유도, 모터 기초**다.
+5. iX7 모델별 PDF 원문 접근이 가능해지면 입력 상수·결선·정격을 페이지/표 단위로 확인한다. 접근 불가면 미검증/TBD로 유지한다.
+
+## 6. 모바일에서 직접 확인하기
 
 1. [README 포털](../README.md)에서 프로젝트 현황판을 연다.
 2. GitHub 파일 화면의 브랜치 선택에서 `agent/ael-002-48v-modular-servo-brief`를 선택한다.
 3. [PR #3](https://github.com/u-lec-sam/ai-electronics-lab/pull/3)에서 최신 head SHA와 Draft 상태를 확인한다.
-4. [Actions](https://github.com/u-lec-sam/ai-electronics-lab/actions) 실행 상세에서 실행의 head SHA가 확인하려는 브랜치 HEAD와 정확히 일치하는지 확인한다.
+4. [Actions](https://github.com/u-lec-sam/ai-electronics-lab/actions)에서 workflow 실행의 head SHA가 확인하려는 브랜치 HEAD와 정확히 일치하는지 확인한다.
 
-## 8. 수식 표시 규칙
+## 7. 수식 표시 규칙
 
 LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 표기는 일반 텍스트와 Unicode를 사용한다.
 
