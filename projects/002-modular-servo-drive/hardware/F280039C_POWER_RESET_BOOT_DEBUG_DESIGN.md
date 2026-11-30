@@ -75,7 +75,7 @@ Read actual device REVID and track applicable silicon revision.
 
 ## Native CAD scope
 
-Not yet captured. Current native schematic is MCU-symbol-only and PCB is U1-only/no nets/no copper. This is design input for the next circuit-capture commit, not a completed circuit.
+Partially captured in the native KiCad schematic and PCB. U1 power/ground/reset/JTAG nets, C1–C10 decoupling candidates, R1 XRSn pull-up and R2 JTAG TMS pull-up are present. The exported netlist and PCB pad-net mapping passed the PR #3 exact-HEAD CI checks (43 assignments). External supply source, AGND/GND tie strategy, reset supervisor, boot policy, debug header and all external PWM/ADC/eQEP/MCAN circuits remain TBD. PCB has no copper; the 37 unconnected pads are intentional at this placement checkpoint. ERC 0/0 is not electrical sign-off.
 
 **NO STACK / NO POWER.**
 
