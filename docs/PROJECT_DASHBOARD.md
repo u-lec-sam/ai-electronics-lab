@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-11-30  
+**갱신 기준:** 2026-12-01  
 **목적:** 처음 방문해도 현재 브랜치, 프로젝트 진척, 검증 근거, 다음 작업을 한 페이지에서 확인한다.  
 **상태 표기:** 완료 = 산출물과 기준 충족 증거 확인 / 진행 중 = 작업 산출물 존재 / 대기 = 선행 정보·검토 필요 / 미검증 = 결과를 확인하지 못함.
 
@@ -12,23 +12,24 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | AEL-002 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 마지막으로 확인한 AEL-002 엔지니어링 기준선 HEAD (현황판/가독성 문서 수정 전) | `9d7804005e1402f767d8dc74633866f73032e758` |
+| 이번 작업 시작 시 작업 브랜치 HEAD | `3f96d90704cdcc9e320b9ed9f1c61af14748ce88` |
+| 이번 작업 시작 시 PR #3 HEAD 일치 | 확인됨 — PR 메타데이터와 branch ref가 동일 SHA |
 | 관련 PR | [PR #3 — AEL-002 iX7 서보 드라이브](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) |
 | 운영 규칙 PR | [PR #4 — 세션 종료·기록 규칙](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
-**브랜치 관계:** 마지막 비교에서 PR #3 후보는 main보다 597개 커밋 앞서고 2개 뒤처져 있으며, 공통 조상은 `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`이다. 즉 단순히 main의 최신 상태와 동일한 브랜치가 아니다. 이 비교는 2026-11-30 조회 결과이며, 브랜치 업데이트 뒤에는 다시 비교해야 한다.
+**브랜치 관계(2026-12-01 작업 시작 시 조회):** PR #3 작업 브랜치는 main보다 645개 커밋 앞서고 2개 뒤처져 있다. 공통 조상은 `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`이다. main은 PR #3 base보다 2개 커밋 앞서고 뒤처진 커밋은 없다. 이번 작업에서는 rebase/merge하지 않았다.
 
 **문서 수정 커밋:** 현황판 생성 및 README/운영 규칙/기억 갱신은 이 작업 브랜치에 추가 커밋으로 기록되었다. 아래 기준선 SHA는 문서 수정 전 엔지니어링 산출물 기준점이며, 현재 브랜치의 최신 HEAD를 뜻하지 않는다. 최신 SHA는 [PR #3 커밋 목록](https://github.com/u-lec-sam/ai-electronics-lab/pull/3/commits)에서 확인하고, CI는 그 SHA와 정확히 일치하는지 확인해야 한다.
 
-**PR #3 HEAD 검증 주의:** 위 SHA는 GitHub에서 커밋 존재를 재확인한 마지막 후보 HEAD다. PR 검색 결과의 본문은 더 오래된 SHA를 표시하고 있어 PR 메타데이터와 브랜치 포인터의 실시간 일치 여부를 이 조회에서 완전히 확인하지 못했다. 따라서 이를 “현재 PR HEAD와 확실히 일치한다”고 단정하지 않는다. 정확한 HEAD 재조회가 필요하다.
+**PR #3 상태(2026-12-01 작업 시작 시 조회):** Open / Draft / Unmerged. PR metadata의 head SHA와 실제 branch ref는 `3f96d90704cdcc9e320b9ed9f1c61af14748ce88`로 일치했다. PR #3은 사용자 지시에 따라 병합하지 않는다.
 
 ## 2. 전체 프로젝트 요약
 
 | 영역 | 상태 | 지금까지 확인된 것 | 남은 핵심 |
 |---|---|---|---|
 | 연구소 공통 운영 | 진행 중 | 한국어 정책, 반복 개선 프로토콜, 운영 큐, GitHub 기반 기록 | 상태판 자동 갱신, PR #4 통합·회귀 검증 |
-| Engineering Academy | 진행 중 | 00~19장 문서가 저장소에 존재 | 장별 기술·출처·한국어·수식 가독성 검토 |
+| Engineering Academy | 진행 중 | 00~19장 문서 존재; 01·02장 변환 완료; 03장 RC/RL 19개 수식 변환 및 원문 1차 대조 | 00장 및 04~19장 장별 검토·변환; Chapter 03 exact-head 회귀 결과 확인 |
 | AEL-001 | 예비 설계 | STM32G0B1 센서·I/O 제어기 요구사항/설계 브리프 | 회로도·PCB·펌웨어 실물 산출물과 검증 |
 | AEL-002 시스템/전력 | 예비 설계 | LS Mecapion iX7 제품군 참조, 3상 380 VAC / 단상 220 VAC 목표, AC 입력/전력단 아키텍처 문서 | 입력별 SKU/모듈 경계, 전력·열·보호 요구사항 근거 확정 |
 | AEL-002 MCU 제어 보드 | 진행 중 / 미완성 | F280039C native KiCad schematic·PCB, 심벌·핀맵 감사, 전원/리셋/JTAG 회로 일부 | 전체 인터페이스 회로·전원 계약·풋프린트 최종화·실제 제작 검토 |
@@ -63,20 +64,19 @@
 
 | 검사 | 마지막으로 확인한 정보 | 현재 판정 |
 |---|---|---|
-| PR #3 후보 `9d780400...` Push workflow runs | 커밋별 PR workflow 조회에서 실행 목록 없음 | 미확인 |
-| PR #3 후보 `9d780400...` combined status | 상태 항목 없음 | 미확인 |
-| PR #3 후보의 KiCad netlist/ERC/DRC | 해당 SHA의 완료 아티팩트 확인 못함 | 미검증 |
-| PR #3 후보의 회귀 테스트 | 해당 SHA의 실제 실행 결과 확인 못함 | 미검증 |
+| 작업 시작 SHA `3f96d907...` Push CI | run #1091 (`46426185220`) success; scaffold + KiCad jobs success | 작업 시작 SHA에서 통과; 이번 문서 변경 이후 SHA의 결과는 별도 확인 필요 |
+| PR #3 시작 시 SHA와 branch ref | `3f96d907...` 일치, PR Open/Draft/Unmerged | 확인됨 |
+| 작업 시작 SHA의 KiCad workflow job | run #1091에서 netlist export/verification, ERC, DRC 단계 success | 자동화 job success; 결과 수치와 실제 하드웨어 검증은 별도 구분 |
+| 작업 시작 SHA의 unittest | run #1091 scaffold job success; Chapter 03 변경 전 실행 | 새 회귀 테스트는 최신 변경 SHA CI에서 확인 필요 |
 | PR #4 후보 `dce36180...` PR CI | run `46380708639` 성공 | 해당 PR의 문서/운영 변경만 검증; AEL-002 ERC/DRC 검증 아님 |
 
 빈 workflow/status 응답은 “통과”가 아니다. 실행 기록을 찾지 못했거나 연결 도구가 해당 실행을 반환하지 않은 것이므로 미확인으로 남긴다.
 
 ## 5. 다음 우선 작업
 
-1. PR #3의 실제 최신 branch HEAD와 PR metadata를 다시 확인하고, main과의 ahead/behind를 갱신한다.
-2. 그 정확한 SHA의 Push/PR CI를 확인한다. 특히 schematic export → PCB pad-net 양방향 비교, 회귀 테스트, KiCad ERC/DRC 아티팩트를 분리해 기록한다.
-3. 현재 상태판의 수치를 확인된 SHA/CI 결과에 맞춰 갱신한다.
-4. AEL-002 보조전원 상위 공급원 계약과 iX7 변형별 공식 매뉴얼 근거 조사를 이어간다.
+1. Engineering Academy 04장 AC 회로·3상 전력의 원문과 수식을 장별로 대조하고 한국어/Unicode로 변환한다.
+2. 각 장의 회귀 테스트·출처 등록·GitHub 재조회·exact-head CI를 확인한다.
+3. AEL-002 보조전원 상위 공급원 계약과 iX7 변형별 공식 매뉴얼 근거 조사는 Academy 진행 후 이어간다.
 
 ## 6. GitHub에서 직접 확인하는 방법 (스마트폰 포함)
 
@@ -158,3 +158,12 @@
 - GitHub Actions run #1089: [electronics-lab-ci](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46425971174), 실행 HEAD `13ccb554dd2a74bd7efb47a21dd592b056b2ca4f`.
 - `scaffold` job의 unittest 단계에서 **66 tests, OK** 확인. Chapter 02의 LaTeX 부재, 수식/독음 개수, 학습 이유, 3~13절 존재 검사가 모두 통과했다.
 - `kicad` job은 조회 시점에 진행 중이었다. 따라서 이 기록은 unittest/scaffold 성공만 뜻하며 workflow 전체 성공으로 해석하지 않는다.
+
+
+## 2026-12-01 Chapter 03 closeout
+
+- Chapter 03 원문 전체 대조 후 19개 핵심 수식을 일반 텍스트/Unicode로 표시하고 각 식에 독음·기호·단위·적용 조건·의미 검토·학습 이유·AEL-002 적용을 추가했다.
+- GitHub 재조회 기준 Chapter 03 잔존 역슬래시/LaTeX 0개; 19개 수식 표기와 주석 항목별 19개.
+- 장별 회귀 테스트를 추가했다. 이번 문서 변경으로 이동한 최종 HEAD의 CI는 완료 후 확인해야 하며, 작업 시작 SHA 3f96d907...의 run #1091 성공을 새 SHA의 통과로 간주하지 않는다.
+- 전체 Academy 변환 완료는 3/20장(01~03)이며 00장 및 04~19장은 미완료다.
+- 다음 Academy 작업: Chapter 04 AC 회로와 3상 전력. NO STACK / NO POWER 유지.
