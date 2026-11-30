@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_01 = ROOT / "docs/academy/01-electricity-and-circuits.md"
 CHAPTER_02 = ROOT / "docs/academy/02-mathematics-and-physics-for-engineers.md"
 CHAPTER_03 = ROOT / "docs/academy/03-rc-rl-transient-response.md"
+CHAPTER_04 = ROOT / "docs/academy/04-ac-circuits-and-three-phase-power.md"
 
 
 class TestAcademyEquationReadability(unittest.TestCase):
@@ -78,6 +79,16 @@ class TestAcademyEquationReadability(unittest.TestCase):
         text = CHAPTER_03.read_text(encoding="utf-8")
         for token in ("Q = C × V_C", "i_C = dQ/dt", "E_C", "v_L = L × di_L/dt", "E_L", "τ_RC = R × C", "τ_RL = L/R", "exp(−t/τ_RC)", "exp(−t/τ_RL)", "P_Cu = I_RMS² × DCR"):
             self.assertIn(token, text)
+
+    def test_chapter_04_uses_current_ael002_ix7_input_boundary(self):
+        text = CHAPTER_04.read_text(encoding="utf-8")
+        self.assertIn("LS메카피온 **iX7 series**", text)
+        self.assertIn("단상 220 VAC", text)
+        self.assertIn("삼상 380 VAC", text)
+        self.assertIn("BOOSTXL", text)
+        self.assertIn("정확한 모델 코드별 공식 매뉴얼", text)
+        self.assertNotIn("첫 AEL-002 프로토타입", text)
+        self.assertNotIn("AEL-002의 24~48 VDC 입력 저전압 인버터", text)
 
     def test_units_are_present_for_core_electrical_quantities(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
