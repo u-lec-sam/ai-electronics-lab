@@ -169,3 +169,8 @@ if __name__ == "__main__":
         self.assertIn("1.256 637 061 27", text)
         self.assertIn("4π × 10^(-7)", text)
         self.assertIn("정자기 또는 변위전류가 무시 가능한 준정적 조건", text)
+        self.assertNotIn("boldsymbol", text)
+        self.assertNotIn("frac", text)
+        self.assertNotIn("sqrt2", text)
+        self.assertEqual(text.count("16. AEL-002의 iX7 제품 입력"), 1)
+        self.assertEqual(text.count("### 16번"), 1)
