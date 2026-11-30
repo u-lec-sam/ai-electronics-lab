@@ -882,3 +882,11 @@ This entry supersedes earlier statements in this file that the native schematic 
 - Critical variant correction: TCAN1044A-Q1 pin 5 is NC; TCAN1044AV-Q1 pin 5 is VIO. VIO is not galvanic isolation.
 - Critical voltage caveats: ISO1042 withstand rating does not by itself approve the system working-voltage/clearance design; INA240's +80-V common-mode ceiling rules it out for high-side measurement above that limit; AM26LV32E is not isolated and has ±7-V common-mode.
 - All candidates remain conditional; no orderable package or footprint selected. External signal standards, power rails, isolation, sensors and cables remain TBD.
+
+
+## 2026-11-30 — interface power-domain plan
+
+- Created `design/AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`.
+- TI SPRSP61C Rev. C §6.12.1.2.4–6.12.1.2.5 confirms internal VREG is powered from VDDIO, generates 1.2-V VDD, and is enabled by VREGENZ low. The native schematic connects U1 pin 73 VREGENZ to GND; +1V2_CORE is therefore the internal MCU core rail and decoupling, not a general external rail.
+- The current PCB has no implemented 3.3-V source/regulator. Conditional interface parts may require 5-V or isolated 5-V domains; none are implemented.
+- GND/AGND tie, external 3.3-V source, 5-V rail, isolated supply, sensor excitation and sequencing remain TBD. No regulator or supply source selected. NO STACK / NO POWER.
