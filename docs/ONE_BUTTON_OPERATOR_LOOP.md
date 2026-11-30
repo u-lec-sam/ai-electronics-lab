@@ -24,28 +24,26 @@
 
 ## Active next task
 
-### AEL-002: export native KiCad netlist and verify schematic-to-PCB pad mapping
+### AEL-002: verify exact-head KiCad ERC/DRC and strict connectivity validators
 
-**Why now:** PR #3 is the active hardware workstream and records native schematic power/reset/debug capture. The previously recorded next action is to verify actual schematic connectivity and propagate it to the PCB. This task is not complete merely because ERC/DRC passed: the current PR explicitly states the PCB is still U1-only and has no netlist transfer or passive placement.
+**Why now:** The native schematic netlist and PCB pad-net mapping have been exported and verified on the previous PR #3 baseline. The latest symbol-type corrections exposed an embedded-library mismatch that caused ERC to fail, so the corrected exact HEAD must be validated before moving on.
 
 **Scope:**
-- Refresh PR #3 head and exact-head Push/PR CI before editing.
-- Export the native KiCad schematic netlist from the committed source files.
-- Verify every U1 pin-to-net connection and C1-C10/R1 reference-to-pad net mapping against the schematic and exported netlist.
-- Propagate the verified netlist to the PCB and place passive footprints only where package, courtyard, assembly, and placement evidence supports them.
-- Rerun schematic ERC and PCB DRC; preserve the known limitation that passive MCU symbol pin electrical types may still be placeholders.
+- Refresh PR #3 head and exact-head Push/PR CI.
+- Confirm the embedded U1 symbol matches the external library and the 100-row pin electrical audit.
+- Confirm the strengthened schematic/PCB validators reject unexpected connected pins/pads and extra/missing references.
+- Inspect the exact-head KiCad XML netlist, ERC and DRC artifacts; preserve the no-copper and provisional-footprint limitations.
+- If all checks pass, move to the external PWM/ADC/eQEP/MCAN connector-contract review and source-backed low-voltage interface circuits.
 - Do not add copper or routing until stack-up, supply source, AGND/GND tie strategy, and return-path plan are approved.
 
 **Acceptance criteria:**
-- Netlist export is generated from the exact candidate schematic and retained as reproducible evidence or a documented command/artifact.
-- U1 pin-to-net map matches the intended schematic connections with no unexplained missing or extra connections.
-- Every C1-C10/R1 pad maps to the expected net; pin/pad mismatches are zero.
-- PCB contains the corresponding footprints and net assignments; no copper routing is claimed.
-- ERC/DRC results and all limitations are recorded against the exact commit.
-- CI and repository regression tests pass.
+- Push and PR CI pass on the exact same PR #3 head.
+- All 100 library pin types match the audit CSV and embedded schematic copy.
+- Netlist and PCB validators pass with zero unexpected connected pins/pads and exact component/footprint refs.
+- ERC has 0 errors and 0 warnings; DRC has 0 geometric violations, with expected unrouted pads documented.
+- Exact-head evidence and remaining limitations are recorded in GitHub.
 
-**Dependencies / blockers:** use the native CAD files and exact PR head; do not infer net mapping from prose. NO STACK / NO POWER. No physical assembly or energization.
-
+**Dependencies / blockers:** use the native CAD files and exact PR head; do not infer mappings from prose. External connector voltage/standard requirements remain TBD. NO STACK / NO POWER. No physical assembly or energization.
 
 ## Cross-chat continuation: Run button + Copy button
 
@@ -59,7 +57,7 @@ The two controls are complementary, not alternatives. Never provide only the Run
 **Canonical continuation prompt (use identical text for both controls):**
 
 ```text
-Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 native KiCad schematic netlist export and U1 pin-to-net plus C1-C10/R1/R2 pad-to-net verification. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 exact-HEAD KiCad ERC/DRC verification after embedded symbol synchronization and strict netlist/PCB validator updates; then continue external low-voltage connector-contract research. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
 ```
 
 New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
