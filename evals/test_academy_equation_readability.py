@@ -63,6 +63,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
         text = CHAPTER_03.read_text(encoding="utf-8")
         formulas = text.count("**수식 ")
         self.assertEqual(formulas, 19)
+        self.assertEqual(text.count("**표기:**"), formulas)
         for label in ("- 읽기:", "- 기호·단위:", "- 적용 조건:", "- 의미 검토:", "- 왜 배워야 하는가:", "- AEL-002 적용:"):
             self.assertEqual(text.count(label), formulas, label)
 
