@@ -259,8 +259,15 @@ The Chapter 04 source register, review checklist and equation audit were updated
 
 **Product-source limitation:** LS Mecapion official product listings and model-specific manual post metadata for iX700M Ver1.4, iX7M Ver1.3 and iX7NH Ver1.7 were found. The manufacturer PDF download endpoint returned an invalid-access error, so model-specific input phase/wiring and exact SKU tables remain unverified and TBD. Do not claim PDF-body review. AEL-002 remains the user's iX7-series product reference with separate single-phase 220 VAC and three-phase 380 VAC input requirements; no single-SKU dual-input assumption. BOOSTXL 24–48 VDC remains separate.
 
-**Immediate active task:** refresh the final branch HEAD, run status, Push/PR workflows and logs; wait for exact-head Push CI on the latest SHA; fix any genuine test failures; re-fetch all modified files and reconcile the dashboard/state/checklist with that exact SHA. Do not advance the active task while this CI/closeout is unresolved.
+**Chapter 04 closeout:** Push CI #1129 completed successfully on exact SHA `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`; 75 tests, all Chapter 04 tests, and KiCad jobs passed. Dashboard/state/checklist and changed files were re-fetched. PR-triggered CI was not observed and remains unverified.
 
-**Next Academy task after CI closeout:** Chapter 05 — magnetism, induction and motor fundamentals. Re-read the complete chapter, source register, checklist, related AEL-002 motor/encoder docs and adjacent chapters before editing. Apply the same full equation readability and source cross-check standard.
+**Next active Academy task:** Chapter 05 — magnetism, induction and motor fundamentals. Re-read the complete chapter, source register, checklist, related AEL-002 motor/encoder docs and adjacent chapters before editing. Apply the same full equation readability and source cross-check standard.
 
 PR #3 stays Open/Draft/Unmerged; no rebase/merge. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 04 final closeout and Chapter 05 queue activation
+
+Push CI #1129 completed successfully on exact branch HEAD `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`: 75 tests passed, all Chapter 04 checks passed, and KiCad netlist/ERC/DRC jobs passed. Artifact ID `15432032747`. PR-triggered CI was not observed. The dashboard, checklist, audit and project state have been reconciled with this evidence.
+
+**Next active task:** Chapter 05 — magnetism, electromagnetic induction and motor fundamentals. Keep the LS Mecapion iX7 series product reference and separate single-phase 220 VAC / three-phase 380 VAC requirements. Continue NO STACK / NO POWER. Do not claim model-specific iX7 manual review until the PDF body is accessible.
