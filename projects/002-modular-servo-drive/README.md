@@ -352,3 +352,8 @@ The corrected mux allocation remains eQEP1 GPIO6/7/9 at PZ97/84/90 (mux 5) and M
 The 100-pin symbol audit found nine symbol-type corrections: B3/VDAC pin 16 and analog-only pins 35–42 are inputs, not bidirectional. Pins 22/23 support ADC input and DAC output alternatives and are represented as bidirectional; pins 61/63 remain bidirectional in the generic symbol because their GPIO defaults are I/O, while the TDO/TDI mux alternatives have output/input direction respectively. The audit CSV now records these distinctions. A new CI validator compares all 100 KiCad symbol pin types with the audit CSV.
 
 TI SPRSP61C Rev. C Table 5-1 identifies the selected signal pin types; §6.13 documents the analog/DAC multiplexing. The audit is a generic pin-symbol contract, not a final selected peripheral mux assignment. C2000Ware/SysConfig output and target firmware build remain unavailable/unperformed. Connector electrical levels, isolation, external supply and AGND/GND strategy remain TBD. **NO STACK / NO POWER**.
+
+
+### MCU-side connector electrical boundaries
+
+TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface architecture: digital VIH ≥2.0 V, VIL ≤0.8 V; 4-mA output-level test conditions; rail-relative digital/analog input limits; and ADC acquisition behavior dependent on source impedance, reference mode and channel capacitance. These are MCU-side limits only. They do not approve direct 5-V, RS-422, 24-V, CAN-bus, sensor or gate-driver connections. See [connector contracts](hardware/F280039C_CONNECTOR_CONTRACTS.md) and [source review register](../../docs/academy/SOURCE_REVIEW_REGISTER.md).
