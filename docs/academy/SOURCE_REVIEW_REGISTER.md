@@ -536,3 +536,57 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - AEL-002의 단상 220 VAC 및 삼상 380 VAC는 사용자 요구사항으로 별도 변형 추적한다. 정확한 모델/SKU별 입력 상수, 결선, 주파수, 정격전류, 제어전원은 해당 모델의 공식 매뉴얼과 표·페이지를 확인하기 전까지 TBD다.
 - BOOSTXL-3PHGANINV의 저전압 DC 평가 범위는 iX7 제품 입력 사양으로 전용하지 않는다.
 - 이 기록은 교육용 공식 자료와 제조사 제품 목록에 대한 1차 검토다. 모든 수식의 전면 변환, SKU별 매뉴얼 검증, 외부 전문가 승인, 시뮬레이션 또는 하드웨어 검증을 의미하지 않는다. **NO STACK / NO POWER** 유지.
+
+
+## 2026-12-01 — Chapter 04 full AC/RLC/three-phase equation review and iX7 manual access audit
+
+### Educational primary references
+
+1. **OpenStax, University Physics Volume 2, §15.2 “Simple AC Circuits”** — https://openstax.org/books/university-physics-volume-2/pages/15-2-simple-ac-circuits  
+   Supports the sinusoidal AC source model, resistor/capacitor/inductor phase relationships, reactance, RMS conventions and phasor treatment. The chapter's R/L/C ideal-model equations were checked against this section. OpenStax uses its own phase convention in places; AEL Chapter 04 explicitly defines φ = θ_v − θ_i and labels lagging/leading signs to avoid silently importing a different convention.
+
+2. **OpenStax, University Physics Volume 2, §15.3 “RLC Series Circuits with AC”** — https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac  
+   Supports series RLC impedance, reactance cancellation, phasor phase angle and current/voltage relationships. The Chapter 04 series RLC expressions and resonance condition were cross-checked under the stated ideal series-circuit assumptions.
+
+3. **OpenStax, University Physics Volume 2, §15.4 “Power in an AC Circuit”** — https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit  
+   Supports p(t)=v(t)i(t), RMS-based average real power and the relation between phase angle and power factor. Chapter 04 separates the sinusoidal displacement power factor from true PF under current distortion.
+
+4. **U.S. Department of Energy, DOE-HDBK-1011/3-92, Electrical Science, Volume 3, ES-09 “Three-Phase Circuits”, Rev. 0** — https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf  
+   - ES-09 pp.17–20: balanced three-phase systems, 120° phase separation, Y/Δ line/phase voltage and current relations, and balanced-load total P/Q/S.
+   - ES-09 pp.23–26: unbalanced three-phase load context and why balanced shortcuts must not be generalized.
+   - This is an archived DOE training handbook, not a product standard or iX7 design approval.
+
+### LS Mecapion official product and manual primary sources
+
+5. **LS Mecapion official drive product list** — https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive  
+   The public table lists:
+   - iX700M: AC 380–480 V.
+   - iX7M: AC 200–240 V.
+   - iX7NH: AC 100–120 V and AC 200–240 V.
+   The listing provides product-series voltage ranges and ratings. It does **not** establish each exact order code's allowed single-/three-phase wiring or prove one SKU supports both of the AEL-002 target input variants.
+
+6. **LS Mecapion official iX700M manual post** — https://lsmecapion.com/bbs/board.php?bo_table=manual&wr_id=12652  
+   Lists “iX700M DRIVE 400[V] 매뉴얼 Ver1.4”; attachment shown as `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf`.
+
+7. **LS Mecapion official iX7M manual post** — https://lsmecapion.com/bbs/board.php?bo_table=manual&page=1&wr_id=12633  
+   Lists “iX7M DRIVE 매뉴얼 Ver1.3”; attachment shown as `iX7M_KOR_Ver1.3_260605.pdf`.
+
+8. **LS Mecapion official iX7NH manual post** — https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12433  
+   Lists “iX7NH DRIVE 200[V] 매뉴얼 Ver1.7”; attachment shown as `iX7NH_KOR_Ver1.7_260605.pdf`.
+
+### Exact access limitation and review disposition
+
+- The official manual index/post metadata for all three models was retrievable.
+- The iX700M attachment link was followed, but the manufacturer's download endpoint returned an error page stating “잘못된 접근입니다” (“invalid access”). Search indexing exposed the iX7M/iX7NH attachment names and revisions but not their PDF body text.
+- Consequently, **no claim is made that the contents of these three manuals were fully reviewed**. Input phase, terminal wiring, frequency range, input-current rating, control supply, protection, DC-link and regeneration specifications remain unverified at model/SKU level.
+- AEL-002 user requirements remain distinct: **single-phase 220 VAC input variant** and **three-phase 380 VAC input variant**. Do not infer one common SKU supports both. Exact iX7 model/order code mapping remains TBD until the relevant PDF body and exact order-code table can be inspected.
+- BOOSTXL-3PHGANINV low-voltage evaluation platform remains a separate control/sensing/gate-drive evaluation path; it is not the iX7 AC-input product baseline.
+
+### Equation and numerical review
+
+- Chapter 04 display equations: 81 blocks converted to plain-text/Unicode; 107 inline math expressions converted; GitHub re-fetch confirms zero backslash/LaTeX markup.
+- Added 21 core-equation reading cards, each with Korean verbal reading, symbol/unit definitions, applicability assumptions, semantic/dimensional check, learning rationale and AEL-002 application.
+- Rechecked: 50 Hz period/angular frequency; 24 V RMS peak/peak-to-peak conversion; series RL impedance/phase/current; balanced Y and Δ examples; single-phase P/Q/S; balanced three-phase P/Q/S; current THD; true PF approximation.
+- Corrected balanced three-phase example rounding to S≈3.603 kVA, P≈2.882 kW, Q≈2.162 kvar.
+- Added four Chapter 04 regression tests: no LaTeX, 81 display equation labels, 21 complete equation-reading cards, official manual uncertainty/product boundary, and three-phase numeric recomputation.
+- This is a source-backed educational consistency review, not an independent external expert sign-off, product safety review, simulation or hardware test. **NO STACK / NO POWER** remains active.
