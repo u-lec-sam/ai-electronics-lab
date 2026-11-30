@@ -646,7 +646,8 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(invariant, protocol)
         self.assertIn("Run next task", operator)
         self.assertIn("Copy for new chat", operator)
-        self.assertIn("24 V or 48 V", operator)
+        self.assertIn("Do not assume 24 V, 48 V", operator)
+        self.assertNotIn("separate 24-V or 48-V DC auxiliary source", operator)
 
     def test_ael002_auxiliary_power_architecture_is_source_neutral(self):
         design = (
