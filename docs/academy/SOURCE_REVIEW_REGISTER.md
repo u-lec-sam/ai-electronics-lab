@@ -513,3 +513,26 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 **Review result:** the chapter's derived equations and initial/final-value behavior agree with the cited RC/RL treatments. The chapter adds explicit sign-convention discussion, unit checks, component non-idealities, AEL-002 context and safety boundaries. The source pages are general educational references, not AEL-002 component specifications or product validation.
 
 **Limit:** this is a first-pass source and equation consistency review. It is not independent expert approval, manufacturer component qualification, simulation, target firmware validation or hardware testing. NO STACK / NO POWER remains active.
+
+
+## 2026-12-01 — Engineering Academy Chapter 04 AC/삼상 이론 및 AEL-002 제품 경계 1차 검토
+
+**교육용 AC/삼상 출처**
+
+- OpenStax, *University Physics Volume 2*, §15.2 “Simple AC Circuits”: https://openstax.org/books/university-physics-volume-2/pages/15-2-simple-ac-circuits — 정현파, 페이저, R/L/C 리액턴스, 위상 및 RMS 설명의 기초 대조.
+- OpenStax, *University Physics Volume 2*, §15.3 “RLC Series Circuits with AC”: https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac — 직렬 RLC 임피던스·위상·공진 관계 대조.
+- OpenStax, *University Physics Volume 2*, §15.4 “Power in an AC Circuit”: https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit — 순간전력, 평균전력, RMS와 변위각의 관계 대조.
+- U.S. Department of Energy, DOE-HDBK-1011/3-92, *Electrical Science, Volume 3*, ES-09 “Three-Phase Circuits”, Rev. 0, pp. 17–20: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf — 평형 3상 120° 위상, Y/Δ 선간·상 관계, 평형 3상 P/Q/S 관계 대조.
+
+**AEL-002 제품 참조에 관한 제조사 1차 자료**
+
+- LS메카피온 공식 드라이브 제품 목록: https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive — iX700M: AC 380–480 V; iX7M: AC 200–240 V; iX7NH: AC 100–120 V 및 AC 200–240 V로 제품군별 입력 전압 범위를 구분해 기재.
+- LS메카피온 공식 매뉴얼 목록: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo — iX700M DRIVE 400 V Ver1.4, iX7M DRIVE Ver1.3, iX7NH DRIVE 200 V Ver1.7 등 모델별 문서를 별도로 제공.
+
+**검토 결과 및 적용 제한**
+
+- Chapter 04의 사인파 RMS 정의, R/L/C 임피던스와 위상, 직렬 RLC, 평형 Y/Δ 선간·상 관계, 평형 삼상 P/Q/S 공식은 OpenStax 및 DOE 자료와 1차 대조했다.
+- 제조사 공개 목록은 iX7 계열이 단일 입력 정격이 아니라 모델별 전압 범위를 갖는다는 점을 뒷받침한다. 제품 목록만으로 특정 모델의 단상/삼상 결선 가능 여부를 추론하지 않는다.
+- AEL-002의 단상 220 VAC 및 삼상 380 VAC는 사용자 요구사항으로 별도 변형 추적한다. 정확한 모델/SKU별 입력 상수, 결선, 주파수, 정격전류, 제어전원은 해당 모델의 공식 매뉴얼과 표·페이지를 확인하기 전까지 TBD다.
+- BOOSTXL-3PHGANINV의 저전압 DC 평가 범위는 iX7 제품 입력 사양으로 전용하지 않는다.
+- 이 기록은 교육용 공식 자료와 제조사 제품 목록에 대한 1차 검토다. 모든 수식의 전면 변환, SKU별 매뉴얼 검증, 외부 전문가 승인, 시뮬레이션 또는 하드웨어 검증을 의미하지 않는다. **NO STACK / NO POWER** 유지.
