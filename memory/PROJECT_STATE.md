@@ -973,3 +973,12 @@ This entry supersedes earlier statements in this file that the native schematic 
 - AEL-002 upstream auxiliary source remains unspecified: type, nominal/min/max voltage, continuous/peak power, isolation relationship, startup/hold-up/brownout and transient/EMI envelope remain TBD. No input topology, regulator, fuse, connector or protection part selected. `+3V3_MCU` is required; `+5V_IF` and `+5V_BUS_ISO` remain conditional; `+1V2_CORE` is internal MCU VREG.
 - **PERSISTED / VALIDATION PENDING** until every changed file is re-fetched, commit metadata is checked, and exact latest-head CI is inspected. NO STACK / NO POWER; no physical assembly, copper, energization, motor drive, HIL or hardware tests.
 - Next: refresh current branch tip, re-fetch and inspect all changed files, retrieve exact-head Push/PR CI if available, and inspect the artifact containing the newly exported netlist/ERC/DRC reports. Then ask for the actual upstream auxiliary source contract if still absent.
+
+
+## User correction — iX7 series is the AEL-002 reference (2026-11-30)
+
+The user explicitly reiterated that the product example/reference already supplied for AEL-002 is the **LS Mecapion iX7 series**. Treat iX7 as the standing product-family reference in all future AEL-002 discussions and research; do not ask the user again what example/product family they meant. The target product input requirements already stated by the user remain **three-phase 380 VAC and single-phase 220 VAC**. Do not silently replace those target requirements with one specific iX7 model's ratings.
+
+Use official LS Mecapion iX7-series manuals and product-family pages as primary research sources. Distinguish model variants: official product listings identify iX700M as AC 380–480 V (multi-axis modular family), iX7M as AC 200–240 V, and iX7NH as AC 100–120/200–240 V. The iX7NH manual search extract identifies separate main-power and control-power inputs, with model-dependent control supply ranges (100–120 V or 200–240 V AC); this is a useful architecture precedent, not proof that all iX7 models share one control-power contract. Record model, manual revision, page/table and exact applicability before transferring any numerical rating to AEL-002.
+
+The assistant's previous request for the user to restate the product example was an error. Future work must first research the known iX7 reference documentation. Only ask the user about genuinely product-specific decisions not inferable from the reference manuals or previously supplied AEL-002 requirements. Preserve NO STACK / NO POWER.
