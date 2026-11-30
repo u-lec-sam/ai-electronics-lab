@@ -74,9 +74,12 @@ def main() -> int:
         errors.append(f"Pin audit must have exactly rows 1..100; found {len(expected)} rows")
     if embedded != actual:
         mismatches = sorted(
-            number for number in set(actual) | set(embedded)
-            if actual.get(number) != embedded.get(number)
-        , key=int)
+            (
+                number for number in set(actual) | set(embedded)
+                if actual.get(number) != embedded.get(number)
+            ),
+            key=int,
+        )
         errors.append(f"Embedded schematic symbol differs from library at pins: {', '.join(mismatches)}")
     for number in sorted(set(actual) & set(expected), key=int):
         actual_type, name = actual[number]
