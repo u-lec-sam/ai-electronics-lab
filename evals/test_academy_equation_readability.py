@@ -172,6 +172,7 @@ if __name__ == "__main__":
         self.assertNotIn("boldsymbol", text)
         self.assertNotIn("frac", text)
         self.assertNotIn("sqrt2", text)
+        self.assertNotIn("^circ", text)
         self.assertEqual(text.count("16. AEL-002의 iX7 제품 입력"), 1)
         self.assertEqual(text.count("### 16번"), 1)
         self.assertIn("f_r = s × f_s", text)
