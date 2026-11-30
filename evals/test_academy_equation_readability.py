@@ -82,7 +82,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
 
     def test_chapter_04_uses_current_ael002_ix7_input_boundary(self):
         text = CHAPTER_04.read_text(encoding="utf-8")
-        self.assertIn("LS메카피온 **iX7 series**", text)
+        self.assertIn("LS메카피온 iX7 series", text)
         self.assertIn("단상 220 VAC", text)
         self.assertIn("삼상 380 VAC", text)
         self.assertIn("BOOSTXL", text)
