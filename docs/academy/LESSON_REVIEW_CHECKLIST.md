@@ -308,5 +308,5 @@
 - [x] 커패시터 ESR/누설/DC bias, 인덕터 Isat/RMS/DCR/core loss, 저항 펄스·열 조건을 구분했다.
 - [x] OpenStax University Physics Vol. 2 §10.5 및 §14.4와 핵심 RC/RL 응답을 교차 대조했다.
 - [x] GitHub 재조회에서 잔존 역슬래시/LaTeX 0개를 확인했다.
-- [ ] exact final HEAD CI에서 장별 회귀 테스트 실행 및 성공 확인 전까지 테스트 통과로 표시하지 않는다.
+- [x] GitHub Actions Push CI run #1102, exact SHA `fff23401f2e904facbc44992a2f49ebc9b493854`: unittest 70개 실행/통과, Chapter 03 신규 검사 4개 모두 `ok`. scaffold + KiCad jobs success. KiCad: schematic↔PCB 43/43 net assignment match, ERC 0/0, DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. PR-triggered CI was not observed.
 - [x] AEL-002 실물 연결·전원 인가·모터 구동을 지시하지 않고 NO STACK / NO POWER를 유지했다.

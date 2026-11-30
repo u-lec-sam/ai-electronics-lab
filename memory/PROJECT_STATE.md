@@ -1005,3 +1005,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Updated the chapter equation audit, Academy review checklist, source review register, project dashboard and operator continuation task. All are on this branch; final re-fetch and exact-head CI remain closeout gates.
 - Academy conversion status: 3/20 chapters (01, 02, 03); Chapter 00 and 04–19 remain incomplete. Next task: Chapter 04 AC circuits and three-phase power.
 - **NO STACK / NO POWER** remains in force. No physical assembly, power application, motor drive, HIL or hardware testing was performed.
+
+
+## 2026-12-01 — Chapter 03 exact-head validation evidence
+
+- Exact candidate SHA `fff23401f2e904facbc44992a2f49ebc9b493854`, Push CI run #1102 (`46514155225`): completed success, both scaffold and KiCad jobs success.
+- Unittest command ran **70 tests, OK**. Chapter 03 regression methods all passed: LaTeX-free file, all 19 equations with all annotation fields, original topic coverage, and key equation families.
+- KiCad job freshly exported the native schematic netlist: 43 pin-to-net assignments across 13 components; PCB validator confirmed all 43 connected assignments match across 13 footprints. ERC 0 errors/0 warnings. DRC 0 geometry violations, 37 unconnected pads expected at placement-only checkpoint, 0 footprint errors. Report artifact 15424316245.
+- PR-triggered CI for this exact SHA was not observed. Push CI is the confirmed evidence. No copper routing, hardware build, assembly, power application or motor operation is claimed.
+- AEL-002 remains **NO STACK / NO POWER**. PR #3 remains Open/Draft/Unmerged.

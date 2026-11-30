@@ -40,7 +40,7 @@
 | 00 | 미착수 | 원문은 패턴 미탐지, 의미 검토 및 독음/조건 확인 전 |
 | 01 | **완료(표기 변환 및 1차 의미 검토)** | 9개 표시 수식 변환, 각 수식 독음·변수·단위·조건 기록, 재조회 후 잔존 LaTeX 패턴 0 |
 | 02 | **완료(표기 변환 및 1차 의미 검토)** | 2.1~13절 전체 재작성, 52개 수식 표기·53개 읽기 주석, 13개 학습 이유, 의미·단위·조건 검토, 재조회 후 잔존 LaTeX 0 |
-| 03 | **완료(표기 변환·1차 의미 검토·재조회)** | 19개 수식 표기 및 19개 독음/기호·단위/조건/의미/학습 이유/AEL-002 적용 주석. GitHub 재조회 후 역슬래시 0개. 회귀 테스트 실행은 exact-head CI 결과 대기 |
+| 03 | **완료(표기·의미 검토·재조회·회귀 통과)** | 19개 수식 표기와 필수 주석 각 19개, LaTeX 0개. exact-head Push CI run #1102에서 70개 테스트 통과(Chapter 03 검사 4개 포함) |
 | 04–19 | 미착수 | 기존 감사 스냅샷 기준 미변환 또는 별도 의미 검토 미실시 |
 
 ## 요약
@@ -100,4 +100,4 @@
 - 실제 부품 한계: MLCC DC bias/온도/노화, 커패시터 ESR·누설·리플, 인덕터 Isat·RMS·DCR·코어 손실, 저항 펄스 에너지·전압·열 디레이팅을 유지했다.
 - GitHub 재조회 결과: 16,462자, 역슬래시/LaTeX 0개, 수식 라벨 19개, 명시적 표기 19개, 독음 19개, 기호·단위 19개, 조건 19개, 의미 검토 19개, 학습 이유 19개, AEL-002 적용 19개.
 - 출처 교차검토: OpenStax University Physics Vol. 2 §10.5 RC Circuits 및 §14.4 RL Circuits의 충전/방전, 시간상수, 초기·최종 상태, 전류/전압 지수응답과 대조했다. 수식 의미는 일치한다. 이는 1차 기술 검토이며 독립 전문가 승인이나 실물 검증이 아니다.
-- 장별 회귀 테스트를 추가했다. 테스트 소스 재조회는 했지만 실행/통과 판정은 정확한 최종 HEAD CI 확인 전까지 미검증이다.
+- GitHub Actions Push CI run #1102 (`46514155225`), exact SHA `fff23401f2e904facbc44992a2f49ebc9b493854`: 전체 workflow success. scaffold unittest **70 tests, OK**; Chapter 03 신규 검사 4개 모두 `ok`. KiCad job도 success: schematic netlist 43 pin-to-net assignments / 13 components; PCB와 43개 연결이 13개 footprint에서 일치; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 37 unconnected pads (NO STACK / NO POWER 배치 단계에서 명시적으로 예상), 0 footprint errors. 아티팩트 `15424316245`. PR-triggered CI는 이 SHA에서 별도로 확인되지 않았다.

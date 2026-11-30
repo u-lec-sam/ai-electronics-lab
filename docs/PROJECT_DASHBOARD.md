@@ -67,7 +67,7 @@
 | 작업 시작 SHA `3f96d907...` Push CI | run #1091 (`46426185220`) success; scaffold + KiCad jobs success | 작업 시작 SHA에서 통과; 이번 문서 변경 이후 SHA의 결과는 별도 확인 필요 |
 | PR #3 시작 시 SHA와 branch ref | `3f96d907...` 일치, PR Open/Draft/Unmerged | 확인됨 |
 | 작업 시작 SHA의 KiCad workflow job | run #1091에서 netlist export/verification, ERC, DRC 단계 success | 자동화 job success; 결과 수치와 실제 하드웨어 검증은 별도 구분 |
-| 작업 시작 SHA의 unittest | run #1091 scaffold job success; Chapter 03 변경 전 실행 | 새 회귀 테스트는 최신 변경 SHA CI에서 확인 필요 |
+| 작업 시작 SHA의 unittest | run #1091 scaffold job success; Chapter 03 변경 전 실행 | run #1102 on exact SHA `fff23401...`에서 unittest 70개 통과(Chapter 03 검사 4개 포함) |
 | PR #4 후보 `dce36180...` PR CI | run `46380708639` 성공 | 해당 PR의 문서/운영 변경만 검증; AEL-002 ERC/DRC 검증 아님 |
 
 빈 workflow/status 응답은 “통과”가 아니다. 실행 기록을 찾지 못했거나 연결 도구가 해당 실행을 반환하지 않은 것이므로 미확인으로 남긴다.
@@ -167,3 +167,11 @@
 - 장별 회귀 테스트를 추가했다. 이번 문서 변경으로 이동한 최종 HEAD의 CI는 완료 후 확인해야 하며, 작업 시작 SHA 3f96d907...의 run #1091 성공을 새 SHA의 통과로 간주하지 않는다.
 - 전체 Academy 변환 완료는 3/20장(01~03)이며 00장 및 04~19장은 미완료다.
 - 다음 Academy 작업: Chapter 04 AC 회로와 3상 전력. NO STACK / NO POWER 유지.
+
+
+## Chapter 03 exact-head CI evidence — 2026-12-01
+
+- GitHub Actions [run #1102](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46514155225), exact SHA `fff23401f2e904facbc44992a2f49ebc9b493854`: workflow success; scaffold + KiCad jobs success.
+- `python -m unittest discover -s evals -p 'test_*.py' -v`: **70 tests, OK**. Chapter 03 readability checks: no LaTeX, 19 complete annotation groups, original RC/RL topic coverage and key equation families — all passed.
+- KiCad netlist: 43 pin-to-net assignments across 13 components; exported schematic mapping matched 43 connected assignments across 13 PCB footprints. ERC: 0 errors / 0 warnings. DRC: 0 geometry violations, 37 unconnected pads intentionally expected at placement-only NO STACK / NO POWER checkpoint, 0 footprint errors. Artifact: [15424316245](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46514155225/artifacts/15424316245).
+- This is software/CAD validation only; it does not certify electrical correctness, completed routing, hardware safety or physical operation. PR-triggered CI was not observed for this SHA.
