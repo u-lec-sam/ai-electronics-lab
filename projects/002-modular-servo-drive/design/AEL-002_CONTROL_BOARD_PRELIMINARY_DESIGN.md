@@ -192,4 +192,4 @@ TI SPRZ496E Rev. E (revised August 2026), silicon revision 0: BOR/XRSn 2.45–3.
 
 ## 12. Native CAD scope
 
-Current native schematic remains U1-only with passive placeholder pin types; PCB remains U1-only with no nets/copper. The above is a design basis, not a claim that circuits are already wired. Exact-HEAD ERC/DRC must be rerun after native circuit capture.
+Current native schematic captures U1 supply/ground/reset/JTAG nets and C1–C10/R1/R2 connections. The PCB contains 13 footprints with matching pad-net assignments and no copper. PR #3 exact-HEAD KiCad CI exported the netlist, verified 43 schematic pin-to-net assignments and the PCB pad-net contract, and reported ERC 0/0 plus DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. The PZ footprint remains provisional, external PWM/ADC/eQEP/MCAN circuits remain TBD, and this is not a routed or released board. **NO STACK / NO POWER**.
