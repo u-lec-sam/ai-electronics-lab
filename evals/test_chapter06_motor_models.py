@@ -21,6 +21,9 @@ class Chapter06MotorModelContractTests(unittest.TestCase):
         for item in ("ω_e", "λ_m", "T_e", "R_θ", "C_θ", "√(3 / 2)", "dω_m/dt"):
             with self.subTest(item=item):
                 self.assertIn(item, self.chapter)
+        for item in ("E_phase,pk", "I_phase,rms", "K_t,q,pk", "I_rms,cycle"):
+            with self.subTest(identifier=item):
+                self.assertIn(identifier, self.chapter)
 
     def test_pmsm_convention_and_ke_kt_definition_are_explicit(self):
         for item in ("진폭 불변(amplitude-invariant)", "상전류 첨두값", "K_t,q,pk", "MathWorks DQ0 모델", "전체 토크식에 3/2를 곱한다", "선간 RMS", "극쌍수"):
