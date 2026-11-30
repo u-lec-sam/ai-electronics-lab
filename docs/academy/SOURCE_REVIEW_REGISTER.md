@@ -457,3 +457,17 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - Automated validator: `scripts/validate_ael002_symbol_pin_types.py` compares all 100 symbol pins against `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`. Exact-HEAD CI for the new validator is pending until the updated PR head runs.
 
 **Limit:** this is symbol electrical-type consistency, not proof of all alternate mux settings, analog front-end suitability, or final external circuit design. C2000Ware/SysConfig generation and target build remain unperformed.
+
+
+## 2026-11-30 — F280039C external interface electrical boundaries
+
+**Primary source:** TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §6.4, §6.6 and §6.13.3.2.3; Tables 6-13 and 6-14. Official PDF: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+
+- §6.6: digital VIH minimum 2.0 V, VIL maximum 0.8 V; VOH/VOL conditions include −4 mA source / 4 mA sink. These characterize MCU logic-level behavior; they do not establish a gate-driver or cable load contract.
+- §6.4: digital and analog input limits are rail-relative; recommended digital input boundary is VSS−0.3 to VDDIO+0.3 and analog input boundary is VSSA−0.3 to VDDA+0.3. Absolute maximum is not a recommended operating point. Do not assume 5-V tolerance.
+- §6.13.3.2.3 / Table 6-13: ADC sampling switch resistance and sampling capacitance vary with reference mode; source impedance and acquisition-window duration must be considered together.
+- Table 6-14: 100-PZ analog pin capacitance is channel-dependent; B3/VDAC is not electrically interchangeable with ordinary ADC channels.
+- TI's ADC overvoltage note warns of shared CMPSS mux disturbance above VDDA+0.3 V. Protection must therefore consider both the exposed channel and cross-channel effects.
+- These are MCU-side boundaries only. External gate-driver, encoder, sensor, fault, CAN bus, cable, isolation and connector specifications remain TBD pending selected equipment/parts.
+
+**Review decision:** use these limits to constrain candidate interface blocks, but do not select component values or claim compatibility without the external source/sink and fault requirements.
