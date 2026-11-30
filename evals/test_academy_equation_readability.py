@@ -30,7 +30,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_02_converted_si_section_has_no_latex(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
         section = text.split("## 2. SI 단위와 차원", 1)[1].split("## 3. 대수와 식 정리", 1)[0]
-        self.assertIsNone(re.search(r"\\\\[A-Za-z]+|\\\\\\\\\\[|\\\\\\\\\\]|\\\\\\\\\\(|\\\\\\\\\\)", section))
+        self.assertNotIn("\\\\", section)
 
     def test_chapter_02_si_equations_have_readings(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
