@@ -263,7 +263,7 @@
 (label "GND" (at 167.78 65.41 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000011"))
 (label "+1V2_CORE" (at 170.32 65.41 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000012"))
 (label "+3V3_MCU" (at 172.86 65.41 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000013"))
-(label "JTAG_TMS" (at 200.00 102.87 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000016"))
+(label "JTAG_TMS" (at 190.00 102.87 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000016"))
 (label "+3V3_MCU" (at 190.00 123.19 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000018"))
 (label "+1V2_CORE" (at 190.00 125.73 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000019"))
 (label "GND" (at 190.00 128.27 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000020"))
