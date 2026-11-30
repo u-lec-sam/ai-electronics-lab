@@ -590,3 +590,12 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - Corrected balanced three-phase example rounding to S≈3.603 kVA, P≈2.882 kW, Q≈2.162 kvar.
 - Added four Chapter 04 regression tests: no LaTeX, 81 display equation labels, 21 complete equation-reading cards, official manual uncertainty/product boundary, and three-phase numeric recomputation.
 - This is a source-backed educational consistency review, not an independent external expert sign-off, product safety review, simulation or hardware test. **NO STACK / NO POWER** remains active.
+
+
+## 2026-12-01 — Chapter 04 exact-head CI result
+
+- Exact SHA `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`, Push CI #1129 (`46532072433`): completed SUCCESS, scaffold + KiCad jobs success.
+- 75 unittest tests passed. All Chapter 04-specific checks passed, including 81 readable display equations/no LaTeX, 21 complete equation-reading cards, iX7 manual-access uncertainty and safety boundary, three-phase numerical recomputation, and the iX7 input-boundary test.
+- KiCad: 43/43 schematic pin-to-net assignments matched PCB pad nets across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations / 37 unconnected pads expected at placement-only NO STACK / NO POWER checkpoint / 0 footprint errors. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46532072433/artifacts/15432032747.
+- No PR-triggered CI was observed for the exact SHA. Push CI is confirmed; PR CI is not.
+- This is automated documentation/code/CAD validation, not external expert sign-off or hardware validation.
