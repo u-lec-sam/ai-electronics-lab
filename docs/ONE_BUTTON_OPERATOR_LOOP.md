@@ -172,14 +172,14 @@ Do not assume the system provides 24 V, 48 V, or an auxiliary AC/DC rail. Compar
 
 ## 2026-11-30 — next task: upstream auxiliary power contract
 
-Compare possible upstream sources for the control board without assuming one exists:
-- externally regulated 3.3 V / 5 V;
-- separate 24-V or 48-V DC auxiliary source;
-- isolated auxiliary supply from the main power-conversion assembly;
-- mains-derived isolated AC/DC supply (conceptual only; no offline power-stage design or safety claim).
+Compare possible upstream sources without assuming one exists:
+- externally regulated 3.3 V;
+- externally regulated 5 V;
+- a separate low-voltage DC auxiliary source with its actual voltage range **TBD**;
+- an isolated auxiliary output from the main power-conversion assembly;
+- a mains/DC-link-derived isolated supply (conceptual comparison only; no offline power-stage design or safety claim).
 
-For each option, record the required input range, isolation boundary, available power/current, startup/brownout behavior, surge/EMI environment, thermal and service implications. Do not select a regulator, fuse, connector, or isolation component until the actual upstream source contract is known. Ask the user only if this unresolved product-level source decision is the sole blocker to further safe work.
-
+For each option, record the actual input range, available continuous/peak power, isolation relationship, startup/brownout/hold-up behavior, transient/surge/EMI environment, thermal and service implications. **Do not use 24 V or 48 V as assumed or default input values.** Do not select a regulator, fuse, connector, or isolation component until the actual upstream source contract is known. Ask the user only for the missing product-level source decision.
 
 ## 2026-11-30 — product-level blocker requiring one user decision
 
