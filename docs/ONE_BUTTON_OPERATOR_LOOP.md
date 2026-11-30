@@ -41,3 +41,17 @@
 - Results are committed to GitHub and tested where applicable.
 
 **Dependencies / blockers:** input voltage/current and board load budget are not yet specified. Use conservative explicitly marked provisional assumptions; do not finalize regulator selection or thermal claims without a budget.
+
+
+## User-facing progress and latency reporting
+
+- Do not leave the user waiting silently during GitHub or other tool operations. When a repository lookup, CI run, file inspection, or multi-step operation is taking noticeable time, send a concise progress message in the conversation as soon as practical.
+- Work incrementally and report useful verified findings while continuing. Do not withhold all results until a long workflow finishes.
+- Explicitly identify the current stage (for example: repository/HEAD lookup, file review, implementation, validation, commit/PR) and distinguish a slow response from an actual tool/API failure.
+- If an operation is blocked, times out, is cancelled, or cannot be verified, say so promptly. Never imply that a cancelled or uncompleted operation succeeded.
+- Before claiming that an instruction or decision is persisted, verify the corresponding GitHub file/commit. Conversation text alone is not repository persistence.
+- Keep progress reports concise and factual; do not send repetitive status-only messages when there is no new information.
+
+## 2026-11-30 — communication reliability requirement
+
+The user explicitly requires prompt notification when GitHub lookups or other long-running work cause delay. This requirement is now part of the operator contract: communicate delays and the reason when known, share independently useful intermediate findings, and clearly report cancellation/failure/unverified status. Do not silently keep the user waiting.
