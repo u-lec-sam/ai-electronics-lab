@@ -42,3 +42,12 @@
 - Added `design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md` to compare regulated 3.3/5-V, low-voltage DC auxiliary, isolated auxiliary and mains/DC-link-derived isolated supply options.
 - The known 3-phase 380-VAC / single-phase 220-VAC main input does not define the control-board auxiliary source. The actual source type, voltage range, available power and isolation relationship remain a product-level input.
 - No 24-V/48-V assumption, regulator, fuse, connector or isolation component is selected. The user must identify the intended upstream source before the power-entry circuit can be finalized.
+
+
+## Final exact-head validation — 2026-11-30
+
+- Latest PR #3 head `4d69b22be3917ebfed3e0f21ea9a9cac3615253d` Push CI [46381073348](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381073348) completed successfully.
+- Both scaffold and KiCad jobs passed. KiCad netlist export/strict validators passed; ERC 0/0; DRC 0 geometry violations / 37 unconnected pads / 0 footprint errors.
+- Artifact [15357584707](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46381073348/artifacts/15357584707) re-inspected and confirms 43 connected pin-to-net assignments across 13 components.
+- PR-triggered CI for the exact SHA was not observed; only the Push CI pass is claimed.
+- Architecture and candidate documents are persisted; regulator/input-protection selection remains blocked on the actual upstream control-board auxiliary source contract.
