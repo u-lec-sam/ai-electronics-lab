@@ -43,3 +43,12 @@ The custom symbol's 100 pin types are now checked against the audit CSV by `scri
 - Pins 61/63 remain bidirectional in the generic symbol because GPIO37/GPIO35 are GPIO I/O defaults; TDO/TDI JTAG mux directions are separately documented as output/input.
 
 The 100-pin type match is a symbol/audit consistency check, not proof that every alternate mux is selected or that the external circuit is complete. Exact-HEAD CI must rerun after these changes. **NO STACK / NO POWER**.
+
+
+## Exact-head revalidation after symbol synchronization — 2026-11-30
+
+- Candidate HEAD: `def82a0728414e29e9adb8adc6bd59ea92221eb8`.
+- Push CI [46379606437](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46379606437) passed the scaffold and KiCad jobs. The symbol validator confirms the external 100-pin symbol, embedded schematic copy and CSV audit agree.
+- Netlist export and strengthened netlist validator passed. ERC: 0 errors / 0 warnings. DRC: 0 geometric violations, 37 unconnected pads, 0 footprint errors. Artifact: [15357942377](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46379606437/artifacts/15357942377).
+- The 37 unconnected pads are the expected ratsnest at the placement-only stage. No copper or zones exist; no routing/fabrication claim is made.
+- PR-triggered CI for this exact SHA was not observed. Push CI is the only confirmed exact-head run.
