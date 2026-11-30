@@ -12,12 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | AEL-002 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 마지막으로 확인한 AEL-002 후보 HEAD | `9d7804005e1402f767d8dc74633866f73032e758` |
+| 마지막으로 확인한 AEL-002 엔지니어링 기준선 HEAD (현황판/가독성 문서 수정 전) | `9d7804005e1402f767d8dc74633866f73032e758` |
 | 관련 PR | [PR #3 — AEL-002 iX7 서보 드라이브](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) |
 | 운영 규칙 PR | [PR #4 — 세션 종료·기록 규칙](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 **브랜치 관계:** 마지막 비교에서 PR #3 후보는 main보다 597개 커밋 앞서고 2개 뒤처져 있으며, 공통 조상은 `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`이다. 즉 단순히 main의 최신 상태와 동일한 브랜치가 아니다. 이 비교는 2026-11-30 조회 결과이며, 브랜치 업데이트 뒤에는 다시 비교해야 한다.
+
+**문서 수정 커밋:** 현황판 생성 및 README/운영 규칙/기억 갱신은 이 작업 브랜치에 추가 커밋으로 기록되었다. 아래 기준선 SHA는 문서 수정 전 엔지니어링 산출물 기준점이며, 현재 브랜치의 최신 HEAD를 뜻하지 않는다. 최신 SHA는 [PR #3 커밋 목록](https://github.com/u-lec-sam/ai-electronics-lab/pull/3/commits)에서 확인하고, CI는 그 SHA와 정확히 일치하는지 확인해야 한다.
 
 **PR #3 HEAD 검증 주의:** 위 SHA는 GitHub에서 커밋 존재를 재확인한 마지막 후보 HEAD다. PR 검색 결과의 본문은 더 오래된 SHA를 표시하고 있어 PR 메타데이터와 브랜치 포인터의 실시간 일치 여부를 이 조회에서 완전히 확인하지 못했다. 따라서 이를 “현재 PR HEAD와 확실히 일치한다”고 단정하지 않는다. 정확한 HEAD 재조회가 필요하다.
 
