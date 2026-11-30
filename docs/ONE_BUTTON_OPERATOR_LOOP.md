@@ -24,26 +24,24 @@
 
 ## Active next task
 
-### AEL-002: verify exact-head KiCad ERC/DRC and strict connectivity validators
+### AEL-002: compare upstream auxiliary power source architectures
 
-**Why now:** The native schematic netlist and PCB pad-net mapping have been exported and verified on the previous PR #3 baseline. The latest symbol-type corrections exposed an embedded-library mismatch that caused ERC to fail, so the corrected exact HEAD must be validated before moving on.
+**Why now:** Native KiCad netlist/pad-net mapping and symbol consistency were validated on the code-bearing PR #3 candidate. The control board still has no implemented external +3V3_MCU source, +5V_IF rail or isolated +5V_BUS rail. The next design dependency is the upstream auxiliary-power contract.
 
 **Scope:**
-- Refresh PR #3 head and exact-head Push/PR CI.
-- Confirm the embedded U1 symbol matches the external library and the 100-row pin electrical audit.
-- Confirm the strengthened schematic/PCB validators reject unexpected connected pins/pads and extra/missing references.
-- Inspect the exact-head KiCad XML netlist, ERC and DRC artifacts; preserve the no-copper and provisional-footprint limitations.
-- If all checks pass, move to the external PWM/ADC/eQEP/MCAN connector-contract review and source-backed low-voltage interface circuits.
-- Do not add copper or routing until stack-up, supply source, AGND/GND tie strategy, and return-path plan are approved.
+- Compare externally regulated 3.3-V/5-V, separate 24-V/48-V DC auxiliary, isolated auxiliary from the main converter, and mains-derived isolated AC/DC options at a conceptual architecture level.
+- For each, document input range, isolation boundary, power/current, protection, startup/brownout, EMI/surge and thermal implications.
+- Preserve the verified internal VREG configuration: VREGENZ low generates +1V2_CORE from VDDIO; +1V2_CORE is not an external supply.
+- Do not select regulators, fuses, connectors, isolation components or ratings until the actual upstream source contract is known.
 
 **Acceptance criteria:**
-- Push and PR CI pass on the exact same PR #3 head.
-- All 100 library pin types match the audit CSV and embedded schematic copy.
-- Netlist and PCB validators pass with zero unexpected connected pins/pads and exact component/footprint refs.
-- ERC has 0 errors and 0 warnings; DRC has 0 geometric violations, with expected unrouted pads documented.
-- Exact-head evidence and remaining limitations are recorded in GitHub.
+- Each source option has explicit assumptions and unresolved requirements.
+- No 24-V, 48-V or mains-derived supply is treated as existing.
+- +3V3_MCU, +5V_IF, isolated +5V_BUS, GND/AGND and chassis domains are mapped without assuming ties.
+- Safety boundaries and NO STACK / NO POWER remain intact.
+- Exact-head CI and GitHub persistence closeout are checked before claiming completion.
 
-**Dependencies / blockers:** use the native CAD files and exact PR head; do not infer mappings from prose. External connector voltage/standard requirements remain TBD. NO STACK / NO POWER. No physical assembly or energization.
+**Dependencies / blockers:** upstream control-board supply source/range and isolation relationship are product-level inputs. Ask one concise question only if this decision is the sole blocker to further safe work.
 
 ## Cross-chat continuation: Run button + Copy button
 
@@ -57,7 +55,7 @@ The two controls are complementary, not alternatives. Never provide only the Run
 **Canonical continuation prompt (use identical text for both controls):**
 
 ```text
-Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 exact-HEAD KiCad ERC/DRC verification after embedded symbol synchronization and strict netlist/PCB validator updates; then continue external low-voltage connector-contract research. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 upstream auxiliary power source architecture comparison for +3V3_MCU, optional +5V_IF and isolated +5V_BUS. Do not assume 24 V, 48 V or mains-derived auxiliary power; record missing requirements and preserve NO STACK / NO POWER. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
 ```
 
 New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
