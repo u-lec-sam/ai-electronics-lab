@@ -93,7 +93,7 @@
 - [저전압 제어 보드 예비 설계](design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md): F280039C PZ 후보, 전원·리셋·디커플링, PWM/ADC/엔코더/CAN FD/JTAG 인터페이스와 예비 pin assignment. [100-pin package map CSV](design/TMS320F280039C_PZ_100PIN_PINMAP.csv).
 - [ADR-002-001 입력 모듈 경계](design/ADR-002-001-INPUT-MODULE-BOUNDARY.md): 입력별 전력 모듈 + 공통 DC 링크/인버터/제어 플랫폼을 우선 제안하되 승인 전 상태로 유지.
 
-**현재 설계 증거 상태:** 시스템 토폴로지와 제어 보드 회로 입력을 문서화했다. 네이티브 KiCad schematic/PCB 파일은 아직 생성하지 않았고, ERC/DRC도 실행하지 않았다. F280039C PZ 전체 핀 번호-심볼 감사, 정확한 풋프린트 랜드패턴, encoder/transceiver 및 전력 인터페이스 전기 사양이 남아 있다. 따라서 이 문서들을 회로도/PCB 완료로 표현하지 않는다.
+**현재 설계 증거 상태:** 시스템 토폴로지와 제어 보드 예비 설계를 문서화했고, 이후 네이티브 KiCad schematic/PCB에 MCU 전원·접지·리셋·JTAG 및 C1–C10/R1/R2 연결을 캡처했다. 정확한 netlist export와 PCB pad-net 매핑은 PR #3의 2026-11-30 CI에서 검증했다. 다만 외부 PWM/ADC/eQEP/MCAN 회로, 공급원·AGND/GND 결합 방식, 최종 랜드패턴, SysConfig 생성물과 타깃 빌드는 미완료다. 이는 예비 제어 보드 캡처이며 출시 회로나 전기적 sign-off가 아니다.
 
 ## 4. 제안 아키텍처
 
@@ -314,28 +314,44 @@ BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널�
 실제 Rs/Ld/Lq/psi_f/p/Iphase/Vdc/Ts/Td/tdead/fPWM/ADC route/PI gains/PM/GM 및 보호 한계는 모두 TBD / NOT MEASURED다. 16장의 FOC-IL-001~012와 FI16-01~25는 설계/Host/SIL 시험 사양이며 물리 시험 완료를 뜻하지 않는다. **NO STACK / NO POWER**.
 
 
-## 18. Native KiCad controller-board capture — 2026-11-29
+## 18. Native KiCad controller-board capture — 2026-11-30
 
 - [Native schematic](hardware/AEL-002_CONTROL_BOARD.kicad_sch)
 - [Native PCB placement checkpoint](hardware/AEL-002_CONTROL_BOARD.kicad_pcb)
 - [Custom F280039C PZ symbol](hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym)
 - [Provisional PZ LQFP100 footprint](hardware/AEL_F28003x.pretty/TMS320F280039C_PZ_LQFP100_PROVISIONAL.kicad_mod)
-- [Pin, package, footprint and connector-contract audit](hardware/F280039C_PZ_CAD_AUDIT.md)
+- [100-pin electrical type audit](hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv)
+- [Power/reset/boot/debug design basis](hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md)
 
-The symbol and footprint each contain 100 numbered pins/pads generated from the existing CSV. The package outline is checked against TI SPRSP61C Rev. C and TI PZ mechanical drawing 4040149/B. The footprint pad dimensions are **provisional**, not a TI-recommended land pattern. The schematic currently places the MCU symbol only; power/decoupling/reset/boot/JTAG and PWM/ADC/eQEP/MCAN circuits are not yet wired. The PCB currently places U1 only; it has no nets or copper routing. Connector electrical levels, isolation and pinouts remain TBD. Do not fabricate or energize. **NO STACK / NO POWER**.
+The schematic now contains U1 plus C1–C10, R1/R2 and four ERC-only PWR_FLAG markers. U1 supply/ground/reset/JTAG nets and all passive pad nets are captured. The PCB contains 13 footprints (U1, C1–C10, R1, R2) with corresponding net assignments. The custom 100-pin symbol electrical types are checked against the 100-row audit CSV by `scripts/validate_ael002_symbol_pin_types.py`.
 
+The footprint is still provisional: its 1.50 × 0.30 mm pad geometry is not a TI-recommended land pattern. External PWM/ADC/eQEP/MCAN interface circuits and connector contracts remain TBD. The PCB is placement-only with **no copper segments or zones**. Do not fabricate or energize. **NO STACK / NO POWER**.
 
-## 19. KiCad CLI validation baseline — 2026-11-29
+## 19. KiCad CLI netlist and placement validation — 2026-11-30
 
-Exact CAD baseline SHA: 28bc565f45d69e7be2af149170f0a874a03244c4.
+Exact PR #3 HEAD: `1ba0771332ce6810efce295c2c03c4203e3bbece`.
 
-- Push CI #838 and PR CI #839: both success on the exact SHA.
-- KiCad 9 schematic ERC: 0 errors, 0 warnings.
-- KiCad 9 PCB DRC: 0 violations, 0 unconnected pads, 0 footprint errors.
-- [ERC/DRC report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228).
+- Push CI [46341926130](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341926130) and PR CI [46341931762](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341931762): success on the exact HEAD.
+- KiCad CLI exported the native schematic as XML netlist. `scripts/validate_ael002_netlist.py`: **43 pin-to-net assignments verified across 13 components**.
+- `scripts/validate_ael002_pcb_netlist.py`: CI step passed; direct inspection of the committed PCB confirms the same 43 pad-to-net assignments across 13 footprints, with no extra copper.
+- Schematic ERC: **0 errors, 0 warnings**.
+- PCB DRC: **0 geometry/clearance/silkscreen violations, 37 unconnected pads, 0 footprint errors**. The 37 unconnected pads are expected at this placement-only, no-copper checkpoint; they are not a routed-board pass.
+- [Netlist and ERC/DRC artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341931762/artifacts/15342745449).
 
-**Interpretation limit:** schematic ERC is zero because this checkpoint contains only the MCU symbol and passive placeholder pin types; it is not a completed electrical schematic. PCB DRC covers only U1 placement and footprint geometry; the board has no nets or routing. The 1.50 × 0.30 mm pads remain provisional, not a TI-recommended land pattern. No power/reset/boot/JTAG/I/O circuits are wired yet. **NO STACK / NO POWER**.
+The ERC result does not prove electrical completeness: connector circuits and external supply contracts remain absent/TBD. The DRC result does not prove routed connectivity, manufacturing readiness or electrical safety. The provisional 1.50 × 0.30 mm PZ pads are not a TI-recommended land pattern. **NO STACK / NO POWER**.
 
+## 20. F280039C electrical design basis and symbol-type correction — 2026-11-30
+
+- [100-pin electrical type audit](hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv)
+- [Power/reset/boot/JTAG/cJTAG design basis](hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md)
+- [PWM/ADC/eQEP/MCAN connector contracts](hardware/F280039C_CONNECTOR_CONTRACTS.md)
+- [CAD audit](hardware/F280039C_PZ_CAD_AUDIT.md)
+
+The corrected mux allocation remains eQEP1 GPIO6/7/9 at PZ97/84/90 (mux 5) and MCAN GPIO60/61 at PZ44/91 (mux 3). GPIO50/51 at PZ9/10 are an alternate MCAN choice but conflict with eQEP1 A/B and are not allocated simultaneously.
+
+The 100-pin symbol audit found nine symbol-type corrections: B3/VDAC pin 16 and analog-only pins 35–42 are inputs, not bidirectional. Pins 22/23 support ADC input and DAC output alternatives and are represented as bidirectional; pins 61/63 remain bidirectional in the generic symbol because their GPIO defaults are I/O, while the TDO/TDI mux alternatives have output/input direction respectively. The audit CSV now records these distinctions. A new CI validator compares all 100 KiCad symbol pin types with the audit CSV.
+
+TI SPRSP61C Rev. C Table 5-1 identifies the selected signal pin types; §6.13 documents the analog/DAC multiplexing. The audit is a generic pin-symbol contract, not a final selected peripheral mux assignment. C2000Ware/SysConfig output and target firmware build remain unavailable/unperformed. Connector electrical levels, isolation, external supply and AGND/GND strategy remain TBD. **NO STACK / NO POWER**.
 
 ## 20. F280039C electrical design basis — 2026-11-30
 
