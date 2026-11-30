@@ -310,3 +310,18 @@
 - [x] GitHub 재조회에서 잔존 역슬래시/LaTeX 0개를 확인했다.
 - [x] GitHub Actions Push CI run #1102, exact SHA `fff23401f2e904facbc44992a2f49ebc9b493854`: unittest 70개 실행/통과, Chapter 03 신규 검사 4개 모두 `ok`. scaffold + KiCad jobs success. KiCad: schematic↔PCB 43/43 net assignment match, ERC 0/0, DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. PR-triggered CI was not observed.
 - [x] AEL-002 실물 연결·전원 인가·모터 구동을 지시하지 않고 NO STACK / NO POWER를 유지했다.
+
+
+## U. Engineering Academy Chapter 04 — AC 회로·삼상 전력 및 AEL-002 제품 경계
+- [ ] 주기·주파수·각주파수·위상과 ABC 상순서의 부호/기준을 정의했다.
+- [ ] RMS 정의와 순수 사인파의 1/√2 관계를 유도하고, 비정현파에 단순 사인파 계수를 적용하지 않는다.
+- [ ] 페이저는 단일 주파수 정현파 정상상태라는 적용 조건을 명시했다.
+- [ ] R/L/C 임피던스의 부호와 전류 선행/지상 관계, 직렬 RLC 공진 조건을 검산했다.
+- [ ] Y/Δ 관계는 벡터 차에서 유도하고 평형 조건을 명시했다.
+- [ ] 단상·평형 삼상 P/Q/S 및 DPF/진역률의 가정과 단위를 구분했다.
+- [ ] 전류 THD와 고조파 차수/RMS 정의, 전압 왜곡이 있을 때 근사식의 한계를 명시했다.
+- [ ] LS메카피온 iX7 series를 AEL-002 제품 참조로 사용하고, 단상 220 VAC와 삼상 380 VAC를 별도 입력 변형으로 추적했다.
+- [ ] iX700M/iX7M/iX7NH의 공개 전압 범위를 모델별로 구분하고, 공개 목록만으로 상수/단상 지원 여부를 단정하지 않았다.
+- [ ] BOOSTXL 24~48 VDC 평가 범위를 AEL-002 제품 입력 정격과 혼동하지 않았다.
+- [ ] 정확한 SKU, 입력 결선, 정격, DC 링크, 보호·회생·열 조건을 공식 모델 매뉴얼 확인 전까지 TBD로 유지했다.
+- [ ] 실습은 계산/시뮬레이션 범위이며 상용전원 배선·측정·전원 인가를 지시하지 않는다. **NO STACK / NO POWER** 유지.
