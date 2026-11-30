@@ -8,8 +8,11 @@ def main():
     root=ET.parse(Path(sys.argv[1] if len(sys.argv)>1 else "ael002-control-board.net")).getroot()
     actual={}
     for net in root.findall("./nets/net"):
+        net_name=net.attrib["name"].lstrip("/")
+        if net_name.startswith("unconnected-"):
+            continue
         for node in net.findall("node"):
-            actual[(node.attrib["ref"],node.attrib["pin"])]=net.attrib["name"].lstrip("/")
+            actual[(node.attrib["ref"],node.attrib["pin"])]=net_name
     expected={}
     def pins(ref,numbers,net):
         for number in numbers: expected[(ref,str(number))]=net
@@ -24,13 +27,20 @@ def main():
     pins("R1",[1],"+3V3_MCU");pins("R1",[2],"MCU_XRSN")
     pins("R2",[1],"+3V3_MCU");pins("R2",[2],"JTAG_TMS")
     errors=[(k,want,actual.get(k)) for k,want in expected.items() if actual.get(k)!=want]
+    unexpected=sorted(set(actual)-set(expected))
     if errors:
         for (ref,pin),want,got in errors: print(f"ERROR {ref}.{pin}: expected {want}, got {got}")
-        print("Observed netlist nets:", sorted(set(actual.values())))
+    if unexpected:
+        for ref,pin in unexpected: print(f"ERROR unexpected connected pin: {ref}.{pin} -> {actual[(ref,pin)]}")
+    if errors or unexpected:
+        print("Observed connected netlist nets:", sorted(set(actual.values())))
         return 1
     refs={c.attrib["ref"] for c in root.findall("./components/comp")}
-    missing=sorted(set(["U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"])-refs)
-    if missing: print("ERROR missing components:",", ".join(missing));return 1
+    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"}
+    missing=sorted(expected_refs-refs)
+    extra=sorted(refs-expected_refs)
+    if missing or extra:
+        print("ERROR component reference mismatch; missing:",", ".join(missing),"extra:",", ".join(extra));return 1
     print(f"PASS: {len(expected)} pin-to-net assignments verified across {len(refs)} components")
     return 0
 if __name__=="__main__": raise SystemExit(main())
