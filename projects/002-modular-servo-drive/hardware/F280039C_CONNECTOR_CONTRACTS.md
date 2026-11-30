@@ -101,3 +101,6 @@ The following are MCU-side constraints only. They do **not** define the voltage,
 
 - TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §6.4 absolute maximum / recommended operating conditions, §6.6 Digital and Analog I/O electrical characteristics, §6.13.3.2.3 ADC Input Model, Tables 6-13 and 6-14: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
 - TI product documentation lists SPRSP61C Rev. C as the device datasheet: https://www.ti.com/product/TMS320F280039C
+
+
+See [AEL-002 external interface block architecture](../design/AEL-002_EXTERNAL_INTERFACE_BLOCK_ARCHITECTURE.md) for candidate block boundaries, signal paths and a cross-interface requirement-gap register. This does not approve external voltage standards or component values.
