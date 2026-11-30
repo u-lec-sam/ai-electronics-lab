@@ -823,3 +823,13 @@
 ## 2026-11-30 — C2000Ware/SysConfig source baseline
 
 Latest TI listed SDK is C2000Ware 26.02.00.00.LTS (2026-09-30); release notes list F28003x device_support and DriverLib 26.02.00.00, validated minimum CCS 21.0.1 / compiler 25.11.1.LTS. Official SysConfig documentation confirms package-specific PinMux and generated initialization; GPIO_setPinConfig() uses pin_map.h constants. Download is export-controlled; this session did not install SDK, generate .syscfg output or build target firmware. Next gate: exact TMS320F280039C / F28003x_100PZ SysConfig project and compare generated pinmux to SPRSP61C Table 5-1.
+
+## 2026-11-30 — native power/reset/debug capture checkpoint
+
+- Latest branch HEAD at this checkpoint: 6464ef0d3dbdb77b6a01f91839f387938bc8a9ec; native schematic capture commit.
+- Captured C1-C4 100nF VDDIO, C5 2.2uF VDDA, C6-C9 3.3uF candidate VDD (13.2uF nominal; DC-bias derating pending), R1 4.7k XRSn pull-up, C10 optional DNP 100nF filter.
+- Added U1 named nets for VDDIO/VDDA, VDD, VSS, VSSA/VREFLO, VREFHI TBD, VREGENZ low, XRSn, and JTAG/cJTAG pins. Zero-pin Flash boot is explicitly no external strap; USER OTP/security/recovery policy remains TBD.
+- Exact SHA: Push run 46334572236 and PR run 46334577679 succeeded. KiCad 9 ERC 0 errors / 0 warnings; DRC 0 violations / 0 unconnected pads / 0 footprint errors. ERC is not electrical sign-off because U1 pins retain passive placeholder types. DRC remains U1-only placement, no nets/copper.
+- PCB netlist has not yet been propagated. Passive placement, power/ground return copper and signal routing remain outstanding; do not claim them.
+- C2000Ware 26.02.00.00.LTS requires TI export approval; not installed. No exact-part SysConfig generation or target build. External 3V3 source and AGND/GND tie strategy remain TBD.
+- Keep official PZ land pattern provisional, PR #3 Open/Draft/Unmerged, NO STACK / NO POWER.

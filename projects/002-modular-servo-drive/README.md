@@ -345,3 +345,13 @@ Exact CAD baseline SHA: 28bc565f45d69e7be2af149170f0a874a03244c4.
 - [CAD audit](hardware/F280039C_PZ_CAD_AUDIT.md)
 
 Corrected mux allocation: eQEP1 GPIO6/7/9 PZ97/84/90; MCAN GPIO60/61 PZ44/91. GPIO50/51 PZ9/10 are valid MCAN alternatives but conflict with eQEP1 A/B. These documents define verified TI constraints and candidate design choices; no circuits have yet been wired in the native schematic, and PCB remains U1-only with no nets or copper. Existing ERC/DRC zero findings apply only to the earlier MCU-only/U1-only checkpoint, not to a completed circuit. NO STACK / NO POWER.
+
+## 21. Native KiCad power/reset/debug capture — 2026-11-30
+
+- Native schematic contains C1-C4 100nF VDDIO decouplers, C5 2.2uF VDDA decoupler, C6-C9 3.3uF candidate VDD capacitors (13.2uF nominal total; verify effective capacitance under DC bias), R1 4.7k XRSn pull-up, and C10 optional DNP 100nF XRSn filter.
+- Named nets attach to U1 pins: +3V3_MCU, +1V2_CORE, GND, AGND, MCU_XRSN, ADC_VREFHI_TBD, JTAG_TCK/TMS/TDI/TDO. VREGENZ is tied low for internal VREG; VREFLO returns to AGND/VSSA.
+- Zero-pin Flash boot has no external strap resistors. USER OTP boot configuration, JTAGLOCK and recovery policy remain firmware/security release gates.
+- External 3.3V source, AGND/GND PCB tie strategy, reset supervisor and debug header remain TBD. No external I/O transceiver/receiver or connector circuits were guessed.
+- Exact schematic capture SHA: 6464ef0d3dbdb77b6a01f91839f387938bc8a9ec. Push run 46334572236 and PR run 46334577679 succeeded; KiCad 9 ERC 0 errors / 0 warnings. This confirms parse/ERC only: U1 pins still have passive placeholder electrical types, so electrical pin-type ERC review remains open.
+- PCB remains U1-only; the new schematic netlist has not yet been propagated to PCB. No passive footprint placements, power copper, ground-return copper or signal routing are claimed. Official F280039C PZ footprint remains provisional, not a TI-recommended land pattern.
+- C2000Ware 26.02.00.00.LTS installer requires TI export approval; not installed. No exact-part SysConfig generation, target build or physical test performed. NO STACK / NO POWER.

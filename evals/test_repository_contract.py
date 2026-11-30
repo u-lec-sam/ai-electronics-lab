@@ -605,5 +605,20 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("GPIO60/61", prelim)
         self.assertIn("GPIO6/7/9", prelim)
 
+    def test_ael002_native_power_reset_debug_capture(self):
+        sch_path = ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch"
+        sch = sch_path.read_text(encoding="utf-8")
+        for ref in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "R1"):
+            with self.subTest(reference=ref):
+                self.assertIn(f'"{ref}"', sch)
+        for net in ("+3V3_MCU", "+1V2_CORE", "GND", "AGND", "MCU_XRSN", "ADC_VREFHI_TBD", "JTAG_TCK", "JTAG_TMS", "JTAG_TDI", "JTAG_TDO"):
+            with self.subTest(net=net):
+                self.assertIn(f'(label "{net}"', sch)
+        for value in ("100nF", "2.2uF", "3.3uF", "4.7k", "DNP optional XRSn filter"):
+            with self.subTest(value=value):
+                self.assertIn(value, sch)
+        self.assertIn("Zero-pin Flash boot", sch)
+        self.assertIn("External reset driver must be open-drain", sch)
+
 if __name__ == "__main__":
     unittest.main()

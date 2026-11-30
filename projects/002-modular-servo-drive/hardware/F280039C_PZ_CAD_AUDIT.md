@@ -21,3 +21,15 @@ Next: wire every VDDIO/VDD/VSS/VDDA/VSSA/VREF pin, decoupling, VREGENZ, XRSn sup
 - Added power/reset/boot/debug design basis and explicit connector contracts. No circuits have yet been wired in native schematic; no board nets/copper.
 - SPRZ496E Rev. E (2026-08) silicon revision 0 advisories tracked: BOR/XRSn, CMPSS/AGPIO/ADC, ePWM trip/blanking, eQEP index/direction and MCAN same-ID Tx order.
 - cJTAG is supported with TMS/TCK; TDI/TDO can be repurposed as GPIO in cJTAG.
+
+## 2026-11-30 — first native power/reset/debug capture
+
+- AEL-002_CONTROL_BOARD.kicad_sch now contains 11 actual symbol instances: C1-C4 100nF (one per VDDIO pin), C5 2.2uF (VDDA), C6-C9 3.3uF candidates (VDD; 13.2uF nominal aggregate), C10 DNP optional 100nF XRSn filter, and R1 4.7k XRSn pull-up.
+- U1 power/reference/reset/debug pins have named nets: VDDIO and VDDA to +3V3_MCU; VDD to +1V2_CORE; VSS to GND; VSSA/VREFLO to AGND; VREFHI remains ADC_VREFHI_TBD; VREGENZ to GND for internal VREG; XRSn to MCU_XRSN; JTAG TCK/TMS/TDI/TDO separately labeled.
+- Zero-pin Flash boot is documented as no external strap resistor; USER OTP/JTAGLOCK/recovery configuration is not finalized.
+- XRSn external driver contract remains open-drain only. No reset supervisor was selected. Raw XRSn is not fanned out.
+- Exact capture SHA 6464ef0d3dbdb77b6a01f91839f387938bc8a9ec: Push and PR CI succeeded; KiCad 9 ERC 0 errors / 0 warnings. ERC limitation: U1 custom symbol still uses passive placeholder pin types, so this is a syntactic/connectivity check, not electrical-type sign-off.
+- PCB still contains U1 only. Schematic-to-PCB netlist transfer, passive placement and power/return routing are not yet done. No copper or routing claim.
+- 3.3V source tolerance/current/sequencing and AGND/GND PCB tie geometry remain TBD. C6-C9 effective capacitance must be checked against DC-bias curves/tolerance and TI total VDD capacitance window. C10 is DNP optional.
+- C2000Ware 26.02.00.00.LTS installer is export approval-gated and was not installed; no exact TMS320F280039C / F28003x_100PZ SysConfig output or target build is claimed.
+- PZ footprint remains provisional; package outline is not a recommended land pattern. NO STACK / NO POWER.
