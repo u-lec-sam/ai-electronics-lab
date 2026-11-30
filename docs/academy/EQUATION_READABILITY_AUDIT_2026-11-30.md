@@ -14,7 +14,7 @@
 |---:|---|---:|---|
 | 00 | 00-learning-and-safety.md | 0 | 명령어 패턴 미탐지 |
 | 01 | 01-electricity-and-circuits.md | 0 (수정 후 재검사) | **변환 완료 — 9개 수식 독음·변수·단위·조건 포함, 잔존 LaTeX 패턴 0** |
-| 02 | 02-mathematics-and-physics-for-engineers.md | 156 | \\( \\) / \\[ \\] 패턴 존재 |
+| 02 | 02-mathematics-and-physics-for-engineers.md | 156 (원문 최초 감사) | **진행 중 — 2.1~2.4 SI 단위·차원·접두어 영역을 일반 텍스트/Unicode로 재작성, 6개 핵심 수식 독음·기호·단위·조건 포함; 해당 영역 LaTeX 0. 나머지 02장 미변환** |
 | 03 | 03-rc-rl-transient-response.md | 101 | LaTeX 구분자 존재 |
 | 04 | 04-ac-circuits-and-three-phase-power.md | 424 | LaTeX 구분자 존재 |
 | 05 | 05-magnetism-induction-and-motor-fundamentals.md | 216 | LaTeX 구분자 존재 |
@@ -64,3 +64,11 @@
 - 각 주요 이론·법칙·수학 도구에는 **왜 배워야 하는가**, 어디에 적용하는가, 어떻게 검증하는가를 추가한다.
 - [운영 확인 매트릭스](../OPERATING_CHECK_MATRIX.md)에 따라 매 작업 상시 확인과 장별 상황 확인을 분리한다.
 - 02장 원문 재조회 결과: LaTeX 명령어 패턴 156개. 변환 및 의미 검토는 미착수다.
+
+
+## 02장 부분 변환 기록 — 2026-11-30
+
+- 변환 범위: 2.1 SI 단위, 2.2 차원 분석, 2.3 전기 단위 관계, 2.4 접두어와 과학적 표기.
+- 해당 범위의 LaTeX 표기를 일반 텍스트/Unicode로 다시 작성했다. 6개 핵심 수식 블록에 한국어 읽기, 기호·단위, 적용 조건을 붙였다.
+- 의미 검토: A=C/s, V=J/C, Ω=V/A, F=C/V=s/Ω, H=V·s/A=Ω·s의 단위 동등성과 전력 차원 [P]=[V][I]를 정의에 대조했다. 지수 차수와 접두어 대소문자(G/M/k/m/μ/n/p)를 보존했다.
+- 해당 변환 범위의 잔존 LaTeX 명령/구분자: 0 (GitHub 재조회 후 재검사 필요). 02장 나머지 3~13절은 미변환이며 전체 02장 완료가 아니다.
