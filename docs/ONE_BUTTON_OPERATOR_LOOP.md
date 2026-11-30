@@ -45,3 +45,21 @@
 - CI and repository regression tests pass.
 
 **Dependencies / blockers:** use the native CAD files and exact PR head; do not infer net mapping from prose. NO STACK / NO POWER. No physical assembly or energization.
+
+
+## Cross-chat continuation: Run button + Copy button
+
+Every substantive ChatGPT response for this repository must present **both** controls together at the end:
+
+1. **Run next task** — a ChatGPT action button that submits the fixed continuation instruction below as a new turn in the current conversation.
+2. **Copy for new chat** — a copy button that copies the same complete continuation instruction to the clipboard, so the user can paste it into a newly opened chat where the old conversation's button is unavailable.
+
+The two controls are complementary, not alternatives. Never provide only the Run button. Do not claim the copy button transfers conversation state or executes work; it copies a prompt. The prompt must instruct the next chat to refresh GitHub, read operating rules and active state, resume the single active task, record verified results, and preserve safety boundaries.
+
+**Canonical continuation prompt (use identical text for both controls):**
+
+```text
+Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 native KiCad schematic netlist export and U1 pin-to-net plus C1-C10/R1/R2 pad-to-net verification. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+```
+
+New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
