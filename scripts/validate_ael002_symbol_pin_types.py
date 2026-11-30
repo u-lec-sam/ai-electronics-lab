@@ -17,15 +17,12 @@ def extract_symbol_unit(text: str) -> str:
         raise ValueError(f"Missing MCU symbol unit: {marker}")
     depth = 0
     quoted = False
-    escaped = False
     for index in range(start, len(text)):
         char = text[index]
         if quoted:
-            if escaped:
-                escaped = False
-            elif char == "\\\\":
-                escaped = True
-            elif char == '"':
+            if char == chr(92):
+                continue
+            if char == '"':
                 quoted = False
             continue
         if char == '"':
