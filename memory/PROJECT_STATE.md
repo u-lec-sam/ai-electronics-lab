@@ -866,3 +866,11 @@ This entry supersedes earlier statements in this file that the native schematic 
 - Added MCU-side boundary constraints and candidate interface-block implications to `F280039C_CONNECTOR_CONTRACTS.md`, with official source references and explicit TBDs for external standards and ratings.
 - No external 5-V, RS-422, 24-V, CAN bus, sensor, or gate-driver signal is assumed compatible with direct MCU connection. No component part numbers/values are selected in this step.
 - Next: review specific candidate external transceiver/receiver/AFE options only after their source/sink and system requirements are available; maintain NO STACK / NO POWER.
+
+
+## 2026-11-30 — external interface block architecture created
+
+- Added `projects/002-modular-servo-drive/design/AEL-002_EXTERNAL_INTERFACE_BLOCK_ARCHITECTURE.md`.
+- It defines candidate signal paths and block boundaries for PWM/gate-driver commands, trip/fault return, ADC sensing, encoder/eQEP, MCAN/CAN-FD and JTAG/cJTAG.
+- The architecture explicitly separates known MCU-side electrical limits from unknown external-side requirements; no voltage, sensor type, encoder standard, CAN-FD data rate, isolation rating, connector or termination is assumed.
+- Component selection and values remain gated on exact external signal requirements and official part datasheets. NO STACK / NO POWER.
