@@ -17,6 +17,21 @@ READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW →
 9. **RECORD:** append an experiment record: hypothesis, baseline, change, commit, exact tests, outcomes, regressions, decision, and follow-up.
 10. **META-REVIEW:** evaluate whether the loop itself was efficient and reliable. Improve retrieval, test coverage, tool choice, or reporting only when a specific failure or measurable opportunity supports it.
 
+## Mandatory session closeout gate
+
+A substantive task is **not complete** until the GitHub persistence closeout in [SESSION_CLOSEOUT.md](SESSION_CLOSEOUT.md) has been satisfied. This is a completion gate, not a suggestion or a conversational promise.
+
+Required sequence:
+1. Identify every durable outcome from the turn: decisions, user feedback, discovered defects, implementation changes, test results, failures, blockers, and next actions.
+2. Update the canonical source of truth: the relevant project/operating document, curated memory, experiment or incident record, and the single active next-task queue as applicable. Do not scatter duplicate notes; link related records.
+3. Add or update regression coverage when the failure is deterministic and can be tested. A documentation-only promise is insufficient when an executable contract can be added.
+4. Commit the changes to a traceable branch. For core operating rules, evaluators, memory policy, CI, or safety rules, use a feature branch and PR; do not silently bypass review by writing only to main.
+5. Re-fetch the changed GitHub files and commit/PR metadata. Verify the exact commit SHA, changed paths, and persisted content. A successful write response alone is not the final verification.
+6. Inspect applicable CI for that exact commit/PR head. Report pass, fail, pending, skipped, or unavailable accurately. Do not wait silently for long-running CI; report the delay and any already verified results.
+7. If any required step cannot be completed, explicitly mark the task **INCOMPLETE / NOT PERSISTED** and record the blocker and recovery action. Never close with an unqualified success claim.
+
+A response may be conversationally helpful before closeout, but it must not describe the task or improvement as finished until this gate is satisfied. The user's explicit request to remember or record something always triggers this gate.
+
 ## What may improve
 
 - Product requirements, schematics, PCB, firmware, BOM, and manufacturing artifacts
@@ -48,6 +63,7 @@ For every substantive response in this project:
 6. Do not ask the user to repeat repository URLs, paste files, run shell commands, or inspect CI when connected tools can do it.
 7. Ask only one essential blocker question when a physical action, missing requirement, or consequential safety/cost/security decision prevents progress.
 8. The button is user-triggered conversation continuation, not background execution or a persistent agent daemon. Never claim work happened between presses.
+9. Apply the mandatory session closeout gate before reporting substantive work as complete.
 
 ## Evaluation and anti-gaming rules
 
@@ -111,4 +127,7 @@ Store meaningful experiments under `docs/experiments/`:
 - [ ] Make a small, reversible, traceable change
 - [ ] Run old and new tests; inspect the diff
 - [ ] Record exact outcomes and update curated state
+- [ ] Re-fetch changed files and verify exact commit content
+- [ ] Inspect CI for the exact candidate commit/PR head and report its actual state
+- [ ] Mark any unfinished persistence/verification step INCOMPLETE, with blocker and recovery action
 - [ ] Meta-review the workflow itself for evidence-backed improvements
