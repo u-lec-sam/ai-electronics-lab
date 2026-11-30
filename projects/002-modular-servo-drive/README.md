@@ -362,3 +362,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ### External interface architecture
 
 - [AEL-002 external interface block architecture](design/AEL-002_EXTERNAL_INTERFACE_BLOCK_ARCHITECTURE.md): PWM/fault, ADC sensing, encoder/eQEP, MCAN/CAN-FD and debug interface boundaries, candidate blocks and requirement gaps. Architecture only; external specifications and exact component selections remain TBD.
+
+
+### Interface IC candidate research
+
+- [AEL-002 interface IC candidate shortlist](design/AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md): conditional candidates for non-isolated/isolated CAN-FD, differential encoder reception, PWM logic buffering and shunt current sensing. No part is selected; external signal, power and isolation requirements remain TBD.
