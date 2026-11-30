@@ -837,3 +837,12 @@ This entry supersedes earlier statements in this file that the native schematic 
 - New CI validator `scripts/validate_ael002_symbol_pin_types.py`; strengthened `validate_ael002_netlist.py` and `validate_ael002_pcb_netlist.py` to reject unexpected connected pins/pads and unexpected component/footprint references.
 - New changes are on the PR #3 feature branch; exact-HEAD Push/PR CI for these edits is pending. Do not claim they pass until observed.
 - Remaining: external PWM/ADC/eQEP/MCAN circuits/contracts, external supply, AGND/GND tie, final footprint land pattern, C2000Ware/SysConfig generated output and target build. NO STACK / NO POWER.
+
+
+## 2026-11-30 — ERC warning and embedded symbol synchronization
+
+- Exact PR #3 head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b` passed the scaffold job, including the new 100-pin symbol audit validator, but Push CI failed in KiCad ERC.
+- Retrieved artifact 15357159033. ERC reported 0 errors and 1 warning: `lib_symbol_mismatch` for U1, because the schematic's embedded symbol copy had not been updated after the external library pin-type corrections. The CI command treats this warning as a failure. This is a real consistency defect; do not weaken the ERC gate.
+- Corrected the embedded U1 symbol block in `AEL-002_CONTROL_BOARD.kicad_sch` from the updated external library and extended `validate_ael002_symbol_pin_types.py` to compare the embedded schematic symbol pin map against the library and the 100-row audit CSV.
+- Latest candidate head after the fix: `f09caa9f097b1c55c3893168f6a74850149b039f`. Push CI was pending at the time of this entry; exact-head ERC result not yet known.
+- Recovery: inspect exact-head Push/PR CI and ERC report; if any warning remains, fix source consistency rather than suppressing the warning.
