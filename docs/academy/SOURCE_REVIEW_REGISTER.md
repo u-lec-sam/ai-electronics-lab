@@ -444,3 +444,16 @@ The custom symbol/footprint pin numbers are generated from the 100-row repositor
 TI lists C2000Ware **26.02.00.00.LTS**, released 2026-09-30. Release notes list F28003x device support and DriverLib at 26.02.00.00, with CCS 21.0.1 / C2000 compiler 25.11.1.LTS as validated minimum. Official SysConfig guide confirms generated device initialization, package-specific PinMux and configuration validation; GPIO DriverLib guide confirms GPIO_setPinConfig() and device pin_map.h mapping constants. Before pinout freeze, select exact TMS320F280039C / F28003x_100PZ in SysConfig, generate output, and compare against SPRSP61C Table 5-1. This repository has not installed the export-controlled package, generated .syscfg output or run target build.
 
 Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html ; https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html ; https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/gpio.html
+
+
+## 2026-11-30 — F280039C PZ electrical pin types and analog mux review
+
+**Primary source:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, Table 5-1 (Pin Attributes), Figure 5-1 (100-pin PZ top view), and §6.13 / Table 6-10 (Analog Pins and Internal Connections). Official PDF: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+
+- Figure 5-1 confirms the 100-pin PZ pin-number/signal placement used by the repository CSV.
+- Table 5-1 identifies analog-only pins 35–42 as input pins and identifies the alternate JTAG directions for TDI/TDO; the generic GPIO pin is bidirectional.
+- §6.13 and Table 6-10 show pins 22/23 carrying ADC input and buffered DAC output mux alternatives; the generic KiCad pin type is therefore bidirectional. Pin 16 B3/VDAC is an analog input/reference input, not an output.
+- The repository symbol and audit CSV were aligned: pin 16 and pins 35–42 are input; pins 22/23 are bidirectional; pins 61/63 remain bidirectional in the generic GPIO symbol while the selected JTAG TDO/TDI functions are output/input.
+- Automated validator: `scripts/validate_ael002_symbol_pin_types.py` compares all 100 symbol pins against `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`. Exact-HEAD CI for the new validator is pending until the updated PR head runs.
+
+**Limit:** this is symbol electrical-type consistency, not proof of all alternate mux settings, analog front-end suitability, or final external circuit design. C2000Ware/SysConfig generation and target build remain unperformed.
