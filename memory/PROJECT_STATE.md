@@ -857,3 +857,12 @@ This entry supersedes earlier statements in this file that the native schematic 
 - PR-triggered CI for this exact SHA was not observed; combined status API returned no status contexts. Do not claim PR CI passed. Push CI exact-head evidence is verified.
 - PR #3 remains Open/Draft/Unmerged. The native PCB remains placement-only, no copper or zones. NO STACK / NO POWER.
 - Next active engineering task: review external PWM/ADC/eQEP/MCAN connector contracts and produce source-backed low-voltage interface circuit architecture without inventing external signal standards or values.
+
+
+## 2026-11-30 — AEL-002 connector boundary research checkpoint
+
+- Reviewed TI SPRSP61C Rev. C §6.4, §6.6 and §6.13.3.2.3 / Tables 6-13 and 6-14.
+- Confirmed MCU digital thresholds (VIH ≥2.0 V, VIL ≤0.8 V), 4-mA output logic-level test conditions, rail-relative digital/analog input limits, ADC input model and channel-dependent parasitic capacitance.
+- Added MCU-side boundary constraints and candidate interface-block implications to `F280039C_CONNECTOR_CONTRACTS.md`, with official source references and explicit TBDs for external standards and ratings.
+- No external 5-V, RS-422, 24-V, CAN bus, sensor, or gate-driver signal is assumed compatible with direct MCU connection. No component part numbers/values are selected in this step.
+- Next: review specific candidate external transceiver/receiver/AFE options only after their source/sink and system requirements are available; maintain NO STACK / NO POWER.
