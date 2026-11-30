@@ -74,7 +74,7 @@
 
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
-**다음 활성 작업:** AEL-002 외부 PWM/ADC/eQEP/MCAN connector contracts를 TI datasheet 및 선택 후보 부품의 공식 자료와 대조하고, 근거가 확정된 저전압 인터페이스 회로의 블록·보호·전원·절연 경계를 설계한다. 외부 전압·표준·케이블·센서가 정해지지 않은 값은 TBD로 유지하고, 실제 회로 입력을 임의로 가정하지 않는다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
+**다음 활성 작업:** AEL-002 PWM/fault, ADC sensing, encoder/eQEP, MCAN/CAN-FD 인터페이스의 블록 수준 회로 아키텍처와 요구사항 gap table을 작성한다. MCU 측 TI 한계와 외부 장비 계약을 분리하고, 부품 선정은 외부 전압·표준·케이블·센서·절연 요구가 확정된 후로 제한한다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
 
 
 ## 2026-11-29 — native KiCad baseline verified
@@ -132,3 +132,15 @@ The first updated candidate head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b` fail
 - CI, ERC/DRC and GitHub persistence closeout are inspected on the exact candidate HEAD.
 
 **Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL, or hardware tests.
+
+
+## 2026-11-30 — next task: interface block architecture
+
+Create block-level interface options and a requirement-gap table for:
+1. ePWM command and trip/fault return;
+2. phase-current, DC-bus and temperature ADC sensing;
+3. incremental encoder/eQEP (differential RS-422 vs single-ended alternatives kept separate);
+4. MCAN/CAN-FD transceiver and bus protection;
+5. debug/JTAG/cJTAG connector boundary.
+
+Use the MCU-side limits now recorded in `F280039C_CONNECTOR_CONTRACTS.md`. Do not assume external voltage, signal standard, cable, connector, sensor output, CAN-FD data rate, isolation rating or termination. Each block should show the MCU-side pins/domain, external-side boundary, protection/translation/isolation function, power domains, fault behavior and unresolved inputs. Do not place an external IC until its exact datasheet and required interface contract are known.
