@@ -150,6 +150,6 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - PMSM 토크·감속기 관성·볼스크루 관성·반복 RMS·3상 동손·열 시정수·온도 과도 예제를 독립 재계산했다.
 - Ke/Kt 정의의 계수 위치 차이를 MathWorks DQ0 기준과 비교해 명확히 했다. 단일 노드 열 모델을 교육용 근사로 제한하고 다중 열 노드·권선 핫스팟 한계를 보강했다.
 - 제품 경계는 iX7 series 참조, 단상 220 VAC / 삼상 380 VAC 별도 입력 변형으로 유지한다. BOOSTXL EVM 12–60 VDC와 프로젝트 24–48 VDC 평가 후보 범위를 구분한다.
-- TI TIDUF77, imperix TN111, MathWorks PMSM DQ0/PMSM, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 대조했다.
+- TI TIDUF67, imperix TN111, MathWorks PMSM DQ0/PMSM, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 대조했다.
 - Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표/용어 한국어화와 독립 검토가 남아 **부분**이다. 실제 모터 SKU·정격·열 시험은 TBD/미수행. **NO STACK / NO POWER**.
 - 이 문서 커밋 자체가 HEAD를 변경하므로, 새 SHA의 Push CI 및 PR 이벤트 CI는 커밋 이후 다시 확인한다.

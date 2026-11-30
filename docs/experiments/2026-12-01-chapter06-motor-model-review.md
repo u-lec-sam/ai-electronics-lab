@@ -36,7 +36,7 @@
 - BOOSTXL-3PHGANINV EVM의 12–60 VDC 제조사 입력 범위와 프로젝트 정의 24–48 VDC 저전압 평가 후보 범위는 서로 다른 값이다. 둘 다 전원 인가 승인이 아니다.
 
 ## 근거 자료
-- TI TIDUF77, *250W motor inverter reference design with GaN IPM DRV7308*, §§2.4–2.5, Eqs. 45–50: IPMSM d/q 전압·토크식, 전류/전압 제약 및 SVPWM 전압 한계.
+- TI TIDUF67, *250W motor inverter reference design with GaN IPM DRV7308*, §3.1.5.1, Eqs. 37–40 and 45–50: IPMSM d/q 전압·토크식, 전류/전압 제약 및 SVPWM 전압 한계.
 - imperix TN111, *Field oriented control (FOC) of PMSM*, equations (1)–(5): 회전자 기준 d/q 전압·자속·토크 모델과 FOC 해석. isotropic PMSM 가정 구간과 일반 d/q 식을 구분했다.
 - MathWorks, *PMSM (DQ0)*: 상별 Ke/Kt 계수와 3/2 토크 계수 위치의 차이 확인.
 - Kollmorgen, *Technical Data Terminology*: thermal resistance, thermal time constant, RMS torque/current, voltage constant 정의의 중요성.
@@ -44,6 +44,8 @@
 
 ## 검증 상태
 - 문서 정적 검토 및 수치 재계산 완료.
+- CI #1143 (SHA 9da9970)와 #1144 (SHA 9a109a1)는 신규 회귀 테스트의 assertion 코드 변수명, BOOSTXL 전압 범위 단언 및 Ke/Kt 설명 단언 오류로 실패했다. 테스트 코드를 수정하고 Chapter 06 본문에 누락된 12–60 VDC EVM 제조사 범위 / 24–48 VDC 프로젝트 후보 범위와 MathWorks DQ0 계수 정의를 명시했다. 기존 테스트를 삭제하거나 약화하지 않았다.
+- 후속 정확한 HEAD Push CI #1145 (SHA eebcb55)는 커밋 직후 queued로 확인되었다. 최종 exact-head CI는 이후 새 메타데이터 커밋의 run도 확인한다.
 - 회귀 테스트 추가; exact-head Push CI/PR CI는 이 변경 커밋 이후 별도 확인.
 - 독립 외부 전문가 승인, 특정 모터 데이터시트 검토, 모터 파라미터 식별, 타깃 빌드, SIL/HIL, 물리 시험은 수행하지 않았다.
 - **NO STACK / NO POWER**.

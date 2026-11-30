@@ -1107,6 +1107,6 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Clarified Ke/Kt coefficient placement: this chapter's Kt,q,pk is total torque per q-axis peak current; MathWorks DQ0 uses a per-phase coefficient and includes 3/2 in total torque. Datasheet definition must be matched before conversion.
 - Recalculated: PMSM torque 1.9344 N·m; reflected gear inertia 0.0008 kg·m²; ball-screw reflected inertia 5.066×10⁻⁵ kg·m²; 4/8-A duty RMS 6.3249 A; three-phase copper loss 30.0 W; thermal τ 180 s; one-τ rise 17.06 K; second RMS duty 3.4641 A; 10 W/2 K/W steady rise 20 K; 150-s transient 12.642 K.
 - Added Chapter 06 regression tests, source-register entries, lesson checklist items, language audit update and experiment record. These tests require exact-head CI after commit.
-- Technical cross-check sources: TI TIDUF77; imperix TN111; MathWorks PMSM DQ0/PMSM models; Kollmorgen Technical Data Terminology; NASA lumped-mass thermal model.
+- Technical cross-check sources: TI TIDUF67 §§3.1.5.1 Eqs. 37–40, 45–50; imperix TN111; MathWorks PMSM DQ0/PMSM models; Kollmorgen Technical Data Terminology; NASA lumped-mass thermal model.
 - Chapter 06 status: equation conversion and first-pass technical/numerical review complete; remaining table/terminology localization and independent review remain. Actual motor SKU, Rs/Ld/Lq/λm/Ke/Kt, current/torque/speed ratings, inertia, cooling and duty remain TBD.
 - **NO STACK / NO POWER**. No local-device access, physical assembly, power application, motor drive, target build, SIL/HIL or hardware thermal test.
