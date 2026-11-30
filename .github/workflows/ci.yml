@@ -47,6 +47,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y kicad
+      - name: Configure custom symbol library for KiCad CLI
+        if: hashFiles('projects/002-modular-servo-drive/hardware/sym-lib-table') != ''
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cat > "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
+          (sym_lib_table (version 7)
+            (lib (name "AEL_MCU") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym") (options "") (descr "AEL custom symbols"))
+          )
+          EOF
       - name: Configure custom footprint library for KiCad CLI
         if: hashFiles('projects/**/fp-lib-table') != ''
         run: |
