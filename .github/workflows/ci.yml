@@ -75,7 +75,7 @@ jobs:
         run: |
           kicad-cli sch export netlist --format kicadxml -o ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch
           python scripts/validate_ael002_netlist.py ael002-control-board.net
-          python scripts/validate_ael002_pcb_netlist.py
+          python scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
 
       - name: ERC when schematics exist
         if: ${{ hashFiles('projects/**/*.kicad_sch') != '' }}
