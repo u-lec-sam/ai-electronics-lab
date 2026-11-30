@@ -9,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_01 = ROOT / "docs/academy/01-electricity-and-circuits.md"
+CHAPTER_02 = ROOT / "docs/academy/02-mathematics-and-physics-for-engineers.md"
 
 
 class TestAcademyEquationReadability(unittest.TestCase):
@@ -21,6 +22,22 @@ class TestAcademyEquationReadability(unittest.TestCase):
         self.assertEqual(text.count("**수식:**"), 9)
         self.assertEqual(text.count("**읽기:**"), 9)
         self.assertEqual(text.count("적용 조건:"), 9)
+
+    def test_chapter_01_explains_why_core_topics_matter(self):
+        text = CHAPTER_01.read_text(encoding="utf-8")
+        self.assertGreaterEqual(text.count("**왜 알아야 하는가:**"), 10)
+
+    def test_chapter_02_converted_si_section_has_no_latex(self):
+        text = CHAPTER_02.read_text(encoding="utf-8")
+        section = text.split("## 2. SI 단위와 차원", 1)[1].split("## 3. 대수와 식 정리", 1)[0]
+        self.assertIsNone(re.search(r"\\\\[A-Za-z]+|\\\\\\\\\\[|\\\\\\\\\\]|\\\\\\\\\\(|\\\\\\\\\\)", section))
+
+    def test_chapter_02_si_equations_have_readings(self):
+        text = CHAPTER_02.read_text(encoding="utf-8")
+        section = text.split("## 2. SI 단위와 차원", 1)[1].split("## 3. 대수와 식 정리", 1)[0]
+        self.assertEqual(len(re.findall(r"\\*\\*수식(?: \\d+)?:\\*\\*", section)), 6)
+        self.assertGreaterEqual(section.count("**읽기:**"), 6)
+        self.assertEqual(section.count("**왜 알아야 하는가:**"), 4)
 
     def test_units_are_present_for_core_electrical_quantities(self):
         text = CHAPTER_01.read_text(encoding="utf-8")
