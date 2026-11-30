@@ -157,9 +157,13 @@ if __name__ == "__main__":
     def test_chapter_05_preserves_ix7_product_and_boostxl_boundary(self):
         text = CHAPTER_05.read_text(encoding="utf-8")
         for token in ("LS메카피온 iX7 series", "단상 220 VAC", "삼상 380 VAC",
-                      "BOOSTXL-3PHGANINV", "별도 저전압 평가 경로", "단일 SKU"):
+                      "BOOSTXL-3PHGANINV", "별도 저전압 평가 경로", "단일 SKU",
+                      "12–60 VDC", "24–48 VDC", "SLUUBP1A Rev. A"):
             self.assertIn(token, text)
         self.assertNotIn("첫 AEL-002 프로토타입은 외부 **24~48 VDC**", text)
+        self.assertNotIn("BOOSTXL-3PHGANINV의 24~48 VDC는", text)
+        self.assertIn("공칭 48 V", text)
+        self.assertIn("프로젝트 정의 저전압 평가 후보 범위", text)
         self.assertNotIn("산업용 200/400 VAC 삼상 입력은 첫 시제품의 범위가 아니다", text)
 
     def test_chapter_05_separates_magnetic_lorentz_force_and_codata_mu0(self):

@@ -135,3 +135,10 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Baseline HEAD: `dfee578b567b6a8a9917d8e3fc48ebcfd58005a1`. Push CI #1136 / run `46532347196`: success, 75 tests, KiCad 43/43, ERC 0/0, DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. This predates Chapter 05 changes.
 - Changed-head Push CI and PR-triggered CI remain to be verified after commit. PR-triggered CI is not inferred from Push CI.
 - Next task: Chapter 06 — motor electrical, mechanical and thermal models. **NO STACK / NO POWER**.
+
+
+## 9. Low-voltage evaluation range clarification — 2026-12-01
+
+- AEL-002 project-defined low-voltage evaluation candidate window: 24–48 VDC.
+- BOOSTXL-3PHGANINV EVM manufacturer's published input range: 12–60 VDC, nominal 48 V, per TI SLUUBP1A Rev. A §1.3.1 p.4.
+- These are different facts. 24–48 VDC is not the EVM's full rating and neither range authorizes physical power application. EVM current/thermal rating discrepancies remain unresolved; do not transfer EVM limits to AEL-002.

@@ -1089,3 +1089,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Exact AEL-002 motor SKU and datasheet-defined Ke/Kt/Ld/Lq/current/torque/speed/encoder/thermal values remain TBD. iX7 model-specific manual PDF body is not yet available for page/table review. No independent expert sign-off or physical validation is claimed.
 - NO STACK / NO POWER. No local-device access, physical assembly, energization, motor drive or HIL.
 - Changed-head Push CI and PR-triggered CI remain to be verified after commit. Next Academy task: Chapter 06 — motor electrical, mechanical and thermal models.
+
+
+## 2026-12-01 — BOOSTXL EVM 입력 범위와 AEL-002 평가 후보 구분
+
+- Chapter 05 review identified that prior shorthand could conflate the project-defined 24–48 VDC low-voltage evaluation candidate window with the BOOSTXL-3PHGANINV EVM's published input range.
+- TI BOOSTXL-3PhGaNInv User Guide SLUUBP1A Rev. A §1.3.1 p.4 specifies 12–60 VDC EVM input, nominal 48 V. The AEL-002 24–48 VDC window is a separate project-defined evaluation candidate, not the EVM's full input rating and not a safety/power approval.
+- The EVM's 3.5-A SDK table, TI product-page 7-A RMS/phase statement and 12-A OCP threshold are distinct evidence items; none is transferred as an AEL-002 continuous current rating.
+- Updated Chapter 05, AEL-002 README, source register, checklist and regression tests to keep these ranges separate. **NO STACK / NO POWER**.

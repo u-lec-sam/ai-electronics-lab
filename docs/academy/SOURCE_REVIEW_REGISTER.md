@@ -629,3 +629,9 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 ### 유도전동기 슬립 주파수 보충 — Chapter 05
 - MIT OpenCourseWare, 6.685 *Electric Machines*, Class Notes 10 “Induction Machine Control and Simulation”: https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/d834469bd6c3f56c6bec451d76176156_MIT6_685F13_chapter10.pdf — 회전자 상대 전기 각속도 ω_s = ω − pΩ_m와 동기 회전자계 기준의 slip 모델을 대조했다.
 - Thomson/Wiley, *Motor Current Signature Analysis for Condition Monitoring of Cage Induction Motors*, Chapter 1 excerpt: https://catalogimages.wiley.com/images/db/pdf/9781119029595.excerpt.pdf — f₂ = (n_s−n_r)p/60 = s f_s 관계를 직접 확인했다. Chapter 05는 동기 회전자 위치의 전기 주파수 p·n/60과 유도전동기 회전자 전류 주파수 s·f_s를 구분한다.
+
+
+### BOOSTXL 저전압 범위의 제품 요구와 EVM 정격 구분 — Chapter 05
+- AEL-002 project README의 24–48 VDC는 프로젝트가 정한 저전압 제어 평가 후보 범위이며 제품 입력 정격이나 안전 승인으로 간주하지 않는다.
+- TI, *BOOSTXL-3PhGaNInv Evaluation Module User Guide*, SLUUBP1A Rev. A (June 2017, revised April 2018), §1.3.1, p.4: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf — EVM DC input 12–60 V, nominal 48 V. The guide's 12–60 V is the EVM hardware input range; the project-defined 24–48 V candidate window is a separate design/evaluation choice.
+- TI product page also lists 12–60 V input and 7 A RMS/phase, while the EVM guide's SDK table reports a different 3.5 A figure and the OCP circuit trip is 12 A with hysteresis. These are distinct source statements, not a single continuous-current rating. AEL-002 does not inherit an EVM current/thermal rating.

@@ -282,3 +282,24 @@ AEL-002 product correction: the reference product is LS Mecapion iX7 series; pro
 The full Lorentz-force expression and magnetic-force component are distinguished; Ampère's integral form is scoped to magnetostatic/quasi-static conditions; μ₀ CODATA 2022 and the conventional engineering approximation are distinguished. No physical testing was performed. **NO STACK / NO POWER**.
 
 The next active Academy task is **Chapter 06 — Motor Electrical, Mechanical and Thermal Models**. Read the full Chapter 06 source, Chapters 04–05, source register, checklist, AEL-002 motor/system documents, motor/encoder evidence and current exact-head CI before editing.
+
+
+## User operating rule — no idle waiting (2026-12-01)
+
+The user explicitly permits long substantive engineering work, potentially up to a day when justified, but prohibits idle waiting. Apply this to every autonomous operator-loop run:
+
+1. Never leave the conversation silent while GitHub API, Actions, CI, downloads or remote review is pending. Report meaningful delays and the exact current status.
+2. Use bounded remote checks. Do not run long polling loops or hold the entire task for one pending job.
+3. When a remote job is queued/in progress, immediately switch to independent useful work: inspect logs from completed jobs, review source material, check calculations, audit artifacts, prepare regression tests, or improve documentation.
+4. If the remaining step genuinely requires a remote result, return the verified partial state and resume after the result is available. Do not pretend a pending check passed.
+5. Spend time on correctness, evidence, design rationale, tests and artifact quality—not on waiting. Record the reason, intended outcome, test evidence, unresolved items and next task in GitHub.
+6. Long elapsed time is acceptable only when it produces substantive engineering value. No idle waiting, no unannounced delays, no fabricated completion.
+
+
+## 2026-12-01 — Chapter 05 finalization and Chapter 06 preparation
+
+Chapter 05 now distinguishes the AEL-002 project-defined 24–48 VDC evaluation candidate window from the BOOSTXL-3PHGANINV EVM's published 12–60 VDC input range (nominal 48 V, TI SLUUBP1A Rev. A §1.3.1 p.4). Do not treat either range as authorization to power hardware. EVM current/thermal values remain source-condition dependent and are not AEL-002 ratings.
+
+Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r=s×f_s from synchronous rotor electrical frequency f_e=p×n/60. Its educational example at 3% slip and 60 Hz gives 1.8 Hz rotor frequency. This distinction is cross-checked against MIT OCW 6.685 and the Wiley induction-motor excerpt.
+
+**Next active Academy task:** Chapter 06 — motor electrical, mechanical and thermal models. The current Chapter 06 source still contains the stale phrase that AEL-002 begins as a 24–48 VDC product and should be corrected to the iX7 product requirements (single-phase 220 VAC and three-phase 380 VAC variants), while keeping low-voltage evaluation as a separate path. Chapter 06 contains 86 display-math blocks and 147 inline math expressions; apply full readability conversion, source cross-check, data-sheet convention checks, example recalculation and regression tests.
