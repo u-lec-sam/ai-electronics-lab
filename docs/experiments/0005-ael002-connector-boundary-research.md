@@ -28,3 +28,10 @@
 - Added `design/AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md` with conditional source-backed candidates for non-isolated/isolated CAN-FD, differential encoder reception, local PWM logic buffering and shunt current sensing. No final part is selected.
 - Added `design/AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`. TI SPRSP61C confirms VREGENZ low enables internal VREG from VDDIO to generate 1.2-V VDD; current +1V2_CORE is not a general external rail. The board still has no implemented 3.3-V source, 5-V interface supply or isolated 5-V supply.
 - Exact external voltage, encoder, sensor, CAN bitrate, isolation, cable and connector requirements remain TBD.
+
+
+## Follow-up — low-voltage power topology options
+
+- Created `design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md` comparing external regulated 3.3-V, 5-V input, higher-voltage auxiliary and isolated control/bus supply architectures.
+- Confirmed `+1V2_CORE` is internal VREG output, not an external rail. `+3V3_MCU` source, +5V_IF, optional isolated +5V_BUS_ISO, all input ranges and power budgets remain unimplemented/TBD.
+- No upstream 24-V, 48-V or AC/DC source was assumed; regulator selection remains blocked on the product power-entry contract.
