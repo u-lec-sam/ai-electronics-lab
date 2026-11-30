@@ -26,6 +26,16 @@
 
 ## 활성 다음 작업
 
+### Engineering Academy Chapter 07 — DC 링크와 3상 인버터 모델
+
+**범위:** Chapter 06 모터 모델에서 정의한 역기전력·토크·전압/전류 한계를 2레벨 3상 인버터와 DC 링크 모델에 연결한다. 단상 220 VAC 및 삼상 380 VAC 입력 변형을 구분하고, 정류·DC 링크·전압 여유·PWM/SVPWM·데드타임·회생 에너지의 관계를 출처 기반으로 검토한다. BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+
+**선정 이유:** 모터의 요구 전압·전류·회생 전력과 드라이브 전력변환부를 연결하는 다음 필수 모델이다. Chapter 06의 실제 모터 파라미터가 TBD여도 일반 모델·가상 계산·요구사항 경계를 정리할 수 있다.
+
+**완료 기준:** 표시/인라인 수식의 평문 변환, 한국어 독음·기호·단위·조건·차원 검산, 단상/삼상 정류 경계, DC-link ripple/energy, 2-level bridge, modulation voltage limits, regeneration/braking constraints, independent source review, numerical recomputation and regression tests. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
+
+**차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
+
 ### AEL-002 — 실제 제품 설계 및 저전압 제어 보드 KiCad 구현
 
 **범위:** 강의 추가를 주 작업에서 내리고 실제 설계 산출물을 우선한다. 제품 입력 요구는 3상 380 VAC 및 단상 220 VAC다. 입력별 AC front-end, 공통 DC-link/inverter/control platform, precharge/discharge/regen/protection, 3상 bridge/gate driver/current sensing/hardware trip을 설계한다. 현재 제안은 입력별 power module + 공통 DC link/인버터/제어 플랫폼이며 ADR Proposed 상태다. 저전압 제어 보드는 TI TMS320F280039C PZ 100-pin LQFP를 후보로 하여 pin audit 후 native KiCad schematic/PCB를 작성한다. 24–48 VDC BOOSTXL은 저전압 제어 검증용으로만 분리한다.
@@ -303,3 +313,6 @@ Chapter 05 now distinguishes the AEL-002 project-defined 24–48 VDC evaluation 
 Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r=s×f_s from synchronous rotor electrical frequency f_e=p×n/60. Its educational example at 3% slip and 60 Hz gives 1.8 Hz rotor frequency. This distinction is cross-checked against MIT OCW 6.685 and the Wiley induction-motor excerpt.
 
 **Next active Academy task:** Chapter 06 — motor electrical, mechanical and thermal models. The current Chapter 06 source still contains the stale phrase that AEL-002 begins as a 24–48 VDC product and should be corrected to the iX7 product requirements (single-phase 220 VAC and three-phase 380 VAC variants), while keeping low-voltage evaluation as a separate path. Chapter 06 contains 86 display-math blocks and 147 inline math expressions; apply full readability conversion, source cross-check, data-sheet convention checks, example recalculation and regression tests.
+
+
+**Chapter 06 closeout (2026-12-01):** 86 display equations and 147 inline expressions were converted to readable plain text/Unicode; 17 core equation cards were added. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen terminology and NASA lumped-mass thermal model were cross-checked. Numerical examples were recalculated. Chapter 06 remains **partial** for remaining table/terminology localization and independent review. Actual motor parameters remain TBD. iX7 220/380 VAC input variants remain separate; BOOSTXL is a distinct low-voltage evaluation path. NO STACK / NO POWER.

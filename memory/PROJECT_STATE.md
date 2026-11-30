@@ -1,9 +1,9 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-01 (refreshed against GitHub; Chapter 04 full equation conversion recorded below)  
+**Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest exact-head CI verified SHA:** `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2` (Push CI #1129 success; scaffold + KiCad success)  
+**Latest exact-head CI verified SHA before this Chapter 06 update:** `0abd9fa1443216110b49525a4451a158b42bac04` (Push CI #1141 success; scaffold + KiCad success). Chapter 06 content commit exact-head CI must be verified separately.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1097,3 +1097,16 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - TI BOOSTXL-3PhGaNInv User Guide SLUUBP1A Rev. A §1.3.1 p.4 specifies 12–60 VDC EVM input, nominal 48 V. The AEL-002 24–48 VDC window is a separate project-defined evaluation candidate, not the EVM's full input rating and not a safety/power approval.
 - The EVM's 3.5-A SDK table, TI product-page 7-A RMS/phase statement and 12-A OCP threshold are distinct evidence items; none is transferred as an AEL-002 continuous current rating.
 - Updated Chapter 05, AEL-002 README, source register, checklist and regression tests to keep these ranges separate. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 06 모터 전기·기계·열 모델 교차 검토
+
+- Baseline branch HEAD `0abd9fa1443216110b49525a4451a158b42bac04`; PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. Push CI #1141 on exact SHA succeeded; scaffold and KiCad jobs both completed successfully. No PR-triggered run was returned for this SHA; PR CI is unverified.
+- Chapter 06 source file had 86 display equations and 147 inline math expressions in LaTeX form. Converted them to plain text/Unicode and added 17 core equation reading cards.
+- Corrected the stale product boundary: AEL-002 is an LS Mecapion iX7-series reference industrial servo drive; single-phase 220 VAC and three-phase 380 VAC are separate input variants. Do not assume one SKU supports both. BOOSTXL-3PHGANINV is separate low-voltage evaluation only; EVM published input 12–60 VDC differs from the project-defined 24–48 VDC evaluation candidate.
+- Clarified Ke/Kt coefficient placement: this chapter's Kt,q,pk is total torque per q-axis peak current; MathWorks DQ0 uses a per-phase coefficient and includes 3/2 in total torque. Datasheet definition must be matched before conversion.
+- Recalculated: PMSM torque 1.9344 N·m; reflected gear inertia 0.0008 kg·m²; ball-screw reflected inertia 5.066×10⁻⁵ kg·m²; 4/8-A duty RMS 6.3249 A; three-phase copper loss 30.0 W; thermal τ 180 s; one-τ rise 17.06 K; second RMS duty 3.4641 A; 10 W/2 K/W steady rise 20 K; 150-s transient 12.642 K.
+- Added Chapter 06 regression tests, source-register entries, lesson checklist items, language audit update and experiment record. These tests require exact-head CI after commit.
+- Technical cross-check sources: TI TIDUF77; imperix TN111; MathWorks PMSM DQ0/PMSM models; Kollmorgen Technical Data Terminology; NASA lumped-mass thermal model.
+- Chapter 06 status: equation conversion and first-pass technical/numerical review complete; remaining table/terminology localization and independent review remain. Actual motor SKU, Rs/Ld/Lq/λm/Ke/Kt, current/torque/speed ratings, inertia, cooling and duty remain TBD.
+- **NO STACK / NO POWER**. No local-device access, physical assembly, power application, motor drive, target build, SIL/HIL or hardware thermal test.

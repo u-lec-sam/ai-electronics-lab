@@ -20,7 +20,7 @@
 | 03 | RC/RL 과도응답 | 부분 | 용어 일관성과 표·그림 설명 검토 |
 | 04 | 교류·삼상 전력 | 부분 | 영문 약어·파형·표 설명 한국어화 |
 | 05 | 자기·유도·모터 | 부분(수식 변환·1차 기술 검토) | 잔여 표·용어의 2차 한국어화, 독립 기술 검토 및 정확한 모터 SKU 자료 대조 |
-| 06 | 모터 전기·기계·열 모델 | 부분 | 기호·부호·정격·열 모델 설명 정밀 검토 |
+| 06 | 모터 전기·기계·열 모델 | 부분(수식 변환·기술 1차 교차 검토) | 86개 표시/147개 인라인 수식 평문 변환, 17개 핵심 수식 카드, Ke/Kt 계수 정의, 다중 열 노드 한계 및 예제 재계산 반영. 잔여 표/용어 한국어화, 독립 검토 및 실제 모터 데이터시트 대조 필요 |
 | 07 | DC 링크·인버터 | 부분 | 전력전자 용어와 회로 동작 설명 교정 |
 | 08 | Clarke/Park·PMSM FOC | 부분 | 좌표계·변환·부호 규약을 보존하며 교정 |
 | 09 | 위치 센서·피드백 | 부분 | 센서·카운트·각도 용어와 표 한국어화 |
@@ -131,3 +131,6 @@ Native files now exist: MCU-only schematic, U1-only PCB placement, 100-pin custo
 ## AEL-002 pin electrical/mux audit update — 2026-11-30
 
 SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected candidate allocation: eQEP1 GPIO6/7/9 (PZ97/84/90); MCAN GPIO60/61 (PZ44/91). GPIO50/51 PZ9/10 can mux to MCAN but also eQEP1_A/B, so they are not used for both. cJTAG is supported using TMS/TCK. Power/reset design basis is documented but not yet captured as native wires/components. KiCad MCU-only schematic and U1-only PCB are not a complete controller board.
+
+
+**2026-12-01 Chapter 06 검토:** 86개 표시 수식과 147개 인라인 수식을 일반 텍스트/Unicode로 변환하고 17개 핵심 수식 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 교차 검토했다. PMSM 토크·관성·RMS·동손·열 예제를 재계산했다. Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표·용어 한국어화와 독립 리뷰가 남아 있어 **부분**이다. 실제 모터 SKU·데이터시트·측정·열 시험은 확보/수행하지 않았다. **NO STACK / NO POWER**.

@@ -635,3 +635,20 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - AEL-002 project README의 24–48 VDC는 프로젝트가 정한 저전압 제어 평가 후보 범위이며 제품 입력 정격이나 안전 승인으로 간주하지 않는다.
 - TI, *BOOSTXL-3PhGaNInv Evaluation Module User Guide*, SLUUBP1A Rev. A (June 2017, revised April 2018), §1.3.1, p.4: https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf — EVM DC input 12–60 V, nominal 48 V. The guide's 12–60 V is the EVM hardware input range; the project-defined 24–48 V candidate window is a separate design/evaluation choice.
 - TI product page also lists 12–60 V input and 7 A RMS/phase, while the EVM guide's SDK table reports a different 3.5 A figure and the OCP circuit trip is 12 A with hysteresis. These are distinct source statements, not a single continuous-current rating. AEL-002 does not inherit an EVM current/thermal rating.
+
+
+## 2026-12-01 — Chapter 06 모터 전기·기계·열 모델 교차 검토
+
+| 검토 주장 | 1차 근거 | 교차 근거 | 적용 조건·한계 |
+|---|---|---|---|
+| PMSM d/q 전압식·토크식·전압/전류 제한 | TI, *250W motor inverter reference design with GaN IPM DRV7308*, TIDUF77, §§2.4–2.5, Eqs. 45–50: https://www.ti.com/lit/ug/tiduf77/tiduf77.pdf | imperix TN111, *Field oriented control (FOC) of PMSM*, Eqs. (1)–(5): https://imperix.com/doc/implementation/field-oriented-control-of-pmsm | TI 자료의 IPMSM 모델은 d/q saliency와 SVPWM 전압 제한을 포함한다. imperix TN111의 isotropic 모델은 Ld=Lq 가정 구간과 일반 d/q 식을 구분해 사용한다. 부호·변환 정규화는 구현과 일치해야 한다. |
+| Ke/Kt의 계수 정의·상 첨두 기준 | MathWorks, *PMSM (DQ0)*, Alternative Flux Linkage Parameterization: https://www.mathworks.com/help/simscape-electrical/ref/pmsmdq0.html | MathWorks, *PMSM — Permanent magnet synchronous motor with sinusoidal flux distribution*: https://www.mathworks.com/help/simscape-electrical/ref/pmsm.html | DQ0 모델은 Ke/Kt 상수 정의와 3/2 전체 토크 계수 위치를 명시한다. 본 장의 Kt,q,pk=전체토크/iq 첨두전류 정의와 상별 Kt=pλm 표기를 혼동하지 않는다. 제조사 표기만으로 환산하지 않는다. |
+| 연속/피크 토크, 열저항, 열 시정수 및 전류 기준 | Kollmorgen, *Technical Data Terminology*: https://webhelp.kollmorgen.com/essentials/English.Build_665/Content/Resources/_MOTORS-Common/EN-English/MOTORS-Technical-Data-Terminology.htm | NASA, *Lumped Mass Thermal Model*, AIAA Aviation 2023: https://ntrs.nasa.gov/api/citations/20230007989/downloads/suh_aviation_2023_June_12.pdf | 제조사 정격은 장착·방열판·냉각·주변온도·전류 RMS/피크 조건에 의존한다. NASA 자료는 권선·코어·회전자·냉각재 다중 노드 모델의 예시이지 AEL-002 열 파라미터가 아니다. |
+| PMSM 파라미터 측정·dq 인덕턴스 추출 | Yokogawa, *Calculating PMSM dq-axis parameters with a Precision Power Analyzer and Waveform Measuring Instrument*: https://tmi.yokogawa.com/library/resources/white-papers/calculating-pmsm-dq-axis-parameters-with-precision-power-analyzer-and-waveform-measuring-instrument/ | TI TIDUF77; MathWorks PMSM model | 정상상태 dq 식으로 Ld/Lq를 추출하는 예시이며 측정 주파수·전류·온도·전압 기준을 기록해야 한다. 이 자료만으로 미선정 모터의 값을 정하지 않는다. |
+
+### 수식·수치·제품 경계 검토 결과
+- Chapter 06의 86개 표시 수식과 147개 인라인 수식을 평문/Unicode로 전환했다. 핵심 수식 읽기 카드 17개를 추가했다.
+- PMSM 토크 예제 1.9344 N·m, 기어 반사 관성 0.0008 kg·m², 볼스크루 관성 5.066×10⁻⁵ kg·m², 듀티 RMS 6.3249 A, 3상 동손 30.0 W, 열 시정수 180 s, 1τ 온도 상승 17.06 K를 재계산했다.
+- AEL-002 제품 참조는 LS메카피온 iX7 series이며 단상 220 VAC 및 삼상 380 VAC는 별도 입력 변형이다. 단일 SKU 지원을 가정하지 않는다.
+- BOOSTXL EVM의 제조사 12–60 VDC 입력과 프로젝트 정의 24–48 VDC 평가 후보 범위는 구분한다. 어느 값도 전원 인가 승인이나 제품 AC 입력 정격이 아니다.
+- 모터 SKU, Rs/Ld/Lq/λm/Ke/Kt, 전류·토크·속도 정격, 부하 관성, 냉각 및 반복 듀티는 TBD다. **NO STACK / NO POWER**.

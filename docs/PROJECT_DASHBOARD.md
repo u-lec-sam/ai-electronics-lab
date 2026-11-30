@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이 대시보드 갱신 직전 활성 HEAD | `dfee578b567b6a8a9917d8e3fc48ebcfd58005a1` |
+| 이 대시보드 갱신 직전 활성 HEAD | `0abd9fa1443216110b49525a4451a158b42bac04` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -59,7 +59,7 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 | 02 | 완료 | 52개 수식 표기, 53개 읽기 주석, 13개 학습 이유 |
 | 03 | 완료 | RC/RL 19개 핵심 수식, 각 식별 독음·기호·단위·조건·의미·학습 이유·AEL-002 적용 |
 | 04 | 완료(표기 변환 및 1차 의미·수치 검토) | 표시 수식 81개 + 인라인 수식 107개 변환, LaTeX 0개, 핵심 수식 읽기 카드 21개 |
-| 05–19 | 미완료 | 전체 수식 목록화·변환·원문 대조·장별 검증 필요 |
+| 05 | 부분(수식 변환·1차 기술 검토) | 47개 표시/38개 인라인 변환, 20개 카드; 잔여 용어/독립 리뷰 필요 |\n| 06 | 부분(수식 변환·1차 기술 교차 검토) | 86개 표시/147개 인라인 변환, 17개 카드; Ke/Kt·열 모델·수치 검산 보강 |\n| 07–19 | 미완료 | 전체 수식 목록화·변환·원문 대조·장별 검증 필요 |
 
 ### Chapter 04 — 2026-12-01
 
@@ -142,3 +142,14 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - AEL-002 project-defined low-voltage evaluation candidate window: 24–48 VDC.
 - BOOSTXL-3PHGANINV EVM manufacturer's published input range: 12–60 VDC, nominal 48 V, per TI SLUUBP1A Rev. A §1.3.1 p.4.
 - These are different facts. 24–48 VDC is not the EVM's full rating and neither range authorizes physical power application. EVM current/thermal rating discrepancies remain unresolved; do not transfer EVM limits to AEL-002.
+
+
+## 10. Chapter 06 — 2026-12-01
+
+- Chapter 06의 표시 수식 86개와 인라인 수식 147개를 일반 텍스트/Unicode로 변환하고 17개 핵심 수식 카드에 한국어 독음·기호/단위·조건·검산·AEL-002 적용을 추가했다.
+- PMSM 토크·감속기 관성·볼스크루 관성·반복 RMS·3상 동손·열 시정수·온도 과도 예제를 독립 재계산했다.
+- Ke/Kt 정의의 계수 위치 차이를 MathWorks DQ0 기준과 비교해 명확히 했다. 단일 노드 열 모델을 교육용 근사로 제한하고 다중 열 노드·권선 핫스팟 한계를 보강했다.
+- 제품 경계는 iX7 series 참조, 단상 220 VAC / 삼상 380 VAC 별도 입력 변형으로 유지한다. BOOSTXL EVM 12–60 VDC와 프로젝트 24–48 VDC 평가 후보 범위를 구분한다.
+- TI TIDUF77, imperix TN111, MathWorks PMSM DQ0/PMSM, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 대조했다.
+- Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표/용어 한국어화와 독립 검토가 남아 **부분**이다. 실제 모터 SKU·정격·열 시험은 TBD/미수행. **NO STACK / NO POWER**.
+- 이 문서 커밋 자체가 HEAD를 변경하므로, 새 SHA의 Push CI 및 PR 이벤트 CI는 커밋 이후 다시 확인한다.
