@@ -874,3 +874,11 @@ This entry supersedes earlier statements in this file that the native schematic 
 - It defines candidate signal paths and block boundaries for PWM/gate-driver commands, trip/fault return, ADC sensing, encoder/eQEP, MCAN/CAN-FD and JTAG/cJTAG.
 - The architecture explicitly separates known MCU-side electrical limits from unknown external-side requirements; no voltage, sensor type, encoder standard, CAN-FD data rate, isolation rating, connector or termination is assumed.
 - Component selection and values remain gated on exact external signal requirements and official part datasheets. NO STACK / NO POWER.
+
+
+## 2026-11-30 — AEL-002 interface IC shortlist
+
+- Created `design/AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md` with source-backed conditional candidates: TCAN1044AV-Q1 (non-isolated CAN-FD, VIO variant), ISO1042 (isolated CAN-FD), AM26LV32E (RS-422 differential receiver), SN74LVC244A (local logic buffer), and INA240 (shunt current-sense AFE).
+- Critical variant correction: TCAN1044A-Q1 pin 5 is NC; TCAN1044AV-Q1 pin 5 is VIO. VIO is not galvanic isolation.
+- Critical voltage caveats: ISO1042 withstand rating does not by itself approve the system working-voltage/clearance design; INA240's +80-V common-mode ceiling rules it out for high-side measurement above that limit; AM26LV32E is not isolated and has ±7-V common-mode.
+- All candidates remain conditional; no orderable package or footprint selected. External signal standards, power rails, isolation, sensors and cables remain TBD.
