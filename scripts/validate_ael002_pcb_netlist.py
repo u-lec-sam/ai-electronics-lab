@@ -48,11 +48,18 @@ def main():
     add("R1",[1],"+3V3_MCU");add("R1",[2],"MCU_XRSN")
     add("R2",[1],"+3V3_MCU");add("R2",[2],"JTAG_TMS")
     errors=[(k,want,actual.get(k)) for k,want in expected.items() if actual.get(k)!=want]
+    unexpected=sorted(set(actual)-set(expected))
     if errors:
         for (ref,pad),want,got in errors: print(f"ERROR {ref}.{pad}: expected {want}, got {got}")
+    if unexpected:
+        for ref,pad in unexpected: print(f"ERROR unexpected connected PCB pad: {ref}.{pad} -> {actual[(ref,pad)]}")
+    if errors or unexpected:
         return 1
-    missing=sorted(set(["U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"])-refs)
-    if missing: print("ERROR missing PCB footprints:",", ".join(missing));return 1
+    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"}
+    missing=sorted(expected_refs-refs)
+    extra=sorted(refs-expected_refs)
+    if missing or extra:
+        print("ERROR PCB footprint reference mismatch; missing:",", ".join(missing),"extra:",", ".join(extra));return 1
     if "(segment " in board or "(zone " in board: print("ERROR copper routing is not permitted at this placement checkpoint");return 1
     print(f"PASS: {len(expected)} PCB pad-net assignments verified; {len(refs)} footprints placed; no copper routing")
     return 0
