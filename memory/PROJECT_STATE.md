@@ -917,3 +917,16 @@ This entry supersedes earlier statements in this file that the native schematic 
 - PR-triggered CI for this exact SHA was not observed. Push CI exact-head pass is confirmed; do not claim PR CI passed.
 - Added external interface architecture, candidate IC shortlist, power-domain plan, low-voltage topology options and upstream auxiliary source decision. The source decision remains a user/product input; no 24-V/48-V assumption or power-entry component selection.
 - PR #3 remains Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## 2026-11-30 — AEL-002 upstream auxiliary power architecture comparison (latest verified checkpoint)
+
+- Repository default branch is `main`. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. PR #3 must not be merged without explicit review; no merge was attempted.
+- PR #3 candidate baseline HEAD: `0aebc886bccfca4ffa68a76e3581913e5a63b320`. Exact-head Push CI run `46381290175` completed successfully: scaffold and KiCad jobs both success. Exact-head artifact `15357994403` was downloaded and inspected.
+- Actual KiCad XML netlist: 13 components; 43 connected pin-to-net assignments across six connected nets. ERC 0 errors / 0 warnings. DRC 0 geometric violations / 37 unconnected pads / 0 footprint errors. The 37 unconnected pads are consistent with a placement-only board with no copper; no routing or manufacturing readiness is claimed. PR-triggered CI for this exact SHA was not observed; only Push CI is claimed.
+- PR #4 closeout controls were re-read on branch `agent/mandatory-session-closeout`: commit `dce36180a6d96df1f094e727c38d280426868e2d`; Push run `46380701050` and PR run `46380708639` both success. KiCad workflow steps were skipped for that docs-only PR; this is not an AEL-002 ERC/DRC result. PR #4 remains draft/unmerged, so `docs/SESSION_CLOSEOUT.md` is not present on `main` or the PR #3 branch at this checkpoint.
+- Added `design/AEL-002_AUX_POWER_ARCHITECTURE_COMPARISON.md` and experiment `docs/experiments/0006-ael002-aux-power-architecture-comparison.md`. Five source architectures are compared: external regulated 3.3 V, external regulated 5 V, separate low-voltage DC auxiliary (actual range TBD), isolated auxiliary from main power module, and mains/DC-link-derived offline isolated supply.
+- Rail partition recommendation only: `+3V3_MCU` mandatory; `+5V_IF` conditional on selected 5-V interface loads; isolated `+5V_BUS_ISO` conditional on an isolated bus interface; `+1V2_CORE` remains the MCU internal VREG output. This does not select any upstream source.
+- The main 3-phase 380-VAC / single-phase 220-VAC product input does not establish the control-board auxiliary input. Source type, nominal/min/max voltage, continuous/peak power, isolation relationship, startup/hold-up/brownout and transient/EMI envelope remain user/product inputs. No 24-V, 48-V or mains-derived source is assumed. Regulator, fuse, connector, input protection and isolation component selection remain blocked.
+- Safety remains **NO STACK / NO POWER**. No physical assembly, energization, motor drive, HIL or hardware tests.
+- Next action: obtain the actual control-board upstream auxiliary source and voltage range/isolation contract; only then calculate rail budgets and choose a power-entry topology. Keep one essential question to the user.
