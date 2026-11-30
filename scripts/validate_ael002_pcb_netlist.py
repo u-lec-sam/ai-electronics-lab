@@ -1,66 +1,130 @@
 #!/usr/bin/env python3
-"""Check KiCad PCB pad nets against the exported AEL-002 schematic netlist contract."""
-import re,sys
+"""Compare actual PCB pad nets with the netlist exported from the native schematic."""
+import re
+import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-def blocks(text, token):
-    pos=0
+
+def sexpr_blocks(text, token):
+    """Yield balanced KiCad S-expression blocks beginning with token."""
+    pos = 0
     while True:
-        start=text.find(token,pos)
-        if start<0: return
-        depth=0; quoted=False; esc=False
-        for i in range(start,len(text)):
-            c=text[i]
+        start = text.find(token, pos)
+        if start < 0:
+            return
+        depth = 0
+        quoted = False
+        escaped = False
+        for index in range(start, len(text)):
+            char = text[index]
             if quoted:
-                if esc: esc=False
-                elif c=="\\": esc=True
-                elif c=='"': quoted=False
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    quoted = False
                 continue
-            if c=='"': quoted=True
-            elif c=="(": depth+=1
-            elif c==")":
-                depth-=1
-                if depth==0:
-                    yield text[start:i+1];pos=i+1;break
-        else: raise ValueError("unbalanced PCB expression")
+            if char == '"':
+                quoted = True
+            elif char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    yield text[start:index + 1]
+                    pos = index + 1
+                    break
+        else:
+            raise ValueError("unbalanced KiCad S-expression")
+
+
+def parse_netlist(netlist):
+    """Return {(reference, pin): net_name} and the netlist component refs."""
+    root = ET.parse(netlist).getroot() if isinstance(netlist, (str, Path)) else netlist
+    assignments = {}
+    for net in root.findall("./nets/net"):
+        name = net.attrib["name"].lstrip("/")
+        if name.startswith("unconnected-"):
+            continue
+        for node in net.findall("node"):
+            key = (node.attrib["ref"], node.attrib["pin"])
+            if key in assignments:
+                raise ValueError(f"duplicate schematic net assignment for {key}")
+            assignments[key] = name
+    refs = {component.attrib["ref"] for component in root.findall("./components/comp")}
+    return assignments, refs
+
+
+def parse_pcb(board_text):
+    """Return {(reference, pad): net_name} and all placed footprint refs."""
+    assignments = {}
+    refs = set()
+    for footprint in sexpr_blocks(board_text, "(footprint "):
+        match = re.search(r'\(property "Reference" "([^"]+)"', footprint)
+        if not match:
+            continue
+        ref = match.group(1)
+        refs.add(ref)
+        for pad in sexpr_blocks(footprint, "(pad "):
+            pad_match = re.match(r'\(pad\s+"([^"]+)"', pad)
+            net_match = re.search(r'\(net\s+\d+\s+"([^"]+)"\)', pad)
+            if not pad_match or not net_match:
+                continue
+            key = (ref, pad_match.group(1))
+            if key in assignments:
+                raise ValueError(f"duplicate PCB pad assignment for {key}")
+            assignments[key] = net_match.group(1).lstrip("/")
+    return assignments, refs
+
+
+def compare_netlist_to_pcb(netlist_assignments, netlist_refs, pcb_assignments, pcb_refs):
+    """Return all connectivity and footprint-reference mismatches."""
+    errors = []
+    for key in sorted(set(netlist_assignments) | set(pcb_assignments)):
+        schematic_net = netlist_assignments.get(key)
+        pcb_net = pcb_assignments.get(key)
+        if schematic_net != pcb_net:
+            errors.append(
+                f"{key[0]}.{key[1]}: schematic net={schematic_net!r}, PCB net={pcb_net!r}"
+            )
+    if netlist_refs != pcb_refs:
+        missing = sorted(netlist_refs - pcb_refs)
+        extra = sorted(pcb_refs - netlist_refs)
+        errors.append(f"footprint refs differ; missing PCB={missing}, extra PCB={extra}")
+    return errors
+
+
+def validate(netlist, board_text):
+    assignments, netlist_refs = parse_netlist(netlist)
+    pcb_assignments, pcb_refs = parse_pcb(board_text)
+    errors = compare_netlist_to_pcb(assignments, netlist_refs, pcb_assignments, pcb_refs)
+    if "(segment " in board_text or "(zone " in board_text:
+        errors.append("copper routing/fill is not permitted at this placement-only checkpoint")
+    return errors, assignments, pcb_assignments, pcb_refs
+
 
 def main():
-    board=Path(sys.argv[1] if len(sys.argv)>1 else "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb").read_text()
-    actual={}
-    refs=set()
-    for fp in blocks(board,'(footprint '):
-        m=re.search(r'\(property "Reference" "([^"]+)"',fp)
-        if not m: continue
-        ref=m.group(1);refs.add(ref)
-        for line in fp.splitlines():
-            p=re.search(r'\(pad "([0-9]+)" .*?\(net [0-9]+ "([^"]+)"\)',line)
-            if p: actual[(ref,p.group(1))]=p.group(2)
-    expected={}
-    def add(ref,pins,net):
-        for pin in pins: expected[(ref,str(pin))]=net
-    add("U1",[2],"MCU_XRSN");add("U1",[3,34,47,70,88],"+3V3_MCU")
-    add("U1",[4,46,71,87],"+1V2_CORE");add("U1",[5,45,72,73,86],"GND")
-    add("U1",[26,27,33],"AGND");add("U1",[62],"JTAG_TMS")
-    for ref in ("C1","C2","C3","C4"): add(ref,[1],"+3V3_MCU");add(ref,[2],"GND")
-    add("C5",[1],"+3V3_MCU");add("C5",[2],"AGND")
-    for ref in ("C6","C7","C8","C9"): add(ref,[1],"+1V2_CORE");add(ref,[2],"GND")
-    add("C10",[1],"MCU_XRSN");add("C10",[2],"GND")
-    add("R1",[1],"+3V3_MCU");add("R1",[2],"MCU_XRSN")
-    add("R2",[1],"+3V3_MCU");add("R2",[2],"JTAG_TMS")
-    errors=[(k,want,actual.get(k)) for k,want in expected.items() if actual.get(k)!=want]
-    unexpected=sorted(set(actual)-set(expected))
+    netlist_path = Path(
+        sys.argv[1] if len(sys.argv) > 1 else "ael002-control-board.net"
+    )
+    board_path = Path(
+        sys.argv[2]
+        if len(sys.argv) > 2
+        else "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb"
+    )
+    errors, schematic, pcb, refs = validate(netlist_path, board_path.read_text(encoding="utf-8"))
     if errors:
-        for (ref,pad),want,got in errors: print(f"ERROR {ref}.{pad}: expected {want}, got {got}")
-    if unexpected:
-        for ref,pad in unexpected: print(f"ERROR unexpected connected PCB pad: {ref}.{pad} -> {actual[(ref,pad)]}")
-    if errors or unexpected:
+        for error in errors:
+            print(f"ERROR: {error}")
         return 1
-    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"}
-    missing=sorted(expected_refs-refs)
-    extra=sorted(refs-expected_refs)
-    if missing or extra:
-        print("ERROR PCB footprint reference mismatch; missing:",", ".join(missing),"extra:",", ".join(extra));return 1
-    if "(segment " in board or "(zone " in board: print("ERROR copper routing is not permitted at this placement checkpoint");return 1
-    print(f"PASS: {len(expected)} PCB pad-net assignments verified; {len(refs)} footprints placed; no copper routing")
+    print(
+        f"PASS: {len(schematic)} exported schematic pin-to-net assignments "
+        f"match the native PCB pad nets across {len(refs)} footprints; no copper routing"
+    )
     return 0
-if __name__=="__main__": raise SystemExit(main())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
