@@ -15,6 +15,7 @@ class RepositoryContractTests(unittest.TestCase):
             "docs/RECURSIVE_IMPROVEMENT.md",
             "docs/RESEARCH_NOTES.md",
             "docs/ONE_BUTTON_OPERATOR_LOOP.md",
+            "docs/SESSION_CLOSEOUT.md",
             "memory/README.md",
             "memory/PROJECT_STATE.md",
             "evals/README.md",
@@ -35,6 +36,24 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(stage, protocol)
         self.assertIn("must not be self-approved", protocol)
         self.assertIn("model weights", protocol)
+        self.assertIn("mandatory session closeout gate", protocol)
+        self.assertIn("re-fetch the changed github files", protocol)
+
+    def test_session_closeout_is_a_completion_gate(self):
+        closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        for required in (
+            "not complete until",
+            "durable outcomes",
+            "commit",
+            "re-fetch",
+            "exact commit",
+            "incomplete / not persisted",
+            "ci",
+        ):
+            with self.subTest(text=required):
+                self.assertIn(required, closeout)
 
     def test_one_button_contract_has_single_active_next_task(self):
         operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
@@ -44,10 +63,12 @@ class RepositoryContractTests(unittest.TestCase):
             "run next task", "active next task", "acceptance criteria",
             "refresh github", "not a background daemon",
             "do not access my local device",
+            "mandatory persistence closeout",
         ):
             with self.subTest(text=required):
                 self.assertIn(required, operator)
-        self.assertEqual(operator.count("### ael-001:"), 1)
+        self.assertEqual(operator.count("### ael-002:"), 1)
+        self.assertEqual(operator.count("### ael-001:"), 0)
 
     def test_public_repo_secret_boundary_is_documented(self):
         rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
@@ -55,6 +76,8 @@ class RepositoryContractTests(unittest.TestCase):
         ).lower()
         self.assertIn("secrets", rules)
         self.assertIn("public", rules)
+        self.assertIn("persistence is part of completion", rules)
+        self.assertIn("no conversational-only improvements", rules)
 
     def test_active_project_tables_have_headers_and_data(self):
         csv_paths = [
