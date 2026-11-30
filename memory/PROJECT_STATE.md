@@ -1014,3 +1014,13 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - KiCad job freshly exported the native schematic netlist: 43 pin-to-net assignments across 13 components; PCB validator confirmed all 43 connected assignments match across 13 footprints. ERC 0 errors/0 warnings. DRC 0 geometry violations, 37 unconnected pads expected at placement-only checkpoint, 0 footprint errors. Report artifact 15424316245.
 - PR-triggered CI for this exact SHA was not observed. Push CI is the confirmed evidence. No copper routing, hardware build, assembly, power application or motor operation is claimed.
 - AEL-002 remains **NO STACK / NO POWER**. PR #3 remains Open/Draft/Unmerged.
+
+## 2026-12-01 — Chapter 04 iX7 product-boundary correction
+
+- Re-fetched the full Chapter 04 source from the active branch and found the AEL-002 section still framed the first product prototype as a 24–48 VDC input drive. This contradicted the user's explicit iX7-series product reference and the stated AC input requirements.
+- Corrected Chapter 04 learning objective, AEL-002 section, exercise prompts, answer explanations and completion criteria. The product reference is LS Mecapion iX7 series; AEL-002 tracks single-phase 220 VAC and three-phase 380 VAC as separate input variants. No claim is made that one SKU supports both.
+- Cross-checked LS Mecapion's public drive lineup: iX700M AC 380–480 V; iX7M AC 200–240 V; iX7NH AC 100–120 V and AC 200–240 V. The public product table does not prove exact phase wiring for each SKU; model-specific official manuals remain required. BOOSTXL 24–48 VDC is a separate low-voltage evaluation platform.
+- Added Chapter 04 source register entry using OpenStax University Physics Vol. 2 §§15.2–15.4, DOE-HDBK-1011/3-92 ES-09 pp.17–20, and LS Mecapion official product/manual listings. Updated lesson checklist and equation audit.
+- Added regression test for the iX7/220-VAC/380-VAC product boundary. Exact-head CI #1109 failed because the assertion expected a bold-markup phrase that the actual chapter did not use; corrected the assertion in commit 2ae79d7ff4fd51a31c030734000d66d26b789752. CI #1110 for that exact SHA is running; outcome must be verified before marking this correction validated.
+- Chapter 04 is not counted as equation-readability converted. Its LaTeX equations, Korean verbal readings, symbol/unit annotations, assumptions, semantic checks, learning rationales and AEL-002 applications still require systematic conversion.
+- Safety remains NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware validation was performed.
