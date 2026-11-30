@@ -62,3 +62,42 @@ GPIO50/51 (PZ9/10) are an alternate MCAN mux but overlap eQEP1 A/B. The chosen G
 6. Pin mux allocation generated and checked using C2000Ware/SysConfig and GPIO_setPinConfig() device pin-map constants.
 
 **NO STACK / NO POWER.** This file defines requirements only; it is not a wiring or validation record.
+
+
+## MCU-side electrical boundary confirmed from TI SPRSP61C Rev. C
+
+The following are MCU-side constraints only. They do **not** define the voltage, protocol, cable, isolation or protection requirements of external equipment.
+
+### Digital GPIO boundary
+
+- VIH minimum: **2.0 V**; VIL maximum: **0.8 V**.
+- At the specified output-current conditions, VOH is at least **0.8 × VDDIO** at IOH = −4 mA; VOL is at most **0.4 V** at IOL = 4 mA.
+- The 4-mA conditions are logic-level characterization points, not permission to drive a gate, relay, long cable or unknown capacitive load directly. Select a buffer/driver from its own load, threshold, timing and fault requirements.
+- Recommended digital input range is bounded by VSS − 0.3 V and VDDIO + 0.3 V. At a nominal 3.3-V VDDIO this upper boundary is 3.6 V. This is not 5-V tolerance; the absolute-maximum table also lists 4.6 V for the 3.3-V input case, which must not be treated as a recommended operating level.
+- Do not drive signal pins before the device is released from reset and its supply sequencing conditions are satisfied. TI warns against driving signals outside the rail-relative limits before power-up / XRSn release.
+
+### Analog / ADC boundary
+
+- Analog input operating levels must be designed relative to VSSA/VDDA; the absolute-maximum range is VSSA − 0.3 V to VDDA + 0.3 V. Absolute maximum is not a valid continuous signal target.
+- TI warns that ADC input overvoltage above VDDA + 0.3 V can disturb other channels through shared CMPSS input mux paths. VREFHI must also remain below VDDA + 0.3 V.
+- ADC input model (SPRSP61C §6.13.3.2.3, Table 6-13): sampling-switch resistance is 500 Ω for external reference / 2.5-V internal reference and 860 Ω for 3.3-V internal reference; sampling capacitance is 12.5 pF or 7.5 pF respectively; nominal model source impedance is 50 Ω. The actual external source impedance must be used to calculate acquisition-window settling. The 50-Ω model parameter is not a universal maximum source impedance.
+- Per-channel parasitic capacitance is channel-dependent (Table 6-14 for 100-pin PZ). The B3/VDAC input is notably higher-capacitance than ordinary ADC pins; do not treat all ADC channels as identical.
+- ADC front-end design must therefore close sensor full-scale/range, source impedance, amplifier output impedance, RC settling, acquisition window, sampling rate, anti-alias bandwidth, protection leakage/clamp behavior and recovery time together. Values remain TBD until the sensor and control bandwidth are specified.
+
+### Interface block implications — no external standard assumed
+
+| Interface | MCU-side fact | Candidate boundary block | Still required before component selection |
+|---|---|---|---|
+| ePWM / gate-driver commands | GPIO output thresholds and 4-mA logic drive conditions | Local buffer/driver input stage, hardware enable interlock, defined default-off state | Gate-driver input VIH/VIL, polarity, current, PWM frequency, deadtime, isolation, fault response and power sequencing |
+| Trip / fault return | Digital input thresholds; pin absolute limits are rail-relative | Receiver / level translator / open-drain pull-up as required by selected fault source | Source output type, active level, pulse width, latency, fail-safe state, cable and isolation |
+| Current / voltage / temperature ADC | Analog input range and ADC acquisition model are bounded by VDDA/VSSA | Sensor-specific amplifier or divider, RC anti-alias network and low-leakage protection | Sensor output range, offset, common mode, bandwidth, source impedance, fault range, isolation and sampling schedule |
+| Encoder / eQEP | GPIO input thresholds do not define an RS-422 receiver | Differential receiver for RS-422, or a separate single-ended buffer/translator for a specified CMOS/open-collector source | Encoder electrical standard, output stage, supply, common mode, cable, termination, frequency and isolation |
+| MCAN / CAN-FD | MCU TX/RX are logic-side signals only | Dedicated CAN/CAN-FD transceiver; optional isolation and bus-side protection | Transceiver VIO/supply, CAN-FD data rate, bus topology, termination, common mode, ESD/surge, standby/wakeup and isolation |
+| JTAG / cJTAG | TCK/TMS/TDI/TDO mux directions are known | Debug header with target-reference and defined pull states | Debug adapter, target reference, connector, cable, isolation and security/recovery policy |
+
+**No external 5-V, RS-422, 24-V, CAN bus, encoder, sensor or gate-driver signal is approved for direct connection to MCU pins by this table.** These are different interface contracts and require a selected external part plus a source-backed design review.
+
+### Sources
+
+- TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, §6.4 absolute maximum / recommended operating conditions, §6.6 Digital and Analog I/O electrical characteristics, §6.13.3.2.3 ADC Input Model, Tables 6-13 and 6-14: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI product documentation lists SPRSP61C Rev. C as the device datasheet: https://www.ti.com/product/TMS320F280039C
