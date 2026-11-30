@@ -367,3 +367,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ### Interface IC candidate research
 
 - [AEL-002 interface IC candidate shortlist](design/AEL-002_INTERFACE_IC_CANDIDATE_SHORTLIST.md): conditional candidates for non-isolated/isolated CAN-FD, differential encoder reception, PWM logic buffering and shunt current sensing. No part is selected; external signal, power and isolation requirements remain TBD.
+
+
+### Interface power domains
+
+- [AEL-002 interface power-domain plan](design/AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md): separates existing MCU rails from unimplemented 3.3-V source, conditional 5-V interface rail and optional isolated 5-V bus domain. No supply source, regulator or ground tie is selected.
