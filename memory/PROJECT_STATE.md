@@ -65,3 +65,10 @@ This snapshot is a dated summary, not a substitute for live repository reads. Re
 - Candidate validation: pending GitHub Actions for the exact PR head at the time of this record. Do not claim tests passed until CI reports the result.
 - Verification status: source writes returned commit SHAs; full branch/PR content re-fetch and exact-head CI inspection remain required before calling this corrective action complete.
 - Safety: NO STACK / NO POWER remains unchanged.
+
+
+## 2026-11-30 — cross-chat continuation requirement
+
+- User reiterated that the next-task action button may not carry over into a new chat and requires a second button that copies a complete continuation prompt.
+- Canonical requirement: every substantive response includes both Run next task and Copy for new chat, with identical prompt content. The prompt must direct the new chat to refresh GitHub and resume from repository state rather than depend on hidden chat context.
+- Recorded in README, recursive-improvement protocol, session closeout, one-button operator loop, and regression tests. Do not report complete until exact PR-head CI and GitHub re-fetch verification pass.
