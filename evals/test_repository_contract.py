@@ -102,5 +102,19 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("no native kicad schematic/pcb", project)
 
 
+    def test_cross_chat_continuation_has_run_and_copy_contract(self):
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        for required in (
+            "run next task", "copy for new chat",
+            "same complete continuation instruction",
+            "newly opened chat", "no physical assembly",
+            "no stack / no power",
+        ):
+            with self.subTest(text=required):
+                self.assertIn(required, operator)
+
+
 if __name__ == "__main__":
     unittest.main()
