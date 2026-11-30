@@ -959,3 +959,17 @@ This entry supersedes earlier statements in this file that the native schematic 
 - PR #4's standalone `docs/SESSION_CLOSEOUT.md` remains absent from main and PR #3 branch. Its integration is still pending PR #4 review/merge. PR #3's Korean RIP now contains the minimum persistence/re-fetch/exact-head CI gate and both-button rule, so its local protocol no longer contradicts its operator queue.
 - NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
 - Next action: obtain the upstream auxiliary source contract from the product owner/user; once known, calculate +3V3_MCU/+5V_IF/+5V_BUS_ISO power budgets and compare regulator topologies. Before claiming any new branch validation, retrieve CI for the exact current SHA and run the newly added regression suite.
+
+
+## 2026-11-30 — schematic-netlist to PCB pad cross-check
+
+- Live PR #3 branch refresh confirmed the default branch is `main`; PR #3 and PR #4 remain open/draft/unmerged. PR #3 was at `60c49d9d4d344efd46f8b19a017dd965742eb21c` at session start and is 584 commits ahead / 2 behind `main` (merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`). No merge or rebase attempted.
+- Exact-head CI lookup for the starting SHA returned no PR-triggered workflow runs and no combined status checks. The connector's workflow helper filters to PR-triggered runs; direct Actions collection lookup was rejected by the URL allowlist. Exact-head CI is unavailable, not passed or failed.
+- Inspected the committed native PCB source directly: 13 footprints and 43 connected pad-net assignments were parsed. This is not proof of agreement with the schematic netlist.
+- Found a verification gap: the previous PCB validator compared pad nets to a duplicated static expected table and CI did not pass the exported schematic netlist to it.
+- Replaced the PCB validator with a bidirectional comparison of the CI-exported schematic XML netlist against native PCB pad nets, including missing/extra/mis-netted pads and footprint-reference checks. CI now passes the exported netlist and PCB paths to the validator.
+- Added synthetic regression cases for exact match, wrong net, missing pad, unexpected pad, footprint mismatch, and CI invocation. Tests are committed but have not yet been executed.
+- Updated RIP, engineering rules and operator instructions to prohibit static-only schematic/PCB agreement claims. Added experiment `docs/experiments/0008-ael002-netlist-to-pcb-cross-check.md`.
+- AEL-002 upstream auxiliary source remains unspecified: type, nominal/min/max voltage, continuous/peak power, isolation relationship, startup/hold-up/brownout and transient/EMI envelope remain TBD. No input topology, regulator, fuse, connector or protection part selected. `+3V3_MCU` is required; `+5V_IF` and `+5V_BUS_ISO` remain conditional; `+1V2_CORE` is internal MCU VREG.
+- **PERSISTED / VALIDATION PENDING** until every changed file is re-fetched, commit metadata is checked, and exact latest-head CI is inspected. NO STACK / NO POWER; no physical assembly, copper, energization, motor drive, HIL or hardware tests.
+- Next: refresh current branch tip, re-fetch and inspect all changed files, retrieve exact-head Push/PR CI if available, and inspect the artifact containing the newly exported netlist/ERC/DRC reports. Then ask for the actual upstream auxiliary source contract if still absent.
