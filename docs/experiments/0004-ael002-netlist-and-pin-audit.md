@@ -11,3 +11,11 @@
 - Validation: the baseline KiCad export/report artifacts are verified. CI for the new symbol-type validator and strengthened netlist validators is pending on the latest PR #3 head; no pass is claimed for those new edits yet.
 - Safety: placement-only; no copper, no physical assembly, no energization, no motor drive, no HIL. **NO STACK / NO POWER**.
 - Next: inspect exact-HEAD Push/PR CI, then continue external connector-contract and low-voltage interface circuit research.
+
+
+## Follow-up — ERC library mismatch
+
+- First candidate head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b`: scaffold job passed, but KiCad ERC failed because the schematic's embedded U1 symbol copy did not match the updated library symbol (1 `lib_symbol_mismatch` warning, 0 errors).
+- Root cause: external symbol library pin types were corrected without refreshing the embedded library symbol stored in the schematic.
+- Fix: replace the embedded U1 symbol definition with the updated external symbol definition and extend the validator to compare library, embedded schematic and audit CSV pin signatures.
+- Corrected candidate head: `f09caa9f097b1c55c3893168f6a74850149b039f`. CI pending; do not claim ERC success until exact-head report confirms it.
