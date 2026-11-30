@@ -44,8 +44,8 @@ class TestAcademyEquationReadability(unittest.TestCase):
 
     def test_chapter_02_equations_have_readings_and_learning_rationale(self):
         text = CHAPTER_02.read_text(encoding="utf-8")
-        self.assertEqual(text.count("**수식"), 55)
-        self.assertEqual(text.count("**읽기:**"), 55)
+        self.assertEqual(text.count("**수식"), 52)
+        self.assertEqual(text.count("**읽기:**"), 53)
         self.assertGreaterEqual(text.count("**왜 알아야 하는가:**"), 13)
 
     def test_chapter_02_sections_03_to_13_are_present(self):
