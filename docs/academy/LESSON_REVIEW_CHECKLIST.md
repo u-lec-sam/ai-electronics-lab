@@ -298,3 +298,15 @@
 - [ ] 원문 수식과 변환본의 부호·첨자·차수·단위·가정을 대조했다.
 - [ ] 변환 파일을 GitHub에서 재조회하고 잔존 LaTeX와 링크를 검사했다.
 - [ ] 회귀 테스트의 추가 여부와 실제 실행 결과를 분리 기록했다.
+
+
+## T. Engineering Academy Chapter 03 — RC/RL 과도응답
+- [x] 원문 1~13절의 주요 개념, 유도, 계산 예제, 데이터시트 항목, AEL-002 연결, 실습, 문제와 답을 대조했다.
+- [x] RC 충전/방전의 초기조건·전류 방향·KVL 부호와 RL 상승/감쇠의 수동 부호 규약을 확인했다.
+- [x] Q=C×V_C, i_C=C×dV_C/dt, E_C, v_L=L×di_L/dt, E_L, τ_RC=RC, τ_RL=L/R 및 모터 R-L-역기전력 식의 차원과 의미를 검토했다.
+- [x] 19개 핵심 수식에 Unicode 표기·독음·기호·단위·적용 조건·의미 검토·학습 이유·AEL-002 적용을 기록했다.
+- [x] 커패시터 ESR/누설/DC bias, 인덕터 Isat/RMS/DCR/core loss, 저항 펄스·열 조건을 구분했다.
+- [x] OpenStax University Physics Vol. 2 §10.5 및 §14.4와 핵심 RC/RL 응답을 교차 대조했다.
+- [x] GitHub 재조회에서 잔존 역슬래시/LaTeX 0개를 확인했다.
+- [ ] exact final HEAD CI에서 장별 회귀 테스트 실행 및 성공 확인 전까지 테스트 통과로 표시하지 않는다.
+- [x] AEL-002 실물 연결·전원 인가·모터 구동을 지시하지 않고 NO STACK / NO POWER를 유지했다.
