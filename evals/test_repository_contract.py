@@ -628,5 +628,54 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("python scripts/validate_ael002_symbol_pin_types.py", workflow)
 
 
+    def test_rip_requires_dual_controls_and_verified_github_closeout(self):
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        )
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        )
+        for invariant in (
+            "Run next task",
+            "Copy for new chat",
+            "영속 기록은 완료 관문이다",
+            "파일을 다시 읽어",
+            "정확한 후보 HEAD의 CI",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, protocol)
+        self.assertIn("Run next task", operator)
+        self.assertIn("Copy for new chat", operator)
+        self.assertIn("24 V or 48 V", operator)
+
+    def test_ael002_auxiliary_power_architecture_is_source_neutral(self):
+        design = (
+            ROOT
+            / "projects/002-modular-servo-drive/design/AEL-002_AUX_POWER_ARCHITECTURE_COMPARISON.md"
+        ).read_text(encoding="utf-8")
+        experiment = (
+            ROOT
+            / "docs/experiments/0006-ael002-aux-power-architecture-comparison.md"
+        ).read_text(encoding="utf-8")
+        for invariant in (
+            "외부 규정 3.3 V",
+            "외부 규정 5 V",
+            "별도 저전압 DC 보조 레일",
+            "주전력 모듈의 절연 보조 출력",
+            "주전원/DC-link 파생 오프라인 절연 전원",
+            "+3V3_MCU",
+            "+5V_IF",
+            "+5V_BUS_ISO",
+            "+1V2_CORE",
+            "현재 정보로 A–E 중 하나를 고를 수 없다",
+            "NO STACK / NO POWER",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, design)
+        self.assertIn("No 24-V, 48-V or mains-derived source is assumed", experiment)
+        self.assertIn("upstream source", experiment)
+        self.assertIn("isolation", experiment.lower())
+
+
 if __name__ == "__main__":
     unittest.main()
