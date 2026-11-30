@@ -897,3 +897,11 @@ This entry supersedes earlier statements in this file that the native schematic 
 - Created `design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md` comparing four source architectures: external regulated 3.3 V, external 5 V plus local 3.3 V, higher-voltage auxiliary rail plus local conversion, and isolated control/bus domains.
 - No 24-V, 48-V or AC/DC auxiliary input is assumed. +3V3_MCU source, +5V_IF, optional isolated +5V_BUS_ISO, regulator ratings, input protection and ground/AGND/chassis relationships remain TBD.
 - The internal 1.2-V VREG configuration is fixed by VREGENZ low; +1V2_CORE is not treated as an external supply.
+
+
+## 2026-11-30 — upstream auxiliary power source remains a blocker
+
+- Created `design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md` comparing four possible control-board supply architectures.
+- Main drive input is specified as 3-phase 380 VAC and single-phase 220 VAC, but the control-board auxiliary source is not specified. It is unknown whether the board receives regulated 3.3/5 V, a separate low-voltage DC auxiliary rail, an isolated output from the main power module, or derives isolated power from mains/DC link.
+- This is a material product/safety/EMC decision. Do not infer a 24-V or 48-V rail and do not select regulators/fuses/connectors/isolation ratings until the source contract is confirmed.
+- One concise user decision is required before a power-entry circuit can be finalized. NO STACK / NO POWER.
