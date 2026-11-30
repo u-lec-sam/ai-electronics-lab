@@ -19,3 +19,5 @@
 16. 제조사 reference design/EVM 회로는 근거·벤치마크로만 사용한다. 해당 파일을 AEL 자체 회로도나 검증된 제품 회로로 오인하지 않는다.
 17. native KiCad schematic/PCB가 실제 존재하고 CLI 검사 결과가 정확한 SHA에 연결되기 전에는 ERC/DRC 완료를 주장하지 않는다.
 18. 입력 전압, 출력 전력, 모터/부하, 냉각, isolation category, EMC/safety requirements가 미정이면 전력 소자·퓨즈·DC-link·절연 부품 정격을 임의로 확정하지 않는다.
+
+19. PCB connectivity validation must compare every connected native PCB pad directly with the netlist exported from the native schematic in the same CI run; a duplicated hard-coded expected map alone is not evidence that the schematic and PCB agree.
