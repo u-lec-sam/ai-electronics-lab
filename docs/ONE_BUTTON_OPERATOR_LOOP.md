@@ -106,3 +106,8 @@ Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
 - Latest branch changes now require fresh exact-HEAD CI. Do not reuse the earlier baseline CI as evidence for the new commits.
 - **Next active task:** inspect exact-HEAD Push/PR CI for these validator and symbol updates, re-fetch the changed files, then continue external connector-contract design.
 - Safety: **NO STACK / NO POWER**. The PCB is placement-only; no physical assembly, energization, motor drive, or HIL.
+
+
+### 2026-11-30 ERC follow-up
+
+The first updated candidate head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b` failed KiCad ERC due to one `lib_symbol_mismatch` warning after the external U1 symbol pin types changed but the schematic's embedded symbol copy remained stale. The embedded copy has now been synchronized, and the validator checks library/embedded/audit pin signatures. Latest candidate head `f09caa9f097b1c55c3893168f6a74850149b039f`; exact-head CI is pending. Do not report completion until Push/PR CI and ERC/DRC evidence are inspected.
