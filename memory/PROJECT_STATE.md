@@ -823,3 +823,17 @@
 ## 2026-11-30 — C2000Ware/SysConfig source baseline
 
 Latest TI listed SDK is C2000Ware 26.02.00.00.LTS (2026-09-30); release notes list F28003x device_support and DriverLib 26.02.00.00, validated minimum CCS 21.0.1 / compiler 25.11.1.LTS. Official SysConfig documentation confirms package-specific PinMux and generated initialization; GPIO_setPinConfig() uses pin_map.h constants. Download is export-controlled; this session did not install SDK, generate .syscfg output or build target firmware. Next gate: exact TMS320F280039C / F28003x_100PZ SysConfig project and compare generated pinmux to SPRSP61C Table 5-1.
+
+
+## 2026-11-30 — AEL-002 native netlist and electrical pin audit correction
+
+This entry supersedes earlier statements in this file that the native schematic was MCU-only and the PCB was U1-only.
+
+- Exact validated baseline before the latest pin-type/validator edits: PR #3 head `1ba0771332ce6810efce295c2c03c4203e3bbece`.
+- Native schematic contains U1, C1–C10, R1/R2 and four ERC-only PWR_FLAG markers. U1 power/ground/reset/JTAG nets and passive pad nets are present.
+- KiCad CLI XML netlist artifact from PR CI 46341931762: 43 connected pin-to-net assignments across 13 components. PCB has 13 footprints and matching 43 pad-to-net assignments; no copper segments/zones.
+- Baseline ERC: 0 errors, 0 warnings. Baseline DRC: 0 geometry violations, 37 expected unconnected pads at no-copper placement checkpoint, 0 footprint errors. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341931762/artifacts/15342745449.
+- Symbol audit found and corrected nine pin types: pin 16 B3/VDAC and pins 35–42 are input-only. Audit recommendations for pins 22/23 (ADC/DAC mux) and 61/63 (GPIO/JTAG mux) were clarified. All 100 symbol pin types match the 100-row audit CSV in an independent source-text comparison.
+- New CI validator `scripts/validate_ael002_symbol_pin_types.py`; strengthened `validate_ael002_netlist.py` and `validate_ael002_pcb_netlist.py` to reject unexpected connected pins/pads and unexpected component/footprint references.
+- New changes are on the PR #3 feature branch; exact-HEAD Push/PR CI for these edits is pending. Do not claim they pass until observed.
+- Remaining: external PWM/ADC/eQEP/MCAN circuits/contracts, external supply, AGND/GND tie, final footprint land pattern, C2000Ware/SysConfig generated output and target build. NO STACK / NO POWER.
