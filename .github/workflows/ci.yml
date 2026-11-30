@@ -54,8 +54,8 @@ jobs:
           cat > "$HOME/.config/kicad/9.0/fp-lib-table" <<EOF
           (fp_lib_table (version 7)
             (lib (name "AEL_F28003x") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty") (options "") (descr "AI Electronics Lab provisional MCU footprints"))
-    (lib (name "Capacitor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Capacitor_SMD.pretty") (options "") (descr "KiCad standard library"))
-    (lib (name "Resistor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Resistor_SMD.pretty") (options "") (descr "KiCad standard library"))
+          (lib (name "Capacitor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Capacitor_SMD.pretty") (options "") (descr "KiCad standard library"))
+          (lib (name "Resistor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Resistor_SMD.pretty") (options "") (descr "KiCad standard library"))
           )
           EOF
       - name: Export and verify AEL-002 schematic netlist
