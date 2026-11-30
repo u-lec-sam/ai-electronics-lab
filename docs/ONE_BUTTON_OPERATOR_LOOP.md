@@ -1,6 +1,6 @@
 # 원버튼 운영 루프 (One-Button Operator Loop)
 
-**목표:** 사용자가 매번 작업을 계획하거나 저장소 파일을 직접 관리하지 않아도 되도록 합니다. 일상적인 사용자 조작은 **다음 작업 실행(Run next task)** 버튼 하나를 중심으로 설계합니다.
+**목표:** 사용자가 매번 작업을 계획하거나 저장소 파일을 직접 관리하지 않아도 되도록 합니다. 실질적인 작업 응답에는 현재 대화용 **Run next task**와 새 대화창용 **Copy for new chat** 버튼을 함께 제공합니다. 두 버튼은 같은 canonical continuation prompt를 사용합니다.
 
 ## 프로젝트 관련 모든 실질적 응답의 운영 계약
 
@@ -28,7 +28,7 @@
 
 **범위:** 강의 추가를 주 작업에서 내리고 실제 설계 산출물을 우선한다. 제품 입력 요구는 3상 380 VAC 및 단상 220 VAC다. 입력별 AC front-end, 공통 DC-link/inverter/control platform, precharge/discharge/regen/protection, 3상 bridge/gate driver/current sensing/hardware trip을 설계한다. 현재 제안은 입력별 power module + 공통 DC link/인버터/제어 플랫폼이며 ADR Proposed 상태다. 저전압 제어 보드는 TI TMS320F280039C PZ 100-pin LQFP를 후보로 하여 pin audit 후 native KiCad schematic/PCB를 작성한다. 24–48 VDC BOOSTXL은 저전압 제어 검증용으로만 분리한다.
 
-**현재 산출물:** `design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md`, `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`, `design/ADR-002-001-INPUT-MODULE-BOUNDARY.md`. 이들은 예비 설계 문서이며 native KiCad files는 아직 없다. ERC/DRC도 실행되지 않았다.
+**현재 산출물:** 위 예비 설계 문서와 native KiCad schematic/PCB가 존재한다. 회로도에는 U1 전원·접지·리셋·JTAG 및 C1–C10/R1/R2가 캡처되었고, PCB에는 13개 풋프린트와 net assignment가 있다. 정확한 PR #3 HEAD의 netlist/pad-net 검증과 ERC/DRC 결과는 2026-11-30 최신 상태 기록을 참조한다. 외부 I/O 회로, copper, 최종 footprint, 전원/AGND/GND 계약은 미완료다.
 
 **완료 기준:** F280039C PZ pin map 후보를 기준으로 custom KiCad symbol과 exact footprint/land pattern을 독립 감사하고, boot/JTAG/reset/power/decoupling, PWM/ADC/encoder/CAN FD/fault interface를 확정한 뒤 실제 KiCad schematic/PCB를 커밋한다. ERC/DRC를 실행하고 모든 경고/예외를 검토한다. AC front-end는 source-backed calculation, rating/thermal/isolation/EMC/protection review로만 진행한다. 기존 테스트를 삭제·약화하지 않고 설계 산출물 추적성 회귀 테스트를 추가한다. SOURCE_REVIEW_REGISTER, PROJECT_STATE, LANGUAGE_AUDIT 및 이 큐를 갱신하고 최종 SHA Push/PR CI를 확인한다.
 
@@ -74,7 +74,7 @@
 
 **산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
 
-**다음 활성 작업:** electrical pin type + C2000Ware/SysConfig/errata audit, TI package land pattern review, then wire the complete power/reset/boot/debug circuit and add connector blocks with explicit TBD contracts. Do not claim completion of the requested power circuit or routing. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.
+**다음 활성 작업:** 최신 PR #3 HEAD에서 강화된 netlist/PCB mapping validator와 100-pin symbol electrical-type validator의 CI 결과를 확인한다. 통과 후 외부 PWM/ADC/eQEP/MCAN connector contracts를 교차 검토하고, 근거가 확정된 저전압 인터페이스 회로만 추가한다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
 
 
 ## 2026-11-29 — native KiCad baseline verified
@@ -95,3 +95,14 @@ MCU-only native schematic and U1-only PCB placement exist. KiCad 9 exact baselin
 7. Current native schematic/PCB remain MCU-only/U1-only without nets or copper; do not claim circuit capture/routing. Run exact-HEAD ERC/DRC after each native capture step.
 
 Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
+
+
+## 2026-11-30 — native netlist, PCB mapping and symbol audit checkpoint
+
+- PR #3 baseline inspected at `1ba0771332ce6810efce295c2c03c4203e3bbece`.
+- KiCad CLI exported the actual schematic XML netlist in Push/PR CI. 43 connected pin-to-net assignments across U1, C1–C10, R1 and R2 passed; the 13 actual PCB footprints carry the same 43 pad-net assignments.
+- ERC: 0 errors / 0 warnings. DRC: 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. No copper or zones.
+- Corrected nine MCU symbol pin electrical types (pin 16 and pins 35–42 from bidirectional to input); adjusted audit rows for muxed DAC and GPIO/JTAG directions. Added a 100-pin symbol-vs-CSV validator and tightened schematic/PCB validators to reject unexpected connected pins/pads and extra/missing refs.
+- Latest branch changes now require fresh exact-HEAD CI. Do not reuse the earlier baseline CI as evidence for the new commits.
+- **Next active task:** inspect exact-HEAD Push/PR CI for these validator and symbol updates, re-fetch the changed files, then continue external connector-contract design.
+- Safety: **NO STACK / NO POWER**. The PCB is placement-only; no physical assembly, energization, motor drive, or HIL.
