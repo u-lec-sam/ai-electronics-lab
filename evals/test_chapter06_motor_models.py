@@ -18,6 +18,9 @@ class Chapter06MotorModelContractTests(unittest.TestCase):
         self.assertEqual(self.chapter.count("**읽기 카드 "), 17)
         self.assertNotIn(chr(92) + "frac", self.chapter)
         self.assertNotIn(chr(92) + "sqrt", self.chapter)
+        for bad in ("R_si_d", "R_si_q", "λ_di_q", "λ_qi_d", "E_phas × e,p × k", "I_phas × e,rm × s"):
+            with self.subTest(bad=bad):
+                self.assertNotIn(bad, self.chapter)
         for item in ("ω_e", "λ_m", "T_e", "R_θ", "C_θ", "√(3 / 2)", "dω_m/dt"):
             with self.subTest(item=item):
                 self.assertIn(item, self.chapter)
