@@ -136,7 +136,6 @@
     (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
   )
 )
-)
 (symbol (lib_id "AEL_MCU:TMS320F280039C_PZ") (at 150 105 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1002000-0000-4000-8000-000000000002")
 (property "Reference" "U1" (at 150 64 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TMS320F280039C_PZ" (at 150 146 0) (effects (font (size 1.27 1.27))))
