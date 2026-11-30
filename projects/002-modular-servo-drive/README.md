@@ -372,3 +372,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ### Interface power domains
 
 - [AEL-002 interface power-domain plan](design/AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md): separates existing MCU rails from unimplemented 3.3-V source, conditional 5-V interface rail and optional isolated 5-V bus domain. No supply source, regulator or ground tie is selected.
+
+
+### Low-voltage power topology options
+
+- [AEL-002 low-voltage power topology options](design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md): compares externally regulated 3.3-V, 5-V input, higher-voltage auxiliary and isolated-domain architectures. No upstream source or regulator is assumed or selected.
