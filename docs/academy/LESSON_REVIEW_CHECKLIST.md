@@ -414,10 +414,14 @@
 - [ ] Independently check diode RMS and phase RMS symmetry factors and explicitly mark diode peak as unvalidated without commutation overlap/reverse-recovery model.
 - [ ] Verify source R/L and diode-drop sensitivity cases; do not treat illustrative R_s/L_s as measured iX7 input impedance.
 - [ ] Verify ESR loss with assumed ESR, then state why frequency-dependent ESR, PWM ripple, hot spot, lifetime and thermal impedance require manufacturer data.
-- [ ] Compare the continuous-current 6-pulse overlap voltage-drop approximation with the capacitor-input pulsed-current case; do not use it to claim actual overlap angle.
-- [ ] Keep the phase-resolved six-diode, source R-L, commutation overlap/reverse-recovery simulation as a remaining independent-review task.
+- [x] Compare the continuous-current 6-pulse overlap voltage-drop approximation with the capacitor-input pulsed-current case; do not use it to claim actual overlap angle.
+- [x] DC 초크 연속전류 조건의 phase-resolved six-diode/source R-L/commutation overlap 모델과 삼각형 Q_rr 민감도 회귀를 추가하고 분석식과 대조했다.
+- [ ] capacitor-input 펄스 정류기의 phase-resolved six-diode/source R-L/DC-link-capacitor 결합 모델과 실제 diode Q_rr 파형은 별도 구현·검증한다.
 
-- [ ] 연속 DC 전류 6펄스 브리지의 overlap 각도 μ와 평균전압 감소식을 적용 조건과 함께 검산하고, capacitor-input 펄스 전류와 혼동하지 않는다.
+- [x] 연속 DC 전류 6펄스 브리지의 overlap 각도 μ와 평균전압 감소식을 적용 조건과 함께 검산하고, capacitor-input 펄스 전류와 혼동하지 않는다.
 
-- [ ] 커패시터 복합 주파수 리플을 P_ESR=Σ(I_k,rms²×ESR(f_k,T))로 분리하고, 제조사 시리즈별 K_f 보정과 코어 온도·수명 한계를 확인한다.
-- [ ] Nichicon/Chemi-Con의 주파수 보정·온도 상승·수명 식은 제조사/제품 시리즈의 적용 조건을 보존하고 다른 제품에 일반화하지 않는다.
+- [x] 커패시터 복합 주파수 리플을 P_ESR=Σ(I_k,rms²×ESR(f_k,T))로 분리하고, 제조사 시리즈별 K_f 보정과 코어 온도·수명 한계를 기호식으로 정리했다.
+- [x] Nichicon/Chemi-Con의 주파수 보정·온도 상승·수명 식은 제조사/제품 시리즈의 적용 조건을 보존하고 다른 제품에 일반화하지 않는다.
+
+
+- [ ] 정확한 capacitor series가 정해지면 해당 datasheet의 ESR(f,T), K_f, rated ripple, core/can thermal limits, life curve를 사용해 정량 검토를 완료한다.
