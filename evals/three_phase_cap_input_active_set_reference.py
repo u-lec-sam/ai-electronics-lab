@@ -24,13 +24,13 @@ def _three(value, label):
 
 
 def _active_set_rhs(t, currents, energy, *, peak, omega, resistance, inductance,
-                    capacitance, load_power, load_model, load_resistance, diode_drop):
+                    capacitance, load_power, load_model, load_resistance, diode_drop, phase_angle):
     """Solve one MNA operating point by exhaustive diode-state admissibility."""
     bus = math.sqrt(max(1.0, 2.0 * energy / capacitance))
     source = (
-        peak * math.sin(omega * t),
-        peak * math.sin(omega * t - 2.0 * math.pi / 3.0),
-        peak * math.sin(omega * t + 2.0 * math.pi / 3.0),
+        peak * math.sin(omega * t + phase_angle),
+        peak * math.sin(omega * t + phase_angle - 2.0 * math.pi / 3.0),
+        peak * math.sin(omega * t + phase_angle + 2.0 * math.pi / 3.0),
     )
     zero = 1e-8
     choices = []
@@ -103,7 +103,7 @@ def simulate_active_set_reference(
     *, line_voltage_V=380.0, frequency_Hz=50.0,
     phase_resistance_ohm=0.20, phase_inductance_H=0.0005,
     capacitance_F=220e-6, load_power_W=1000.0, load_model="constant_power",
-    load_resistance_ohm=None, diode_drop_V=1.0,
+    load_resistance_ohm=None, diode_drop_V=1.0, phase_angle_rad=0.0,
     timestep_s=0.5e-6, cycles=2, initial_dc_voltage_V=520.0,
     return_waveform=False,
 ):
@@ -141,7 +141,7 @@ def simulate_active_set_reference(
             resistance=resistance, inductance=inductance,
             capacitance=capacitance_F, load_power=load_power_W,
             load_model=load_model, load_resistance=load_resistance_ohm,
-            diode_drop=diode_drop_V,
+            diode_drop=diode_drop_V, phase_angle=phase_angle_rad,
         )
 
     for step in range(count):
@@ -201,6 +201,7 @@ def simulate_active_set_reference(
         "load_resistance_ohm": load_resistance_ohm,
         "integrator": "classical RK4; independent active-set formulation",
         "samples": n,
+        "phase_angle_rad": phase_angle_rad,
     }
     if return_waveform:
         result["waveform"] = waveform

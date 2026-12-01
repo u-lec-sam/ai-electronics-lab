@@ -1,15 +1,32 @@
 import math
 import unittest
+from bisect import bisect_right
 
 from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import (
     simulate_six_diode_cap_input,
     simulate_six_diode_cap_input_rk4_reference,
+    analyze_three_phase_harmonics,
 )
+from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
 from evals.test_chapter07_dc_link_inverter import (
     simulate_three_phase_rectifier_dc_equivalent,
     simulate_three_phase_rectifier_phase_resolved,
 )
+
+
+def _relative_rms_error(actual, reference):
+    scale = math.sqrt(sum(value * value for value in reference) / len(reference))
+    error = math.sqrt(sum((actual[i] - reference[i]) ** 2 for i in range(len(reference))) / len(reference))
+    return error / max(scale, 1e-12)
+
+
+def _interpolate_lian_segment(rows, time_s, column):
+    times = [row[0] for row in rows]
+    index = max(0, min(bisect_right(times, time_s) - 1, len(rows) - 2))
+    left, right = rows[index], rows[index + 1]
+    fraction = (time_s - left[0]) / (right[0] - left[0])
+    return left[column] + fraction * (right[column] - left[column])
 
 
 class SixDiodeCapacitorInputTests(unittest.TestCase):
@@ -256,6 +273,83 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertNotEqual(low["lower_group_switches"], high["lower_group_switches"])
         self.assertFalse(low["qrr_feedback_enabled"])
         self.assertFalse(high["qrr_feedback_enabled"])
+
+    def test_lian_matched_full_six_diode_waveforms_and_harmonics(self):
+        step = 0.5e-6
+        lian = solve_lian_2008_dcm(integration_step_s=step, return_waveform=True)
+        parameters = dict(
+            line_voltage_V=lian["line_voltage_rms_V"],
+            frequency_Hz=lian["frequency_Hz"],
+            phase_resistance_ohm=lian["phase_resistance_ohm"],
+            phase_inductance_H=lian["phase_inductance_H"],
+            capacitance_F=lian["capacitance_F"],
+            load_model="equivalent_resistive",
+            load_resistance_ohm=lian["load_resistance_ohm"],
+            diode_drop_V=0.0,
+            phase_angle_rad=-math.pi / 6.0,
+            timestep_s=step,
+            cycles=2,
+            initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
+            return_waveform=True,
+        )
+        production = simulate_six_diode_cap_input(**parameters)
+        active_set = simulate_active_set_reference(**parameters)
+        self.assertEqual(production["load_model"], "equivalent_resistive")
+        self.assertEqual(active_set["load_model"], "equivalent_resistive")
+        self.assertEqual(len(production["waveform"]), len(active_set["waveform"]))
+
+        # Compare the full six-diode bus/rectifier/capacitor traces against
+        # the independently integrated two-diode DCM segment repeated 6x.
+        period6 = 1.0 / (6.0 * lian["frequency_Hz"])
+        start_index = math.ceil((1.0 / lian["frequency_Hz"]) / step)
+        lian_rows = lian["waveform"]
+        for column, lian_column, limit in ((0, 1, 0.01), (1, 2, 0.12), (2, 3, 0.12)):
+            actual, expected = [], []
+            for index, sample in enumerate(production["waveform"]):
+                absolute_time = (start_index + index) * step
+                local_time = (absolute_time - 1.0 / lian["frequency_Hz"]) % period6
+                actual.append(sample[column])
+                expected.append(_interpolate_lian_segment(lian_rows, local_time, lian_column))
+            self.assertLess(_relative_rms_error(actual, expected), limit,
+                            f"Lian reduced DCM waveform column {column}")
+
+        # Compare all phase and six diode branch traces between the production
+        # midpoint solver and independently formulated active-set RK4 MNA.
+        left, right = production["waveform"], active_set["waveform"]
+        for column, limit in ((0, 0.01), (1, 0.12), (2, 0.12)):
+            self.assertLess(_relative_rms_error(
+                [row[column] for row in left], [row[column] for row in right]), limit,
+                f"active-set waveform column {column}")
+        for phase in range(3):
+            self.assertLess(_relative_rms_error(
+                [row[3][phase] for row in left], [row[3][phase] for row in right]), 0.12,
+                f"active-set phase current {phase}")
+        for branch in (4, 5):
+            for diode in range(3):
+                self.assertLess(_relative_rms_error(
+                    [row[branch][diode] for row in left],
+                    [row[branch][diode] for row in right]), 0.12,
+                    f"active-set diode branch {branch}:{diode}")
+
+        # Compare MNA current/voltage harmonics and the DC-link spectrum to
+        # the reduced Lian DCM reference under identical electrical conditions.
+        production_h = analyze_three_phase_harmonics(
+            left, frequency_Hz=lian["frequency_Hz"], timestep_s=step)
+        active_set_h = analyze_three_phase_harmonics(
+            right, frequency_Hz=lian["frequency_Hz"], timestep_s=step)
+        for order, expected in active_set_h["space_vector_current_harmonics_A"].items():
+            actual = production_h["space_vector_current_harmonics_A"][order]
+            self.assertLess(abs(actual - expected), max(0.05, 0.12 * expected),
+                            f"current harmonic h={order}")
+        for order, expected in active_set_h["dc_voltage_harmonics_V"].items():
+            actual = production_h["dc_voltage_harmonics_V"][order]
+            self.assertLess(abs(actual - expected), max(0.2, 0.12 * expected),
+                            f"DC voltage harmonic h={order}")
+        for order, expected in lian["dc_voltage_harmonics_V"].items():
+            actual = production_h["dc_voltage_harmonics_V"][order]
+            self.assertLess(abs(actual - expected), max(0.3, 0.12 * expected),
+                            f"Lian DC voltage harmonic h={order}")
+
 
 if __name__ == "__main__":
     unittest.main()

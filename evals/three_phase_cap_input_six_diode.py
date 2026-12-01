@@ -71,6 +71,38 @@ def _metrics(samples, qrr_C, trr_s, current_tolerance_A):
     }
 
 
+def analyze_three_phase_harmonics(samples, *, frequency_Hz, timestep_s):
+    """Analyze space-vector current and DC-link voltage harmonics over one line cycle."""
+    if len(samples) < 16 or frequency_Hz <= 0.0 or timestep_s <= 0.0:
+        raise ValueError("harmonic analysis requires a line-cycle waveform and positive timing")
+    current_orders = (-17, -11, -5, 1, 7, 13, 19)
+    voltage_orders = (6, 12, 18)
+    current_sums = {order: 0j for order in current_orders}
+    voltage_sums = {order: 0j for order in voltage_orders}
+    voltage_dc = 0.0
+    phase_b = complex(math.cos(2.0 * math.pi / 3.0), math.sin(2.0 * math.pi / 3.0))
+    phase_c = phase_b.conjugate()
+    for index, sample in enumerate(samples):
+        angle = 2.0 * math.pi * frequency_Hz * index * timestep_s
+        ia, ib, ic = sample[3]
+        space = (2.0 / 3.0) * (ia + phase_b * ib + phase_c * ic)
+        bus = sample[0]
+        voltage_dc += bus
+        for order in current_orders:
+            current_sums[order] += space * complex(math.cos(order * angle), -math.sin(order * angle))
+        for order in voltage_orders:
+            voltage_sums[order] += bus * complex(math.cos(order * angle), -math.sin(order * angle))
+    count = len(samples)
+    return {
+        "space_vector_current_harmonics_A": {str(h): abs(value) / count for h, value in current_sums.items()},
+        "dc_voltage_harmonics_V": {"0": voltage_dc / count, **{
+            str(h): 2.0 * abs(value) / count for h, value in voltage_sums.items()
+        }},
+        "sample_count": count,
+        "sample_step_s": timestep_s,
+    }
+
+
 def simulate_six_diode_cap_input(
     *,
     line_voltage_V=380.0,
@@ -86,6 +118,7 @@ def simulate_six_diode_cap_input(
     timestep_s=0.5e-6,
     cycles=4,
     initial_dc_voltage_V=520.0,
+    phase_angle_rad=0.0,
     qrr_C=0.0,
     trr_s=4e-6,
     current_tolerance_A=0.02,
@@ -146,9 +179,9 @@ def simulate_six_diode_cap_input(
     def rhs(time_s, currents, energy):
         vdc = math.sqrt(max(1.0, 2.0 * energy / capacitance_F))
         e = (
-            phase_peak * math.sin(omega * time_s),
-            phase_peak * math.sin(omega * time_s - 2.0 * math.pi / 3.0),
-            phase_peak * math.sin(omega * time_s + 2.0 * math.pi / 3.0),
+            phase_peak * math.sin(omega * time_s + phase_angle_rad),
+            phase_peak * math.sin(omega * time_s + phase_angle_rad - 2.0 * math.pi / 3.0),
+            phase_peak * math.sin(omega * time_s + phase_angle_rad + 2.0 * math.pi / 3.0),
         )
 
         def slopes(neutral_V):
@@ -263,6 +296,7 @@ def simulate_six_diode_cap_input(
     result["transition_on_A"] = transition_on_A
     result["transition_off_A"] = transition_off_A
     result["integrator"] = "explicit midpoint / RK2"
+    result["phase_angle_rad"] = phase_angle_rad
     result["phase_resistance_ohm"] = list(r)
     result["phase_inductance_H"] = list(inductance)
     return result
