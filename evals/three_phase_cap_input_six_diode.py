@@ -250,11 +250,12 @@ def simulate_six_diode_cap_input_rk4_reference(
     initial_dc_voltage_V=520.0,
     return_waveform=False,
 ):
-    """Independent RK4 integrator used only as a numerical cross-check.
+    """Separate RK4 integration of the same circuit equations.
 
-    This deliberately repeats the circuit derivative and does not call the
-    production midpoint integrator. Agreement checks integration sensitivity,
-    not physical-device validity or manufacturer parameter accuracy.
+    This deliberately repeats the production derivative and does not call the
+    midpoint integrator. It is an integration-method cross-check only; the
+    independent switching-state formulation lives in
+    three_phase_cap_input_active_set_reference.py.
     """
     r = _three_values(phase_resistance_ohm, "phase_resistance_ohm")
     l = _three_values(phase_inductance_H, "phase_inductance_H")

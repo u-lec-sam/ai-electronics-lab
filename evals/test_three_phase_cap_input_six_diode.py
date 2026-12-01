@@ -43,7 +43,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         for key in ("vdc_mean_V", "rectifier_peak_A", "rectifier_rms_A", "capacitor_rms_A"):
             self.assertAlmostEqual(base[key], stressed[key], delta=1e-12)
 
-    def test_independent_rk4_reference_and_midpoint_timestep_convergence(self):
+    def test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence(self):
         coarse = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
         fine = simulate_six_diode_cap_input(cycles=3, timestep_s=0.25e-6, return_waveform=True)
         reference = simulate_six_diode_cap_input_rk4_reference(
@@ -110,14 +110,14 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
     def test_three_level_timestep_refinement(self):
         # Three successively halved time steps test the waveform metrics,
         # not just agreement between two integrators at one common step.
-        coarse = simulate_six_diode_cap_input(cycles=1, timestep_s=1.0e-6)
-        medium = simulate_six_diode_cap_input(cycles=1, timestep_s=0.5e-6)
-        fine = simulate_six_diode_cap_input(cycles=1, timestep_s=0.25e-6)
+        coarse = simulate_six_diode_cap_input(cycles=1, timestep_s=0.5e-6)
+        medium = simulate_six_diode_cap_input(cycles=1, timestep_s=0.25e-6)
+        fine = simulate_six_diode_cap_input(cycles=1, timestep_s=0.125e-6)
         for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A"):
             scale = max(abs(fine[key]), 1e-12)
-            self.assertLess(abs(coarse[key] - fine[key]) / scale, 0.12, key)
-            self.assertLess(abs(medium[key] - fine[key]) / scale, 0.08, key)
+            self.assertLess(abs(coarse[key] - fine[key]) / scale, 0.10, key)
+            self.assertLess(abs(medium[key] - fine[key]) / scale, 0.06, key)
 
     def test_dc_side_equivalent_and_continuous_choke_models_remain_distinct(self):
         phase = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
