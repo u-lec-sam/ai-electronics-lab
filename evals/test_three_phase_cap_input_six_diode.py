@@ -195,5 +195,65 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             for phase in range(3):
                 self.assertFalse(sample[4][phase] > 1e-12 and sample[5][phase] > 1e-12)
 
-if __name__ == "__main__":
+
+    def test_resistive_load_current_zero_event_timing_converges(self):
+        common = dict(
+            line_voltage_V=120.0 * math.sqrt(3.0),
+            frequency_Hz=60.0,
+            phase_resistance_ohm=0.001,
+            phase_inductance_H=0.1e-3,
+            capacitance_F=1000e-6,
+            load_model="equivalent_resistive",
+            load_resistance_ohm=25.0,
+            diode_drop_V=0.0,
+            cycles=1,
+            initial_dc_voltage_V=285.0,
+        )
+        runs = [
+            simulate_six_diode_cap_input(**common, timestep_s=step)
+            for step in (0.50e-6, 0.25e-6, 0.125e-6)
+        ]
+        events = [run["phase_current_zero_events_s"] for run in runs]
+        self.assertTrue(all(len(item) >= 3 for item in events))
+        key_lists = [
+            [(phase, direction) for _, phase, direction in item]
+            for item in events
+        ]
+        self.assertEqual(key_lists[0], key_lists[1])
+        self.assertEqual(key_lists[1], key_lists[2])
+        for coarse, medium, fine in zip(events[0], events[1], events[2]):
+            self.assertEqual(coarse[1:], fine[1:])
+            self.assertEqual(medium[1:], fine[1:])
+            self.assertLess(abs(coarse[0] - fine[0]), 0.75e-6)
+            self.assertLess(abs(medium[0] - fine[0]), 0.40e-6)
+
+    def test_resistive_load_transition_hysteresis_is_diagnostic_only(self):
+        common = dict(
+            line_voltage_V=120.0 * math.sqrt(3.0),
+            frequency_Hz=60.0,
+            phase_resistance_ohm=0.001,
+            phase_inductance_H=0.1e-3,
+            capacitance_F=1000e-6,
+            load_model="equivalent_resistive",
+            load_resistance_ohm=25.0,
+            diode_drop_V=0.0,
+            timestep_s=0.25e-6,
+            cycles=1,
+            initial_dc_voltage_V=285.0,
+            return_waveform=True,
+            qrr_C=1e-6,
+        )
+        low = simulate_six_diode_cap_input(
+            **common, transition_on_A=0.5, transition_off_A=0.25,
+        )
+        high = simulate_six_diode_cap_input(
+            **common, transition_on_A=50.0, transition_off_A=25.0,
+        )
+        self.assertEqual(low["waveform"], high["waveform"])
+        self.assertEqual(low["phase_current_zero_events_s"], high["phase_current_zero_events_s"])
+        self.assertNotEqual(low["upper_group_switches"], high["upper_group_switches"])
+        self.assertNotEqual(low["lower_group_switches"], high["lower_group_switches"])
+        self.assertFalse(low["qrr_feedback_enabled"])
+        self.assertFalse(high["qrr_feedback_enabled"])
+\nif __name__ == "__main__":
     unittest.main()
