@@ -1279,3 +1279,14 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Push CI run 46588754438 on SHA 5bdeb7375bc6b1555222a3a280aa1f6848bed51a: 98 tests, 97 passed and one new assertion failed. All existing tests passed. The failure required a nonzero three-diode sample in a nominal capacitor-input case where the rectifier pulse did not coincide with the phase transition.
 - Corrected the test design by introducing explicit initial DC voltage/current conditions for a separate current-carrying commutation transient and moving the overlap assertion there. The nominal test no longer assumes overlap for every operating point. No existing test removed or relaxed.
 - Corrected model commit 2995f4c6c3152750f4d8dc9656ee21ea67581106; corrected test commit fbefe44a1047d0063911ab157702893d7dfc8b9d. Final exact-head Push/PR CI and independent timestep-convergence benchmark remain pending.
+
+
+
+## Chapter 07 capacitor-input rectifier — exact-head closeout 2026-12-01
+- Final reviewed code/documentation HEAD before this closeout note: `4f3fb28556121d4d90333d774f7b85cdf798bc5e` (18 commits ahead of starting PR #3 head; 11 intended files changed).
+- Exact-head Push CI run 46588954064: **Completed / Success**. Scaffold: **99 tests passed**. KiCad: **Success**; ERC **0 errors / 0 warnings**; DRC **0 geometry violations**, **37 unconnected pads** remain as the documented placement-only NO STACK / NO POWER checkpoint, and **0 footprint errors**. Artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064/artifacts/15458711235
+- Corrected overlap regression: the nominal case does not assume overlap; a separate current-carrying initial-condition case exercises the three-diode transfer state. No existing tests were removed or weakened.
+- Exact-SHA PR-triggered CI query for 4f3fb28556121d4d90333d774f7b85cdf798bc5e returned no runs. **PR CI is unverified**, not passed.
+- PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft. No merge action. **NO STACK / NO POWER**.
+- Model limitation: the new model is an educational hybrid with one line-pair current state and one-at-a-time upper/lower group transfer. It is not a six-independent-diode nonlinear switching/charge-control model. Q_rr remains a decoupled triangular stress-only pulse; no actual diode/capacitor series is selected.
+- Next active task: independently benchmark dynamic waveforms and timestep convergence; then refine to six independent diode/source phase-current states with simultaneous upper/lower commutation and a bounded, data-sheet-conditioned Q_rr coupling only if a real selected diode is available. Keep all product input and safety boundaries unchanged.
