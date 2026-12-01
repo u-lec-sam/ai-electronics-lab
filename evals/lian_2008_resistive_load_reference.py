@@ -89,12 +89,14 @@ def _harmonic_summaries(segment_wave, frequency_Hz, step_s):
     voltage_sums={h:0j for h in voltage_orders}
     voltage_dc=0.0
     pointer=0
+    previous_sector=-1
     for index in range(count):
         t=index*dt
         sector=min(5,int(t/period6))
         local=t-sector*period6
-        if sector==0:
+        if sector!=previous_sector:
             pointer=0
+            previous_sector=sector
         while pointer+1<len(times)-1 and times[pointer+1]<local:
             pointer+=1
         t0,t1=times[pointer],times[pointer+1]
