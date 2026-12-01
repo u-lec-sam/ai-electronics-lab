@@ -381,3 +381,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - External PLECS/published waveform matching, longer periodic steady state, current-zero event timing/hysteresis sensitivity remain open. Lian et al. resistor-load analytical model is not a direct match to the constant-power example.
 - PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819; branch 768 ahead / 2 behind. No merge/rebase. **NO STACK / NO POWER**.
 - Documentation closeout SHA 45ce6bb76e2068f575eb1a479472d164644e030f: Push CI run 46606987428 Completed / Success; scaffold 105 tests passed in 66.805 s; KiCad Success. This row records the closeout commit, not the current follow-up commit. PR-triggered CI for 45ce6bb remains unverified.
+
+### 2026-12-01 — Lian 2008 resistive-load benchmark candidate
+
+- Added `evals/lian_2008_resistive_load_reference.py` and its test module as a separate equivalent-resistive-load DCM benchmark. It uses the paper's one-sixth-period two-diode conduction/off intervals, per-phase R/L converted to a 2R/2L conducting loop, RK4 conduction integration, current-zero event location and a periodic bus-voltage fixed point.
+- Matched published parameters: 120 V phase RMS, 60 Hz, 1 mΩ/phase, 0.1 mH/phase, 1000 µF and 25 Ω. Regression targets are Table I γ=0.72553 ms, η=1.6030 ms and v_dc(γ)=284.7951 V.
+- The six-diode production/MNA cases remain constant-power and now label that load law explicitly. Diagnostic transition hysteresis is configurable; zero-crossing event times are linearly interpolated and are independent of the diagnostic thresholds.
+- New tests cover Table I, switching/current-zero event timing, three timestep sizes, long transient segment iteration to periodic steady state, and steady-state waveform summary output. A second test covers hysteresis sensitivity without waveform feedback.
+- **Validation pending:** exact current branch HEAD, Push CI, PR-triggered CI, re-fetch and complete diff have not yet been closed. No PLECS/PSCAD execution or external pointwise waveform digitization is claimed.
+- PR #3 remains Open/Draft/Unmerged; PR #4 remains Draft. No rebase/merge. **NO STACK / NO POWER**.
