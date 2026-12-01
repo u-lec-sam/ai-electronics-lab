@@ -13,7 +13,7 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
-| 최신 검증된 Chapter 07 산출물 SHA (Push CI #1160) | `498ef34b7123011bbafb434fdff7012cf1fe1167` |
+| 최신 검증된 Chapter 07 산출물 SHA (Push CI #1163) | `3cfee5e663b2ea50cac89f4ac14b262dbba95be2` |
 | 활성 다음 작업 | Chapter 07 유한 소스 임피던스·정류 다이오드 전류·커패시터 열 모델 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
@@ -267,3 +267,13 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Added 3 manufacturer-guided formula cards for multi-frequency ESR power, frequency-corrected ripple RMS and ripple-current-induced core temperature rise.
 - Cross-checked Nichicon CAT.8101H and Nippon Chemi-Con lifetime guidance. ESR/frequency multipliers/core-temperature limits are specific to the selected series; no generic rating is inferred.
 - The current numerical rectifier model does not yet include inverter PWM-band ripple; this remains a design-review gate.
+
+
+### Chapter 07 multi-frequency capacitor thermal update — exact-head CI #1163
+- Exact content SHA 3cfee5e663b2ea50cac89f4ac14b262dbba95be2.
+- Push CI #1163 / run 46574463206: Completed / Success; scaffold 89 tests OK; KiCad job success.
+- ERC: 0 errors / 0 warnings. PCB DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- Chapter 07 now has 26 Korean formula reading cards, including finite-source R-L, continuous-current overlap angle, multi-frequency ESR loss, frequency-corrected ripple RMS and manufacturer-specific core-temperature rise approximations.
+- Nichicon CAT.8101H and Nippon Chemi-Con guidance added to source register. Frequency factors, ESR, core temperature limits and lifetime remain series-specific; no capacitor part selected.
+- PR-triggered workflow lookup for this exact SHA returned no run; PR CI remains unverified.
+- Next: phase-resolved six-diode commutation/reverse-recovery model and PWM-band capacitor current/thermal model. **NO STACK / NO POWER**.

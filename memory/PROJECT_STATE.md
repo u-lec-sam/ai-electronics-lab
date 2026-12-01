@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** `498ef34b7123011bbafb434fdff7012cf1fe1167` (Push CI #1160, Completed/Success; 89 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** `3cfee5e663b2ea50cac89f4ac14b262dbba95be2` (Push CI #1163, Completed/Success; 89 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1220,3 +1220,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 
 
 - Added Nichicon CAT.8101H and Nippon Chemi-Con source-backed frequency-dependent ESR, multi-frequency ripple-current correction and core-temperature/lifetime guidance. The chapter now has 26 formula reading cards. No capacitor series or product rating is selected.
+
+
+## 2026-12-01 — Chapter 07 multi-frequency capacitor thermal review exact-head CI #1163
+- Content SHA: 3cfee5e663b2ea50cac89f4ac14b262dbba95be2.
+- Push CI #1163 / run 46574463206: Completed / Success. Scaffold 89 tests OK; KiCad job success.
+- ERC 0 errors / 0 warnings. DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- Chapter 07 now has 26 formula reading cards. Added manufacturer-specific multi-frequency ESR, frequency-corrected ripple RMS, and core-temperature-rise approximations with Nichicon CAT.8101H and Nippon Chemi-Con references.
+- The numerical rectifier model still excludes inverter PWM-band current, phase-resolved six-diode overlap/reverse recovery, capacitor-bank sharing, and actual thermal/lifetime validation. No product capacitor selected.
+- PR CI lookup for the exact SHA returned no run; PR CI remains unverified. **NO STACK / NO POWER**.

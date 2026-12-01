@@ -171,3 +171,12 @@
 - Added manufacturer-based formulas/cards for multi-frequency ESR loss, reference-frequency ripple-current conversion and core-temperature rise approximation.
 - Cross-checked Nichicon CAT.8101H §2-9-5 and Nippon Chemi-Con ripple-current/lifetime equations. ESR(f,T), frequency multipliers, core-temperature limits and lifetime models are series-specific.
 - The current DC-side rectifier model still omits inverter PWM-band current; the 20 mΩ ESR and 5 K/W thermal resistance remain illustrative only. No product capacitor selected.
+
+
+## Exact-head Push CI #1163 — 2026-12-01
+- Content SHA 3cfee5e663b2ea50cac89f4ac14b262dbba95be2, run 46574463206: Completed / Success.
+- Scaffold: 89 tests OK. KiCad job: success. ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- PR-triggered workflow lookup returned no run for this SHA; PR CI remains unverified.
+- 26 formula cards include the commutation-angle reference and multi-frequency capacitor ESR/frequency-correction/core-temperature equations. Nichicon and Nippon Chemi-Con series-specific limits are cited.
+- Complete diff reviewed from parent a905e5a2ca4c7ce13dadd4b1b817b4709c8cccd0: nine intended files changed; no unrelated paths. Existing tests retained; card contract updated and additional formula assertions added.
+- Remaining: phase-resolved 6-diode commutation/reverse-recovery, PWM-band capacitor current spectrum, actual capacitor series thermal/lifetime check. **NO STACK / NO POWER**.

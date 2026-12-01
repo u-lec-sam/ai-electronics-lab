@@ -377,3 +377,7 @@ Push CI #1160 passed on exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe11
 
 
 **커패시터 열 모델 완료 기준 보강:** 제조사 시리즈별 주파수 보정계수와 ESR(f,T), 복합 주파수 손실 합산, 주변/코어 온도 및 수명 한계를 반영한다. 현재 저주파 정류 모델의 20 mΩ/5 K/W 예제는 가상 가정이며 제조사 열 한계를 의미하지 않는다.
+
+
+### Chapter 07 exact-head CI #1163 and next review gate
+Push CI #1163 succeeded on content SHA 3cfee5e663b2ea50cac89f4ac14b262dbba95be2: 89 scaffold tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. Chapter 07 has 26 formula cards and manufacturer-backed frequency-dependent capacitor loss/thermal guidance. Continue with phase-resolved six-diode commutation/reverse-recovery and PWM-band capacitor-current/thermal analysis; Chapter 07 remains partial. **NO STACK / NO POWER**.
