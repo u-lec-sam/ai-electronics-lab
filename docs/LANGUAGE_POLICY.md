@@ -153,3 +153,10 @@ AI Electronics Lab의 기본 독자 언어는 한국어입니다. 저장소의 �
 - Distinguish a one-sixth-period reduced two-diode DCM reference from a full six-diode phase-current MNA model. Do not claim the former represents CCM, three-diode overlap or six unconstrained current states.
 - Report paper Table I values separately from model-derived waveform statistics. Do not claim pointwise figure/harmonic agreement without traceable digitized data.
 - Transition hysteresis used for diagnostic counters must be identified as non-physical bookkeeping if it does not feed back into the electrical state equations.
+
+## 2026-12-01 — event-grid and digitized-figure reporting
+
+- When waveform samples are nonuniform because of switching events, report time-weighted means and RMS values; do not substitute sample-count averages.
+- Label manually read paper plots as approximate digitization with axis/raster uncertainty. Keep figure estimates distinct from exact table values and model outputs.
+- Current-zero timestamps derived by interpolation are numerical event estimates, not physical switching measurements. State timestep convergence and event interpolation method.
+- Diagnostic hysteresis may alter counters only when explicitly implemented outside the electrical state equations. Prove no-feedback by waveform equality tests.
