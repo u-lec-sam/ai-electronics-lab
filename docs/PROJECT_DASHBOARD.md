@@ -174,3 +174,9 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Chapter 07 회귀 테스트를 추가했다. 이 기록 커밋 후 exact-head CI 결과는 별도 확인한다.
 - Chapter 07 상태는 **부분(1차 기술/수치 검토)**. 독립 전문가 리뷰·상세 정류 파형 모델·실물 시험은 수행하지 않았다.
 - **NO STACK / NO POWER**.
+
+
+### Chapter 07 regression correction — 2026-12-01
+- Exact SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4, Push CI #1150: scaffold failed one new safety-phrase assertion (86 tests, 85 pass); KiCad job SUCCESS. The other six Chapter 07 tests passed.
+- Corrected the chapter's wording to state explicitly that the teaching examples are not AEL-002 component selections; retained the assertion and all prior tests.
+- Follow-up commit SHA 6da5b96a0ae956ca4626540c14d10932a3c224f0 is the current candidate; exact-head Push/PR CI must be checked separately.

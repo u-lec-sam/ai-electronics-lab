@@ -80,3 +80,10 @@
 - 본문에 교육용 수치가 AEL-002 부품 선정값이 아니라는 문장을 명시적으로 추가했다. 회귀 assertion은 그대로 유지한다.
 - KiCad job은 scaffold 실패와 별도로 실행 중이었으며 최종 결과를 별도 확인한다.
 - 수정 커밋의 새 exact-head Push CI와 PR-triggered CI를 각각 다시 확인한다.
+
+
+## 후속 수정 — 수치 표기 및 CI #1150 assertion 계약
+
+- 회생 예제의 추가 커패시터 에너지는 5.69 J이며, 본문 반올림 표기를 약 5.7 J로 일치시켰다.
+- CI #1150 scaffold: 86 tests, 85 passed, one failed. Only failure: new Chapter 07 safety-boundary test expected the exact phrase "AEL-002의 부품 선정값이 아니다"; the chapter expressed the same boundary using a longer list of values. This was a test/document wording mismatch, not a failed numerical calculation.
+- Corrected the chapter sentence explicitly; regression assertion was preserved and not weakened. CI #1150 KiCad job completed SUCCESS. A new exact-head run is required for the correction.

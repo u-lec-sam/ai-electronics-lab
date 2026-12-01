@@ -1125,3 +1125,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Chapter 07 회귀 테스트 evals/test_chapter07_dc_link_inverter.py를 추가했다. 기존 테스트는 삭제·약화하지 않았다. 새 SHA의 CI에서 테스트 실행 여부를 별도로 확인한다.
 - Chapter 07 상태: 부분(수식 평문 작성·1차 기술/수치 교차 검토). 독립 전문가 리뷰, 실제 iX7 SKU 매뉴얼/정격 검토, 상세 정류 파형 모델, 실물 시험은 수행하지 않았다.
 - **NO STACK / NO POWER.** 로컬 장치 접근·물리 조립·전원 인가·모터 구동·HIL 없음.
+
+
+## 2026-12-01 — Chapter 07 CI #1150 failure and correction
+- Push CI #1150 / run 46570214182 executed on SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4.
+- Scaffold: 86 tests, 85 passed, one failed. The only failure was an assertion string mismatch for the safety wording that separates teaching examples from AEL-002 component selections. The six other new Chapter 07 tests passed.
+- KiCad job completed SUCCESS. No KiCad regression was reported.
+- The Chapter 07 sentence was clarified without weakening/removing the test. Follow-up commit: 6da5b96a0ae956ca4626540c14d10932a3c224f0.
+- Exact-head Push CI and PR CI for the follow-up SHA remain to be checked; do not report #1150 as successful.

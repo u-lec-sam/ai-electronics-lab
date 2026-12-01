@@ -672,3 +672,8 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - 220 VAC 단상과 380 VAC 삼상 입력은 별도 제품 입력 변형으로 추적한다. 한 SKU가 양쪽을 지원한다고 가정하지 않는다. BOOSTXL-3PHGANINV 12–60 VDC 제조사 범위와 프로젝트 24–48 VDC 저전압 평가 후보 범위는 별도다.
 - 프리차지·방전·브레이크 예제는 가상값이다. 실제 저항·접촉기·임계값·커패시터·전력 반도체는 TBD다.
 - Chapter 07은 문서/수식 1차 검토이며 독립 전문가 리뷰·정류기 파형 시뮬레이션·실물 전력 시험은 수행하지 않았다. **NO STACK / NO POWER**.
+
+
+### 3상 6펄스 정류 평균전압의 교과서 교차 근거 — Chapter 07
+- Mohan, Undeland and Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd ed., §5-6 “Three-Phase, Full-Bridge Rectifiers”, Eqs. 5-66–5-68. Six line-to-line voltage segments occur per line cycle; averaging one 60° segment under the stated ideal commutation/continuous-current assumptions gives V_DC,avg = (3√2/π) × V_LL ≈ 1.35 × V_LL. The derivation uses V_LL as the line-to-line RMS voltage.
+- Chapter 07 applies 1.35×V_LL only to the continuous DC current / sufficiently inductive DC-side approximation. It separately identifies the capacitor-input bus as approaching the line-to-line peak √2×V_LL; the two values are not interchangeable.
