@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** `715253108261894af576800ae3370791b489ef84` (Push CI #1156, Completed/Success; 87 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** `08468031daba68248aa31f0b34d7fb89469b87fc` (Push CI #1157, Completed/Success; 87 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1180,3 +1180,9 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - The 237 µF no-recharge 60° estimate is retained as a separate conservative hold-up bound. Neither value is an AEL-002 component selection.
 - PR-triggered CI lookup for the content SHA returned no run; PR CI is unverified.
 - Active next task: Chapter 07 finite-impedance rectifier and capacitor-current/thermal analysis plus remaining Korean table/terminology audit. Chapter 08 remains queued behind this review gate.
+
+
+## 2026-12-01 — Academy portal input-boundary correction
+- Corrected docs/academy/README.md: AEL-002 is an iX7-style modular servo-drive product concept with separate single-phase 220 VAC and three-phase 380 VAC input variants. The 24–48 VDC project candidate and BOOSTXL 12–60 VDC EVM range are low-voltage evaluation paths, not product AC input specifications.
+- Content SHA 08468031daba68248aa31f0b34d7fb89469b87fc passed Push CI #1157 (87 tests + KiCad success); PR CI for that SHA was not found.
+- The README correction changes the candidate HEAD and needs its own exact-head CI verification.

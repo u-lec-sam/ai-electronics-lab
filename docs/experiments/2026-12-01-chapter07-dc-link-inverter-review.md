@@ -127,3 +127,10 @@
 - Added numerical regression for the ideal 6-pulse capacitor-input envelope at 380 V line-line, 50 Hz, 1 kW, 5% peak-to-peak ripple. Result C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V with 2 µs steps and six cycles.
 - Model omits finite source impedance, line inductance, diode drops/overlap, ESR/ESL, diode current stress and thermal behavior. The 237 µF hold-up estimate is a separate no-recharge upper bound. Neither is an AEL-002 part selection.
 - PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.
+
+
+## Academy portal consistency correction
+- Updated docs/academy/README.md to match the AEL-002 product boundary: iX7-style modular servo-drive concept with separate single-phase 220 VAC and three-phase 380 VAC input variants.
+- Clarified 24–48 VDC as a project low-voltage evaluation candidate and BOOSTXL-3PHGANINV 12–60 VDC as the manufacturer's EVM range; neither is the product AC input.
+- Removed stale wording that described AEL-002 itself as a 24–48 VDC bench prototype and 200/400 VAC as the separate industrial power stage.
+- No physical test or product rating inference. NO STACK / NO POWER.

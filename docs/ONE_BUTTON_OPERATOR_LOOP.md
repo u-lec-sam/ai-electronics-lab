@@ -352,3 +352,8 @@ The ideal six-pulse capacitor-input envelope model now distinguishes two estimat
 ## Chapter 07 exact-head model regression — Push CI #1156
 
 Push CI #1156 succeeded on content SHA 715253108261894af576800ae3370791b489ef84: 87 scaffold tests OK, KiCad job success. The added ideal 6-pulse rectifier-envelope model yields C≈157.0 µF for 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple under zero-source-impedance, constant-power, instantaneous-clamp assumptions. The 237 µF full-60° no-recharge estimate remains a separate conservative bound. Neither is a component selection. Next active task remains Chapter 07 finite-source-impedance/diode-current/capacitor-thermal review and Korean table audit. PR CI remains unverified. NO STACK / NO POWER.
+
+
+## Academy portal boundary alignment — 2026-12-01
+
+The Engineering Academy README was corrected to match the AEL-002 iX7-style product concept: separate single-phase 220 VAC and three-phase 380 VAC product input variants; 24–48 VDC project candidate and BOOSTXL 12–60 VDC EVM remain separate low-voltage evaluation paths. It no longer describes AEL-002 as a 24–48 VDC bench prototype or 200/400 VAC as an unrelated product stage. Preserve NO STACK / NO POWER. The correction requires exact-head CI.
