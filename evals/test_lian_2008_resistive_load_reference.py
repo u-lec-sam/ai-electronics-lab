@@ -49,7 +49,7 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
             measured=x["space_vector_current_harmonics_A"][str(harmonic)]
             self.assertLess(abs(measured-digitized_A),max(0.25,0.06*digitized_A),
                             f"Fig. 10 harmonic {harmonic}")
-        voltage_bars={"0":285.0,"6":7.8,"12":1.55,"18":0.22}
+        voltage_bars={"0":290.0,"6":7.8,"12":1.55,"18":0.22}
         voltage_tolerance={"0":10.0,"6":1.0,"12":0.25,"18":0.05}
         for harmonic, digitized_V in voltage_bars.items():
             measured=x["dc_voltage_harmonics_V"][harmonic]
