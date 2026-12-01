@@ -441,7 +441,7 @@
 - [ ] Extend to longer periodic steady state and higher-order timestep convergence.
 - [ ] Verify all six branch-current complementarity and current-zero transitions without threshold chatter.
 - [ ] Exact final SHA Push CI and PR CI inspected separately.
-- [ ] Re-fetch changed files, inspect complete diff and update records.
+- [x] Re-fetch all 11 changed files, inspect complete compare diff and update experiment record/dashboard/project state/operator loop.
 - [ ] Keep exact diode/capacitor series symbolic until selected-part datasheets exist.
 - [ ] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
 - [ ] NO STACK / NO POWER.
