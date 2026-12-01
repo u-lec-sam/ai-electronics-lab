@@ -158,5 +158,42 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertEqual(result["load_model"], "constant_power")
         self.assertEqual(result["load_power_W"], 1000.0)
 
+
+    def test_equivalent_resistive_load_matches_independent_active_set_mna(self):
+        parameters = dict(
+            line_voltage_V=120.0 * math.sqrt(3.0),
+            frequency_Hz=60.0,
+            phase_resistance_ohm=0.001,
+            phase_inductance_H=0.1e-3,
+            capacitance_F=1000e-6,
+            load_model="equivalent_resistive",
+            load_resistance_ohm=25.0,
+            diode_drop_V=0.0,
+            timestep_s=1.0e-6,
+            cycles=2,
+            initial_dc_voltage_V=285.0,
+            return_waveform=True,
+        )
+        model = simulate_six_diode_cap_input(**parameters)
+        reference = simulate_active_set_reference(**parameters)
+        self.assertEqual(model["load_model"], "equivalent_resistive")
+        self.assertEqual(reference["load_model"], "equivalent_resistive")
+        self.assertEqual(model["load_resistance_ohm"], 25.0)
+        self.assertEqual(reference["load_resistance_ohm"], 25.0)
+        for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
+                    "rectifier_rms_A", "capacitor_rms_A"):
+            scale = max(abs(reference[key]), 1e-12)
+            self.assertLess(abs(model[key] - reference[key]) / scale, 0.15, key)
+        for sample in model["waveform"]:
+            self.assertLess(abs(sum(sample[3])), 1e-10)
+            self.assertAlmostEqual(sum(sample[4]), sum(sample[5]), delta=1e-10)
+            for phase in range(3):
+                self.assertFalse(sample[4][phase] > 1e-12 and sample[5][phase] > 1e-12)
+        for sample in reference["waveform"]:
+            self.assertLess(abs(sum(sample[3])), 1e-10)
+            self.assertAlmostEqual(sum(sample[4]), sum(sample[5]), delta=1e-10)
+            for phase in range(3):
+                self.assertFalse(sample[4][phase] > 1e-12 and sample[5][phase] > 1e-12)
+
 if __name__ == "__main__":
     unittest.main()
