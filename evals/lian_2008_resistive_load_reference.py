@@ -68,6 +68,57 @@ def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
     return {"ton":ton,"eta":toff-ton,"toff":toff,"vton":v0*math.exp(-ton/tau),
             "bend":bend,"period6":p6,"wave":wave if return_waveform else None}
 
+def _harmonic_summaries(segment_wave, frequency_Hz, step_s):
+    """Reconstruct six 60-degree sectors and extract complex space-vector/DC harmonics."""
+    period=1.0/frequency_Hz
+    period6=period/6.0
+    count=max(6000,int(round(period/step_s)))
+    dt=period/count
+    times=[row[0] for row in segment_wave]
+    bus_values=[row[1] for row in segment_wave]
+    current_values=[row[2] for row in segment_wave]
+    phase_angles=(0.0,2.0*math.pi/3.0,-2.0*math.pi/3.0)
+    pairs=((0,1),(0,2),(1,2),(1,0),(2,0),(2,1))
+    factors=[]
+    for positive,negative in pairs:
+        factors.append((2.0/3.0)*(complex(math.cos(phase_angles[positive]),math.sin(phase_angles[positive]))-
+                                  complex(math.cos(phase_angles[negative]),math.sin(phase_angles[negative]))))
+    current_orders=(-17,-11,-5,1,7,13,19)
+    voltage_orders=(6,12,18)
+    current_sums={h:0j for h in current_orders}
+    voltage_sums={h:0j for h in voltage_orders}
+    voltage_dc=0.0
+    pointer=0
+    for index in range(count):
+        t=index*dt
+        sector=min(5,int(t/period6))
+        local=t-sector*period6
+        if sector==0:
+            pointer=0
+        while pointer+1<len(times)-1 and times[pointer+1]<local:
+            pointer+=1
+        t0,t1=times[pointer],times[pointer+1]
+        fraction=0.0 if t1==t0 else (local-t0)/(t1-t0)
+        bus=bus_values[pointer]+fraction*(bus_values[pointer+1]-bus_values[pointer])
+        current=current_values[pointer]+fraction*(current_values[pointer+1]-current_values[pointer])
+        voltage_dc+=bus
+        space=factors[sector]*current
+        angle=2.0*math.pi*frequency_Hz*t
+        for h in current_orders:
+            phase=h*angle
+            current_sums[h]+=space*complex(math.cos(phase),-math.sin(phase))
+        for h in voltage_orders:
+            phase=h*angle
+            voltage_sums[h]+=bus*complex(math.cos(phase),-math.sin(phase))
+    current_harmonics={str(h):abs(total)/count for h,total in current_sums.items()}
+    dc_harmonics={"0":voltage_dc/count}
+    dc_harmonics.update({str(h):2.0*abs(total)/count for h,total in voltage_sums.items()})
+    return {"space_vector_current_harmonics_A":current_harmonics,
+            "dc_voltage_harmonics_V":dc_harmonics,
+            "full_cycle_sample_count":count,
+            "full_cycle_sample_step_s":dt}
+
+
 def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
                         phase_resistance_ohm=.001,phase_inductance_H=.1e-3,
                         capacitance_F=1000e-6,load_resistance_ohm=25.,
@@ -109,6 +160,7 @@ def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
         out["rectifier_peak_A"]=max(row[2] for row in rows)
         out["rectifier_rms_A"]=math.sqrt(sum(row[2]**2 for row in rows)/len(rows))
         out["capacitor_rms_A"]=math.sqrt(sum(row[3]**2 for row in rows)/len(rows))
+        out.update(_harmonic_summaries(rows,frequency_Hz,integration_step_s))
     return out
 
 def iterate_transient_segments(*,initial_bus_V=285.,max_segments=120,tolerance_V=1e-8,**kw):
