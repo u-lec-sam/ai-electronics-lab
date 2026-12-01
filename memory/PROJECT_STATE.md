@@ -1392,3 +1392,13 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Current code/test update sequence includes Lian time-weighted metrics, endpoint zero crossing and regression changes; latest code-bearing commit before docs updates: `59d807f22879ccc050e585fd57a1d3547adce142`. Subsequent documentation commits are recorded in the active branch. Exact latest HEAD and CI must be refreshed at closeout.
 - CI workflow YAML triggers on push, pull_request and workflow_dispatch. The connected GitHub tool inventory exposes only PR-filtered commit-run retrieval and no Actions run-list/dispatch operation. Push CI must remain unverified unless an exact-head run is obtained; PR CI must be queried separately.
 - No tests are claimed to have passed CI. **NO STACK / NO POWER**; PR #3 remains Open/Draft/Unmerged; PR #4 Draft; no local-device access.
+
+## Latest verified GitHub state — 2026-12-01
+- Main latest commit: `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Latest code-bearing candidate inspected: `dc123c49a0eac4e8f0e87794435279a05e53d116` (active-set load-model metadata fix and regression assertion). Subsequent closeout documentation commits update dashboard, checklist and experiment log.
+- Branch compare at the code-bearing candidate: 837 ahead / 2 behind; diverged from main. Do not merge/rebase or stack.
+- PR #3 and PR #4 were returned by the repository open-PR search. PR #3 diff re-fetch contains all new Lian benchmark, time-weighted waveform, resistive full-MNA, zero-event/hysteresis tests and docs. Preserve PR #3 Open/Draft/Unmerged and PR #4 Draft.
+- Exact code-head PR-triggered workflow query for `dc123c49a0eac4e8f0e87794435279a05e53d116` returned no runs; combined commit status returned no status contexts. The connector inventory has no Actions run-list or workflow-dispatch function; `fetch_commit_workflow_runs` explicitly returns PR-triggered runs only. Thus Push CI is **unverified**, and PR CI is **not observed**. Do not claim either passed.
+- Diff inspection found and corrected escaped newline syntax defects in the two appended unittest files. The source corrections are committed, but no local test execution is claimed. The CI workflow itself is configured for push, pull_request and workflow_dispatch.
+- Fig. 11 zero-order DC harmonic rough digitization was corrected to approximately 290 V from the author PDF page image; it remains a visual estimate, not a table value.
+- Safety: **NO STACK / NO POWER**; no local-device access; iX7 220 VAC single-phase and 380 VAC three-phase remain separate; AEL-002 24–48 VDC remains separate from BOOSTXL 12–60 VDC; Q_rr remains symbolic and stress-only.
