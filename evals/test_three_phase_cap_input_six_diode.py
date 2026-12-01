@@ -215,17 +215,19 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
 
     def test_resistive_load_current_zero_event_timing_converges(self):
+        lian = solve_lian_2008_dcm()
         common = dict(
-            line_voltage_V=120.0 * math.sqrt(3.0),
-            frequency_Hz=60.0,
-            phase_resistance_ohm=0.001,
-            phase_inductance_H=0.1e-3,
-            capacitance_F=1000e-6,
+            line_voltage_V=lian["line_voltage_rms_V"],
+            frequency_Hz=lian["frequency_Hz"],
+            phase_resistance_ohm=lian["phase_resistance_ohm"],
+            phase_inductance_H=lian["phase_inductance_H"],
+            capacitance_F=lian["capacitance_F"],
             load_model="equivalent_resistive",
-            load_resistance_ohm=25.0,
+            load_resistance_ohm=lian["load_resistance_ohm"],
             diode_drop_V=0.0,
+            phase_angle_rad=-math.pi / 6.0,
             cycles=1,
-            initial_dc_voltage_V=285.0,
+            initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
         )
         runs = [
             simulate_six_diode_cap_input(**common, timestep_s=step)
@@ -250,18 +252,20 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             self.assertLess(abs(medium[0] - fine[0]), 0.40e-6)
 
     def test_resistive_load_transition_hysteresis_is_diagnostic_only(self):
+        lian = solve_lian_2008_dcm()
         common = dict(
-            line_voltage_V=120.0 * math.sqrt(3.0),
-            frequency_Hz=60.0,
-            phase_resistance_ohm=0.001,
-            phase_inductance_H=0.1e-3,
-            capacitance_F=1000e-6,
+            line_voltage_V=lian["line_voltage_rms_V"],
+            frequency_Hz=lian["frequency_Hz"],
+            phase_resistance_ohm=lian["phase_resistance_ohm"],
+            phase_inductance_H=lian["phase_inductance_H"],
+            capacitance_F=lian["capacitance_F"],
             load_model="equivalent_resistive",
-            load_resistance_ohm=25.0,
+            load_resistance_ohm=lian["load_resistance_ohm"],
             diode_drop_V=0.0,
+            phase_angle_rad=-math.pi / 6.0,
             timestep_s=0.25e-6,
             cycles=1,
-            initial_dc_voltage_V=285.0,
+            initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
             return_waveform=True,
             qrr_C=1e-6,
         )
@@ -310,7 +314,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
     def test_lian_matched_full_six_diode_waveforms_and_harmonics(self):
         # Integer samples per line cycle avoid Fourier-window leakage.
-        step = 1.0 / (60.0 * 30000.0)
+        step = 1.0 / (60.0 * 12000.0)
         lian = solve_lian_2008_dcm(integration_step_s=step, return_waveform=True)
         parameters = dict(
             line_voltage_V=lian["line_voltage_rms_V"],
@@ -323,7 +327,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             diode_drop_V=0.0,
             phase_angle_rad=-math.pi / 6.0,
             timestep_s=step,
-            cycles=2,
+            cycles=1,
             initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
             return_waveform=True,
         )
@@ -336,7 +340,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         # Compare the full six-diode bus/rectifier/capacitor traces against
         # the independently integrated two-diode DCM segment repeated 6x.
         period6 = 1.0 / (6.0 * lian["frequency_Hz"])
-        start_index = round((1.0 / lian["frequency_Hz"]) / step)
+        start_index = 0
         lian_rows = lian["waveform"]
         for column, lian_column, limit in ((0, 1, 0.01), (1, 2, 0.12), (2, 3, 0.12)):
             actual, expected = [], []

@@ -28,4 +28,4 @@
 21. **GitHub 문서 가독성:** 한국어 우선, 모바일에서 읽기 쉬운 짧은 문단과 최소 열 표를 사용한다. 모든 주요 이론·법칙·부품 특성에는 학습 이유, 실제 설계 적용, 확인 방법과 적용 한계를 설명한다. 세부 기준은 docs/GITHUB_DOCUMENTATION_STANDARD.md를 따른다.
 22. **상시/상황별 운영 확인:** 매 작업마다 기본 브랜치·작업 HEAD·PR #3·exact-head CI·공통 운영 문서·안전 제한·최근 미완료 상태를 확인한다. 작업 유형별 기술 자료는 운영 확인 매트릭스에 따라 추가 확인한다. 조회 실패/빈 결과는 미확인으로 보고한다.
 
-20. GitHub Actions 검증은 exact SHA와 event type을 확인한다. commit check-runs에서 run ID를 찾고 workflow run의 head_sha·event·status·conclusion 및 모든 job을 검사한다. PR-triggered run 조회가 비었다고 Push CI가 없다고 판단하지 않는다.
+23. GitHub Actions 검증은 exact SHA와 event type을 확인한다. commit check-runs에서 run ID를 찾고 workflow run의 head_sha·event·status·conclusion 및 모든 job을 검사한다. PR-triggered run 조회가 비었다고 Push CI가 없다고 판단하지 않는다.
