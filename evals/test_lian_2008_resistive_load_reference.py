@@ -1,5 +1,5 @@
-import unittest
-from evals.lian_2008_resistive_load_reference import iterate_transient_segments, solve_lian_2008_dcm
+import math\nimport unittest
+from evals.lian_2008_resistive_load_reference import (\n    _time_weighted_waveform_metrics, iterate_transient_segments, solve_lian_2008_dcm,\n)
 
 class Lian2008ResistiveLoadTests(unittest.TestCase):
     def test_published_table_i_switching_instants_and_bus_voltage(self):
@@ -56,5 +56,13 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
             self.assertLess(abs(measured-digitized_V),voltage_tolerance[harmonic],
                             f"Fig. 11 harmonic {harmonic}")
 
-if __name__=="__main__":
+
+    def test_nonuniform_event_grid_metrics_are_time_weighted(self):
+        rows=[(0.0,0.0,0.0,0.0),(0.1,10.0,2.0,4.0),(1.0,10.0,0.0,0.0)]
+        x=_time_weighted_waveform_metrics(rows)
+        self.assertAlmostEqual(x["vdc_mean_V"],9.5,places=12)
+        self.assertAlmostEqual(x["rectifier_rms_A"],math.sqrt(4.0/3.0),places=12)
+        self.assertAlmostEqual(x["capacitor_rms_A"],math.sqrt(16.0/3.0),places=12)
+        self.assertAlmostEqual(x["waveform_duration_s"],1.0,places=12)
+\nif __name__=="__main__":
     unittest.main()
