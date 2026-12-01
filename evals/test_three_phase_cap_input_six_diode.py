@@ -13,7 +13,7 @@ from evals.test_chapter07_dc_link_inverter import (
 
 class SixDiodeCapacitorInputTests(unittest.TestCase):
     def test_six_branch_currents_kcl_and_simultaneous_group_transitions(self):
-        result = simulate_six_diode_cap_input(cycles=3, timestep_s=1e-6)
+        result = simulate_six_diode_cap_input(cycles=3, timestep_s=1e-6, return_waveform=True)
         for key in ("vdc_min_V", "vdc_max_V", "vdc_mean_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A", "diode_peak_A"):
             self.assertTrue(math.isfinite(result[key]))
@@ -25,6 +25,11 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertGreater(result["upper_group_switches"], 0)
         self.assertGreater(result["lower_group_switches"], 0)
         self.assertGreater(result["simultaneous_group_switch_samples"], 0)
+        for sample in result["waveform"]:
+            upper, lower = sample[4], sample[5]
+            self.assertAlmostEqual(sum(upper), sum(lower), delta=1e-10)
+            for phase in range(3):
+                self.assertFalse(upper[phase] > 1e-12 and lower[phase] > 1e-12)
 
     def test_qrr_is_stress_only_and_does_not_change_electrical_waveforms(self):
         base = simulate_six_diode_cap_input(cycles=3, timestep_s=1e-6)
