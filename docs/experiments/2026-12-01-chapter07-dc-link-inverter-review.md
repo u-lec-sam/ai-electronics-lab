@@ -165,3 +165,9 @@
 - Added a Korean-readable overlap-angle formula and formula card 23, limited to a balanced stiff sinusoidal source and continuous DC current.
 - Recalculated μ≈2.693° at 0.50 mH / 1.889 A and μ≈3.808° at 1.00 mH. The 0.50 mH result is covered by an added assertion in the existing source-impedance sensitivity regression test.
 - This is not an exact overlap estimate for capacitor-input pulse current; a phase-resolved diode model remains pending.
+
+
+## Multi-frequency capacitor thermal review refinement
+- Added manufacturer-based formulas/cards for multi-frequency ESR loss, reference-frequency ripple-current conversion and core-temperature rise approximation.
+- Cross-checked Nichicon CAT.8101H §2-9-5 and Nippon Chemi-Con ripple-current/lifetime equations. ESR(f,T), frequency multipliers, core-temperature limits and lifetime models are series-specific.
+- The current DC-side rectifier model still omits inverter PWM-band current; the 20 mΩ ESR and 5 K/W thermal resistance remain illustrative only. No product capacitor selected.

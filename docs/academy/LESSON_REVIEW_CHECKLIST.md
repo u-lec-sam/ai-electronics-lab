@@ -418,3 +418,6 @@
 - [ ] Keep the phase-resolved six-diode, source R-L, commutation overlap/reverse-recovery simulation as a remaining independent-review task.
 
 - [ ] 연속 DC 전류 6펄스 브리지의 overlap 각도 μ와 평균전압 감소식을 적용 조건과 함께 검산하고, capacitor-input 펄스 전류와 혼동하지 않는다.
+
+- [ ] 커패시터 복합 주파수 리플을 P_ESR=Σ(I_k,rms²×ESR(f_k,T))로 분리하고, 제조사 시리즈별 K_f 보정과 코어 온도·수명 한계를 확인한다.
+- [ ] Nichicon/Chemi-Con의 주파수 보정·온도 상승·수명 식은 제조사/제품 시리즈의 적용 조건을 보존하고 다른 제품에 일반화하지 않는다.

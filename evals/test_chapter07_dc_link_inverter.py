@@ -70,12 +70,16 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       chr(92) + "end", "$$", "$"):
             with self.subTest(token=token):
                 self.assertNotIn(token, self.chapter)
-        self.assertEqual(self.chapter.count("**읽기 카드 "), 23)
+        self.assertEqual(self.chapter.count("**읽기 카드 "), 26)
         self.assertIn("**식:** E_C = ½ × C × V²", self.chapter)
         self.assertIn("**식:** V_LL,rms,max,SVPWM = V_DC / √2", self.chapter)
         self.assertIn("**읽기 카드 18 — 삼상 6펄스 정류 평균 DC 전압**", self.chapter)
         self.assertIn("**읽기 카드 22 — 커패시터 ESR 열손실**", self.chapter)
         self.assertIn("**읽기 카드 23 — 연속전류 6펄스 정류 commutation overlap 각도**", self.chapter)
+        self.assertIn("**읽기 카드 24 — 다중 주파수 ESR 발열**", self.chapter)
+        self.assertIn("**읽기 카드 25 — 제조사 기준 주파수 리플전류 환산**", self.chapter)
+        self.assertIn("**읽기 카드 26 — 리플전류에 따른 코어 온도 상승 근사**", self.chapter)
+        self.assertIn("P_ESR,total ≈ Σ_k [ I_C,rms,k² × ESR(f_k,T_core) ]", self.chapter)
         self.assertIn("V_DC,avg=(3√2/π)×V_LL≈1.3505×V_LL", self.chapter)
 
     def test_separate_ix7_ac_input_variants_and_boostxl_boundary(self):

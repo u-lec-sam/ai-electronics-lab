@@ -28,11 +28,11 @@
 
 ### Engineering Academy Chapter 07 — 독립 검토와 잔여 검증
 
-**범위:** Chapter 07의 23개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+**범위:** Chapter 07의 26개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
 
 **선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. DC측 유한 소스 R-L 모델을 추가했지만 상별 6다이오드 commutation overlap·역회복과 PWM 대역 커패시터 열 모델을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
 
-**완료 기준:** 23개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각 및 연속전류 overlap 각도의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
+**완료 기준:** 26개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각 및 연속전류 overlap 각도의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
 
 **차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. Chapter 07은 문서 검토만 수행하며 물리 검증을 주장하지 않는다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
 
@@ -374,3 +374,6 @@ Push CI #1160 passed on exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe11
 
 
 **추가 기술 구분:** Chapter 07에는 이제 연속 DC 전류 6펄스 브리지의 overlap-angle 근사식도 있다. 이는 stiff sinusoidal source 조건의 이론 참고이며, 커패시터 입력 정류기의 실제 펄스 도통/overlap을 대체하지 않는다. 다음 단계는 위상별 다이오드 상태를 직접 모델링하는 것이다.
+
+
+**커패시터 열 모델 완료 기준 보강:** 제조사 시리즈별 주파수 보정계수와 ESR(f,T), 복합 주파수 손실 합산, 주변/코어 온도 및 수명 한계를 반영한다. 현재 저주파 정류 모델의 20 mΩ/5 K/W 예제는 가상 가정이며 제조사 열 한계를 의미하지 않는다.

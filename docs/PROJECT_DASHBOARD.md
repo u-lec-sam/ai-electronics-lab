@@ -170,7 +170,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 
 ### Chapter 07 산출물
 - 단상 220 VAC와 삼상 380 VAC 입력 정류·DC 링크 요구를 별도 변형으로 기술했다.
-- 23개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
+- 26개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
 - 단상 1 kW 예제: 약 931 µF; 삼상 1 kW 단순 보수 hold-up 예제: 약 237 µF. 가정과 한계를 본문에 명시했으며 제품 정격/부품 선택값이 아니다.
 - 2레벨 VSI, SPWM/SVPWM 전압 한계, deadtime, 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 검토했다.
 - Chapter 07 회귀 테스트를 추가했다. 이 기록 커밋 후 exact-head CI 결과는 별도 확인한다.
@@ -195,7 +195,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Scaffold: 86 tests, OK. KiCad job: Success.
 - KiCad reports: schematic ERC 0 errors / 0 warnings; PCB DRC 0 geometry violations, 37 unconnected pads remain at placement-only stage. This is not a routed/finished PCB claim.
 - PR-triggered CI query for the same SHA returned no run; PR CI remains unverified.
-- Chapter 07 now has 23 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
+- Chapter 07 now has 26 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
 - Chapter 07 remains partial pending independent expert review, full Korean table/terminology audit and detailed rectifier waveform analysis.
 
 
@@ -261,3 +261,9 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 ### Chapter 07 continuous-current commutation angle refinement
 - Added a separate overlap-angle equation and regression assertion: μ≈2.693° for the illustrative 380 V line-line, 50 Hz, 1.889 A DC current and 0.50 mH per-phase source inductance; μ≈3.808° at 1.00 mH.
 - Formula is explicitly limited to a balanced stiff sinusoidal source and continuous DC current; it is not used to claim exact capacitor-input pulse overlap.
+
+
+### Chapter 07 capacitor multi-frequency thermal model reference
+- Added 3 manufacturer-guided formula cards for multi-frequency ESR power, frequency-corrected ripple RMS and ripple-current-induced core temperature rise.
+- Cross-checked Nichicon CAT.8101H and Nippon Chemi-Con lifetime guidance. ESR/frequency multipliers/core-temperature limits are specific to the selected series; no generic rating is inferred.
+- The current numerical rectifier model does not yet include inverter PWM-band ripple; this remains a design-review gate.
