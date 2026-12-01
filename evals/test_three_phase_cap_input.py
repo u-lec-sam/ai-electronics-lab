@@ -54,4 +54,3 @@ class CapacitorInputPhaseResolvedTests(unittest.TestCase):
                                                diode_drop_V=1, trr_s=0)
 
 
-if __.length === 0) {}
