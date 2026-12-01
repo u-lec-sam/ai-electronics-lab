@@ -60,7 +60,7 @@ def _metrics(samples, qrr_C, trr_s, current_tolerance_A):
         "max_phase_kcl_error_A": max(abs(sum(s[3])) for s in samples),
         "conduction_pattern_samples": pattern,
         "qrr_peak_A": qrr_peak,
-        "qrr_event_count": 0 if qrr_C == 0.0 else sum(s[4] for s in samples),
+        "qrr_event_count": 0 if qrr_C == 0.0 else sum(s[6] for s in samples),
         "qrr_feedback_enabled": False,
         "samples": n,
         "model_scope": (
@@ -217,7 +217,7 @@ def simulate_six_diode_cap_input(
             i_lower = [max(-x, 0.0) for x in phase_i]
             i_rect = 0.5 * (sum(i_upper) + sum(i_lower))
             i_load = load_power_W / max(vdc, 1.0)
-            samples.append((vdc, i_rect, i_rect - i_load, tuple(phase_i), 0))
+            samples.append((vdc, i_rect, i_rect - i_load, tuple(phase_i), tuple(i_upper), tuple(i_lower), 0))
 
         previous_i = phase_i[:]
         phase_i = next_i
@@ -313,7 +313,7 @@ def simulate_six_diode_cap_input_rk4_reference(
             upper = [max(x, 0.0) for x in current]
             lower = [max(-x, 0.0) for x in current]
             dc_current = 0.5 * (sum(upper) + sum(lower))
-            wave.append((bus, dc_current, dc_current - load_power_W / bus, tuple(current), 0))
+            wave.append((bus, dc_current, dc_current - load_power_W / bus, tuple(current), tuple(upper), tuple(lower), 0))
         a1, b1 = derivative(t, current, capacitor_energy)
         x2 = [current[j] + dt * a1[j] / 2.0 for j in range(3)]
         a2, b2 = derivative(t + dt / 2.0, x2, capacitor_energy + dt * b1 / 2.0)

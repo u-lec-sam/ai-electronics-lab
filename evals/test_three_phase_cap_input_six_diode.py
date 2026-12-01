@@ -62,6 +62,12 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             error_rms = math.sqrt(sum((midpoint_wave[i][3][phase] - rk4_wave[i][3][phase])**2
                                       for i in range(len(rk4_wave))) / len(rk4_wave))
             self.assertLess(error_rms / max(ref_rms, 1e-12), 0.12)
+        for branch in (4, 5):
+            for diode in range(3):
+                ref_rms = math.sqrt(sum(row[branch][diode]**2 for row in rk4_wave) / len(rk4_wave))
+                error_rms = math.sqrt(sum((midpoint_wave[i][branch][diode] - rk4_wave[i][branch][diode])**2
+                                          for i in range(len(rk4_wave))) / len(rk4_wave))
+                self.assertLess(error_rms / max(ref_rms, 1e-12), 0.12)
 
     def test_dc_side_equivalent_and_continuous_choke_models_remain_distinct(self):
         phase = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
