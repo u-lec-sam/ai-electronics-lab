@@ -1351,3 +1351,10 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Added 0.50/0.25/0.125 µs switching-event refinement and up to 120-segment transient-to-periodic convergence tests. Waveform summaries are computed by the repository reference and are not presented as tabulated paper results.
 - Existing six-diode production and independent active-set MNA cases remain constant-power, explicitly labelled `load_model=constant_power`. Hysteresis thresholds affect diagnostic group counters only; physical waveforms and interpolated current-zero times are expected to remain unchanged.
 - Exact-head CI, PR CI, complete diff and re-fetch verification are pending. Do not claim completion until verified. PR #3 Open/Draft/Unmerged, PR #4 Draft; NO STACK / NO POWER.
+
+## 2026-12-01 — full six-diode equivalent-resistive load extension
+- Added selectable `load_model="equivalent_resistive"` and positive `load_resistance_ohm` to the full six-diode production solver; constant-power remains the unchanged default.
+- Extended the independent active-set MNA reference with the same resistive load law. Its independent upper/off/lower state enumeration and floating-neutral KCL remain intact.
+- Added matched-condition full-model cross-validation under 120 V phase RMS, 60 Hz, R_s=1 mΩ/phase, L_s=0.1 mH/phase, C=1000 µF, R_L=25 Ω and ideal zero-drop diodes. The regression compares scalar waveforms and checks per-sample KCL and diode complementarity.
+- Kept the reduced Lian two-diode DCM periodic map separate; it targets Table I switching instants and v_dc(γ), while full-model code-to-code comparison is not an external paper/PLECS waveform match.
+- Candidate latest code/test head after this change is pending exact-head Push/PR CI verification. No merge/rebase; PR #3 remains Open/Draft/Unmerged, PR #4 Draft; **NO STACK / NO POWER**.
