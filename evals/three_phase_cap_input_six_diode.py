@@ -202,8 +202,8 @@ def simulate_six_diode_cap_input(
 
         for p in range(3):
             left, right = phase_i[p], next_i[p]
-            if left * right < 0.0:
-                fraction = abs(left) / (abs(left) + abs(right))
+            if (left > 0.0 and right <= 0.0) or (left < 0.0 and right >= 0.0):
+                fraction = 1.0 if right == 0.0 else abs(left) / (abs(left) + abs(right))
                 event_time = t + fraction * dt
                 if event_time >= eval_start:
                     phase_current_zero_events.append((event_time, p, 1 if left > 0.0 else -1))
