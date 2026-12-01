@@ -135,5 +135,26 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertGreater(choke["overlap_angle_avg_deg"], 0.0)
 
 
+
+    def test_transition_hysteresis_is_diagnostic_and_does_not_change_waveforms(self):
+        low = simulate_six_diode_cap_input(
+            cycles=2, timestep_s=0.5e-6, return_waveform=True,
+            transition_on_A=0.5, transition_off_A=0.25, qrr_C=1e-6,
+        )
+        high = simulate_six_diode_cap_input(
+            cycles=2, timestep_s=0.5e-6, return_waveform=True,
+            transition_on_A=5.0, transition_off_A=2.5, qrr_C=1e-6,
+        )
+        self.assertEqual(low["waveform"], high["waveform"])
+        self.assertEqual(low["phase_current_zero_events_s"], high["phase_current_zero_events_s"])
+        self.assertNotEqual(low["upper_group_switches"], high["upper_group_switches"])
+        self.assertFalse(low["qrr_feedback_enabled"])
+        self.assertFalse(high["qrr_feedback_enabled"])
+
+    def test_constant_power_case_remains_the_default(self):
+        result = simulate_six_diode_cap_input(cycles=2, timestep_s=1e-6)
+        self.assertEqual(result["load_model"], "constant_power")
+        self.assertEqual(result["load_power_W"], 1000.0)
+
 if __name__ == "__main__":
     unittest.main()
