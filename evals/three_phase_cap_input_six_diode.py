@@ -87,6 +87,7 @@ def simulate_six_diode_cap_input(
     qrr_C=0.0,
     trr_s=4e-6,
     current_tolerance_A=0.02,
+    return_waveform=False,
 ):
     """Integrate three phase-current states with midpoint (RK2) integration.
 
@@ -224,6 +225,8 @@ def simulate_six_diode_cap_input(
 
     result = _metrics(samples, qrr_C, trr_s, current_tolerance_A)
     result["qrr_event_count"] = qrr_events
+    if return_waveform:
+        result["waveform"] = samples
     result["upper_group_switches"] = upper_switches
     result["lower_group_switches"] = lower_switches
     result["simultaneous_group_switch_samples"] = simultaneous_group_switch_samples
@@ -245,6 +248,7 @@ def simulate_six_diode_cap_input_rk4_reference(
     timestep_s=0.5e-6,
     cycles=3,
     initial_dc_voltage_V=520.0,
+    return_waveform=False,
 ):
     """Independent RK4 integrator used only as a numerical cross-check.
 
@@ -304,6 +308,12 @@ def simulate_six_diode_cap_input_rk4_reference(
 
     for n in range(count):
         t = n * dt
+        if t >= start:
+            bus = math.sqrt(2.0 * capacitor_energy / capacitance_F)
+            upper = [max(x, 0.0) for x in current]
+            lower = [max(-x, 0.0) for x in current]
+            dc_current = 0.5 * (sum(upper) + sum(lower))
+            wave.append((bus, dc_current, dc_current - load_power_W / bus, tuple(current), 0))
         a1, b1 = derivative(t, current, capacitor_energy)
         x2 = [current[j] + dt * a1[j] / 2.0 for j in range(3)]
         a2, b2 = derivative(t + dt / 2.0, x2, capacitor_energy + dt * b1 / 2.0)
@@ -318,14 +328,10 @@ def simulate_six_diode_cap_input_rk4_reference(
         offset = sum(updated) / 3.0
         updated = [x - offset for x in updated]
         capacitor_energy += dt * (b1 + 2*b2 + 2*b3 + b4) / 6.0
-        if n * dt >= start:
-            bus = math.sqrt(2.0 * capacitor_energy / capacitance_F)
-            upper = [max(x, 0.0) for x in current]
-            lower = [max(-x, 0.0) for x in current]
-            dc_current = 0.5 * (sum(upper) + sum(lower))
-            wave.append((bus, dc_current, dc_current - load_power_W / bus, tuple(current), 0))
         current = updated
 
     out = _metrics(wave, 0.0, 1.0, 0.02)
     out["integrator"] = "independent classical RK4 reference"
+    if return_waveform:
+        out["waveform"] = wave
     return out
