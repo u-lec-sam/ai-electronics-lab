@@ -1,0 +1,68 @@
+import math
+import unittest
+
+from evals.three_phase_cap_input_six_diode import (
+    simulate_six_diode_cap_input,
+    simulate_six_diode_cap_input_rk4_reference,
+)
+from evals.test_chapter07_dc_link_inverter import (
+    simulate_three_phase_rectifier_dc_equivalent,
+    simulate_three_phase_rectifier_phase_resolved,
+)
+
+
+class SixDiodeCapacitorInputTests(unittest.TestCase):
+    def test_six_branch_currents_kcl_and_simultaneous_group_transitions(self):
+        result = simulate_six_diode_cap_input(cycles=3, timestep_s=1e-6)
+        for key in ("vdc_min_V", "vdc_max_V", "vdc_mean_V", "rectifier_peak_A",
+                    "rectifier_rms_A", "capacitor_rms_A", "diode_peak_A"):
+            self.assertTrue(math.isfinite(result[key]))
+        self.assertGreater(result["vdc_min_V"], 0.0)
+        self.assertGreater(result["rectifier_peak_A"], result["rectifier_rms_A"])
+        self.assertLess(result["max_phase_kcl_error_A"], 1e-10)
+        self.assertEqual(len(result["upper_diode_rms_A"]), 3)
+        self.assertEqual(len(result["lower_diode_rms_A"]), 3)
+        self.assertGreater(result["upper_group_switches"], 0)
+        self.assertGreater(result["lower_group_switches"], 0)
+        self.assertGreater(result["simultaneous_group_switch_samples"], 0)
+
+    def test_qrr_is_stress_only_and_does_not_change_electrical_waveforms(self):
+        base = simulate_six_diode_cap_input(cycles=3, timestep_s=1e-6)
+        stressed = simulate_six_diode_cap_input(
+            cycles=3, timestep_s=1e-6, qrr_C=1e-6, trr_s=4e-6,
+        )
+        self.assertAlmostEqual(stressed["qrr_peak_A"], 0.5, delta=1e-12)
+        self.assertGreater(stressed["qrr_event_count"], 0)
+        self.assertFalse(stressed["qrr_feedback_enabled"])
+        for key in ("vdc_mean_V", "rectifier_peak_A", "rectifier_rms_A", "capacitor_rms_A"):
+            self.assertAlmostEqual(base[key], stressed[key], delta=1e-12)
+
+    def test_independent_rk4_reference_and_midpoint_timestep_convergence(self):
+        coarse = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
+        fine = simulate_six_diode_cap_input(cycles=3, timestep_s=0.25e-6)
+        reference = simulate_six_diode_cap_input_rk4_reference(
+            cycles=3, timestep_s=0.25e-6,
+        )
+        for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
+                    "rectifier_rms_A", "capacitor_rms_A"):
+            scale = max(abs(fine[key]), 1e-12)
+            self.assertLess(abs(coarse[key] - fine[key]) / scale, 0.06, key)
+            self.assertLess(abs(reference[key] - fine[key]) / scale, 0.06, key)
+
+    def test_dc_side_equivalent_and_continuous_choke_models_remain_distinct(self):
+        phase = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
+        dc_side = simulate_three_phase_rectifier_dc_equivalent(
+            timestep_s=0.5e-6, cycles=3,
+        )
+        choke = simulate_three_phase_rectifier_phase_resolved(
+            timestep_s=2e-6, cycles=4,
+        )
+        self.assertLess(abs(phase["vdc_mean_V"] - dc_side["vmean"]), 10.0)
+        self.assertGreater(abs(phase["rectifier_peak_A"] - dc_side["rectifier_peak_A"]), 0.1)
+        self.assertGreater(abs(phase["capacitor_rms_A"] - dc_side["capacitor_rms_A"]), 0.1)
+        self.assertAlmostEqual(choke["average_dc_voltage_V"], 510.159, delta=0.05)
+        self.assertGreater(choke["overlap_angle_avg_deg"], 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
