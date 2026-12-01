@@ -428,16 +428,20 @@
 
 
 
-### Chapter 07 — capacitor-input phase-resolved rectifier extension
-- [ ] New phase-resolved capacitor-input model independently reproduces documented benchmark values with a timestep-convergence check.
-- [x] Model distinguishes capacitor-input pulsed current from continuous-current DC-choke assumptions and existing DC-side equivalent R-L model.
-- [x] Model exposes upper/lower diode selection and a bounded one-group-at-a-time 3-diode overlap approximation; detailed simultaneous transitions remain an explicit limitation.
-- [x] DC-link capacitor state is integrated from energy balance, not a constant-current ripple shortcut.
-- [x] Q_rr triangular stress pulse satisfies integral Q_rr and I_RRM=2×Q_rr/t_rr, and is decoupled from bus/source state.
-- [x] Q_rr dependence on I_F, di/dt, V_R and T_j is stated; no generic diode value is selected.
-- [x] iX7 single-phase 220 VAC / three-phase 380 VAC product variants remain separate from 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC EVM.
-- [ ] Run new and all existing regression tests without deletion/weakening; independently check numerical output and timestep sensitivity.
-- [ ] Exact final SHA Push CI and PR-triggered CI inspected separately; no pending job is treated as success.
-- [ ] Chapter, source register, dashboard, project state, language audit and operator loop re-fetched; complete diff reviewed.
-- [ ] Exact diode/capacitor series parameters remain symbolic until selected-part datasheets and conditions are available.
-- [ ] NO STACK / NO POWER; no assembly, energization, motor drive, HIL or physical test.
+### Chapter 07 — capacitor-input six-diode phase-current model
+
+- [x] Keep legacy line-pair/one-group-at-a-time hybrid labelled as a bounded approximation.
+- [x] Add three phase-current states with i_a+i_b+i_c=0 and expose six upper/lower diode branch currents individually.
+- [x] Solve floating source neutral and integrate DC-link capacitor energy with phase currents.
+- [x] Allow upper/lower diode-group active sets to change in the same time step.
+- [x] Keep Q_rr as a decoupled triangular stress-only envelope; no bus/source/thermal feedback.
+- [x] Add independently coded RK4 integration reference alongside midpoint production integration.
+- [x] Preliminary midpoint dt=0.50→0.25 µs comparison is within about 4.7% for key metrics; not a full convergence proof.
+- [ ] Reproduce a published/PLECS finite-R/L capacitor-input waveform using matching load/source/diode assumptions.
+- [ ] Extend to longer periodic steady state and higher-order timestep convergence.
+- [ ] Verify all six branch-current complementarity and current-zero transitions without threshold chatter.
+- [ ] Exact final SHA Push CI and PR CI inspected separately.
+- [ ] Re-fetch changed files, inspect complete diff and update records.
+- [ ] Keep exact diode/capacitor series symbolic until selected-part datasheets exist.
+- [ ] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
+- [ ] NO STACK / NO POWER.
