@@ -1334,3 +1334,41 @@ evals/three_phase_cap_input.py는 단일 DC측 line-pair 전류 하나와 하나
 커패시터 입력형은 정류 시점에 집중되는 충전 펄스가 커패시터 전류를 만든다. 연속 DC choke 모델은 DC 인덕터가 전류를 평활화해 연속 전류와 별도의 overlap 조건을 갖는다. 두 모델의 전류 파형·RMS·peak·overlap 결과를 서로 대체하지 않는다.
 
 Q_rr은 계속 기호 기반 triangular stress-only 입력이며 DC 링크, source R/L 또는 열 계산에 피드백하지 않는다. 실제 diode part, Q_rr 측정 조건(I_F, di/dt, V_R, T_j 등) 및 데이터시트 근거가 확보되기 전에는 charge-control model로 확장하지 않는다.
+
+### 22.7 Lian et al. (2008) 등가 저항 부하 DCM 기준 실험
+
+기존 1 kW 정전력(constant-power) 부하 결과와 별도로, Lian–Perkins–Lehn의 커패시터 입력 6다이오드 브리지에 맞춘 **등가 저항 부하(equivalent resistive load)** 기준 실험을 추가했다. 두 부하 모델은 전압 변화에 대한 부하 전류 법칙이 다르므로 서로 대체하거나 동일한 파형으로 취급하지 않는다.
+
+**논문 DCM 조건(Table I):**
+- 상전압: 120 V RMS, 60 Hz (선간전압 120√3 V RMS)
+- 상별 소스 저항 R_s = 0.001 Ω, 상별 인덕턴스 L_s = 0.1 mH
+- DC 링크 C = 1000 µF, 부하 R_L = 25 Ω
+- 다이오드 강하와 추가 기생성분은 이 논문 예제의 해당 단순 모델과 맞춰 별도 항목으로 취급한다.
+
+**도통 중 모델(2개 다이오드 경로):**
+- 2L_s × di_d/dt = v_ll(t) − 2R_s × i_d − v_dc
+- C × dv_dc/dt = i_d − v_dc/R_L
+
+**비도통 중 모델:**
+- i_d = 0
+- C × dv_dc/dt = −v_dc/R_L
+
+여기서 i_d는 한 번에 도통하는 상단·하단 다이오드 쌍의 루프 전류다. 상별 R_s/L_s 두 개가 직렬 경로를 이루므로 루프 방정식에는 2R_s와 2L_s가 들어간다. 시간 원점은 논문에서 정의한 v_sab와 v_scb의 교차 기준으로 둔다. 도통 시작은 v_ll = v_dc의 순방향 바이어스 조건, 도통 종료는 i_d = 0인 전류 소멸(current-zero) 사건으로 찾는다.
+
+60° 구간 길이는 T/6 = 1/(6f)다. 정상상태 조건은 v_dc(T/6) = v_dc(0)이며, 구현은 이 구간 맵의 주기 고정점을 이분법으로 찾고 도통 구간은 RK4로 적분한다. 따라서 논문의 해석적 상태천이 행렬·Newton/Jacobian 알고리즘을 그대로 재구현했다고 주장하지 않는다. 논문 Table I의 switching instant 및 v_dc(γ) 값과 일치하는지를 검증하는 별도 수치 기준 구현이다.
+
+**논문 Table I의 Sampled-Data 기준값:**
+- γ = 0.72553 ms (도통 시작)
+- η = 1.6030 ms (도통 지속시간)
+- v_dc(γ) = 284.7951 V
+- 전류 소멸 시각은 기준 원점에서 γ+η = 2.32853 ms
+
+신규 코드:
+- `evals/lian_2008_resistive_load_reference.py`
+- `evals/test_lian_2008_resistive_load_reference.py`
+
+이 구현은 한 60° 구간의 DCM 두 다이오드 도통을 대상으로 한다. 논문의 Figure 9–11과 직접 대조할 수 있는 디지타이즈된 원시 파형 표본은 아직 확보하지 않았으므로, Table I의 switching instant와 전압값 회귀 통과를 곧바로 전체 파형·고조파 스펙트럼의 점별 일치로 확대 해석하지 않는다. 새 코드가 출력하는 Vdc/정류전류/커패시터전류 평균·리플·RMS는 이 모델에서 계산한 정상상태 파형 요약이며, 논문 표에 직접 기재된 측정값은 아니다.
+
+기존 `evals/three_phase_cap_input_six_diode.py` 및 `evals/three_phase_cap_input_active_set_reference.py`는 기존 정전력 부하를 유지하고 결과에 `load_model=constant_power`를 명시한다. 독립 active-set MNA, 3상 KCL(i_a+i_b+i_c=0), 6개 다이오드 분기전류 상보성 및 0.50/0.25/0.125 µs 회귀는 이 저항 부하 축약 기준 모델로 대체되지 않는다. transition on/off hysteresis는 진단 카운터용이며 연속 전류 파형과 선형 보간 current-zero 이벤트 시각에 되먹임하지 않는다.
+
+현재 상태: 코드·회귀 테스트 후보를 추가했다. 정확한 HEAD Push CI/PR CI, 재가져오기 및 전체 diff 검토가 끝나기 전에는 검증 완료로 표시하지 않는다. **NO STACK / NO POWER**.
