@@ -307,3 +307,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Scaffold 93 tests OK; KiCad success; ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads remain.
 - PR CI query returned no run.
 - Final temperature notation distinguishes T_core from T_can. Chapter 07 remains partial; next gate is the capacitor-input phase-resolved six-diode/DC-link-capacitor coupled model.
+
+
+
+### Chapter 07 — capacitor-input phase-resolved six-diode development (2026-12-01)
+- Added `evals/three_phase_cap_input.py`: phase-voltage selection, per-phase source R_s/L_s represented by a line-pair loop, upper/lower diode current split, bounded 3-diode commutation transfer and ideal DC-link capacitor energy state.
+- Added separate `evals/test_three_phase_cap_input.py` regression coverage for finite states, phase KCL, commutation, Q_rr charge/peak bound, source-inductance sensitivity and capacitance sensitivity. Existing Chapter 07 tests are unchanged.
+- Q_rr is a symmetric triangular stress-only pulse with I_RRM=2×Q_rr/t_rr; it does not feed back into bus/source dynamics. It is not a physical charge-storage model.
+- Product boundary remains iX7-style single-phase 220 VAC / three-phase 380 VAC as separate variants; AEL-002 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC EVM remain distinct.
+- Independent numerical benchmark, timestep convergence, exact-head Push CI and PR CI are pending until verified. No diode/capacitor part selected. **NO STACK / NO POWER**.
