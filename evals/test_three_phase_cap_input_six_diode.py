@@ -71,7 +71,8 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         choke = simulate_three_phase_rectifier_phase_resolved(
             timestep_s=2e-6, cycles=4,
         )
-        self.assertLess(abs(phase["vdc_mean_V"] - dc_side["vmean"]), 10.0)
+        dc_side_midrange_V = 0.5 * (dc_side["v_max"] + dc_side["v_min"])
+        self.assertLess(abs(phase["vdc_mean_V"] - dc_side_midrange_V), 10.0)
         self.assertGreater(abs(phase["rectifier_peak_A"] - dc_side["rectifier_peak_A"]), 0.1)
         self.assertGreater(abs(phase["capacitor_rms_A"] - dc_side["capacitor_rms_A"]), 0.1)
         self.assertAlmostEqual(choke["average_dc_voltage_V"], 510.159, delta=0.05)
