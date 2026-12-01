@@ -144,3 +144,12 @@ AI Electronics Lab의 기본 독자 언어는 한국어입니다. 저장소의 �
 - Say “외부 PLECS/해석식 파형 검증 미완료” until an executable PLECS result or a matched-condition analytical comparison exists.
 - Always name the load assumption (constant-power or equivalent resistor), source R/L, diode drop and initial condition before comparing waveforms.
 - Do not label six branch currents as six unconstrained state variables. Three phase-current states obey zero-sum KCL and have two independent electrical degrees of freedom.
+
+## Chapter 07 — resistive-load sampled-data comparison rule (2026-12-01)
+
+- Keep equivalent-resistive-load and constant-power-load models separate in code, tests, equations, tables and conclusions.
+- When matching Lian–Perkins–Lehn (2008), state phase RMS voltage, frequency, per-phase source R/L, DC-link capacitance, R_L, diode assumptions, conduction mode and time reference.
+- Explain γ as diode turn-on and η as conduction duration; identify current-zero extinction as the turn-off event.
+- Distinguish a one-sixth-period reduced two-diode DCM reference from a full six-diode phase-current MNA model. Do not claim the former represents CCM, three-diode overlap or six unconstrained current states.
+- Report paper Table I values separately from model-derived waveform statistics. Do not claim pointwise figure/harmonic agreement without traceable digitized data.
+- Transition hysteresis used for diagnostic counters must be identified as non-physical bookkeeping if it does not feed back into the electrical state equations.
