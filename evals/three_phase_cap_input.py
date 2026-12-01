@@ -13,21 +13,24 @@ def simulate_capacitor_input_rectifier(
     *, line_voltage_V=380.0, frequency_Hz=50.0, phase_resistance_ohm=0.20,
     phase_inductance_H=0.0005, capacitance_F=220e-6, load_power_W=1000.0,
     diode_drop_V=1.0, timestep_s=1e-6, cycles=8,
-    qrr_C=0.0, trr_s=4e-6,
+    qrr_C=0.0, trr_s=4e-6, initial_dc_voltage_V=None, initial_current_A=0.0,
 ):
     values = (line_voltage_V, frequency_Hz, phase_inductance_H,
               capacitance_F, timestep_s, cycles, trr_s)
     if any(v <= 0 for v in values) or phase_resistance_ohm < 0:
         raise ValueError("voltage, frequency, L, C, dt, cycles and trr must be positive; R >= 0")
-    if load_power_W < 0 or diode_drop_V < 0 or qrr_C < 0:
-        raise ValueError("load power, diode drop and Qrr must be nonnegative")
+    if load_power_W < 0 or diode_drop_V < 0 or qrr_C < 0 or initial_current_A < 0:
+        raise ValueError("load power, diode drop, Qrr and initial current must be nonnegative")
+    if initial_dc_voltage_V is not None and initial_dc_voltage_V <= 0:
+        raise ValueError("initial DC voltage must be positive")
     if timestep_s > 1.0 / (frequency_Hz * 1000.0):
         raise ValueError("timestep is too coarse: require at least 1000 steps per line cycle")
 
     omega = 2.0 * math.pi * frequency_Hz
     phase_peak = math.sqrt(2.0 / 3.0) * line_voltage_V
-    vdc = math.sqrt(2.0) * line_voltage_V - 2.0 * diode_drop_V
-    current = 0.0
+    vdc = (math.sqrt(2.0) * line_voltage_V - 2.0 * diode_drop_V
+           if initial_dc_voltage_V is None else initial_dc_voltage_V)
+    current = initial_current_A
     upper = 2
     lower = 1
     transfer = None
