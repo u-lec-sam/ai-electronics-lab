@@ -208,3 +208,10 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - The full six-diode production solver and active-set reference expose `load_model` explicitly; `constant_power` remains the default and `equivalent_resistive` requires a positive `load_resistance_ohm`.
 - Explain P_load=V_DC²/R_L and I_load=V_DC/R_L for the resistor; do not reuse P₀/V_DC from the constant-power case.
 - Keep the reduced Lian DCM two-diode periodic reference separate from the full three-phase six-diode MNA solver. Their agreement has different evidence meanings.
+
+## 2026-12-01 — Lian DCM harmonic plot terminology
+
+- Distinguish complex current space-vector harmonic coefficients from phase-current peak/RMS values.
+- Use “도표 디지타이징 근사값” for manually read Figure 10/11 bars; do not call them published tabulated data.
+- State Figure 10 linear 0–14 A axis and Figure 11 logarithmic 0.01–400 V axis, plus explicit read uncertainty.
+- Keep Table I exact values (γ, η, v_dc(γ)) separate from Figure 10/11 approximate harmonic reads and model-derived Fourier coefficients.
