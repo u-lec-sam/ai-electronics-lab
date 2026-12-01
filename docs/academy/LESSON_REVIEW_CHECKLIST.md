@@ -451,3 +451,15 @@
 - [x] NO STACK / NO POWER.
 
 - [ ] Exact-SHA PR-triggered CI for the final documentation HEAD; Push CI is not a substitute.
+
+### 2026-12-01 — Lian 2008 equivalent-resistive-load benchmark
+
+- [ ] Add a separate one-sixth-period DCM model with Lian et al. 2008's equivalent resistive DC load; do not change the existing constant-power case.
+- [ ] Reproduce Table I γ, η and v_dc(γ) within explicit numerical tolerances.
+- [ ] Compare 0.50 / 0.25 / 0.125 µs event-time convergence and verify the current-zero turn-off event.
+- [ ] Iterate the one-sixth-period map from a transient initial bus voltage to a periodic fixed point and compare with the direct periodic solution.
+- [ ] Report Vdc, rectifier-current and capacitor-current steady-state waveform summaries; do not claim pointwise Figure 9–11/harmonic agreement without digitized source data.
+- [ ] Test that diagnostic transition hysteresis changes counter sensitivity but does not alter physical branch-current waveforms or interpolated zero-crossing times.
+- [ ] Preserve the independent active-set MNA reference, six branch currents under three-phase KCL, and the 0.50 / 0.25 / 0.125 µs constant-power convergence regression.
+- [ ] Re-fetch all changed files, inspect complete diff, and verify exact-head Push CI and PR CI separately.
+- [ ] Preserve iX7 220 VAC single-phase / 380 VAC three-phase variants, AEL-002 24–48 VDC evaluation candidate vs BOOSTXL 12–60 VDC EVM, PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER.
