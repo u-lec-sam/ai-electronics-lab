@@ -184,6 +184,8 @@ def simulate_active_set_reference(
         "upper_diode_rms_A": upper_rms, "lower_diode_rms_A": lower_rms,
         "max_phase_kcl_error_A": max(abs(sum(x[3])) for x in waveform),
         "model_scope": "independent active-set MNA; six diode states; floating neutral; capacitor energy; constant-power load",
+        "load_model": "constant_power",
+        "load_power_W": load_power_W,
         "integrator": "classical RK4; independent active-set formulation",
         "samples": n,
     }
