@@ -62,8 +62,6 @@ def _metrics(samples, qrr_C, trr_s, current_tolerance_A):
         "qrr_peak_A": qrr_peak,
         "qrr_event_count": 0 if qrr_C == 0.0 else sum(s[6] for s in samples),
         "qrr_feedback_enabled": False,
-        "load_model": "constant_power",
-        "load_power_W": load_power_W,
         "samples": n,
         "model_scope": (
             "three phase-current states; six diode branch currents resolved by "
@@ -81,6 +79,8 @@ def simulate_six_diode_cap_input(
     phase_inductance_H=0.0005,
     capacitance_F=220e-6,
     load_power_W=1000.0,
+    load_model="constant_power",
+    load_resistance_ohm=None,
     diode_drop_V=1.0,
     diode_dynamic_resistance_ohm=0.0,
     timestep_s=0.5e-6,
@@ -110,6 +110,13 @@ def simulate_six_diode_cap_input(
         raise ValueError("phase resistance must be nonnegative and inductance positive")
     if load_power_W < 0 or diode_drop_V < 0 or diode_dynamic_resistance_ohm < 0:
         raise ValueError("load power, diode drop and diode resistance must be nonnegative")
+    if load_model not in ("constant_power", "equivalent_resistive"):
+        raise ValueError("load_model must be constant_power or equivalent_resistive")
+    if load_model == "equivalent_resistive":
+        if load_resistance_ohm is None or load_resistance_ohm <= 0:
+            raise ValueError("equivalent_resistive load requires positive load_resistance_ohm")
+    elif load_resistance_ohm is not None:
+        raise ValueError("load_resistance_ohm is only valid for equivalent_resistive load")
     if qrr_C < 0 or trr_s <= 0 or current_tolerance_A <= 0:
         raise ValueError("Qrr/tolerance must be nonnegative/positive and trr positive")
     transition_on_A = max(0.5, 10.0 * current_tolerance_A) if transition_on_A is None else float(transition_on_A)
@@ -174,7 +181,9 @@ def simulate_six_diode_cap_input(
                 hi = mid
         di = slopes(0.5 * (lo + hi))
         rectifier_current = sum(max(x, 0.0) for x in currents)
-        d_energy = vdc * rectifier_current - load_power_W
+        load_power = (load_power_W if load_model == "constant_power"
+                      else vdc * vdc / load_resistance_ohm)
+        d_energy = vdc * rectifier_current - load_power
         return di, d_energy
 
     for k in range(steps):
@@ -230,7 +239,8 @@ def simulate_six_diode_cap_input(
             i_upper = [max(x, 0.0) for x in phase_i]
             i_lower = [max(-x, 0.0) for x in phase_i]
             i_rect = 0.5 * (sum(i_upper) + sum(i_lower))
-            i_load = load_power_W / max(vdc, 1.0)
+            i_load = (load_power_W / max(vdc, 1.0) if load_model == "constant_power"
+                      else vdc / load_resistance_ohm)
             samples.append((vdc, i_rect, i_rect - i_load, tuple(phase_i), tuple(i_upper), tuple(i_lower), 0))
 
         previous_i = phase_i[:]
@@ -238,6 +248,11 @@ def simulate_six_diode_cap_input(
         energy_J = next_energy
 
     result = _metrics(samples, qrr_C, trr_s, current_tolerance_A)
+    result["load_model"] = load_model
+    if load_model == "constant_power":
+        result["load_power_W"] = load_power_W
+    else:
+        result["load_resistance_ohm"] = load_resistance_ohm
     result["qrr_event_count"] = qrr_events
     if return_waveform:
         result["waveform"] = samples
