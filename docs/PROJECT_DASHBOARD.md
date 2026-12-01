@@ -405,3 +405,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Added complex current harmonic coefficients for h=−17,−11,−5,1,7,13,19 and DC-link voltage harmonics for h=0,6,12,18.
 - Added digitized Figure 10/11 regression targets with explicit raster/axis tolerances. Current model-derived values align with the approximate bar reads within those intended tolerances; GitHub CI has not yet verified the tests.
 - Figure values are visual digitization estimates, not paper tables or raw author data.
+
+### 2026-12-01 — event-grid statistics and zero-crossing refinement
+
+- Corrected Lian DCM mean/RMS statistics to integrate on actual nonuniform event timestamps using exact piecewise-linear segment integrals.
+- Added a synthetic nonuniform-grid regression to prevent sample-count weighting errors.
+- Extended full six-diode current-zero detection to include exact right-endpoint zero events without double-counting a zero-valued left endpoint.
+- Added matched-resistor current-zero event-order and 0.50/0.25/0.125 µs timing refinement tests, plus a resistive-case diagnostic hysteresis no-feedback regression.
+- Exact-head Push and PR CI remain to be inspected; tests are authored but not claimed to have passed CI.
