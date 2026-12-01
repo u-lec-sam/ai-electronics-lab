@@ -13,8 +13,8 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
-| 최신 활성 HEAD (CI #1154 검증) | `18a29959818bf2cbdb9787e55257d45c388fbb78` |
-| 활성 다음 작업 | Chapter 07 독립 검토 및 정류 파형/시간영역 모델 보강 |
+| 최신 콘텐츠 HEAD (CI #1156 검증) | `715253108261894af576800ae3370791b489ef84` |
+| 활성 다음 작업 | Chapter 07 유한 소스 임피던스·정류 다이오드 전류·커패시터 열 모델 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -214,3 +214,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Model result: C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V. This ideal zero-source-impedance model is distinct from the 237 µF conservative no-recharge-over-60° hold-up bound.
 - Added a regression test for the numeric model. The test validates the model assumptions/result, not a hardware design.
 - Finite source impedance, line inductance, diode drops/overlap, ESR/ESL, peak diode current and capacitor RMS/thermal stress remain outside the model. No component selection or physical test.
+
+
+### Chapter 07 rectifier-envelope model exact-head CI — 2026-12-01
+- Content SHA 715253108261894af576800ae3370791b489ef84, Push CI #1156 / run 46571674626: Completed / Success.
+- Scaffold: 87 tests, OK. KiCad job: Success.
+- The added ideal three-phase rectifier-envelope regression reproduces C≈157.0 µF at 380 V line-line, 50 Hz, 1 kW, 5% Vpeak ripple under the documented 2 µs / constant-power / instantaneous-clamp assumptions.
+- The 237 µF value remains a separate conservative no-recharge full-60° hold-up bound. Neither is a product component value.
+- PR-triggered workflow query for the content SHA returned no run; PR CI remains unverified.
+- Next: finite source impedance / line inductance / diode conduction and capacitor RMS/thermal current analysis; Chapter 07 remains partial.

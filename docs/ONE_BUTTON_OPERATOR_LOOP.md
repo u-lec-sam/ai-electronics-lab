@@ -347,3 +347,8 @@ Push CI #1153 succeeded on exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a: s
 ## Chapter 07 three-phase rectifier waveform refinement — 2026-12-01
 
 The ideal six-pulse capacitor-input envelope model now distinguishes two estimates: 237 µF for the conservative assumption of no recharge during a full 60° interval, and 157.0 µF from a 2 µs discrete-time ideal-envelope/constant-power model at 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple. The numerical model is validated by a new regression test. It omits finite source impedance, wiring inductance, diode drops/commutation overlap, ESR/ESL and thermal current stress. These are not AEL-002 component values. Continue Chapter 07 independent review and model refinement; Chapter 08 remains queued behind this review gate.
+
+
+## Chapter 07 exact-head model regression — Push CI #1156
+
+Push CI #1156 succeeded on content SHA 715253108261894af576800ae3370791b489ef84: 87 scaffold tests OK, KiCad job success. The added ideal 6-pulse rectifier-envelope model yields C≈157.0 µF for 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple under zero-source-impedance, constant-power, instantaneous-clamp assumptions. The 237 µF full-60° no-recharge estimate remains a separate conservative bound. Neither is a component selection. Next active task remains Chapter 07 finite-source-impedance/diode-current/capacitor-thermal review and Korean table audit. PR CI remains unverified. NO STACK / NO POWER.

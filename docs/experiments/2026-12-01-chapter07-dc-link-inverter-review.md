@@ -119,3 +119,11 @@
 - Bisection result: C≈157.0 µF; Vmax≈537.40 V; Vmin≈510.53 V. Added an 8th Chapter 07 regression method to reproduce this model. Total suite count expected to increase from 86 to 87.
 - The 237 µF no-recharge 60° hold-up estimate remains a separate conservative bound. Neither value is a product capacitor selection.
 - Finite source impedance, transformer/wiring inductance, diode drops, commutation overlap, ESR/ESL, diode peak current and capacitor RMS/thermal analysis remain required for a detailed design.
+
+
+## Exact-head CI #1156 — rectifier-envelope regression
+- Content SHA 715253108261894af576800ae3370791b489ef84; Push CI #1156 / run 46571674626 Completed / Success.
+- Scaffold: 87 tests OK; KiCad job success.
+- Added numerical regression for the ideal 6-pulse capacitor-input envelope at 380 V line-line, 50 Hz, 1 kW, 5% peak-to-peak ripple. Result C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V with 2 µs steps and six cycles.
+- Model omits finite source impedance, line inductance, diode drops/overlap, ESR/ESL, diode current stress and thermal behavior. The 237 µF hold-up estimate is a separate no-recharge upper bound. Neither is an AEL-002 part selection.
+- PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.

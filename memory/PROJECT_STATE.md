@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest exact-head Push CI verified SHA:** `18a29959818bf2cbdb9787e55257d45c388fbb78` (Push CI #1154, Completed/Success; 86 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** `715253108261894af576800ae3370791b489ef84` (Push CI #1156, Completed/Success; 87 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1170,3 +1170,13 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Retained the 237 µF no-recharge full-60° hold-up bound as a separate conservative comparison. The difference is due to the model's input-recharge assumptions.
 - The model excludes finite source impedance, transformer/wiring inductance, diode drops and commutation overlap, capacitor ESR/ESL, peak diode current and capacitor thermal stress. Neither 157 µF nor 237 µF is an AEL-002 component selection.
 - Chapter 07 remains partial pending independent expert review and finite-impedance rectifier/current/thermal model.
+
+
+## 2026-12-01 — Chapter 07 rectifier-envelope regression CI #1156
+- Content SHA 715253108261894af576800ae3370791b489ef84.
+- Push CI #1156 / run 46571674626: Completed / Success. Scaffold: 87 tests, OK. KiCad: success.
+- New test independently exercises a discrete-time ideal 6-pulse rectified envelope and constant-power capacitor discharge at 2 µs steps over six 50 Hz cycles. Bisection gives C≈157.0 µF for 5% peak-to-peak ripple at 380 V line-line, 1 kW; last-cycle Vmax≈537.40 V and Vmin≈510.53 V.
+- This is an ideal zero-source-impedance model. It does not predict diode peak/RMS current or account for source/transformer/wiring inductance, diode drops, commutation overlap, ESR/ESL or thermal stress.
+- The 237 µF no-recharge 60° estimate is retained as a separate conservative hold-up bound. Neither value is an AEL-002 component selection.
+- PR-triggered CI lookup for the content SHA returned no run; PR CI is unverified.
+- Active next task: Chapter 07 finite-impedance rectifier and capacitor-current/thermal analysis plus remaining Korean table/terminology audit. Chapter 08 remains queued behind this review gate.
