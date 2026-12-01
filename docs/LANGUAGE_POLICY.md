@@ -122,3 +122,11 @@ AI Electronics Lab의 기본 독자 언어는 한국어입니다. 저장소의 �
 이 정책은 README, docs, memory, projects, evals, scripts 설명, 주석, 강의노트 및 사용자에게 노출되는 보고에 적용합니다. 단, 외부 도구나 표준이 요구하는 기계 판독 식별자는 예외입니다.
 
 향후 문서 생성·수정·검토 작업은 이 정책을 기본값으로 삼습니다. 한국어와 영어의 병기 비율은 문서 목적에 따라 달라질 수 있지만, 한국어 설명이 영어 원문보다 부차적인 위치로 밀려서는 안 됩니다.
+
+
+
+## Chapter 07 model-code language rule — 2026-12-01
+- Explain each newly introduced power-electronics term in Korean at first use; preserve exact identifiers, API names, symbols, units, datasheet titles and standards.
+- Write equations as readable Korean plain text/Unicode, followed by a Korean reading, symbol/unit definitions, assumptions and dimensional check. Do not insert raw LaTeX delimiters into Chapter 07.
+- Distinguish model names in prose: ideal rectified-envelope model, DC-side equivalent R-L model, phase-resolved continuous-current DC-choke model, and phase-resolved capacitor-input model. Never use “phase-resolved” alone to conceal different load assumptions.
+- Label approximations and feedback omissions next to the result. A stress-only Q_rr waveform must not be described as affecting bus dynamics or thermal results.
