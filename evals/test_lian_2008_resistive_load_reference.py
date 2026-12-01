@@ -37,5 +37,24 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
                     "rectifier_rms_A","capacitor_rms_A"):
             self.assertGreater(x[key],0.0,key)
 
+
+    def test_digitized_lian_figures_10_and_11_harmonics(self):
+        x=solve_lian_2008_dcm(integration_step_s=.25e-6,return_waveform=True)
+        # Approximate manual digitization of the Sampled-data bars:
+        # Fig. 10, p.1093: linear 0..14 A axis, complex space-vector harmonics.
+        # Fig. 11, p.1094: logarithmic 0.01..400 V axis, DC-link harmonics.
+        # Tolerances include bar width, raster resolution and visual axis reading.
+        current_bars={-17:0.95,-11:5.10,-5:11.10,1:13.30,7:9.30,13:3.20,19:0.90}
+        for harmonic, digitized_A in current_bars.items():
+            measured=x["space_vector_current_harmonics_A"][str(harmonic)]
+            self.assertLess(abs(measured-digitized_A),max(0.25,0.06*digitized_A),
+                            f"Fig. 10 harmonic {harmonic}")
+        voltage_bars={"0":285.0,"6":7.8,"12":1.55,"18":0.22}
+        voltage_tolerance={"0":10.0,"6":1.0,"12":0.25,"18":0.05}
+        for harmonic, digitized_V in voltage_bars.items():
+            measured=x["dc_voltage_harmonics_V"][harmonic]
+            self.assertLess(abs(measured-digitized_V),voltage_tolerance[harmonic],
+                            f"Fig. 11 harmonic {harmonic}")
+
 if __name__=="__main__":
     unittest.main()
