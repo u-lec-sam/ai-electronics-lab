@@ -130,8 +130,8 @@ def simulate_capacitor_input_rectifier(
             i_next = 0.0
         i_next = max(0.0, i_next)
         # Energy-state integration avoids the incorrect constant-current C*dV step.
-        p_source = max(0.0, vrect_source * current)
-        v2_next = vdc*vdc + (2.0*timestep_s/capacitance_F)*(p_source-load_power_W)
+        p_dc = vdc * current
+        v2_next = vdc*vdc + (2.0*timestep_s/capacitance_F)*(p_dc-load_power_W)
         v_next = math.sqrt(max(1.0, v2_next))
 
         if t >= eval_start:
