@@ -1,3 +1,4 @@
+import math
 import unittest
 from pathlib import Path
 
@@ -59,6 +60,46 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       "P_R = V_bus² / R_brake", "SLVAF66"):
             with self.subTest(token=token):
                 self.assertIn(token, self.chapter)
+
+
+    def test_three_phase_rectifier_envelope_capacitor_model(self):
+        v_peak = 380.0 * math.sqrt(2.0)
+        frequency = 50.0
+        power = 1000.0
+        dt = 2e-6
+        duration = 0.12
+        steps = int(duration / dt)
+
+        def ripple_for_capacitance(cap_uF):
+            capacitance = cap_uF * 1e-6
+            v_cap = v_peak
+            v_min = float("inf")
+            v_max = 0.0
+            for index in range(steps):
+                time_s = index * dt
+                angle = (2.0 * math.pi * frequency * time_s + math.pi / 6.0) % (math.pi / 3.0) - math.pi / 6.0
+                v_rectified = v_peak * math.cos(angle)
+                v_discharge = math.sqrt(max(v_cap * v_cap - 2.0 * power * dt / capacitance, 0.0))
+                v_cap = max(v_rectified, v_discharge)
+                if time_s >= duration - 0.02:
+                    v_min = min(v_min, v_cap)
+                    v_max = max(v_max, v_cap)
+            return (v_max - v_min) / v_max, v_min, v_max
+
+        low, high = 100.0, 220.0
+        for _ in range(20):
+            middle = (low + high) / 2.0
+            ripple, _, _ = ripple_for_capacitance(middle)
+            if ripple > 0.05:
+                low = middle
+            else:
+                high = middle
+
+        ripple, v_min, v_max = ripple_for_capacitance(high)
+        self.assertAlmostEqual(high, 157.0, delta=0.15)
+        self.assertAlmostEqual(ripple, 0.05, delta=1e-5)
+        self.assertAlmostEqual(v_max, 537.40, delta=0.02)
+        self.assertAlmostEqual(v_min, 510.53, delta=0.05)
 
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):
         self.assertIn("DRV8302는 본 장에서 기능 설명용 저전압 부품 사례일 뿐 iX7 제품 부품 후보가 아니다", self.chapter)

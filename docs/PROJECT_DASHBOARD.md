@@ -207,3 +207,10 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - PR #3: Open / Draft / Unmerged, head matches this SHA. PR #4: Open / Draft / Unmerged.
 - PR-triggered workflow query for this exact SHA returned no run; PR CI remains unverified.
 - Current active task: Chapter 07 independent review, detailed rectifier waveform/time-domain analysis, and remaining Korean table/terminology audit. Chapter 07 remains partial.
+
+
+### Chapter 07 — 삼상 정류 포락선 모델 보강
+- Added an ideal six-pulse capacitor-input envelope simulation: 380 V line-line, 50 Hz, 1 kW constant-power load, 5% peak-to-peak ripple; 2 µs timestep, six line cycles, last cycle measured, bisection for C.
+- Model result: C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V. This ideal zero-source-impedance model is distinct from the 237 µF conservative no-recharge-over-60° hold-up bound.
+- Added a regression test for the numeric model. The test validates the model assumptions/result, not a hardware design.
+- Finite source impedance, line inductance, diode drops/overlap, ESR/ESL, peak diode current and capacitor RMS/thermal stress remain outside the model. No component selection or physical test.

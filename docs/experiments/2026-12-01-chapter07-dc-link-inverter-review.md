@@ -112,3 +112,10 @@
 - PR #3 Open/Draft/Unmerged with matching head; PR #4 Open/Draft/Unmerged. No PR-triggered workflow run returned for this SHA, so PR CI is unverified.
 - Corrected stale TIDUF77 references in LANGUAGE_AUDIT and ONE_BUTTON_OPERATOR_LOOP to TIDUF67.
 - Active next task remains Chapter 07 independent review: detailed 6-pulse rectifier waveform/charging conduction-angle model, ripple-current/ESR analysis and remaining Korean table/terminology audit. Chapter 08 is queued after the Chapter 07 review gate.
+
+
+## 삼상 6펄스 정류 포락선 모델 보강
+- Ideal capacitor-input rectifier envelope simulation: 380 V line-line RMS, 50 Hz, 1 kW constant-power DC load, 5% peak-to-peak ripple, 2 µs timestep, six line cycles, final 50 Hz cycle measured.
+- Bisection result: C≈157.0 µF; Vmax≈537.40 V; Vmin≈510.53 V. Added an 8th Chapter 07 regression method to reproduce this model. Total suite count expected to increase from 86 to 87.
+- The 237 µF no-recharge 60° hold-up estimate remains a separate conservative bound. Neither value is a product capacitor selection.
+- Finite source impedance, transformer/wiring inductance, diode drops, commutation overlap, ESR/ESL, diode peak current and capacitor RMS/thermal analysis remain required for a detailed design.

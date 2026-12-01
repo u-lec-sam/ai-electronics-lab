@@ -683,3 +683,11 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - Added a full derivation note for the six-pulse rectifier average output: average one 60° line-to-line segment v_d(θ)=√2×V_LL×cosθ over −π/6..+π/6, yielding (3√2/π)×V_LL≈1.3505×V_LL. This is explicitly scoped to ideal continuous DC current and negligible commutation overlap.
 - Added derivation steps for capacitor charge/current/energy, energy-based capacitance, SPWM/SVPWM voltage limits, SVPWM dwell-time vector averaging, deadtime volt-seconds, ESR loss, RC precharge/discharge and rotational/brake-resistor energy.
 - Distinguishes continuous-current rectifier average 1.35×V_LL from capacitor-input peak √2×V_LL.
+
+
+### 삼상 커패시터 입력 6펄스 정류 파형 수치 모델 — Chapter 07
+- Rectified envelope basis: Mohan, Undeland and Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd ed., §5-6, Eqs. 5-66–5-68. One 60° line-to-line segment is v_d(θ)=√2×V_LL×cosθ under ideal commutation and continuous DC current.
+- Chapter 07's additional capacitor-input model numerically integrates an ideal zero-source-impedance 6-pulse envelope with a constant-power DC load. Each 2 µs step applies V_next=√(V_now²−2PΔt/C), then clamps to the rectified envelope if it is higher. Six line cycles are simulated; the last 50 Hz cycle is used to measure ripple; bisection selects C for 5% peak-to-peak ripple.
+- At 380 V line-line RMS, 50 Hz, 1 kW, 5% V_peak ripple: C≈157.0 µF, V_max≈537.40 V, V_min≈510.53 V, ΔV≈26.87 V. This is a model-derived value, not a vendor recommendation or AEL-002 component selection.
+- The earlier 237 µF estimate assumes no recharge over a full 60° interval and remains a conservative hold-up upper-bound comparison. It is not contradictory to the 157 µF envelope model because the input recharge behavior differs.
+- Both models omit finite source impedance, wiring/transformer inductance, diode drops, commutation overlap, capacitor ESR/ESL and actual RMS/peak diode current. A real design requires a finite-impedance time-domain model and capacitor/rectifier thermal current analysis.

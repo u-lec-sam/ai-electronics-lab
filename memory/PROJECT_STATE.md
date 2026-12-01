@@ -1162,3 +1162,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Active next task: Chapter 07 independent review and detailed rectifier waveform/time-domain analysis, followed by remaining Korean table/terminology audit. Chapter 08 is queued after the Chapter 07 review gate.
 - TIDUF67 is the corrected TI reference number; remove the stale TIDUF77 typo from old Chapter 06 records.
 - NO STACK / NO POWER; no local-device access or physical test.
+
+
+## 2026-12-01 — 삼상 6펄스 커패시터 입력 포락선 모델
+- Refined the three-phase 380 VAC example with a discrete-time ideal rectifier-envelope/constant-power-load model: 2 µs step, six 50 Hz cycles, measure the final cycle, bisection for 5% Vpeak ripple.
+- Model-derived result: C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V. Regression test added without weakening existing tests.
+- Retained the 237 µF no-recharge full-60° hold-up bound as a separate conservative comparison. The difference is due to the model's input-recharge assumptions.
+- The model excludes finite source impedance, transformer/wiring inductance, diode drops and commutation overlap, capacitor ESR/ESL, peak diode current and capacitor thermal stress. Neither 157 µF nor 237 µF is an AEL-002 component selection.
+- Chapter 07 remains partial pending independent expert review and finite-impedance rectifier/current/thermal model.

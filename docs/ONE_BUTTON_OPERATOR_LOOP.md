@@ -342,3 +342,8 @@ Chapter 07 now includes a derivation supplement for the three-phase six-pulse re
 ## Chapter 07 exact-head validation — 2026-12-01
 
 Push CI #1153 succeeded on exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a: scaffold 86 tests OK; KiCad job success. ERC 0 errors/0 warnings; DRC 0 geometry violations with 37 unconnected pads still present at placement-only stage. PR-triggered CI was not found for this SHA. Chapter 07 now contains 18 formula reading cards and a derivation supplement; it remains partial pending independent expert review, full Korean table audit and detailed rectifier waveform analysis. The current documentation closeout commit will need its own CI check. Next active task after the Chapter 07 review gate: Chapter 08 Clarke/Park transforms and PMSM FOC. NO STACK / NO POWER.
+
+
+## Chapter 07 three-phase rectifier waveform refinement — 2026-12-01
+
+The ideal six-pulse capacitor-input envelope model now distinguishes two estimates: 237 µF for the conservative assumption of no recharge during a full 60° interval, and 157.0 µF from a 2 µs discrete-time ideal-envelope/constant-power model at 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple. The numerical model is validated by a new regression test. It omits finite source impedance, wiring inductance, diode drops/commutation overlap, ESR/ESL and thermal current stress. These are not AEL-002 component values. Continue Chapter 07 independent review and model refinement; Chapter 08 remains queued behind this review gate.
