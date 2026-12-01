@@ -1263,3 +1263,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR-triggered workflow lookup returned no run.
 - Chapter 07 now explicitly separates T_core=T_amb+ΔT_core from T_can≈T_amb+P_ESR,total×R_th,can-amb. No exact capacitor series is selected.
 - Next active task: capacitor-input phase-resolved six-diode/source-R-L/DC-link-capacitor coupled model. Chapter 07 remains partial. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-01 — Chapter 07 capacitor-input phase-resolved rectifier implementation
+- Refreshed GitHub state: PR #3 active branch `agent/ael-002-48v-modular-servo-brief`, starting HEAD `e944ddc37b0a660770a68faa375f8a20a09e4c94`; PR #3 Open/Draft/Unmerged; PR #4 Open/Draft. main is the repository bootstrap branch, not the active AEL-002 development branch.
+- Latest observed Push CI before this work: run 46586076344 on starting HEAD e944ddc... Success. PR-triggered CI for that SHA was not found in the queried recent run set; this is not a PR CI pass.
+- Added `evals/three_phase_cap_input.py` and `evals/test_three_phase_cap_input.py`. The model is a bounded educational hybrid: phase-voltage selection, per-phase source R/L as a line-pair loop, explicit 2/3 diode conduction states, one-group-at-a-time current transfer, ideal capacitor energy integration, and separate stress-only triangular Q_rr pulse.
+- The Q_rr pulse is decoupled from bus/source dynamics; its peak is 2×Q_rr/t_rr. It is not a charge-control or selected-device model. Exact diode/capacitor values remain symbolic pending actual manufacturer part selection.
+- Chapter 07 and source/checklist/language/dashboard/operator records are being updated. Numerical benchmark and convergence checks, full test suite, re-fetch, complete diff, final exact-head Push CI and PR CI remain mandatory gates. **NO STACK / NO POWER**.
