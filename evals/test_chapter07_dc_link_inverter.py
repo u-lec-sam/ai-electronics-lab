@@ -5,6 +5,60 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+
+def simulate_three_phase_rectifier_dc_equivalent(
+    capacitance_uF=220.0, phase_resistance_ohm=0.20, phase_inductance_mH=0.50,
+    diode_drop_V=1.0, load_power_W=1000.0, line_voltage_V=380.0,
+    line_frequency_Hz=50.0, timestep_s=2e-6, cycles=8,
+):
+    """Ideal six-pulse envelope with a lumped line-pair R-L and constant-power load.
+
+    This is a DC-side equivalent model, not a phase-resolved six-diode commutation model.
+    """
+    capacitance_F = capacitance_uF * 1e-6
+    r_eq = 2.0 * phase_resistance_ohm
+    l_eq = 2.0 * phase_inductance_mH * 1e-3
+    v_peak = line_voltage_V * math.sqrt(2.0)
+    omega = 2.0 * math.pi * line_frequency_Hz
+    steps = int(cycles / line_frequency_Hz / timestep_s)
+    v_dc = v_peak - 2.0 * diode_drop_V
+    i_rect = 0.0
+    v_samples, i_samples, i_cap_samples = [], [], []
+
+    for index in range(steps):
+        time_s = index * timestep_s
+        angle = (omega * time_s + math.pi / 6.0) % (math.pi / 3.0) - math.pi / 6.0
+        v_rect = v_peak * math.cos(angle)
+        di_dt = (v_rect - v_dc - 2.0 * diode_drop_V - r_eq * i_rect) / l_eq
+        if i_rect <= 0.0 and di_dt < 0.0:
+            di_dt = 0.0
+        i_next = max(0.0, i_rect + timestep_s * di_dt)
+        v_next = max(1.0, v_dc + timestep_s * (i_next - load_power_W / max(v_dc, 1.0)) / capacitance_F)
+        i_rect, v_dc = i_next, v_next
+
+        if time_s >= (cycles - 1.0) / line_frequency_Hz:
+            v_samples.append(v_dc)
+            i_samples.append(i_rect)
+            i_cap_samples.append(i_rect - load_power_W / v_dc)
+
+    count = len(v_samples)
+    rms = lambda values: math.sqrt(sum(value * value for value in values) / count)
+    i_rect_rms = rms(i_samples)
+    i_cap_rms = rms(i_cap_samples)
+    return {
+        "v_max": max(v_samples),
+        "v_min": min(v_samples),
+        "ripple_pp": max(v_samples) - min(v_samples),
+        "rectifier_peak_A": max(i_samples),
+        "rectifier_rms_A": i_rect_rms,
+        "diode_rms_A": i_rect_rms / math.sqrt(3.0),
+        "line_phase_rms_A": i_rect_rms * math.sqrt(2.0 / 3.0),
+        "capacitor_rms_A": i_cap_rms,
+        "esr_loss_W": i_cap_rms * i_cap_rms * 0.020,
+        "rectifier_average_A": sum(i_samples) / count,
+    }
+
+
 class Chapter07DcLinkInverterContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -16,10 +70,11 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       chr(92) + "end", "$$", "$"):
             with self.subTest(token=token):
                 self.assertNotIn(token, self.chapter)
-        self.assertEqual(self.chapter.count("**읽기 카드 "), 18)
+        self.assertEqual(self.chapter.count("**읽기 카드 "), 22)
         self.assertIn("**식:** E_C = ½ × C × V²", self.chapter)
         self.assertIn("**식:** V_LL,rms,max,SVPWM = V_DC / √2", self.chapter)
         self.assertIn("**읽기 카드 18 — 삼상 6펄스 정류 평균 DC 전압**", self.chapter)
+        self.assertIn("**읽기 카드 22 — 커패시터 ESR 열손실**", self.chapter)
         self.assertIn("V_DC,avg=(3√2/π)×V_LL≈1.3505×V_LL", self.chapter)
 
     def test_separate_ix7_ac_input_variants_and_boostxl_boundary(self):
@@ -100,6 +155,33 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertAlmostEqual(ripple, 0.05, delta=1e-5)
         self.assertAlmostEqual(v_max, 537.40, delta=0.02)
         self.assertAlmostEqual(v_min, 510.53, delta=0.05)
+
+
+    def test_finite_source_impedance_rectifier_model_current_and_esr_metrics(self):
+        result = simulate_three_phase_rectifier_dc_equivalent()
+        self.assertAlmostEqual(result["v_max"], 538.4293, delta=0.03)
+        self.assertAlmostEqual(result["v_min"], 521.0827, delta=0.03)
+        self.assertAlmostEqual(result["rectifier_peak_A"], 7.1097, delta=0.03)
+        self.assertAlmostEqual(result["rectifier_rms_A"], 3.2189, delta=0.03)
+        self.assertAlmostEqual(result["diode_rms_A"], 1.8584, delta=0.03)
+        self.assertAlmostEqual(result["line_phase_rms_A"], 2.6282, delta=0.03)
+        self.assertAlmostEqual(result["capacitor_rms_A"], 2.6065, delta=0.03)
+        self.assertAlmostEqual(result["esr_loss_W"], 0.1359, delta=0.005)
+
+    def test_source_impedance_and_diode_drop_sensitivity(self):
+        base = simulate_three_phase_rectifier_dc_equivalent()
+        low_inductance = simulate_three_phase_rectifier_dc_equivalent(phase_inductance_mH=0.10)
+        high_inductance = simulate_three_phase_rectifier_dc_equivalent(phase_inductance_mH=1.00)
+        low_resistance = simulate_three_phase_rectifier_dc_equivalent(phase_resistance_ohm=0.05)
+        high_resistance = simulate_three_phase_rectifier_dc_equivalent(phase_resistance_ohm=0.50)
+        higher_diode_drop = simulate_three_phase_rectifier_dc_equivalent(diode_drop_V=1.50)
+
+        self.assertGreater(low_inductance["rectifier_peak_A"], base["rectifier_peak_A"])
+        self.assertGreater(low_inductance["capacitor_rms_A"], base["capacitor_rms_A"])
+        self.assertLess(high_inductance["rectifier_peak_A"], base["rectifier_peak_A"])
+        self.assertGreater(low_resistance["rectifier_peak_A"], high_resistance["rectifier_peak_A"])
+        self.assertLess(higher_diode_drop["v_max"], base["v_max"])
+        self.assertAlmostEqual(3.0 * (2.0 * math.pi * 50.0) * 0.0005 / math.pi * base["rectifier_average_A"], 0.2833, delta=0.005)
 
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):
         self.assertIn("DRV8302는 본 장에서 기능 설명용 저전압 부품 사례일 뿐 iX7 제품 부품 후보가 아니다", self.chapter)

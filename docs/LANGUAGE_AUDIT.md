@@ -137,3 +137,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 
 
 **2026-12-01 Chapter 07 1차 검토:** 단상 220 VAC와 삼상 380 VAC를 별도 iX7 입력 변형으로 유지하고, BOOSTXL-3PHGANINV 저전압 평가 경로는 분리했다. DC 링크/정류·VSI·SPWM/SVPWM·deadtime·손실·프리차지/방전·회생 식을 한국어 평문/Unicode로 작성하고 18개 읽기 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 포함했다. Chapter 07은 **부분**이며 잔여 언어 감사와 독립 검토가 남아 있다. 실물 전력 시험 없음. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 07 finite-source rectifier model language/technical audit
+- Added Korean plain-text/Unicode state equations with Korean readings for a DC-side equivalent finite-source R-L rectifier model; each symbol and unit, assumptions, dimensions and AEL-002 boundary are explicit.
+- Chapter 07 now has 22 formula reading cards. Raw LaTeX delimiters/commands remain absent in the chapter.
+- New numerical model is clearly labelled first-order DC-side equivalent, not a phase-resolved six-diode commutation/overlap model. Diode RMS is symmetry-derived and diode peak is not a validated device stress.
+- ESR/thermal examples use assumed 20 mΩ and 5 K/W only; PWM-frequency ripple, frequency-dependent ESR, hot spot and lifetime are not predicted.
+- Preserve product input separation: iX7-style single-phase 220 VAC and three-phase 380 VAC variants; low-voltage 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC EVM remain separate. **NO STACK / NO POWER**.

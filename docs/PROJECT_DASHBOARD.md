@@ -238,3 +238,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - docs/academy/README.md now distinguishes iX7-style product inputs (single-phase 220 VAC and three-phase 380 VAC variants) from 24–48 VDC low-voltage evaluation candidate and BOOSTXL 12–60 VDC EVM range.
 - PR-triggered CI query for this SHA returned no run; PR CI remains unverified.
 - Active next task: Chapter 07 finite-source-impedance rectifier model, diode peak/RMS current, capacitor ripple/thermal analysis and remaining Korean table audit.
+
+
+### Chapter 07 — finite-source rectifier model extension
+- Added a DC-side equivalent three-phase 6-pulse rectifier time-domain model with line-pair R/L, two diode drops, constant-power DC load and finite current ramp. It is explicitly not a phase-resolved six-diode commutation model.
+- Example assumptions: 380 V line-line, 50 Hz, 1 kW, C=220 µF, per-phase R_s=0.20 Ω, L_s=0.50 mH, V_F=1.0 V, dt=2 µs, 8 cycles. Model: Vmax≈538.43 V, Vmin≈521.08 V, rectifier peak≈7.11 A, RMS≈3.219 A, capacitor RMS≈2.607 A.
+- Symmetry-derived diode RMS estimate≈1.858 A; assumed 20 mΩ ESR gives 0.136 W. These are model-derived educational results, not hardware ratings.
+- Sensitivity sweeps show source inductance/resistance and diode drop alter current peaks, ripple and bus voltage. Continuous-current commutation-overlap average voltage-drop estimate is documented separately and not applied as exact capacitor-input overlap.
+- Added two regression tests; suite expected to rise from 87 to 89. Chapter now has 22 Korean formula reading cards and no raw LaTeX.
+- Remaining: phase-resolved six-diode overlap/reverse-recovery model, PWM-frequency capacitor ripple, frequency-dependent ESR/hotspot/lifetime model, expert review. **NO STACK / NO POWER**.

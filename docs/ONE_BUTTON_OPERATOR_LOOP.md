@@ -362,3 +362,8 @@ The Engineering Academy README was corrected to match the AEL-002 iX7-style prod
 ## Academy README alignment — exact-head Push CI #1158
 
 The portal boundary correction passed Push CI #1158 on content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c: 87 scaffold tests OK and KiCad job success. It now clearly separates the iX7-style 220 VAC single-phase / 380 VAC three-phase product input variants from the 24–48 VDC evaluation candidate and BOOSTXL's 12–60 VDC EVM range. PR CI for that SHA was not found. Continue Chapter 07 finite-source-impedance and capacitor thermal review; Chapter 08 remains queued.
+
+
+## Chapter 07 finite-source rectifier model — next review gate
+
+The current 3-phase finite-source model is a DC-side equivalent with a lumped line-pair R-L and fixed two-diode drop. It is useful for first-order bus ripple and low-frequency current sensitivity, but it does not resolve six diode states, 3-diode overlap, reverse recovery, phase imbalance or switching-frequency capacitor current. Continue with a phase-resolved 6-diode model before making device stress claims. Validate capacitor ripple current and ESR/hotspot/lifetime using vendor frequency/temperature data. Keep all source R/L and ESR/thermal values as illustrative assumptions, not measured iX7 parameters. **NO STACK / NO POWER**.

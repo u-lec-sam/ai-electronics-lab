@@ -405,3 +405,13 @@
 - [ ] 삼상 6펄스 커패시터 입력 포락선 모델의 2 µs 시간 간격·정전력 부하·즉시 충전 가정을 재현하고, 157 µF / 5% ripple 수치를 독립 확인한다.
 - [ ] 237 µF 무재충전 60° hold-up 상한과 157 µF ideal-envelope 모델의 가정 차이를 구분하고, 어느 값도 제품 부품 선정값으로 사용하지 않는다.
 - [ ] 유한 소스 임피던스·배선 인덕턴스·다이오드 도통·커패시터 ESR/ESL·리플전류 열 모델이 미포함임을 명시한다.
+
+
+### Chapter 07 — finite-source rectifier model review
+- [ ] DC-side equivalent model uses R_eq=2R_s and L_eq=2L_s, two series diode drops, ideal six-pulse envelope and a constant-power load; verify the stated scope against a phase-resolved six-diode model.
+- [ ] Reproduce the 380 V line-line / 50 Hz / 1 kW / 220 µF / R_s=0.20 Ω / L_s=0.50 mH / V_F=1.0 V example at 2 µs timestep and compare Vmax/Vmin, rectifier peak/RMS and capacitor RMS.
+- [ ] Independently check diode RMS and phase RMS symmetry factors and explicitly mark diode peak as unvalidated without commutation overlap/reverse-recovery model.
+- [ ] Verify source R/L and diode-drop sensitivity cases; do not treat illustrative R_s/L_s as measured iX7 input impedance.
+- [ ] Verify ESR loss with assumed ESR, then state why frequency-dependent ESR, PWM ripple, hot spot, lifetime and thermal impedance require manufacturer data.
+- [ ] Compare the continuous-current 6-pulse overlap voltage-drop approximation with the capacitor-input pulsed-current case; do not use it to claim actual overlap angle.
+- [ ] Keep the phase-resolved six-diode, source R-L, commutation overlap/reverse-recovery simulation as a remaining independent-review task.

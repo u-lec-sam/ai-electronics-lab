@@ -691,3 +691,24 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - At 380 V line-line RMS, 50 Hz, 1 kW, 5% V_peak ripple: C≈157.0 µF, V_max≈537.40 V, V_min≈510.53 V, ΔV≈26.87 V. This is a model-derived value, not a vendor recommendation or AEL-002 component selection.
 - The earlier 237 µF estimate assumes no recharge over a full 60° interval and remains a conservative hold-up upper-bound comparison. It is not contradictory to the 157 µF envelope model because the input recharge behavior differs.
 - Both models omit finite source impedance, wiring/transformer inductance, diode drops, commutation overlap, capacitor ESR/ESL and actual RMS/peak diode current. A real design requires a finite-impedance time-domain model and capacitor/rectifier thermal current analysis.
+
+
+### Chapter 07 — 유한 소스 임피던스 정류기 시간영역 등가 모델·커패시터 RMS 검토
+
+| 검토 항목 | 1차 근거 | 교차 근거 | 적용 한계 |
+|---|---|---|---|
+| 3상 다이오드 브리지의 AC측 직렬 R-L, 다이오드 순방향 강하, 동작 모드와 RMS 전류 | Di Gerlando et al., “Comprehensive steady-state analytical model of a three-phase diode rectifier connected to a constant DC voltage source,” IET Power Electronics 6(9), 2013, DOI: 10.1049/iet-pel.2013.0026: https://doi.org/10.1049/iet-pel.2013.0026 | Watanabe et al., IEEJ Trans. Industry Applications 127(3), 2007, DOI: 10.1541/ieejias.127.226: https://doi.org/10.1541/ieejias.127.226 | IET 논문은 상별 AC 전원 R/L과 다이오드 모델, 2/0·2/3/2/0·2/3·3/3 도통 모드를 분석하고 실험과 비교한다. Chapter 07의 DC측 단일 R-L 등가 모델은 이보다 단순하며 상별 commutation overlap을 직접 계산하지 않는다. |
+| DC 링크 커패시터 전류·ESR와 입력 배선 인덕턴스 | TI SLVAFT0, July 2024, §§2.1–2.4, 3.1–3.3: https://www.ti.com/lit/an/slvaft0/slvaft0.pdf | TI SSZTAL7, Input and Output Capacitor Considerations: https://www.ti.com/document-viewer/lit/html/ssztal7 | TI SLVAFT0는 공급원 능력·배선 인덕턴스·부하 PWM·허용 리플이 용량에 영향을 주고, ESR이 실제 리플 파형을 바꾼다고 설명한다. k≈3은 DRV8718-Q1 EVM의 특정 저전압 부하 실험에 한정되므로 mains DC link에 일반화하지 않는다. |
+| 단상 정류기의 입력 전류 피크, DC 링크 커패시터 방전창·리플전류 | TI TIDUAR7A, §4.1.1, pp.7–8: https://www.ti.com/lit/ug/tiduar7a/tiduar7a.pdf | TI SLVAFT0 §§2–3 | TIDUAR7A는 단상 230 VAC, 250 W BLDC reference design이다. 문서의 브리지 peak current up to 6 A at 265 VAC/250 W와 150 µF capacitor/ripple capacity are case-specific, not iX7/AEL-002 ratings. |
+| 3상 정류기의 소스 임피던스·다이오드 강하·DC측 부하 모드 | Di Gerlando et al., IET Power Electronics, 2013, DOI: 10.1049/iet-pel.2013.0026 | J-STAGE IEEJ 2000, “Characteristic Analysis of Three-Phase Diode-Bridge Rectifier with a DC Side Capacitor,” DOI: 10.1541/IEEJIAS.120.359: https://doi.org/10.1541/IEEJIAS.120.359 | 실제 동작 모드는 DC 부하/커패시터 및 소스 R/L에 따라 달라진다. DC 측 등가 모델 결과는 위상별 diode peak current 인증이나 EMI/고조파 예측이 아니다. |
+| 회생 중 DC 버스 상승과 외부 브레이크 경로 | TI SLVAF66, §7.1, pp.20–21: https://www.ti.com/lit/an/slvaf66/slvaf66.pdf | Omron servo braking resistor knowledge base: https://automation-knowledge-base.omron.eu/support/solutions/articles/103000420674-servo-using-braking-resistors | 커패시터의 저장 여유, 브레이크 초퍼의 순간 전류, 저항 펄스 에너지·평균 열부하와 전원 회생 능력은 별도로 검토한다. |
+
+### 모델 수치·가정의 출처/재현 기록
+- DC측 등가 모델 입력: V_LL=380 V RMS, 50 Hz, P=1 kW, C=220 µF, 상별 설명용 R_s=0.20 Ω, L_s=0.50 mH, diode V_F=1.0 V, dt=2 µs, 8 line cycles; final 20 ms measured.
+- Rectified source envelope v_rect=√2×V_LL×cosδ; R_eq=2R_s, L_eq=2L_s, series diode drop=2V_F.
+- Model outputs: Vmax 538.429 V, Vmin 521.083 V, rectifier current peak 7.110 A/RMS 3.219 A, diode RMS approximation 1.858 A, line phase RMS approximation 2.628 A, capacitor RMS 2.607 A, assumed 20 mΩ ESR loss 0.136 W.
+- Sensitivity: L_s=0.10 mH gives rectifier peak 11.046 A and capacitor RMS 3.524 A; L_s=1.00 mH gives peak 5.888 A and capacitor RMS 2.241 A. These are model sensitivities, not measured grid/source impedances.
+- The 6-pulse continuous-current commutation voltage-drop reference ΔV_comm≈3ωL_sI_DC/π is only an average-voltage estimate under continuous DC current. It is not used to claim exact capacitor-input overlap or peak current.
+- The DC-side model carries one lumped rectifier current and does not resolve six diode states, 3-diode overlap, reverse recovery, transformer leakage, phase imbalance or harmonics. Diode RMS uses balanced six-pulse symmetry; diode peak is not a validated device stress value.
+- ESR=20 mΩ and thermal resistance=5 K/W are illustrative assumptions only. PWM-frequency capacitor current, frequency-dependent ESR, capacitor hot spot/lifetime and parallel-bank sharing remain unmodelled.
+- This model is a first-order time-domain engineering model and a regression target, not component selection or physical validation. **NO STACK / NO POWER**.

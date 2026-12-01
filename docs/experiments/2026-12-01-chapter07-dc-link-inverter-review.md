@@ -141,3 +141,13 @@
 - Push CI #1158 / run 46572092816 Completed / Success. Scaffold 87 tests OK; KiCad job success.
 - Re-fetched docs/academy/README.md confirms stale 24–48 VDC bench-prototype / 200/400 VAC wording was removed. The Academy portal now distinguishes iX7-style single-phase 220 VAC and three-phase 380 VAC product variants from 24–48 VDC low-voltage evaluation and BOOSTXL 12–60 VDC EVM range.
 - PR-triggered workflow lookup returned no run for this SHA; PR CI remains unverified.
+
+
+## 유한 소스 임피던스 삼상 정류 모델 — 2026-12-01
+- DC 측 등가 시간영역 모델: 380 V 선간 RMS, 50 Hz, 1 kW 정전력 부하, C=220 µF, 상별 R_s=0.20 Ω, L_s=0.50 mH, 다이오드 V_F=1.0 V, dt=2 µs, 8개 전원 주기.
+- 등가 파라미터 R_eq=2R_s=0.40 Ω, L_eq=2L_s=1.00 mH. 6펄스 포락선과 고정 다이오드 강하 2V_F를 사용하고 마지막 20 ms를 평가.
+- 독립 재계산: Vmax≈538.429 V, Vmin≈521.083 V, 정류전류 피크≈7.110 A, RMS≈3.219 A, 평균≈1.889 A, 다이오드 RMS 대칭 근사≈1.858 A, 입력 상 RMS 근사≈2.628 A, 커패시터 RMS≈2.607 A.
+- ESR=20 mΩ(가정)일 때 P_ESR≈0.136 W; Rθ=5 K/W(가정)일 때 해당 저주파 ESR 손실만의 온도 상승 근사≈0.68 K. 실제 커패시터 선정·열 한계가 아니다.
+- 민감도: L_s=0.10 mH에서 정류전류 피크≈11.05 A/커패시터 RMS≈3.524 A, L_s=1.00 mH에서 피크≈5.89 A/RMS≈2.241 A. R_s와 V_F 변화도 테스트했다.
+- 연속 DC 전류 6펄스 평균 commutation voltage-drop 식은 별도 참고 근사로만 기록했다. capacitor-input 펄스의 실제 overlap angle이나 diode peak를 대체하지 않는다.
+- 두 개 회귀 테스트를 추가, 기존 테스트를 삭제·약화하지 않았다. 22개 수식 읽기 카드. phase-resolved diode commutation/reverse-recovery, PWM ripple current, ESR frequency/thermal/lifetime model은 남은 작업. **NO STACK / NO POWER**.

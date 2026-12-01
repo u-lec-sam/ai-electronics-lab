@@ -1194,3 +1194,14 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - docs/academy/README.md now identifies AEL-002 as an iX7-style modular servo-drive concept with separate single-phase 220 VAC and three-phase 380 VAC product input variants. 24–48 VDC is the project low-voltage evaluation candidate; BOOSTXL manufacturer's EVM range 12–60 VDC remains separate.
 - PR-triggered workflow lookup for this SHA returned no run; PR CI is unverified.
 - Active task remains Chapter 07 independent review: finite-source-impedance rectifier model, diode peak/RMS current, capacitor ripple/thermal analysis and remaining Korean table/terminology audit. Chapter 08 queued after the review gate.
+
+
+## 2026-12-01 — Chapter 07 finite-source rectifier model
+
+- Added a first-order DC-side equivalent time-domain model for the 380 V line-line, 50 Hz three-phase 6-pulse rectifier with finite line-pair R-L, two diode drops, 220 µF bus capacitor and 1 kW constant-power load.
+- Assumptions: per-phase R_s=0.20 Ω, L_s=0.50 mH, V_F=1.0 V, dt=2 µs, 8 cycles; final line cycle used. Model result Vmax≈538.43 V, Vmin≈521.08 V, rectifier peak≈7.11 A/RMS≈3.219 A, capacitor RMS≈2.607 A.
+- Balanced symmetry estimate for one diode RMS≈1.858 A. Illustrative ESR=20 mΩ gives 0.136 W. Assumed thermal resistance=5 K/W gives 0.68 K rise from this modelled low-frequency loss only. These values are not product component selections or device stress qualifications.
+- Sensitivity checks cover source L, source R and diode forward drop. Lower source inductance increases modelled rectifier peak and capacitor RMS; higher source inductance lowers peaks but can lower DC bus voltage.
+- The model is DC-side equivalent; it does not resolve individual diode commutation overlap, reverse recovery, source phase imbalance/harmonics, PWM-frequency capacitor ripple or thermal lifetime. The continuous-current 6-pulse overlap voltage-drop equation is presented only as a separate average-voltage reference.
+- Added regression tests for baseline metrics and sensitivity. Existing tests unchanged; target total suite 89. Chapter 07 now has 22 formula reading cards, plain text/Unicode equations.
+- Active remaining work: phase-resolved 6-diode source R-L model with commutation overlap/reverse recovery; PWM-band capacitor RMS/ESR/thermal model; expert review. **NO STACK / NO POWER**.
