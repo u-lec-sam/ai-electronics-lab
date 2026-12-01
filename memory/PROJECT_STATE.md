@@ -3,10 +3,10 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** 9e9412ff5dd05c04a7970d99ea9c2ae77ce6cc13 (Push CI run 46601856047, Completed/Success; 103 scaffold tests; KiCad job success; 43 schematic pin-to-net assignments and 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry violations; 37 expected unconnected pads). Exact-SHA PR-triggered CI was not found and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** 855e2694ce493c2e4fcc017ea11a769541828880 (Push CI run 46602458428, Completed/Success; 103 scaffold tests; KiCad job success; 43 schematic pin-to-net assignments and 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry violations; 37 expected unconnected pads). Exact-SHA PR-triggered CI was not found and remains unverified.  
 **Current main HEAD:** `7262e002473f1cc39924d5c803ba9ee557f6b819`  
 **PR #3 merge base:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`  
-**Branch divergence:** 760 commits ahead / 2 behind main; no rebase or merge performed.
+**Branch divergence:** 762 commits ahead / 2 behind main; no rebase or merge performed.
 
 ## Verified repository state
 
@@ -1316,3 +1316,10 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Previous documentation/code candidate SHA 7c9e006b910fe308c721d798fbd8f9cbdcc188de: Push CI run 46601436491 **Success**. Scaffold: **103 tests passed**. KiCad job: **Success**; ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads explicitly expected at placement-only checkpoint. Pin/net checks: 43 assignments across 13 components and 43 schematic-to-PCB pad-net matches across 13 footprints; no copper routing. [Run 46601436491](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46601436491).
 - Subsequent code commit 152b4e856750428f1386a63fc46db6d6e4b9bb90 exposes all six individual diode branch-current waveforms in optional output and compares each branch against RK4. Source register corrects Di Gerlando et al. scope: analytical constant-DC-source model plus experiment with parallel capacitive-resistive bus, not a constant-power-load model.
 - Current docs HEAD 5016436c7c60e4319ab6f49983dc8461cd390051 requires its own exact-head Push CI. PR-triggered CI for the active SHA has not been observed; PR CI remains unverified.
+
+
+## 2026-12-01 final six-diode regression closeout
+- Verified code/test HEAD: 855e2694ce493c2e4fcc017ea11a769541828880; Push CI run 46602458428 Completed/Success.
+- 103 scaffold tests passed. The new suite checks all six diode branch waveforms against an independently coded RK4 reference, midpoint timestep refinement, per-sample sum(i_upper)=sum(i_lower), no simultaneous upper/lower current in one phase, phase-current KCL, simultaneous upper/lower group-state changes, and Q_rr decoupling.
+- KiCad Success: 43 schematic pin-to-net assignments / 13 components; 43 schematic-to-PCB pad-net matches / 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads expected at placement-only checkpoint.
+- Exact-SHA PR-triggered CI for this head was not found. PR CI remains unverified; do not infer it from Push CI. PR #3 Open/Draft/Unmerged, PR #4 Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819; branch 762 ahead / 2 behind; no rebase/merge.
