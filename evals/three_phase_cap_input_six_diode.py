@@ -62,6 +62,8 @@ def _metrics(samples, qrr_C, trr_s, current_tolerance_A):
         "qrr_peak_A": qrr_peak,
         "qrr_event_count": 0 if qrr_C == 0.0 else sum(s[6] for s in samples),
         "qrr_feedback_enabled": False,
+        "load_model": "constant_power",
+        "load_power_W": load_power_W,
         "samples": n,
         "model_scope": (
             "three phase-current states; six diode branch currents resolved by "
