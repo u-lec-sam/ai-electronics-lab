@@ -1272,3 +1272,10 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Added `evals/three_phase_cap_input.py` and `evals/test_three_phase_cap_input.py`. The model is a bounded educational hybrid: phase-voltage selection, per-phase source R/L as a line-pair loop, explicit 2/3 diode conduction states, one-group-at-a-time current transfer, ideal capacitor energy integration, and separate stress-only triangular Q_rr pulse.
 - The Q_rr pulse is decoupled from bus/source dynamics; its peak is 2×Q_rr/t_rr. It is not a charge-control or selected-device model. Exact diode/capacitor values remain symbolic pending actual manufacturer part selection.
 - Chapter 07 and source/checklist/language/dashboard/operator records are being updated. Numerical benchmark and convergence checks, full test suite, re-fetch, complete diff, final exact-head Push CI and PR CI remain mandatory gates. **NO STACK / NO POWER**.
+
+
+
+## Chapter 07 first regression failure and correction — 2026-12-01
+- Push CI run 46588754438 on SHA 5bdeb7375bc6b1555222a3a280aa1f6848bed51a: 98 tests, 97 passed and one new assertion failed. All existing tests passed. The failure required a nonzero three-diode sample in a nominal capacitor-input case where the rectifier pulse did not coincide with the phase transition.
+- Corrected the test design by introducing explicit initial DC voltage/current conditions for a separate current-carrying commutation transient and moving the overlap assertion there. The nominal test no longer assumes overlap for every operating point. No existing test removed or relaxed.
+- Corrected model commit 2995f4c6c3152750f4d8dc9656ee21ea67581106; corrected test commit fbefe44a1047d0063911ab157702893d7dfc8b9d. Final exact-head Push/PR CI and independent timestep-convergence benchmark remain pending.
