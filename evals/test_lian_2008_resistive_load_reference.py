@@ -1,5 +1,8 @@
-import math\nimport unittest
-from evals.lian_2008_resistive_load_reference import (\n    _time_weighted_waveform_metrics, iterate_transient_segments, solve_lian_2008_dcm,\n)
+import math
+import unittest
+from evals.lian_2008_resistive_load_reference import (
+    _time_weighted_waveform_metrics, iterate_transient_segments, solve_lian_2008_dcm,
+)
 
 class Lian2008ResistiveLoadTests(unittest.TestCase):
     def test_published_table_i_switching_instants_and_bus_voltage(self):
@@ -64,5 +67,6 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
         self.assertAlmostEqual(x["rectifier_rms_A"],math.sqrt(4.0/3.0),places=12)
         self.assertAlmostEqual(x["capacitor_rms_A"],math.sqrt(16.0/3.0),places=12)
         self.assertAlmostEqual(x["waveform_duration_s"],1.0,places=12)
-\nif __name__=="__main__":
+
+if __name__=="__main__":
     unittest.main()
