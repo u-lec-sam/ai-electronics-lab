@@ -202,3 +202,9 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Explain why two per-phase source impedances become a 2R_s / 2L_s conducting loop; include the on/off equations and their current sign convention in Korean.
 - Do not call the reduced Lian DCM segment model the full six-diode active-set MNA reference or a PLECS/PSCAD reproduction.
 - Keep the existing constant-power case and its 3-phase KCL / six diode branch-current constraints explicitly separate.
+
+## 2026-12-01 — full-model load-law separation audit
+
+- The full six-diode production solver and active-set reference expose `load_model` explicitly; `constant_power` remains the default and `equivalent_resistive` requires a positive `load_resistance_ohm`.
+- Explain P_load=V_DC²/R_L and I_load=V_DC/R_L for the resistor; do not reuse P₀/V_DC from the constant-power case.
+- Keep the reduced Lian DCM two-diode periodic reference separate from the full three-phase six-diode MNA solver. Their agreement has different evidence meanings.
