@@ -385,3 +385,7 @@ Push CI #1163 succeeded on content SHA 3cfee5e663b2ea50cac89f4ac14b262dbba95be2:
 
 ### Exact-head Push CI #1166
 Content SHA a17214fe61411a97172f675824b0ee862c7032d7 passed Push CI #1166: 93 scaffold tests OK, KiCad job success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR CI was not found. The capacitor ripple note now includes both separated-band quadrature (3.9175 A) and fully correlated worst-case sum (5.5293 A) per Kolar-Round Eqs. (25)–(26). **NO STACK / NO POWER**.
+
+
+### Exact-head Push CI #1167
+SHA e13766d08a3a4475015e3ba41fe898169058e6af passed Push CI #1167: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR CI was not found. Follow-up review keeps T_core and T_can separate; exact capacitor series remains unselected.

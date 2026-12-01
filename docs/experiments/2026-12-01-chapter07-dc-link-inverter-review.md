@@ -205,3 +205,9 @@
 - CI #1165's single failure was a test text mismatch Qrr vs Q_rr; corrected exact assertion, no test removed or weakened.
 - PR-triggered CI query for this exact SHA returned no run.
 - Added explicit Kolar-Round Eq. (26) fully correlated worst-case ripple bound: 2.6065 A + 2.9228 A≈5.5293 A. Quadrature combination≈3.9175 A applies only to non-overlapping bands.
+
+
+## Exact-head Push CI #1167 and capacitor temperature notation review
+- SHA e13766d08a3a4475015e3ba41fe898169058e6af, run 46585139832: Completed / Success. Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads.
+- PR CI lookup returned no run.
+- Follow-up independent source review found a notation issue: manufacturer-derived ΔT_core must be added to ambient for T_core, not labeled T_can. Kolar-Round Eq. (1) separately gives can temperature from ESR loss and can-to-ambient thermal resistance. The document/test are corrected to keep T_core and T_can distinct.

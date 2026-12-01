@@ -565,6 +565,8 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         # Manufacturer Kf values are deliberately not invented or selected here.
         self.assertIn("K_f", self.chapter)
         self.assertIn("시리즈", self.chapter)
+        self.assertIn("T_core≈T_amb+ΔT_core", self.chapter)
+        self.assertIn("T_can≈T_amb+P_ESR,total×R_th,can-amb", self.chapter)
 
 
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):

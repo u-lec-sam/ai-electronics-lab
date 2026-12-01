@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** a17214fe61411a97172f675824b0ee862c7032d7 (Push CI #1166, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** e13766d08a3a4475015e3ba41fe898169058e6af (Push CI #1167, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1248,3 +1248,10 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR-triggered workflow lookup for this exact SHA returned no run; PR CI remains unverified.
 - Added Kolar-Round Eq. (26) fully correlated worst-case ripple bound: 5.5293 A for the illustrative 2.6065 A low-frequency + 2.9228 A PWM components. Eq. (25) quadrature result 3.9175 A remains valid only for separated frequency bands.
 - Next: capacitor-input phase-resolved six-diode/DC-link-capacitor coupled model and exact capacitor/diode series data. Chapter 07 remains partial. **NO STACK / NO POWER**.
+
+
+## Exact-head Push CI #1167 — correlated ripple boundary
+- SHA e13766d08a3a4475015e3ba41fe898169058e6af, run 46585139832: Completed / Success.
+- Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- PR-triggered workflow lookup returned no run.
+- Follow-up review clarified that Nichicon core temperature rise is not the can temperature. T_core=T_amb+ΔT_core; Kolar-Round Eq. (1) separately estimates can temperature from ESR loss and can-to-ambient thermal resistance. No series-specific numeric temperature is claimed.
