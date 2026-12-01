@@ -6,6 +6,7 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
         x=solve_lian_2008_dcm(integration_step_s=.25e-6)
         self.assertAlmostEqual(x["turn_on_gamma_s"],.72553e-3,delta=2e-6)
         self.assertAlmostEqual(x["conduction_eta_s"],1.6030e-3,delta=2e-6)
+        self.assertAlmostEqual(x["turn_off_from_reference_s"],2.32853e-3,delta=3e-6)
         self.assertAlmostEqual(x["bus_at_turn_on_V"],284.7951,delta=.03)
         self.assertLess(abs(x["periodic_residual_V"]),1e-8)
         self.assertEqual(x["load_model"],"equivalent_resistive")
@@ -26,6 +27,15 @@ class Lian2008ResistiveLoadTests(unittest.TestCase):
         self.assertLess(abs(transient["periodic_bus_boundary_V"]-ref["periodic_bus_boundary_V"]),2e-7)
         self.assertLess(abs(transient["turn_on_gamma_s"]-ref["turn_on_gamma_s"]),.1e-6)
         self.assertLess(abs(transient["conduction_eta_s"]-ref["conduction_eta_s"]),.1e-6)
+
+
+    def test_resistive_load_steady_state_waveform_metrics_are_reported(self):
+        x=solve_lian_2008_dcm(integration_step_s=.25e-6,return_waveform=True)
+        self.assertGreater(len(x["waveform"]),1000)
+        self.assertTrue(all(len(row)==4 for row in x["waveform"]))
+        for key in ("vdc_mean_V","vdc_ripple_pp_V","rectifier_peak_A",
+                    "rectifier_rms_A","capacitor_rms_A"):
+            self.assertGreater(x[key],0.0,key)
 
 if __name__=="__main__":
     unittest.main()
