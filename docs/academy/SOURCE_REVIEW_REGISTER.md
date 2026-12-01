@@ -792,3 +792,11 @@ K. L. Lian, B. K. Perkins, and P. W. Lehn, “Harmonic Analysis of a Three-Phase
 - Scope limitation: the paper's DCM/CCM sampled-data solution and its PSCAD comparison are the external reference. The repository's pure-Python periodic segment-map/RK4 implementation is a separately coded reproduction of the DCM switching constraints and Table I targets, not the paper's exact Newton/Jacobian implementation, not an executed PSCAD/PLECS run, and not measured hardware data.
 - Load-model distinction: the paper uses R_L; the earlier repository six-diode example uses constant power. Direct numerical waveform equivalence is invalid until load laws and all source/diode/initial conditions are matched.
 - Evidence status: regression implementation added; exact-head CI and re-fetch review pending.
+
+### Follow-up — full six-diode resistive-load implementation boundary
+
+The repository now has two separate but complementary artifacts:
+1. `evals/lian_2008_resistive_load_reference.py`: reduced one-sixth-period two-diode DCM periodic map that targets Lian et al. Table I.
+2. `evals/three_phase_cap_input_six_diode.py` plus `evals/three_phase_cap_input_active_set_reference.py`: full three-phase current-state/six-diode branch-current numerical models with a selectable `equivalent_resistive` load law. Their mutual comparison is independent active-set MNA cross-validation, not direct reproduction of the paper's reduced sampled-data state-space formulation.
+
+For the full model, (P_{load}=V_{dc}^2/R_L) and (i_{load}=V_{dc}/R_L). The existing constant-power default remains (P_{load}=P_0), (i_{load}=P_0/V_{dc}). The two load laws must never be conflated. Full-model resistive-load CI evidence is pending.
