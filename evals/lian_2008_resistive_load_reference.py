@@ -78,7 +78,7 @@ def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
     def mp(v):
         return _segment(v,vll=line_voltage_rms_V,f=frequency_Hz,r=phase_resistance_ohm,
                         l=phase_inductance_H,c=capacitance_F,rl=load_resistance_ohm,dt=integration_step_s)
-    lo,hi=250.,330.; flo=mp(lo)["bend"]-lo; fhi=mp(hi)["bend"]-hi
+    lo,hi=285.,310.; flo=mp(lo)["bend"]-lo; fhi=mp(hi)["bend"]-hi
     if flo*fhi>=0: raise ValueError("periodic fixed point not bracketed")
     for _ in range(56):
         m=(lo+hi)/2; fm=mp(m)["bend"]-m
