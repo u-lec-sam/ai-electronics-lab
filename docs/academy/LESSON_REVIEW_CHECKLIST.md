@@ -478,3 +478,12 @@
 - [ ] Run regression for current space-vector harmonics h=−17,−11,−5,1,7,13,19 and DC-link voltage harmonics h=0,6,12,18.
 - [ ] Confirm the six-sector phase-pair sequence and Clarke space-vector sign convention independently.
 - [ ] Keep harmonic comparison to the reduced Lian DCM reference distinct from the full six-diode active-set MNA comparison.
+
+### Event-grid waveform statistics and current-zero convergence
+
+- [ ] Verify nonuniform DCM samples are time-weighted, not averaged by sample count.
+- [ ] Validate exact piecewise-linear integral formulas for mean and RMS on a synthetic nonuniform waveform.
+- [ ] Compare full six-diode current-zero event ordering at 0.50 / 0.25 / 0.125 µs for the matched resistor case.
+- [ ] Confirm exact-zero endpoint detection does not double-count the following interval.
+- [ ] Confirm diagnostic transition hysteresis changes only counters, not electrical waveforms or current-zero events.
+- [ ] Preserve the independent active-set MNA comparison and separate reduced DCM / full six-diode model scopes.
