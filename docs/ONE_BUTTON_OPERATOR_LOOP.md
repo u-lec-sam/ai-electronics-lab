@@ -392,3 +392,9 @@ SHA e13766d08a3a4475015e3ba41fe898169058e6af passed Push CI #1167: 93 scaffold t
 
 ### Exact-head Push CI #1168 — final reviewed state
 SHA ec74d3eba7fb0897a5089397021ff4c57f045c50 passed Push CI #1168: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The core/can temperature notation is corrected: T_core=T_amb+ΔT_core; T_can is estimated separately from ESR loss and can-to-ambient thermal resistance. **NO STACK / NO POWER**.
+
+
+
+## Active task — Chapter 07 capacitor-input phase-resolved rectifier
+
+Continue from the latest GitHub state, not conversation assumptions. Refresh PR #3 active branch HEAD, PR #3/#4, main, dashboard, project state, operating rules, Chapter 07, source register, lesson checklist, language policy/audit, and exact-head Push/PR CI. Implement and independently verify the phase-resolved three-phase six-diode capacitor-input rectifier/DC-link model; compare against the existing DC-side equivalent and continuous-current DC-choke models. Keep Q_rr explicitly bounded and stress-only unless a selected diode datasheet supports a more detailed model. Keep iX7 single-phase 220 VAC and three-phase 380 VAC as separate product variants; keep AEL-002 24–48 VDC evaluation candidate separate from BOOSTXL 12–60 VDC EVM range. Do not invent exact diode/capacitor series values. Add regression tests without weakening existing tests, update all governing records and experiment notes, re-fetch every changed file, inspect the complete diff, and inspect final exact-SHA Push CI and PR CI separately. Do not idle-wait for remote jobs. Preserve PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER, no local-device access.
