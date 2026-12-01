@@ -390,3 +390,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - New tests cover Table I, switching/current-zero event timing, three timestep sizes, long transient segment iteration to periodic steady state, and steady-state waveform summary output. A second test covers hysteresis sensitivity without waveform feedback.
 - **Validation pending:** exact current branch HEAD, Push CI, PR-triggered CI, re-fetch and complete diff have not yet been closed. No PLECS/PSCAD execution or external pointwise waveform digitization is claimed.
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Draft. No rebase/merge. **NO STACK / NO POWER**.
+
+### 2026-12-01 — full six-diode equivalent-resistive load mode added
+
+- The full production phase-current solver now supports `load_model="equivalent_resistive"` with required `load_resistance_ohm`; the default remains `constant_power`.
+- The independent active-set MNA reference supports the same load contract while preserving six diode branch-current complementarity and three-phase zero-sum KCL.
+- New regression compares the full production and independent active-set MNA implementations under the Lian 2008 DCM parameter set and checks per-sample KCL/diode constraints.
+- This full-model code-to-code comparison is separate from the reduced one-sixth-period two-diode DCM reference that reproduces Lian Table I. It is not an external PLECS/PSCAD waveform result.
+- Exact latest-head CI and final diff closeout pending.
