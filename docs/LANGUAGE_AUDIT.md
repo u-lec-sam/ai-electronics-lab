@@ -215,3 +215,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Use “도표 디지타이징 근사값” for manually read Figure 10/11 bars; do not call them published tabulated data.
 - State Figure 10 linear 0–14 A axis and Figure 11 logarithmic 0.01–400 V axis, plus explicit read uncertainty.
 - Keep Table I exact values (γ, η, v_dc(γ)) separate from Figure 10/11 approximate harmonic reads and model-derived Fourier coefficients.
+
+## 2026-12-01 — event-grid statistics and current-zero terminology
+
+- For nonuniform event-grid samples, use time-weighted mean/RMS rather than sample-count averages.
+- State the piecewise-linear segment formulas explicitly: mean integral Δt(a+b)/2; square integral Δt(a²+ab+b²)/3.
+- Distinguish current-zero event timestamp interpolation from an actual device commutation measurement.
+- Diagnostic transition hysteresis may change event/group counters only; it must not change electrical state integration.
+- Keep Q_rr symbolic/stress-only; no reverse-recovery feedback is represented.
