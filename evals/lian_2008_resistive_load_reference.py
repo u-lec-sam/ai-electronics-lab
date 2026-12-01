@@ -1,0 +1,108 @@
+"""Lian–Perkins–Lehn (2008) DCM sampled-data reference for a three-phase capacitor-input diode bridge with an equivalent resistive DC load. This reduced one-sixth-line-cycle, two-diode DCM model is separate from the six-branch transient MNA and constant-power models. Per-phase source R/L are converted to the two-phase loop (2R, 2L). Pure-Python RK4 and bisection reproduce the published switching-instant benchmark."""
+from __future__ import annotations
+import math
+
+def _rk4(t,y,h,*,vpeak,w,r,l,c,rl):
+    def f(ts,x):
+        i,v=x
+        theta=math.pi/6+w*ts
+        vs=math.sqrt(3)*vpeak*math.cos(theta-math.pi/3)
+        return ((vs-2*r*i-v)/(2*l),(i-v/rl)/c)
+    k1=f(t,y)
+    k2=f(t+h/2,(y[0]+h*k1[0]/2,y[1]+h*k1[1]/2))
+    k3=f(t+h/2,(y[0]+h*k2[0]/2,y[1]+h*k2[1]/2))
+    k4=f(t+h,(y[0]+h*k3[0],y[1]+h*k3[1]))
+    return (y[0]+h*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6,
+            y[1]+h*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6)
+
+def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
+    w=2*math.pi*f; vp=math.sqrt(2/3)*vll; p6=1/(6*f); tau=rl*c
+    def gap(t):
+        return math.sqrt(3)*vp*math.cos(math.pi/6+w*t-math.pi/3)-v0*math.exp(-t/tau)
+    lo,hi=0.,p6
+    if gap(lo)>=0 or gap(hi)<=0: raise ValueError("not the paper's DCM turn-on mode")
+    for _ in range(64):
+        m=(lo+hi)/2
+        if gap(m)>0: hi=m
+        else: lo=m
+    ton=(lo+hi)/2; bus=v0*math.exp(-ton/tau); i=0.; t=ton; wave=[]
+    if return_waveform:
+        n=max(1,math.ceil(ton/dt))
+        for j in range(n+1):
+            x=ton*j/n; wave.append((x,v0*math.exp(-x/tau),0.))
+    toff=None
+    while t<p6:
+        h=min(dt,p6-t)
+        nxt=_rk4(t,(i,bus),h,vpeak=vp,w=w,r=r,l=l,c=c,rl=rl)
+        if i>0 and nxt[0]<=0:
+            a,b=0.,h
+            for _ in range(40):
+                m=(a+b)/2
+                trial=_rk4(t,(i,bus),m,vpeak=vp,w=w,r=r,l=l,c=c,rl=rl)
+                if trial[0]>0: a=m
+                else: b=m
+            he=(a+b)/2
+            i,bus=_rk4(t,(i,bus),he,vpeak=vp,w=w,r=r,l=l,c=c,rl=rl)
+            toff=t+he; i=0.
+            if return_waveform: wave.append((toff,bus,0.))
+            break
+        i,bus=nxt; t+=h
+        if return_waveform: wave.append((t,bus,i))
+    if toff is None: raise ValueError("current did not extinguish in the 60-degree interval")
+    bend=bus*math.exp(-(p6-toff)/tau)
+    if return_waveform:
+        n=max(1,math.ceil((p6-toff)/dt))
+        for j in range(1,n+1):
+            x=toff+(p6-toff)*j/n; wave.append((x,bus*math.exp(-(x-toff)/tau),0.))
+    return {"ton":ton,"eta":toff-ton,"toff":toff,"vton":v0*math.exp(-ton/tau),
+            "bend":bend,"period6":p6,"wave":wave if return_waveform else None}
+
+def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
+                        phase_resistance_ohm=.001,phase_inductance_H=.1e-3,
+                        capacitance_F=1000e-6,load_resistance_ohm=25.,
+                        integration_step_s=.25e-6,return_waveform=False):
+    vals=(line_voltage_rms_V,frequency_Hz,capacitance_F,load_resistance_ohm,integration_step_s)
+    if any(x<=0 for x in vals) or phase_resistance_ohm<0 or phase_inductance_H<=0:
+        raise ValueError("invalid source, capacitor, load or timestep")
+    def mp(v):
+        return _segment(v,vll=line_voltage_rms_V,f=frequency_Hz,r=phase_resistance_ohm,
+                        l=phase_inductance_H,c=capacitance_F,rl=load_resistance_ohm,dt=integration_step_s)
+    lo,hi=250.,330.; flo=mp(lo)["bend"]-lo; fhi=mp(hi)["bend"]-hi
+    if flo*fhi>=0: raise ValueError("periodic fixed point not bracketed")
+    for _ in range(56):
+        m=(lo+hi)/2; fm=mp(m)["bend"]-m
+        if fm*flo>0: lo,flo=m,fm
+        else: hi,fhi=m,fm
+    boundary=(lo+hi)/2
+    s=_segment(boundary,vll=line_voltage_rms_V,f=frequency_Hz,r=phase_resistance_ohm,
+               l=phase_inductance_H,c=capacitance_F,rl=load_resistance_ohm,
+               dt=integration_step_s,return_waveform=return_waveform)
+    out={"load_model":"equivalent_resistive","line_voltage_rms_V":line_voltage_rms_V,
+         "phase_voltage_rms_V":line_voltage_rms_V/math.sqrt(3),"frequency_Hz":frequency_Hz,
+         "phase_resistance_ohm":phase_resistance_ohm,"phase_inductance_H":phase_inductance_H,
+         "capacitance_F":capacitance_F,"load_resistance_ohm":load_resistance_ohm,
+         "periodic_bus_boundary_V":boundary,"turn_on_gamma_s":s["ton"],
+         "conduction_eta_s":s["eta"],"turn_off_from_reference_s":s["toff"],
+         "bus_at_turn_on_V":s["vton"],"bus_boundary_next_V":s["bend"],
+         "periodic_residual_V":s["bend"]-boundary,"sixth_period_s":s["period6"],
+         "integration_step_s":integration_step_s,
+         "reference":"Lian, Perkins & Lehn, IEEE TPWRD 23(2), 2008, Table I",
+         "waveform_scope":"one-sixth-period DCM; two conducting diodes; resistive DC load"}
+    if return_waveform: out["waveform"]=s["wave"]
+    return out
+
+def iterate_transient_segments(*,initial_bus_V=285.,max_segments=120,tolerance_V=1e-8,**kw):
+    if max_segments<1 or tolerance_V<=0: raise ValueError("invalid convergence controls")
+    args={"vll":kw.get("line_voltage_rms_V",120*math.sqrt(3)),
+          "f":kw.get("frequency_Hz",60.),"r":kw.get("phase_resistance_ohm",.001),
+          "l":kw.get("phase_inductance_H",.1e-3),"c":kw.get("capacitance_F",1000e-6),
+          "rl":kw.get("load_resistance_ohm",25.),"dt":kw.get("integration_step_s",.25e-6)}
+    bus=float(initial_bus_V)
+    for n in range(1,max_segments+1):
+        s=_segment(bus,**args); nxt=s["bend"]
+        if abs(nxt-bus)<=tolerance_V:
+            return {"segments":n,"periodic_bus_boundary_V":nxt,"residual_V":nxt-bus,
+                    "turn_on_gamma_s":s["ton"],"conduction_eta_s":s["eta"],
+                    "bus_at_turn_on_V":s["vton"]}
+        bus=nxt
+    raise RuntimeError("periodic DCM transient did not converge")
