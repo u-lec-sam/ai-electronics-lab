@@ -39,15 +39,29 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
     def test_independent_rk4_reference_and_midpoint_timestep_convergence(self):
         coarse = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
-        fine = simulate_six_diode_cap_input(cycles=3, timestep_s=0.25e-6)
+        fine = simulate_six_diode_cap_input(cycles=3, timestep_s=0.25e-6, return_waveform=True)
         reference = simulate_six_diode_cap_input_rk4_reference(
-            cycles=3, timestep_s=0.25e-6,
+            cycles=3, timestep_s=0.25e-6, return_waveform=True,
         )
         for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A"):
             scale = max(abs(fine[key]), 1e-12)
             self.assertLess(abs(coarse[key] - fine[key]) / scale, 0.06, key)
             self.assertLess(abs(reference[key] - fine[key]) / scale, 0.06, key)
+
+        midpoint_wave = fine["waveform"]
+        rk4_wave = reference["waveform"]
+        self.assertEqual(len(midpoint_wave), len(rk4_wave))
+        for column, limit in ((0, 0.01), (1, 0.12), (2, 0.12)):
+            ref_rms = math.sqrt(sum(row[column]**2 for row in rk4_wave) / len(rk4_wave))
+            error_rms = math.sqrt(sum((midpoint_wave[i][column] - rk4_wave[i][column])**2
+                                      for i in range(len(rk4_wave))) / len(rk4_wave))
+            self.assertLess(error_rms / max(ref_rms, 1e-12), limit)
+        for phase in range(3):
+            ref_rms = math.sqrt(sum(row[3][phase]**2 for row in rk4_wave) / len(rk4_wave))
+            error_rms = math.sqrt(sum((midpoint_wave[i][3][phase] - rk4_wave[i][3][phase])**2
+                                      for i in range(len(rk4_wave))) / len(rk4_wave))
+            self.assertLess(error_rms / max(ref_rms, 1e-12), 0.12)
 
     def test_dc_side_equivalent_and_continuous_choke_models_remain_distinct(self):
         phase = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
