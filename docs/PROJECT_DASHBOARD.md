@@ -12,12 +12,12 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 최근 작업 시작 HEAD | `aaaac5c702fb7ac7ad45e667ad50cab2b9f9e96d` |
-| 직전 검증된 Chapter 07 산출물 SHA (Push CI #1168) | `ec74d3eba7fb0897a5089397021ff4c57f045c50` |
-| 활성 다음 작업 | Chapter 07 capacitor-input 위상별 6다이오드·커패시터 결합 모델과 exact series 자료 검토 |
+| 이번 작업 시작 HEAD | `ecaa93acbed3beb7732fa9bc86d4504fde365e1b` |
+| 이번 작업 코드·문서 SHA (Push CI #46601856047) | `9e9412ff5dd05c04a7970d99ea9c2ae77ce6cc13 — Success` |
+| 활성 다음 작업 | Chapter 07 외부 기준 파형 재현, 장시간 정상상태·다이오드 complementarity 검증 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 | 760 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
@@ -355,3 +355,10 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Previous documentation/code candidate SHA 7c9e006b910fe308c721d798fbd8f9cbdcc188de: Push CI run 46601436491 **Success**. Scaffold: **103 tests passed**. KiCad job: **Success**; ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads explicitly expected at placement-only checkpoint. Pin/net checks: 43 assignments across 13 components and 43 schematic-to-PCB pad-net matches across 13 footprints; no copper routing. [Run 46601436491](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46601436491).
 - Subsequent code commit 152b4e856750428f1386a63fc46db6d6e4b9bb90 exposes all six individual diode branch-current waveforms in optional output and compares each branch against RK4. Source register corrects Di Gerlando et al. scope: analytical constant-DC-source model plus experiment with parallel capacitive-resistive bus, not a constant-power-load model.
 - Current docs HEAD 5016436c7c60e4319ab6f49983dc8461cd390051 requires its own exact-head Push CI. PR-triggered CI for the active SHA has not been observed; PR CI remains unverified.
+
+
+### 2026-12-01 exact-head six-diode model verification
+- Active branch SHA 9e9412ff5dd05c04a7970d99ea9c2ae77ce6cc13: Push CI run 46601856047 Completed / Success.
+- Scaffold: 103 tests passed. KiCad: Success; 43 schematic pin-to-net assignments across 13 components; 43 schematic-to-PCB pad-net matches across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads remain expected at placement-only NO STACK / NO POWER checkpoint; no copper routing.
+- Exact-SHA PR-triggered run was not found. PR CI is unverified, not passed. Check-runs scaffold/kicad both success.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. main 7262e002473f1cc39924d5c803ba9ee557f6b819; branch is 760 ahead / 2 behind; no rebase or merge.

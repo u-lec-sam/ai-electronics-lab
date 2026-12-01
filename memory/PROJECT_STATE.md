@@ -3,8 +3,10 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** ec74d3eba7fb0897a5089397021ff4c57f045c50 (Push CI #1168, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
-**Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
+**Latest content exact-head Push CI verified SHA:** 9e9412ff5dd05c04a7970d99ea9c2ae77ce6cc13 (Push CI run 46601856047, Completed/Success; 103 scaffold tests; KiCad job success; 43 schematic pin-to-net assignments and 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry violations; 37 expected unconnected pads). Exact-SHA PR-triggered CI was not found and remains unverified.  
+**Current main HEAD:** `7262e002473f1cc39924d5c803ba9ee557f6b819`  
+**PR #3 merge base:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`  
+**Branch divergence:** 760 commits ahead / 2 behind main; no rebase or merge performed.
 
 ## Verified repository state
 
