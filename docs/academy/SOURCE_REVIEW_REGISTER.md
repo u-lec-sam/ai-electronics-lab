@@ -800,3 +800,10 @@ The repository now has two separate but complementary artifacts:
 2. `evals/three_phase_cap_input_six_diode.py` plus `evals/three_phase_cap_input_active_set_reference.py`: full three-phase current-state/six-diode branch-current numerical models with a selectable `equivalent_resistive` load law. Their mutual comparison is independent active-set MNA cross-validation, not direct reproduction of the paper's reduced sampled-data state-space formulation.
 
 For the full model, (P_{load}=V_{dc}^2/R_L) and (i_{load}=V_{dc}/R_L). The existing constant-power default remains (P_{load}=P_0), (i_{load}=P_0/V_{dc}). The two load laws must never be conflated. Full-model resistive-load CI evidence is pending.
+
+### Figure digitization supplement — DCM harmonic comparison
+
+- Figure 10, printed p.1093: Sampled-Data Model complex current space-vector harmonics, x-axis orders −17, −11, −5, 1, 7, 13, 19; linear amplitude axis 0–14 A. Approximate raster reads (A): 0.95, 5.10, 11.10, 13.30, 9.30, 3.20, 0.90.
+- Figure 11, printed p.1094: Sampled-Data Model DC-link voltage harmonics, x-axis orders 0, 6, 12, 18; logarithmic amplitude axis 0.01–400 V. Approximate raster reads (V): 285, 7.8, 1.55, 0.22.
+- These are manually digitized plot estimates, not tabulated paper data. Regression tolerances explicitly include raster/bar/axis reading uncertainty: current max(0.25 A, 6%); voltage 10 V / 1.0 V / 0.25 V / 0.05 V respectively.
+- Repository harmonic reconstruction repeats the reduced 60° DCM segment over six sectors, maps the conducting phase pair into a Clarke complex space vector, and calculates complex Fourier coefficients. It is a model-to-figure digitization check, not a direct author-data comparison.
