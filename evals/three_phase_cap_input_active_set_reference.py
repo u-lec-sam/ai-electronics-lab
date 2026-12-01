@@ -24,7 +24,7 @@ def _three(value, label):
 
 
 def _active_set_rhs(t, currents, energy, *, peak, omega, resistance, inductance,
-                    capacitance, load_power, diode_drop):
+                    capacitance, load_power, load_model, load_resistance, diode_drop):
     """Solve one MNA operating point by exhaustive diode-state admissibility."""
     bus = math.sqrt(max(1.0, 2.0 * energy / capacitance))
     source = (
@@ -95,13 +95,15 @@ def _active_set_rhs(t, currents, energy, *, peak, omega, resistance, inductance,
         slopes = min(admissible, key=lambda item: item[0])[1]
 
     rectifier_current = sum(max(value, 0.0) for value in currents)
-    return slopes, bus * rectifier_current - load_power
+    load_watts = load_power if load_model == "constant_power" else bus * bus / load_resistance
+    return slopes, bus * rectifier_current - load_watts
 
 
 def simulate_active_set_reference(
     *, line_voltage_V=380.0, frequency_Hz=50.0,
     phase_resistance_ohm=0.20, phase_inductance_H=0.0005,
-    capacitance_F=220e-6, load_power_W=1000.0, diode_drop_V=1.0,
+    capacitance_F=220e-6, load_power_W=1000.0, load_model="constant_power",
+    load_resistance_ohm=None, diode_drop_V=1.0,
     timestep_s=0.5e-6, cycles=2, initial_dc_voltage_V=520.0,
     return_waveform=False,
 ):
@@ -116,6 +118,13 @@ def simulate_active_set_reference(
         raise ValueError("invalid source R/L")
     if load_power_W < 0 or diode_drop_V < 0:
         raise ValueError("load power and diode drop must be nonnegative")
+    if load_model not in ("constant_power", "equivalent_resistive"):
+        raise ValueError("load_model must be constant_power or equivalent_resistive")
+    if load_model == "equivalent_resistive":
+        if load_resistance_ohm is None or load_resistance_ohm <= 0:
+            raise ValueError("equivalent_resistive load requires positive load_resistance_ohm")
+    elif load_resistance_ohm is not None:
+        raise ValueError("load_resistance_ohm is only valid for equivalent_resistive load")
 
     omega = 2.0 * math.pi * frequency_Hz
     peak = math.sqrt(2.0 / 3.0) * line_voltage_V
@@ -131,6 +140,7 @@ def simulate_active_set_reference(
             t, state, stored_energy, peak=peak, omega=omega,
             resistance=resistance, inductance=inductance,
             capacitance=capacitance_F, load_power=load_power_W,
+            load_model=load_model, load_resistance=load_resistance_ohm,
             diode_drop=diode_drop_V,
         )
 
@@ -140,7 +150,9 @@ def simulate_active_set_reference(
         upper = tuple(max(x, 0.0) for x in current)
         lower = tuple(max(-x, 0.0) for x in current)
         rectifier = 0.5 * (sum(upper) + sum(lower))
-        capacitor_current = rectifier - load_power_W / max(bus, 1.0)
+        load_current = (load_power_W / max(bus, 1.0) if load_model == "constant_power"
+                        else bus / load_resistance_ohm)
+        capacitor_current = rectifier - load_current
         if t >= measure_from:
             waveform.append((bus, rectifier, capacitor_current, tuple(current), upper, lower))
 
@@ -184,8 +196,9 @@ def simulate_active_set_reference(
         "upper_diode_rms_A": upper_rms, "lower_diode_rms_A": lower_rms,
         "max_phase_kcl_error_A": max(abs(sum(x[3])) for x in waveform),
         "model_scope": "independent active-set MNA; six diode states; floating neutral; capacitor energy; constant-power load",
-        "load_model": "constant_power",
-        "load_power_W": load_power_W,
+        "load_model": load_model,
+        "load_power_W": load_power_W if load_model == "constant_power" else None,
+        "load_resistance_ohm": load_resistance_ohm,
         "integrator": "classical RK4; independent active-set formulation",
         "samples": n,
     }
