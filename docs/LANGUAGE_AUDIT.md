@@ -21,7 +21,7 @@
 | 04 | 교류·삼상 전력 | 부분 | 영문 약어·파형·표 설명 한국어화 |
 | 05 | 자기·유도·모터 | 부분(수식 변환·1차 기술 검토) | 잔여 표·용어의 2차 한국어화, 독립 기술 검토 및 정확한 모터 SKU 자료 대조 |
 | 06 | 모터 전기·기계·열 모델 | 부분(수식 변환·기술 1차 교차 검토) | 86개 표시/147개 인라인 수식 평문 변환, 17개 핵심 수식 카드, Ke/Kt 계수 정의, 다중 열 노드 한계 및 예제 재계산 반영. 잔여 표/용어 한국어화, 독립 검토 및 실제 모터 데이터시트 대조 필요 |
-| 07 | DC 링크·삼상 인버터 | **부분(수식 평문 작성·1차 기술/수치 교차 검토)** | 18개 핵심 수식 읽기 카드, 단상 220 VAC/삼상 380 VAC 별도 정류·DC 링크 예제(삼상 이상 포락선 모델 157 µF와 보수적 hold-up 상한 237 µF 구분), 2레벨 VSI, SPWM/SVPWM, deadtime, 손실, precharge/discharge, 회생·브레이크 검토를 반영했다. 잔여 표/용어 감사, 독립 전문가 리뷰, 정류 파형/실물 검증은 미완료 |
+| 07 | DC 링크·삼상 인버터 | **부분(수식 평문 작성·1차 기술/수치 교차 검토)** | 22개 핵심 수식 읽기 카드, 단상 220 VAC/삼상 380 VAC 별도 유한 소스 R-L 정류 시간영역 등가 모델, 정류·DC 링크 예제(삼상 이상 포락선 모델 157 µF와 보수적 hold-up 상한 237 µF 구분), 2레벨 VSI, SPWM/SVPWM, deadtime, 손실, precharge/discharge, 회생·브레이크 검토를 반영했다. 잔여 표/용어 감사, 독립 전문가 리뷰, 정류 파형/실물 검증은 미완료 |
 | 08 | Clarke/Park·PMSM FOC | 부분 | 좌표계·변환·부호 규약을 보존하며 교정 |
 | 09 | 위치 센서·피드백 | 부분 | 센서·카운트·각도 용어와 표 한국어화 |
 | 10 | MCU 시간 기반 주변장치·실시간 FOC 실행 | **부분(1차 기술 교정)** | PLL/clock tree·timer tick/overflow·capture/compare·QEP/eCAP·동기화/qualification·C28x/ePIE interrupt priority/nesting·latency/jitter·atomic snapshot·DMA ownership·PWM SOC/ADC aperture·timestamp angle prediction·WCET/response time·watchdog·F28003x Rev. E silicon advisory를 한국어 우선으로 교정했다. exact MCU/SDK/silicon revision/pin route/clock/ISR WCET 검증과 독립 리뷰는 미완료 |
@@ -145,3 +145,10 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - New numerical model is clearly labelled first-order DC-side equivalent, not a phase-resolved six-diode commutation/overlap model. Diode RMS is symmetry-derived and diode peak is not a validated device stress.
 - ESR/thermal examples use assumed 20 mΩ and 5 K/W only; PWM-frequency ripple, frequency-dependent ESR, hot spot and lifetime are not predicted.
 - Preserve product input separation: iX7-style single-phase 220 VAC and three-phase 380 VAC variants; low-voltage 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC EVM remain separate. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 07 finite-source model audit
+- The DC-side equivalent model adds finite line-pair R-L, two fixed diode drops and a constant-power DC load. Its assumptions and limitations are explicitly documented.
+- 22 formula reading cards now include Korean readings, symbols/units, assumptions and dimensional checks. Raw LaTeX remains absent from the chapter.
+- Push CI #1160 passed on SHA 498ef34b7123011bbafb434fdff7012cf1fe1167: 89 tests + KiCad success. PR CI was not found.
+- Phase-resolved diode overlap/reverse recovery and PWM-band capacitor thermal analysis remain unverified. Chapter 07 remains partial; **NO STACK / NO POWER**.

@@ -151,3 +151,11 @@
 - 민감도: L_s=0.10 mH에서 정류전류 피크≈11.05 A/커패시터 RMS≈3.524 A, L_s=1.00 mH에서 피크≈5.89 A/RMS≈2.241 A. R_s와 V_F 변화도 테스트했다.
 - 연속 DC 전류 6펄스 평균 commutation voltage-drop 식은 별도 참고 근사로만 기록했다. capacitor-input 펄스의 실제 overlap angle이나 diode peak를 대체하지 않는다.
 - 두 개 회귀 테스트를 추가, 기존 테스트를 삭제·약화하지 않았다. 22개 수식 읽기 카드. phase-resolved diode commutation/reverse-recovery, PWM ripple current, ESR frequency/thermal/lifetime model은 남은 작업. **NO STACK / NO POWER**.
+
+
+## Exact-head Push CI #1160 — 2026-12-01
+- Content SHA 498ef34b7123011bbafb434fdff7012cf1fe1167, run 46573706252: Completed / Success.
+- Scaffold: 89 tests OK, including two new finite-source rectifier model and sensitivity regression tests. KiCad job: success.
+- ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.
+- Diff review from parent be8d3eb776180f99eeec3a3b49c04a21188d0a76 shows nine intended files changed: Chapter 07, its regression tests, source register, checklist, language audit, dashboard, project state, operator loop and experiment record. No unrelated file changes; existing test methods retained.

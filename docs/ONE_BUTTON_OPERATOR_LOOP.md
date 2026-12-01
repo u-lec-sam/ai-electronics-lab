@@ -28,11 +28,11 @@
 
 ### Engineering Academy Chapter 07 — 독립 검토와 잔여 검증
 
-**범위:** Chapter 07의 18개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+**범위:** Chapter 07의 22개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
 
-**선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. 삼상 정류기 파형·충전 도통각과 실제 ripple/ESR 조건을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
+**선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. DC측 유한 소스 R-L 모델을 추가했지만 상별 6다이오드 commutation overlap·역회복과 PWM 대역 커패시터 열 모델을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
 
-**완료 기준:** 18개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
+**완료 기준:** 22개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
 
 **차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. Chapter 07은 문서 검토만 수행하며 물리 검증을 주장하지 않는다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
 
@@ -367,3 +367,7 @@ The portal boundary correction passed Push CI #1158 on content SHA 4bcdf6a43f798
 ## Chapter 07 finite-source rectifier model — next review gate
 
 The current 3-phase finite-source model is a DC-side equivalent with a lumped line-pair R-L and fixed two-diode drop. It is useful for first-order bus ripple and low-frequency current sensitivity, but it does not resolve six diode states, 3-diode overlap, reverse recovery, phase imbalance or switching-frequency capacitor current. Continue with a phase-resolved 6-diode model before making device stress claims. Validate capacitor ripple current and ESR/hotspot/lifetime using vendor frequency/temperature data. Keep all source R/L and ESR/thermal values as illustrative assumptions, not measured iX7 parameters. **NO STACK / NO POWER**.
+
+
+### Chapter 07 finite-source model CI evidence — 2026-12-01
+Push CI #1160 passed on exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe1167: 89 scaffold tests OK, KiCad job success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The model is a first-order DC-side equivalent with lumped R-L; the next gate is a phase-resolved six-diode source R-L model with commutation overlap/reverse recovery and PWM-band capacitor thermal-current analysis. Chapter 07 remains partial. **NO STACK / NO POWER**.

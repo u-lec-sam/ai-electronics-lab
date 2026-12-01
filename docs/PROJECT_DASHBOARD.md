@@ -13,7 +13,7 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
-| 최신 콘텐츠 HEAD (CI #1158 검증) | `4bcdf6a43f798b266013ccee578b40d272d3866c` |
+| 최신 검증된 Chapter 07 산출물 SHA (Push CI #1160) | `498ef34b7123011bbafb434fdff7012cf1fe1167` |
 | 활성 다음 작업 | Chapter 07 유한 소스 임피던스·정류 다이오드 전류·커패시터 열 모델 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
@@ -170,7 +170,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 
 ### Chapter 07 산출물
 - 단상 220 VAC와 삼상 380 VAC 입력 정류·DC 링크 요구를 별도 변형으로 기술했다.
-- 18개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
+- 22개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
 - 단상 1 kW 예제: 약 931 µF; 삼상 1 kW 단순 보수 hold-up 예제: 약 237 µF. 가정과 한계를 본문에 명시했으며 제품 정격/부품 선택값이 아니다.
 - 2레벨 VSI, SPWM/SVPWM 전압 한계, deadtime, 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 검토했다.
 - Chapter 07 회귀 테스트를 추가했다. 이 기록 커밋 후 exact-head CI 결과는 별도 확인한다.
@@ -195,7 +195,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Scaffold: 86 tests, OK. KiCad job: Success.
 - KiCad reports: schematic ERC 0 errors / 0 warnings; PCB DRC 0 geometry violations, 37 unconnected pads remain at placement-only stage. This is not a routed/finished PCB claim.
 - PR-triggered CI query for the same SHA returned no run; PR CI remains unverified.
-- Chapter 07 now has 18 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
+- Chapter 07 now has 22 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
 - Chapter 07 remains partial pending independent expert review, full Korean table/terminology audit and detailed rectifier waveform analysis.
 
 
@@ -213,7 +213,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Added an ideal six-pulse capacitor-input envelope simulation: 380 V line-line, 50 Hz, 1 kW constant-power load, 5% peak-to-peak ripple; 2 µs timestep, six line cycles, last cycle measured, bisection for C.
 - Model result: C≈157.0 µF, Vmax≈537.40 V, Vmin≈510.53 V. This ideal zero-source-impedance model is distinct from the 237 µF conservative no-recharge-over-60° hold-up bound.
 - Added a regression test for the numeric model. The test validates the model assumptions/result, not a hardware design.
-- Finite source impedance, line inductance, diode drops/overlap, ESR/ESL, peak diode current and capacitor RMS/thermal stress remain outside the model. No component selection or physical test.
+- The new finite-source DC-side equivalent model includes lumped line-pair R-L and fixed two-diode drop, but does not resolve phase-specific diode overlap/reverse recovery, PWM-band capacitor ripple or frequency-dependent thermal/lifetime stress. No component selection or physical test.
 
 
 ### Chapter 07 rectifier-envelope model exact-head CI — 2026-12-01
@@ -247,3 +247,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Sensitivity sweeps show source inductance/resistance and diode drop alter current peaks, ripple and bus voltage. Continuous-current commutation-overlap average voltage-drop estimate is documented separately and not applied as exact capacitor-input overlap.
 - Added two regression tests; suite expected to rise from 87 to 89. Chapter now has 22 Korean formula reading cards and no raw LaTeX.
 - Remaining: phase-resolved six-diode overlap/reverse-recovery model, PWM-frequency capacitor ripple, frequency-dependent ESR/hotspot/lifetime model, expert review. **NO STACK / NO POWER**.
+
+
+### Exact-head finite-source rectifier model CI #1160 — 2026-12-01
+- Exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe1167.
+- Push CI #1160 / run 46573706252: Completed / Success.
+- Scaffold: 89 tests, OK (two new Chapter 07 model/sensitivity tests); KiCad job: Success.
+- ERC: 0 errors / 0 warnings. PCB DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- PR-triggered workflow lookup for this SHA returned no run; PR CI remains unverified.
+- The new DC-side equivalent finite-source R-L model is not a phase-resolved six-diode commutation/reverse-recovery simulation. Chapter 07 remains partial.
