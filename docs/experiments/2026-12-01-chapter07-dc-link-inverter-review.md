@@ -241,3 +241,10 @@
 - Exact-head Push CI 및 PR CI는 final SHA에서 별도 확인해야 한다. Pending/누락은 성공으로 간주하지 않는다.
 
 **제품/안전:** iX7-style 220 VAC 단상과 380 VAC 삼상 입력 변형 분리. AEL-002 24–48 VDC 평가 후보와 BOOSTXL 12–60 VDC EVM 별도. 실제 diode/capacitor series, ESR(f,T), K_f, 열/수명 파라미터는 미선정. **NO STACK / NO POWER**.
+
+
+
+### First exact-head CI regression diagnosis and correction
+- Initial model/content SHA `5bdeb7375bc6b1555222a3a280aa1f6848bed51a`, Push run 46588754438: scaffold failed 1 of 98 tests. All pre-existing tests passed; failure was the new nominal-case assertion requiring a nonzero sampled three-diode overlap. For the nominal capacitor-input case the conduction pulse did not overlap the phase transition, so that expectation was not physically guaranteed.
+- Corrective change: add explicit initial DC voltage/current conditions for a deliberately current-carrying commutation transient; move the overlap assertion into a separate stress-case regression. The nominal case continues to check finite states, current RMS/peak ordering, commutation count and phase KCL. No existing test was deleted or weakened.
+- Corrected code SHA `2995f4c6c3152750f4d8dc9656ee21ea67581106`; corrected test SHA `fbefe44a1047d0063911ab157702893d7dfc8b9d`. New exact-head CI and PR CI have not yet been observed at the time of this note.
