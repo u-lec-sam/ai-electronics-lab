@@ -678,5 +678,19 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("isolation", experiment.lower())
 
 
+    def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("lian-regression:", workflow)
+        self.assertIn(
+            "test_lian_matched_full_six_diode_waveforms_and_harmonics",
+            workflow,
+        )
+        self.assertIn("timeout-minutes: 5", workflow)
+        self.assertIn("timeout-minutes: 15", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

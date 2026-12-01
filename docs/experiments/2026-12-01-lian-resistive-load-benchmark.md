@@ -99,3 +99,15 @@ The independent active-set reference's `model_scope` metadata was also corrected
 ### Test runtime refinement
 
 The matched DCM waveform/harmonic test now uses one periodic line cycle with exactly 12,000 samples (integer samples per cycle) rather than simulating a warm-up cycle plus a denser measurement cycle. The initial bus state is the reduced model's periodic fixed point, so a warm-up cycle is unnecessary for this matched case. This reduces active-set enumeration cost while retaining 12,000 samples/cycle; the independent 0.50/0.25/0.125 µs current-zero convergence test remains unchanged.
+
+
+## 2026-12-02 — CI interruption and targeted recovery
+
+- Baseline exact candidate SHA: `0913938f825e0ef3a158e37dadf2bf56b395db76`; Push run #1291 / ID `46663906996`.
+- KiCad job succeeded; scaffold job was cancelled. The Lian matched waveform/harmonic test explicitly logged FAIL, but cancellation occurred before unittest emitted the traceback. Exact failing assertion is unknown.
+- The Q_rr no-feedback test passed. The next alphabetical test is the three-step current-zero event convergence test; the log gap until cancellation suggests this may be the long-running test, but no standalone timing has been measured.
+- Root cause of repeated Push cancellations: `cancel-in-progress: true` combined with multiple commits to the same branch while earlier workflows were still active. The assistant's repeated commit cadence caused avoidable cancellations.
+- Recovery: set `cancel-in-progress: false`, add an isolated 5-minute Lian regression job, set the scaffold job timeout to 15 minutes, and add a contract test that protects these workflow properties.
+- No scientific conclusion about the Lian mismatch is drawn yet. Do not relax thresholds, omit harmonic orders, or remove checks to obtain a green result.
+- Next: inspect the isolated job traceback; correct the actual mismatch; then profile the current-zero convergence test and optimize only with equivalent event-order and timestep-convergence coverage.
+- NO STACK / NO POWER; software/model validation only.

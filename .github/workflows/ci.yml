@@ -10,12 +10,13 @@ permissions:
 
 concurrency:
   group: electronics-lab-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve the running validation; GitHub keeps only the newest pending run.
+  cancel-in-progress: false
 
 jobs:
   scaffold:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,6 +39,21 @@ jobs:
         run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/tests/test_parameter_store.c -o /tmp/ael_parameter_store_test && /tmp/ael_parameter_store_test
       - name: Build and run AEL-002 payload codec host tests
         run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
+
+
+  lian-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate Lian matched waveform and harmonic regression
+        run: >-
+          python -m unittest
+          evals.test_three_phase_cap_input_six_diode.SixDiodeCapacitorInputTests.test_lian_matched_full_six_diode_waveforms_and_harmonics
+          -v
 
   kicad:
     runs-on: ubuntu-latest

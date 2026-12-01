@@ -1427,3 +1427,16 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Current-zero event convergence at 0.50/0.25/0.125 µs now prints event timestamps in the CI test log. Existing hysteresis no-feedback regression remains.
 - Mode boundary: reduced Lian DCM assumes two conducting diodes and a zero-current off interval; full six-diode MNA enumerates upper/off/lower states and may represent three-diode overlap or CCM. Agreement is asserted only at the matched DCM point; no general equivalence claim.
 - Test/CI state remains pending exact-head completion. Do not claim tests passed until run #1289 or its superseding exact-head run completes. **NO STACK / NO POWER**; no local-device access; Q_rr symbolic/stress-only; iX7 220 VAC single-phase / 380 VAC three-phase separate; AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC.
+
+
+## 2026-12-02 — interrupted Chapter 07 CI investigation
+
+- Live refs: main `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3 active branch head `0913938f825e0ef3a158e37dadf2bf56b395db76`; PR #4 remains Open/Draft at `dce36180a6d96df1f094e727c38d280426868e2d`.
+- Push CI #1291 / run ID `46663906996` on exact SHA `0913938f825e0ef3a158e37dadf2bf56b395db76`: KiCad job **success**, scaffold job **cancelled**. Overall CI is not a pass.
+- The scaffold log explicitly marks `test_lian_matched_full_six_diode_waveforms_and_harmonics` as FAIL. The workflow was cancelled before unittest emitted the traceback; exact failed assertion remains unknown.
+- The Q_rr no-feedback test passed. The next alphabetically ordered test is the three-step current-zero event timing convergence test; the remaining log gap suggests it was the runtime hotspot, but this is not a measured runtime.
+- Root cause of repeated cancellations: workflow concurrency was configured with `cancel-in-progress: true`; multiple assistant commits on the same branch cancelled prior Push runs #1288–#1291. This is an assistant process error.
+- Recovery committed in the current candidate: disable cancellation of in-flight runs, isolate the Lian regression into a 5-minute CI job, bound scaffold at 15 minutes, and add a repository-contract regression test for these safeguards.
+- No waveform/harmonic defect is yet fixed. Next obtain the isolated traceback, fix the underlying comparison, then measure and optimize current-zero test runtime without weakening convergence checks.
+- User explicitly reiterated: persist discoveries and corrections to GitHub during the current task, not later. Every substantive response must visibly include both continuation controls.
+- Safety remains NO STACK / NO POWER; no physical work or hardware test.
