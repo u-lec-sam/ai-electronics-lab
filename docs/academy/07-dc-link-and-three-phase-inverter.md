@@ -1372,3 +1372,16 @@ Q_rr은 계속 기호 기반 triangular stress-only 입력이며 DC 링크, sour
 기존 `evals/three_phase_cap_input_six_diode.py` 및 `evals/three_phase_cap_input_active_set_reference.py`는 기존 정전력 부하를 유지하고 결과에 `load_model=constant_power`를 명시한다. 독립 active-set MNA, 3상 KCL(i_a+i_b+i_c=0), 6개 다이오드 분기전류 상보성 및 0.50/0.25/0.125 µs 회귀는 이 저항 부하 축약 기준 모델로 대체되지 않는다. transition on/off hysteresis는 진단 카운터용이며 연속 전류 파형과 선형 보간 current-zero 이벤트 시각에 되먹임하지 않는다.
 
 현재 상태: 코드·회귀 테스트 후보를 추가했다. 정확한 HEAD Push CI/PR CI, 재가져오기 및 전체 diff 검토가 끝나기 전에는 검증 완료로 표시하지 않는다. **NO STACK / NO POWER**.
+
+### 22.8 전체 6다이오드 MNA 모델의 등가 저항 부하 모드
+
+Lian 기준 DCM 축약 모델과 별도로, 기존 전체 3상 전류 상태 모델에도 부하 법칙 선택을 추가했다.
+
+- `evals/three_phase_cap_input_six_diode.py`는 `load_model="constant_power"`를 기본값으로 유지한다. 기존 1 kW 정전력 결과의 방정식은 변경하지 않는다.
+- `load_model="equivalent_resistive"`를 선택하면 `load_resistance_ohm`을 요구하고, DC 부하전력은 P_load=V_DC²/R_L, 부하전류는 I_load=V_DC/R_L로 계산한다.
+- 독립 `evals/three_phase_cap_input_active_set_reference.py`에도 동일한 저항 부하 계약을 추가했다. 각 상의 upper/off/lower 상태 열거와 부유 중성점 KCL 해법은 유지한다.
+- 회귀 테스트는 Lian DCM 예제의 상전압/주파수/상별 R/L/C/R_L 조건으로 전체 생산 모델과 독립 active-set MNA를 실행하고, DC 버스·정류전류·커패시터전류 주요 지표를 비교한다. 각 파형 샘플에서 3상 KCL, 상단·하단 분기전류 합, 동일 상의 상·하단 동시 도통 금지도 확인한다.
+- 이 비교는 두 개의 전체 6다이오드 수치 구현 간 교차검증이다. Lian 논문의 reduced two-diode DCM sampled-data 해석과 동일한 모델이라고 단정하지 않는다. 논문 Table I switching instant 기준은 별도 `lian_2008_resistive_load_reference.py`에서 검사한다.
+- 기존 constant-power active-set 비교 및 0.50/0.25/0.125 µs 수렴 회귀는 삭제·완화하지 않았다.
+
+현재 상태: 저항 부하 전체 MNA 경로와 회귀 테스트를 추가했다. 새 exact HEAD Push CI 및 PR CI가 확인되기 전까지 검증 완료로 표시하지 않는다.
