@@ -331,3 +331,13 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Push CI run [46588954064](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064): **Success**, 99 scaffold tests OK; KiCad job success; ERC 0/0; DRC 0 geometry violations, 37 expected unrouted pads at placement-only checkpoint, 0 footprint errors. [Validation artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064/artifacts/15458711235).
 - Exact-SHA PR CI query returned no run; PR CI remains unverified. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft.
 - Model remains a bounded hybrid, not a full six-independent-diode switching/charge-control solver. Dynamic benchmark and timestep convergence remain open. **NO STACK / NO POWER**.
+
+
+### Chapter 07 — six-diode capacitor-input phase-current model review
+- Implementation HEAD before docs closeout: 86a258108d41bf71b33c51bc6fa5bc85287990ce; model/test commits bea95c05f643747be640328853bb1a63ca176983 and 4aa3cac2285d5f0bb02971fa5d0d526db9bd4f43.
+- Added evals/three_phase_cap_input_six_diode.py and evals/test_three_phase_cap_input_six_diode.py. Three phase-current states with zero-sum KCL expose six diode branch currents; upper/lower active sets may change in the same step. Not six unconstrained current states.
+- Preliminary midpoint 0.50→0.25 µs: mean VDC 527.907→527.754 V; ripple 15.710→16.426 V; rectifier peak 6.690→6.803 A; RMS 3.022→3.104 A; capacitor RMS 2.335→2.450 A. Independent RK4 at 0.25 µs gives 529.473 V mean, 17.261 V ripple, 7.080 A peak, 3.150 A RMS and 2.523 A capacitor RMS.
+- Existing DC-side equivalent at 0.50 µs/3 cycles: mean 529.397 V, ripple 17.923 V, peak 7.238 A, RMS 3.216 A, capacitor RMS 2.604 A. This is a structural comparison, not a reference solution. Continuous-current DC-choke model remains separate (510.159 V mean; 2.688° overlap).
+- References: Lian et al. IEEE TPWRD 2008, DOI 10.1109/TPWRD.2008.917671; PLECS three-phase bridge docs (zero-L limit 513.180 V at 380 V line-line); Di Gerlando et al. IET Power Electronics 2013, DOI 10.1049/iet-pel.2013.0026. Exact published/PLECS waveform benchmark remains open.
+- Q_rr remains decoupled stress-only; no diode/capacitor series selected. Product input and low-voltage evaluation boundaries unchanged. **NO STACK / NO POWER**.
+- Prior Push run 46600359387 was on pre-doc SHA 86a258108d41bf71b33c51bc6fa5bc85287990ce; final docs SHA requires fresh exact-head Push and PR CI.

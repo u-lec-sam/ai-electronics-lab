@@ -178,3 +178,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - New code/test identifiers are preserved exactly: `simulate_capacitor_input_rectifier`, `Q_rr`, `I_RRM`, `t_rr`, `evals/three_phase_cap_input.py`.
 - External terms (commutation overlap, 3-diode conduction, reverse recovery, constant-power load) receive Korean explanations at first use. Raw LaTeX is not introduced in the new section.
 - This language audit is provisional until full chapter language scan and exact-head CI complete. Chapter 07 remains partial. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 07 six-diode phase-current correction
+- Corrected the previous 22-section description: evals/three_phase_cap_input.py remains a historical one-current, one-group-at-a-time hybrid and is not the full six-diode phase-current model.
+- Added evals/three_phase_cap_input_six_diode.py with three phase-current states constrained by source KCL and six individually reported upper/lower diode branch currents. Both diode-group active sets may change in the same integration step.
+- State-count language is physically constrained: three phase currents with zero-sum KCL have two independent electrical degrees of freedom; six diode currents are branch currents derived under diode direction/complementarity constraints.
+- Added independently coded midpoint and RK4 integrators. Preliminary dt=0.50→0.25 µs comparison is within about 4.7% for key current/ripple metrics. This is not yet a PLECS or published waveform match, and Chapter 07 remains partial.
+- Korean terminology, equations, model boundaries and distinction from DC-side equivalent and continuous-current DC-choke models are explicit. No raw LaTeX was added.

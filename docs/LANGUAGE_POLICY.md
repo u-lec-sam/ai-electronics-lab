@@ -130,3 +130,9 @@ AI Electronics Lab의 기본 독자 언어는 한국어입니다. 저장소의 �
 - Write equations as readable Korean plain text/Unicode, followed by a Korean reading, symbol/unit definitions, assumptions and dimensional check. Do not insert raw LaTeX delimiters into Chapter 07.
 - Distinguish model names in prose: ideal rectified-envelope model, DC-side equivalent R-L model, phase-resolved continuous-current DC-choke model, and phase-resolved capacitor-input model. Never use “phase-resolved” alone to conceal different load assumptions.
 - Label approximations and feedback omissions next to the result. A stress-only Q_rr waveform must not be described as affecting bus dynamics or thermal results.
+
+
+## Chapter 07 six-diode branch-current terminology — 2026-12-01
+- Use “three phase-current dynamic states with six diode branch currents resolved individually”, not “six unconstrained independent diode-current states”. In a three-wire bridge, i_a+i_b+i_c=0, leaving two electrical current degrees of freedom.
+- Explain that upper/lower active sets may change in the same solver step. Do not imply four diodes conduct in a three-phase three-wire bridge or that six independent inductors are modelled.
+- Distinguish midpoint/RK4 numerical integration cross-check from independent circuit-model validation and from PLECS/manufacturer waveform validation.
