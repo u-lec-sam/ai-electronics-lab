@@ -444,9 +444,10 @@
 - [ ] Validate current-zero event timing and transition-counter hysteresis sensitivity against an external waveform.
 - [x] Exact code/test SHA faadc7bf56a89706b4a635e0dcc28613d6c105e8 Push CI run 46606322278 completed successfully (105 tests; KiCad success).
 - [ ] Exact-SHA PR-triggered CI was not found; PR CI remains unverified.
-- [x] Re-fetch code/test files after implementation; documentation closeout, complete diff inspection and final-head CI remain the last gate.
+- [x] Re-fetch code/test files and all 11 documentation files; inspect the complete 11-file documentation compare diff.
+- [x] Documentation closeout SHA 45ce6bb76e2068f575eb1a479472d164644e030f Push CI run 46606987428 completed successfully (105 tests; KiCad success).
 - [ ] Keep exact diode/capacitor series symbolic until selected-part datasheets exist.
-- [ ] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
-- [ ] NO STACK / NO POWER.
+- [x] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
+- [x] NO STACK / NO POWER.
 
 - [ ] Exact-SHA PR-triggered CI for the final documentation HEAD; Push CI is not a substitute.

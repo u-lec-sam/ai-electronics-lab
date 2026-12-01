@@ -18,7 +18,7 @@
 | 활성 다음 작업 | Lian sampled-data 해석과 부하 조건을 맞춘 분석 비교, 장시간 정상상태·current-zero 이벤트 민감도 검증 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 | 768 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 (코드·회귀 SHA faadc7b 기준) | 768 commits ahead / 2 commits behind; 문서 closeout SHA 45ce6bb 기준 769 ahead / 2 behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
@@ -380,4 +380,4 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Timestep refinement: 0.50 / 0.25 / 0.125 µs; coarse-to-fine key metric deviation <10%, medium-to-fine <6%. A prior 1.0 µs trial failed ripple convergence at 17.68%; it is rejected for this regression.
 - External PLECS/published waveform matching, longer periodic steady state, current-zero event timing/hysteresis sensitivity remain open. Lian et al. resistor-load analytical model is not a direct match to the constant-power example.
 - PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819; branch 768 ahead / 2 behind. No merge/rebase. **NO STACK / NO POWER**.
-- This dashboard commit follows the verified code/test SHA; fetch the branch ref for the post-documentation HEAD and check its own exact-head Push CI. PR-triggered CI remains separately unverified unless an exact-SHA run appears.
+- Documentation closeout SHA 45ce6bb76e2068f575eb1a479472d164644e030f: Push CI run 46606987428 Completed / Success; scaffold 105 tests passed in 66.805 s; KiCad Success. This row records the closeout commit, not the current follow-up commit. PR-triggered CI for 45ce6bb remains unverified.

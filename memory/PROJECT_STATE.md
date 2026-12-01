@@ -1337,3 +1337,9 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Legacy evals/three_phase_cap_input.py remains a one-line-pair-current, one-group-at-a-time educational hybrid; it cannot represent simultaneous upper/lower group transfer or full per-phase current dynamics. It is retained as a bounded approximation.
 - Q_rr remains symbolic, triangular stress-only and decoupled from electrical/thermal feedback. No diode/capacitor series selected. iX7 single-phase 220 VAC / three-phase 380 VAC remain separate; AEL-002 24–48 VDC candidate / BOOSTXL 12–60 VDC EVM remain separate. **NO STACK / NO POWER**.
 - Documentation closeout follows this code/test SHA; fetch the post-documentation branch SHA and check its exact-head Push CI separately. PR-triggered CI for faadc7bf56a89706b4a635e0dcc28613d6c105e8 was not found; PR CI remains unverified.
+
+
+## 2026-12-01 — documentation closeout CI
+- Documentation closeout SHA 45ce6bb76e2068f575eb1a479472d164644e030f: Push CI run 46606987428 Completed/Success; scaffold 105 tests passed in 66.805 s; KiCad Success.
+- The documentation commit contains the Chapter 07 independent active-set MNA method, 0.50 / 0.25 / 0.125 µs convergence limits, 1.0 µs failed-trial record, source/load-model caveats, operating-loop next task and language-policy clarifications.
+- The full 11-file documentation diff was re-fetched and inspected. PR-triggered CI for SHA 45ce6bb76e2068f575eb1a479472d164644e030f was not found; PR CI remains unverified.
