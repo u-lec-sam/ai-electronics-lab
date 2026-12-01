@@ -1117,7 +1117,7 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Chapter 07 착수 시 live GitHub 상태: main 7262e002473f1cc39924d5c803ba9ee557f6b819; active branch agent/ael-002-48v-modular-servo-brief; exact HEAD e2568925c36f971c7067c325ff31867cb702aff6.
 - PR #3 Open/Draft/Unmerged, PR #4 Open/Draft/Unmerged. PR #3을 merge/rebase하지 않았다.
 - Push CI #1149 (46540621989)는 exact SHA e2568925c36f971c7067c325ff31867cb702aff6에서 Completed/Success. scaffold와 KiCad jobs 모두 성공했다. PR 이벤트 CI 조회 결과는 빈 목록으로 PR CI 성공은 확인되지 않았다.
-- Chapter 07을 전면 검토·재작성해 17개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. 수식은 평문/Unicode로 작성했다.
+- Chapter 07을 전면 검토·재작성해 18개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. 수식은 평문/Unicode로 작성했다.
 - 단상 220 VAC와 삼상 380 VAC를 별도 iX7 제품 입력 변형으로 구분했다. 한 SKU가 양쪽을 지원한다고 가정하지 않는다. BOOSTXL-3PHGANINV의 12–60 VDC EVM 범위와 프로젝트 24–48 VDC 저전압 평가 후보는 별도다.
 - 입력별 교육용 계산을 독립 재계산했다: 단상 220 VAC/50 Hz/1 kW/10% ripple에서 C≈931 µF; 삼상 380 VAC line-line/50 Hz/1 kW/5% ripple의 60° 무재충전 hold-up 상한 근사에서 C≈237 µF. 삼상 계산은 상세 정류 파형/충전 도통각 모델이 추가로 필요하다.
 - 2레벨 3상 VSI, 8개 스위칭 상태, SPWM/SVPWM 선형 전압 한계, deadtime 전압 오차, 도통·스위칭·게이트 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 문서화했다.
@@ -1133,3 +1133,10 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - KiCad job completed SUCCESS. No KiCad regression was reported.
 - The Chapter 07 sentence was clarified without weakening/removing the test. Follow-up commit: 6da5b96a0ae956ca4626540c14d10932a3c224f0.
 - Exact-head Push CI and PR CI for the follow-up SHA remain to be checked; do not report #1150 as successful.
+
+
+## 2026-12-01 — Chapter 07 exact-head CI #1152 and derivation expansion
+- Push CI #1152 / run 46570503215 succeeded on exact SHA 642526eac6c38182fff4f4f74507be5f6b69fda2. Scaffold 86 tests OK; KiCad job SUCCESS.
+- PR-triggered workflow query for that SHA returned an empty result; PR CI remains unverified.
+- Chapter 07 then received an additional derivation supplement: 18 reading cards, 60° segment integration for the three-phase six-pulse average voltage, and derivations for capacitor energy, DC-link sizing, PWM voltage limits, dwell times, deadtime, ESR, RC precharge/discharge, regeneration and brake resistor power.
+- This follow-up commit must be checked at its own exact SHA. Do not inherit #1152 success for later commits.

@@ -320,7 +320,7 @@ Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r
 
 ## 2026-12-01 — Chapter 07 closeout and next task
 
-Chapter 07 received a first-pass technical and numerical review. It distinguishes single-phase 220 VAC and three-phase 380 VAC iX7-style product input variants, keeps BOOSTXL-3PHGANINV low-voltage evaluation separate, and documents rectifier/PFC/AFE choices, DC-link energy/ripple/capacitor sizing, 2-level VSI states, SPWM/SVPWM voltage limits, deadtime, losses, precharge/discharge and regeneration/brake chopper models. Seventeen formula reading cards include Korean readings, symbols/units, assumptions, dimensional checks and AEL-002 relevance. Chapter 07 remains **partial** pending remaining language review and independent engineering review. No physical test or high-voltage design release is claimed. **NO STACK / NO POWER**.
+Chapter 07 received a first-pass technical and numerical review. It distinguishes single-phase 220 VAC and three-phase 380 VAC iX7-style product input variants, keeps BOOSTXL-3PHGANINV low-voltage evaluation separate, and documents rectifier/PFC/AFE choices, DC-link energy/ripple/capacitor sizing, 2-level VSI states, SPWM/SVPWM voltage limits, deadtime, losses, precharge/discharge and regeneration/brake chopper models. Eighteen formula reading cards include Korean readings, symbols/units, assumptions, dimensional checks and AEL-002 relevance. Chapter 07 remains **partial** pending remaining language review and independent engineering review. No physical test or high-voltage design release is claimed. **NO STACK / NO POWER**.
 
 **Next active task:** Chapter 08 — Clarke/Park transforms and PMSM FOC. Re-read Chapters 06–07, verify coordinate/normalization/sign conventions and DC-bus voltage limits before connecting the inverter model to current control.
 
@@ -332,3 +332,8 @@ Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh m
 ## Chapter 07 CI #1150 correction — 2026-12-01
 
 Push CI #1150 on SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4 found one new regression assertion mismatch: 85 of 86 scaffold tests passed; the KiCad job completed successfully. The chapter wording was made explicit and the assertion was preserved. Follow-up commit SHA: 6da5b96a0ae956ca4626540c14d10932a3c224f0. Do not idle-wait: continue review while exact-head CI starts. Keep PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
+
+
+## Chapter 07 derivation expansion — 2026-12-01
+
+Chapter 07 now includes a derivation supplement for the three-phase six-pulse rectifier average (60° line-to-line segment integration), capacitor charge/current/energy and sizing, SPWM/SVPWM voltage limits, dwell-time vector averaging, deadtime volt-seconds, ESR loss, RC precharge/discharge and regenerative/brake energy. The formula cards are 18. Prior exact-head Push CI #1152 passed on SHA 642526eac6c38182fff4f4f74507be5f6b69fda2 (86 tests + KiCad success); this derivation change needs a fresh exact-head run.

@@ -15,9 +15,11 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       chr(92) + "end", "$$", "$"):
             with self.subTest(token=token):
                 self.assertNotIn(token, self.chapter)
-        self.assertEqual(self.chapter.count("**읽기 카드 "), 17)
+        self.assertEqual(self.chapter.count("**읽기 카드 "), 18)
         self.assertIn("**식:** E_C = ½ × C × V²", self.chapter)
         self.assertIn("**식:** V_LL,rms,max,SVPWM = V_DC / √2", self.chapter)
+        self.assertIn("**읽기 카드 18 — 삼상 6펄스 정류 평균 DC 전압**", self.chapter)
+        self.assertIn("V_DC,avg=(3√2/π)×V_LL≈1.3505×V_LL", self.chapter)
 
     def test_separate_ix7_ac_input_variants_and_boostxl_boundary(self):
         for token in ("LS메카피온 iX7 series", "단상 220 VAC 입력 변형", "삼상 380 VAC 입력 변형",

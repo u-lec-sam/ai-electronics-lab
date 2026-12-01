@@ -168,7 +168,7 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 
 ### Chapter 07 산출물
 - 단상 220 VAC와 삼상 380 VAC 입력 정류·DC 링크 요구를 별도 변형으로 기술했다.
-- 17개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
+- 18개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
 - 단상 1 kW 예제: 약 931 µF; 삼상 1 kW 단순 보수 hold-up 예제: 약 237 µF. 가정과 한계를 본문에 명시했으며 제품 정격/부품 선택값이 아니다.
 - 2레벨 VSI, SPWM/SVPWM 전압 한계, deadtime, 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 검토했다.
 - Chapter 07 회귀 테스트를 추가했다. 이 기록 커밋 후 exact-head CI 결과는 별도 확인한다.
@@ -180,3 +180,9 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Exact SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4, Push CI #1150: scaffold failed one new safety-phrase assertion (86 tests, 85 pass); KiCad job SUCCESS. The other six Chapter 07 tests passed.
 - Corrected the chapter's wording to state explicitly that the teaching examples are not AEL-002 component selections; retained the assertion and all prior tests.
 - Follow-up commit SHA 6da5b96a0ae956ca4626540c14d10932a3c224f0 is the current candidate; exact-head Push/PR CI must be checked separately.
+
+
+### Exact-head CI #1152 — 2026-12-01
+- Push CI #1152 / run 46570503215 succeeded on SHA 642526eac6c38182fff4f4f74507be5f6b69fda2. Scaffold 86 tests OK; KiCad job SUCCESS.
+- PR-triggered workflow query for that SHA returned no run. PR CI remains unverified.
+- Chapter 07 derivation notes were expanded after this CI; the new commit requires a new exact-head CI.

@@ -60,7 +60,7 @@
 
 ## 4. 구현·회귀 검증
 
-- Chapter 07 rewritten to use plain-text/Unicode equations, 17 reading cards, units, assumptions, derivations, dimensional checks and application limits.
+- Chapter 07 rewritten to use plain-text/Unicode equations, 18 reading cards, units, assumptions, derivations, dimensional checks and application limits.
 - Added evals/test_chapter07_dc_link_inverter.py with regression assertions for equation readability, 17 cards, iX7 input separation, BOOSTXL boundary, rectifier topologies, ripple examples, VSI states, SPWM/SVPWM, deadtime/loss/precharge/discharge/regen.
 - Existing tests are preserved and not weakened.
 - New exact-head Push CI and PR CI must be checked after commit; this experiment record is not itself evidence of CI success.
@@ -87,3 +87,10 @@
 - 회생 예제의 추가 커패시터 에너지는 5.69 J이며, 본문 반올림 표기를 약 5.7 J로 일치시켰다.
 - CI #1150 scaffold: 86 tests, 85 passed, one failed. Only failure: new Chapter 07 safety-boundary test expected the exact phrase "AEL-002의 부품 선정값이 아니다"; the chapter expressed the same boundary using a longer list of values. This was a test/document wording mismatch, not a failed numerical calculation.
 - Corrected the chapter sentence explicitly; regression assertion was preserved and not weakened. CI #1150 KiCad job completed SUCCESS. A new exact-head run is required for the correction.
+
+
+## Exact-head CI #1152 — derivation supplement baseline
+- Push CI #1152 / run 46570503215 completed SUCCESS on exact SHA 642526eac6c38182fff4f4f74507be5f6b69fda2.
+- Scaffold: 86 tests, OK. KiCad job: SUCCESS.
+- This confirms the prior content and wording fix before the derivation supplement. The new derivation commit requires its own exact-head Push/PR checks.
+- PR-triggered CI query for SHA 642526eac6c38182fff4f4f74507be5f6b69fda2 returned no run; PR CI remains unverified.

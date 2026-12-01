@@ -21,7 +21,7 @@
 | 04 | 교류·삼상 전력 | 부분 | 영문 약어·파형·표 설명 한국어화 |
 | 05 | 자기·유도·모터 | 부분(수식 변환·1차 기술 검토) | 잔여 표·용어의 2차 한국어화, 독립 기술 검토 및 정확한 모터 SKU 자료 대조 |
 | 06 | 모터 전기·기계·열 모델 | 부분(수식 변환·기술 1차 교차 검토) | 86개 표시/147개 인라인 수식 평문 변환, 17개 핵심 수식 카드, Ke/Kt 계수 정의, 다중 열 노드 한계 및 예제 재계산 반영. 잔여 표/용어 한국어화, 독립 검토 및 실제 모터 데이터시트 대조 필요 |
-| 07 | DC 링크·삼상 인버터 | **부분(수식 평문 작성·1차 기술/수치 교차 검토)** | 17개 핵심 수식 읽기 카드, 단상 220 VAC/삼상 380 VAC 별도 정류·DC 링크 예제, 2레벨 VSI, SPWM/SVPWM, deadtime, 손실, precharge/discharge, 회생·브레이크 검토를 반영했다. 잔여 표/용어 감사, 독립 전문가 리뷰, 정류 파형/실물 검증은 미완료 |
+| 07 | DC 링크·삼상 인버터 | **부분(수식 평문 작성·1차 기술/수치 교차 검토)** | 18개 핵심 수식 읽기 카드, 단상 220 VAC/삼상 380 VAC 별도 정류·DC 링크 예제, 2레벨 VSI, SPWM/SVPWM, deadtime, 손실, precharge/discharge, 회생·브레이크 검토를 반영했다. 잔여 표/용어 감사, 독립 전문가 리뷰, 정류 파형/실물 검증은 미완료 |
 | 08 | Clarke/Park·PMSM FOC | 부분 | 좌표계·변환·부호 규약을 보존하며 교정 |
 | 09 | 위치 센서·피드백 | 부분 | 센서·카운트·각도 용어와 표 한국어화 |
 | 10 | MCU 시간 기반 주변장치·실시간 FOC 실행 | **부분(1차 기술 교정)** | PLL/clock tree·timer tick/overflow·capture/compare·QEP/eCAP·동기화/qualification·C28x/ePIE interrupt priority/nesting·latency/jitter·atomic snapshot·DMA ownership·PWM SOC/ADC aperture·timestamp angle prediction·WCET/response time·watchdog·F28003x Rev. E silicon advisory를 한국어 우선으로 교정했다. exact MCU/SDK/silicon revision/pin route/clock/ISR WCET 검증과 독립 리뷰는 미완료 |
@@ -136,4 +136,4 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 **2026-12-01 Chapter 06 검토:** 86개 표시 수식과 147개 인라인 수식을 일반 텍스트/Unicode로 변환하고 17개 핵심 수식 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 교차 검토했다. PMSM 토크·관성·RMS·동손·열 예제를 재계산했다. Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표·용어 한국어화와 독립 리뷰가 남아 있어 **부분**이다. 실제 모터 SKU·데이터시트·측정·열 시험은 확보/수행하지 않았다. **NO STACK / NO POWER**.
 
 
-**2026-12-01 Chapter 07 1차 검토:** 단상 220 VAC와 삼상 380 VAC를 별도 iX7 입력 변형으로 유지하고, BOOSTXL-3PHGANINV 저전압 평가 경로는 분리했다. DC 링크/정류·VSI·SPWM/SVPWM·deadtime·손실·프리차지/방전·회생 식을 한국어 평문/Unicode로 작성하고 17개 읽기 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 포함했다. Chapter 07은 **부분**이며 잔여 언어 감사와 독립 검토가 남아 있다. 실물 전력 시험 없음. **NO STACK / NO POWER**.
+**2026-12-01 Chapter 07 1차 검토:** 단상 220 VAC와 삼상 380 VAC를 별도 iX7 입력 변형으로 유지하고, BOOSTXL-3PHGANINV 저전압 평가 경로는 분리했다. DC 링크/정류·VSI·SPWM/SVPWM·deadtime·손실·프리차지/방전·회생 식을 한국어 평문/Unicode로 작성하고 18개 읽기 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 포함했다. Chapter 07은 **부분**이며 잔여 언어 감사와 독립 검토가 남아 있다. 실물 전력 시험 없음. **NO STACK / NO POWER**.

@@ -677,3 +677,9 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 ### 3상 6펄스 정류 평균전압의 교과서 교차 근거 — Chapter 07
 - Mohan, Undeland and Robbins, *Power Electronics: Converters, Applications, and Design*, 3rd ed., §5-6 “Three-Phase, Full-Bridge Rectifiers”, Eqs. 5-66–5-68. Six line-to-line voltage segments occur per line cycle; averaging one 60° segment under the stated ideal commutation/continuous-current assumptions gives V_DC,avg = (3√2/π) × V_LL ≈ 1.35 × V_LL. The derivation uses V_LL as the line-to-line RMS voltage.
 - Chapter 07 applies 1.35×V_LL only to the continuous DC current / sufficiently inductive DC-side approximation. It separately identifies the capacitor-input bus as approaching the line-to-line peak √2×V_LL; the two values are not interchangeable.
+
+
+### Chapter 07 유도 보강 — 2026-12-01
+- Added a full derivation note for the six-pulse rectifier average output: average one 60° line-to-line segment v_d(θ)=√2×V_LL×cosθ over −π/6..+π/6, yielding (3√2/π)×V_LL≈1.3505×V_LL. This is explicitly scoped to ideal continuous DC current and negligible commutation overlap.
+- Added derivation steps for capacitor charge/current/energy, energy-based capacitance, SPWM/SVPWM voltage limits, SVPWM dwell-time vector averaging, deadtime volt-seconds, ESR loss, RC precharge/discharge and rotational/brake-resistor energy.
+- Distinguishes continuous-current rectifier average 1.35×V_LL from capacitor-input peak √2×V_LL.
