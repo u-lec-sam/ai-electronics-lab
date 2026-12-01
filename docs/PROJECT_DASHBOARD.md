@@ -341,3 +341,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - References: Lian et al. IEEE TPWRD 2008, DOI 10.1109/TPWRD.2008.917671; PLECS three-phase bridge docs (zero-L limit 513.180 V at 380 V line-line); Di Gerlando et al. IET Power Electronics 2013, DOI 10.1049/iet-pel.2013.0026. Exact published/PLECS waveform benchmark remains open.
 - Q_rr remains decoupled stress-only; no diode/capacitor series selected. Product input and low-voltage evaluation boundaries unchanged. **NO STACK / NO POWER**.
 - Prior Push run 46600359387 was on pre-doc SHA 86a258108d41bf71b33c51bc6fa5bc85287990ce; final docs SHA requires fresh exact-head Push and PR CI.
+
+
+### Six-diode solver waveform comparison and regression diagnosis
+- Added optional aligned waveform output to midpoint and RK4 routines; tests now compare full DC-bus, rectifier-current, capacitor-current and phase-current traces, not only scalar summaries.
+- The 0.25 µs midpoint/RK4 waveform RMS comparison uses limits of 1% for VDC and 12% for rectifier/capacitor/phase currents. Prototype cross-check values were approximately 0.34% VDC, 8.3% rectifier current, 10.4% capacitor current and 8.4–8.7% phase currents. These are numerical-integrator comparisons of the same equations, not independent circuit-model validation.
+- Added hysteresis to upper/lower group transition counters and Qrr turn-off event counting (0.5 A on / 0.25 A off default thresholds) to suppress threshold chatter. The actual diode branch current waveforms remain continuous phase-current-derived quantities; threshold counters are diagnostic only.
+- Push CI run 46600916925 on SHA 460c88631771a6320fba76862136137cde0ba7cf: KiCad job succeeded; scaffold ran 103 tests and reported 1 failure + 1 error. Failure: operator contract expected exactly one “### ael-001:” index heading, which had been removed while replacing the active task section. Error: comparison test referenced nonexistent DC-equivalent key vmean. Both were corrected without deleting/weakening tests: restore the AEL-001 index heading and compare against the midpoint of existing v_min/v_max output bounds.
+- The current candidate has new exact-head Push CI queued/in progress; PR-triggered CI has not been found. Do not claim final success until current exact SHA results are inspected.
