@@ -64,3 +64,11 @@ The paper's Table I provides switching instants and v_dc at turn-on, but the plo
 - Approximate Figure 11 Sampled-Data bar reads (V): {0: 285, 6: 7.8, 12: 1.55, 18: 0.22}. Model Fourier amplitudes: {0: 290.13, 6: 7.860, 12: 1.571, 18: 0.220}.
 - Regression tolerances account for manual raster/axis reads: current max(0.25 A, 6%); voltage {0: 10 V, 6: 1.0 V, 12: 0.25 V, 18: 0.05 V}. These are visual digitization targets, not exact source tables.
 - Added a test for these harmonic targets. CI has not yet run/been verified for the current exact HEAD.
+
+## Event-grid waveform metrics and current-zero refinement
+
+- Found that the reduced DCM waveform contains nonuniform sample spacing at turn-on/turn-off boundaries. Replaced unweighted sample-count mean/RMS with exact piecewise-linear time-weighted integration. For a segment with endpoints a,b and duration Δt, the mean integral is Δt(a+b)/2 and the square integral is Δt(a²+ab+b²)/3.
+- Added a synthetic nonuniform-grid test with analytically known mean and RMS values.
+- Extended the full six-diode zero-crossing detector to include a crossing whose right endpoint is exactly 0 A while avoiding duplicate events when the left endpoint is already 0 A.
+- Added matched Lian-condition resistive-load tests at 0.50 / 0.25 / 0.125 µs. Tests compare event sequence by phase/direction and require timing differences to shrink under refinement. A separate 0.5/0.25 A versus 50/25 A hysteresis test requires identical electrical waveform and zero-event times while diagnostic group counters change.
+- These remain numerical model regressions. No physical diode reverse recovery, parasitic commutation, or hardware switching is modeled. CI remains unverified for the latest exact head.
