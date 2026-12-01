@@ -180,6 +180,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertEqual(reference["load_model"], "equivalent_resistive")
         self.assertEqual(model["load_resistance_ohm"], 25.0)
         self.assertEqual(reference["load_resistance_ohm"], 25.0)
+        self.assertIn("equivalent_resistive", reference["model_scope"])
         for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A"):
             scale = max(abs(reference[key]), 1e-12)
