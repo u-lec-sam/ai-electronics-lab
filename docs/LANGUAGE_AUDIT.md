@@ -169,3 +169,12 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Added center-aligned min/max-injection PWM switching-current model and selected FFT bins. Kolar-Round analytical PWM capacitor RMS≈2.925 A vs time-domain≈2.923 A for the specified illustrative operating point.
 - Combined 2.6065 A low-frequency rectifier ripple and 2.9228 A PWM ripple to≈3.9175 A only under non-overlapping frequency bands and negligible cross-correlation. ESR(f,T), Kf, core temperature and lifetime remain symbolic because no exact capacitor series is selected.
 - Chapter 07 remains **partial**: capacitor-input phase-resolved pulsed commutation and actual series-specific capacitor/diode validation remain open. No physical test. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-01 — Chapter 07 capacitor-input phase-resolved rectifier extension
+- Added Korean-first explanation and plain-text/Unicode equations for phase voltages, line-pair source R/L, diode current transfer, DC-link capacitor energy state and bounded triangular Q_rr stress pulse.
+- Model distinction is explicit: capacitor-input pulsed current vs DC-side equivalent R-L vs continuous-current DC-choke commutation model.
+- New code/test identifiers are preserved exactly: `simulate_capacitor_input_rectifier`, `Q_rr`, `I_RRM`, `t_rr`, `evals/three_phase_cap_input.py`.
+- External terms (commutation overlap, 3-diode conduction, reverse recovery, constant-power load) receive Korean explanations at first use. Raw LaTeX is not introduced in the new section.
+- This language audit is provisional until full chapter language scan and exact-head CI complete. Chapter 07 remains partial. **NO STACK / NO POWER**.
