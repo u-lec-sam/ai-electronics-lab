@@ -1,6 +1,7 @@
 import math
 import unittest
 
+from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import (
     simulate_six_diode_cap_input,
     simulate_six_diode_cap_input_rk4_reference,
@@ -73,6 +74,50 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
                 error_rms = math.sqrt(sum((midpoint_wave[i][branch][diode] - rk4_wave[i][branch][diode])**2
                                           for i in range(len(rk4_wave))) / len(rk4_wave))
                 self.assertLess(error_rms / max(ref_rms, 1e-12), 0.12)
+
+
+    def test_independent_active_set_mna_reference_matches_dynamic_waveforms(self):
+        # The reference enumerates six diode states and solves the floating
+        # neutral algebraically; it does not reuse the production bisection RHS.
+        model = simulate_six_diode_cap_input(
+            cycles=2, timestep_s=0.5e-6, return_waveform=True,
+        )
+        reference = simulate_active_set_reference(
+            cycles=2, timestep_s=0.5e-6, return_waveform=True,
+        )
+        for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
+                    "rectifier_rms_A", "capacitor_rms_A"):
+            scale = max(abs(reference[key]), 1e-12)
+            self.assertLess(abs(model[key] - reference[key]) / scale, 0.08, key)
+        left, right = model["waveform"], reference["waveform"]
+        self.assertEqual(len(left), len(right))
+        for column, limit in ((0, 0.01), (1, 0.12), (2, 0.12)):
+            ref_rms = math.sqrt(sum(row[column]**2 for row in right) / len(right))
+            error = math.sqrt(sum((left[i][column] - right[i][column])**2
+                                  for i in range(len(right))) / len(right))
+            self.assertLess(error / max(ref_rms, 1e-12), limit, f"waveform column {column}")
+        for phase in range(3):
+            ref_rms = math.sqrt(sum(row[3][phase]**2 for row in right) / len(right))
+            error = math.sqrt(sum((left[i][3][phase] - right[i][3][phase])**2
+                                  for i in range(len(right))) / len(right))
+            self.assertLess(error / max(ref_rms, 1e-12), 0.12, f"phase {phase}")
+        for sample in right:
+            self.assertLess(abs(sum(sample[3])), 1e-10)
+            self.assertAlmostEqual(sum(sample[4]), sum(sample[5]), delta=1e-10)
+            for phase in range(3):
+                self.assertFalse(sample[4][phase] > 1e-12 and sample[5][phase] > 1e-12)
+
+    def test_three_level_timestep_refinement(self):
+        # Three successively halved time steps test the waveform metrics,
+        # not just agreement between two integrators at one common step.
+        coarse = simulate_six_diode_cap_input(cycles=1, timestep_s=1.0e-6)
+        medium = simulate_six_diode_cap_input(cycles=1, timestep_s=0.5e-6)
+        fine = simulate_six_diode_cap_input(cycles=1, timestep_s=0.25e-6)
+        for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
+                    "rectifier_rms_A", "capacitor_rms_A"):
+            scale = max(abs(fine[key]), 1e-12)
+            self.assertLess(abs(coarse[key] - fine[key]) / scale, 0.12, key)
+            self.assertLess(abs(medium[key] - fine[key]) / scale, 0.08, key)
 
     def test_dc_side_equivalent_and_continuous_choke_models_remain_distinct(self):
         phase = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
