@@ -258,3 +258,44 @@
 - Exact-SHA PR-triggered CI lookup returned no run; PR CI is unverified. PR #3 remains Open/Draft/Unmerged; PR #4 Open/Draft.
 - Independent analytical checks: 380 V line-line RMS gives 537.40 V ideal peak; 1.35×380 V gives 513 V continuous-current average approximation; Q_rr=1 µC and t_rr=4 µs give triangular I_RRM=0.5 A. These do not validate the dynamic waveform solver.
 - Remaining engineering gate: independently benchmark the new capacitor-input waveform and demonstrate timestep convergence. The present model uses a line-pair R-L state and sequential one-group-at-a-time overlap; it is not a full six-independent-diode nonlinear switching model. No exact diode/capacitor series selected. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — six-diode capacitor-input solver experiment and review
+
+### Hypothesis and model structure
+The prior one-current, one-group-at-a-time model cannot represent simultaneous changes in upper/lower diode active sets. A three-phase source-current state model with six individually reported diode branch currents is the minimal physically constrained representation for a three-wire bridge.
+
+### Implementation
+- Added evals/three_phase_cap_input_six_diode.py with midpoint integration, floating-neutral solution, per-phase R/L, ideal constant-drop diode branches, DC-link energy integration and separate Q_rr stress-only reporting.
+- Added an independently coded classical RK4 integrator as a numerical reference. It repeats the phase-current/capacitor equations but uses a separate integration method; it is not an independent circuit topology or manufacturer-device model.
+- Added evals/test_three_phase_cap_input_six_diode.py for KCL, individual upper/lower branch RMS, simultaneous active-set changes, Q_rr decoupling, timestep sensitivity and comparison with existing DC-side equivalent and continuous-current DC-choke models.
+
+### Preliminary numerical comparison
+Example: 380 V line-line RMS, 50 Hz, 1 kW constant-power load, C=220 µF, R_s=0.20 Ω/phase, L_s=0.50 mH/phase, V_F=1 V, initial V_DC=520 V, three cycles with final 20 ms evaluated. All values are illustrative, not iX7 ratings.
+
+| Metric | Midpoint 0.50 µs | Midpoint 0.25 µs | RK4 reference 0.25 µs |
+|---|---:|---:|---:|
+| Mean V_DC | 527.907 V | 527.754 V | 529.473 V |
+| V_DC ripple p-p | 15.710 V | 16.426 V | 17.261 V |
+| Rectifier peak | 6.690 A | 6.803 A | 7.080 A |
+| Rectifier RMS | 3.022 A | 3.104 A | 3.150 A |
+| Capacitor RMS | 2.335 A | 2.450 A | 2.523 A |
+
+Midpoint timestep refinement changes ripple/current metrics by about 1.7–4.7%. At 0.25 µs, RK4 vs midpoint differences are about 1.5–5.2%. This is provisional numerical cross-check evidence, not a strict convergence proof or published/PLECS waveform reproduction.
+
+Existing DC-side equivalent model at 0.50 µs/3 cycles: mean 529.397 V, ripple 17.923 V, rectifier peak 7.238 A, rectifier RMS 3.216 A, capacitor RMS 2.604 A. This is a structural comparison because that model collapses the three-phase diode network into one line-pair current state.
+
+Existing continuous-current DC-choke model: average DC voltage 510.159 V and overlap 2.688° for its fixed 1.889 A load. It is a separate conduction/load mode and is not used to infer capacitor-input pulse peaks or RMS.
+
+### Independent references and limitations
+- PLECS three-phase diode bridge docs: zero grid-side inductance average output expression 3×V_LL,peak/π gives 513.180 V for 380 V line-line RMS. This is a limiting analytical check, not the finite-R/L waveform target.
+- Lian, Perkins and Lehn, IEEE TPWRD 2008, DOI 10.1109/TPWRD.2008.917671: capacitor-filtered six-diode bridge with source R/L; time-domain CCM/DCM sampled-data model and warning about timestep/simulation length.
+- Di Gerlando et al., IET Power Electronics 2013, DOI 10.1049/iet-pel.2013.0026: conduction modes and experimental validation for a three-phase diode rectifier connected to a constant DC source, with stated extension to bulk capacitors. Load assumptions differ.
+- Six diode branch currents are individually exposed but constrained by three phase currents and zero-sum KCL; do not call them six unconstrained dynamic states.
+- Q_rr remains stress-only and decoupled. No selected diode/capacitor series, ESR(f,T), thermal or lifetime model is asserted.
+
+### CI / decision
+Push run 46600359387 on pre-documentation SHA 86a258108d41bf71b33c51bc6fa5bc85287990ce had scaffold in progress and KiCad completed successfully when inspected. The final documentation commit requires its own exact-head Push and PR CI checks. Decision: keep the model preliminary; Chapter 07 remains partial pending external waveform validation and longer steady-state convergence.
+
+### Safety and product boundary
+iX7-style single-phase 220 VAC and three-phase 380 VAC remain separate product variants. AEL-002 24–48 VDC evaluation candidate remains distinct from BOOSTXL 12–60 VDC manufacturer EVM range. No exact parts selected. **NO STACK / NO POWER**.

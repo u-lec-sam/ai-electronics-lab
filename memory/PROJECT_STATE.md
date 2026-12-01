@@ -1290,3 +1290,13 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft. No merge action. **NO STACK / NO POWER**.
 - Model limitation: the new model is an educational hybrid with one line-pair current state and one-at-a-time upper/lower group transfer. It is not a six-independent-diode nonlinear switching/charge-control model. Q_rr remains a decoupled triangular stress-only pulse; no actual diode/capacitor series is selected.
 - Next active task: independently benchmark dynamic waveforms and timestep convergence; then refine to six independent diode/source phase-current states with simultaneous upper/lower commutation and a bounded, data-sheet-conditioned Q_rr coupling only if a real selected diode is available. Keep all product input and safety boundaries unchanged.
+
+
+## 2026-12-01 — Chapter 07 six-diode phase-current model update
+- Implementation before docs closeout: 86a258108d41bf71b33c51bc6fa5bc85287990ce. New files: evals/three_phase_cap_input_six_diode.py and evals/test_three_phase_cap_input_six_diode.py.
+- The earlier capacitor-input model is a one-DC-current, one-group-at-a-time hybrid and remains a historical comparison only.
+- New model integrates three phase currents with zero-sum KCL (two independent electrical degrees of freedom) and resolves six upper/lower diode branch currents individually. Both diode-group active sets may change in the same step.
+- Preliminary midpoint dt=0.50→0.25 µs: VDC mean 527.907→527.754 V; ripple 15.710→16.426 V; rectifier peak 6.690→6.803 A; RMS 3.022→3.104 A; capacitor RMS 2.335→2.450 A. Independent RK4 at 0.25 µs differs about 1.5–5.2% in key metrics. Longer steady-state and external waveform validation remain open.
+- PLECS zero-grid-inductance limit is 513.180 V for 380 V line-line RMS; Lian et al. 2008 and Di Gerlando et al. 2013 are topology/conduction-mode references, not direct numerical matches to this constant-power-load example.
+- Q_rr remains decoupled stress-only; no exact diode/capacitor series selected. iX7 220 VAC single-phase / 380 VAC three-phase remain separate; AEL-002 24–48 VDC candidate / BOOSTXL 12–60 VDC EVM remain separate.
+- Prior exact-head Push run 46600359387 was on pre-doc SHA 86a258108d41bf71b33c51bc6fa5bc85287990ce (scaffold in progress, KiCad success when inspected). Final documentation HEAD requires its own Push and PR CI checks. **NO STACK / NO POWER**.

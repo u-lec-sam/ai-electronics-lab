@@ -26,60 +26,15 @@
 
 ## 활성 다음 작업
 
-### Engineering Academy Chapter 07 — capacitor-input phase-resolved rectifier completion gate
+### Chapter 07 — six-diode capacitor-input phase-current validation
 
-**범위:** Chapter 07의 31개 수식 읽기 카드와 유도 노트를 유지한다. 완료한 6다이오드 연속 DC 전류(DC 초크) 모델은 상별 R_s/L_s, upper/lower diode 전류 이동, 3-diode commutation overlap, RK4 및 KCL 검증이 있다. 이상적인 center-aligned min/max-injection SVPWM 전류 모델과 FFT bin도 추가했고 Kolar-Round Eq. (28)과 대조했다. 이제 **capacitor-input 펄스 정류기**에서 상별 6개 다이오드, 소스 R-L, DC-link capacitor/load, 도통 전환과 Q_rr를 함께 푸는 별도 모델을 개발한다. PWM 스펙트럼, 주파수별 ESR, 제조사 K_f, 코어/캔 온도, 수명식은 이미 문서화했으나 실제 capacitor series가 없으므로 기호식/가상 예제만 유지한다.
+**범위:** evals/three_phase_cap_input_six_diode.py의 세 상전류·여섯 다이오드 분기전류 모델을 기준으로 진행한다. 기존 three_phase_cap_input.py는 단일 DC 전류·한 그룹씩 전이시키는 과거 하이브리드 비교 모델로 남긴다. 새 모델은 3선식 KCL(i_a+i_b+i_c=0)을 유지하며 상단/하단 도통 집합을 동시에 갱신한다. 독립 midpoint/RK4 비교와 dt 세분화의 예비 결과는 기록했지만, 정확한 PLECS/논문 파형 일치 및 장시간 정상상태 수렴은 미완료다.
 
-**선정 이유:** 현재 연속전류 모델과 capacitor-input DC측 등가 모델은 서로 다른 부하 모드다. 연속전류 모델의 overlap/다이오드 RMS를 capacitor-input 제품 스트레스에 적용하면 안 된다. 실제 iX7 입력 임피던스·정류기 부품·커패시터 시리즈가 TBD이므로 제품 정격을 꾸며내지 않고 이 모델 경계를 닫는 것이 우선이다.
+**다음 작업:** (1) exact-head CI와 신규 회귀 결과를 확인한다. (2) Lian et al. 2008의 capacitor-filtered 6-diode R/L 모델 또는 PLECS 모델과 같은 부하/소스 조건으로 파형을 맞춘 독립 benchmark를 만든다. (3) 6개 다이오드 전류의 방향·차단 complementarity, 상단/하단 동시 active-set 전환, zero-current event 및 dt convergence를 추가 검증한다. (4) DC측 등가 R-L 및 연속전류 DC 초크 모델과 다른 부하 가정임을 수치·문서에서 계속 분리한다. (5) Q_rr는 정확한 선정 부품 데이터시트가 없으므로 stress-only symbolic envelope로 유지한다.
 
-**완료 기준:** 상별 6다이오드/커패시터 결합 시간영역 모델과 기존 DC측 등가 모델의 차이를 수치 비교하고, source R/L·부하·C·Q_rr 민감도를 회귀 테스트로 확인한다. 제조사 정확한 다이오드/커패시터 부품 자료가 확보되기 전에는 Q_rr, ESR(f,T), K_f, core/can temperature, lifetime을 symbolic/illustrative로 둔다. 공식 출처, 전체 diff, 정확한 최종 SHA Push CI와 PR CI를 각각 확인하고 한국어 표/용어 감사를 계속한다. 실제 AC 입력·전원 인가·물리 시험은 하지 않는다.
+**물리적 상태 수 해석:** 3상 3선식 브리지에서 3개 상전류는 합이 0이므로 독립 전기 자유도는 2개다. 여섯 다이오드 분기전류는 각각 관찰·검증하지만, 여섯 개를 서로 무관한 동적 상태로 만들지 않는다. 이는 KCL과 다이오드 방향 제약을 위반하지 않기 위한 의도적 모델 구조다.
 
-**차단/안전 경계:** iX7-style 단상 220 VAC와 삼상 380 VAC 제품 입력은 별도 변형으로 유지한다. 24–48 VDC는 프로젝트 저전압 평가 후보, BOOSTXL-3PHGANINV의 12–60 VDC는 제조사 EVM 범위로 각각 분리한다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged, PR #4 Draft 유지.
-### AEL-002 — 실제 제품 설계 및 저전압 제어 보드 KiCad 구현
-
-**범위:** 강의 추가를 주 작업에서 내리고 실제 설계 산출물을 우선한다. 제품 입력 요구는 3상 380 VAC 및 단상 220 VAC다. 입력별 AC front-end, 공통 DC-link/inverter/control platform, precharge/discharge/regen/protection, 3상 bridge/gate driver/current sensing/hardware trip을 설계한다. 현재 제안은 입력별 power module + 공통 DC link/인버터/제어 플랫폼이며 ADR Proposed 상태다. 저전압 제어 보드는 TI TMS320F280039C PZ 100-pin LQFP를 후보로 하여 pin audit 후 native KiCad schematic/PCB를 작성한다. 24–48 VDC BOOSTXL은 저전압 제어 검증용으로만 분리한다.
-
-**현재 산출물:** 위 예비 설계 문서와 native KiCad schematic/PCB가 존재한다. 회로도에는 U1 전원·접지·리셋·JTAG 및 C1–C10/R1/R2가 캡처되었고, PCB에는 13개 풋프린트와 net assignment가 있다. 정확한 PR #3 HEAD의 netlist/pad-net 검증과 ERC/DRC 결과는 2026-11-30 최신 상태 기록을 참조한다. 외부 I/O 회로, copper, 최종 footprint, 전원/AGND/GND 계약은 미완료다.
-
-**완료 기준:** F280039C PZ pin map 후보를 기준으로 custom KiCad symbol과 exact footprint/land pattern을 독립 감사하고, boot/JTAG/reset/power/decoupling, PWM/ADC/encoder/CAN FD/fault interface를 확정한 뒤 실제 KiCad schematic/PCB를 커밋한다. ERC/DRC를 실행하고 모든 경고/예외를 검토한다. AC front-end는 source-backed calculation, rating/thermal/isolation/EMC/protection review로만 진행한다. 기존 테스트를 삭제·약화하지 않고 설계 산출물 추적성 회귀 테스트를 추가한다. SOURCE_REVIEW_REGISTER, PROJECT_STATE, LANGUAGE_AUDIT 및 이 큐를 갱신하고 최종 SHA Push/PR CI를 확인한다.
-
-**차단/안전 경계:** motor/output power/current, encoder electrical interface, power tolerance, regen sink, thermal, EMC/safety standard, AC front-end ratings remain TBD. 실제 측정·타깃 빌드·SIL/HIL·물리 시험을 수행했다고 주장하지 않는다. **NO STACK / NO POWER** 유지. PR #3 Open/Draft/Unmerged 유지.
-
-### 하드웨어 작업 보류
-
-- AEL-002 실물 샘플 리비전·핀 1·점퍼 확인, 보드 결합, 전원 인가 및 모터 시험은 금지 상태입니다.
-- 네이티브 회로도/PCB 설계는 별도의 실제 엔지니어링 작업으로 계속 추진할 수 있습니다. 네이티브 KiCad 파일이 없으므로 ERC/DRC 통과를 주장하지 않습니다.
-
-### AEL-001: STM32G0B1CET6 핀맵 및 예비 전원 트리 확인 (보류)
-
-**보류 이유:** 현재 AEL-002의 파라미터 저장·서보 제어 의존성이 더 높은 우선순위입니다. AEL-002 제어/플랫폼 인터페이스가 충분히 정리된 뒤 재개하되, 구체적인 의존성 변화가 있으면 우선순위를 다시 평가합니다.
-
-**완료 기준:** 정확한 주문 가능 MCU/패키지, 데이터시트·레퍼런스 매뉴얼·정오표 핀 교차 확인, 리셋/부트/디버그 및 전원 트리 검토, 출처 기록 갱신, 호스트/CI 검사. 물리적 전원 인가나 하드웨어 조립은 하지 않습니다.
-
-
-**추가 진행 기록(2026-11-29, Chapter 16 지연 모델 정밀 검토):**
-- 기준 HEAD f1938977813b30a48afa8c0981710a7613337d5a와 PR #3 Open/Draft/Unmerged, Push CI #718 및 PR CI #719 성공을 확인했다.
-- Chapter 16의 sample-to-actuation 지연 정의를 ADC aperture 중심부터 유효 전압 적용까지로 구체화했다. 겹치는 DMA/CPU 구간의 중복 합산을 금지하고, AFE/센서 필터의 주파수 의존 위상은 전달함수 또는 교차 주파수 군지연으로 취급하도록 보강했다.
-- PWM shadow-load 대기와 ZOH hold 응답을 별도 요소로 명확히 구분했다. ZOH를 이산시간 모델에 직접 포함하면 Ts/2 등가 지연을 중복 적용하지 않는다. 전류 루프가 속도 루프보다 빠른 5~10배 분리는 초기 휴리스틱으로만 표시했다.
-- 기존 Chapter 16 계약 검사와 FOC-IL-001~012/FI16-01~25를 유지하고, 지연·교차 도메인 계약 회귀 검사를 추가했다. 기존 테스트 삭제·약화 없음.
-- Chapter 16은 **부분**으로 유지한다. 독립 검토, 표/그림의 잔여 한국어 문장 감사, 정확한 MCU/SDK/ADC/PWM/AFE 설정 근거 확인이 남아 있다.
-- 정적 문서·계약 검토만 수행했다. 타깃 빌드, Bode 측정, ADC/PWM 타이밍 캡처, current reconstruction 측정, OCP/OT injection, board inspection, stacking, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
-
-
-**계약 검사 진단(2026-11-29):** 중간 SHA 0b38c22daf89db355654c2f6f3d373aa16a48989에서 새 회귀 검사의 ZOH 문구가 LaTeX inline delimiter를 포함한 실제 본문과 정확히 일치하지 않아 CI가 실패했다. 본문 기술 계약이나 기존 테스트를 약화하지 않고 assertion을 실제 문구에 맞춰 수정했으며, 최종 Push/PR CI를 다시 확인한다.
-
-
-**검증 완료 기록(2026-11-29):** 콘텐츠 SHA a24661773673c24aa10d3f0eb10ded02dce0497b에서 Push CI #726 / PR CI #727이 모두 성공했다. 8개 README의 로컬 Markdown 링크 96개 중 깨진 링크는 0개다. Chapter 16 계약 회귀, C scaffold, 파라미터 스키마/출처, parameter-store 및 payload-codec Host 테스트가 통과했다. KiCad ERC/DRC는 native design file 부재로 실행되지 않았다. PR #3 Open/Draft/Unmerged, NO STACK / NO POWER 유지. 다음 활성 작업은 Chapter 16 독립 기술 검토와 잔여 표·그림·실습 문장의 한국어 우선 감사다.
-
-
-**사용자 요구 정정(2026-11-29):** 제품 입력 요구사항은 3상 380 VAC 및 단상 220 VAC다. 이전 24–48 VDC 단독 제품 범위는 잘못된 해석으로 폐기하고, 24–48 VDC BOOSTXL은 저전압 제어 검증 플랫폼으로만 분리한다. 현재 우선 작업은 AEL-002 요구사항/아키텍처/회귀 테스트의 정정이다. 버튼은 매 실질 응답 맨 아래에 표시한다.
-
-
-**제품 설계 전환 기록(2026-11-29):** 시스템/AC 입력 토폴로지 문서와 F280039C PZ 제어 보드 예비 설계 입력을 추가했다. 다음 활성 작업은 F280039C PZ package pin-by-pin audit 및 native KiCad schematic/PCB 작성이다. 아직 KiCad 파일/ERC/DRC는 없다.
-
-
-**2026-11-29 pin-map update:** F280039C PZ 100-pin package signal map and preliminary ePWM/ADC/eQEP/MCAN/JTAG assignments have been recorded in `design/TMS320F280039C_PZ_100PIN_PINMAP.csv`. Next step is custom KiCad symbol creation and independent package/land-pattern audit, then schematic capture, PCB placement/routing and ERC/DRC. Native KiCad files do not yet exist.
-
+**제품/안전 경계:** iX7-style 단상 220 VAC와 삼상 380 VAC는 별도 제품 입력 변형이다. AEL-002 24–48 VDC 저전압 평가 후보와 BOOSTXL-3PHGANINV 12–60 VDC 제조사 EVM 범위를 분리한다. 실제 부품·계통 정격은 TBD. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged, PR #4 Draft 유지.
 
 ## 2026-11-29 — AEL-002 native CAD checkpoint
 
