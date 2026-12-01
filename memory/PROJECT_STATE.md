@@ -1140,3 +1140,14 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR-triggered workflow query for that SHA returned an empty result; PR CI remains unverified.
 - Chapter 07 then received an additional derivation supplement: 18 reading cards, 60° segment integration for the three-phase six-pulse average voltage, and derivations for capacitor energy, DC-link sizing, PWM voltage limits, dwell times, deadtime, ESR, RC precharge/discharge, regeneration and brake resistor power.
 - This follow-up commit must be checked at its own exact SHA. Do not inherit #1152 success for later commits.
+
+
+## 2026-12-01 — Chapter 07 exact-head Push CI #1153
+- Exact SHA: 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a.
+- Push CI #1153 / run 46570768275: Completed / Success.
+- Scaffold: 86 tests, OK. KiCad job: Success.
+- KiCad ERC: 0 errors / 0 warnings. PCB DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage. Do not call this routed or electrically complete.
+- PR-triggered workflow lookup for the exact SHA returned an empty list; PR CI is unverified, not successful.
+- Chapter 07 contains 18 formula reading cards and a derivation supplement; 1-phase 220 VAC and 3-phase 380 VAC remain separate iX7-style product input variants; BOOSTXL low-voltage evaluation remains separate.
+- Remaining work: independent expert review, detailed rectifier waveform/time-domain analysis, Korean table/terminology audit and actual iX7 SKU manual/rating review. No physical test.
+- The metadata update commit below requires its own exact-head CI check. Preserve NO STACK / NO POWER.

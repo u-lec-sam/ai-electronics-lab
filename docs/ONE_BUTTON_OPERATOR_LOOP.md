@@ -337,3 +337,8 @@ Push CI #1150 on SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4 found one new regr
 ## Chapter 07 derivation expansion — 2026-12-01
 
 Chapter 07 now includes a derivation supplement for the three-phase six-pulse rectifier average (60° line-to-line segment integration), capacitor charge/current/energy and sizing, SPWM/SVPWM voltage limits, dwell-time vector averaging, deadtime volt-seconds, ESR loss, RC precharge/discharge and regenerative/brake energy. The formula cards are 18. Prior exact-head Push CI #1152 passed on SHA 642526eac6c38182fff4f4f74507be5f6b69fda2 (86 tests + KiCad success); this derivation change needs a fresh exact-head run.
+
+
+## Chapter 07 exact-head validation — 2026-12-01
+
+Push CI #1153 succeeded on exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a: scaffold 86 tests OK; KiCad job success. ERC 0 errors/0 warnings; DRC 0 geometry violations with 37 unconnected pads still present at placement-only stage. PR-triggered CI was not found for this SHA. Chapter 07 now contains 18 formula reading cards and a derivation supplement; it remains partial pending independent expert review, full Korean table audit and detailed rectifier waveform analysis. The current documentation closeout commit will need its own CI check. Next active task after the Chapter 07 review gate: Chapter 08 Clarke/Park transforms and PMSM FOC. NO STACK / NO POWER.

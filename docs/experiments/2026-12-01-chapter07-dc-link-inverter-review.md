@@ -94,3 +94,12 @@
 - Scaffold: 86 tests, OK. KiCad job: SUCCESS.
 - This confirms the prior content and wording fix before the derivation supplement. The new derivation commit requires its own exact-head Push/PR checks.
 - PR-triggered CI query for SHA 642526eac6c38182fff4f4f74507be5f6b69fda2 returned no run; PR CI remains unverified.
+
+
+## Exact-head CI #1153 — 2026-12-01
+- Exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a.
+- Push CI #1153 / run 46570768275: Completed / Success.
+- Scaffold: 86 tests, OK. KiCad: success.
+- ERC: 0 errors, 0 warnings. DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage. The board is not routed or electrically complete.
+- PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.
+- This CI validates the Chapter 07 derivation supplement and regression suite at this exact SHA. The metadata closeout commit that records these results needs its own exact-head check.

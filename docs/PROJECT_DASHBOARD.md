@@ -186,3 +186,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Push CI #1152 / run 46570503215 succeeded on SHA 642526eac6c38182fff4f4f74507be5f6b69fda2. Scaffold 86 tests OK; KiCad job SUCCESS.
 - PR-triggered workflow query for that SHA returned no run. PR CI remains unverified.
 - Chapter 07 derivation notes were expanded after this CI; the new commit requires a new exact-head CI.
+
+
+### Chapter 07 final derivation commit CI — 2026-12-01
+- Exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a, Push CI #1153 / run 46570768275: Completed / Success.
+- Scaffold: 86 tests, OK. KiCad job: Success.
+- KiCad reports: schematic ERC 0 errors / 0 warnings; PCB DRC 0 geometry violations, 37 unconnected pads remain at placement-only stage. This is not a routed/finished PCB claim.
+- PR-triggered CI query for the same SHA returned no run; PR CI remains unverified.
+- Chapter 07 now has 18 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
+- Chapter 07 remains partial pending independent expert review, full Korean table/terminology audit and detailed rectifier waveform analysis.
