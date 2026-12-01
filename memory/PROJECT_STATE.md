@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** `08468031daba68248aa31f0b34d7fb89469b87fc` (Push CI #1157, Completed/Success; 87 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** `4bcdf6a43f798b266013ccee578b40d272d3866c` (Push CI #1158, Completed/Success; 87 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1186,3 +1186,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Corrected docs/academy/README.md: AEL-002 is an iX7-style modular servo-drive product concept with separate single-phase 220 VAC and three-phase 380 VAC input variants. The 24–48 VDC project candidate and BOOSTXL 12–60 VDC EVM range are low-voltage evaluation paths, not product AC input specifications.
 - Content SHA 08468031daba68248aa31f0b34d7fb89469b87fc passed Push CI #1157 (87 tests + KiCad success); PR CI for that SHA was not found.
 - The README correction changes the candidate HEAD and needs its own exact-head CI verification.
+
+
+## 2026-12-01 — Academy portal boundary correction exact-head CI #1158
+- Content SHA: 4bcdf6a43f798b266013ccee578b40d272d3866c.
+- Push CI #1158 / run 46572092816: Completed / Success; scaffold 87 tests OK; KiCad job success.
+- docs/academy/README.md now identifies AEL-002 as an iX7-style modular servo-drive concept with separate single-phase 220 VAC and three-phase 380 VAC product input variants. 24–48 VDC is the project low-voltage evaluation candidate; BOOSTXL manufacturer's EVM range 12–60 VDC remains separate.
+- PR-triggered workflow lookup for this SHA returned no run; PR CI is unverified.
+- Active task remains Chapter 07 independent review: finite-source-impedance rectifier model, diode peak/RMS current, capacitor ripple/thermal analysis and remaining Korean table/terminology audit. Chapter 08 queued after the review gate.

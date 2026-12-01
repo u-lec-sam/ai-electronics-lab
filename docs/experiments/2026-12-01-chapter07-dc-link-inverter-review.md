@@ -134,3 +134,10 @@
 - Clarified 24–48 VDC as a project low-voltage evaluation candidate and BOOSTXL-3PHGANINV 12–60 VDC as the manufacturer's EVM range; neither is the product AC input.
 - Removed stale wording that described AEL-002 itself as a 24–48 VDC bench prototype and 200/400 VAC as the separate industrial power stage.
 - No physical test or product rating inference. NO STACK / NO POWER.
+
+
+## Exact-head CI #1158 — Academy portal consistency
+- Content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c.
+- Push CI #1158 / run 46572092816 Completed / Success. Scaffold 87 tests OK; KiCad job success.
+- Re-fetched docs/academy/README.md confirms stale 24–48 VDC bench-prototype / 200/400 VAC wording was removed. The Academy portal now distinguishes iX7-style single-phase 220 VAC and three-phase 380 VAC product variants from 24–48 VDC low-voltage evaluation and BOOSTXL 12–60 VDC EVM range.
+- PR-triggered workflow lookup returned no run for this SHA; PR CI remains unverified.

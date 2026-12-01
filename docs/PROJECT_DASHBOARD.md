@@ -13,7 +13,7 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
-| 최신 콘텐츠 HEAD (CI #1157 검증) | `08468031daba68248aa31f0b34d7fb89469b87fc` |
+| 최신 콘텐츠 HEAD (CI #1158 검증) | `4bcdf6a43f798b266013ccee578b40d272d3866c` |
 | 활성 다음 작업 | Chapter 07 유한 소스 임피던스·정류 다이오드 전류·커패시터 열 모델 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
@@ -230,3 +230,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - The portal now distinguishes iX7-style single-phase 220 VAC and three-phase 380 VAC product input variants from the project's 24–48 VDC low-voltage evaluation candidate and BOOSTXL-3PHGANINV manufacturer's 12–60 VDC EVM range.
 - Content SHA 08468031daba68248aa31f0b34d7fb89469b87fc passed Push CI #1157: 87 tests OK, KiCad job success. PR CI was not found for that SHA.
 - The Academy README correction is a new change and requires its own exact-head Push/PR CI.
+
+
+### Academy portal alignment exact-head CI — 2026-12-01
+- Content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c, Push CI #1158 / run 46572092816: Completed / Success.
+- Scaffold: 87 tests, OK. KiCad job: Success.
+- docs/academy/README.md now distinguishes iX7-style product inputs (single-phase 220 VAC and three-phase 380 VAC variants) from 24–48 VDC low-voltage evaluation candidate and BOOSTXL 12–60 VDC EVM range.
+- PR-triggered CI query for this SHA returned no run; PR CI remains unverified.
+- Active next task: Chapter 07 finite-source-impedance rectifier model, diode peak/RMS current, capacitor ripple/thermal analysis and remaining Korean table audit.

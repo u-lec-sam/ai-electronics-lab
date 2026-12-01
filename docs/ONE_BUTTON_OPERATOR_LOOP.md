@@ -357,3 +357,8 @@ Push CI #1156 succeeded on content SHA 715253108261894af576800ae3370791b489ef84:
 ## Academy portal boundary alignment — 2026-12-01
 
 The Engineering Academy README was corrected to match the AEL-002 iX7-style product concept: separate single-phase 220 VAC and three-phase 380 VAC product input variants; 24–48 VDC project candidate and BOOSTXL 12–60 VDC EVM remain separate low-voltage evaluation paths. It no longer describes AEL-002 as a 24–48 VDC bench prototype or 200/400 VAC as an unrelated product stage. Preserve NO STACK / NO POWER. The correction requires exact-head CI.
+
+
+## Academy README alignment — exact-head Push CI #1158
+
+The portal boundary correction passed Push CI #1158 on content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c: 87 scaffold tests OK and KiCad job success. It now clearly separates the iX7-style 220 VAC single-phase / 380 VAC three-phase product input variants from the 24–48 VDC evaluation candidate and BOOSTXL's 12–60 VDC EVM range. PR CI for that SHA was not found. Continue Chapter 07 finite-source-impedance and capacitor thermal review; Chapter 08 remains queued.
