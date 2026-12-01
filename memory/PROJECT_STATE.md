@@ -1343,3 +1343,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Documentation closeout SHA 45ce6bb76e2068f575eb1a479472d164644e030f: Push CI run 46606987428 Completed/Success; scaffold 105 tests passed in 66.805 s; KiCad Success.
 - The documentation commit contains the Chapter 07 independent active-set MNA method, 0.50 / 0.25 / 0.125 µs convergence limits, 1.0 µs failed-trial record, source/load-model caveats, operating-loop next task and language-policy clarifications.
 - The full 11-file documentation diff was re-fetched and inspected. PR-triggered CI for SHA 45ce6bb76e2068f575eb1a479472d164644e030f was not found; PR CI remains unverified.
+
+## 2026-12-01 — Lian 2008 equivalent-resistive-load benchmark candidate
+- Added `evals/lian_2008_resistive_load_reference.py` and `evals/test_lian_2008_resistive_load_reference.py`. This is a separate one-sixth-period DCM two-diode model using Lian et al. (2008) equivalent resistive DC load R_L=25 Ω; it does not modify the six-diode constant-power model.
+- Matched paper conditions: 120 V phase RMS, 60 Hz, R_s=1 mΩ/phase, L_s=0.1 mH/phase, C=1000 µF, R_L=25 Ω. Target Table I values: γ=0.72553 ms, η=1.6030 ms, v_dc(γ)=284.7951 V; current-zero turn-off target from the reference origin is γ+η≈2.32853 ms.
+- The reduced DCM map uses 2R_s/2L_s during the two-phase conducting interval, capacitor discharge through R_L when off, RK4 conduction integration, interpolated current-zero event, and a one-sixth-period periodic fixed point. It is not a full reproduction of the paper's analytical Newton/Jacobian harmonic method or an external PSCAD/PLECS run.
+- Added 0.50/0.25/0.125 µs switching-event refinement and up to 120-segment transient-to-periodic convergence tests. Waveform summaries are computed by the repository reference and are not presented as tabulated paper results.
+- Existing six-diode production and independent active-set MNA cases remain constant-power, explicitly labelled `load_model=constant_power`. Hysteresis thresholds affect diagnostic group counters only; physical waveforms and interpolated current-zero times are expected to remain unchanged.
+- Exact-head CI, PR CI, complete diff and re-fetch verification are pending. Do not claim completion until verified. PR #3 Open/Draft/Unmerged, PR #4 Draft; NO STACK / NO POWER.
