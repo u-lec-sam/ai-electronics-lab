@@ -87,6 +87,8 @@ def simulate_six_diode_cap_input(
     qrr_C=0.0,
     trr_s=4e-6,
     current_tolerance_A=0.02,
+    transition_on_A=None,
+    transition_off_A=None,
     return_waveform=False,
 ):
     """Integrate three phase-current states with midpoint (RK2) integration.
@@ -108,6 +110,10 @@ def simulate_six_diode_cap_input(
         raise ValueError("load power, diode drop and diode resistance must be nonnegative")
     if qrr_C < 0 or trr_s <= 0 or current_tolerance_A <= 0:
         raise ValueError("Qrr/tolerance must be nonnegative/positive and trr positive")
+    transition_on_A = max(0.5, 10.0 * current_tolerance_A) if transition_on_A is None else float(transition_on_A)
+    transition_off_A = 0.5 * transition_on_A if transition_off_A is None else float(transition_off_A)
+    if transition_on_A <= 0.0 or transition_off_A < 0.0 or transition_off_A >= transition_on_A:
+        raise ValueError("transition thresholds require 0 <= off < on")
     if timestep_s > 1.0 / (frequency_Hz * 1000.0):
         raise ValueError("timestep is too coarse: require at least 1000 steps per line cycle")
 
@@ -121,8 +127,7 @@ def simulate_six_diode_cap_input(
     samples = []
     previous_i = [0.0, 0.0, 0.0]
     qrr_events = 0
-    transition_on_A = max(0.5, 10.0 * current_tolerance_A)
-    transition_off_A = 0.5 * transition_on_A
+    phase_current_zero_events = []
     previous_upper = set()
     previous_lower = set()
     upper_switches = 0
@@ -184,6 +189,13 @@ def simulate_six_diode_cap_input(
         if next_energy <= 0.0:
             raise RuntimeError("DC-link energy collapsed; operating point is outside this model's validity")
 
+        for p in range(3):
+            left, right = phase_i[p], next_i[p]
+            if left * right < 0.0:
+                fraction = abs(left) / (abs(left) + abs(right))
+                event_time = t + fraction * dt
+                if event_time >= eval_start:
+                    phase_current_zero_events.append((event_time, p, 1 if left > 0.0 else -1))
         if qrr_C > 0.0:
             for p in range(3):
                 if (previous_i[p] > transition_on_A and next_i[p] <= transition_off_A) or (
@@ -230,6 +242,9 @@ def simulate_six_diode_cap_input(
     result["upper_group_switches"] = upper_switches
     result["lower_group_switches"] = lower_switches
     result["simultaneous_group_switch_samples"] = simultaneous_group_switch_samples
+    result["phase_current_zero_events_s"] = phase_current_zero_events
+    result["transition_on_A"] = transition_on_A
+    result["transition_off_A"] = transition_off_A
     result["integrator"] = "explicit midpoint / RK2"
     result["phase_resistance_ohm"] = list(r)
     result["phase_inductance_H"] = list(inductance)
