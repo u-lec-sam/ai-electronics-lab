@@ -70,11 +70,12 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       chr(92) + "end", "$$", "$"):
             with self.subTest(token=token):
                 self.assertNotIn(token, self.chapter)
-        self.assertEqual(self.chapter.count("**읽기 카드 "), 22)
+        self.assertEqual(self.chapter.count("**읽기 카드 "), 23)
         self.assertIn("**식:** E_C = ½ × C × V²", self.chapter)
         self.assertIn("**식:** V_LL,rms,max,SVPWM = V_DC / √2", self.chapter)
         self.assertIn("**읽기 카드 18 — 삼상 6펄스 정류 평균 DC 전압**", self.chapter)
         self.assertIn("**읽기 카드 22 — 커패시터 ESR 열손실**", self.chapter)
+        self.assertIn("**읽기 카드 23 — 연속전류 6펄스 정류 commutation overlap 각도**", self.chapter)
         self.assertIn("V_DC,avg=(3√2/π)×V_LL≈1.3505×V_LL", self.chapter)
 
     def test_separate_ix7_ac_input_variants_and_boostxl_boundary(self):
@@ -182,6 +183,9 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertGreater(low_resistance["rectifier_peak_A"], high_resistance["rectifier_peak_A"])
         self.assertLess(higher_diode_drop["v_max"], base["v_max"])
         self.assertAlmostEqual(3.0 * (2.0 * math.pi * 50.0) * 0.0005 / math.pi * base["rectifier_average_A"], 0.2833, delta=0.005)
+        overlap_cos = 1.0 - (2.0 * (2.0 * math.pi * 50.0) * 0.0005 * base["rectifier_average_A"]) / (math.sqrt(2.0) * 380.0)
+        overlap_angle_deg = math.degrees(math.acos(overlap_cos))
+        self.assertAlmostEqual(overlap_angle_deg, 2.6927, delta=0.01)
 
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):
         self.assertIn("DRV8302는 본 장에서 기능 설명용 저전압 부품 사례일 뿐 iX7 제품 부품 후보가 아니다", self.chapter)

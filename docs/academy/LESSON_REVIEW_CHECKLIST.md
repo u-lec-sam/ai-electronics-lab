@@ -416,3 +416,5 @@
 - [ ] Verify ESR loss with assumed ESR, then state why frequency-dependent ESR, PWM ripple, hot spot, lifetime and thermal impedance require manufacturer data.
 - [ ] Compare the continuous-current 6-pulse overlap voltage-drop approximation with the capacitor-input pulsed-current case; do not use it to claim actual overlap angle.
 - [ ] Keep the phase-resolved six-diode, source R-L, commutation overlap/reverse-recovery simulation as a remaining independent-review task.
+
+- [ ] 연속 DC 전류 6펄스 브리지의 overlap 각도 μ와 평균전압 감소식을 적용 조건과 함께 검산하고, capacitor-input 펄스 전류와 혼동하지 않는다.

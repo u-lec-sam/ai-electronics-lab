@@ -159,3 +159,9 @@
 - ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
 - PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.
 - Diff review from parent be8d3eb776180f99eeec3a3b49c04a21188d0a76 shows nine intended files changed: Chapter 07, its regression tests, source register, checklist, language audit, dashboard, project state, operator loop and experiment record. No unrelated file changes; existing test methods retained.
+
+
+## Commutation overlap angle refinement
+- Added a Korean-readable overlap-angle formula and formula card 23, limited to a balanced stiff sinusoidal source and continuous DC current.
+- Recalculated μ≈2.693° at 0.50 mH / 1.889 A and μ≈3.808° at 1.00 mH. The 0.50 mH result is covered by an added assertion in the existing source-impedance sensitivity regression test.
+- This is not an exact overlap estimate for capacitor-input pulse current; a phase-resolved diode model remains pending.

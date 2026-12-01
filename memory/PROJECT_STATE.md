@@ -1117,7 +1117,7 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Chapter 07 착수 시 live GitHub 상태: main 7262e002473f1cc39924d5c803ba9ee557f6b819; active branch agent/ael-002-48v-modular-servo-brief; exact HEAD e2568925c36f971c7067c325ff31867cb702aff6.
 - PR #3 Open/Draft/Unmerged, PR #4 Open/Draft/Unmerged. PR #3을 merge/rebase하지 않았다.
 - Push CI #1149 (46540621989)는 exact SHA e2568925c36f971c7067c325ff31867cb702aff6에서 Completed/Success. scaffold와 KiCad jobs 모두 성공했다. PR 이벤트 CI 조회 결과는 빈 목록으로 PR CI 성공은 확인되지 않았다.
-- Chapter 07을 전면 검토·재작성해 22개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. 수식은 평문/Unicode로 작성했다.
+- Chapter 07을 전면 검토·재작성해 23개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. 수식은 평문/Unicode로 작성했다.
 - 단상 220 VAC와 삼상 380 VAC를 별도 iX7 제품 입력 변형으로 구분했다. 한 SKU가 양쪽을 지원한다고 가정하지 않는다. BOOSTXL-3PHGANINV의 12–60 VDC EVM 범위와 프로젝트 24–48 VDC 저전압 평가 후보는 별도다.
 - 입력별 교육용 계산을 독립 재계산했다: 단상 220 VAC/50 Hz/1 kW/10% ripple에서 C≈931 µF; 삼상 380 VAC line-line/50 Hz/1 kW/5% ripple의 60° 무재충전 hold-up 상한 근사에서 C≈237 µF. 삼상 계산은 상세 정류 파형/충전 도통각 모델이 추가로 필요하다.
 - 2레벨 3상 VSI, 8개 스위칭 상태, SPWM/SVPWM 선형 전압 한계, deadtime 전압 오차, 도통·스위칭·게이트 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 문서화했다.
@@ -1148,7 +1148,7 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Scaffold: 86 tests, OK. KiCad job: Success.
 - KiCad ERC: 0 errors / 0 warnings. PCB DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage. Do not call this routed or electrically complete.
 - PR-triggered workflow lookup for the exact SHA returned an empty list; PR CI is unverified, not successful.
-- Chapter 07 contains 22 formula reading cards and a derivation supplement; 1-phase 220 VAC and 3-phase 380 VAC remain separate iX7-style product input variants; BOOSTXL low-voltage evaluation remains separate.
+- Chapter 07 contains 23 formula reading cards and a derivation supplement; 1-phase 220 VAC and 3-phase 380 VAC remain separate iX7-style product input variants; BOOSTXL low-voltage evaluation remains separate.
 - Remaining work: independent expert review, detailed rectifier waveform/time-domain analysis, Korean table/terminology audit and actual iX7 SKU manual/rating review. No physical test.
 - The metadata update commit below requires its own exact-head CI check. Preserve NO STACK / NO POWER.
 
@@ -1158,7 +1158,7 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Push CI #1154 / run 46570955514: Completed / Success on the exact active HEAD.
 - Scaffold: 86 tests, OK. KiCad job: success. ERC: 0 errors / 0 warnings. DRC: 0 geometry violations, 37 unconnected pads remain at placement-only stage; no routed/finished PCB claim.
 - PR #3 Open/Draft/Unmerged and head matches the active SHA. PR #4 Open/Draft/Unmerged. PR-triggered CI lookup for the exact SHA returned no run; PR CI is unverified.
-- Chapter 07: 22 formula reading cards, derivation supplement, separate single-phase 220 VAC / three-phase 380 VAC iX7-style input variants, BOOSTXL low-voltage evaluation separate. First-pass content and regression tests pass; chapter remains partial.
+- Chapter 07: 23 formula reading cards, derivation supplement, separate single-phase 220 VAC / three-phase 380 VAC iX7-style input variants, BOOSTXL low-voltage evaluation separate. First-pass content and regression tests pass; chapter remains partial.
 - Active next task: Chapter 07 independent review and detailed rectifier waveform/time-domain analysis, followed by remaining Korean table/terminology audit. Chapter 08 is queued after the Chapter 07 review gate.
 - TIDUF67 is the corrected TI reference number; remove the stale TIDUF77 typo from old Chapter 06 records.
 - NO STACK / NO POWER; no local-device access or physical test.
@@ -1203,7 +1203,7 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Balanced symmetry estimate for one diode RMS≈1.858 A. Illustrative ESR=20 mΩ gives 0.136 W. Assumed thermal resistance=5 K/W gives 0.68 K rise from this modelled low-frequency loss only. These values are not product component selections or device stress qualifications.
 - Sensitivity checks cover source L, source R and diode forward drop. Lower source inductance increases modelled rectifier peak and capacitor RMS; higher source inductance lowers peaks but can lower DC bus voltage.
 - The model is DC-side equivalent; it does not resolve individual diode commutation overlap, reverse recovery, source phase imbalance/harmonics, PWM-frequency capacitor ripple or thermal lifetime. The continuous-current 6-pulse overlap voltage-drop equation is presented only as a separate average-voltage reference.
-- Added regression tests for baseline metrics and sensitivity. Existing tests unchanged; target total suite 89. Chapter 07 now has 22 formula reading cards, plain text/Unicode equations.
+- Added regression tests for baseline metrics and sensitivity. Existing tests unchanged; target total suite 89. Chapter 07 now has 23 formula reading cards, plain text/Unicode equations.
 - Active remaining work: phase-resolved 6-diode source R-L model with commutation overlap/reverse recovery; PWM-band capacitor RMS/ESR/thermal model; expert review. **NO STACK / NO POWER**.
 
 
@@ -1214,3 +1214,6 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR-triggered CI query for this exact SHA returned no run; PR CI remains unverified.
 - Chapter 07 now contains 22 Korean formula reading cards and a first-order DC-side equivalent finite-source R-L model with regression tests. The model is not phase-resolved and does not validate diode peak/reverse recovery or PWM-band capacitor stress.
 - Next active review: phase-resolved six-diode commutation/overlap model, capacitor PWM-band RMS/ESR/hotspot/lifetime analysis, and remaining Korean table/terminology audit. **NO STACK / NO POWER**.
+
+
+- Added continuous-current 6-pulse commutation overlap angle cross-check: μ≈2.693° at L_s=0.50 mH and I_DC≈1.889 A; μ≈3.808° at L_s=1.00 mH. Regression test now checks the 0.50 mH case. This is not a capacitor-input overlap prediction.

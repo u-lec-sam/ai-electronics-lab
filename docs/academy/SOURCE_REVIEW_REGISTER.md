@@ -712,3 +712,9 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - The DC-side model carries one lumped rectifier current and does not resolve six diode states, 3-diode overlap, reverse recovery, transformer leakage, phase imbalance or harmonics. Diode RMS uses balanced six-pulse symmetry; diode peak is not a validated device stress value.
 - ESR=20 mΩ and thermal resistance=5 K/W are illustrative assumptions only. PWM-frequency capacitor current, frequency-dependent ESR, capacitor hot spot/lifetime and parallel-bank sharing remain unmodelled.
 - This model is a first-order time-domain engineering model and a regression target, not component selection or physical validation. **NO STACK / NO POWER**.
+
+
+### Chapter 07 commutation overlap angle cross-check
+- Daniel W. Hart, *Power Electronics*, 2010, Chapter 4, “Three-Phase Rectifier”, Eqs. (4-62)–(4-66): phase source inductance causes current transfer between outgoing/incoming diodes over a finite overlap interval. For a balanced sinusoidal stiff source and continuous DC current, cos(μ)=1−2ωL_sI_d/V_m,LL and the average DC voltage drop is ΔV_d=(3/π)ωL_sI_d. A publicly accessible textbook copy was consulted for the derivation; the chapter states its continuous-current assumptions.
+- With V_LL=380 V RMS, f=50 Hz, I_d=1.889 A and L_s=0.50 mH, μ≈2.693° and ΔV_d≈0.283 V. At L_s=1.00 mH, μ≈3.808° and ΔV_d≈0.567 V.
+- This is an analytical reference for a continuous-current 6-pulse bridge, not a prediction of capacitor-input pulsed-current overlap. The DC-side equivalent time-domain model does not resolve individual diode current transfer.
