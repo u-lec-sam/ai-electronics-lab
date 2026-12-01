@@ -194,3 +194,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Keeps the legacy one-group-at-a-time line-pair model labelled as a bounded approximation; it is not conflated with the six-diode phase-current model.
 - Keeps constant-power capacitor-input pulse current distinct from continuous DC-choke current and its overlap assumptions.
 - No claim of external PLECS execution, hardware measurement, selected diode or capacitor series, or Q_rr charge-control validation.
+
+## 2026-12-01 — Chapter 07 Lian equivalent-resistive-load benchmark language audit
+
+- Korean-first explanation distinguishes 등가 저항 부하(equivalent resistive load), 정전력 부하(constant-power load), 불연속 전도 모드(DCM), 도통 시작(γ), 도통 지속시간(η), 전류 소멸(current-zero event), and 60° 주기 고정점(periodic fixed point).
+- Preserve exact paper title, DOI, Table I symbols, code identifiers, SI units and source link.
+- Explain why two per-phase source impedances become a 2R_s / 2L_s conducting loop; include the on/off equations and their current sign convention in Korean.
+- Do not call the reduced Lian DCM segment model the full six-diode active-set MNA reference or a PLECS/PSCAD reproduction.
+- Keep the existing constant-power case and its 3-phase KCL / six diode branch-current constraints explicitly separate.
