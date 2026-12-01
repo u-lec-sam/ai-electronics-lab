@@ -550,6 +550,8 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertAlmostEqual(result["spectrum_rms_A"][3][1], 0.9046, delta=0.01)
         combined = combine_separated_ripple_bands(2.6065, result["pwm_capacitor_rms_A"])
         self.assertAlmostEqual(combined, 3.9175, delta=0.01)
+        self.assertAlmostEqual(2.6065 + result["pwm_capacitor_rms_A"], 5.5293, delta=0.01)
+        self.assertIn("5.529", self.chapter)
 
     def test_multifrequency_esr_and_frequency_correction_arithmetic(self):
         result = simulate_svpwm_dc_link_ripple()

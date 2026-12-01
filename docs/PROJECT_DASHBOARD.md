@@ -13,7 +13,7 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | 최근 작업 시작 HEAD | `aaaac5c702fb7ac7ad45e667ad50cab2b9f9e96d` |
-| 최신 검증된 Chapter 07 산출물 SHA (Push CI #1163) | `3cfee5e663b2ea50cac89f4ac14b262dbba95be2` |
+| 최신 검증된 Chapter 07 산출물 SHA (Push CI #1166) | `a17214fe61411a97172f675824b0ee862c7032d7` |
 | 활성 다음 작업 | Chapter 07 capacitor-input 위상별 6다이오드·커패시터 결합 모델과 exact series 자료 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
@@ -285,3 +285,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Added a triangular Qrr stress pulse sensitivity, explicitly illustrative and not a selected diode model.
 - Added ideal SVPWM switching-current waveform and FFT bins; Kolar-Round RMS equation 2.925 A vs time-domain 2.923 A. Combined rectifier+PWM bands≈3.918 A under non-overlap assumption.
 - Chapter 07 has 31 formula cards and remains partial. Capacitor-input phase-resolved diode/capacitor coupled model and exact-series thermal/lifetime validation remain.
+
+
+### Chapter 07 phase-resolved bridge/PWM model — exact content CI #1166
+- Content SHA a17214fe61411a97172f675824b0ee862c7032d7; Push CI #1166 / run 46584864872: Completed / Success.
+- Scaffold: 93 tests OK. KiCad job: Success. ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- Earlier Push CI #1165 failed one new assertion because the test searched for Qrr while the chapter consistently uses Q_rr. The assertion was corrected without weakening/removing any test; #1166 passed.
+- PR-triggered workflow lookup for the exact SHA returned no run; PR CI remains unverified.
+- Kolar-Round Eq. (25) separated-band combination≈3.9175 A; Eq. (26) fully correlated worst-case sum≈5.5293 A. The document now distinguishes both.
+- Final metadata update creates a new SHA and requires its own exact-head Push CI check.

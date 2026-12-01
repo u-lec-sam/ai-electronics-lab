@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** pending this Chapter 07 phase-resolved/PWM update; do not reuse CI #1164 from the previous SHA. PR-triggered CI must be queried separately.  
+**Latest content exact-head Push CI verified SHA:** a17214fe61411a97172f675824b0ee862c7032d7 (Push CI #1166, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1239,3 +1239,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Combining the earlier 2.6065 A low-frequency capacitor RMS with 2.9228 A PWM RMS gives≈3.9175 A under separated frequency-band assumptions. ESR(f,T), K_f, rated ripple and lifetime remain symbolic; no capacitor series selected.
 - Added four regression methods without removing or weakening existing methods. Chapter 07 now has 31 Korean formula reading cards and no raw LaTeX.
 - Active next gate: capacitor-input phase-resolved six-diode/source-R-L/DC-link-capacitor coupled model, real diode Qrr and exact capacitor series data. **NO STACK / NO POWER**.
+
+
+## Chapter 07 — exact content CI #1166 and correlation boundary
+- Content SHA a17214fe61411a97172f675824b0ee862c7032d7; Push CI #1166 / run 46584864872: Completed / Success.
+- Scaffold 93 tests OK; KiCad job success. ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- CI #1165 had one new assertion mismatch (Qrr vs documented Q_rr); corrected the exact symbol assertion without weakening tests. #1166 passed.
+- PR-triggered workflow lookup for this exact SHA returned no run; PR CI remains unverified.
+- Added Kolar-Round Eq. (26) fully correlated worst-case ripple bound: 5.5293 A for the illustrative 2.6065 A low-frequency + 2.9228 A PWM components. Eq. (25) quadrature result 3.9175 A remains valid only for separated frequency bands.
+- Next: capacitor-input phase-resolved six-diode/DC-link-capacitor coupled model and exact capacitor/diode series data. Chapter 07 remains partial. **NO STACK / NO POWER**.
