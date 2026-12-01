@@ -535,7 +535,7 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertAlmostEqual(recovered["diode_peak_A"], ideal["diode_peak_A"] + 0.5, delta=0.002)
         self.assertGreater(recovered["upper_diode_rms_A"][0], ideal["upper_diode_rms_A"][0])
         self.assertLess(recovered["phase_kcl_error_A"], 1e-9)
-        self.assertIn("Qrr", self.chapter)
+        self.assertIn("Q_rr", self.chapter)
         self.assertIn("부품 선정값이 아니다", self.chapter)
 
     def test_pwm_band_capacitor_current_matches_kolar_and_fft_bins(self):

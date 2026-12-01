@@ -191,3 +191,9 @@
 - Low-frequency 2.6065 A and PWM 2.9228 A combine to≈3.9175 A only for separated spectral bands. ESR(f,T), K_f, rated ripple, thermal and lifetime remain symbolic because no exact capacitor series is selected.
 - Four new regression methods added; existing tests preserved. Chapter 07 now has 31 formula cards and remains partial.
 - Next: capacitor-input phase-resolved diode/capacitor coupled model; exact diode and capacitor series data required for product-level claims. **NO STACK / NO POWER**.
+
+
+## CI regression diagnosis — Push CI #1165
+- Exact SHA a9a4cfb2677edba969d76990702bbb672e80601f: scaffold failed one newly added reverse-recovery text assertion because the chapter consistently spells the symbol Q_rr while the assertion searched for the unseparated string Qrr.
+- The phase-resolved commutation test and PWM spectrum test passed; scaffold reported 93 tests with exactly one failure. KiCad job succeeded.
+- Corrected the assertion to match the documented symbol Q_rr. No test was removed, relaxed or skipped; all numeric checks remain unchanged. Re-run on a new exact SHA is required.
