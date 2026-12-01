@@ -314,7 +314,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
     def test_lian_matched_full_six_diode_waveforms_and_harmonics(self):
         # Integer samples per line cycle avoid Fourier-window leakage.
-        step = 1.0 / (60.0 * 12000.0)
+        step = 1.0 / (60.0 * 30000.0)
         lian = solve_lian_2008_dcm(integration_step_s=step, return_waveform=True)
         parameters = dict(
             line_voltage_V=lian["line_voltage_rms_V"],
@@ -342,6 +342,8 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         period6 = 1.0 / (6.0 * lian["frequency_Hz"])
         start_index = 0
         lian_rows = lian["waveform"]
+        lian_waveform_errors = {}
+        comparisons = []
         for column, lian_column, limit in ((0, 1, 0.01), (1, 2, 0.12), (2, 3, 0.12)):
             actual, expected = [], []
             for index, sample in enumerate(production["waveform"]):
@@ -349,8 +351,12 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
                 local_time = (absolute_time - 1.0 / lian["frequency_Hz"]) % period6
                 actual.append(sample[column])
                 expected.append(_interpolate_lian_segment(lian_rows, local_time, lian_column))
-            self.assertLess(_relative_rms_error(actual, expected), limit,
-                            f"Lian reduced DCM waveform column {column}")
+            error = _relative_rms_error(actual, expected)
+            lian_waveform_errors[column] = error
+            comparisons.append((column, limit, error))
+        print("Lian reduced DCM waveform relative RMS errors:", lian_waveform_errors)
+        for column, limit, error in comparisons:
+            self.assertLess(error, limit, f"Lian reduced DCM waveform column {column}")
 
         # Compare all phase and six diode branch traces between the production
         # midpoint solver and independently formulated active-set RK4 MNA.

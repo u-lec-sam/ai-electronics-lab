@@ -1440,3 +1440,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - No waveform/harmonic defect is yet fixed. Next obtain the isolated traceback, fix the underlying comparison, then measure and optimize current-zero test runtime without weakening convergence checks.
 - User explicitly reiterated: persist discoveries and corrections to GitHub during the current task, not later. Every substantive response must visibly include both continuation controls.
 - Safety remains NO STACK / NO POWER; no physical work or hardware test.
+
+
+## 2026-12-02 — isolated Lian failure quantified
+
+- Recovery commit `00aa4ced16a57be9add05dee3151688894b0c709` added a dedicated `lian-regression` job. Its exact Push run is `46769237358`; `lian-regression` failed, `kicad` succeeded, and `scaffold` was still in progress at last inspection. No full CI pass is claimed.
+- Isolated traceback: `evals/test_three_phase_cap_input_six_diode.py:352`; `_relative_rms_error(actual, expected) = 0.1252814657142626` did not satisfy limit `0.12` for `Lian reduced DCM waveform column 2`. Column 2 is capacitor current. The isolated test ran in 2.885 s.
+- DC-link voltage and rectifier-current waveform comparisons passed before the capacitor-current assertion. The full production-vs-independent active-set MNA comparison and harmonic comparisons were not reached in this isolated test because the earlier assertion stopped execution; they remain unverified for this exact run.
+- Evidence-led next change: increase the matched waveform sampling from 12,000 to 30,000 samples per 60-Hz line cycle, retain all existing thresholds, and print all three relative RMS errors before assertions. This tests whether midpoint integration/time-grid resolution explains the marginal exceedance; it is not yet a proven fix.
+- If refinement does not resolve the mismatch, inspect phase/time alignment, periodic initial state, energy-vs-voltage integration and the reduced DCM/full six-diode conduction assumptions. Do not loosen the 12% criterion merely to pass.

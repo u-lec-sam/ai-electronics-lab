@@ -111,3 +111,14 @@ The matched DCM waveform/harmonic test now uses one periodic line cycle with exa
 - No scientific conclusion about the Lian mismatch is drawn yet. Do not relax thresholds, omit harmonic orders, or remove checks to obtain a green result.
 - Next: inspect the isolated job traceback; correct the actual mismatch; then profile the current-zero convergence test and optimize only with equivalent event-order and timestep-convergence coverage.
 - NO STACK / NO POWER; software/model validation only.
+
+
+## 2026-12-02 — isolated failure traceback and timestep refinement hypothesis
+
+- Exact candidate SHA `00aa4ced16a57be9add05dee3151688894b0c709`; Push workflow run `46769237358`.
+- Isolated job `lian-regression` failed in 2.885 s at test line 352. Exact result: relative RMS error = 0.1252814657142626 for Lian reduced DCM waveform column 2 (capacitor current), against the existing 0.12 limit.
+- VDC (column 0) and rectifier current (column 1) comparisons passed. The test stopped at capacitor current, so later production-vs-active-set waveform and harmonic assertions were not reached in this isolated run.
+- Hypothesis to test, not yet accepted: the 12,000-sample/line-cycle midpoint integration grid may contribute enough discretization error to explain the 0.528-percentage-point threshold exceedance.
+- Candidate refinement: use 30,000 integer samples per 60-Hz line cycle, retain all existing error limits, and print all three relative RMS errors before asserting. No threshold is relaxed.
+- Next validation: exact-head isolated Lian job plus full scaffold and KiCad jobs. If mismatch persists, analyze time origin, periodic bus boundary, source-loop equivalence, energy integration and DCM/full six-diode conduction-mode limits.
+- NO STACK / NO POWER; software-only analysis.
