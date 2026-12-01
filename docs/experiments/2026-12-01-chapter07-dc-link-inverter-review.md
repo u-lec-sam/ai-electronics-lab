@@ -71,3 +71,12 @@
 - Exact iX7 SKU/model manual, phase/wiring permissions, AC tolerance, power/current ratings, PFC/AFE, DC bus window, motor voltage, capacitor, semiconductor, precharge, discharge and brake resistor values remain TBD.
 - BOOSTXL 12–60 VDC EVM rating and project 24–48 VDC evaluation candidate are separate; neither is a mains product rating or power authorization.
 - **NO STACK / NO POWER**. No physical assembly, energization, motor operation, HIL or certification.
+
+
+## CI #1150 회귀 테스트 수정 기록
+
+- Push CI #1150 / run 46570214182, exact SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4.
+- Scaffold는 86개 테스트를 실행했고 85개 통과, 1개 실패했다. 실패는 test_vendor_examples_are_not_misrepresented_as_ael002_ratings에서 테스트가 기대한 문구와 본문 안전 경계 문구가 서로 달랐던 assertion 계약 문제다. 새 Chapter 07의 나머지 6개 테스트는 통과했고, 기존 테스트는 삭제/약화되지 않았다.
+- 본문에 교육용 수치가 AEL-002 부품 선정값이 아니라는 문장을 명시적으로 추가했다. 회귀 assertion은 그대로 유지한다.
+- KiCad job은 scaffold 실패와 별도로 실행 중이었으며 최종 결과를 별도 확인한다.
+- 수정 커밋의 새 exact-head Push CI와 PR-triggered CI를 각각 다시 확인한다.
