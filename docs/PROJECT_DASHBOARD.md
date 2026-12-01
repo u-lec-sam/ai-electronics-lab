@@ -398,3 +398,10 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - New regression compares the full production and independent active-set MNA implementations under the Lian 2008 DCM parameter set and checks per-sample KCL/diode constraints.
 - This full-model code-to-code comparison is separate from the reduced one-sixth-period two-diode DCM reference that reproduces Lian Table I. It is not an external PLECS/PSCAD waveform result.
 - Exact latest-head CI and final diff closeout pending.
+
+### 2026-12-01 — Lian DCM harmonic reconstruction added
+
+- Added full-cycle six-sector reconstruction from the reduced DCM segment, with rotating phase-pair mapping into the Clarke complex current space vector.
+- Added complex current harmonic coefficients for h=−17,−11,−5,1,7,13,19 and DC-link voltage harmonics for h=0,6,12,18.
+- Added digitized Figure 10/11 regression targets with explicit raster/axis tolerances. Current model-derived values align with the approximate bar reads within those intended tolerances; GitHub CI has not yet verified the tests.
+- Figure values are visual digitization estimates, not paper tables or raw author data.
