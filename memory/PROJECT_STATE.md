@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** e13766d08a3a4475015e3ba41fe898169058e6af (Push CI #1167, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** ec74d3eba7fb0897a5089397021ff4c57f045c50 (Push CI #1168, Completed/Success; 93 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1255,3 +1255,11 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
 - PR-triggered workflow lookup returned no run.
 - Follow-up review clarified that Nichicon core temperature rise is not the can temperature. T_core=T_amb+ΔT_core; Kolar-Round Eq. (1) separately estimates can temperature from ESR loss and can-to-ambient thermal resistance. No series-specific numeric temperature is claimed.
+
+
+## Exact-head Push CI #1168 — final reviewed state
+- SHA ec74d3eba7fb0897a5089397021ff4c57f045c50, run 46585501967: Completed / Success.
+- Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage.
+- PR-triggered workflow lookup returned no run.
+- Chapter 07 now explicitly separates T_core=T_amb+ΔT_core from T_can≈T_amb+P_ESR,total×R_th,can-amb. No exact capacitor series is selected.
+- Next active task: capacitor-input phase-resolved six-diode/source-R-L/DC-link-capacitor coupled model. Chapter 07 remains partial. **NO STACK / NO POWER**.

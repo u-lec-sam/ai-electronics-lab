@@ -26,16 +26,15 @@
 
 ## 활성 다음 작업
 
-### Engineering Academy Chapter 07 — 독립 검토와 잔여 검증
+### Engineering Academy Chapter 07 — capacitor-input phase-resolved rectifier completion gate
 
-**범위:** Chapter 07의 31개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+**범위:** Chapter 07의 31개 수식 읽기 카드와 유도 노트를 유지한다. 완료한 6다이오드 연속 DC 전류(DC 초크) 모델은 상별 R_s/L_s, upper/lower diode 전류 이동, 3-diode commutation overlap, RK4 및 KCL 검증이 있다. 이상적인 center-aligned min/max-injection SVPWM 전류 모델과 FFT bin도 추가했고 Kolar-Round Eq. (28)과 대조했다. 이제 **capacitor-input 펄스 정류기**에서 상별 6개 다이오드, 소스 R-L, DC-link capacitor/load, 도통 전환과 Q_rr를 함께 푸는 별도 모델을 개발한다. PWM 스펙트럼, 주파수별 ESR, 제조사 K_f, 코어/캔 온도, 수명식은 이미 문서화했으나 실제 capacitor series가 없으므로 기호식/가상 예제만 유지한다.
 
-**선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. DC측 유한 소스 R-L 모델을 추가했지만 상별 6다이오드 commutation overlap·역회복과 PWM 대역 커패시터 열 모델을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
+**선정 이유:** 현재 연속전류 모델과 capacitor-input DC측 등가 모델은 서로 다른 부하 모드다. 연속전류 모델의 overlap/다이오드 RMS를 capacitor-input 제품 스트레스에 적용하면 안 된다. 실제 iX7 입력 임피던스·정류기 부품·커패시터 시리즈가 TBD이므로 제품 정격을 꾸며내지 않고 이 모델 경계를 닫는 것이 우선이다.
 
-**완료 기준:** 26개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각 및 연속전류 overlap 각도의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
+**완료 기준:** 상별 6다이오드/커패시터 결합 시간영역 모델과 기존 DC측 등가 모델의 차이를 수치 비교하고, source R/L·부하·C·Q_rr 민감도를 회귀 테스트로 확인한다. 제조사 정확한 다이오드/커패시터 부품 자료가 확보되기 전에는 Q_rr, ESR(f,T), K_f, core/can temperature, lifetime을 symbolic/illustrative로 둔다. 공식 출처, 전체 diff, 정확한 최종 SHA Push CI와 PR CI를 각각 확인하고 한국어 표/용어 감사를 계속한다. 실제 AC 입력·전원 인가·물리 시험은 하지 않는다.
 
-**차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. Chapter 07은 문서 검토만 수행하며 물리 검증을 주장하지 않는다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
-
+**차단/안전 경계:** iX7-style 단상 220 VAC와 삼상 380 VAC 제품 입력은 별도 변형으로 유지한다. 24–48 VDC는 프로젝트 저전압 평가 후보, BOOSTXL-3PHGANINV의 12–60 VDC는 제조사 EVM 범위로 각각 분리한다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged, PR #4 Draft 유지.
 ### AEL-002 — 실제 제품 설계 및 저전압 제어 보드 KiCad 구현
 
 **범위:** 강의 추가를 주 작업에서 내리고 실제 설계 산출물을 우선한다. 제품 입력 요구는 3상 380 VAC 및 단상 220 VAC다. 입력별 AC front-end, 공통 DC-link/inverter/control platform, precharge/discharge/regen/protection, 3상 bridge/gate driver/current sensing/hardware trip을 설계한다. 현재 제안은 입력별 power module + 공통 DC link/인버터/제어 플랫폼이며 ADR Proposed 상태다. 저전압 제어 보드는 TI TMS320F280039C PZ 100-pin LQFP를 후보로 하여 pin audit 후 native KiCad schematic/PCB를 작성한다. 24–48 VDC BOOSTXL은 저전압 제어 검증용으로만 분리한다.
@@ -291,7 +290,7 @@ AEL-002 product correction: the reference product is LS Mecapion iX7 series; pro
 
 The full Lorentz-force expression and magnetic-force component are distinguished; Ampère's integral form is scoped to magnetostatic/quasi-static conditions; μ₀ CODATA 2022 and the conventional engineering approximation are distinguished. No physical testing was performed. **NO STACK / NO POWER**.
 
-The next active Academy task is **Chapter 06 — Motor Electrical, Mechanical and Thermal Models**. Read the full Chapter 06 source, Chapters 04–05, source register, checklist, AEL-002 motor/system documents, motor/encoder evidence and current exact-head CI before editing.
+The next active Academy task is **Chapter 07 capacitor-input phase-resolved six-diode/DC-link-capacitor coupling model**. Refresh Chapter 07, source register, checklist, language audit, dashboard/state and exact-head CI before editing. Keep the continuous-current DC-choke overlap model distinct from the capacitor-input pulsed model.
 
 
 ## User operating rule — no idle waiting (2026-12-01)
@@ -326,8 +325,7 @@ Chapter 07 received a first-pass technical and numerical review. It distinguishe
 
 **Canonical continuation prompt for both controls:**
 
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, project state, operating protocol, Chapter 07, source register, lesson checklist, language policy/audit and exact-head Push/PR CI. Continue the Chapter 07 independent review: validate all DC-link and rectifier assumptions, independently recalculate the single-phase 220 VAC and three-phase 380 VAC examples, audit the 2-level VSI/SPWM/SVPWM/deadtime/precharge/discharge/regeneration models, inspect the Chapter 07 regression tests and exact-head CI. Preserve LS Mecapion iX7 series reference, separate 220 VAC single-phase and 380 VAC three-phase product input variants, and keep BOOSTXL-3PHGANINV low-voltage evaluation separate. Correct any source or arithmetic errors without weakening existing tests. Update the source register, checklist, language audit, dashboard, project state, operator loop and experiment record; re-fetch changed files and verify exact final SHA Push CI and PR CI separately. Do not idle-wait for remote jobs. Preserve PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER and no local-device access. Finish with Run next task and Copy for new chat controls.
-
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, exact active branch HEAD, dashboard, project state, operating protocol, Chapter 07, source register, lesson checklist, language policy/audit and exact-head Push/PR CI. Next build a capacitor-input phase-resolved three-phase six-diode rectifier/DC-link model with per-phase source R/L, capacitor state, diode conduction transitions, commutation overlap and a clearly bounded Q_rr model; compare with the existing DC-side equivalent model and the completed continuous-current DC-choke model. Preserve iX7-style single-phase 220 VAC and three-phase 380 VAC as separate product input variants. Keep 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC manufacturer EVM range separate. Keep exact diode/capacitor series parameters symbolic unless manufacturer datasheets identify actual selected parts. Independently recalculate examples, cross-check authoritative sources, add regression tests without weakening existing tests, and update Chapter 07, source register, checklist, language audit, dashboard, project state, ONE_BUTTON_OPERATOR_LOOP and experiment record. Re-fetch changed files, inspect complete diff, verify exact final SHA Push CI and PR CI separately. Do not idle-wait for remote jobs. Preserve PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER, and no local-device access. Finish with Run next task and Copy for new chat controls.
 
 ## Chapter 07 CI #1150 correction — 2026-12-01
 
@@ -364,10 +362,11 @@ The Engineering Academy README was corrected to match the AEL-002 iX7-style prod
 The portal boundary correction passed Push CI #1158 on content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c: 87 scaffold tests OK and KiCad job success. It now clearly separates the iX7-style 220 VAC single-phase / 380 VAC three-phase product input variants from the 24–48 VDC evaluation candidate and BOOSTXL's 12–60 VDC EVM range. PR CI for that SHA was not found. Continue Chapter 07 finite-source-impedance and capacitor thermal review; Chapter 08 remains queued.
 
 
-## Chapter 07 finite-source rectifier model — next review gate
+## Chapter 07 phase-resolved bridge and PWM spectrum — current review gate
 
-The current 3-phase finite-source model is a DC-side equivalent with a lumped line-pair R-L and fixed two-diode drop. It is useful for first-order bus ripple and low-frequency current sensitivity, but it does not resolve six diode states, 3-diode overlap, reverse recovery, phase imbalance or switching-frequency capacitor current. Continue with a phase-resolved 6-diode model before making device stress claims. Validate capacitor ripple current and ESR/hotspot/lifetime using vendor frequency/temperature data. Keep all source R/L and ESR/thermal values as illustrative assumptions, not measured iX7 parameters. **NO STACK / NO POWER**.
+The continuous-current DC-choke six-diode model is implemented with per-phase R_s/L_s, upper/lower diode transitions, three-diode overlap, RK4 transfer and a phase-current KCL invariant. Its 380 V/50 Hz/1.889 A/0.50 mH case gives 2.688° overlap versus 2.693° analytical and 510.159 V average versus 510.141 V analytical. A separate illustrative triangular Q_rr pulse is a stress sensitivity, not a device model. The ideal min/max-injection PWM model gives 2.923 A capacitor ripple RMS versus 2.925 A Kolar-Round Eq. (28); FFT bins are recorded. Kolar Eq. (25) separated-band sum gives 3.9175 A; Eq. (26) fully correlated bound gives 5.5293 A.
 
+**Not yet complete:** the continuous-current model is not the capacitor-input pulsed rectifier. Next build the phase-resolved capacitor-input six-diode/source-R-L/DC-link-capacitor coupled model and compare with the existing DC-side equivalent model. No actual diode or capacitor series is selected, so keep Q_rr/ESR(f,T)/K_f/thermal/lifetime inputs illustrative or symbolic. Chapter 07 remains partial. **NO STACK / NO POWER**.
 
 ### Chapter 07 finite-source model CI evidence — 2026-12-01
 Push CI #1160 passed on exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe1167: 89 scaffold tests OK, KiCad job success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The model is a first-order DC-side equivalent with lumped R-L; the next gate is a phase-resolved six-diode source R-L model with commutation overlap/reverse recovery and PWM-band capacitor thermal-current analysis. Chapter 07 remains partial. **NO STACK / NO POWER**.
@@ -389,3 +388,7 @@ Content SHA a17214fe61411a97172f675824b0ee862c7032d7 passed Push CI #1166: 93 sc
 
 ### Exact-head Push CI #1167
 SHA e13766d08a3a4475015e3ba41fe898169058e6af passed Push CI #1167: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR CI was not found. Follow-up review keeps T_core and T_can separate; exact capacitor series remains unselected.
+
+
+### Exact-head Push CI #1168 — final reviewed state
+SHA ec74d3eba7fb0897a5089397021ff4c57f045c50 passed Push CI #1168: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The core/can temperature notation is corrected: T_core=T_amb+ΔT_core; T_can is estimated separately from ESR loss and can-to-ambient thermal resistance. **NO STACK / NO POWER**.

@@ -211,3 +211,10 @@
 - SHA e13766d08a3a4475015e3ba41fe898169058e6af, run 46585139832: Completed / Success. Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads.
 - PR CI lookup returned no run.
 - Follow-up independent source review found a notation issue: manufacturer-derived ΔT_core must be added to ambient for T_core, not labeled T_can. Kolar-Round Eq. (1) separately gives can temperature from ESR loss and can-to-ambient thermal resistance. The document/test are corrected to keep T_core and T_can distinct.
+
+
+## Exact-head Push CI #1168 — temperature notation correction
+- SHA ec74d3eba7fb0897a5089397021ff4c57f045c50, run 46585501967: Completed / Success.
+- Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads remain.
+- PR CI lookup returned no run.
+- Corrected the distinction between manufacturer-derived core temperature rise and can temperature: T_core=T_amb+ΔT_core; T_can≈T_amb+P_ESR,total×R_th,can-amb (Kolar-Round Eq. 1). Added regression assertions. No exact capacitor series or numerical thermal limit claimed.
