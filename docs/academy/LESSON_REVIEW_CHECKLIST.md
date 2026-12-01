@@ -471,3 +471,10 @@
 - [ ] Verify per-sample 3-phase KCL, six branch-current direction/complementarity and sum(upper)=sum(lower) for the resistive case.
 - [ ] Keep the reduced Lian two-diode DCM periodic map distinct from the full six-diode MNA model.
 - [ ] Inspect exact-head Push CI and PR CI separately; no PR run found is not a pass.
+
+### Figure 10/11 DCM harmonic digitization
+
+- [ ] Re-fetch the digitization source pages and record calibrated axes/uncertainties; the approximate bar reads are not exact tabulated values.
+- [ ] Run regression for current space-vector harmonics h=−17,−11,−5,1,7,13,19 and DC-link voltage harmonics h=0,6,12,18.
+- [ ] Confirm the six-sector phase-pair sequence and Clarke space-vector sign convention independently.
+- [ ] Keep harmonic comparison to the reduced Lian DCM reference distinct from the full six-diode active-set MNA comparison.
