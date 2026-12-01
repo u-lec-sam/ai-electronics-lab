@@ -72,3 +72,7 @@ The paper's Table I provides switching instants and v_dc at turn-on, but the plo
 - Extended the full six-diode zero-crossing detector to include a crossing whose right endpoint is exactly 0 A while avoiding duplicate events when the left endpoint is already 0 A.
 - Added matched Lian-condition resistive-load tests at 0.50 / 0.25 / 0.125 µs. Tests compare event sequence by phase/direction and require timing differences to shrink under refinement. A separate 0.5/0.25 A versus 50/25 A hysteresis test requires identical electrical waveform and zero-event times while diagnostic group counters change.
 - These remain numerical model regressions. No physical diode reverse recovery, parasitic commutation, or hardware switching is modeled. CI remains unverified for the latest exact head.
+
+## Source-page reinspection correction
+
+Reopened the author-hosted PDF at printed pages 1093–1094. The DCM parameter set is R=0.001 Ω, L=0.1 mH, C=1000 µF, R_L=25 Ω and 120 V phase RMS at 377 rad/s. Table I Sampled-Data values are γ=7.2553×10⁻⁴ s, η=1.6030×10⁻³ s and v_dc(γ)=284.7951 V. Figure 10 current space-vector bars are approximately 1, 5, 11.2, 13.3, 9.3, 3.2 and 0.9 A for h=−17,−11,−5,1,7,13,19. Figure 11 voltage bars are approximately 290, 7.8, 1.55 and 0.22 V for h=0,6,12,18. The zero-order target was corrected from the earlier rough 285 V read to 290 V; this remains a digitized plot estimate.
