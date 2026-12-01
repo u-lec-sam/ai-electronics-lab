@@ -1,0 +1,73 @@
+# Chapter 07 — DC 링크·삼상 인버터 모델 검토 기록
+
+**기준 브랜치:** agent/ael-002-48v-modular-servo-brief  
+**착수 기준 HEAD:** e2568925c36f971c7067c325ff31867cb702aff6  
+**착수 기준 Push CI:** #1149 / run 46540621989 — Completed / Success  
+**목적:** iX7-style 제품의 단상 220 VAC 및 삼상 380 VAC 입력 변형을 분리해 정류·DC 링크·인버터·회생 모델을 검토하고, 모든 주요 식을 한국어 평문/Unicode와 읽기 카드로 제공한다.
+
+## 1. 시작 상태와 운영 경계
+
+- main HEAD: 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- active branch HEAD: e2568925c36f971c7067c325ff31867cb702aff6.
+- PR #3: Open / Draft / Unmerged. PR #4: Open / Draft / Unmerged.
+- Push CI #1149 exact SHA에서 scaffold와 KiCad jobs 모두 성공했다. 같은 SHA의 PR-triggered workflow 목록은 빈 결과였으므로 PR CI는 미확인이다.
+- NO STACK / NO POWER. 로컬 장치 접근·물리 조립·전원 인가·모터 구동·HIL을 수행하지 않는다.
+
+## 2. 출처 교차검토
+
+| 자료 | 확인 범위 | 적용 한계 |
+|---|---|---|
+| TI TIDUF67 Rev. Dec. 2024, §3.1.5.1 Eq.43 | 2-level three-phase VSI의 SVPWM 최대 전압벡터 | AM263x reference design의 모델 근거이며 AEL-002 전력단 검증이 아님 |
+| TI TIDUAR7A Rev. May 2016, §4.1.1 pp.7–8 | 단상 230 VAC 정류·DC bus capacitor·discharge interval·214 µF 예제·리플전류 | 250 W BLDC 특정 설계; AEL-002 정격/부품값 아님 |
+| TI SLVAFT0 July 2024, Eq.4/Eq.6, §§3.1–3.3 | 이상 bulk-cap estimate와 ESR 포함 실측 차이 | DRV8718-Q1 EVM 저전압 PWM 조건의 k≈3을 고전압 mains bus에 직접 적용하지 않음 |
+| TI DRV8302 SLES267C Rev.C §9.1 | 커패시터 선택 영향인자와 시스템 검증 필요 | 8–60 V 저전압 gate driver로 iX7 고전압 bus 부품 후보 아님 |
+| TI SLVAF66 June 2021 §7.1 | coast/regen 시 버스 상승, 외부 브레이크 경로 | 예시 회로를 AEL-002 설계로 전용하지 않음 |
+| imperix TN146 | SPWM Vdc/2 phase peak와 SVPWM 2/√3 활용률 | modulation index 정규화 기준을 구분 |
+| Infineon XMC7000 industrial-drive diagram | rectifier/precharge/brake/DC link/inverter 시스템 블록 | 아키텍처 예시일 뿐 부품·회로·정격 근거 아님 |
+
+## 3. 독립 계산
+
+### 단상 220 VAC / 50 Hz / 1 kW / 10% peak ripple
+
+- V_max = 220√2 = 311.13 V.
+- V_min = 0.9V_max = 280.02 V.
+- θ_dis = π/2 + asin(V_min/V_max) = 2.6906 rad.
+- t_dis = θ_dis/(2π×50) = 8.564 ms.
+- V_avg ≈ (V_max+V_min)/2 = 295.57 V.
+- I_DC ≈ 1000/295.57 = 3.383 A.
+- C ≥ I_DC×t_dis/ΔV = 3.383×0.008564/31.11 = 931 µF.
+
+### 삼상 380 VAC line-line / 50 Hz / 1 kW / 5% peak ripple
+
+- V_max = 380√2 = 537.40 V.
+- V_min = 0.95V_max = 510.53 V.
+- V_avg ≈ 523.97 V; I_DC ≈ 1000/523.97 = 1.909 A.
+- 60° 전체 무재충전 단순 hold-up 가정: Δt=1/(6×50)=3.333 ms.
+- C ≥ I_DC×Δt/ΔV = 1.909×0.003333/26.87 = 237 µF.
+- 한계: 실제 6-pulse rectified waveform은 구간 내내 입력전압이 변하고 capacitor recharge conduction angle이 존재한다. 이 값은 단순 보수적 hold-up upper-bound model이며 상세 time-domain rectifier model로 보완해야 한다.
+
+### PWM voltage limits
+
+- SPWM: V_LL,rms,max = √3/(2√2)×V_DC ≈ 0.6124V_DC.
+- Linear SVPWM: V_LL,rms,max = V_DC/√2 ≈ 0.7071V_DC.
+- Ratio = 2/√3 ≈ 1.1547. This is linear fundamental voltage utilization, not a universal 15.47% improvement in output power/torque/efficiency.
+
+### Precharge/discharge/regen arithmetic
+
+- At an illustrative 2 A initial precharge limit: 311.1 V requires R≥155.6 Ω; 537.4 V requires R≥268.7 Ω. Initial pulse power can be about 622 W and 1.075 kW; pulse energy, thermal recovery, voltage rating and failure mode remain mandatory.
+- Ideal discharge from 311.1 V to an illustrative 60 V in 60 s gives R≤39.1 kΩ for C=931 µF. From 537.4 V to 60 V gives R≤115.6 kΩ for C=237 µF. 60 V is only an arithmetic threshold, not a safety standard or AEL-002 acceptance value.
+- Illustrative J=0.002 kg·m² at 3000 rpm stores 98.70 J. A 237 µF capacitor rising from 537 V to 580 V stores about 5.69 J additional energy. 580 V is an illustrative value, not a bus rating or protection threshold.
+
+## 4. 구현·회귀 검증
+
+- Chapter 07 rewritten to use plain-text/Unicode equations, 17 reading cards, units, assumptions, derivations, dimensional checks and application limits.
+- Added evals/test_chapter07_dc_link_inverter.py with regression assertions for equation readability, 17 cards, iX7 input separation, BOOSTXL boundary, rectifier topologies, ripple examples, VSI states, SPWM/SVPWM, deadtime/loss/precharge/discharge/regen.
+- Existing tests are preserved and not weakened.
+- New exact-head Push CI and PR CI must be checked after commit; this experiment record is not itself evidence of CI success.
+
+## 5. 상태와 미해결 항목
+
+- Chapter 07: **부분 — 1차 기술/수치 교차 검토**. Independent engineering review, full Korean table/terminology audit and detailed rectifier waveform simulation remain outstanding.
+- Exact iX7 SKU/model manual, phase/wiring permissions, AC tolerance, power/current ratings, PFC/AFE, DC bus window, motor voltage, capacitor, semiconductor, precharge, discharge and brake resistor values remain TBD.
+- BOOSTXL 12–60 VDC EVM rating and project 24–48 VDC evaluation candidate are separate; neither is a mains product rating or power authorization.
+- **NO STACK / NO POWER**. No physical assembly, energization, motor operation, HIL or certification.

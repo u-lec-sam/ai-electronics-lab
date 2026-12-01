@@ -316,3 +316,14 @@ Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r
 
 
 **Chapter 06 closeout (2026-12-01):** 86 display equations and 147 inline expressions were converted to readable plain text/Unicode; 17 core equation cards were added. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen terminology and NASA lumped-mass thermal model were cross-checked. Numerical examples were recalculated. Chapter 06 remains **partial** for remaining table/terminology localization and independent review. Actual motor parameters remain TBD. iX7 220/380 VAC input variants remain separate; BOOSTXL is a distinct low-voltage evaluation path. NO STACK / NO POWER.
+
+
+## 2026-12-01 — Chapter 07 closeout and next task
+
+Chapter 07 received a first-pass technical and numerical review. It distinguishes single-phase 220 VAC and three-phase 380 VAC iX7-style product input variants, keeps BOOSTXL-3PHGANINV low-voltage evaluation separate, and documents rectifier/PFC/AFE choices, DC-link energy/ripple/capacitor sizing, 2-level VSI states, SPWM/SVPWM voltage limits, deadtime, losses, precharge/discharge and regeneration/brake chopper models. Seventeen formula reading cards include Korean readings, symbols/units, assumptions, dimensional checks and AEL-002 relevance. Chapter 07 remains **partial** pending remaining language review and independent engineering review. No physical test or high-voltage design release is claimed. **NO STACK / NO POWER**.
+
+**Next active task:** Chapter 08 — Clarke/Park transforms and PMSM FOC. Re-read Chapters 06–07, verify coordinate/normalization/sign conventions and DC-bus voltage limits before connecting the inverter model to current control.
+
+**Canonical continuation prompt for both controls:**
+
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, project state, operating protocol, Chapter 07, source register, lesson checklist, language policy/audit and exact-head Push/PR CI. Continue the Chapter 07 independent review: validate all DC-link and rectifier assumptions, independently recalculate the single-phase 220 VAC and three-phase 380 VAC examples, audit the 2-level VSI/SPWM/SVPWM/deadtime/precharge/discharge/regeneration models, inspect the Chapter 07 regression tests and exact-head CI. Preserve LS Mecapion iX7 series reference, separate 220 VAC single-phase and 380 VAC three-phase product input variants, and keep BOOSTXL-3PHGANINV low-voltage evaluation separate. Correct any source or arithmetic errors without weakening existing tests. Update the source register, checklist, language audit, dashboard, project state, operator loop and experiment record; re-fetch changed files and verify exact final SHA Push CI and PR CI separately. Do not idle-wait for remote jobs. Preserve PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER and no local-device access. Finish with Run next task and Copy for new chat controls.

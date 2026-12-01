@@ -1110,3 +1110,18 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Technical cross-check sources: TI TIDUF67 §§3.1.5.1 Eqs. 37–40, 45–50; imperix TN111; MathWorks PMSM DQ0/PMSM models; Kollmorgen Technical Data Terminology; NASA lumped-mass thermal model.
 - Chapter 06 status: equation conversion and first-pass technical/numerical review complete; remaining table/terminology localization and independent review remain. Actual motor SKU, Rs/Ld/Lq/λm/Ke/Kt, current/torque/speed ratings, inertia, cooling and duty remain TBD.
 - **NO STACK / NO POWER**. No local-device access, physical assembly, power application, motor drive, target build, SIL/HIL or hardware thermal test.
+
+
+## 2026-12-01 — Chapter 07 DC 링크·삼상 인버터 모델 검토
+
+- Chapter 07 착수 시 live GitHub 상태: main 7262e002473f1cc39924d5c803ba9ee557f6b819; active branch agent/ael-002-48v-modular-servo-brief; exact HEAD e2568925c36f971c7067c325ff31867cb702aff6.
+- PR #3 Open/Draft/Unmerged, PR #4 Open/Draft/Unmerged. PR #3을 merge/rebase하지 않았다.
+- Push CI #1149 (46540621989)는 exact SHA e2568925c36f971c7067c325ff31867cb702aff6에서 Completed/Success. scaffold와 KiCad jobs 모두 성공했다. PR 이벤트 CI 조회 결과는 빈 목록으로 PR CI 성공은 확인되지 않았다.
+- Chapter 07을 전면 검토·재작성해 17개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. 수식은 평문/Unicode로 작성했다.
+- 단상 220 VAC와 삼상 380 VAC를 별도 iX7 제품 입력 변형으로 구분했다. 한 SKU가 양쪽을 지원한다고 가정하지 않는다. BOOSTXL-3PHGANINV의 12–60 VDC EVM 범위와 프로젝트 24–48 VDC 저전압 평가 후보는 별도다.
+- 입력별 교육용 계산을 독립 재계산했다: 단상 220 VAC/50 Hz/1 kW/10% ripple에서 C≈931 µF; 삼상 380 VAC line-line/50 Hz/1 kW/5% ripple의 60° 무재충전 hold-up 상한 근사에서 C≈237 µF. 삼상 계산은 상세 정류 파형/충전 도통각 모델이 추가로 필요하다.
+- 2레벨 3상 VSI, 8개 스위칭 상태, SPWM/SVPWM 선형 전압 한계, deadtime 전압 오차, 도통·스위칭·게이트 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 문서화했다.
+- TI TIDUF67 Eq.43, TIDUAR7A §4.1.1 pp.7–8, SLVAFT0 Eqs.4/6 and §§3.1–3.3, DRV8302 SLES267C §9.1, SLVAF66 §7.1, imperix TN146, Infineon industrial-drive block diagram을 출처별 적용 한계와 함께 기록했다.
+- Chapter 07 회귀 테스트 evals/test_chapter07_dc_link_inverter.py를 추가했다. 기존 테스트는 삭제·약화하지 않았다. 새 SHA의 CI에서 테스트 실행 여부를 별도로 확인한다.
+- Chapter 07 상태: 부분(수식 평문 작성·1차 기술/수치 교차 검토). 독립 전문가 리뷰, 실제 iX7 SKU 매뉴얼/정격 검토, 상세 정류 파형 모델, 실물 시험은 수행하지 않았다.
+- **NO STACK / NO POWER.** 로컬 장치 접근·물리 조립·전원 인가·모터 구동·HIL 없음.

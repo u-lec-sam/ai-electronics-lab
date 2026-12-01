@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이 대시보드 갱신 직전 활성 HEAD | `0abd9fa1443216110b49525a4451a158b42bac04` |
+| Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -26,11 +26,11 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 
 | 항목 | 결과 |
 |---|---|
-| Push CI | [run #1112](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46516871713) |
-| 정확한 SHA | `da01e3f210ae3f42992158c86c93704a2305a433` |
+| Push CI | [run #1149](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46540621989) |
+| 정확한 SHA | `e2568925c36f971c7067c325ff31867cb702aff6` |
 | 상태 | Completed / Success |
 | Jobs | `scaffold` success, `kicad` success |
-| 회귀 테스트 | 71 tests, OK; 기존 iX7 제품 경계 회귀 테스트 포함 |
+| 회귀 테스트 | scaffold repository suite 및 AEL-002 validators/host tests: success (Chapter 07 변경 전) |
 | KiCad netlist | 43 pin-to-net assignments / 13 components; PCB pad nets 43/43 일치 / 13 footprints |
 | ERC | 0 errors / 0 warnings |
 | DRC | 0 geometry violations / 37 unconnected pads / 0 footprint errors |
@@ -38,7 +38,7 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 
 **중요한 SHA 구분:** #1112는 Chapter 04의 전체 수식 변환 이전 SHA `da01e3f…`를 검증했다. 이후 Chapter 04 전체 수식 변환, 신규 회귀 테스트 4개, 출처·체크리스트·상태 문서 변경이 추가되었다. 따라서 #1112 성공을 최신 문서 변경의 테스트 통과로 간주하지 않는다.
 
-### 최신 문서 변경의 CI 상태
+### Chapter 06까지의 최신 문서 변경 CI 상태 (역사 기록)
 
 - 이 대시보드 갱신 직전 HEAD `5f5b596144afa5ccf234cad4985aa0034b8e93a4`에는 Chapter 04 전체 수식 변환과 전용 회귀 테스트가 포함되어 있다.
 - 마지막 완료 exact-head Push CI: #1129 (`46532072433`), SHA `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`, SUCCESS. scaffold + KiCad jobs success; 75 tests OK; KiCad 43/43 net assignments matched, ERC 0/0, DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors; artifact `15432032747`.
@@ -153,3 +153,24 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - TI TIDUF67, imperix TN111, MathWorks PMSM DQ0/PMSM, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 대조했다.
 - Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표/용어 한국어화와 독립 검토가 남아 **부분**이다. 실제 모터 SKU·정격·열 시험은 TBD/미수행. **NO STACK / NO POWER**.
 - 이 문서 커밋 자체가 HEAD를 변경하므로, 새 SHA의 Push CI 및 PR 이벤트 CI는 커밋 이후 다시 확인한다.
+
+
+## 11. Chapter 06 exact-head CI 및 Chapter 07 1차 검토 — 2026-12-01
+
+### 시작 기준선 재확인
+- main HEAD: 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- 활성 브랜치 agent/ael-002-48v-modular-servo-brief의 Chapter 07 착수 전 HEAD: e2568925c36f971c7067c325ff31867cb702aff6.
+- PR #3: Open / Draft / Unmerged, head SHA가 위 SHA와 일치. 병합·rebase하지 않는다.
+- PR #4: Open / Draft / Unmerged.
+- Push CI #1149 / run 46540621989: 위 exact SHA에서 Completed / Success. scaffold와 kicad jobs 및 모든 단계가 success.
+- 같은 SHA의 PR-triggered workflow 조회 결과는 빈 목록. **PR CI 성공으로 보고하지 않는다.**
+- #1149 KiCad job은 netlist export/검증, ERC, DRC 및 보고서 업로드 단계를 성공적으로 실행했다. 이 CI 성공은 보드 물리 검증이나 전원 인가 승인이 아니다.
+
+### Chapter 07 산출물
+- 단상 220 VAC와 삼상 380 VAC 입력 정류·DC 링크 요구를 별도 변형으로 기술했다.
+- 17개 핵심 수식 읽기 카드에 한국어 독음·기호/단위·조건·차원 검산·AEL-002 적용을 기록했다.
+- 단상 1 kW 예제: 약 931 µF; 삼상 1 kW 단순 보수 hold-up 예제: 약 237 µF. 가정과 한계를 본문에 명시했으며 제품 정격/부품 선택값이 아니다.
+- 2레벨 VSI, SPWM/SVPWM 전압 한계, deadtime, 손실, 커패시터 ESR/ripple, precharge/discharge, 회생 및 brake chopper를 검토했다.
+- Chapter 07 회귀 테스트를 추가했다. 이 기록 커밋 후 exact-head CI 결과는 별도 확인한다.
+- Chapter 07 상태는 **부분(1차 기술/수치 검토)**. 독립 전문가 리뷰·상세 정류 파형 모델·실물 시험은 수행하지 않았다.
+- **NO STACK / NO POWER**.

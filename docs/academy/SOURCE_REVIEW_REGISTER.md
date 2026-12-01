@@ -641,7 +641,7 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 
 | 검토 주장 | 1차 근거 | 교차 근거 | 적용 조건·한계 |
 |---|---|---|---|
-| PMSM d/q 전압식·토크식·전압/전류 제한 | TI, *Universal Motor Control Reference Design for AM263x Arm® Based MCU Devices*, TIDUF67, §3.1.5.1, Eqs. 37–44 and 45–50: https://www.ti.com/lit/ug/tiduf77/tiduf77.pdf | imperix TN111, *Field oriented control (FOC) of PMSM*, Eqs. (1)–(5): https://imperix.com/doc/implementation/field-oriented-control-of-pmsm | TI 자료의 IPMSM 모델은 d/q saliency와 SVPWM 전압 제한을 포함한다. imperix TN111의 isotropic 모델은 Ld=Lq 가정 구간과 일반 d/q 식을 구분해 사용한다. 부호·변환 정규화는 구현과 일치해야 한다. |
+| PMSM d/q 전압식·토크식·전압/전류 제한 | TI, *Universal Motor Control Reference Design for AM263x Arm® Based MCU Devices*, TIDUF67, §3.1.5.1, Eqs. 37–44 and 45–50: https://www.ti.com/lit/ug/tiduf67/tiduf67.pdf | imperix TN111, *Field oriented control (FOC) of PMSM*, Eqs. (1)–(5): https://imperix.com/doc/implementation/field-oriented-control-of-pmsm | TI 자료의 IPMSM 모델은 d/q saliency와 SVPWM 전압 제한을 포함한다. imperix TN111의 isotropic 모델은 Ld=Lq 가정 구간과 일반 d/q 식을 구분해 사용한다. 부호·변환 정규화는 구현과 일치해야 한다. |
 | Ke/Kt의 계수 정의·상 첨두 기준 | MathWorks, *PMSM (DQ0)*, Alternative Flux Linkage Parameterization: https://www.mathworks.com/help/simscape-electrical/ref/pmsmdq0.html | MathWorks, *PMSM — Permanent magnet synchronous motor with sinusoidal flux distribution*: https://www.mathworks.com/help/simscape-electrical/ref/pmsm.html | DQ0 모델은 Ke/Kt 상수 정의와 3/2 전체 토크 계수 위치를 명시한다. 해당 블록은 original, non-orthogonal Park transform을 사용하므로 본 장의 amplitude-invariant 좌표 변환과 변환 정규화/파라미터를 무비판적으로 혼용하지 않는다. 본 장의 Kt,q,pk=전체토크/iq 첨두전류 정의와 상별 Kt=pλm 표기를 혼동하지 않는다. 해당 DQ0 블록은 original, non-orthogonal Park transform을 사용하므로 진폭 불변 변환과 변환 정규화/파라미터를 직접 혼용하지 않는다. 제조사 표기만으로 환산하지 않는다. |
 | 연속/피크 토크, 열저항, 열 시정수 및 전류 기준 | Kollmorgen, *Technical Data Terminology*: https://webhelp.kollmorgen.com/essentials/English.Build_665/Content/Resources/_MOTORS-Common/EN-English/MOTORS-Technical-Data-Terminology.htm | NASA, *Lumped Mass Thermal Model*, AIAA Aviation 2023: https://ntrs.nasa.gov/api/citations/20230007989/downloads/suh_aviation_2023_June_12.pdf | 제조사 정격은 장착·방열판·냉각·주변온도·전류 RMS/피크 조건에 의존한다. NASA 자료는 권선·코어·회전자·냉각재 다중 노드 모델의 예시이지 AEL-002 열 파라미터가 아니다. |
 | PMSM 파라미터 측정·dq 인덕턴스 추출 | Yokogawa, *Calculating PMSM dq-axis parameters with a Precision Power Analyzer and Waveform Measuring Instrument*: https://tmi.yokogawa.com/library/resources/white-papers/calculating-pmsm-dq-axis-parameters-with-precision-power-analyzer-and-waveform-measuring-instrument/ | TI TIDUF67; MathWorks PMSM model | 정상상태 dq 식으로 Ld/Lq를 추출하는 예시이며 측정 주파수·전류·온도·전압 기준을 기록해야 한다. 이 자료만으로 미선정 모터의 값을 정하지 않는다. |
@@ -652,3 +652,23 @@ Sources: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_0
 - AEL-002 제품 참조는 LS메카피온 iX7 series이며 단상 220 VAC 및 삼상 380 VAC는 별도 입력 변형이다. 단일 SKU 지원을 가정하지 않는다.
 - BOOSTXL EVM의 제조사 12–60 VDC 입력과 프로젝트 정의 24–48 VDC 평가 후보 범위는 구분한다. 어느 값도 전원 인가 승인이나 제품 AC 입력 정격이 아니다.
 - 모터 SKU, Rs/Ld/Lq/λm/Ke/Kt, 전류·토크·속도 정격, 부하 관성, 냉각 및 반복 듀티는 TBD다. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Engineering Academy Chapter 07 DC 링크·삼상 인버터 교차 검토
+
+| 검토 주장 | 제조사/전문 1차 근거 | 교차 근거 | 적용 조건·한계 |
+|---|---|---|---|
+| 단상 AC/DC 정류, 벌크 커패시터·돌입전류 제한, DC 버스 리플 | TI, TIDUAR7A, Rev. May 2016, §4.1.1, pp.7–8, Eqs. 1–5: https://www.ti.com/lit/ug/tiduar7a/tiduar7a.pdf | TI SSZTBM0, Torque Ripple Due to DC-bus Voltage Ripple in Mains-operated Motor Drives: https://www.ti.com/document-viewer/lit/html/SSZTBM0 | TIDUAR7A는 단상 230 VAC ±15%, 250 W BLDC reference design이다. 214 µF 이상 산정과 150 µF/소프트웨어 리플 보상은 그 설계의 결과이지 AEL-002 커패시터 값이 아니다. |
+| 벌크 커패시터의 이상 추정과 ESR 실측 차이 | TI SLVAFT0, July 2024, §§2.1–2.4, 3.1–3.3, Eq. 4 and Eq. 6: https://www.ti.com/lit/an/slvaft0/slvaft0.pdf | TI DRV8302 datasheet §9.1: https://www.ti.com/lit/ds/symlink/drv8302.pdf | SLVAFT0의 k≈3 실험 보정은 DRV8718-Q1 EVM의 특정 저전압 PWM 부하·전해 커패시터·측정 조건이다. 고전압 mains DC link에 보편 상수로 적용하지 않는다. |
+| 2레벨 VSI의 SVPWM 최대 전압벡터 | TI TIDUF67, Rev. Dec. 2024, §3.1.5.1, Eq. 43: https://www.ti.com/lit/ug/tiduf67/tiduf67.pdf | imperix TN146, SVPWM vs SPWM modulation techniques: https://imperix.com/doc/implementation/svpwm-vs-spwm-modulation-techniques | TI Eq.43의 전압벡터 한계는 V_DC/√3이다. imperix TN146은 SPWM 상전압 첨두 V_DC/2와 SVPWM의 2/√3 상대 이용률을 설명한다. 변조지수 정규화 정의를 구분한다. |
+| DC 링크 커패시터 선택 요인 | TI DRV8302 SLES267C Rev.C, §9.1: https://www.ti.com/lit/ds/symlink/drv8302.pdf | TI SLVAFT0 §§2–3 | 전류, 전원 source/sink 능력, 기생 인덕턴스, 허용 리플, 모터/제동 방식과 시스템 검증을 함께 고려한다. DRV8302 자체는 8–60 V 부품으로 고전압 iX7 AC 버스의 게이트드라이버 후보가 아니다. |
+| 회전 모터 coast/회생과 외부 브레이크 경로 | TI SLVAF66, June 2021, §7.1, pp.20–21: https://www.ti.com/lit/an/slvaf66/slvaf66.pdf | TI DRV8302 §9.1, TI TIDUAR7A §4.1.1 | 회생 에너지가 다이오드 브리지/비회생 전원으로 자동 반환되지 않는다. 커패시터의 일시 저장과 저항의 소모를 구분한다. |
+| 산업용 드라이브 입력·프리차지·브레이크 초퍼·DC 링크 경계 | Infineon XMC7000 Industrial Drives application block diagram: https://www.infineon.com/assets/row/public/documents/30/156/infineon-xmc7000-introduction-productpresentation-en.pdf | TI TIDUAR7A의 RT1 inrush limiter 및 discharge network | 기능 블록 간 관계를 보여주는 아키텍처 참고다. AEL-002 회로도·부품 선택·검증 근거가 아니다. |
+
+### 수치 재계산 및 제품 경계
+- 단상 220 VAC, 50 Hz 예제: V_peak=311.13 V, 10% peak ripple V_min=280.02 V, θ_dis=2.6906 rad, t_dis=8.564 ms, V_avg=295.57 V, I_DC=3.383 A, C≈931 µF.
+- 삼상 380 VAC 선간, 50 Hz 예제: V_peak=537.40 V, 5% ripple V_min=510.53 V, V_avg=523.97 V, I_DC=1.909 A. 60° 구간 전체 무재충전 가정의 단순 hold-up 상한 근사로 C≈237 µF. 실제 6-pulse 충전 도통각·라인 임피던스·초크·파형 해석이 추가로 필요하다.
+- SPWM 선간 기본파 RMS 최대는 약 0.6124×V_DC, 선형 SVPWM은 약 0.7071×V_DC. 비율 2/√3≈1.1547은 선형 전압 이용률 차이다.
+- 220 VAC 단상과 380 VAC 삼상 입력은 별도 제품 입력 변형으로 추적한다. 한 SKU가 양쪽을 지원한다고 가정하지 않는다. BOOSTXL-3PHGANINV 12–60 VDC 제조사 범위와 프로젝트 24–48 VDC 저전압 평가 후보 범위는 별도다.
+- 프리차지·방전·브레이크 예제는 가상값이다. 실제 저항·접촉기·임계값·커패시터·전력 반도체는 TBD다.
+- Chapter 07은 문서/수식 1차 검토이며 독립 전문가 리뷰·정류기 파형 시뮬레이션·실물 전력 시험은 수행하지 않았다. **NO STACK / NO POWER**.
