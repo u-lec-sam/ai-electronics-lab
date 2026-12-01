@@ -133,7 +133,7 @@ Native files now exist: MCU-only schematic, U1-only PCB placement, 100-pin custo
 SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected candidate allocation: eQEP1 GPIO6/7/9 (PZ97/84/90); MCAN GPIO60/61 (PZ44/91). GPIO50/51 PZ9/10 can mux to MCAN but also eQEP1_A/B, so they are not used for both. cJTAG is supported using TMS/TCK. Power/reset design basis is documented but not yet captured as native wires/components. KiCad MCU-only schematic and U1-only PCB are not a complete controller board.
 
 
-**2026-12-01 Chapter 06 검토:** 86개 표시 수식과 147개 인라인 수식을 일반 텍스트/Unicode로 변환하고 17개 핵심 수식 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 교차 검토했다. PMSM 토크·관성·RMS·동손·열 예제를 재계산했다. Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표·용어 한국어화와 독립 리뷰가 남아 있어 **부분**이다. 실제 모터 SKU·데이터시트·측정·열 시험은 확보/수행하지 않았다. **NO STACK / NO POWER**.
+**2026-12-01 Chapter 06 검토:** 86개 표시 수식과 147개 인라인 수식을 일반 텍스트/Unicode로 변환하고 17개 핵심 수식 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 추가했다. TI TIDUF67, imperix TN111, MathWorks PMSM DQ0, Kollmorgen 기술 용어, NASA 다중 열 노드 모델과 교차 검토했다. PMSM 토크·관성·RMS·동손·열 예제를 재계산했다. Chapter 06은 수식/기술 1차 검토 상태이며 잔여 표·용어 한국어화와 독립 리뷰가 남아 있어 **부분**이다. 실제 모터 SKU·데이터시트·측정·열 시험은 확보/수행하지 않았다. **NO STACK / NO POWER**.
 
 
 **2026-12-01 Chapter 07 1차 검토:** 단상 220 VAC와 삼상 380 VAC를 별도 iX7 입력 변형으로 유지하고, BOOSTXL-3PHGANINV 저전압 평가 경로는 분리했다. DC 링크/정류·VSI·SPWM/SVPWM·deadtime·손실·프리차지/방전·회생 식을 한국어 평문/Unicode로 작성하고 18개 읽기 카드에 독음·기호/단위·조건·차원 검산·AEL-002 적용을 포함했다. Chapter 07은 **부분**이며 잔여 언어 감사와 독립 검토가 남아 있다. 실물 전력 시험 없음. **NO STACK / NO POWER**.

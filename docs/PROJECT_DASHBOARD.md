@@ -13,6 +13,8 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
+| 최신 활성 HEAD (CI #1154 검증) | `18a29959818bf2cbdb9787e55257d45c388fbb78` |
+| 활성 다음 작업 | Chapter 07 독립 검토 및 정류 파형/시간영역 모델 보강 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -22,7 +24,7 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 
 ## 2. 정확한 HEAD CI와 검증 범위
 
-### 마지막으로 완료 확인된 Push CI
+### Chapter 06 기준선 Push CI (역사 기록)
 
 | 항목 | 결과 |
 |---|---|
@@ -195,3 +197,13 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - PR-triggered CI query for the same SHA returned no run; PR CI remains unverified.
 - Chapter 07 now has 18 formula reading cards and a derivation supplement for the 60° six-pulse average, DC-link energy/capacitance, SPWM/SVPWM, dwell time, deadtime, ESR, RC precharge/discharge and regeneration.
 - Chapter 07 remains partial pending independent expert review, full Korean table/terminology audit and detailed rectifier waveform analysis.
+
+
+### Latest exact-head closeout — 2026-12-01
+- Active branch HEAD: 18a29959818bf2cbdb9787e55257d45c388fbb78.
+- Push CI #1154 / run 46570955514: Completed / Success on this exact SHA.
+- Scaffold: 86 tests, OK. KiCad job: Success.
+- KiCad ERC: 0 errors / 0 warnings. PCB DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage. Not routed/electrically complete.
+- PR #3: Open / Draft / Unmerged, head matches this SHA. PR #4: Open / Draft / Unmerged.
+- PR-triggered workflow query for this exact SHA returned no run; PR CI remains unverified.
+- Current active task: Chapter 07 independent review, detailed rectifier waveform/time-domain analysis, and remaining Korean table/terminology audit. Chapter 07 remains partial.

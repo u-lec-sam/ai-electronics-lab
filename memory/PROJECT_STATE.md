@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest exact-head CI verified SHA before this Chapter 06 update:** `0abd9fa1443216110b49525a4451a158b42bac04` (Push CI #1141 success; scaffold + KiCad success). Chapter 06 content commit exact-head CI must be verified separately.  
+**Latest exact-head Push CI verified SHA:** `18a29959818bf2cbdb9787e55257d45c388fbb78` (Push CI #1154, Completed/Success; 86 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1151,3 +1151,14 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Chapter 07 contains 18 formula reading cards and a derivation supplement; 1-phase 220 VAC and 3-phase 380 VAC remain separate iX7-style product input variants; BOOSTXL low-voltage evaluation remains separate.
 - Remaining work: independent expert review, detailed rectifier waveform/time-domain analysis, Korean table/terminology audit and actual iX7 SKU manual/rating review. No physical test.
 - The metadata update commit below requires its own exact-head CI check. Preserve NO STACK / NO POWER.
+
+
+## 2026-12-01 — Latest live closeout and active task
+- Active branch HEAD: 18a29959818bf2cbdb9787e55257d45c388fbb78.
+- Push CI #1154 / run 46570955514: Completed / Success on the exact active HEAD.
+- Scaffold: 86 tests, OK. KiCad job: success. ERC: 0 errors / 0 warnings. DRC: 0 geometry violations, 37 unconnected pads remain at placement-only stage; no routed/finished PCB claim.
+- PR #3 Open/Draft/Unmerged and head matches the active SHA. PR #4 Open/Draft/Unmerged. PR-triggered CI lookup for the exact SHA returned no run; PR CI is unverified.
+- Chapter 07: 18 formula reading cards, derivation supplement, separate single-phase 220 VAC / three-phase 380 VAC iX7-style input variants, BOOSTXL low-voltage evaluation separate. First-pass content and regression tests pass; chapter remains partial.
+- Active next task: Chapter 07 independent review and detailed rectifier waveform/time-domain analysis, followed by remaining Korean table/terminology audit. Chapter 08 is queued after the Chapter 07 review gate.
+- TIDUF67 is the corrected TI reference number; remove the stale TIDUF77 typo from old Chapter 06 records.
+- NO STACK / NO POWER; no local-device access or physical test.

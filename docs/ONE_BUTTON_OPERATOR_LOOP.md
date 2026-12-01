@@ -26,15 +26,15 @@
 
 ## 활성 다음 작업
 
-### Engineering Academy Chapter 07 — DC 링크와 3상 인버터 모델
+### Engineering Academy Chapter 07 — 독립 검토와 잔여 검증
 
-**범위:** Chapter 06 모터 모델에서 정의한 역기전력·토크·전압/전류 한계를 2레벨 3상 인버터와 DC 링크 모델에 연결한다. 단상 220 VAC 및 삼상 380 VAC 입력 변형을 구분하고, 정류·DC 링크·전압 여유·PWM/SVPWM·데드타임·회생 에너지의 관계를 출처 기반으로 검토한다. BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+**범위:** Chapter 07의 18개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
 
-**선정 이유:** 모터의 요구 전압·전류·회생 전력과 드라이브 전력변환부를 연결하는 다음 필수 모델이다. Chapter 06의 실제 모터 파라미터가 TBD여도 일반 모델·가상 계산·요구사항 경계를 정리할 수 있다.
+**선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. 삼상 정류기 파형·충전 도통각과 실제 ripple/ESR 조건을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
 
-**완료 기준:** 표시/인라인 수식의 평문 변환, 한국어 독음·기호·단위·조건·차원 검산, 단상/삼상 정류 경계, DC-link ripple/energy, 2-level bridge, modulation voltage limits, regeneration/braking constraints, independent source review, numerical recomputation and regression tests. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
+**완료 기준:** 18개 카드와 핵심 유도식의 부호·단위·조건·차원 검산, 삼상 6펄스 평균/피크·ripple·충전 도통각의 독립 재계산, 단상/삼상 커패시터 모델 한계 확인, 공식 출처 대조와 전체 회귀 테스트를 완료한다. 잔여 표·용어 한국어 감사도 완료한다. 실제 AC 입력/전원 인가/하드웨어 시험은 하지 않는다.
 
-**차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
+**차단/안전 경계:** iX7 모델별 AC 결선·정격, DC-link 설계 정격, 회생 흡수 경로, 부품 정격은 공식 SKU 자료와 독립 검토 전까지 TBD. Chapter 07은 문서 검토만 수행하며 물리 검증을 주장하지 않는다. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged.
 
 ### AEL-002 — 실제 제품 설계 및 저전압 제어 보드 KiCad 구현
 
@@ -315,14 +315,14 @@ Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r
 **Next active Academy task:** Chapter 06 — motor electrical, mechanical and thermal models. The current Chapter 06 source still contains the stale phrase that AEL-002 begins as a 24–48 VDC product and should be corrected to the iX7 product requirements (single-phase 220 VAC and three-phase 380 VAC variants), while keeping low-voltage evaluation as a separate path. Chapter 06 contains 86 display-math blocks and 147 inline math expressions; apply full readability conversion, source cross-check, data-sheet convention checks, example recalculation and regression tests.
 
 
-**Chapter 06 closeout (2026-12-01):** 86 display equations and 147 inline expressions were converted to readable plain text/Unicode; 17 core equation cards were added. TI TIDUF77, imperix TN111, MathWorks PMSM DQ0, Kollmorgen terminology and NASA lumped-mass thermal model were cross-checked. Numerical examples were recalculated. Chapter 06 remains **partial** for remaining table/terminology localization and independent review. Actual motor parameters remain TBD. iX7 220/380 VAC input variants remain separate; BOOSTXL is a distinct low-voltage evaluation path. NO STACK / NO POWER.
+**Chapter 06 closeout (2026-12-01):** 86 display equations and 147 inline expressions were converted to readable plain text/Unicode; 17 core equation cards were added. TI TIDUF67, imperix TN111, MathWorks PMSM DQ0, Kollmorgen terminology and NASA lumped-mass thermal model were cross-checked. Numerical examples were recalculated. Chapter 06 remains **partial** for remaining table/terminology localization and independent review. Actual motor parameters remain TBD. iX7 220/380 VAC input variants remain separate; BOOSTXL is a distinct low-voltage evaluation path. NO STACK / NO POWER.
 
 
 ## 2026-12-01 — Chapter 07 closeout and next task
 
 Chapter 07 received a first-pass technical and numerical review. It distinguishes single-phase 220 VAC and three-phase 380 VAC iX7-style product input variants, keeps BOOSTXL-3PHGANINV low-voltage evaluation separate, and documents rectifier/PFC/AFE choices, DC-link energy/ripple/capacitor sizing, 2-level VSI states, SPWM/SVPWM voltage limits, deadtime, losses, precharge/discharge and regeneration/brake chopper models. Eighteen formula reading cards include Korean readings, symbols/units, assumptions, dimensional checks and AEL-002 relevance. Chapter 07 remains **partial** pending remaining language review and independent engineering review. No physical test or high-voltage design release is claimed. **NO STACK / NO POWER**.
 
-**Next active task:** Chapter 08 — Clarke/Park transforms and PMSM FOC. Re-read Chapters 06–07, verify coordinate/normalization/sign conventions and DC-bus voltage limits before connecting the inverter model to current control.
+**Next active task:** Chapter 07 independent review — verify rectifier waveform and capacitor recharge conduction-angle models, cross-check ripple/ESR and source applicability, finish Korean table/terminology audit. Chapter 08 Clarke/Park transforms and PMSM FOC begins only after the Chapter 07 review gate passes.
 
 **Canonical continuation prompt for both controls:**
 

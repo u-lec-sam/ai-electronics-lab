@@ -103,3 +103,12 @@
 - ERC: 0 errors, 0 warnings. DRC: 0 geometry violations; 37 unconnected pads remain at placement-only stage. The board is not routed or electrically complete.
 - PR-triggered CI lookup returned no run for this SHA; PR CI remains unverified.
 - This CI validates the Chapter 07 derivation supplement and regression suite at this exact SHA. The metadata closeout commit that records these results needs its own exact-head check.
+
+
+## Final exact-head closeout — Push CI #1154
+- Active branch exact HEAD: 18a29959818bf2cbdb9787e55257d45c388fbb78.
+- Push CI #1154 / run 46570955514: Completed / Success; scaffold 86 tests OK; KiCad job success.
+- ERC 0 errors / 0 warnings. DRC 0 geometry violations; 37 unconnected pads remain at placement-only stage. No routed/finished PCB claim.
+- PR #3 Open/Draft/Unmerged with matching head; PR #4 Open/Draft/Unmerged. No PR-triggered workflow run returned for this SHA, so PR CI is unverified.
+- Corrected stale TIDUF77 references in LANGUAGE_AUDIT and ONE_BUTTON_OPERATOR_LOOP to TIDUF67.
+- Active next task remains Chapter 07 independent review: detailed 6-pulse rectifier waveform/charging conduction-angle model, ripple-current/ESR analysis and remaining Korean table/terminology audit. Chapter 08 is queued after the Chapter 07 review gate.
