@@ -19,8 +19,19 @@ def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
     w=2*math.pi*f; vp=math.sqrt(2/3)*vll; p6=1/(6*f); tau=rl*c
     def gap(t):
         return math.sqrt(3)*vp*math.cos(math.pi/6+w*t-math.pi/3)-v0*math.exp(-t/tau)
-    lo,hi=0.,p6
-    if gap(lo)>=0 or gap(hi)<=0: raise ValueError("not the paper's DCM turn-on mode")
+    lo=0.0
+    hi=None
+    previous_t=0.0
+    previous_gap=gap(previous_t)
+    for j in range(1,1001):
+        candidate_t=p6*j/1000.0
+        candidate_gap=gap(candidate_t)
+        if previous_gap<=0.0 and candidate_gap>=0.0:
+            lo,hi=previous_t,candidate_t
+            break
+        previous_t,previous_gap=candidate_t,candidate_gap
+    if hi is None:
+        raise ValueError("no diode turn-on crossing exists in the 60-degree interval")
     for _ in range(64):
         m=(lo+hi)/2
         if gap(m)>0: hi=m
@@ -29,7 +40,7 @@ def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
     if return_waveform:
         n=max(1,math.ceil(ton/dt))
         for j in range(n+1):
-            x=ton*j/n; wave.append((x,v0*math.exp(-x/tau),0.))
+            x=ton*j/n; v=v0*math.exp(-x/tau); wave.append((x,v,0.,-v/rl))
     toff=None
     while t<p6:
         h=min(dt,p6-t)
@@ -44,16 +55,16 @@ def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
             he=(a+b)/2
             i,bus=_rk4(t,(i,bus),he,vpeak=vp,w=w,r=r,l=l,c=c,rl=rl)
             toff=t+he; i=0.
-            if return_waveform: wave.append((toff,bus,0.))
+            if return_waveform: wave.append((toff,bus,0.,-bus/rl))
             break
         i,bus=nxt; t+=h
-        if return_waveform: wave.append((t,bus,i))
+        if return_waveform: wave.append((t,bus,i,i-bus/rl))
     if toff is None: raise ValueError("current did not extinguish in the 60-degree interval")
     bend=bus*math.exp(-(p6-toff)/tau)
     if return_waveform:
         n=max(1,math.ceil((p6-toff)/dt))
         for j in range(1,n+1):
-            x=toff+(p6-toff)*j/n; wave.append((x,bus*math.exp(-(x-toff)/tau),0.))
+            x=toff+(p6-toff)*j/n; v=bus*math.exp(-(x-toff)/tau); wave.append((x,v,0.,-v/rl))
     return {"ton":ton,"eta":toff-ton,"toff":toff,"vton":v0*math.exp(-ton/tau),
             "bend":bend,"period6":p6,"wave":wave if return_waveform else None}
 
@@ -88,7 +99,16 @@ def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
          "integration_step_s":integration_step_s,
          "reference":"Lian, Perkins & Lehn, IEEE TPWRD 23(2), 2008, Table I",
          "waveform_scope":"one-sixth-period DCM; two conducting diodes; resistive DC load"}
-    if return_waveform: out["waveform"]=s["wave"]
+    if return_waveform:
+        out["waveform"]=s["wave"]
+        rows=s["wave"]
+        out["vdc_min_V"]=min(row[1] for row in rows)
+        out["vdc_max_V"]=max(row[1] for row in rows)
+        out["vdc_mean_V"]=sum(row[1] for row in rows)/len(rows)
+        out["vdc_ripple_pp_V"]=out["vdc_max_V"]-out["vdc_min_V"]
+        out["rectifier_peak_A"]=max(row[2] for row in rows)
+        out["rectifier_rms_A"]=math.sqrt(sum(row[2]**2 for row in rows)/len(rows))
+        out["capacitor_rms_A"]=math.sqrt(sum(row[3]**2 for row in rows)/len(rows))
     return out
 
 def iterate_transient_segments(*,initial_bus_V=285.,max_segments=120,tolerance_V=1e-8,**kw):
