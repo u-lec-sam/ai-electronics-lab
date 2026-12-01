@@ -425,3 +425,19 @@
 
 
 - [ ] 정확한 capacitor series가 정해지면 해당 datasheet의 ESR(f,T), K_f, rated ripple, core/can thermal limits, life curve를 사용해 정량 검토를 완료한다.
+
+
+
+### Chapter 07 — capacitor-input phase-resolved rectifier extension
+- [ ] New phase-resolved capacitor-input model independently reproduces documented benchmark values with a timestep-convergence check.
+- [x] Model distinguishes capacitor-input pulsed current from continuous-current DC-choke assumptions and existing DC-side equivalent R-L model.
+- [x] Model exposes upper/lower diode selection and a bounded one-group-at-a-time 3-diode overlap approximation; detailed simultaneous transitions remain an explicit limitation.
+- [x] DC-link capacitor state is integrated from energy balance, not a constant-current ripple shortcut.
+- [x] Q_rr triangular stress pulse satisfies integral Q_rr and I_RRM=2×Q_rr/t_rr, and is decoupled from bus/source state.
+- [x] Q_rr dependence on I_F, di/dt, V_R and T_j is stated; no generic diode value is selected.
+- [x] iX7 single-phase 220 VAC / three-phase 380 VAC product variants remain separate from 24–48 VDC evaluation candidate and BOOSTXL 12–60 VDC EVM.
+- [ ] Run new and all existing regression tests without deletion/weakening; independently check numerical output and timestep sensitivity.
+- [ ] Exact final SHA Push CI and PR-triggered CI inspected separately; no pending job is treated as success.
+- [ ] Chapter, source register, dashboard, project state, language audit and operator loop re-fetched; complete diff reviewed.
+- [ ] Exact diode/capacitor series parameters remain symbolic until selected-part datasheets and conditions are available.
+- [ ] NO STACK / NO POWER; no assembly, energization, motor drive, HIL or physical test.
