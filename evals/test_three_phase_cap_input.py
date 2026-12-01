@@ -13,7 +13,19 @@ class CapacitorInputPhaseResolvedTests(unittest.TestCase):
         self.assertGreaterEqual(r["rectifier_peak_A"], r["rectifier_rms_A"])
         self.assertLess(r["max_phase_kcl_error_A"], 1e-10)
         self.assertGreater(r["commutation_events"], 0)
+
+
+    def test_three_diode_overlap_in_current_carrying_commutation_case(self):
+        r = simulate_capacitor_input_rectifier(
+            line_voltage_V=380.0, frequency_Hz=50.0,
+            phase_resistance_ohm=1.0, phase_inductance_H=0.005,
+            capacitance_F=2200e-6, load_power_W=1000.0,
+            timestep_s=2e-6, cycles=1,
+            initial_dc_voltage_V=520.0, initial_current_A=2.0,
+        )
+        self.assertGreater(r["commutation_events"], 0)
         self.assertGreater(r["three_diode_sample_fraction"], 0.0)
+        self.assertLess(r["max_phase_kcl_error_A"], 1e-10)
 
     def test_qrr_is_bounded_triangular_stress_only_input(self):
         base = simulate_capacitor_input_rectifier(cycles=3, timestep_s=2e-6)
