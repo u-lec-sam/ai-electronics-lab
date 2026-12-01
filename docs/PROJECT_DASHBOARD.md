@@ -17,7 +17,7 @@
 | 활성 다음 작업 | Chapter 07 외부 기준 파형 재현, 장시간 정상상태·다이오드 complementarity 검증 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 | 765 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 | 766 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.

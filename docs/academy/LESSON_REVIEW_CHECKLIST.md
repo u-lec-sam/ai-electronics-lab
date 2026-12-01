@@ -439,8 +439,10 @@
 - [x] Preliminary midpoint dt=0.50→0.25 µs comparison is within about 4.7% for key metrics; not a full convergence proof.
 - [ ] Reproduce a published/PLECS finite-R/L capacitor-input waveform using matching load/source/diode assumptions.
 - [ ] Extend to longer periodic steady state and higher-order timestep convergence.
-- [ ] Verify all six branch-current complementarity and current-zero transitions without threshold chatter.
-- [ ] Exact final SHA Push CI and PR CI inspected separately.
+- [x] Verify six diode branch-current complementarity and sum(upper)=sum(lower), with no same-phase upper/lower simultaneous current, at every returned waveform sample.
+- [ ] Validate current-zero event timing and transition-counter hysteresis sensitivity against an external waveform.
+- [x] Exact code/test SHA 855e2694ce493c2e4fcc017ea11a769541828880 Push CI run 46602458428 completed successfully (103 tests; KiCad success).
+- [ ] Exact-SHA PR-triggered CI was not found; PR CI remains unverified.
 - [x] Re-fetch all 11 changed files, inspect complete compare diff and update experiment record/dashboard/project state/operator loop.
 - [ ] Keep exact diode/capacitor series symbolic until selected-part datasheets exist.
 - [ ] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
