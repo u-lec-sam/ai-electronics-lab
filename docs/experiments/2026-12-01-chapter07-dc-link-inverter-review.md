@@ -248,3 +248,13 @@
 - Initial model/content SHA `5bdeb7375bc6b1555222a3a280aa1f6848bed51a`, Push run 46588754438: scaffold failed 1 of 98 tests. All pre-existing tests passed; failure was the new nominal-case assertion requiring a nonzero sampled three-diode overlap. For the nominal capacitor-input case the conduction pulse did not overlap the phase transition, so that expectation was not physically guaranteed.
 - Corrective change: add explicit initial DC voltage/current conditions for a deliberately current-carrying commutation transient; move the overlap assertion into a separate stress-case regression. The nominal case continues to check finite states, current RMS/peak ordering, commutation count and phase KCL. No existing test was deleted or weakened.
 - Corrected code SHA `2995f4c6c3152750f4d8dc9656ee21ea67581106`; corrected test SHA `fbefe44a1047d0063911ab157702893d7dfc8b9d`. New exact-head CI and PR CI have not yet been observed at the time of this note.
+
+
+
+## Exact-head closeout — 2026-12-01
+- Final reviewed content SHA `4f3fb28556121d4d90333d774f7b85cdf798bc5e`; exact-head Push CI run [46588954064](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064) **Success**.
+- Scaffold: **99 tests passed**, including new nominal-state, Q_rr bound, source-inductance/capacitance sensitivity and current-carrying three-diode commutation regression. Existing tests retained.
+- KiCad: **Success**; ERC 0 errors/0 warnings; DRC 0 geometry violations; 37 unconnected pads remain intentionally at placement-only checkpoint; 0 footprint errors. Artifact [15458711235](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064/artifacts/15458711235).
+- Exact-SHA PR-triggered CI lookup returned no run; PR CI is unverified. PR #3 remains Open/Draft/Unmerged; PR #4 Open/Draft.
+- Independent analytical checks: 380 V line-line RMS gives 537.40 V ideal peak; 1.35×380 V gives 513 V continuous-current average approximation; Q_rr=1 µC and t_rr=4 µs give triangular I_RRM=0.5 A. These do not validate the dynamic waveform solver.
+- Remaining engineering gate: independently benchmark the new capacitor-input waveform and demonstrate timestep convergence. The present model uses a line-pair R-L state and sequential one-group-at-a-time overlap; it is not a full six-independent-diode nonlinear switching model. No exact diode/capacitor series selected. **NO STACK / NO POWER**.
