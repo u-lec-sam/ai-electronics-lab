@@ -55,3 +55,12 @@ The paper's Table I provides switching instants and v_dc at turn-on, but the plo
 - Added a matched-condition regression using 120 V phase RMS / 60 Hz / 1 mΩ per phase / 0.1 mH per phase / 1000 µF / 25 Ω / zero ideal diode drop. It compares full-model scalar waveform metrics and checks every sample's phase KCL and diode complementarity.
 - This is a code-to-code independent MNA comparison. It does not assert that the full-model waveform is pointwise identical to the paper's reduced two-diode DCM sampled-data solution; Table I switching instants remain tested by the separate Lian DCM periodic reference.
 - Exact-head Push CI and PR CI are still pending; do not promote the candidate to verified until both are checked separately.
+
+## Figure 10/11 harmonic reconstruction and digitization
+
+- Inspected the author-hosted PDF images for printed pages 1093 and 1094. Figure 10 uses a 0–14 A linear axis and plots complex current space-vector harmonics at orders −17, −11, −5, 1, 7, 13, 19. Figure 11 uses a 0.01–400 V logarithmic axis and plots DC-link voltage harmonics at orders 0, 6, 12, 18.
+- Added full-cycle reconstruction: repeat the 60° DCM segment six times, rotate the two conducting phase pair each sector, calculate the Clarke complex space vector, and extract Fourier coefficients. DC voltage harmonics are extracted separately.
+- Approximate Figure 10 Sampled-Data bar reads (A): {−17: 0.95, −11: 5.10, −5: 11.10, 1: 13.30, 7: 9.30, 13: 3.20, 19: 0.90}. Model coefficients: {−17: 0.959, −11: 5.077, −5: 11.158, 1: 13.305, 7: 9.290, 13: 3.206, 19: 0.850}.
+- Approximate Figure 11 Sampled-Data bar reads (V): {0: 285, 6: 7.8, 12: 1.55, 18: 0.22}. Model Fourier amplitudes: {0: 290.13, 6: 7.860, 12: 1.571, 18: 0.220}.
+- Regression tolerances account for manual raster/axis reads: current max(0.25 A, 6%); voltage {0: 10 V, 6: 1.0 V, 12: 0.25 V, 18: 0.05 V}. These are visual digitization targets, not exact source tables.
+- Added a test for these harmonic targets. CI has not yet run/been verified for the current exact HEAD.
