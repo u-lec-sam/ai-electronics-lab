@@ -68,6 +68,41 @@ def _segment(v0,*,vll,f,r,l,c,rl,dt,return_waveform=False):
     return {"ton":ton,"eta":toff-ton,"toff":toff,"vton":v0*math.exp(-ton/tau),
             "bend":bend,"period6":p6,"wave":wave if return_waveform else None}
 
+def _time_weighted_waveform_metrics(rows):
+    """Integrate piecewise-linear waveform samples on their actual nonuniform time grid."""
+    if len(rows) < 2:
+        raise ValueError("at least two waveform samples are required")
+    duration = rows[-1][0] - rows[0][0]
+    if duration <= 0.0:
+        raise ValueError("waveform timestamps must span a positive duration")
+    integrals = [0.0, 0.0, 0.0, 0.0]
+    for left, right in zip(rows, rows[1:]):
+        dt = right[0] - left[0]
+        if dt <= 0.0:
+            raise ValueError("waveform timestamps must be strictly increasing")
+        for column in range(1, 4):
+            a, b = left[column], right[column]
+            # Exact integral of y and y^2 for the linear segment joining a and b.
+            integrals[column] += dt * (a + b) / 2.0
+            integrals[0] += 0.0
+    squares = [0.0, 0.0, 0.0]
+    for left, right in zip(rows, rows[1:]):
+        dt = right[0] - left[0]
+        for index, column in enumerate((1, 2, 3)):
+            a, b = left[column], right[column]
+            squares[index] += dt * (a*a + a*b + b*b) / 3.0
+    mean_v = integrals[1] / duration
+    return {
+        "vdc_mean_V": mean_v,
+        "rectifier_rms_A": math.sqrt(squares[1] / duration),
+        "capacitor_rms_A": math.sqrt(squares[2] / duration),
+        "rectifier_mean_A": integrals[2] / duration,
+        "capacitor_mean_A": integrals[3] / duration,
+        "waveform_duration_s": duration,
+        "waveform_integration": "exact piecewise-linear time-weighted integrals on nonuniform event grid",
+    }
+
+
 def _harmonic_summaries(segment_wave, frequency_Hz, step_s):
     """Reconstruct six 60-degree sectors and extract complex space-vector/DC harmonics."""
     period=1.0/frequency_Hz
@@ -157,11 +192,9 @@ def solve_lian_2008_dcm(*,line_voltage_rms_V=120*math.sqrt(3),frequency_Hz=60.,
         rows=s["wave"]
         out["vdc_min_V"]=min(row[1] for row in rows)
         out["vdc_max_V"]=max(row[1] for row in rows)
-        out["vdc_mean_V"]=sum(row[1] for row in rows)/len(rows)
+        out.update(_time_weighted_waveform_metrics(rows))
         out["vdc_ripple_pp_V"]=out["vdc_max_V"]-out["vdc_min_V"]
         out["rectifier_peak_A"]=max(row[2] for row in rows)
-        out["rectifier_rms_A"]=math.sqrt(sum(row[2]**2 for row in rows)/len(rows))
-        out["capacitor_rms_A"]=math.sqrt(sum(row[3]**2 for row in rows)/len(rows))
         out.update(_harmonic_summaries(rows,frequency_Hz,integration_step_s))
     return out
 
