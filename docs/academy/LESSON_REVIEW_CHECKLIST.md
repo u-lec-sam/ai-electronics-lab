@@ -463,3 +463,11 @@
 - [ ] Preserve the independent active-set MNA reference, six branch currents under three-phase KCL, and the 0.50 / 0.25 / 0.125 µs constant-power convergence regression.
 - [ ] Re-fetch all changed files, inspect complete diff, and verify exact-head Push CI and PR CI separately.
 - [ ] Preserve iX7 220 VAC single-phase / 380 VAC three-phase variants, AEL-002 24–48 VDC evaluation candidate vs BOOSTXL 12–60 VDC EVM, PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER.
+
+### 2026-12-01 — full-model resistive-load extension
+
+- [ ] Add a selectable equivalent-resistive DC load to the full six-diode phase-current solver, with constant-power remaining the unchanged default.
+- [ ] Extend the independent active-set MNA reference to the same resistive load law and compare full-model waveform/scalar results.
+- [ ] Verify per-sample 3-phase KCL, six branch-current direction/complementarity and sum(upper)=sum(lower) for the resistive case.
+- [ ] Keep the reduced Lian two-diode DCM periodic map distinct from the full six-diode MNA model.
+- [ ] Inspect exact-head Push CI and PR CI separately; no PR run found is not a pass.
