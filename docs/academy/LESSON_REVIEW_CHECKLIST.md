@@ -487,3 +487,10 @@
 - [ ] Confirm exact-zero endpoint detection does not double-count the following interval.
 - [ ] Confirm diagnostic transition hysteresis changes only counters, not electrical waveforms or current-zero events.
 - [ ] Preserve the independent active-set MNA comparison and separate reduced DCM / full six-diode model scopes.
+
+### Closeout and source-review corrections
+
+- [ ] Confirm the new Lian and six-diode test files parse and run in exact-head Push CI; escaped newline syntax issues were caught by diff review and corrected, but no local test run is claimed.
+- [ ] Inspect exact-head PR CI independently; no run returned is not a pass.
+- [ ] Obtain Push CI through an Actions run-list interface; if unavailable, retain explicit unverified status.
+- [ ] Verify Fig. 11 zero-order DC digitization target uses approximately 290 V, not the earlier rough 285 V read.
