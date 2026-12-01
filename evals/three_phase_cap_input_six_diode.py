@@ -120,6 +120,11 @@ def simulate_six_diode_cap_input(
     samples = []
     previous_i = [0.0, 0.0, 0.0]
     qrr_events = 0
+    previous_upper = set()
+    previous_lower = set()
+    upper_switches = 0
+    lower_switches = 0
+    simultaneous_group_switch_samples = 0
 
     def rhs(time_s, currents, energy):
         vdc = math.sqrt(max(1.0, 2.0 * energy / capacitance_F))
@@ -183,6 +188,15 @@ def simulate_six_diode_cap_input(
                 ):
                     qrr_events += 1
 
+        active_upper = {p for p, x in enumerate(phase_i) if x > current_tolerance_A}
+        active_lower = {p for p, x in enumerate(phase_i) if x < -current_tolerance_A}
+        upper_changed = active_upper != previous_upper
+        lower_changed = active_lower != previous_lower
+        upper_switches += int(upper_changed)
+        lower_switches += int(lower_changed)
+        simultaneous_group_switch_samples += int(upper_changed and lower_changed)
+        previous_upper, previous_lower = active_upper, active_lower
+
         if t >= eval_start:
             vdc = math.sqrt(2.0 * energy_J / capacitance_F)
             i_upper = [max(x, 0.0) for x in phase_i]
@@ -197,6 +211,9 @@ def simulate_six_diode_cap_input(
 
     result = _metrics(samples, qrr_C, trr_s, current_tolerance_A)
     result["qrr_event_count"] = qrr_events
+    result["upper_group_switches"] = upper_switches
+    result["lower_group_switches"] = lower_switches
+    result["simultaneous_group_switch_samples"] = simultaneous_group_switch_samples
     result["integrator"] = "explicit midpoint / RK2"
     result["phase_resistance_ohm"] = list(r)
     result["phase_inductance_H"] = list(inductance)
