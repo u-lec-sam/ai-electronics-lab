@@ -218,3 +218,26 @@
 - Scaffold 93 tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations; 37 unconnected pads remain.
 - PR CI lookup returned no run.
 - Corrected the distinction between manufacturer-derived core temperature rise and can temperature: T_core=T_amb+ΔT_core; T_can≈T_amb+P_ESR,total×R_th,can-amb (Kolar-Round Eq. 1). Added regression assertions. No exact capacitor series or numerical thermal limit claimed.
+
+
+
+## 2026-12-01 — 커패시터 입력형 위상별 정류 모델 구현
+
+### 개발 산출물
+- `evals/three_phase_cap_input.py`: 삼상 위상전압, 상별 소스 R_s/L_s, 상단/하단 다이오드 선택, 한 그룹씩 전류가 이동하는 3-diode overlap 근사, DC 링크 커패시터 에너지 상태를 연결한 교육용 하이브리드 모델.
+- `evals/test_three_phase_cap_input.py`: 정상 상태 유한성, 상전류 KCL, 3-diode 상태, Q_rr 전하/피크, 소스 인덕턴스 및 커패시턴스 민감도, 잘못된 입력 거부 회귀 테스트. 기존 Chapter 07 테스트는 수정/삭제하지 않음.
+- Chapter 07, source register, checklist, language policy/audit, dashboard, project state 및 operator loop를 갱신.
+
+### 물리 모델의 경계
+- DC 커패시터 상태는 d(V_DC²)/dt=2×(V_DC×i_r−P_load)/C로 적분한다. 정류 소스 전류는 상별 R/L의 선간 루프 등가로 계산한다.
+- commutation overlap는 상단 또는 하단 그룹 한 번에 하나씩, 이전/새 다이오드 전류 분배 x로 근사한다. 두 그룹 동시 전이, 상세 비선형 다이오드, 기생 상호 인덕턴스, 온도 의존성은 모델에 없다.
+- Q_rr은 대칭 삼각형 스트레스 펄스 I_RRM=2×Q_rr/t_rr로만 계산하며 source/capacitor 상태에 되먹임하지 않는다. Q_rr/t_rr은 선택 부품 datasheet 시험 조건에 종속된다.
+- PLECS three-phase bridge 문서와 IET Di Gerlando et al.의 phase-resolved conduction-mode 논문을 토폴로지/상태 구분 교차자료로 사용했다. onsemi AND9987/D 및 Infineon IKD04N60RC2 datasheet는 Q_rr 의존성과 시험 조건의 중요성을 확인하는 참고자료이며 AEL-002 부품 선정 근거가 아니다.
+
+### 독립 계산·검증 게이트
+- 전원 기준값 재계산: V_LL,pk=√2×380=537.40 V; 연속 DC 전류 6펄스 평균 근사=1.35×380=513 V. 이는 커패시터 입력 모델의 출력 예측값과 혼동하지 않는다.
+- 삼각 Q_rr 예제: Q_rr=1 µC, t_rr=4 µs이면 I_RRM=2×1 µC/4 µs=0.5 A. 이 값은 가상 파라미터일 뿐 부품값이 아니다.
+- 기존 연속전류 모델의 기록된 독립 비교값: 평균 DC 출력 510.159 V vs 분석식 510.141 V, overlap 2.688° vs 2.693°. 신규 커패시터 입력 모델의 수치 결과/시간간격 수렴/독립 재계산은 CI 및 후속 해석으로 확인하기 전까지 미완료.
+- Exact-head Push CI 및 PR CI는 final SHA에서 별도 확인해야 한다. Pending/누락은 성공으로 간주하지 않는다.
+
+**제품/안전:** iX7-style 220 VAC 단상과 380 VAC 삼상 입력 변형 분리. AEL-002 24–48 VDC 평가 후보와 BOOSTXL 12–60 VDC EVM 별도. 실제 diode/capacitor series, ESR(f,T), K_f, 열/수명 파라미터는 미선정. **NO STACK / NO POWER**.
