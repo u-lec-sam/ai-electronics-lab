@@ -413,3 +413,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Extended full six-diode current-zero detection to include exact right-endpoint zero events without double-counting a zero-valued left endpoint.
 - Added matched-resistor current-zero event-order and 0.50/0.25/0.125 µs timing refinement tests, plus a resistive-case diagnostic hysteresis no-feedback regression.
 - Exact-head Push and PR CI remain to be inspected; tests are authored but not claimed to have passed CI.
+
+### 2026-12-01 — closeout findings after code-diff inspection
+
+- Exact piecewise-linear time weighting now replaces nonuniform sample-count averages in the reduced DCM reference. Synthetic mean/RMS regression added.
+- Current-zero event detection now includes exact right-endpoint zero crossings. Matched-resistor 0.50/0.25/0.125 µs event convergence and diagnostic hysteresis no-feedback tests added.
+- Active-set MNA result metadata now reports the selected load law; regression checks that the resistor case is not mislabeled constant-power.
+- Complete PR #3 diff was re-fetched (106 files); all 14 targeted code/test/documentation files are present. Individual commit patches were inspected. Code review caught escaped literal newline characters in two newly extended test files; both were corrected in dedicated commits before CI.
+- Latest code-bearing exact SHA checked: `dc123c49a0eac4e8f0e87794435279a05e53d116`. Exact-head PR-run lookup returned no runs and combined commit status returned no status contexts. Push CI remains unverified because no Actions run-list API is exposed by the available connector.
