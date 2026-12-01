@@ -255,5 +255,6 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertNotEqual(low["lower_group_switches"], high["lower_group_switches"])
         self.assertFalse(low["qrr_feedback_enabled"])
         self.assertFalse(high["qrr_feedback_enabled"])
-\nif __name__ == "__main__":
+
+if __name__ == "__main__":
     unittest.main()
