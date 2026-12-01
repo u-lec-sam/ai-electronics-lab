@@ -807,3 +807,10 @@ For the full model, (P_{load}=V_{dc}^2/R_L) and (i_{load}=V_{dc}/R_L). The exist
 - Figure 11, printed p.1094: Sampled-Data Model DC-link voltage harmonics, x-axis orders 0, 6, 12, 18; logarithmic amplitude axis 0.01–400 V. Approximate raster reads (V): 285, 7.8, 1.55, 0.22.
 - These are manually digitized plot estimates, not tabulated paper data. Regression tolerances explicitly include raster/bar/axis reading uncertainty: current max(0.25 A, 6%); voltage 10 V / 1.0 V / 0.25 V / 0.05 V respectively.
 - Repository harmonic reconstruction repeats the reduced 60° DCM segment over six sectors, maps the conducting phase pair into a Clarke complex space vector, and calculates complex Fourier coefficients. It is a model-to-figure digitization check, not a direct author-data comparison.
+
+### Numerical waveform measurement and event-time supplement
+
+- Reduced DCM waveform samples are event-grid samples, not uniformly spaced at every interval. Mean and RMS statistics must use actual timestamp spacing.
+- For a piecewise-linear segment with endpoint values a,b and duration Δt: integral(y dt)=Δt(a+b)/2; integral(y² dt)=Δt(a²+ab+b²)/3. These exact segment formulas support the documented time-weighted mean/RMS metrics.
+- Full six-diode current-zero timestamps are linearly interpolated across each sign crossing. Exact zero at the right endpoint is included; a zero-valued left endpoint moving away from zero is not counted twice.
+- The 0.50/0.25/0.125 µs event convergence regression and diagnostic hysteresis no-feedback test use the matched 120 V phase-RMS, 60 Hz, 1 mΩ, 0.1 mH, 1000 µF, 25 Ω resistive-load condition. They are numerical model tests, not physical switching measurements.
