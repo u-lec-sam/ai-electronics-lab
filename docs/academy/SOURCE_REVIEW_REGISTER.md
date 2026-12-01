@@ -814,3 +814,7 @@ For the full model, (P_{load}=V_{dc}^2/R_L) and (i_{load}=V_{dc}/R_L). The exist
 - For a piecewise-linear segment with endpoint values a,b and duration Δt: integral(y dt)=Δt(a+b)/2; integral(y² dt)=Δt(a²+ab+b²)/3. These exact segment formulas support the documented time-weighted mean/RMS metrics.
 - Full six-diode current-zero timestamps are linearly interpolated across each sign crossing. Exact zero at the right endpoint is included; a zero-valued left endpoint moving away from zero is not counted twice.
 - The 0.50/0.25/0.125 µs event convergence regression and diagnostic hysteresis no-feedback test use the matched 120 V phase-RMS, 60 Hz, 1 mΩ, 0.1 mH, 1000 µF, 25 Ω resistive-load condition. They are numerical model tests, not physical switching measurements.
+
+### Primary paper locator and figure-read correction
+
+K. L. Lian, B. K. Perkins, and P. W. Lehn, “Harmonic Analysis of a Three-Phase Diode Bridge Rectifier Based on Sampled-Data Model,” IEEE Transactions on Power Delivery, vol. 23, no. 2, pp. 1088–1096, April 2008, DOI: 10.1109/TPWRD.2008.917671. Author-hosted PDF: https://www.ele.utoronto.ca/wp/wp-content/uploads/2014/11/K_L_Lian-J27.pdf. DCM parameter set and Table I are on printed p.1093; Fig. 10 is on p.1093; Fig. 11 is on p.1094. The zero-order Fig. 11 DC component is approximately 290 V from the plotted bar (the y-axis major grid reaches 300 V); 290 V replaces the earlier 285 V rough read. Harmonic bar estimates remain plot-digitization approximations, not tabulated values.
