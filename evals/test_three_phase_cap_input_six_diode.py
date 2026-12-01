@@ -239,6 +239,10 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         ]
         self.assertEqual(key_lists[0], key_lists[1])
         self.assertEqual(key_lists[1], key_lists[2])
+        print("Lian matched current-zero event times [us] by timestep:", {
+            str(step): [round(item[0] * 1e6, 6) for item in run["phase_current_zero_events_s"]]
+            for step, run in zip((0.50e-6, 0.25e-6, 0.125e-6), runs)
+        })
         for coarse, medium, fine in zip(events[0], events[1], events[2]):
             self.assertEqual(coarse[1:], fine[1:])
             self.assertEqual(medium[1:], fine[1:])
@@ -274,8 +278,39 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         self.assertFalse(low["qrr_feedback_enabled"])
         self.assertFalse(high["qrr_feedback_enabled"])
 
+
+    def test_harmonic_analyzer_recovers_known_balanced_fundamental_and_dc_ripple(self):
+        count = 6000
+        frequency = 60.0
+        timestep = 1.0 / (frequency * count)
+        current_peak = 7.0
+        dc_voltage = 500.0
+        sixth_harmonic_peak = 4.0
+        samples = []
+        for index in range(count):
+            angle = 2.0 * math.pi * index / count
+            phases = (
+                current_peak * math.sin(angle),
+                current_peak * math.sin(angle - 2.0 * math.pi / 3.0),
+                current_peak * math.sin(angle + 2.0 * math.pi / 3.0),
+            )
+            bus = dc_voltage + sixth_harmonic_peak * math.cos(6.0 * angle)
+            samples.append((bus, 0.0, 0.0, phases))
+        result = analyze_three_phase_harmonics(
+            samples, frequency_Hz=frequency, timestep_s=timestep)
+        current = result["space_vector_current_harmonics_A"]
+        voltage = result["dc_voltage_harmonics_V"]
+        self.assertAlmostEqual(current["1"], current_peak, places=10)
+        for order in ("-17", "-11", "-5", "7", "13", "19"):
+            self.assertLess(current[order], 1e-10, f"current harmonic h={order}")
+        self.assertAlmostEqual(voltage["0"], dc_voltage, places=10)
+        self.assertAlmostEqual(voltage["6"], sixth_harmonic_peak, places=10)
+        for order in ("12", "18"):
+            self.assertLess(voltage[order], 1e-10, f"DC voltage harmonic h={order}")
+
     def test_lian_matched_full_six_diode_waveforms_and_harmonics(self):
-        step = 0.5e-6
+        # Integer samples per line cycle avoid Fourier-window leakage.
+        step = 1.0 / (60.0 * 30000.0)
         lian = solve_lian_2008_dcm(integration_step_s=step, return_waveform=True)
         parameters = dict(
             line_voltage_V=lian["line_voltage_rms_V"],
@@ -301,7 +336,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         # Compare the full six-diode bus/rectifier/capacitor traces against
         # the independently integrated two-diode DCM segment repeated 6x.
         period6 = 1.0 / (6.0 * lian["frequency_Hz"])
-        start_index = math.ceil((1.0 / lian["frequency_Hz"]) / step)
+        start_index = round((1.0 / lian["frequency_Hz"]) / step)
         lian_rows = lian["waveform"]
         for column, lian_column, limit in ((0, 1, 0.01), (1, 2, 0.12), (2, 3, 0.12)):
             actual, expected = [], []

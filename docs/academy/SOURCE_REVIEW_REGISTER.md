@@ -818,3 +818,12 @@ For the full model, (P_{load}=V_{dc}^2/R_L) and (i_{load}=V_{dc}/R_L). The exist
 ### Primary paper locator and figure-read correction
 
 K. L. Lian, B. K. Perkins, and P. W. Lehn, “Harmonic Analysis of a Three-Phase Diode Bridge Rectifier Based on Sampled-Data Model,” IEEE Transactions on Power Delivery, vol. 23, no. 2, pp. 1088–1096, April 2008, DOI: 10.1109/TPWRD.2008.917671. Author-hosted PDF: https://www.ele.utoronto.ca/wp/wp-content/uploads/2014/11/K_L_Lian-J27.pdf. DCM parameter set and Table I are on printed p.1093; Fig. 10 is on p.1093; Fig. 11 is on p.1094. The zero-order Fig. 11 DC component is approximately 290 V from the plotted bar (the y-axis major grid reaches 300 V); 290 V replaces the earlier 285 V rough read. Harmonic bar estimates remain plot-digitization approximations, not tabulated values.
+
+
+### Matched reduced-DCM / full six-diode MNA waveform and harmonic cross-check
+
+- The Lian reduced reference is a one-sixth-cycle DCM map with two conducting diodes, source loop 2R_s/2L_s, and resistive DC load. It is kept distinct from the full three-phase six-diode model.
+- For a phase-aligned comparison, the full production and independent active-set solvers accept phase_angle_rad; default 0 preserves the original phase origin, while −π/6 aligns the Lian line-to-line time reference. The full model starts at the reduced model's periodic DC bus boundary.
+- The full model's VDC, rectifier-current and capacitor-current traces are compared with the repeated 60° DCM segment. All three phase currents and six polarity-resolved diode branch currents are compared between the production midpoint solver and independently formulated active-set RK4 MNA.
+- Harmonics are computed from the Clarke complex space vector at h=−17,−11,−5,1,7,13,19 and the DC-link voltage at h=0,6,12,18. A synthetic balanced fundamental / sixth-order DC ripple test validates amplitude normalization. The matched test uses exactly 30,000 samples per 60-Hz cycle.
+- This is an analytical/code-to-code benchmark under ideal diode and matched resistive-load assumptions, not a PLECS/PSCAD execution or measurement. The reduced DCM model's two-diode mode does not establish equivalence to full MNA when three-diode overlap, CCM, reverse recovery or parasitic effects occur.

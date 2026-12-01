@@ -12,13 +12,13 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이번 작업 시작 HEAD | `ecaa93acbed3beb7732fa9bc86d4504fde365e1b` |
-| 최신 검증 코드·회귀 HEAD | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success |
-| 검증된 6다이오드 모델·회귀 SHA (Push CI #46606322278) | `faadc7bf56a89706b4a635e0dcc28613d6c105e8 — Success` |
-| 활성 다음 작업 | Lian sampled-data 해석과 부하 조건을 맞춘 분석 비교, 장시간 정상상태·current-zero 이벤트 민감도 검증 |
+| 이번 작업 시작 HEAD | `733a2f0488801c8cd6fdcad99e785e9c5068efd0` |
+| 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
+| 현재 6다이오드/Lian 코드 후보 | `3f707b264661dee033cf8775e4b15f5d3a9476a2` — Push CI #1289 / run 46659767939 진행 중 |
+| 활성 다음 작업 | exact-head Push CI #1289 결과 확인 후 파형·고조파·current-zero 수렴 결과를 기록하고 PR CI 별도 조회 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 (코드·회귀 SHA faadc7b 기준) | 768 commits ahead / 2 commits behind; 문서 closeout SHA 45ce6bb 기준 769 ahead / 2 behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 (현재 HEAD 3f707b 기준) | 843 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
@@ -421,3 +421,14 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Active-set MNA result metadata now reports the selected load law; regression checks that the resistor case is not mislabeled constant-power.
 - Complete PR #3 diff was re-fetched (106 files); all 14 targeted code/test/documentation files are present. Individual commit patches were inspected. Code review caught escaped literal newline characters in two newly extended test files; both were corrected in dedicated commits before CI.
 - Latest code-bearing exact SHA checked: `dc123c49a0eac4e8f0e87794435279a05e53d116`. Exact-head PR-run lookup returned no runs and combined commit status returned no status contexts. Push CI remains unverified because no Actions run-list API is exposed by the available connector.
+
+
+### 2026-12-01 — 최신 원격 재조회 및 full-model benchmark 추가
+
+- 현재 브랜치 시작 HEAD 733a2f0488801c8cd6fdcad99e785e9c5068efd0, main 7262e002473f1cc39924d5c803ba9ee557f6b819; 현재 코드 후보 3f707b264661dee033cf8775e4b15f5d3a9476a2, main 대비 843 ahead / 2 behind.
+- PR #3 Open/Draft/Unmerged, head 3f707b264661dee033cf8775e4b15f5d3a9476a2; PR #4 Open/Draft/Unmerged, head dce36180a6d96df1f094e727c38d280426868e2d. No merge/rebase/stack.
+- Exact candidate Push CI #1289 / run 46659767939 is a push event on SHA 3f707b264661dee033cf8775e4b15f5d3a9476a2; scaffold tests and KiCad install were still in progress at this refresh. The previous exact-head Push run #1288 on SHA 733a2f0488801c8cd6fdcad99e785e9c5068efd0 was cancelled by the next push, not a test failure.
+- PR-triggered run lookup for the PR #3 candidate returned no PR CI run. PR #4 exact head dce36180a6d96df1f094e727c38d280426868e2d has separate Push run 46380701050 and PR run 46380708639, both Completed / Success. These do not validate PR #3.
+- Discovered a reliable Actions retrieval fallback: exact SHA /commits/{sha}/check-runs returns check-run IDs and details URLs; fetch /actions/runs/{run_id} to inspect event/head SHA and /jobs for all jobs/steps. fetch_commit_workflow_runs remains PR-triggered-only; an empty result does not mean no Push run. This method is now added to the recursive-improvement protocol.
+- Added phase-aligned full six-diode vs Lian reduced DCM waveform comparison, independent active-set phase/diode branch waveform comparison, MNA current/voltage harmonic comparison, and a synthetic harmonic-normalization regression. Exact-head CI is pending; no test pass is claimed.
+- **NO STACK / NO POWER**; no local-device access; Q_rr remains symbolic/stress-only; iX7 220 VAC single-phase and 380 VAC three-phase separate; AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC.

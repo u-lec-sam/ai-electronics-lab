@@ -139,3 +139,16 @@
 - Compare aligned dynamic waveforms as well as scalar metrics; report the exact timestep grid and tolerances. A coarse-step failure must be recorded and corrected by refinement, not hidden by widening tolerances.
 - Keep independent numerical agreement separate from external PLECS/analytical validation and hardware measurement. If load models differ (constant power versus equivalent resistor), do not claim direct waveform agreement.
 - Do not infer continuous DC-choke current or overlap-angle results from capacitor-input pulse-current models.
+
+
+## GitHub Actions exact-SHA verification fallback
+
+GitHub Actions verification must distinguish workflow event type and exact commit SHA.
+
+1. Read GET /repos/{owner}/{repo}/commits/{sha}/check-runs for the exact candidate SHA. Each check run exposes head_sha, job name, state, conclusion and details_url; use the exact head_sha and the run ID in that URL.
+2. Fetch GET /repos/{owner}/{repo}/actions/runs/{run_id} and verify head_sha, event, status and conclusion. A push event is Push CI; pull_request is PR CI. A check run associated with a PR can still belong to a push event, so inspect the workflow run itself.
+3. Fetch /actions/runs/{run_id}/jobs and inspect every job/step. A completed KiCad job does not make the whole workflow successful while scaffold/tests are running or failed.
+4. fetch_commit_workflow_runs is PR-triggered-only in the current connector. An empty result from that wrapper does not prove that no Push run exists. The generic GitHub fetch action can retrieve known workflow-run IDs discovered through exact-SHA check-runs, but a dedicated Actions run-list/dispatch action is not exposed.
+5. Read /commits/{sha}/status separately. Zero combined status contexts do not imply that GitHub Actions check-runs are absent.
+6. If no exact-SHA check-run can be found, record the corresponding Push or PR CI as unverified. Never copy a success from a parent, previous, or different event SHA.
+

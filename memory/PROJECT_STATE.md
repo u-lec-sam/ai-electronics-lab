@@ -1,13 +1,13 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
-**Default branch:** `main`  
-**Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** 855e2694ce493c2e4fcc017ea11a769541828880 (Push CI run 46602458428, Completed/Success; 103 scaffold tests; KiCad job success; 43 schematic pin-to-net assignments and 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry violations; 37 expected unconnected pads). Exact-SHA PR-triggered CI was not found and remains unverified.  
-**Current main HEAD:** `7262e002473f1cc39924d5c803ba9ee557f6b819`  
-**PR #3 merge base:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`  
-**Branch divergence:** 766 commits ahead / 2 behind main; no rebase or merge performed.
-
+**Snapshot date:** 2026-12-01 (live GitHub refresh; matched Lian DCM/full six-diode MNA benchmark candidate)
+**Default branch:** `main`
+**Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
+**Last successful code/test baseline:** `faadc7bf56a89706b4a635e0dcc28613d6c105e8` (Push CI run 46606322278); later Lian/time-grid/resistive-load changes are not covered by that baseline.
+**Current candidate exact-head:** `3f707b264661dee033cf8775e4b15f5d3a9476a2`; Push CI run 46659767939 (#1289, `push`) was in progress at refresh; PR-triggered CI not observed.
+**Current main HEAD:** `7262e002473f1cc39924d5c803ba9ee557f6b819`
+**PR #3 merge base:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
+**Branch divergence:** 843 commits ahead / 2 behind main; no rebase or merge performed.
 ## Verified repository state
 
 - Public GitHub repository; connected GitHub integration has read/write permissions.
@@ -1412,3 +1412,18 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - All changed evaluation files were re-fetched. No literal escaped newline sequences remain in either edited unittest file. Individual commit patches were inspected; escaped newline defects were corrected before closeout. Test execution remains pending exact-head CI.
 - Lian source PDF was re-opened: DCM parameters R=0.001 Ω, L=0.1 mH, C=1000 µF, R_L=25 Ω and 120 V phase RMS at 377 rad/s; Table I Sampled-Data γ=0.72553 ms, η=1.6030 ms, v_dc(γ)=284.7951 V. Figure 10/11 values remain approximate plot digitizations; Fig. 11 DC zero-order target corrected to about 290 V.
 - Safety and scope preserved: **NO STACK / NO POWER**; no local-device access; iX7 220 VAC single-phase and 380 VAC three-phase separate; AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC; Q_rr symbolic/stress-only.
+
+
+## Session update — matched Lian/full-MNA cross-validation candidate
+
+- Refreshed main, active branch, PR #3/#4, dashboard, project state, recursive-improvement protocol, engineering rules, operator loop, Chapter 07, source register, checklist, language policy/audit, Lian experiment and CI workflow.
+- Active branch HEAD before the current engineering commit: 733a2f0488801c8cd6fdcad99e785e9c5068efd0; main: 7262e002473f1cc39924d5c803ba9ee557f6b819; compare was 842 ahead / 2 behind. After the code commit, current candidate is 3f707b264661dee033cf8775e4b15f5d3a9476a2, 843 ahead / 2 behind.
+- PR #3 remains Open/Draft/Unmerged and points to the active branch; PR #4 remains Open/Draft/Unmerged on its separate closeout branch. No merge/rebase/stack.
+- Exact candidate Push CI run #1289 / 46659767939 is event push on exact SHA 3f707b264661dee033cf8775e4b15f5d3a9476a2. At the last check, scaffold unittest discovery and KiCad CLI installation were in progress. Prior Push run #1288 on SHA 733a2f0488801c8cd6fdcad99e785e9c5068efd0 was cancelled by the subsequent push; it is not a failure and provides no pass evidence.
+- PR-triggered CI for PR #3 exact candidate was not observed. PR #4's exact head dce36180a6d96df1f094e727c38d280426868e2d has Push run 46380701050 and PR run 46380708639, both Completed / Success; those results are only for PR #4.
+- GitHub Actions retrieval method improved: fetch exact commit /check-runs, obtain run ID from details_url, fetch /actions/runs/{id} and /jobs, and classify by event plus head_sha. The generic fetch endpoint can retrieve known run IDs even though the dedicated commit-run wrapper is PR-triggered-only. Combined commit status is separate from check-runs.
+- Added phase_angle_rad with default 0 to the production six-diode solver and independent active-set MNA, aligning the Lian comparison at −π/6 while preserving existing default phase. Added a Clarke/Fourier harmonic analyzer for current orders −17,−11,−5,1,7,13,19 and DC voltage orders 0,6,12,18.
+- Added regression comparing full six-diode bus/rectifier/capacitor waveforms to the repeated reduced Lian two-diode DCM segment, all three phase and six diode branch waveforms between production midpoint and independent active-set RK4 MNA, plus harmonic spectra. A synthetic balanced fundamental / sixth-order DC ripple test checks harmonic normalization. The matched waveform uses 30,000 samples per 60-Hz cycle.
+- Current-zero event convergence at 0.50/0.25/0.125 µs now prints event timestamps in the CI test log. Existing hysteresis no-feedback regression remains.
+- Mode boundary: reduced Lian DCM assumes two conducting diodes and a zero-current off interval; full six-diode MNA enumerates upper/off/lower states and may represent three-diode overlap or CCM. Agreement is asserted only at the matched DCM point; no general equivalence claim.
+- Test/CI state remains pending exact-head completion. Do not claim tests passed until run #1289 or its superseding exact-head run completes. **NO STACK / NO POWER**; no local-device access; Q_rr symbolic/stress-only; iX7 220 VAC single-phase / 380 VAC three-phase separate; AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC.

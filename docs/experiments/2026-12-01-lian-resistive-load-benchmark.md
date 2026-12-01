@@ -82,3 +82,15 @@ Reopened the author-hosted PDF at printed pages 1093–1094. The DCM parameter s
 Inspected individual GitHub commit patches for the event-grid integration, endpoint-zero detection, and test changes. Diff inspection caught literal escaped newline characters in the two appended unittest files (which would have caused Python syntax errors); both were normalized to actual source newlines in dedicated follow-up commits. This was a source-level correction only; no test pass is claimed because exact-head Actions results remain unavailable through the current connector.
 
 The independent active-set reference's `model_scope` metadata was also corrected to report `equivalent_resistive` when that load law is selected, rather than always saying constant-power. A regression assertion covers this metadata contract.
+
+
+## Matched full-model waveform and harmonic cross-validation — 2026-12-01
+
+- Added optional phase_angle_rad to the full six-diode production solver and independent active-set MNA reference. Default remains 0 rad; the Lian comparison uses −π/6 to align the line-to-line time origin. Initial DC-link voltage is seeded from the reduced DCM model's periodic bus boundary.
+- Added analyze_three_phase_harmonics for Clarke complex space-vector current orders −17, −11, −5, 1, 7, 13, 19 and DC-link voltage orders 0, 6, 12, 18.
+- The new matched test compares full six-diode VDC, rectifier-current and capacitor-current waveforms against the reduced two-diode DCM segment repeated over six sectors; compares all three phase currents and six diode branch traces between production midpoint and independent active-set RK4 MNA; and compares both MNA harmonic spectra. DC-link harmonic magnitudes are additionally compared against the reduced Lian DCM result.
+- The harmonic analyzer receives a synthetic balanced three-phase fundamental plus known sixth-order DC ripple regression to verify normalization and order selection. The matched waveform test uses an integer 30,000 samples per 60-Hz line cycle to avoid DFT window leakage.
+- Existing 0.50/0.25/0.125 µs current-zero timing test now prints the interpolated event times for each timestep in the CI test log, while preserving event order and timing-refinement assertions.
+- Model-mode distinction: the reduced Lian reference assumes two conducting diodes in each DCM conduction interval and zero current in the off interval. The full six-diode MNA solves three phase-current states and all upper/off/lower diode-state combinations, so it can represent three-diode commutation overlap and other conduction patterns. Agreement is evaluated only for the matched DCM operating point; it is not generalized to CCM/overlap or reverse-recovery conditions.
+- Q_rr remains a decoupled symbolic stress envelope. No physical device, parasitic, thermal or hardware validation is claimed.
+- Exact-head Push CI and PR CI for the new candidate must be recorded separately after completion.
