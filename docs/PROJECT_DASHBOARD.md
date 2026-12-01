@@ -323,3 +323,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - First Push CI run 46588754438 on SHA 5bdeb7375bc6b1555222a3a280aa1f6848bed51a ran 98 tests: all existing tests passed; one new nominal-case overlap assertion failed because the selected capacitor-input pulse did not overlap the phase transition.
 - Corrected by adding explicit initial conditions for a separate current-carrying commutation stress case. The nominal case no longer assumes overlap. Existing tests were retained without weakening.
 - Corrected model/test commits: 2995f4c6c3152750f4d8dc9656ee21ea67581106 / fbefe44a1047d0063911ab157702893d7dfc8b9d. Exact-head CI and PR CI pending.
+
+
+
+### Chapter 07 capacitor-input model — exact-head closeout
+- Final reviewed content HEAD `4f3fb28556121d4d90333d774f7b85cdf798bc5e`; 11 intended files changed from the starting active head.
+- Push CI run [46588954064](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064): **Success**, 99 scaffold tests OK; KiCad job success; ERC 0/0; DRC 0 geometry violations, 37 expected unrouted pads at placement-only checkpoint, 0 footprint errors. [Validation artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46588954064/artifacts/15458711235).
+- Exact-SHA PR CI query returned no run; PR CI remains unverified. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft.
+- Model remains a bounded hybrid, not a full six-independent-diode switching/charge-control solver. Dynamic benchmark and timestep convergence remain open. **NO STACK / NO POWER**.
