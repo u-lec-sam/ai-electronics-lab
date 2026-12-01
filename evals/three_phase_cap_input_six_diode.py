@@ -120,6 +120,8 @@ def simulate_six_diode_cap_input(
     samples = []
     previous_i = [0.0, 0.0, 0.0]
     qrr_events = 0
+    transition_on_A = max(0.5, 10.0 * current_tolerance_A)
+    transition_off_A = 0.5 * transition_on_A
     previous_upper = set()
     previous_lower = set()
     upper_switches = 0
@@ -183,13 +185,24 @@ def simulate_six_diode_cap_input(
 
         if qrr_C > 0.0:
             for p in range(3):
-                if (previous_i[p] > current_tolerance_A and next_i[p] <= current_tolerance_A) or (
-                    previous_i[p] < -current_tolerance_A and next_i[p] >= -current_tolerance_A
+                if (previous_i[p] > transition_on_A and next_i[p] <= transition_off_A) or (
+                    previous_i[p] < -transition_on_A and next_i[p] >= -transition_off_A
                 ):
                     qrr_events += 1
 
-        active_upper = {p for p, x in enumerate(phase_i) if x > current_tolerance_A}
-        active_lower = {p for p, x in enumerate(phase_i) if x < -current_tolerance_A}
+        active_upper = set(previous_upper)
+        active_lower = set(previous_lower)
+        for p, x in enumerate(phase_i):
+            if p in active_upper:
+                if x <= transition_off_A:
+                    active_upper.remove(p)
+            elif x >= transition_on_A:
+                active_upper.add(p)
+            if p in active_lower:
+                if x >= -transition_off_A:
+                    active_lower.remove(p)
+            elif x <= -transition_on_A:
+                active_lower.add(p)
         upper_changed = active_upper != previous_upper
         lower_changed = active_lower != previous_lower
         upper_switches += int(upper_changed)
