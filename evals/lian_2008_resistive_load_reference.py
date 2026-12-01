@@ -82,9 +82,8 @@ def _time_weighted_waveform_metrics(rows):
             raise ValueError("waveform timestamps must be strictly increasing")
         for column in range(1, 4):
             a, b = left[column], right[column]
-            # Exact integral of y and y^2 for the linear segment joining a and b.
+            # Exact integral of y for the linear segment joining a and b.
             integrals[column] += dt * (a + b) / 2.0
-            integrals[0] += 0.0
     squares = [0.0, 0.0, 0.0]
     for left, right in zip(rows, rows[1:]):
         dt = right[0] - left[0]
