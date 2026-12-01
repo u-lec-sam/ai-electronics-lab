@@ -131,3 +131,11 @@
 - 각 주요 이론·법칙·수학 도구·부품 특성에는 왜 배워야 하는지, 실제 설계에서 어디에 쓰는지, 어떻게 확인하는지, 한계가 무엇인지 설명한다.
 - 상시 확인(기본 브랜치/작업 HEAD/PR #3/exact-head CI/공통 운영 문서/안전 경계/최근 미완료 기록)과 상황별 확인(교육·수식·회로·PCB·펌웨어·부품·CI·출처 조사)을 분리해 [운영 확인 매트릭스](OPERATING_CHECK_MATRIX.md)에 기록했다.
 - 세부 작성 기준은 [GitHub 문서 가독성 표준](GITHUB_DOCUMENTATION_STANDARD.md)을 따른다. 변경한 파일은 GitHub에서 다시 읽고 검증 수준을 분리해 기록한다.
+
+
+## Independent numerical evidence gate — Chapter 07
+- A second integrator applied to the same RHS is an integration-method cross-check, not an independent circuit-model implementation.
+- For switched diode networks, add a separately formulated active-set/MNA or event-driven reference. Document state constraints, KCL, diode complementarity, load model and parameter equality.
+- Compare aligned dynamic waveforms as well as scalar metrics; report the exact timestep grid and tolerances. A coarse-step failure must be recorded and corrected by refinement, not hidden by widening tolerances.
+- Keep independent numerical agreement separate from external PLECS/analytical validation and hardware measurement. If load models differ (constant power versus equivalent resistor), do not claim direct waveform agreement.
+- Do not infer continuous DC-choke current or overlap-angle results from capacitor-input pulse-current models.

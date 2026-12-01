@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-01 (GitHub 재조회; 이 문서 커밋 직전 HEAD 기준)  
+**갱신 기준:** 2026-12-01 (GitHub 재조회; 코드·회귀 HEAD 기준)  
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -13,11 +13,12 @@
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
 | 이번 작업 시작 HEAD | `ecaa93acbed3beb7732fa9bc86d4504fde365e1b` |
-| 검증된 6다이오드 모델·회귀 SHA (Push CI #46602458428) | `855e2694ce493c2e4fcc017ea11a769541828880 — Success` |
-| 활성 다음 작업 | Chapter 07 외부 기준 파형 재현, 장시간 정상상태·다이오드 complementarity 검증 |
+| 최신 검증 코드·회귀 HEAD | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success |
+| 검증된 6다이오드 모델·회귀 SHA (Push CI #46606322278) | `faadc7bf56a89706b4a635e0dcc28613d6c105e8 — Success` |
+| 활성 다음 작업 | Lian sampled-data 해석과 부하 조건을 맞춘 분석 비교, 장시간 정상상태·current-zero 이벤트 민감도 검증 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 | 766 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 | 768 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
@@ -368,3 +369,15 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Model/test SHA 855e2694ce493c2e4fcc017ea11a769541828880: Push CI run 46602458428 Completed / Success; scaffold 103 tests passed, including aligned midpoint/RK4 waveforms and per-sample six-branch KCL/complementarity.
 - KiCad job Success: 43 schematic pin-to-net assignments across 13 components; 43 schematic-to-PCB pad-net matches across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 expected unrouted pads at NO STACK / NO POWER checkpoint.
 - Exact-SHA PR-triggered CI has no run. PR CI unverified. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. No rebase/merge.
+
+
+### 2026-12-01 — 독립 active-set MNA 기준 모델 및 시간 간격 검증
+- 검증 코드·테스트 SHA: faadc7bf56a89706b4a635e0dcc28613d6c105e8.
+- Push CI run 46606322278: Completed / Success. Scaffold 105 tests passed in 44.707 s; KiCad job Success.
+- KiCad: schematic pin-to-net 43 assignments / 13 components; schematic-to-PCB 43 pad-net matches / 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads are the expected placement-only NO STACK / NO POWER checkpoint.
+- Independent reference enumerates upper/off/lower diode states per phase and solves the floating DC-negative node algebraically from KCL. This is a separate active-set MNA implementation, not a PLECS execution or hardware measurement.
+- Waveform assertions: VDC RMS error <1%; rectifier/capacitor/phase-current RMS error <12%; scalar metrics <8%; branch-current KCL and diode complementarity pass.
+- Timestep refinement: 0.50 / 0.25 / 0.125 µs; coarse-to-fine key metric deviation <10%, medium-to-fine <6%. A prior 1.0 µs trial failed ripple convergence at 17.68%; it is rejected for this regression.
+- External PLECS/published waveform matching, longer periodic steady state, current-zero event timing/hysteresis sensitivity remain open. Lian et al. resistor-load analytical model is not a direct match to the constant-power example.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819; branch 768 ahead / 2 behind. No merge/rebase. **NO STACK / NO POWER**.
+- This dashboard commit follows the verified code/test SHA; fetch the branch ref for the post-documentation HEAD and check its own exact-head Push CI. PR-triggered CI remains separately unverified unless an exact-SHA run appears.

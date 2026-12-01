@@ -136,3 +136,11 @@ AI Electronics Lab의 기본 독자 언어는 한국어입니다. 저장소의 �
 - Use “three phase-current dynamic states with six diode branch currents resolved individually”, not “six unconstrained independent diode-current states”. In a three-wire bridge, i_a+i_b+i_c=0, leaving two electrical current degrees of freedom.
 - Explain that upper/lower active sets may change in the same solver step. Do not imply four diodes conduct in a three-phase three-wire bridge or that six independent inductors are modelled.
 - Distinguish midpoint/RK4 numerical integration cross-check from independent circuit-model validation and from PLECS/manufacturer waveform validation.
+
+
+## Chapter 07 numerical evidence terminology — 2026-12-01
+- Say “독립 active-set MNA 수치 구현과의 교차검증” for the separately formulated diode-state enumeration reference.
+- Say “동일 회로 방정식의 RK4 적분기 비교” for the earlier RK4 helper. Do not call it an independent circuit model.
+- Say “외부 PLECS/해석식 파형 검증 미완료” until an executable PLECS result or a matched-condition analytical comparison exists.
+- Always name the load assumption (constant-power or equivalent resistor), source R/L, diode drop and initial condition before comparing waveforms.
+- Do not label six branch currents as six unconstrained state variables. Three phase-current states obey zero-sum KCL and have two independent electrical degrees of freedom.

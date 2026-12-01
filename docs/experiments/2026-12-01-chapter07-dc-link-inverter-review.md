@@ -320,3 +320,26 @@ The source-register wording for Di Gerlando et al. was corrected: the analytical
 - KiCad job Success: 43 schematic pin-to-net assignments across 13 components; 43 schematic-to-PCB pad-net matches across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads expected at the placement-only NO STACK / NO POWER checkpoint.
 - Exact-SHA PR-triggered workflow run for this head was not found; PR CI remains unverified. Push CI success is not substituted for PR CI.
 - The docs/checklist closeout commit follows this code/test SHA. Its own exact-head Push CI must be checked separately. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged.
+
+
+## 2026-12-01 — independent active-set MNA benchmark and refined convergence
+
+### Implementation
+- Added evals/three_phase_cap_input_active_set_reference.py. Each phase is enumerated as upper-conducting / off / lower-conducting. Admissible combinations must satisfy phase-current direction, off-state diode blocking voltage, and sum(di/dt)=0. The floating DC-negative node is solved algebraically from the conducting set.
+- This is independent of the production solver's neutral-node bisection and independently implements the switching-state constraints. It shares the same idealized source R/L, diode-drop, DC-link energy and constant-power-load assumptions. It is not an external PLECS or measured reference.
+- The previous RK4 helper is now explicitly labelled as a separate integrator of the same circuit equations, not an independent circuit-model reference.
+
+### Regression evidence
+- First trial SHA 67f5e74f177528fa1d7891a225a14ff9570a50e6, Push CI run 46605273007: scaffold failed one new timestep test. The 1.0 µs DC-link ripple differed from the 0.25 µs result by 17.6809%; the other 104 tests passed and KiCad succeeded. This step size was rejected, not accepted by widening tolerances.
+- Corrected test SHA faadc7bf56a89706b4a635e0dcc28613d6c105e8, Push CI run 46606322278: Completed / Success. Scaffold 105 tests passed in 44.707 s; KiCad Success.
+- Independent active-set waveform test passed: VDC waveform RMS error <1%, rectifier/capacitor/phase-current waveform RMS error <12%, scalar metrics <8%; KCL and diode complementarity checks passed at each sample.
+- Refined timestep grid 0.50 / 0.25 / 0.125 µs passed: coarse-to-fine key metric deviation <10%, medium-to-fine <6%.
+- KiCad result: 43 schematic pin-to-net assignments / 13 components; 43 schematic-to-PCB pad-net matches / 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unrouted pads expected at placement-only NO STACK / NO POWER checkpoint.
+
+### Interpretation and remaining limitations
+- The legacy evals/three_phase_cap_input.py model has one scalar line-pair current and one transfer object; its upper/lower transfer logic is one-group-at-a-time. It is useful as a bounded educational approximation but cannot reproduce simultaneous upper/lower group commutation or full phase-current dynamics.
+- The new six-diode model resolves six branch currents individually while retaining only three phase-current states constrained by KCL (two independent current degrees of freedom). It does not model six unconstrained inductors.
+- Lian et al. (2008) uses a capacitor-filtered six-diode bridge and AC R/L but an equivalent resistive DC load. Direct comparison with the project's constant-power load is not valid until a matched resistive-load case is added.
+- PLECS documentation supports the topology distinction and zero-grid-inductance average-voltage limit; no PLECS executable run or waveform artifact was produced.
+- Longer periodic steady state, event-timing convergence, transition-counter hysteresis sensitivity against external data, and actual diode/capacitor part selection remain open. Q_rr stays symbolic, stress-only and decoupled.
+- PR #3 remains Open/Draft/Unmerged; PR #4 remains Draft; no rebase/merge. iX7 220 VAC single-phase and 380 VAC three-phase remain separate variants; AEL-002 24–48 VDC candidate remains separate from BOOSTXL 12–60 VDC EVM. **NO STACK / NO POWER**.

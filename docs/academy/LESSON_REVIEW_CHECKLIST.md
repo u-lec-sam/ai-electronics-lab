@@ -435,15 +435,18 @@
 - [x] Solve floating source neutral and integrate DC-link capacitor energy with phase currents.
 - [x] Allow upper/lower diode-group active sets to change in the same time step.
 - [x] Keep Q_rr as a decoupled triangular stress-only envelope; no bus/source/thermal feedback.
-- [x] Add independently coded RK4 integration reference alongside midpoint production integration.
-- [x] Preliminary midpoint dt=0.50→0.25 µs comparison is within about 4.7% for key metrics; not a full convergence proof.
-- [ ] Reproduce a published/PLECS finite-R/L capacitor-input waveform using matching load/source/diode assumptions.
-- [ ] Extend to longer periodic steady state and higher-order timestep convergence.
+- [x] Add a separate RK4 integrator for the same RHS; label it as integration-method cross-check, not independent circuit validation.
+- [x] Add a separate active-set MNA reference with six diode conduction states and algebraic floating-node KCL; compare aligned dynamic waveforms.
+- [x] Three-level timestep refinement at 0.50 / 0.25 / 0.125 µs; coarse-to-fine key metrics <10%, medium-to-fine <6%. The 1.0 µs trial failed ripple convergence (17.68%) and is rejected.
+- [ ] Reproduce a published/PLECS finite-R/L capacitor-input waveform using matching load/source/diode assumptions; Lian's equivalent-resistor load is not a direct match to constant-power results.
+- [ ] Extend to longer periodic steady state beyond the tested one/two-cycle windows.
 - [x] Verify six diode branch-current complementarity and sum(upper)=sum(lower), with no same-phase upper/lower simultaneous current, at every returned waveform sample.
 - [ ] Validate current-zero event timing and transition-counter hysteresis sensitivity against an external waveform.
-- [x] Exact code/test SHA 855e2694ce493c2e4fcc017ea11a769541828880 Push CI run 46602458428 completed successfully (103 tests; KiCad success).
+- [x] Exact code/test SHA faadc7bf56a89706b4a635e0dcc28613d6c105e8 Push CI run 46606322278 completed successfully (105 tests; KiCad success).
 - [ ] Exact-SHA PR-triggered CI was not found; PR CI remains unverified.
-- [x] Re-fetch all 11 changed files, inspect complete compare diff and update experiment record/dashboard/project state/operator loop.
+- [x] Re-fetch code/test files after implementation; documentation closeout, complete diff inspection and final-head CI remain the last gate.
 - [ ] Keep exact diode/capacitor series symbolic until selected-part datasheets exist.
 - [ ] Keep iX7 220 VAC single-phase / 380 VAC three-phase variants separate; AEL-002 24–48 VDC candidate separate from BOOSTXL 12–60 VDC EVM.
 - [ ] NO STACK / NO POWER.
+
+- [ ] Exact-SHA PR-triggered CI for the final documentation HEAD; Push CI is not a substitute.

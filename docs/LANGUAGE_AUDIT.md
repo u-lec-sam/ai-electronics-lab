@@ -186,3 +186,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - State-count language is physically constrained: three phase currents with zero-sum KCL have two independent electrical degrees of freedom; six diode currents are branch currents derived under diode direction/complementarity constraints.
 - Added independently coded midpoint and RK4 integrators. Preliminary dt=0.50→0.25 µs comparison is within about 4.7% for key current/ripple metrics. This is not yet a PLECS or published waveform match, and Chapter 07 remains partial.
 - Korean terminology, equations, model boundaries and distinction from DC-side equivalent and continuous-current DC-choke models are explicit. No raw LaTeX was added.
+
+
+## 2026-12-01 — independent active-set reference and evidence labels
+- Correctly distinguishes the production midpoint solver, same-equations RK4 integrator cross-check, independent active-set MNA formulation, and external PLECS/analytical validation.
+- Records the 1.0 µs timestep convergence failure (17.68% DC-link ripple difference) and the refined 0.50 / 0.25 / 0.125 µs test that passed.
+- Keeps the legacy one-group-at-a-time line-pair model labelled as a bounded approximation; it is not conflated with the six-diode phase-current model.
+- Keeps constant-power capacitor-input pulse current distinct from continuous DC-choke current and its overlap assumptions.
+- No claim of external PLECS execution, hardware measurement, selected diode or capacitor series, or Q_rr charge-control validation.

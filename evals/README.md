@@ -25,3 +25,10 @@ python scripts/validate_project.py
 python -m unittest discover -s evals -p 'test_*.py' -v
 gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only projects/001-stm32g0b1-sensor-io/firmware/src/main.c
 ```
+
+
+## Chapter 07 rectifier numerical references
+- three_phase_cap_input.py: legacy one-line-pair-current, one-group-at-a-time educational approximation.
+- three_phase_cap_input_six_diode.py: phase-current capacitor-input model with six individually resolved diode branch currents and simultaneous upper/lower active-set changes.
+- three_phase_cap_input_active_set_reference.py: separately formulated active-set MNA reference; use for dynamic waveform cross-checks, not as an external PLECS or hardware reference.
+- test_three_phase_cap_input_six_diode.py: branch complementarity, KCL, simultaneous commutation, Q_rr isolation, active-set waveform agreement and three-level timestep refinement.

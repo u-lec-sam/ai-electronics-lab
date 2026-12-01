@@ -1312,3 +1312,25 @@ PLECS의 L_s=0 한계식 V_DC,avg=3×V_LL,peak/π는 380 V 선간에서 513.180 
 ### 22.4 제품·안전 경계
 
 iX7-style 단상 220 VAC와 삼상 380 VAC는 별도 제품 입력 변형이다. AEL-002 24–48 VDC 평가 후보와 BOOSTXL-3PHGANINV 12–60 VDC 제조사 EVM 범위는 별도다. 정확한 diode/capacitor series, ESR(f,T), K_f, 열·수명 파라미터는 부품 데이터시트가 확인되기 전까지 기호로 유지한다. **NO STACK / NO POWER.** Chapter 07은 부분 상태다.
+
+
+### 22.5 독립 active-set MNA 기준 모델과 시간 간격 수렴
+
+기존 RK4 함수는 생산 midpoint 함수와 같은 회로 미분방정식을 사용하고 적분기만 다르다. 따라서 기존 RK4 비교는 **적분 방법 민감도 검사**다. 독립 회로 기준 모델로 오해하지 않는다.
+
+별도 파일 evals/three_phase_cap_input_active_set_reference.py에 active-set MNA 기준 구현을 추가했다.
+
+- 각 상의 상태를 상단 다이오드 도통(+), 차단(0), 하단 다이오드 도통(-)으로 열거한다. 3상 조합은 최대 27개이며, 전류 방향·차단 전압·KCL을 만족하는 상태만 허용한다.
+- 도통 중인 상의 KCL로 부유 DC 음극 노드 전위를 닫힌 형식으로 계산한다. 기존 생산 모델의 중성점 이분 탐색을 재사용하지 않는다.
+- 3상 전류는 i_a+i_b+i_c=0을 만족하므로 독립 전류 자유도는 2개다. 상단/하단 6개 다이오드 전류는 각각의 방향·상보성 조건으로 산출하며, 6개의 독립 인덕터 상태라고 표현하지 않는다.
+- RK4 active-set MNA와 생산 midpoint의 정렬 파형을 비교한다. VDC 파형 RMS 오차 1% 미만, 정류/커패시터/상전류 파형 RMS 오차 12% 미만, 주요 scalar metric 차이 8% 미만을 회귀 기준으로 둔다. KCL, 상·하단 합전류, 동일 상의 상·하단 동시 도통 금지도 매 샘플 확인한다.
+- 시간 간격 회귀는 0.50 / 0.25 / 0.125 µs를 사용한다. 0.50→0.125 µs 주요 지표 차이 10% 미만, 0.25→0.125 µs 차이 6% 미만을 통과 기준으로 한다. 이전 1.0 / 0.5 / 0.25 µs 시험에서 1.0 µs의 DC 링크 리플 차이가 17.68%로 실패했으므로 1.0 µs는 이 예제의 유효 시간 간격으로 승인하지 않는다.
+- 이 비교는 같은 이상화 토폴로지와 정전력 부하를 별도 active-set 수치 구현으로 비교한 것이다. PLECS 실행·실측·제조사 검증은 아니다. Lian et al. (2008)은 capacitor-filtered bridge와 AC R/L을 다루지만 등가 저항 부하를 사용하므로 정전력 부하 예제와 직접 파형 일치를 주장하지 않는다. PLECS의 L_s=0 평균전압 식은 제한 조건의 sanity check일 뿐 유한 R/L 파형의 목표값이 아니다.
+
+### 22.6 기존 line-pair 근사 모델의 적용 한계
+
+evals/three_phase_cap_input.py는 단일 DC측 line-pair 전류 하나와 하나의 transfer 객체를 사용한다. upper 또는 lower transfer 중 하나만 우선 시작하는 if/elif 구조이고, 선로 전류 분배도 단순 선형 transfer 변수 x로 근사한다. 따라서 동시에 일어나는 upper/lower commutation, 3상별 독립 전류 동역학, 다이오드별 실제 전류 분배 및 current-zero switching을 정밀하게 나타내지 못한다. 이 모델은 교육용 bounded approximation으로 유지하며 새 six-diode phase-current model과 혼용하지 않는다.
+
+커패시터 입력형은 정류 시점에 집중되는 충전 펄스가 커패시터 전류를 만든다. 연속 DC choke 모델은 DC 인덕터가 전류를 평활화해 연속 전류와 별도의 overlap 조건을 갖는다. 두 모델의 전류 파형·RMS·peak·overlap 결과를 서로 대체하지 않는다.
+
+Q_rr은 계속 기호 기반 triangular stress-only 입력이며 DC 링크, source R/L 또는 열 계산에 피드백하지 않는다. 실제 diode part, Q_rr 측정 조건(I_F, di/dt, V_R, T_j 등) 및 데이터시트 근거가 확보되기 전에는 charge-control model로 확장하지 않는다.
