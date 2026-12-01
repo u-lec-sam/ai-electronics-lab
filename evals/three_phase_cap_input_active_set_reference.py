@@ -195,7 +195,7 @@ def simulate_active_set_reference(
         "phase_rms_A": [rms(x) for x in phases],
         "upper_diode_rms_A": upper_rms, "lower_diode_rms_A": lower_rms,
         "max_phase_kcl_error_A": max(abs(sum(x[3])) for x in waveform),
-        "model_scope": "independent active-set MNA; six diode states; floating neutral; capacitor energy; constant-power load",
+        "model_scope": ("independent active-set MNA; six diode states; floating neutral; capacitor energy; " + load_model + " load"),
         "load_model": load_model,
         "load_power_W": load_power_W if load_model == "constant_power" else None,
         "load_resistance_ohm": load_resistance_ohm,
