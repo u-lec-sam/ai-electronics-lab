@@ -1383,3 +1383,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - PR #3 diff re-fetch includes the new work; PR #3 Open/Draft/Unmerged and PR #4 Draft are preserved from the last recorded state. PR #4's separate closeout contract is present on its own branch; its previously recorded PR CI success does not validate PR #3 or this AEL-002 work.
 - Code/test SHA before this documentation closeout is `56a58d767f04b0de1a4976093e7e2afbf5254d8a`; latest docs/queue/state SHA before this note is `608decdc7be011191abcd58ed494829eb230fa6d`. This record itself is documentation-only and is not represented as CI-verified.
 - Outstanding: retrieve exact Push CI through a supported Actions run-list interface, inspect PR CI separately, and only then mark the checklist complete. No physical device or local-device access. **NO STACK / NO POWER**.
+
+## 2026-12-01 — time-weighted metrics and event refinement update
+- Added exact piecewise-linear time-weighted mean/RMS integration for the reduced Lian DCM nonuniform event grid. Added a synthetic analytic regression to prevent sample-count weighting errors.
+- Extended full six-diode current-zero detection to include exact right-endpoint zero events without counting a zero-valued left endpoint twice.
+- Added matched-resistor event timing convergence tests at 0.50 / 0.25 / 0.125 µs and a resistive-case hysteresis no-feedback test requiring identical electrical waveforms/current-zero times while diagnostic counters change.
+- Reopened the author-hosted Lian PDF. Table I sampled-data values are γ=0.72553 ms, η=1.6030 ms, vdc(γ)=284.7951 V. Fig. 11 zero-order DC voltage bar is approximately 290 V, corrected from an earlier rough 285 V read; plotted harmonics remain approximate digitizations.
+- Current code/test update sequence includes Lian time-weighted metrics, endpoint zero crossing and regression changes; latest code-bearing commit before docs updates: `59d807f22879ccc050e585fd57a1d3547adce142`. Subsequent documentation commits are recorded in the active branch. Exact latest HEAD and CI must be refreshed at closeout.
+- CI workflow YAML triggers on push, pull_request and workflow_dispatch. The connected GitHub tool inventory exposes only PR-filtered commit-run retrieval and no Actions run-list/dispatch operation. Push CI must remain unverified unless an exact-head run is obtained; PR CI must be queried separately.
+- No tests are claimed to have passed CI. **NO STACK / NO POWER**; PR #3 remains Open/Draft/Unmerged; PR #4 Draft; no local-device access.
