@@ -47,3 +47,11 @@ The model is balanced, ideal-diode, DCM-only and uses the paper's one-sixth-peri
 ## Limitations / next step
 
 The paper's Table I provides switching instants and v_dc at turn-on, but the plotted waveforms/harmonic spectra require digitized figure data for a quantitative pointwise comparison. The current output's mean/ripple/RMS metrics are model-derived and are not values tabulated by the paper. Next extend the six-diode transient MNA model with a separate resistive-load law and compare the full phase-resolved waveform with the reconstructed DCM reference. Keep Q_rr symbolic and stress-only, all exact diode/capacitor series TBD, and **NO STACK / NO POWER**.
+
+## Full six-diode resistive-load MNA extension
+
+- Added `load_model="equivalent_resistive"` and required `load_resistance_ohm` to the full three-phase six-diode production solver. The default `constant_power` law and its 1 kW baseline remain unchanged.
+- Extended the independently formulated active-set MNA reference to the same resistor law. It still enumerates upper/off/lower diode states and solves the floating neutral from KCL.
+- Added a matched-condition regression using 120 V phase RMS / 60 Hz / 1 mΩ per phase / 0.1 mH per phase / 1000 µF / 25 Ω / zero ideal diode drop. It compares full-model scalar waveform metrics and checks every sample's phase KCL and diode complementarity.
+- This is a code-to-code independent MNA comparison. It does not assert that the full-model waveform is pointwise identical to the paper's reduced two-diode DCM sampled-data solution; Table I switching instants remain tested by the separate Lian DCM periodic reference.
+- Exact-head Push CI and PR CI are still pending; do not promote the candidate to verified until both are checked separately.
