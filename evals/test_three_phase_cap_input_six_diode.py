@@ -85,6 +85,8 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         reference = simulate_active_set_reference(
             cycles=2, timestep_s=0.5e-6, return_waveform=True,
         )
+        self.assertEqual(model["load_model"], "constant_power")
+        self.assertEqual(reference["load_model"], "constant_power")
         for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A"):
             scale = max(abs(reference[key]), 1e-12)
@@ -143,7 +145,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         )
         high = simulate_six_diode_cap_input(
             cycles=2, timestep_s=0.5e-6, return_waveform=True,
-            transition_on_A=5.0, transition_off_A=2.5, qrr_C=1e-6,
+            transition_on_A=50.0, transition_off_A=25.0, qrr_C=1e-6,
         )
         self.assertEqual(low["waveform"], high["waveform"])
         self.assertEqual(low["phase_current_zero_events_s"], high["phase_current_zero_events_s"])
