@@ -312,3 +312,11 @@ iX7-style single-phase 220 VAC and three-phase 380 VAC remain separate product v
 ## 2026-12-01 — six individual diode waveforms exposed
 The optional waveform return now includes all six diode branch-current traces separately (upper U/V/W and lower U/V/W), in addition to DC-bus voltage, rectifier current, capacitor current and three phase currents. The regression compares all six diode waveforms between midpoint and independently coded RK4 at identical sample times, with 12% relative-RMS limits for each branch. This validates numerical consistency of the same equations, not independent physical-model correctness.
 The source-register wording for Di Gerlando et al. was corrected: the analytical formulation is for a constant DC voltage source; the paper also reports experimental validation with a parallel capacitive-resistive DC bus. It is not a constant-power bulk-capacitor model.
+
+
+## 2026-12-01 — verified six-diode model/test SHA closeout
+- Exact code/test SHA 855e2694ce493c2e4fcc017ea11a769541828880: Push CI run 46602458428 Completed / Success.
+- Scaffold: 103 tests passed in 36.196 s. The new tests verified phase KCL, per-sample sum of upper/lower diode currents, same-phase diode complementarity, simultaneous upper/lower group active-set changes, Q_rr stress-only behavior, timestep refinement, aligned DC/rectifier/capacitor/phase waveforms and all six individual diode branch-current traces against the separately coded RK4 reference.
+- KiCad job Success: 43 schematic pin-to-net assignments across 13 components; 43 schematic-to-PCB pad-net matches across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations; 37 unconnected pads expected at the placement-only NO STACK / NO POWER checkpoint.
+- Exact-SHA PR-triggered workflow run for this head was not found; PR CI remains unverified. Push CI success is not substituted for PR CI.
+- The docs/checklist closeout commit follows this code/test SHA. Its own exact-head Push CI must be checked separately. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged.
