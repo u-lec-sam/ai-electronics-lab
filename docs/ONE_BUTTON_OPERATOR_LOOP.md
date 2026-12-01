@@ -28,7 +28,7 @@
 
 ### Engineering Academy Chapter 07 — 독립 검토와 잔여 검증
 
-**범위:** Chapter 07의 26개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
+**범위:** Chapter 07의 31개 수식 읽기 카드와 유도 노트를 독립적으로 재검토한다. 삼상 6펄스 평균전압 60° 적분, 단상/삼상 DC 링크 방전 파형·충전 도통각, ripple-current/ESR, SPWM/SVPWM 정규화, deadtime·precharge/discharge·regen/brake 모델을 공식 자료와 대조한다. iX7-style 단상 220 VAC와 삼상 380 VAC 입력 변형은 별도로 유지하고 BOOSTXL-3PHGANINV 저전압 평가 경로는 제품 AC 입력단과 분리한다.
 
 **선정 이유:** 1차 문서와 회귀 테스트는 완성했지만 Chapter 07은 아직 부분 상태다. DC측 유한 소스 R-L 모델을 추가했지만 상별 6다이오드 commutation overlap·역회복과 PWM 대역 커패시터 열 모델을 보강해야 Chapter 08 FOC 전압 한계 모델로 넘어갈 수 있다.
 

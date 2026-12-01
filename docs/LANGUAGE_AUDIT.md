@@ -159,3 +159,13 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 
 - Added manufacturer-backed multi-frequency ESR loss, frequency-corrected ripple RMS and core-temperature-rise approximations. Nichicon CAT.8101H and Nippon Chemi-Con guidance show that ESR, frequency correction, thermal rise and life limits are series-specific.
 - The current time-domain rectifier model still covers only low-frequency rectifier/load current; PWM-band ripple spectrum and actual capacitor thermal limits remain unverified pending exact capacitor-series data.
+
+
+## 2026-12-01 — Chapter 07 phase-resolved rectifier / PWM capacitor spectrum audit
+- Chapter 07 now has 31 Korean formula reading cards; raw LaTeX delimiters/commands remain absent.
+- Added a separate phase-resolved six-diode continuous-DC-current model with per-phase source R/L, diode conduction transitions, 3-diode commutation overlap, RK4 current transfer and phase-current KCL regression.
+- Cross-checked 0.50 mH overlap: simulation≈2.688°, continuous-current analytical estimate≈2.693°. Mean rectifier voltage simulation≈510.159 V vs analytical≈510.141 V under the stated R/L/Vf assumptions.
+- Added an illustrative triangular reverse-recovery Qrr pulse sensitivity; it is not a device junction model and uses no selected diode part.
+- Added center-aligned min/max-injection PWM switching-current model and selected FFT bins. Kolar-Round analytical PWM capacitor RMS≈2.925 A vs time-domain≈2.923 A for the specified illustrative operating point.
+- Combined 2.6065 A low-frequency rectifier ripple and 2.9228 A PWM ripple to≈3.9175 A only under non-overlapping frequency bands and negligible cross-correlation. ESR(f,T), Kf, core temperature and lifetime remain symbolic because no exact capacitor series is selected.
+- Chapter 07 remains **partial**: capacitor-input phase-resolved pulsed commutation and actual series-specific capacitor/diode validation remain open. No physical test. **NO STACK / NO POWER**.

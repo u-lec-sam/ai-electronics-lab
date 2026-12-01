@@ -59,6 +59,326 @@ def simulate_three_phase_rectifier_dc_equivalent(
     }
 
 
+def simulate_three_phase_rectifier_phase_resolved(
+    dc_current_A=1.889, phase_resistance_ohm=0.20, phase_inductance_mH=0.50,
+    diode_drop_V=1.0, line_voltage_V=380.0, line_frequency_Hz=50.0,
+    timestep_s=2e-6, cycles=4, reverse_recovery_charge_C=0.0,
+    reverse_recovery_time_s=4e-6,
+):
+    """Continuous-DC-current six-diode bridge with phase R/L and explicit overlap.
+
+    The DC choke holds Idc approximately constant. During a commutation, two
+    diodes in one bridge group conduct and transfer current between phases.
+    Reverse recovery is a separate triangular Qrr pulse approximation, not a
+    semiconductor charge-control model. It is not the capacitor-input model.
+    """
+    if dc_current_A <= 0 or phase_inductance_mH <= 0 or timestep_s <= 0:
+        raise ValueError("Idc, phase inductance and timestep must be positive")
+    if reverse_recovery_charge_C < 0 or reverse_recovery_time_s <= 0:
+        raise ValueError("Qrr must be nonnegative and trr positive")
+
+    inductance_H = phase_inductance_mH * 1e-3
+    omega = 2.0 * math.pi * line_frequency_Hz
+    phase_peak_V = math.sqrt(2.0 / 3.0) * line_voltage_V
+    steps = int(round(cycles / line_frequency_Hz / timestep_s))
+    upper_phase, lower_phase = 2, 1  # at t=0: phase C is max, B is min
+    overlap = None
+    overlap_durations = []
+    recovery_events = []
+    samples = []
+
+    def phase_voltages(time_s):
+        return [
+            phase_peak_V * math.sin(omega * time_s + phase)
+            for phase in (0.0, -2.0 * math.pi / 3.0, 2.0 * math.pi / 3.0)
+        ]
+
+    def transfer_slope(time_s, x_A, old_phase, new_phase, group):
+        e = phase_voltages(time_s)
+        delta_V = (
+            e[new_phase] - e[old_phase]
+            if group == "upper"
+            else e[old_phase] - e[new_phase]
+        )
+        return (
+            delta_V - phase_resistance_ohm * (2.0 * x_A - dc_current_A)
+        ) / (2.0 * inductance_H)
+
+    def recovery_current(time_s, start_s):
+        if reverse_recovery_charge_C == 0.0:
+            return 0.0
+        elapsed = time_s - start_s
+        if elapsed < 0.0 or elapsed >= reverse_recovery_time_s:
+            return 0.0
+        peak_A = 2.0 * reverse_recovery_charge_C / reverse_recovery_time_s
+        fraction = elapsed / reverse_recovery_time_s
+        return peak_A * (2.0 * fraction if fraction <= 0.5 else 2.0 * (1.0 - fraction))
+
+    for index in range(steps):
+        time_s = index * timestep_s
+        e = phase_voltages(time_s)
+
+        if overlap is None:
+            next_upper = max(range(3), key=lambda phase: e[phase])
+            next_lower = min(range(3), key=lambda phase: e[phase])
+            if next_upper != upper_phase:
+                overlap = {
+                    "group": "upper", "old": upper_phase, "new": next_upper,
+                    "x": 0.0, "start": time_s,
+                }
+            elif next_lower != lower_phase:
+                overlap = {
+                    "group": "lower", "old": lower_phase, "new": next_lower,
+                    "x": 0.0, "start": time_s,
+                }
+
+        if overlap is not None:
+            old_phase = overlap["old"]
+            new_phase = overlap["new"]
+            group = overlap["group"]
+            x_A = overlap["x"]
+            k1 = transfer_slope(time_s, x_A, old_phase, new_phase, group)
+            k2 = transfer_slope(
+                time_s + timestep_s / 2.0, x_A + timestep_s * k1 / 2.0,
+                old_phase, new_phase, group,
+            )
+            k3 = transfer_slope(
+                time_s + timestep_s / 2.0, x_A + timestep_s * k2 / 2.0,
+                old_phase, new_phase, group,
+            )
+            k4 = transfer_slope(
+                time_s + timestep_s, x_A + timestep_s * k3,
+                old_phase, new_phase, group,
+            )
+            next_x = x_A + timestep_s * (k1 + 2*k2 + 2*k3 + k4) / 6.0
+            if next_x >= dc_current_A:
+                end_s = time_s + timestep_s
+                overlap_durations.append((overlap["start"], end_s, group))
+                if group == "upper":
+                    upper_phase = new_phase
+                else:
+                    lower_phase = new_phase
+                if reverse_recovery_charge_C > 0.0:
+                    recovery_events.append((end_s, group, old_phase, new_phase))
+                overlap = None
+            else:
+                overlap["x"] = max(0.0, next_x)
+
+        phase_current = [0.0, 0.0, 0.0]
+        upper_diode = [0.0, 0.0, 0.0]
+        lower_diode = [0.0, 0.0, 0.0]
+
+        if overlap is None:
+            phase_current[upper_phase] = dc_current_A
+            phase_current[lower_phase] = -dc_current_A
+            upper_diode[upper_phase] = dc_current_A
+            lower_diode[lower_phase] = -dc_current_A
+            v_rectifier = (
+                e[upper_phase] - e[lower_phase]
+                - 2.0 * phase_resistance_ohm * dc_current_A
+                - 2.0 * diode_drop_V
+            )
+            is_overlap = False
+        elif overlap["group"] == "upper":
+            old_phase, new_phase = overlap["old"], overlap["new"]
+            x_A = overlap["x"]
+            dx_dt = transfer_slope(time_s, x_A, old_phase, new_phase, "upper")
+            phase_current[old_phase] = dc_current_A - x_A
+            phase_current[new_phase] = x_A
+            phase_current[lower_phase] = -dc_current_A
+            upper_diode[old_phase] = dc_current_A - x_A
+            upper_diode[new_phase] = x_A
+            lower_diode[lower_phase] = -dc_current_A
+            positive_old = (
+                e[old_phase] - phase_resistance_ohm * (dc_current_A - x_A)
+                + inductance_H * dx_dt - diode_drop_V
+            )
+            positive_new = (
+                e[new_phase] - phase_resistance_ohm * x_A
+                - inductance_H * dx_dt - diode_drop_V
+            )
+            negative_bus = e[lower_phase] + phase_resistance_ohm * dc_current_A + diode_drop_V
+            v_rectifier = (positive_old + positive_new) / 2.0 - negative_bus
+            is_overlap = True
+        else:
+            old_phase, new_phase = overlap["old"], overlap["new"]
+            x_A = overlap["x"]
+            dx_dt = transfer_slope(time_s, x_A, old_phase, new_phase, "lower")
+            phase_current[upper_phase] = dc_current_A
+            phase_current[old_phase] = -(dc_current_A - x_A)
+            phase_current[new_phase] = -x_A
+            upper_diode[upper_phase] = dc_current_A
+            lower_diode[old_phase] = -(dc_current_A - x_A)
+            lower_diode[new_phase] = -x_A
+            positive_bus = e[upper_phase] - phase_resistance_ohm * dc_current_A - diode_drop_V
+            negative_old = (
+                e[old_phase] + phase_resistance_ohm * (dc_current_A - x_A)
+                - inductance_H * dx_dt + diode_drop_V
+            )
+            negative_new = (
+                e[new_phase] + phase_resistance_ohm * x_A
+                + inductance_H * dx_dt + diode_drop_V
+            )
+            v_rectifier = positive_bus - (negative_old + negative_new) / 2.0
+            is_overlap = True
+
+        for start_s, group, old_phase, new_phase in recovery_events:
+            reverse_A = recovery_current(time_s, start_s)
+            if reverse_A:
+                if group == "upper":
+                    phase_current[old_phase] -= reverse_A
+                    phase_current[new_phase] += reverse_A
+                    upper_diode[old_phase] -= reverse_A
+                    upper_diode[new_phase] += reverse_A
+                else:
+                    phase_current[old_phase] += reverse_A
+                    phase_current[new_phase] -= reverse_A
+                    lower_diode[old_phase] += reverse_A
+                    lower_diode[new_phase] -= reverse_A
+
+        if time_s >= (cycles - 1.0) / line_frequency_Hz:
+            samples.append((
+                time_s, v_rectifier, *phase_current, *upper_diode, *lower_diode,
+                is_overlap,
+            ))
+
+    phase_rms = []
+    upper_rms = []
+    lower_rms = []
+    diode_peak_A = 0.0
+    kcl_error_A = 0.0
+    for phase in range(3):
+        p = [sample[2 + phase] for sample in samples]
+        u = [sample[5 + phase] for sample in samples]
+        l = [sample[8 + phase] for sample in samples]
+        phase_rms.append(math.sqrt(sum(x*x for x in p) / len(p)))
+        upper_rms.append(math.sqrt(sum(x*x for x in u) / len(u)))
+        lower_rms.append(math.sqrt(sum(x*x for x in l) / len(l)))
+        diode_peak_A = max(diode_peak_A, max(abs(x) for x in u), max(abs(x) for x in l))
+    kcl_error_A = max(abs(sample[2] + sample[3] + sample[4]) for sample in samples)
+    overlap_degrees = [
+        (end_s - start_s) * 360.0 * line_frequency_Hz
+        for start_s, end_s, _ in overlap_durations
+    ]
+    final_cycle_overlaps = overlap_degrees[-6:]
+    v_values = [sample[1] for sample in samples]
+    peak_recovery_A = (
+        0.0 if reverse_recovery_charge_C == 0.0
+        else 2.0 * reverse_recovery_charge_C / reverse_recovery_time_s
+    )
+    omega = 2.0 * math.pi * line_frequency_Hz
+    overlap_cos = 1.0 - (
+        2.0 * omega * inductance_H * dc_current_A
+        / (math.sqrt(2.0) * line_voltage_V)
+    )
+    overlap_cos = max(-1.0, min(1.0, overlap_cos))
+    ideal_average_V = (3.0 * math.sqrt(2.0) / math.pi) * line_voltage_V
+    average_voltage_estimate_V = (
+        ideal_average_V
+        - (3.0 * omega * inductance_H / math.pi) * dc_current_A
+        - 2.0 * phase_resistance_ohm * dc_current_A
+        - 2.0 * diode_drop_V
+    )
+    return {
+        "average_dc_voltage_V": sum(v_values) / len(v_values),
+        "minimum_dc_voltage_V": min(v_values),
+        "maximum_dc_voltage_V": max(v_values),
+        "phase_rms_A": phase_rms,
+        "upper_diode_rms_A": upper_rms,
+        "lower_diode_rms_A": lower_rms,
+        "diode_peak_A": diode_peak_A,
+        "overlap_fraction": sum(bool(sample[11]) for sample in samples) / len(samples),
+        "overlap_angle_avg_deg": sum(final_cycle_overlaps) / len(final_cycle_overlaps),
+        "overlap_angle_analytic_deg": math.degrees(math.acos(overlap_cos)),
+        "average_voltage_analytical_V": average_voltage_estimate_V,
+        "commutations_per_simulation": len(overlap_durations),
+        "overlap_angles_deg": overlap_degrees,
+        "phase_kcl_error_A": kcl_error_A,
+        "reverse_recovery_peak_A": peak_recovery_A,
+        "samples": samples,
+    }
+
+
+def calculate_kolar_pwm_capacitor_rms(
+    phase_current_rms_A=5.0, modulation_index=0.8, power_factor_angle_deg=30.0,
+):
+    """Kolar-Round Eq. (28), with M=Uhat/(0.5*Udc), 0 <= M <= 2/sqrt(3)."""
+    phi = math.radians(power_factor_angle_deg)
+    m = modulation_index
+    factor = 2.0 * m * (
+        math.sqrt(3.0) / (4.0 * math.pi)
+        + math.cos(phi) ** 2 * (math.sqrt(3.0) / math.pi - 9.0 * m / 16.0)
+    )
+    if factor < 0.0:
+        raise ValueError("Operating point is outside the equation's valid range")
+    return phase_current_rms_A * math.sqrt(factor)
+
+
+def simulate_svpwm_dc_link_ripple(
+    modulation_index=0.8, phase_current_rms_A=5.0, power_factor_angle_deg=30.0,
+    output_frequency_Hz=50.0, switching_frequency_Hz=6400.0,
+    samples_per_carrier=128,
+):
+    """Ideal center-aligned min/max-injection PWM current waveform and selected FFT bins."""
+    carrier_periods = int(round(switching_frequency_Hz / output_frequency_Hz))
+    sample_count = carrier_periods * samples_per_carrier
+    phase_peak_A = math.sqrt(2.0) * phase_current_rms_A
+    phi = math.radians(power_factor_angle_deg)
+    inverter_input_current = []
+    for index in range(sample_count):
+        time_s = index / (sample_count * output_frequency_Hz)
+        theta = 2.0 * math.pi * output_frequency_Hz * time_s
+        phase_refs = [
+            modulation_index * math.sin(theta + phase)
+            for phase in (0.0, -2.0 * math.pi / 3.0, 2.0 * math.pi / 3.0)
+        ]
+        common_mode = -0.5 * (max(phase_refs) + min(phase_refs))
+        duties = [0.5 + 0.5 * (reference + common_mode) for reference in phase_refs]
+        carrier_phase = (index % samples_per_carrier) / samples_per_carrier
+        carrier = 2.0 * carrier_phase if carrier_phase < 0.5 else 2.0 * (1.0 - carrier_phase)
+        phase_currents = [
+            phase_peak_A * math.sin(theta + phase - phi)
+            for phase in (0.0, -2.0 * math.pi / 3.0, 2.0 * math.pi / 3.0)
+        ]
+        inverter_input_current.append(sum(
+            phase_currents[phase] if carrier < duties[phase] else 0.0
+            for phase in range(3)
+        ))
+    mean_current_A = sum(inverter_input_current) / sample_count
+    capacitor_current = [value - mean_current_A for value in inverter_input_current]
+    pwm_rms_A = math.sqrt(sum(value*value for value in capacitor_current) / sample_count)
+    spectrum_bins = []
+    for bin_index in (125, 131, 256, 512):
+        real = 0.0
+        imag = 0.0
+        for sample_index, value in enumerate(capacitor_current):
+            angle = 2.0 * math.pi * bin_index * sample_index / sample_count
+            real += value * math.cos(angle)
+            imag -= value * math.sin(angle)
+        peak_A = 2.0 * math.hypot(real, imag) / sample_count
+        spectrum_bins.append((
+            bin_index * output_frequency_Hz,
+            peak_A / math.sqrt(2.0),
+        ))
+    return {
+        "mean_dc_current_A": mean_current_A,
+        "pwm_capacitor_rms_A": pwm_rms_A,
+        "spectrum_rms_A": spectrum_bins,
+        "sample_count": sample_count,
+    }
+
+
+def combine_separated_ripple_bands(low_frequency_rms_A, pwm_frequency_rms_A):
+    """Quadrature sum, valid when the two ripple spectra do not overlap/correlate."""
+    return math.sqrt(low_frequency_rms_A**2 + pwm_frequency_rms_A**2)
+
+
+def calculate_multifrequency_esr_loss(ripple_components):
+    """Sum (I_k,rms squared) times ESR(f_k,T); caller supplies series-specific ESRs."""
+    return sum(current_A**2 * esr_ohm for current_A, esr_ohm in ripple_components)
+
+
+
 class Chapter07DcLinkInverterContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -70,7 +390,7 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                       chr(92) + "end", "$$", "$"):
             with self.subTest(token=token):
                 self.assertNotIn(token, self.chapter)
-        self.assertEqual(self.chapter.count("**읽기 카드 "), 26)
+        self.assertEqual(self.chapter.count("**읽기 카드 "), 31)
         self.assertIn("**식:** E_C = ½ × C × V²", self.chapter)
         self.assertIn("**식:** V_LL,rms,max,SVPWM = V_DC / √2", self.chapter)
         self.assertIn("**읽기 카드 18 — 삼상 6펄스 정류 평균 DC 전압**", self.chapter)
@@ -190,6 +510,60 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         overlap_cos = 1.0 - (2.0 * (2.0 * math.pi * 50.0) * 0.0005 * base["rectifier_average_A"]) / (math.sqrt(2.0) * 380.0)
         overlap_angle_deg = math.degrees(math.acos(overlap_cos))
         self.assertAlmostEqual(overlap_angle_deg, 2.6927, delta=0.01)
+
+
+    def test_phase_resolved_six_diode_continuous_current_commutation(self):
+        result = simulate_three_phase_rectifier_phase_resolved()
+        self.assertEqual(result["commutations_per_simulation"], 24)
+        self.assertGreater(result["overlap_fraction"], 0.04)
+        self.assertAlmostEqual(result["overlap_angle_avg_deg"], 2.688, delta=0.06)
+        self.assertAlmostEqual(result["overlap_angle_analytic_deg"], 2.6927, delta=0.01)
+        self.assertAlmostEqual(result["average_dc_voltage_V"], 510.1595, delta=0.05)
+        self.assertAlmostEqual(result["average_voltage_analytical_V"], 510.1412, delta=0.02)
+        self.assertAlmostEqual(result["upper_diode_rms_A"][0], 1.0873, delta=0.01)
+        self.assertAlmostEqual(result["lower_diode_rms_A"][1], 1.0873, delta=0.01)
+        self.assertLess(result["phase_kcl_error_A"], 1e-9)
+        self.assertIn("커패시터 입력", self.chapter)
+        self.assertIn("DC 초크", self.chapter)
+
+    def test_phase_resolved_reverse_recovery_qrr_pulse_is_explicitly_illustrative(self):
+        ideal = simulate_three_phase_rectifier_phase_resolved()
+        recovered = simulate_three_phase_rectifier_phase_resolved(
+            reverse_recovery_charge_C=1e-6, reverse_recovery_time_s=4e-6,
+        )
+        self.assertAlmostEqual(recovered["reverse_recovery_peak_A"], 0.5, delta=1e-12)
+        self.assertAlmostEqual(recovered["diode_peak_A"], ideal["diode_peak_A"] + 0.5, delta=0.002)
+        self.assertGreater(recovered["upper_diode_rms_A"][0], ideal["upper_diode_rms_A"][0])
+        self.assertLess(recovered["phase_kcl_error_A"], 1e-9)
+        self.assertIn("Qrr", self.chapter)
+        self.assertIn("부품 선정값이 아니다", self.chapter)
+
+    def test_pwm_band_capacitor_current_matches_kolar_and_fft_bins(self):
+        result = simulate_svpwm_dc_link_ripple()
+        analytical = calculate_kolar_pwm_capacitor_rms()
+        self.assertAlmostEqual(result["mean_dc_current_A"], 3.6814, delta=0.01)
+        self.assertAlmostEqual(result["pwm_capacitor_rms_A"], 2.9228, delta=0.01)
+        self.assertAlmostEqual(result["pwm_capacitor_rms_A"], analytical, delta=0.01)
+        self.assertAlmostEqual(result["spectrum_rms_A"][0][1], 0.4434, delta=0.005)
+        self.assertAlmostEqual(result["spectrum_rms_A"][1][1], 0.4443, delta=0.005)
+        self.assertAlmostEqual(result["spectrum_rms_A"][2][1], 2.2818, delta=0.01)
+        self.assertAlmostEqual(result["spectrum_rms_A"][3][1], 0.9046, delta=0.01)
+        combined = combine_separated_ripple_bands(2.6065, result["pwm_capacitor_rms_A"])
+        self.assertAlmostEqual(combined, 3.9175, delta=0.01)
+
+    def test_multifrequency_esr_and_frequency_correction_arithmetic(self):
+        result = simulate_svpwm_dc_link_ripple()
+        pwm_rms = result["pwm_capacitor_rms_A"]
+        combined = combine_separated_ripple_bands(2.6065, pwm_rms)
+        illustrative_loss = calculate_multifrequency_esr_loss([
+            (2.6065, 0.020), (pwm_rms, 0.020),
+        ])
+        self.assertAlmostEqual(combined, 3.9175, delta=0.01)
+        self.assertAlmostEqual(illustrative_loss, combined**2 * 0.020, delta=1e-9)
+        # Manufacturer Kf values are deliberately not invented or selected here.
+        self.assertIn("K_f", self.chapter)
+        self.assertIn("시리즈", self.chapter)
+
 
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):
         self.assertIn("DRV8302는 본 장에서 기능 설명용 저전압 부품 사례일 뿐 iX7 제품 부품 후보가 아니다", self.chapter)

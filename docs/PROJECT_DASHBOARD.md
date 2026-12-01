@@ -12,9 +12,9 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| Chapter 07 착수 전 확인한 활성 HEAD | `e2568925c36f971c7067c325ff31867cb702aff6` |
+| 최근 작업 시작 HEAD | `aaaac5c702fb7ac7ad45e667ad50cab2b9f9e96d` |
 | 최신 검증된 Chapter 07 산출물 SHA (Push CI #1163) | `3cfee5e663b2ea50cac89f4ac14b262dbba95be2` |
-| 활성 다음 작업 | Chapter 07 유한 소스 임피던스·정류 다이오드 전류·커패시터 열 모델 검토 |
+| 활성 다음 작업 | Chapter 07 capacitor-input 위상별 6다이오드·커패시터 결합 모델과 exact series 자료 검토 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 676 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -61,7 +61,8 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 | 02 | 완료 | 52개 수식 표기, 53개 읽기 주석, 13개 학습 이유 |
 | 03 | 완료 | RC/RL 19개 핵심 수식, 각 식별 독음·기호·단위·조건·의미·학습 이유·AEL-002 적용 |
 | 04 | 완료(표기 변환 및 1차 의미·수치 검토) | 표시 수식 81개 + 인라인 수식 107개 변환, LaTeX 0개, 핵심 수식 읽기 카드 21개 |
-| 05 | 부분(수식 변환·1차 기술 검토) | 47개 표시/38개 인라인 변환, 20개 카드; 잔여 용어/독립 리뷰 필요 |\n| 06 | 부분(수식 변환·1차 기술 교차 검토) | 86개 표시/147개 인라인 변환, 17개 카드; Ke/Kt·열 모델·수치 검산 보강 |\n| 07–19 | 미완료 | 전체 수식 목록화·변환·원문 대조·장별 검증 필요 |
+| 05 | 부분(수식 변환·1차 기술 검토) | 47개 표시/38개 인라인 변환, 20개 카드; 잔여 용어/독립 리뷰 필요 |\n| 06 | 부분(수식 변환·1차 기술 교차 검토) | 86개 표시/147개 인라인 변환, 17개 카드; Ke/Kt·열 모델·수치 검산 보강 |\n| 07 | 부분 | 31개 수식 카드, 연속전류 위상별 6다이오드·overlap, PWM 스펙트럼 1차 검토; capacitor-input 위상별 모델/실제 부품 열 검증/전문가 리뷰 남음 |
+| 08–19 | 미완료 | 전체 수식 목록화·변환·원문 대조·장별 검증 필요 |
 
 ### Chapter 04 — 2026-12-01
 
@@ -276,4 +277,11 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Chapter 07 now has 26 Korean formula reading cards, including finite-source R-L, continuous-current overlap angle, multi-frequency ESR loss, frequency-corrected ripple RMS and manufacturer-specific core-temperature rise approximations.
 - Nichicon CAT.8101H and Nippon Chemi-Con guidance added to source register. Frequency factors, ESR, core temperature limits and lifetime remain series-specific; no capacitor part selected.
 - PR-triggered workflow lookup for this exact SHA returned no run; PR CI remains unverified.
-- Next: phase-resolved six-diode commutation/reverse-recovery model and PWM-band capacitor current/thermal model. **NO STACK / NO POWER**.
+- Next: phase-resolved capacitor-input pulsed rectifier with six diode states, DC-link capacitor state and Qrr coupling; obtain exact capacitor/diode series data before product thermal selection. **NO STACK / NO POWER**.
+
+
+### Chapter 07 phase-resolved bridge and PWM spectrum refinement
+- Added a six-diode phase-resolved continuous-DC-current bridge model with per-phase source R/L, 3-diode overlap and KCL checks. At 380 V/50 Hz/1.889 A/0.50 mH: overlap 2.688° vs analytical 2.693°, average DC voltage 510.159 V vs 510.141 V analytical.
+- Added a triangular Qrr stress pulse sensitivity, explicitly illustrative and not a selected diode model.
+- Added ideal SVPWM switching-current waveform and FFT bins; Kolar-Round RMS equation 2.925 A vs time-domain 2.923 A. Combined rectifier+PWM bands≈3.918 A under non-overlap assumption.
+- Chapter 07 has 31 formula cards and remains partial. Capacitor-input phase-resolved diode/capacitor coupled model and exact-series thermal/lifetime validation remain.

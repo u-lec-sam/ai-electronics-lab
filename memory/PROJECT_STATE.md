@@ -3,7 +3,7 @@
 **Snapshot date:** 2026-12-01 (live GitHub refresh; Chapter 06 equation conversion and review recorded below)  
 **Default branch:** `main`  
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`  
-**Latest content exact-head Push CI verified SHA:** `3cfee5e663b2ea50cac89f4ac14b262dbba95be2` (Push CI #1163, Completed/Success; 89 scaffold tests + KiCad job success). PR-triggered CI for this SHA returned no run and remains unverified.  
+**Latest content exact-head Push CI verified SHA:** pending this Chapter 07 phase-resolved/PWM update; do not reuse CI #1164 from the previous SHA. PR-triggered CI must be queried separately.  
 **Baseline main commit before AEL-002 candidate:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
 
 ## Verified repository state
@@ -1229,3 +1229,13 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Chapter 07 now has 26 formula reading cards. Added manufacturer-specific multi-frequency ESR, frequency-corrected ripple RMS, and core-temperature-rise approximations with Nichicon CAT.8101H and Nippon Chemi-Con references.
 - The numerical rectifier model still excludes inverter PWM-band current, phase-resolved six-diode overlap/reverse recovery, capacitor-bank sharing, and actual thermal/lifetime validation. No product capacitor selected.
 - PR CI lookup for the exact SHA returned no run; PR CI remains unverified. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — Chapter 07 phase-resolved bridge and PWM ripple review
+- Added phase-resolved continuous-current 6-diode bridge model with per-phase R_s/L_s, explicit upper/lower diode transitions, three-diode overlap transfer, RK4 integration and phase-current KCL invariant.
+- Illustrative case: 380 V line-line, 50 Hz, I_DC=1.889 A, R_s=0.20 Ω, L_s=0.50 mH, V_F=1.0 V, dt=2 µs, four cycles; final cycle used. Simulated overlap≈2.688° vs analytical≈2.693°. Average DC output≈510.159 V vs analytical≈510.141 V. Per-diode RMS≈1.087 A. This is a continuous-current DC-choke model, not capacitor-input pulsed rectification.
+- Added optional triangular reverse-recovery pulse sensitivity with hypothetical Q_rr=1 µC and t_rr=4 µs; illustrative I_RRM=0.5 A and diode peak increases to≈2.389 A. No diode part selected; this is not a junction physics model.
+- Added ideal center-aligned min/max-injection PWM model with FFT samples at 6.25, 6.55, 12.8 and 25.6 kHz. At M=0.8, I_phase=5 A RMS, φ=30°, f_sw=6.4 kHz, time-domain PWM capacitor RMS≈2.923 A vs Kolar-Round Eq. 28≈2.925 A.
+- Combining the earlier 2.6065 A low-frequency capacitor RMS with 2.9228 A PWM RMS gives≈3.9175 A under separated frequency-band assumptions. ESR(f,T), K_f, rated ripple and lifetime remain symbolic; no capacitor series selected.
+- Added four regression methods without removing or weakening existing methods. Chapter 07 now has 31 Korean formula reading cards and no raw LaTeX.
+- Active next gate: capacitor-input phase-resolved six-diode/source-R-L/DC-link-capacitor coupled model, real diode Qrr and exact capacitor series data. **NO STACK / NO POWER**.

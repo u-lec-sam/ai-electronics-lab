@@ -180,3 +180,14 @@
 - 26 formula cards include the commutation-angle reference and multi-frequency capacitor ESR/frequency-correction/core-temperature equations. Nichicon and Nippon Chemi-Con series-specific limits are cited.
 - Complete diff reviewed from parent a905e5a2ca4c7ce13dadd4b1b817b4709c8cccd0: nine intended files changed; no unrelated paths. Existing tests retained; card contract updated and additional formula assertions added.
 - Remaining: phase-resolved 6-diode commutation/reverse-recovery, PWM-band capacitor current spectrum, actual capacitor series thermal/lifetime check. **NO STACK / NO POWER**.
+
+
+## 2026-12-01 — 위상별 6다이오드·PWM 커패시터 스펙트럼 확장
+- 최신 기준 HEAD aaaac5c702fb7ac7ad45e667ad50cab2b9f9e96d, PR #3/#4 Open/Draft/Unmerged, 직전 exact-head Push CI #1164 Success를 재확인했다. PR-triggered CI는 빈 결과로 미확인이다.
+- 위상별 모델은 DC 초크가 연속 DC 전류를 유지하는 별도 6펄스 사례다. 상별 R/L, upper/lower diode state, 3-diode overlap transfer, RK4, KCL invariant를 사용한다.
+- 기준 380 V/50 Hz/1.889 A/0.20 Ω/0.50 mH/Vf=1 V: overlap≈2.688° vs analytic≈2.693°, average DC voltage≈510.159 V vs analytic≈510.141 V, diode RMS≈1.087 A.
+- Qrr=1 µC, trr=4 µs triangular illustration gives 0.5 A reverse-recovery peak and 2.389 A diode peak. No actual diode selected; waveform is not a physical charge-storage model.
+- Ideal center-aligned min/max-injection PWM model at M=0.8, 5 A RMS, φ=30°, 6.4 kHz carrier: PWM capacitor RMS≈2.923 A vs Kolar-Round Eq.28≈2.925 A. FFT examples 6.25 kHz 0.443 A RMS, 6.55 kHz 0.444 A, 12.8 kHz 2.282 A, 25.6 kHz 0.905 A.
+- Low-frequency 2.6065 A and PWM 2.9228 A combine to≈3.9175 A only for separated spectral bands. ESR(f,T), K_f, rated ripple, thermal and lifetime remain symbolic because no exact capacitor series is selected.
+- Four new regression methods added; existing tests preserved. Chapter 07 now has 31 formula cards and remains partial.
+- Next: capacitor-input phase-resolved diode/capacitor coupled model; exact diode and capacitor series data required for product-level claims. **NO STACK / NO POWER**.
