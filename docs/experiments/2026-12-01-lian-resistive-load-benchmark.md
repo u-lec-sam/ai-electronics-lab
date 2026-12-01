@@ -76,3 +76,9 @@ The paper's Table I provides switching instants and v_dc at turn-on, but the plo
 ## Source-page reinspection correction
 
 Reopened the author-hosted PDF at printed pages 1093–1094. The DCM parameter set is R=0.001 Ω, L=0.1 mH, C=1000 µF, R_L=25 Ω and 120 V phase RMS at 377 rad/s. Table I Sampled-Data values are γ=7.2553×10⁻⁴ s, η=1.6030×10⁻³ s and v_dc(γ)=284.7951 V. Figure 10 current space-vector bars are approximately 1, 5, 11.2, 13.3, 9.3, 3.2 and 0.9 A for h=−17,−11,−5,1,7,13,19. Figure 11 voltage bars are approximately 290, 7.8, 1.55 and 0.22 V for h=0,6,12,18. The zero-order target was corrected from the earlier rough 285 V read to 290 V; this remains a digitized plot estimate.
+
+## Code-diff review and syntax correction
+
+Inspected individual GitHub commit patches for the event-grid integration, endpoint-zero detection, and test changes. Diff inspection caught literal escaped newline characters in the two appended unittest files (which would have caused Python syntax errors); both were normalized to actual source newlines in dedicated follow-up commits. This was a source-level correction only; no test pass is claimed because exact-head Actions results remain unavailable through the current connector.
+
+The independent active-set reference's `model_scope` metadata was also corrected to report `equivalent_resistive` when that load law is selected, rather than always saying constant-power. A regression assertion covers this metadata contract.
