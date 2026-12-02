@@ -88,3 +88,8 @@ The exact PR run on SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9 validated the n
 The independent MNA diagnostic showed hysteretic transition counts of 19,931/3,004/24 in the six-diode model and 1,638/24/24 in active-set MNA at 0.50/0.25/0.125 µs. At 125 ns both models have 24 transitions (12 upper, 12 lower); at coarser steps the state detector chatters. See Experiment 0007. The next run extends this comparison to 62.5 ns and reports per-key timing deltas.
 
 The exact PR run overall failed because the scaffold heartbeat runner's top_level_dir was not importable and the raw zero-event probe retained its original failing assertion. The runner is corrected on the follow-up branch to preserve the original discover('evals') context. RK4 isolated test passed in 32.854 s and is not the historical 30-minute stall cause. The next method after RK4 is the independent active-set MNA dynamic waveform cross-check; the full suite heartbeat must continue localization.
+
+
+### 2026-12-02 — post-Qrr isolation slice added
+
+The corrected full-suite heartbeat runner now preserves the original unittest discovery context. Because the previous scaffold job remains in progress for an extended period and logs are only available after job completion through the current GitHub interface, a bounded 10-minute post-Qrr slice was added. It executes every method lexicographically after the Qrr test in the same test class and prints a 30-second heartbeat per active method. This is diagnostic-only and does not change tests or their assertions.
