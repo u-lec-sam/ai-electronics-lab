@@ -545,3 +545,8 @@ Latest branch work includes PWR-01/02 calculation studies, ideal/averaged softwa
 ## 2026-12-02 — active continuation
 
 PWR-01/PWR-02 calculation studies, ideal/averaged software models, host tests and fast CI job are now committed. CTRL-02 isolator channel allocation has been corrected to three 3F1R candidate devices. A targeted C11 footprint model-copy fix is awaiting exact-head DRC. Highest-priority unfinished work is native hierarchical KiCad CTRL-02/03 capture, followed by netlist/ERC/DRC and PWR model refinement. Preserve all raw event assertions and electrical constraints. PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## 2026-12-02 — actual-circuit-first correction
+
+A prior assistant response proposed continuing work but did not write the requested continuation into GitHub. This was a real persistence failure. The assistant must not claim repository recording without commit + re-fetch proof. AEL-002 progress must be measured by native CAD artifacts: symbols, electrical pin types, wires/nets, hierarchy, exported netlist, ERC, DRC, and routed PCB as separate gates. Documentation, CI, research and model work are supporting evidence only. Current active work is CTRL-01 completion plus native hierarchical CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE capture. The exact current head and CI are recorded in PROJECT_STATE; the latest exact-head Push/PR runs have KiCad DRC and resistive-zero-event failures and must not be described as green. Keep PR #3/#4 Open/Draft/Unmerged and NO STACK / NO POWER.

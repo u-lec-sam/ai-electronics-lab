@@ -858,3 +858,25 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Native hierarchical CTRL-02/03 KiCad sheets are still NOT COMPLETE. No fabricated sheet files or connector pin numbers have been committed. This remains the highest-priority next task.
 - Pre-closeout SHA 87c77e319396a14539fac04fa156014bc31ba535: exact Push run 46848675231 and PR run 46848682452 were Pending with zero jobs at last poll. The new closeout SHA requires its own exact-head Push and PR runs.
 - PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware tests.
+
+
+## 2026-12-02 — conversation-only commitment was not persisted; AEL-002 circuit priority reset
+
+**Incident:** In the prior assistant turn, I acknowledged that the product circuit was incomplete and offered a continuation button, but I did not make any GitHub write. The user explicitly asked whether that instruction had been entered into GitHub. The truthful answer is no. A conversational promise or a proposed button is not a repository change and must never be reported as one.
+
+**Fresh state at start of this session:**
+- PR #3: Open / Draft / Unmerged; head branch `agent/ael-002-48v-modular-servo-brief`; exact head `896461653aefe6e682d7f0f0a4039b162b2d5b02`; base/main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4: Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact-head Push run #1642 / ID `46848990834` and PR run #1643 / ID `46849002378` both target SHA `896461653aefe6e682d7f0f0a4039b162b2d5b02`; both were In Progress at inspection.
+- Both exact-head runs: `kicad` failed at the DRC step; `resistive-zero-event-probe` failed; `resistive-zero-event-mna-compare`, `rk4-crosscheck-probe`, `lian-regression`, `qrr-runtime-probe`, and `pwr-model-validation` succeeded; `post-qrr-test-slice` and `scaffold` were still in progress. No green exact-head CI claim is valid.
+- Existing root schematic `AEL-002_CONTROL_BOARD.kicad_sch` is still only an early MCU power/reset/decoupling capture (18 placed symbols; no hierarchical sheets; no wire objects). Existing PCB has 14 footprints and is placement-only. The existing CTRL-02/03 design note is a specification, not a native KiCad implementation.
+
+**Corrective operating rules:**
+1. Never say a user instruction, improvement, or design decision was “recorded” unless a GitHub commit was created and the changed files were re-fetched from the committed SHA.
+2. Treat native CAD implementation as the deliverable. Research notes, block descriptions, pin-map spreadsheets, CI plumbing, and a passing repository test are supporting work, not circuit completion.
+3. A KiCad block is only “captured” when native symbols/components, electrical pins, wires/nets, values, and hierarchical integration exist. Report separate stages: planned, symbol placed, wired/netlisted, ERC-reviewed, DRC-reviewed, PCB-routed. Do not infer one stage from another.
+4. The next AEL-002 engineering priority is CTRL-01 completion plus actual hierarchical CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE sheets, with source-backed candidate parts, explicit AEL_ASSUMPTION tags for provisional values, netlist/pin-to-net checks, ERC/DRC, and explicit unresolved package/pin/isolated-domain details. Do not invent connector pin numbers or safety ratings.
+5. Keep PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER. Continue host/SIL and CAD work only.
+6. If a GitHub/CI read is delayed, state the exact delay or pending job and continue independent implementation. Do not sit silently waiting for a workflow.
+
+**This commit records the incident and resets the active priority; it does not claim CTRL-02/03 native sheets have been implemented.**
