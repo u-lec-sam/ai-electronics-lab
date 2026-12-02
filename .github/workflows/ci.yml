@@ -134,6 +134,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/kicad/kicad:9.0.8
+      options: --user root
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
