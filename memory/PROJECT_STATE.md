@@ -1594,3 +1594,12 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - TI SPRSP61C Rev. C Table 5-1 confirms PZ pins 24/25 VREFHI, 26/27 VREFLO and at least 2.2 µF between the reference pins. Internal 2.5-V and 3.3-V ADC ranges use different VREFHI pin voltages; external reference mode remains a decision gate. C11 effective capacitance, MPN and package remain TBD.
 - Chapter 07 has seven worked exercises. Added source references and source-register derivation for regenerative energy; full independent claim review remains open.
 - NO STACK / NO POWER; no local-device access; PR #3/#4 remain Open/Draft/Unmerged; never merge.
+
+
+## 2026-12-02 — main branch refresh
+
+- Refreshed default branch directly from GitHub API: main HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819` (parent `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`).
+- Active PR #3 HEAD before this candidate fast-forward: `12f5b7daeede73df211d4d37847434f9c5d81762`; PR #3 is Open/Draft/Unmerged. PR #4 is Open/Draft/Unmerged.
+- Main has two commits beyond the PR #3 merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`; compare reports branch 879 ahead and 2 behind main. The connector exposes no cherry-pick/rebase action; do not claim the branch is rebased. The progress/latency rule from main commit `5a2d743...` has been copied into the working operator doc. Experiment 0005 is already present on the working branch.
+- Main commit `7262e002...` adds/updates Experiment 0005; its content already exists on the working branch.
+
