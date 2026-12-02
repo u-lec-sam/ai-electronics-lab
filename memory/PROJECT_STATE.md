@@ -1617,3 +1617,14 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Follow-up branch `agent/ael-002-ci-fixes-20261202` contains runner, test count, DRC count and U1 PCB pad-net corrections. This branch has not yet been fast-forwarded to active branch or validated by exact-head CI.
 - Main HEAD is `7262e002473f1cc39924d5c803ba9ee557f6b819`; the active branch merge commit e04f includes main as second parent, so compare main...branch is ahead 907 / behind 0. PR #3/#4 remain Open/Draft/Unmerged.
 - **NO STACK / NO POWER**; never merge.
+
+
+## 2026-12-02 — verified KiCad C11 capture and event study
+
+- Exact PR CI #46808670972 on SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`: KiCad SUCCESS with 47/47 schematic pin-to-net assignments across 14 components, 47/47 matching PCB pad-net assignments across 14 footprints, ERC 0 errors/0 warnings, DRC 0 geometric violations / 40 expected unrouted pad islands / 0 footprint errors. Artifact 15570271887. This is placement-only; no copper routing or powered validation.
+- Same PR CI: Qrr, Lian, RK4 and active-set MNA diagnostic succeeded; resistive raw zero-event probe failed its original assertion; scaffold failed because the heartbeat runner's explicit top_level_dir required evals to be an importable package. The follow-up removes that parameter but keeps repository root on sys.path.
+- RK4 exact method passed in 32.854 s (5.217 / 10.532 / 17.105 s per stage), so it is not the 30-minute cancellation cause. Next sorted methods after RK4 are independent active-set MNA waveform comparison and three-level timestep refinement; full-suite heartbeat is still needed.
+- Experiment 0007 documents raw current zero-crossing counts and hysteretic conduction-state results. At 125 ns, both solvers report 24 hysteretic transitions; coarser steps exhibit chatter. A new 62.5 ns per-key timing comparison is in the follow-up branch.
+- Current active branch at the time of this update: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`. Follow-up branch `agent/ael-002-ci-fixes2-20261202` contains the corrected unittest discovery context and 62.5 ns MNA event-time comparison; it is not yet fast-forwarded or exact-head validated.
+- Push CI for SHA 0dd9 remained pending/in progress at last poll; PR CI #46808670972 completed with overall failure due scaffold and raw zero-event probe. Do not claim overall CI pass.
+- **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
