@@ -624,3 +624,15 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Historical KiCad #46808670972 validated the preceding 0603 placement only (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads / 0 footprint errors). Do not transfer its DRC result to the current 0805 geometry.
 - Experiment 0007: 62.5 ns hysteretic event timing documented; 31.25 ns comparison pending. Chapter 07 has seven worked exercises; source review remains open.
 - **NO STACK / NO POWER**.
+
+
+## 23. Snapshot parent 5841646172acf532ed8a7906b02fd2a199297328 — exact CI and current design gates
+
+- Main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819; candidate branch was 986 ahead / 0 behind at snapshot parent.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. Never merge.
+- Exact Push run #46811991609 pending; exact PR run #46811997115 pending. Previous PR run #46809204345 on SHA 53c7 remained in progress at last poll; do not transfer its results to the current HEAD.
+- New post-Qrr slice: 10-minute cap, 30-second per-test heartbeat. Full scaffold remains 30-minute cap; assertions unchanged.
+- C11 provisional TDK C2012X7R1A475K125AC 4.7 µF / 10 V / X7R / 0805, Commercial Grade / AEC-Q200 NO. Effective capacitance approval remains open. Custom footprint uses TDK PA/PB/PC midpoint geometry; C11 pad 1 faces U1; no generic 3D model. Exact-head KiCad DRC pending.
+- Historical KiCad #46808670972 validates the preceding 0603 placement only, not current 0805 geometry.
+- Experiment 0007 records 62.5 ns hysteretic event timing; 31.25 ns refinement pending. Chapter 07 has seven worked exercises; source review open.
+- **NO STACK / NO POWER**.

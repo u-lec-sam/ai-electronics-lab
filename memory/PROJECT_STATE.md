@@ -1651,3 +1651,17 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Previous KiCad run #46808670972 on SHA 0dd9 validated the old 0603 placement (47/47 nets, ERC 0/0, DRC 0 geometry / 40 unrouted pads / 0 footprint errors). It does not validate the current 0805 footprint or placement. Current exact-head KiCad CI is pending.
 - Experiment 0007 is Korean-first and documents 62.5 ns event timing; 31.25 ns refinement is pending. Chapter 07 has seven worked exercises; source review remains open.
 - **NO STACK / NO POWER**; no local-device access; no physical assembly, power-up or motor drive.
+
+
+## 2026-12-02 — current exact-head snapshot (documentation refresh parent)
+
+- Snapshot parent SHA: 5841646172acf532ed8a7906b02fd2a199297328. This state update is a documentation-only commit; refresh the branch ref after it to obtain the resulting HEAD.
+- Main HEAD: 7262e002473f1cc39924d5c803ba9ee557f6b819. At snapshot parent the candidate branch was 986 ahead / 0 behind.
+- PR #3: Open / Draft / Unmerged, head 5841646172acf532ed8a7906b02fd2a199297328, base main. PR #4: Open / Draft / Unmerged, head dce36180a6d96df1f094e727c38d280426868e2d, base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. Never merge either.
+- Exact Push CI for snapshot parent: run #46811991609 pending. Exact PR CI: run #46811997115 pending. Combined status/check-runs had no contexts because jobs had not started. Treat Push and PR as separate.
+- Previous PR run #46809204345 on SHA 53c7f9f13f9b5300203ec3f7f8b80c5c7482904b9 remained in progress at the last poll; scaffold full unittest heartbeat step was still running. Its Qrr/Lian/RK4/KiCad/MNA 62.5 ns jobs passed, raw zero-event probe failed its unchanged assertion. It does not validate the current snapshot.
+- A 10-minute post-Qrr method-slice job with 30-second per-test heartbeat is now in CI, alongside the unchanged 30-minute full-suite job. It runs all sorted SixDiodeCapacitorInputTests methods after Qrr without changing assertions.
+- C11 candidate: TDK C2012X7R1A475K125AC, 4.7 µF ±10%, 10 V, X7R, 0805, Commercial Grade / AEC-Q200 NO; provisional only. Typical reference DC-bias curve is about -8% at 3.2 V (~4.32 µF nominal typical); manufacturer approval-sheet/worst-case effective C ≥2.2 µF is still required. TDK reflow PA/PB/PC midpoint footprint: gap 1.05 mm, pad width 0.80 mm, pad length 1.05 mm; pad centers ±0.925 mm. C11 is at (91,108), rotated 180°, VREFHI pad toward U1. No generic 3D model is assigned because its height may be wrong.
+- Previous KiCad run #46808670972 on SHA 0dd9 validated the old 0603 placement (47/47 nets, ERC 0/0, DRC 0 geometry / 40 unrouted pads / 0 footprint errors). It does not validate the current 0805 footprint or placement. Exact-head KiCad CI is pending.
+- Experiment 0007 is Korean-first and documents 62.5 ns event timing; 31.25 ns refinement is pending. Chapter 07 has seven worked exercises; source review remains open.
+- **NO STACK / NO POWER**; no local-device access; no physical assembly, power-up or motor drive.
