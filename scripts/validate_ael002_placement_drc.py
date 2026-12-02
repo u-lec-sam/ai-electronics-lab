@@ -6,15 +6,15 @@ from pathlib import Path
 
 def main():
     report = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
-    cats = set(re.findall(r"^\\[([^\\]]+)\\]", report, re.M))
+    cats = set(re.findall(r"^\[([^\]]+)\]", report, re.M))
     unexpected = cats - {"unconnected_items", "lib_footprint_mismatch"}
     if unexpected:
         print("ERROR unexpected DRC categories:", ", ".join(sorted(unexpected)))
         return 1
 
-    violations = re.search(r"Found (\\d+) DRC violations", report)
-    unconnected = re.search(r"Found (\\d+) unconnected pads", report)
-    footprint = re.search(r"Found (\\d+) Footprint errors", report)
+    violations = re.search(r"Found (\d+) DRC violations", report)
+    unconnected = re.search(r"Found (\d+) unconnected pads", report)
+    footprint = re.search(r"Found (\d+) Footprint errors", report)
     mismatch_lines = [line for line in report.splitlines() if "[lib_footprint_mismatch]" in line]
     mismatch_is_documented = (
         len(mismatch_lines) == 1

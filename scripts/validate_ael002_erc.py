@@ -27,8 +27,8 @@ def main():
     for i, line in enumerate(lines):
         if "; error" not in line:
             continue
-        issue = re.search(r"\\[([^\\]]+)\\]", lines[i - 1]) if i else None
-        symbol = re.search(r"Symbol (\\S+) Pin (\\d+)", lines[i + 1]) if i + 1 < len(lines) else None
+        issue = re.search(r"\[([^\]]+)\]", lines[i - 1]) if i else None
+        symbol = re.search(r"Symbol (\S+) Pin (\d+)", lines[i + 1]) if i + 1 < len(lines) else None
         if not issue or not symbol:
             print("ERROR could not classify ERC error:", line)
             return 1
@@ -46,8 +46,8 @@ def main():
         print("ERROR unresolved critical ERC warnings:", ", ".join(critical_warnings))
         return 1
 
-    dangling = len(re.findall(r"\\[global_label_dangling\\]", report))
-    off_grid = len(re.findall(r"\\[endpoint_off_grid\\]", report))
+    dangling = len(re.findall(r"\[global_label_dangling\]", report))
+    off_grid = len(re.findall(r"\[endpoint_off_grid\]", report))
     print(f"PASS: no unexpected hierarchical ERC errors; {len(errors)} documented open-interface/power errors remain; {dangling} dangling external labels and {off_grid} off-grid warnings remain")
     return 0
 
