@@ -1,4 +1,4 @@
-(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor")
+(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")
 (symbol "JTAG_20P"
 (pin_names (offset 1.016))
 (property "Reference" "J" (at 0 31 0) (effects (font (size 1.27 1.27))))
