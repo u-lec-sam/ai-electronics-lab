@@ -1497,3 +1497,8 @@ The repeated last-test symptom is a diagnosis priority, not a proven cause. Next
 - The preliminary design note is corrected to acknowledge existing native KiCad files; the provisional footprint, AGND/GND tie, external interfaces, SysConfig generation and target build remain open.
 - Current CAD blobs are unchanged from the previously validated KiCad candidate. The inherited CI evidence is 43 schematic + 43 PCB pad-net assignments, ERC 0/0, DRC 0 geometry violations, 37 unconnected pads and 0 footprint errors. This is not a new CI run on the next documentation commit and does not constitute a routed/released board.
 - Separate Q_rr runtime diagnosis remains bounded and must preserve the no-feedback assertion and all model constraints. No physical assembly, power-up, motor drive or local-device access. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — Chapter 07 wording correction
+
+The new learner-path wording was corrected: voltage is energy per unit charge, current is charge flow rate, and power is energy transfer rate. This prevents a basic conceptual error in the introductory explanation. The Chapter 07 exercise results and AEL-002 native capture baseline remain unchanged. Next exact-head CI is required; no pass is inferred from the previous pending run. **NO STACK / NO POWER**.

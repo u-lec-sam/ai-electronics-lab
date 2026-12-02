@@ -492,3 +492,10 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - Inherited KiCad evidence belongs to unchanged CAD blobs from candidate `4b248f6d...`: 43/43 schematic and PCB pad-net assignments; ERC 0/0; DRC 0 geometry violations, 37 unconnected pads at placement-only stage, 0 footprint errors. No copper routing. This is not current-commit CI.
 - Next: verify all documentation changes at the resulting exact SHA; watch the new Push run; keep Q_rr runtime profiling separate and bounded. Do not relax tests or model constraints.
 - Safety: **NO STACK / NO POWER**, no local-device access. Keep PR #3/#4 unmerged and draft.
+
+
+## 2026-12-02 — teaching wording correction and latest candidate
+
+- Candidate before correction: `a70a6404fba04b9767d074b2b926acf1554f22d7`; the new Chapter 07 learning-path sentence was corrected to the physically accurate definitions: voltage = energy per unit charge, current = charge flow rate, power = energy transfer rate. The former wording had incorrectly associated current with energy-transfer rate.
+- Chapter 07 exercises and AEL-002 capture baseline remain as documented. The baseline CAD blobs are unchanged; inherited KiCad results are from exact candidate `4b248f6d...`, not a new CI result for the documentation candidate.
+- Next exact-head Push run after this correction must be checked independently. Keep Q_rr diagnosis separate and preserve all safety/model constraints.

@@ -26,20 +26,23 @@
 
 ## 활성 다음 작업
 
-### 병행 트랙 — Chapter 07 교육 산출물 + AEL-002 제어보드 캡처 진전
+### Chapter 07 기술 교정 + AEL-002 제어보드 인터페이스 설계 진전
 
-**현재 기준:** branch `02eeeed724e890ea9bd0cdce13467270ff7fc28a`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. 최신 Push run #46793386636은 pending 상태로 확인됐다. CI 대기 중에도 독립적인 문서·설계 작업을 멈추지 않는다.
+**최신 확인 HEAD:** `a70a6404fba04b9767d074b2b926acf1554f22d7`; Push run #46794969867 (exact SHA) pending at last check. Earlier pending run #46793386636 was superseded/cancelled by the new push; do not transfer its status.
 
-**이번 개발 주기 산출물**
-1. Chapter 07에 학습 경로, 6개 계산 연습, 단계별 정답/단위 검산, 자기 점검표를 추가한다. 모든 숫자는 교육용 가상값임을 명시한다.
-2. AEL-002 native KiCad control-board capture baseline을 작성한다. 실제 schematic/PCB blob SHA, C1–C10/R1/R2 pad-net mapping, 기존 43/43 netlist CI evidence, ERC/DRC의 placement-only 한계와 미해결 release gates를 추적한다.
-3. Preliminary design의 오래된 “KiCad 파일이 아직 없다”는 설명을 현재 native capture 상태로 교정한다. 미확정 AGND/GND tie, provisional footprint, external interface contracts, SysConfig/target build는 TBD로 유지한다.
+**완료된 이번 주기 산출물**
+- Chapter 07: 학습 경로, 6개 계산 문제, 정답·단위 검산, 자기 점검표를 추가했다.
+- AEL-002: native KiCad capture baseline과 C1–C10/R1/R2 pad-net map을 문서화했다. preliminary design의 stale “KiCad 파일 없음” 설명을 현재 상태로 교정했다.
+- 변경 파일은 exact commit에서 다시 가져와 blob SHA를 확인했고, 8개 파일 변경 diff를 확인했다.
 
-**별도 제한 진단:** Q_rr stress-only/no-feedback waveform-invariance test의 runtime을 별도 트랙으로 격리 측정한다. 기존 assertions, timestep accuracy, six-diode KCL/branch constraints를 보존한다. 측정되지 않은 병목 원인을 확정된 사실처럼 기록하지 않는다.
+**다음 개발 작업**
+1. Chapter 07의 수식·독음·가정과 참고자료를 독립 교차검토하고, 잘못된 초심자 설명을 발견하면 바로 수정한다.
+2. AEL-002 schematic의 C5 AGND/GND 경계, provisional PZ footprint, VREFHI/VREFLO, reset/debug 및 외부 인터페이스 release gates를 source-backed decision log로 정리한다. 근거 없는 tie/pin/부품값은 만들지 않는다.
+3. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. wall/CPU timing을 실제 계측하기 전까지 원인을 확정하지 않는다.
 
-**검증/완료 기준:** 변경 전 branch HEAD 재조회 → expected-SHA 보호 commit → 변경 파일 전부 재조회 및 diff 검사 → 새 exact-head Push CI와 PR-triggered CI 별도 조회. 이전 SHA의 CI를 새 SHA 성공으로 대체하지 않는다.
+**CI/기록:** 각 작업 주기 후 branch HEAD 재조회, expected-SHA 보호 commit, 모든 변경 파일 재조회·diff, 새 exact-head Push CI와 PR CI 별도 확인. pending/timeout/cancelled는 pass가 아니다.
 
-**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. iX7 단상 220 VAC와 삼상 380 VAC 제품 입력 변형을 구분하고, BOOSTXL 12–60 VDC와 프로젝트 평가 후보 24–48 VDC를 혼동하지 않는다. Q_rr는 stress-only/no-feedback, six-diode branch/KCL 조건과 reduced two-diode DCM/full six-diode MNA 경계를 유지한다.
+**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. iX7 220 VAC single-phase와 380 VAC three-phase 변형 구분. Q_rr stress-only/no-feedback, six-diode KCL/branch constraints, reduced two-diode DCM/full six-diode MNA 경계 유지.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
