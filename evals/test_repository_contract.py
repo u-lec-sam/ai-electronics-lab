@@ -38,6 +38,8 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("model weights", protocol)
         self.assertIn("mandatory session closeout gate", protocol)
         self.assertIn("re-fetch the changed github files", protocol)
+        self.assertIn("conversational feedback", protocol)
+        self.assertIn("productive-time and wait-time discipline", protocol)
 
     def test_session_closeout_is_a_completion_gate(self):
         closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
@@ -124,6 +126,32 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("copy for new chat", protocol)
         self.assertIn("copy for new chat", readme)
         self.assertIn("copy for new chat", closeout)
+
+    def test_conversational_feedback_and_wait_discipline_are_mandatory(self):
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        checks = (
+            (protocol, "every user turn"),
+            (protocol, "active analysis/development"),
+            (protocol, "avoidable idle wait"),
+            (operator, "questions, complaints, corrections"),
+            (operator, "do not impose an arbitrary short cap"),
+            (rules, "separate work from waiting"),
+            (closeout, "explicit write this to github"),
+        )
+        for document, required in checks:
+            with self.subTest(text=required):
+                self.assertIn(required, document)
 
 
 if __name__ == "__main__":
