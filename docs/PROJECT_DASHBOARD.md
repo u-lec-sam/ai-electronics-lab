@@ -899,3 +899,10 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Root: 18 symbols, 24 wires/global labels, 2 hierarchical child sheets. CTRL-02: 4 symbols, 38 wires/global labels. CTRL-03: 15 symbols, 56 wires/global labels.
 - Exact-head Push #1652 (`46856812865`) and PR #1653 (`46856823205`) Pending; jobs endpoint returned no jobs. KiCad CLI not available locally; netlist/ERC/DRC not yet proven.
 - Earlier exact-head runs for superseded SHAs were cancelled by newer pushes; no result is transferred to current SHA. PCB remains placement-only and unrouted. NO STACK / NO POWER.
+
+
+## 2026-12-02 — latest branch HEAD and CI refresh
+
+- PR #3 latest branch HEAD at this status snapshot: `b98ca109f720e01b02971832e7d45dfe20e32a9b`; PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged.
+- Exact-head Push #1654 (`46857084636`) and PR #1655 (`46857095256`) target b98ca109f720e01b02971832e7d45dfe20e32a9b; both Pending and jobs endpoint returned no jobs.
+- CAD implementation SHA remains a599db41f1e5810330cb06572d033d2ee81d00cd. Manual root pin-coordinate audit 24/24 and child hierarchy name audit 14/14 passed; this is not KiCad netlist/ERC/DRC.

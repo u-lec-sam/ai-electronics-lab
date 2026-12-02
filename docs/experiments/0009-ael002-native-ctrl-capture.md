@@ -40,3 +40,10 @@
 - Earlier CI runs on superseded SHAs were cancelled when newer commits were pushed; do not transfer those outcomes to the current SHA.
 - Netlist export, KiCad ERC and DRC remain unverified. Next: inspect exact-head CI/artifacts, fix actual errors, then finish CTRL-01 power/reset/boot/JTAG and 100PZ SysConfig validation.
 - PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Branch status refresh
+
+- Latest inspected branch HEAD: `b98ca109f720e01b02971832e7d45dfe20e32a9b`.
+- Exact-head Push #1654 / 46857084636 and PR #1655 / 46857095256 target this SHA; both Pending with empty jobs lists at last poll.
+- CAD implementation SHA remains `a599db41f1e5810330cb06572d033d2ee81d00cd`; manual coordinate audit 24/24 and hierarchy label audit 14/14. KiCad netlist/ERC/DRC not yet verified.
