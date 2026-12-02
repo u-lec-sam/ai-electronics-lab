@@ -892,4 +892,4 @@ Design boundary: no external reference IC or sensor scaling is selected. C11 now
 
 ### C11 footprint geometry / qualification caveat
 
-TDK product data for C2012X7R1A475K125AC classifies it as Commercial Grade, AEC-Q200 = NO, with reflow land-pattern ranges PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm. The current AEL_Passives 0805 footprint uses 1.0×1.25 mm pads / 0.9 mm gap and is provisional pending direct PA/PB/PC geometry mapping. Do not use this candidate if automotive qualification is required.
+TDK product data for C2012X7R1A475K125AC classifies it as Commercial Grade, AEC-Q200 = NO, with reflow land-pattern ranges PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm. The current AEL_Passives 0805 footprint uses the midpoint of the TDK reflow PA/PB/PC ranges: pad gap 1.05 mm, pad width 0.80 mm, pad length 1.05 mm (pads 0.80×1.05 mm, centers ±0.925 mm). Exact KiCad DRC and assembly review remain required. Do not use this candidate if automotive qualification is required.
