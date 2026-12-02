@@ -603,3 +603,12 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Hysteretic conduction transitions at 125 ns: 24 events in both six-diode and active-set MNA; coarser steps have excess transitions. See [Experiment 0007](experiments/0007-hysteretic-diode-event-convergence.md). 62.5 ns event-time comparison is in the follow-up branch.
 - Current active branch SHA at this record: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; fix2 branch contains the unittest discovery correction and finer event timing comparison. Exact Push CI remained pending/in progress at last poll.
 - PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## 21. Post-Qrr test isolation and 31.25 ns refinement — 2026-12-02
+
+- Follow-up branch adds a 10-minute isolated post-Qrr test slice with 30-second heartbeat per test, alongside the full-suite heartbeat. It runs the remaining methods in SixDiodeCapacitorInputTests in lexicographic order without changing assertions.
+- The active-set MNA event probe is extended to 31.25 ns; results are pending.
+- PR CI #46809204345 on SHA 53c7 still had scaffold unittest in progress at last poll. Qrr, Lian, RK4, KiCad and 62.5 ns MNA diagnostic passed; raw zero-event probe failed unchanged.
+- C11 native capture remains validated on SHA 0dd9: 47/47 schematic/PCB nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads / 0 footprint errors.
+- **NO STACK / NO POWER**; PR #3/#4 remain Open/Draft/Unmerged.
