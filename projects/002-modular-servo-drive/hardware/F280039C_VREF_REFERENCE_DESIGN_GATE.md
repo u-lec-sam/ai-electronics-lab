@@ -45,3 +45,8 @@ PR CI #46808670972, SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`에서 schemat
 - TI SPRSP61C Rev. C, *TMS320F28003x Real-Time Microcontrollers*, Table 5-1 및 §6.13.3.2.1: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
 - TI SPRACZ9A Rev. A, *F2800x C2000 Real-Time MCU Series Hardware Design Guide*, §3.3.3: https://www.ti.com/lit/an/spracz9a/spracz9a.pdf
 - TI C2000 DriverLib F28003x ADC API, `ADC_setVREF`, `ADC_ReferenceMode`, `ADC_ReferenceVoltage`: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html
+
+
+## 배치 개선 상태
+
+앞선 netlist 검증 이후 C11을 PCB 좌표 (91,108)에 배치하고 180° 회전해 VREFHI 네트 pad 1이 U1의 VREFHI 핀 24/25를 향하도록 변경했다. 이는 로컬 bypass 경로를 짧게 만들기 위한 배치 개선이다. PCB blob이 이전 KiCad 검증 이후 변경됐으므로 새 위치의 ERC/DRC 기하 검증은 새 정확한 HEAD에서 다시 확인해야 한다. 동박/배선은 추가하지 않았다.
