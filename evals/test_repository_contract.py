@@ -147,7 +147,7 @@ class RepositoryContractTests(unittest.TestCase):
             (operator, "questions, complaints, corrections"),
             (operator, "do not impose an arbitrary short cap"),
             (rules, "separate work from waiting"),
-            (closeout, "explicit write this to github"),
+            (closeout, "explicitly say write this to github"),
         )
         for document, required in checks:
             with self.subTest(text=required):
