@@ -156,3 +156,12 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - CTRL-03 duplicate ref fixed: U3V is phase-V current, U3VBUS is bus voltage. Exact TI candidate review and package mismatch details are in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`.
 - CI now runs all ERC/DRC steps even after netlist failure and uploads netlist/reports on failure. Local KiCad CLI unavailable due DNS failure. No netlist/ERC/DRC pass claimed.
 - Exact SysConfig pinmux and CTRL-01 power/reset/boot gates remain open. GPIO10–13 remain AEL_ASSUMPTION. **NO STACK / NO POWER**.
+
+
+## Exact current SHA checkpoint — 2026-12-02
+
+- Current snapshot base: `64c293dbb9c6982ee7173ada6265cbc0794c77d6`; exact-head Push #1682 / `46866827415` and PR #1683 / `46866839475` both Pending with empty jobs.
+- Strict full-hierarchy netlist contract: 192 expected assignments across 39 refs; not executed on this SHA. JTAG TDI/TDO/PD/EMU0 mapping discrepancy from stale netlist remains unresolved.
+- CTRL-03 duplicate ref fixed: U3V phase current and U3VBUS bus voltage. Conditional TI MPN/package review recorded. Logical composites excluded from BOM/PCB.
+- KiCad 9 workflow is configured to run ERC/DRC and upload reports after netlist failure. Local KiCad CLI unavailable; no current ERC/DRC/netlist pass.
+- Exact SysConfig and CTRL-01 power/reset/boot gates remain open. GPIO10–13 AEL_ASSUMPTION. **NO STACK / NO POWER**.

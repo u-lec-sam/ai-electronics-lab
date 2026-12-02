@@ -363,3 +363,12 @@ The full-hierarchy netlist validator covers 192 expected pin-net assignments acr
 Exact TI part review is committed; ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR remain conditional candidates, not released parts. Physical symbols/footprints must replace logical composites after electrical contracts close. SysConfig exact pinmux unavailable; GPIO10–13 remain AEL_ASSUMPTION. CTRL-01 power/reset/boot, VREF, capacitance, supply, security and AGND return gates remain open.
 
 KiCad 9 CI is configured to continue ERC/DRC and upload reports even if netlist validation fails. Local KiCad CLI is unavailable due package repository DNS. No KiCad validation pass is claimed. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — exact current SHA checkpoint
+
+Snapshot base: `64c293dbb9c6982ee7173ada6265cbc0794c77d6`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3/#4 remain Open/Draft/Unmerged.
+
+Exact-head Push #1682 (`46866827415`) and PR #1683 (`46866839475`) both target this SHA; both Pending, jobs empty. Old #1666/#1667 remain In Progress on stale `644e1490...`; KiCad and resistive-zero-event-probe jobs failed, scaffold remains in progress.
+
+The 192-pin / 39-ref full-hierarchy netlist contract is authored but not yet executed on this SHA. JTAG TDI/TDO/PD/EMU0 net resolution to +3V3 in the older KiCad export remains unresolved; inspect uploaded netlist XML before editing geometry. CTRL-03 U3V/U3VBUS duplicate reference is fixed. Exact TI candidates are documented but not released; SysConfig and CTRL-01 power/reset/boot gates remain open. **NO STACK / NO POWER**.

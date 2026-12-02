@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d` |
+| 현재 PR #3 HEAD | `64c293dbb9c6982ee7173ada6265cbc0794c77d6` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
@@ -972,3 +972,12 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - CTRL-03 duplicate U3V reference fixed by naming the bus-voltage block U3VBUS. Conditional exact TI part review is recorded; no physical MPN is released.
 - KiCad local CLI unavailable; CI artifact-on-failure and all-sheet ERC/DRC paths are in place. No KiCad pass claimed.
 - PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Exact current branch snapshot — 2026-12-02
+
+- PR #3 HEAD: `64c293dbb9c6982ee7173ada6265cbc0794c77d6`; main: `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Push #1682 (`46866827415`) and PR #1683 (`46866839475`) target this exact SHA. Both Pending with empty job lists.
+- Netlist strict contract: 192 assignments / 39 refs, not executed yet. JTAG TDI/TDO/PD/EMU0 mismatch from stale SHA remains the primary electrical blocker.
+- Old #1666/#1667 remain In Progress on stale SHA `644e1490...`; KiCad and resistive-zero-event-probe jobs failed, scaffold remains In Progress.
+- Exact TI orderable review and CTRL-03 duplicate-reference correction are committed. No physical parts selected/released. **NO STACK / NO POWER**.
