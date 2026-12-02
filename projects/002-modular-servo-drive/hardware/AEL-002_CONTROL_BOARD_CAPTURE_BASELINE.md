@@ -102,3 +102,8 @@ TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26
 | C11 | 2 | AGND |
 
 The initial C11 KiCad run confirmed 47 schematic pin-to-net assignments across 14 components, but PCB comparison correctly failed because U1 footprint pads 24/25 were still net 0. Both pads have now been assigned to `ADC_VREFHI_TBD`. The placement-only DRC expectation is **40** unconnected pad islands after the new three-pad VREF net and C11 AGND pad are accounted for. This is a predicted stage count, not a verified DRC result.
+
+
+## 12. C11 placement refinement after the verified checkpoint
+
+After the exact KiCad run on SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9, C11 was moved from the provisional far-side location to (91, 108, 180°) so its VREFHI net pad (pad 1) faces the MCU's VREF pins 24/25. This improves the intended short local bypass path. The schematic and pad-net mapping are unchanged, but the PCB blob changed; the prior 0-geometry-violation result does not validate this revised placement. Exact-head KiCad netlist/ERC/DRC must re-confirm the new position. No copper routing was added.
