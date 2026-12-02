@@ -131,3 +131,17 @@ Store meaningful experiments under `docs/experiments/`:
 - [ ] Inspect CI for the exact candidate commit/PR head and report its actual state
 - [ ] Mark any unfinished persistence/verification step INCOMPLETE, with blocker and recovery action
 - [ ] Meta-review the workflow itself for evidence-backed improvements
+
+
+## Conversational feedback is part of the improvement loop
+
+Every user turn—not only explicit continuation or implementation requests—must be screened for durable project information. Questions, complaints, corrections, preferences, and observations can expose process defects or reusable decisions. When a durable improvement is identified, update the governing protocol, curated state, and an incident/experiment record in the same session; add a deterministic regression test when feasible. Do not create noise for transient small talk or log content with no future value. Acknowledge-only chat is not an acceptable substitute for persistence.
+
+## Productive-time and wait-time discipline
+
+- Track active analysis/development, necessary external wait, and avoidable idle wait as separate categories whenever timestamps are available.
+- Never infer active work duration from wall-clock elapsed time or a UI spinner. If telemetry is absent, say active duration is unknown.
+- Continue independent safe work while CI or an external dependency is pending; wait only for results that are genuinely required by the next action.
+- Investigate stale CI at job/step/log level and report the last verified state. Use reasonable polling intervals; do not busy-poll or repeatedly wait without new evidence.
+- Long work is appropriate when it produces meaningful engineering evidence. Optimize idle time, not the duration of necessary analysis or validation.
+- Record timing evidence and any avoidable-wait incident in the session/experiment log.
