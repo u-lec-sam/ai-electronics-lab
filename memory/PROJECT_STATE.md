@@ -1603,3 +1603,17 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Main has two commits beyond the PR #3 merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`; compare reports branch 879 ahead and 2 behind main. The connector exposes no cherry-pick/rebase action; do not claim the branch is rebased. The progress/latency rule from main commit `5a2d743...` has been copied into the working operator doc. Experiment 0005 is already present on the working branch.
 - Main commit `7262e002...` adds/updates Experiment 0005; its content already exists on the working branch.
 
+
+
+## 2026-12-02 — exact PR CI #46808000480 / follow-up corrections
+
+- Exact tested SHA: `e04ff612e78ef5911085947149ac6466babc1ba1`; PR CI #46808000480. Exact Push CI #46807993620 remained pending at the last poll.
+- Qrr probe SUCCESS; Lian regression SUCCESS; RK4 isolated method SUCCESS in 32.854 s (5.217 s coarse midpoint, 10.532 s fine midpoint, 17.105 s fine RK4). RK4 is not the 30-minute stall cause.
+- Active-set MNA event diagnostic SUCCESS. Raw zero-crossing counts: six-diode 9,952/19,881/39,980 vs independent active-set 2,472/4,860/9,616 at 0.50/0.25/0.125 µs. Both scale nearly 2× per timestep halving; the current raw phase-current sign-crossing metric is not a stable commutation event measure. Fine-step scalar waveform deltas trend smaller. See Experiment 0006.
+- Resistive event probe FAILED its unchanged event-key equality assertion. New follow-up extracts hysteretic diode active-set transitions using the existing 0.50 A on / 0.25 A off thresholds for both models.
+- Scaffold FAILED early (1.245 s): heartbeat runner import path omitted repository root; three evals modules failed with `ModuleNotFoundError: evals`. It also exposed a stale PCB pad count contract (expected 124, actual 126 after C11). Both were fixed on the follow-up branch; no test limits were reduced.
+- KiCad FAILED at PCB netlist compare: schematic 47/47 expected pin-net assignments; U1 pads 24/25 were still net 0 in PCB. Both pads are now assigned net 7 ADC_VREFHI_TBD. Placement DRC expected unconnected pad islands recalculated from 37 to 40 due three-pad VREF net plus C11 AGND pad; exact-head DRC must verify.
+- C syntax, parameter schemas, parameter-store and payload-codec stages were skipped after early scaffold failure.
+- Follow-up branch `agent/ael-002-ci-fixes-20261202` contains runner, test count, DRC count and U1 PCB pad-net corrections. This branch has not yet been fast-forwarded to active branch or validated by exact-head CI.
+- Main HEAD is `7262e002473f1cc39924d5c803ba9ee557f6b819`; the active branch merge commit e04f includes main as second parent, so compare main...branch is ahead 907 / behind 0. PR #3/#4 remain Open/Draft/Unmerged.
+- **NO STACK / NO POWER**; never merge.
