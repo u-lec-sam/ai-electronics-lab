@@ -1,0 +1,72 @@
+# AEL-002 CTRL-01/02/03 native KiCad capture — tranche 1
+
+**Baseline:** `f4442226d1e1262b294e1202a9ecaa85a15d99c8`  
+**Branch:** `agent/ael-002-48v-modular-servo-brief`  
+**Status:** native schematic capture candidate; ERC/netlist/DRC validation pending exact-head CI  
+**Safety:** **NO STACK / NO POWER**. No assembly, energization, motor drive, HIL or physical test.
+
+## Native CAD changes in this tranche
+
+- Root `AEL-002_CONTROL_BOARD.kicad_sch`: added 23 routed wire segments / global net labels and two hierarchical sheet references.
+- `CTRL-02_PWM_TRIP.kicad_sch`: 3 logical 3-forward/1-reverse isolator symbols (36 electrical pins), 38 wires/global labels, and R201 10-kΩ candidate pull-down on isolated gate enable.
+- `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`: 3 four-terminal Kelvin shunt symbols, 4 isolated AFE composite symbols (three phase-current plus one bus-voltage), 4 series resistors and 4 shunt capacitors; 56 wires/global labels.
+- All candidate footprints are intentionally blank where exact orderable device/package/land pattern is not established. The logical pin numbers in the composite isolator/AFE symbols are **not vendor package pin numbers**.
+
+## CTRL-01 MCU net allocation
+
+Physical PZ pin numbers below are the package pin identifiers from the existing 100-pin pin-map table; GPIO mux setup remains subject to pinned C2000Ware SysConfig generation and source review.
+
+| Function | MCU pad | PZ pin | Net | Status |
+|---|---:|---:|---|---|
+| ePWM1A / ePWM1B | GPIO0 / GPIO1 | 79 / 78 | PWM_UH_MCU / PWM_UL_MCU | TI mux candidate |
+| ePWM2A / ePWM2B | GPIO2 / GPIO3 | 77 / 76 | PWM_VH_MCU / PWM_VL_MCU | TI mux candidate |
+| ePWM3A / ePWM3B | GPIO4 / GPIO5 | 75 / 89 | PWM_WH_MCU / PWM_WL_MCU | TI mux candidate |
+| eQEP1 A / B / INDEX | GPIO6 / GPIO7 / GPIO9 | 97 / 84 / 90 | EQEP1_A_MCU / EQEP1_B_MCU / EQEP1_INDEX_MCU | existing allocation; mux 5 candidate |
+| MCAN TX / RX | GPIO60 / GPIO61 | 44 / 91 | MCAN_TX_MCU / MCAN_RX_MCU | existing allocation; mux 3 candidate |
+| Phase U/V/W current ADC | ADCINA0 / ADCINB0 / ADCINC0 | 23 / 41 / 20 | IA/IB/IC_SENSE_ADC_MCU | source mapping; analog range TBD |
+| DC-link voltage ADC | ADCINA1 | 22 | VBUS_SENSE_ADC_MCU | divider/isolation TBD |
+| Temperature ADC | ADCINA2 | 17 | TEMP_SENSE_ADC_MCU | sensor/bias TBD |
+| JTAG TCK/TMS/TDI/TDO | TCK / TMS / GPIO35-TDI / GPIO37-TDO | 60 / 62 / 63 / 61 | JTAG_*_MCU | four-wire debug nets; header TBD |
+| Gate enable request | GPIO10 | 93 | GATE_EN_MCU | **AEL_ASSUMPTION** |
+| Trip latch clear request | GPIO11 | 52 | TRIP_LATCH_CLEAR_MCU | **AEL_ASSUMPTION** |
+| Fault return A/B | GPIO12 / GPIO13 | 51 / 50 | GATE_FAULT_A/B_MCU | **AEL_ASSUMPTION** |
+
+The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug and connector-contract audit, and must still be generated/checked in the exact 100PZ SysConfig project before release. The four GPIO10–13 safety-control assignments are provisional board-level allocations, not a verified final mux configuration.
+
+## CTRL-02 circuit content and limitations
+
+- Three 3F1R logical isolator candidates allocate six PWM paths, GATE_EN, TRIP_LATCH_CLEAR, one spare forward path, two fault returns and one spare reverse path.
+- R201 = 10 kΩ is an **AEL_ASSUMPTION** output-side default-OFF pull-down candidate; its value and gate-enable threshold are not validated against a selected gate-driver input.
+- Field-side supply is `+3V3_GATE_ISO_TBD`; return is `GND_GATE_ISO_TBD`. No isolation working voltage, CMTI, creepage, clearance, surge category or safety rating is claimed.
+- Exact isolator suffix, channel direction truth table, timing/skew, default output state and fault polarity remain to be verified against the selected datasheet.
+
+## CTRL-03 circuit content and limitations
+
+- Three 4-terminal Kelvin shunt symbols are marked 5 mΩ / 2 W candidate (**AEL_ASSUMPTION**); current pulse/thermal rating, Kelvin geometry and footprint remain unapproved.
+- Three phase-current AFE composites represent an AMC1300B-class isolation amplifier plus OPA320-class differential-to-single-ended stage as a functional block. These are **candidate architectures**, not package pinouts.
+- A fourth isolated voltage AFE composite represents an AMC1311-class bus measurement channel. The HV divider, variant scaling, voltage rating and protection network are intentionally left TBD; no HV return is connected to MCU AGND.
+- Each ADC output has a 100-Ω series resistor and 1-nF shunt capacitor candidate (**AEL_ASSUMPTION**). ADC source-impedance/acquisition settling, anti-alias bandwidth, noise and sample timing are not validated.
+- `+3V3_FIELD_AFE_TBD` and `GND_FIELD_AFE_TBD` are isolated-side supply placeholders, not an approved supply contract.
+
+## CTRL-01 power/reset/boot/debug boundary
+
+- Existing MCU power and local decoupling labels/components remain preliminary; +3V3_MCU source, +1V2_CORE decoupling implementation and AGND/VSSA/MCU-ground return strategy require review.
+- VREGENZ is configured conceptually for internal VREG; no external 1.2-V source is to be connected in that mode.
+- XRSn is open-drain and R1 is a 4.7-kΩ pull-up candidate; no supervisor IC has been selected or captured.
+- Zero-pin Flash boot remains the provisional policy; no boot strap switches are added. USER OTP/BMSP and recovery/security policy are not finalized.
+- Four-wire JTAG nets are now broken out; debug header, target reference, TDI/TDO pulls and security policy remain TBD. Existing TMS pull-up is a candidate only.
+
+## Structural checks performed in authoring
+
+- Parent root file references both child sheet files; child `sheet_instances` paths use the corresponding root/sheet UUIDs.
+- Parenthesis/string-balance check passed for all three generated KiCad S-expression files.
+- Structural counts: root 18 placed symbols / 23 wires / 23 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
+- These are authoring-time structural checks only. **No KiCad CLI was available in the authoring environment.** Netlist export, pin-to-net verification, ERC and DRC must be established by exact-HEAD CI; no result is claimed in this report.
+
+## Sources and release gates
+
+- Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C, Figure 5-1 / Table 5-1 and package/pin attributes: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- Existing project pin allocation and audit: `design/TMS320F280039C_PZ_100PIN_PINMAP.csv`, `hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`, `hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md`, `hardware/F280039C_CONNECTOR_CONTRACTS.md`.
+- CTRL-02/03 design assumptions: `design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`.
+
+**Release is blocked** on exact 100PZ SysConfig pin/mux confirmation, selected part/package datasheets, power-source contracts, analog range/acquisition calculations, isolation/safety design, connector contracts, exact-head netlist/pin mapping/ERC/DRC, and independent review. No PCB routing or fabrication release is implied.
