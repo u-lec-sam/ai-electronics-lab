@@ -1638,3 +1638,16 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Experiment 0007 is Korean-first and records 62.5 ns event timing. 31.25 ns result is pending.
 - C11 KiCad capture has already passed exact PR CI on SHA 0dd9 (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pad islands).
 - **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
+
+
+## 2026-12-02 — active branch refresh, C11 0805 candidate and CI boundary
+
+- Active branch HEAD: `d31dccc67241b75c342a78262ec01ecf9b7d3584`; main HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819`; active branch is 983 commits ahead, 0 behind.
+- PR #3 is Open/Draft/Unmerged, head d31dccc, base main. PR #4 is Open/Draft/Unmerged, head dce3618, base 5a2d743. Never merge either.
+- Exact-head Push runs #46811550556 and #46811874874 are pending; exact-head PR run #46811881708 is pending. Combined status/check-runs currently have no contexts because jobs have not started. These are separate Push and PR checks.
+- Previous PR run #46809204345 on SHA 53c7 remains in progress at the last poll, with the full scaffold unittest heartbeat step still running. Its Qrr/Lian/RK4/KiCad/MNA 62.5 ns jobs passed; raw zero-event probe failed its unchanged assertion. It does not validate current SHA d31dccc.
+- Added a 10-minute post-Qrr method-slice job with 30-second per-test heartbeat. It runs all sorted SixDiodeCapacitorInputTests methods after Qrr, without changing assertions. Full scaffold remains 30-minute cap.
+- C11 candidate: TDK C2012X7R1A475K125AC, 4.7 µF ±10%, 10 V, X7R, 0805, Commercial Grade / AEC-Q200 NO; provisional only. Typical reference DC-bias curve is about -8% at 3.2 V (~4.32 µF nominal typical); manufacturer approval-sheet/worst-case effective C ≥2.2 µF is still required. TDK reflow PA/PB/PC midpoint footprint: gap 1.05 mm, pad width 0.80 mm, pad length 1.05 mm; pad centers ±0.925 mm. C11 is at (91,108), rotated 180°, VREFHI pad toward U1. No generic 3D model is assigned because its height may be wrong.
+- Previous KiCad run #46808670972 on SHA 0dd9 validated the old 0603 placement (47/47 nets, ERC 0/0, DRC 0 geometry / 40 unrouted pads / 0 footprint errors). It does not validate the current 0805 footprint or placement. Current exact-head KiCad CI is pending.
+- Experiment 0007 is Korean-first and documents 62.5 ns event timing; 31.25 ns refinement is pending. Chapter 07 has seven worked exercises; source review remains open.
+- **NO STACK / NO POWER**; no local-device access; no physical assembly, power-up or motor drive.
