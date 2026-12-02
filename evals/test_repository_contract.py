@@ -611,7 +611,7 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_ael002_pcb_placement_netlist_checkpoint(self):
         board = (ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb").read_text(encoding="utf-8")
-        for ref in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "R1", "R2"):
+        for ref in ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "R1", "R2"):
             with self.subTest(reference=ref):
                 self.assertIn(f'"{ref}"', board)
         self.assertIn('(net 2 "+3V3_MCU")', board)
