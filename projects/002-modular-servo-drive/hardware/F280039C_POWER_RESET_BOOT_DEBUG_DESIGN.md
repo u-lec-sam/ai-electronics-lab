@@ -98,3 +98,13 @@ References:
 - C2000Ware 26.02.00.00.LTS release notes: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html
 - C2000 SysConfig guide: https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html
 - F28003x GPIO DriverLib API guide: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/gpio.html
+
+
+## ADC reference pins — updated 2026-12-02
+
+The exact PZ pin map is VREFHI pins 24 and 25, VREFLO pins 26 and 27 (TI SPRSP61C Rev. C, Table 5-1). TI requires at least 2.2 µF between VREFHI and VREFLO, placed close to the MCU in both internal and external reference modes. The internal reference can be configured for a 0–2.5 V conversion range with VREFHI ≈2.5 V or a 0–3.3 V range with VREFHI ≈1.65 V; external reference mode drives VREFHI externally and has a 2.4 V minimum per the device operating table. Do not mistake the 3.3 V ADC range for a 3.3 V VREFHI pin voltage. DriverLib ADC_setVREF configures the common reference mode across ADC instances. The native schematic now includes C11 as a 2.2 µF minimum candidate from ADC_VREFHI_TBD to AGND; the 0603 footprint and actual MPN/effective capacitance remain provisional. See F280039C_VREF_REFERENCE_DESIGN_GATE.md.
+
+References:
+- TI SPRSP61C Rev. C, Table 5-1 and §6.13.3.2.1: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI SPRACZ9A Rev. A, §3.3.3, Hardware Design Guide for F2800x C2000 Real-Time MCU Series: https://www.ti.com/lit/an/spracz9a/spracz9a.pdf
+- TI F28003x DriverLib ADC API, ADC_setVREF and ADC_ReferenceMode: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html
