@@ -41,6 +41,22 @@ jobs:
         run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
 
 
+
+  pwr-model-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PWR-01 ideal boost-PFC model and invariants
+        run: python scripts/simulate_pwr01_boost_pfc.py
+      - name: Run PWR-02 averaged AFE model and invariants
+        run: python scripts/simulate_pwr02_afe_averaged.py
+      - name: Run isolated PWR-01/PWR-02 host regression tests
+        run: python -m unittest evals.test_pwr01_pwr02_models -v
+
   lian-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 5

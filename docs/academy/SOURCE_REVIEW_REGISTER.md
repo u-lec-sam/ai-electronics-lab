@@ -979,3 +979,16 @@ Official pages:
 ### Evidence boundary
 
 The official family table differentiates iX700M 400-V, iX7M 200-V and iX7NH 100/200-V variants. This is family-level product evidence only. Do not infer detailed input current, control supply, terminal assignment, protection threshold, EMC, regeneration or derating from the manual title/table. Never transfer ratings between model families. Obtain exact PDFs through an accessible official channel before model-specific claims are approved.
+
+## 2026-12-02 — PWR model tranche, DRC root-cause inspection and CTRL-02 interface correction
+
+- PWR-01 1P220 bridge+boost PFC calculation study and ideal analytical script added. PWR-02 3P380 AFE averaged dq/RK4 model and host tests added. AFE nominal current recalculated to 7.91 Arms (not 8.08 A); d-axis peak target 11.08 A and ωLi_d 8.35 V for stated assumptions. PWR-02 study corrected accordingly.
+- Ran independent numerical checks in the analysis runtime: PWR-01 nominal current 4.833 A, 50 Hz DC bus ripple 17.823 Vpp, ideal boost ripple estimate 0.974 A; PWR-02 averaged loop converged to id error 0.00061 A and iq≈0 A in the ideal model. These are software/model checks, not CI or physical evidence.
+- Added dedicated pwr-model-validation job to CI so the two study scripts and four host tests run independently of the long full unittest suite.
+- Inspected exact old KiCad DRC artifact 15585033065 from Push #1629. It identifies the single lib_footprint_mismatch: C11 footprint C_0805_2012Metric at (90.5,107.0) mm. Library C_0805_2012Metric.kicad_mod contains the Capacitor_SMD 3D model reference, while the embedded PCB C11 copy lacked that model entry. Updated the C11 embedded footprint to include the matching model declaration. This is a targeted candidate fix; exact-head KiCad DRC must confirm.
+- The same DRC report contains 40 unconnected pads, including U1/C11 ADC_VREFHI_TBD pad connections and multiple decoupling pads. These are existing placement-stage unrouted nets and are not being waived or treated as completed routing.
+- Raw event probe log: raw sign-change counts 9,952 / 19,881 / 39,980 for dt 0.5 / 0.25 / 0.125 µs; ordered keys diverge at index 6 then index 0. The event detector records every sign change of each phase current between adjacent integration steps; repeated near-zero polarity crossings are likely contaminating the raw event stream, but the physical cause is not yet proven. Preserve assertions. Next inspect current magnitude around each crossing and compare with independent MNA conduction-set transitions; do not replace the raw test with a weaker one.
+- CTRL-02 design contract corrected: two ISO7741F-class devices provide only six forward plus two reverse channels, insufficient for six PWM + separate GATE_EN + latch clear. Updated candidate count to three 3-forward/1-reverse isolators (9F/3R), using 8 forward channels and leaving one provisional spare. Exact parts/ratings remain TBD.
+- LS official product family table and three manual attachment pages checked separately. PDF body download endpoints failed with "잘못된 접근입니다"; body-level specs remain unverified.
+- Native hierarchical CTRL-02/03 KiCad sheet capture remains NOT COMPLETE. Chat runtime has no kicad-cli; CI runner does. No sheet files were added without native validation.
+- NO STACK / NO POWER. PR #3/#4 Open/Draft/Unmerged.

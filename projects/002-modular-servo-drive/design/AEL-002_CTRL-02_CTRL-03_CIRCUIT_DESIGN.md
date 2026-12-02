@@ -18,7 +18,7 @@
 ### 2.1 회로 토폴로지
 
 1. U1 ePWM outputs: EPWM1A/B, EPWM2A/B, EPWM3A/B. 상보 PWM과 dead-band는 MCU ePWM 내부에서 생성한다.
-2. U2/U3 digital isolator candidate: ISO7741F-class (3 forward + 1 reverse) ×2. 6 PWM forward channels와 최대 2 fault-return reverse channels의 초기 후보이며 exact suffix/revision/package는 미선정.
+2. U2/U3/U4 digital isolator candidates: ISO7741F-class (3 forward + 1 reverse) ×2. 6 PWM forward channels와 최대 2 fault-return reverse channels의 초기 후보이며 exact suffix/revision/package는 미선정.
 3. Isolator outputs: PWM_UH/UL, PWM_VH/VL, PWM_WH/WL. 출력측은 gate-driver logic domain. 각 출력의 reset/default level은 gate-driver input pull network와 함께 정의한다.
 4. 별도 GATE_EN_ISO. 기본 OFF는 출력측 hardware pull-down으로 보장한다. MCU reset/boot/clock fault 동안 enable되지 않아야 한다.
 5. Fault return: nFAULT_ISO 및 nDESAT/OCP_ISO 후보를 ePWM Trip Zone async input과 GPIO 진단으로 분기한다. 출력 타입과 active polarity는 driver 선정 후 고정한다.
@@ -98,7 +98,7 @@
 
 ## 4. KiCad native capture tranche
 
-- CTRL-02_PWM_TRIP.kicad_sch: U2/U3 isolator candidates, pull defaults, testpoints, fault latch/clear, interface labels. Connector pin numbers는 계약 전 부여하지 않는다.
+- CTRL-02_PWM_TRIP.kicad_sch: U2/U3/U4 isolator candidates, pull defaults, testpoints, fault latch/clear, interface labels. Connector pin numbers는 계약 전 부여하지 않는다.
 - CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch: 3 shunt/isolator/amplifier channels, bus voltage variant boundary, ADC RC, reference/offset, testpoints.
 - Exact orderable part/package drawing 확인 전 symbol/footprint는 candidate/provisional. Optional network는 DNP로 표시.
 - Parent hierarchical labels와 child sheet pins 일치, netlist pin-to-net 검증, exact SHA ERC/DRC artifact 필요.

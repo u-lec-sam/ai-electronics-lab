@@ -536,3 +536,8 @@ NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or har
 - KiCad DRC exact old run reports category lib_footprint_mismatch; same report also lists missing connections for U1/C11 ADC_VREFHI_TBD and U1 pads 24/25. The actual footprint mismatch detail was not visible in log tail; fetch artifact/report before deciding a fix. Do not whitelist. The KiCad CLI is not installed in this chat runtime; use CI for actual ERC/DRC.
 - Existing CTRL-02/03 design contract remains a design input; native hierarchical sheet capture is still pending and must not be reported complete.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware test.
+
+
+## 2026-12-02 — active continuation
+
+Latest branch work includes PWR-01/02 calculation studies, ideal/averaged software models, four host regression tests, and a dedicated fast CI job. CTRL-02 isolator channel-count correction: 3× 3-forward/1-reverse isolator candidates are needed to allocate six PWM, GATE_EN and latch-clear forward channels plus two fault-return reverse channels. A targeted C11 3D-model footprint copy fix was applied after inspecting the original DRC artifact. Native hierarchical CTRL-02/03 capture remains the highest-priority unfinished task. Preserve raw event assertions and all electrical constraints. PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.

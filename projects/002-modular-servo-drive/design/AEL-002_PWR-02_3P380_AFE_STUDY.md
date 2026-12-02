@@ -27,7 +27,7 @@ All AEL-specific power, DC-link, filter, switching and efficiency values below a
 V_ph,rms=380/√3=219.4 V; V_ph,pk=310.3 V; V_LL,pk=537.4 V.
 
 For P_out=5 kW, η=0.97, PF=0.99:
-I_line,rms=P_out/(√3·V_LL·η·PF)≈8.08 A. This is not a conductor, connector, reactor or semiconductor rating.
+I_line,rms=P_out/(√3·V_LL·η·PF)≈7.91 A. This is not a conductor, connector, reactor or semiconductor rating.
 
 Ideal SVPWM maximum fundamental line-line RMS ≈ V_DC/√2 = 459.6 V at 650 VDC. The 380 V fundamental uses about 82.7% of this ideal limit. Dead-time, filter voltage, control reserve and transients reduce practical headroom.
 
@@ -37,7 +37,7 @@ For grid-voltage-oriented synchronous dq coordinates (v_gq=0):
 L·d(i_d)/dt = v_conv,d − v_grid,d − R·i_d + ωL·i_q
 L·d(i_q)/dt = v_conv,q − v_grid,q − R·i_q − ωL·i_d.
 
-P_grid≈1.5·v_grid,d·i_d for the peak-valued dq convention. Unity-PF target i_q≈0. Nominal i_d,ref≈√2·I_line,rms·PF≈11.31 A peak. With L=2 mH and f=60 Hz, ωL·i_d≈8.53 V. Model R/L are assumptions. PI gains in the companion script use assumed 500 Hz bandwidth; not a validated digital controller.
+P_grid≈1.5·v_grid,d·i_d for the peak-valued dq convention. Unity-PF target i_q≈0. Nominal i_d,ref≈√2·I_line,rms·PF≈11.08 A peak. With L=2 mH and f=60 Hz, ωL·i_d≈8.35 V. Model R/L are assumptions. PI gains in the companion script use assumed 500 Hz bandwidth; not a validated digital controller.
 
 ## 5. DC-link energy
 
