@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 import threading
 import time
 import unittest
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT))
 
 
 class HeartbeatTextResult(unittest.TextTestResult):
@@ -41,7 +46,9 @@ class HeartbeatTextResult(unittest.TextTestResult):
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.discover(
-        "evals", pattern="test_*.py"
+        str(REPOSITORY_ROOT / "evals"),
+        pattern="test_*.py",
+        top_level_dir=str(REPOSITORY_ROOT),
     )
     runner = unittest.TextTestRunner(
         verbosity=2, resultclass=HeartbeatTextResult
