@@ -1,6 +1,6 @@
 (module C_0805_2012Metric (layer F.Cu) (tedit 5F68FEEE)
-  (descr "Capacitor SMD 0805 (2012 Metric), nominal land pattern; TDK C2012X7R1A475K125AC candidate, body 2.00 x 1.25 mm")
-  (tags capacitor)
+  (descr "TDK C2012X7R1A475K125AC provisional candidate: 4.7uF 10V X7R 0805; body 2.00 x 1.25 x 1.25 mm")
+  (tags "capacitor 0805 2012")
   (attr smd)
   (fp_text reference REF** (at 0 -1.65) (layer F.SilkS)
     (effects (font (size 1 1) (thickness 0.15)))
