@@ -60,12 +60,51 @@ def summarize(label, events):
     )
     return keys
 
+def hysteretic_conduction_events(waveform, dt, transition_on_A, transition_off_A):
+    """Extract upper/lower diode active-set transitions using the model's hysteresis."""
+    first_index = math.ceil(eval_start / dt - 1e-12)
+    first_time = first_index * dt
+    active_upper = set()
+    active_lower = set()
+    events = []
+    for index, sample in enumerate(waveform):
+        time_s = first_time + index * dt
+        for phase, current in enumerate(sample[3]):
+            if phase in active_upper:
+                if current <= transition_off_A:
+                    active_upper.remove(phase)
+                    events.append((time_s, "upper", phase, "off"))
+            elif current >= transition_on_A:
+                active_upper.add(phase)
+                events.append((time_s, "upper", phase, "on"))
+            if phase in active_lower:
+                if current >= -transition_off_A:
+                    active_lower.remove(phase)
+                    events.append((time_s, "lower", phase, "off"))
+            elif current <= -transition_on_A:
+                active_lower.add(phase)
+                events.append((time_s, "lower", phase, "on"))
+    return events
+
+
+def summarize_conduction(label, events):
+    keys = [(group, phase, action) for _, group, phase, action in events]
+    counts = {key: keys.count(key) for key in sorted(set(keys))}
+    times = [event[0] * 1e6 for event in events]
+    print(
+        f"{label}: count={len(events)}, key_counts={counts}, "
+        f"first_us={[round(x, 6) for x in times[:18]]}, "
+        f"last_us={[round(x, 6) for x in times[-18:]]}",
+        flush=True,
+    )
+    return keys
+
 
 started = time.perf_counter()
 for dt in steps:
     print(f"START MNA_COMPARISON timestep_s={dt:.9g}", flush=True)
     t0 = time.perf_counter()
-    six = simulate_six_diode_cap_input(**common, timestep_s=dt)
+    six = simulate_six_diode_cap_input(**common, timestep_s=dt, return_waveform=True)
     six_elapsed = time.perf_counter() - t0
     t0 = time.perf_counter()
     mna = simulate_active_set_reference(
@@ -97,6 +136,34 @@ for dt in steps:
         f"rectifier_peak_delta_A={six['rectifier_peak_A']-mna['rectifier_peak_A']:.12g}, "
         f"rectifier_rms_delta_A={six['rectifier_rms_A']-mna['rectifier_rms_A']:.12g}, "
         f"capacitor_rms_delta_A={six['capacitor_rms_A']-mna['capacitor_rms_A']:.12g}",
+        flush=True,
+    )
+    transition_on = six["transition_on_A"]
+    transition_off = six["transition_off_A"]
+    six_conduction = hysteretic_conduction_events(
+        six["waveform"], dt, transition_on, transition_off
+    )
+    mna_conduction = hysteretic_conduction_events(
+        mna["waveform"], dt, transition_on, transition_off
+    )
+    six_conduction_keys = summarize_conduction(
+        f"SIX_DIODE_HYSTERETIC dt={dt:.9g}", six_conduction
+    )
+    mna_conduction_keys = summarize_conduction(
+        f"ACTIVE_SET_MNA_HYSTERETIC dt={dt:.9g}", mna_conduction
+    )
+    conduction_difference = next(
+        (i for i, pair in enumerate(zip(six_conduction_keys, mna_conduction_keys))
+         if pair[0] != pair[1]),
+        min(len(six_conduction_keys), len(mna_conduction_keys)),
+    )
+    print(
+        f"HYSTERETIC_CONDUCTION_COMPARE dt={dt:.9g}: "
+        f"six_count={len(six_conduction_keys)}, mna_count={len(mna_conduction_keys)}, "
+        f"first_difference={conduction_difference}, "
+        f"six_context={six_conduction_keys[max(0, conduction_difference-2):conduction_difference+3]}, "
+        f"mna_context={mna_conduction_keys[max(0, conduction_difference-2):conduction_difference+3]}, "
+        f"reported_switches=({six['upper_group_switches']},{six['lower_group_switches']})",
         flush=True,
     )
 print(f"PASS diagnostic-only MNA comparison: wall_s={time.perf_counter()-started:.6f}", flush=True)
