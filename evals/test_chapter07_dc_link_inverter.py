@@ -442,6 +442,34 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
                 self.assertIn(token, self.chapter)
 
 
+    def test_regenerative_dc_link_energy_budget_is_conservative(self):
+        capacitance_F = 470e-6
+        initial_voltage_V = 500.0
+        bus_regen_J = 20.0
+        load_J = 0.0
+        losses_J = 0.0
+        other_sink_J = 0.0
+        delta_capacitor_energy_J = bus_regen_J - load_J - losses_J - other_sink_J
+        final_voltage_V = math.sqrt(
+            initial_voltage_V**2 + 2.0 * delta_capacitor_energy_J / capacitance_F
+        )
+        allowed_energy_J = 0.5 * capacitance_F * (550.0**2 - initial_voltage_V**2)
+        excess_energy_J = bus_regen_J - allowed_energy_J
+
+        self.assertAlmostEqual(0.5 * capacitance_F * initial_voltage_V**2, 58.75, places=9)
+        self.assertAlmostEqual(final_voltage_V, 578.8837387, places=6)
+        self.assertAlmostEqual(allowed_energy_J, 12.3375, places=9)
+        self.assertAlmostEqual(excess_energy_J, 7.6625, places=9)
+        net_with_other_paths_J = 20.0 - 4.0 - 3.0 - 2.0
+        self.assertLess(net_with_other_paths_J, bus_regen_J)
+        for token in (
+            "ΔE_C = E_bus,regen − E_load − E_loss − E_other_sink",
+            "V₂ = √(V₁² + 2×ΔE_C/C)",
+            "문제 7은 이 항목들을 모두 0으로 둔 보수적인 커패시터 단독 흡수 가정이다",
+        ):
+            with self.subTest(energy_balance=token):
+                self.assertIn(token, self.chapter)
+
     def test_three_phase_rectifier_envelope_capacitor_model(self):
         v_peak = 380.0 * math.sqrt(2.0)
         frequency = 50.0
