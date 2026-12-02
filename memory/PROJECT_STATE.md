@@ -1572,3 +1572,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Added Problem 7 and worked answer to `docs/academy/07-dc-link-and-three-phase-inverter.md`: capacitor-only regenerative energy raises a hypothetical 470 µF / 500 V bus to about 578.88 V after 20 J injection.
 - At a hypothetical 550 V ceiling, the capacitor's remaining energy margin is 12.3375 J; 7.6625 J must be handled by another valid path. The exercise distinguishes capacitor energy capacity from brake-chopper/AFE/other energy paths and notes pulse/thermal requirements.
 - Python arithmetic independently checked: initial energy 58.75 J; final energy 78.75 J; final voltage 578.8837387 V. These are teaching-only assumptions, not AEL-002 ratings. Chapter 07 now has seven worked exercises; source review remains open.
+
+
+## 2026-12-02 — Chapter 07 expansion closeout
+
+- Active branch HEAD immediately before this state update: `eb5c20c47a050fe84c835937938ac6844a1ce002`.
+- Chapter 07 now has seven worked problems. New regeneration exercise uses hypothetical 470 µF, 500 V and 20 J values; calculated final voltage 578.88 V, energy margin to 550 V 12.3375 J, excess 7.6625 J. Independently recalculated; not AEL-002 ratings.
+- The updated Chapter 07 and diagnostic record are on the active branch. They were authored after tested parent SHA 90239a99; do not attribute run #46797207876 to the new content.
+- The expected-SHA ref update for the final diagnostic-doc-only commit returned repeated GitHub GraphQL internal errors. The experiment file was then updated on the active branch using its freshly fetched blob SHA (content-level concurrency guard); commit returned eb5c20c47a050fe84c835937938ac6844a1ce002.
+- Exact-head Push/PR CI for this post-update branch is unverified; no status contexts or PR-triggered run were returned by available queries. PR #3/#4 remain Open/Draft/Unmerged.
+- **NO STACK / NO POWER**; no local-device access; never merge.
