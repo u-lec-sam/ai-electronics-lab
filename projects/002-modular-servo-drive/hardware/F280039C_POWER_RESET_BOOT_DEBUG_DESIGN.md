@@ -148,3 +148,19 @@ The pinned target is TMS320F280039C / F28003x 100PZ with C2000Ware 26.02.00.00.L
 5. Approved analog/digital return strategy; no arbitrary net tie.
 
 **Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 — JTAG netlist discrepancy requiring schematic correction
+
+The KiCad netlist job on stale SHA `644e1490...` reported the following actual nets where the design contract expects distinct JTAG nets:
+
+- U1.61 (GPIO37/TDO) and U1.63 (GPIO35/TDI) appeared on `+3V3_MCU`, not `JTAG_TDO_MCU` / `JTAG_TDI_MCU`.
+- J201 pins 3, 5, 7 and 13 appeared on `+3V3_MCU`, not TDI, PD, TDO and EMU0 respectively.
+- R3/R4/R5 pin pairs appeared on `+3V3_MCU` at both ends in the exported netlist, whereas the intended pull-up/series topology requires one side on +3V3 and the other on its named JTAG signal. R6/R7 signal-side pins were reported as JTAG_EMU0/EMU1.
+- U1 TMS/TCK, J201 TMS/TCK/EMU1/XRSn/GND nets were separately visible.
+
+The source schematic contains labels for these signal nets, so the discrepancy is not resolved by label-count auditing. The exact cause (overlapping wires, labels, pin-endpoint geometry or symbol pin mapping) must be isolated from the next uploaded KiCad netlist XML artifact before changing the CAD. Do not accept the observed +3V3 mapping as the expected design.
+
+Expected CTRL-01 contract: U1.61=TDO, U1.63=TDI; J201.3=TDI, J201.5=PD, J201.7=TDO, J201.13=EMU0; R3/R4/R5/R6/R7 each have +3V3 on one side and their respective named JTAG signal on the other. Header pins 2 and 6 remain NC. No physical JTAG connector MPN/footprint is approved.
+
+**Status:** unresolved netlist discrepancy; no KiCad/ERC/DRC pass. NO STACK / NO POWER.

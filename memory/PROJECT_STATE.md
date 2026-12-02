@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `058e0182f6b28593ca3f74ada3de75c80e8763b4` (PR #3 Open / Draft / Unmerged; KiCad CI/netlist-validator correction)
+**Latest branch HEAD at status refresh:** `3a27c77e8be94b9f62ea95bf3ac53aa877834555` (PR #3 Open / Draft / Unmerged; full-hierarchy netlist contract)
 **Latest verified CAD implementation SHA:** `1a63d6ad279b95c26cd525abba0bda32d1f11877` contains the current CAD files; this is manual audit only, not KiCad validation.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1670 / `46863968871`, Pending at last poll; jobs endpoint empty
-**Exact-head PR CI:** run #1671 / `46863975747`, Pending at last poll; jobs endpoint empty
+**Exact-head Push CI:** run #1678 / `46866016998`, Pending at last poll; jobs endpoint empty
+**Exact-head PR CI:** run #1679 / `46866028566`, Pending at last poll; jobs endpoint empty
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2068,3 +2068,19 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - SysConfig check: repository recursive tree contains no `.syscfg`, C2000Ware installation or generated `pin_map.h` evidence. Exact F280039C / 100PZ SysConfig mux confirmation remains NOT DONE. GPIO10–13 remain AEL_ASSUMPTION.
 - CTRL-02/03 exact MPN/package selection remains conditional; official datasheet candidates exist but no external voltage/fault/bandwidth/common-mode/isolation/thermal contract closes the choice. J201 and R3–R7 remain schematic-only. Isolation working voltage/creepage/clearance remain TBD; no HV-to-AGND tie.
 - Safety: **NO STACK / NO POWER**. No physical assembly, energization, motor drive or HIL. PR #3/#4 not merged.
+
+
+## 2026-12-02 — native netlist failure analysis and full hierarchy contract
+
+- Current branch HEAD at this status snapshot: `3a27c77e8be94b9f62ea95bf3ac53aa877834555`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged.
+- Exact-head Push #1678 / `46866016998` and PR #1679 / `46866028566` target this SHA. Both Pending with empty jobs lists at last poll. No pass/fail is claimed.
+- Requested prior runs Push #1666 / `46862383768` and PR #1667 / `46862392176` target the older SHA `644e1490...`, not current HEAD. Both remain In Progress at run level; their KiCad jobs failed, `resistive-zero-event-probe` failed, and scaffold job remained In Progress. Other numerical jobs shown in the run had successes. These results are not transferable to current HEAD.
+- KiCad logs revealed the prior netlist validator was incomplete: 20 additional connected MCU signal pins were absent from its expected map. It also reported JTAG TDI/TDO, PD and EMU0-related pins resolving to `+3V3_MCU` where the design contract expects separate JTAG nets. This is an unresolved schematic/netlist discrepancy; do not mask it by changing expected values to the erroneous observed net.
+- Full-hierarchy contract now enumerates 192 expected pin-to-net assignments across 39 refs: CTRL-01 MCU/power/passives/JTAG, CTRL-02 U201–U203/R201, and CTRL-03 shunts/AFE/RC networks. It expects U1 pins 61/63 on JTAG_TDO/TDI respectively, J201 pins 3/5/7/13 on TDI/PD/TDO/EMU0, and the R3–R7 pull-up/series nets. This contract is authored but not yet executed on the current SHA.
+- A duplicate CTRL-03 reference was found: the bus-voltage logical block shared ref U3V with the phase-V current block. The bus block is now U3VBUS; phase-V U3V and bus U3VBUS are distinct. This should restore phase-V AFE netlist visibility.
+- CI now runs ERC and DRC even if netlist validation fails and uploads netlist/report artifacts on failure, so the next run can be inspected rather than losing evidence after the first failed step.
+- Local KiCad CLI remains unavailable. A package installation attempt failed because the container cannot resolve Debian package repositories. No local netlist/ERC/DRC pass is claimed.
+- Official TI review is recorded in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`: conditional exact-orderable candidates ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR. Existing child-sheet symbols are logical blocks, not physical package symbols; they are excluded from BOM/PCB until replaced with actual pin maps. No exact physical part is released.
+- CTRL-01 power/reset/boot remains preliminary: effective VDD capacitance, VDDA/VDDIO source/ramp, XRSn supervisor, USER OTP boot/recovery/JTAGLOCK, VREF mode/C11 and AGND return strategy remain open. No arbitrary AGND/GND tie.
+- Exact F280039C/100PZ SysConfig project/export remains unavailable; no `.syscfg`, C2000Ware install tree or generated `pin_map.h` is present. GPIO10–13 remain AEL_ASSUMPTION.
+- J201/R3–R7 remain schematic-only; isolation working voltage/creepage/clearance remain TBD; no HV-to-AGND tie. **NO STACK / NO POWER**.

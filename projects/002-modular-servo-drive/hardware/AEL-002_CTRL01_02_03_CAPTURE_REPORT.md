@@ -134,3 +134,14 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - Exact orderable candidates reviewed: ISO7741FDWR (DW-16), AMC1300BDWV (DWV-8), AMC1311BDWV (DWV-8), OPA320AIDBVR (DBV-5). They remain conditional candidates, not selected/released MPNs.
 - Logical composite blocks and 4-terminal shunt abstractions are now excluded from BOM/PCB (in_bom=no, on_board=no); no footprint assigned. Physical symbol replacement is a required follow-up after interface and isolation contracts close.
 - Key open checks: ISO7741F EN1/EN2 safe-state wiring and channel assignment; AMC1300 differential output-to-ADC conversion; 5-mΩ shunt current/thermal/pulse rating; AMC1311 SHTDN pin and differential output conversion; DC-link divider sizing. No system isolation rating inferred from device withstand values.
+
+
+## 2026-12-02 — netlist evidence, duplicate reference and exact part review
+
+- Prior KiCad netlist export from stale SHA `644e1490...` showed the old validator omitted 20 connected MCU signal pins. It also reported TDI/TDO/PD/EMU0-related pins/nets as `+3V3_MCU` rather than the expected independent JTAG nets. This is a real unresolved discrepancy; do not make the validator accept the short. The updated contract expects 192 pin-to-net assignments across 39 refs and is not yet run on current SHA.
+- The CTRL-03 bus-voltage block previously shared reference U3V with phase-V current AFE. Renamed bus block to U3VBUS; phase-V current remains U3V. Distinct refs now present.
+- KiCad workflow continues ERC/DRC after netlist validator failure and uploads netlist plus ERC/DRC artifacts even on failure.
+- Old Push #1666 / PR #1667 target `644e1490...`, not current HEAD; both run-level statuses In Progress, KiCad and resistive-zero-event-probe jobs failed, scaffold still In Progress. Current exact-head Push #1678 / PR #1679 target `3a27c77e...`, both Pending with empty job lists.
+- Official exact-orderable candidate review is in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`. ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR remain conditional candidates; logical composite symbols are excluded from BOM/PCB and are not physical package symbols.
+- Local KiCad CLI unavailable due DNS failure on package repository; no current netlist/ERC/DRC result claimed.
+- Preserve NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.

@@ -335,3 +335,18 @@ Commit `858e603b81a28880d3372f14f601700e325ca2e3` adds J201 using TI SPRSP61C Re
 **CTRL-01 closeout gates:** verify effective C of VDD 4×3.3 µF candidate against TI limits; source/ramp of VDDIO/VDDA; XRSn open-drain supervisor source/MPN and optional C10 timing; USER OTP zero-pin Flash recovery/JTAGLOCK policy; VREF mode and C11 effective capacitance; AGND/VSSA-to-GND return strategy. No arbitrary net tie. Exact F280039C / 100PZ SysConfig project and generated pin mux are absent; GPIO10–13 remain AEL_ASSUMPTION.
 
 **Parts and safety:** CTRL-02/03 exact MPN/package remain conditional on official datasheet review and external contracts. J201 and R3–R7 remain schematic-only. Isolation ratings/creepage/clearance TBD; no HV-to-AGND tie. **NO STACK / NO POWER**; no assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 — full-hierarchy netlist and JTAG discrepancy follow-up
+
+**Current HEAD:** `3a27c77e8be94b9f62ea95bf3ac53aa877834555`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3/#4 Open/Draft/Unmerged.
+
+**Exact-head CI:** Push #1678 (`46866016998`) and PR #1679 (`46866028566`) Pending with empty job lists at last poll. Older Push #1666/PR #1667 are still In Progress at run level on stale SHA `644e1490...`; their KiCad and resistive-zero-event-probe jobs failed, while scaffold remains In Progress. Do not wait silently or transfer results across SHAs.
+
+**Netlist correction:** Old KiCad logs showed the previous validator omitted 20 connected MCU signal pins and reported TDI/TDO/PD/EMU0-related JTAG nodes resolving to `+3V3_MCU` rather than their distinct nets. The validator now covers 192 expected pin-net assignments across 39 refs, including all child-sheet logical blocks, shunts, RCs and JTAG. Expected JTAG nets remain the design contract; do not change the expectation to match a suspected short. Inspect the next uploaded netlist XML artifact, then correct the schematic wires/labels and rerun.
+
+**CAD correction:** duplicate CTRL-03 ref U3V was resolved by renaming the bus-voltage block U3VBUS. The separate phase-V current block remains U3V. Exact part/package candidates and physical pin mismatches are documented in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`.
+
+**CI:** KiCad 9 asserted; ERC/DRC steps use `always()`; artifacts include netlist and all reports on failure. Local KiCad CLI unavailable due package repository DNS failure. No netlist/ERC/DRC pass claimed.
+
+**Remaining gates:** exact F280039C/100PZ SysConfig pinmux; GPIO10–13 AEL_ASSUMPTION; VDD capacitor derating, rail source/ramp, reset supervisor, boot/OTP, VREF/C11 and AGND return; exact physical part symbols/footprints and system isolation contract. **NO STACK / NO POWER**.
