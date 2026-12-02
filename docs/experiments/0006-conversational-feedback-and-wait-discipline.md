@@ -12,3 +12,13 @@
 - Decision: candidate change only; accept after exact content verification and CI review.
 - Safety: NO STACK / NO POWER; no hardware actions.
 - Next: verify candidate commit and exact-head CI, then update PR #4 metadata/state without merging PR #3.
+
+
+## Validation incident update — 2026-12-02
+
+- Candidate commit fb3807cf8f58c3f5cc686756b38aa115da9ff1ef triggered Actions run 46822072323 (run 1469). Scaffold validation passed; the repository contract test suite ran 9 tests and failed exactly one assertion because the test expected the phrase 'explicit write this to github' while the policy text correctly said 'explicitly say write this to github'.
+- KiCad job completed successfully with KiCad install/ERC/DRC steps skipped; this documentation-only change is not a KiCad validation result.
+- Inspected the job log, corrected the assertion in evals/test_repository_contract.py, and committed the correction as d7a3e2e67de360923a7fcd4bd0978ff2ab570eae.
+- All seven changed files were re-fetched from the branch and their expected content markers verified. Commit metadata for d7a3e2e67de360923a7fcd4bd0978ff2ab570eae was fetched and confirmed.
+- Exact-head CI for d7a3e2e67de360923a7fcd4bd0978ff2ab570eae has not been observed; the earlier failure on fb3807cf8f58c3f5cc686756b38aa115da9ff1ef must not be transferred to the corrected SHA, and the correction must not be called passing until a new exact-head run completes.
+- Decision remains candidate / validation pending. Next: obtain exact-head CI for d7a3e2e67de360923a7fcd4bd0978ff2ab570eae and inspect its scaffold test result.
