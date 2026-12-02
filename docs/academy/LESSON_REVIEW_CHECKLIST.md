@@ -526,17 +526,21 @@
 ## 2026-12-02 — Chapter 07 teaching deliverable review
 
 - [x] Add a learner-oriented sequence connecting AC rectification, DC-link energy, VSI switching states, modulation, losses and regeneration.
-- [x] Add six calculation exercises with worked answers: capacitor energy, 6-pulse hold-up estimate, VSI state 101, deadtime scale, precharge RC and regenerative kinetic energy.
+- [x] Add seven calculation exercises with worked answers: capacitor energy, 6-pulse hold-up estimate, VSI state 101, deadtime scale, precharge RC and regenerative kinetic energy.
 - [x] Include units, assumptions, approximation boundaries and explicit statement that example values are not AEL-002 ratings.
 - [ ] Independently review all Chapter 07 formulas and source references against current manufacturer/technical sources before marking the chapter complete.
 - [ ] Run the full lesson review, language/equation readability audit and exact-head CI.
 - [x] Preserve **NO STACK / NO POWER** and do not turn educational calculations into assembly/power-up instructions.
 
 
-## 2026-12-02 — correction: Qrr test passed; next candidate is resistive event timing
+## 2026-12-02 — CI diagnosis correction and Chapter 07 review update
 
-Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #46792811794 (SHA 92552170...) show 'test_qrr_is_stress_only_and_does_not_change_electrical_waveforms ... ok'. Qrr completed; it was not the test left running. The earlier diagnosis naming Qrr as the stall was incorrect and is superseded by this note.
-
-The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
-
-Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.
+- [x] Confirm Qrr no-feedback test completed successfully in the retrieved scaffold log.
+- [x] Correct test-order analysis: the next lexicographic method after Qrr is `test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence`, not the later resistive current-zero test.
+- [x] Add stage wall-time markers to the RK4 cross-check without changing its assertions.
+- [x] Add a bounded isolated RK4 test job and 30-second per-test heartbeat to full unittest discovery.
+- [x] Add a diagnostic-only current-zero event comparison against the independent active-set MNA reference.
+- [x] Chapter 07 now contains seven worked exercises, including regenerative DC-link energy.
+- [ ] Complete claim-by-claim source review, independent technical review and exact-head CI for the new content.
+- [ ] Verify C11 VREF capacitor netlist/PCB mapping, ERC and placement DRC on exact HEAD.
+- [x] Preserve **NO STACK / NO POWER**, PR #3/#4 Open/Draft/Unmerged, and all model assertions.
