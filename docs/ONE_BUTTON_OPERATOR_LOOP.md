@@ -499,3 +499,12 @@ Working branch: `agent/ael-002-mna-event-heartbeat-20261202`, based on active HE
 ## 2026-12-02 — bounded post-Qrr isolation added
 
 The current candidate adds a 10-minute post-Qrr test slice with 30-second per-method heartbeat, in addition to the full-suite heartbeat. It runs all methods lexicographically after Qrr in the same class and preserves their existing assertions. The MNA event diagnostic now extends to 31.25 ns; its output is pending. The previous PR run #46809204345 on SHA 53c7 still had the full-suite test step in progress at the last poll. C11 KiCad validation on SHA 0dd9 passed (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads). Keep raw zero-event assertion unchanged; NO STACK / NO POWER; never merge PR #3/#4.
+
+
+## 2026-12-02 — current active HEAD d31dccc
+
+Active branch HEAD is `d31dccc67241b75c342a78262ec01ecf9b7d3584`; main is `7262e002473f1cc39924d5c803ba9ee557f6b819` (983 ahead / 0 behind). PR #3/#4 remain Open/Draft/Unmerged. Exact Push runs #46811550556 and #46811874874 pending; PR CI #46811881708 pending. Prior run #46809204345 on SHA 53c7 is still in progress at last poll and does not validate this HEAD.
+
+Current changes: Chapter 07 has seven worked exercises; Experiment 0007 and the F280039C VREF gate are Korean-first. C11 is a provisional TDK C2012X7R1A475K125AC 4.7 µF / 10 V / X7R 0805 candidate (Commercial Grade, AEC-Q200 NO). The custom footprint uses TDK PA/PB/PC midpoint geometry, is placed at (91,108) rotated 180° with VREFHI pad toward U1, and deliberately has no generic 3D model. Effective capacitance approval and exact-head KiCad DRC remain open. Historical KiCad #46808670972 applies only to the old 0603 placement.
+
+A 10-minute post-Qrr test slice with 30-second per-method heartbeat was added alongside the 30-minute full suite. Preserve all existing assertions. NO STACK / NO POWER; no local-device access; never merge PR #3/#4.
