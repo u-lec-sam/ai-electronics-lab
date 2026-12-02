@@ -13,7 +13,7 @@ from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
 from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
 
-steps = (0.50e-6, 0.25e-6, 0.125e-6, 0.0625e-6)
+steps = (0.50e-6, 0.25e-6, 0.125e-6, 0.0625e-6, 0.03125e-6)
 lian = solve_lian_2008_dcm()
 common = dict(
     line_voltage_V=lian["line_voltage_rms_V"],
@@ -199,7 +199,7 @@ for dt in steps:
         f"reported_switches=({six['upper_group_switches']},{six['lower_group_switches']})",
         flush=True,
     )
-for coarse_dt, fine_dt in ((0.125e-6, 0.0625e-6),):
+for coarse_dt, fine_dt in ((0.125e-6, 0.0625e-6), (0.0625e-6, 0.03125e-6)):
     for model_index, label in ((0, "SIX_DIODE"), (1, "ACTIVE_SET_MNA")):
         coarse_events = conduction_by_dt[coarse_dt][model_index]
         fine_events = conduction_by_dt[fine_dt][model_index]
