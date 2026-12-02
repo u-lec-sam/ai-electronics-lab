@@ -687,3 +687,13 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - New commits since #1554: corrected the repository-contract expected phrase to reflect negative C1/C2 evidence; added reference/timestep stage markers to the stalled unittest; moved C11 reference field to local y=-3.0 in both embedded PCB footprint and library; aligned library value field to 4.7uF; added regression checks; recorded the exact DRC report, full-suite stall and official manual access error in the source register, capture baseline, experiment 0006, dashboard, state and operator loop.
 - Current native PCB candidate blob `e4ff49b87e860dcf3d37bba317af8a3e5942d24b`; custom footprint blob `3200bbb3c47c69f80ecc80447c03a0ac07795752`; schematic unchanged. The new DRC correction is provisional until a new exact-head KiCad job runs.
 - Next: fetch exact final branch SHA after this update; inspect PR and Push CI separately; read C11 DRC and stage-marker logs; investigate any remaining footprint mismatch; preserve raw-event assertions and full-suite timeout. **NO STACK / NO POWER**.
+
+
+
+## 26. Final refresh before closeout — 2026-12-02
+
+- Branch HEAD at this snapshot: `bea521ca30ea47c946841caa846d1e8ad05fddf6`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`; 1,042 ahead / 0 behind. PR #3 was refreshed and confirmed Open/Draft/Unmerged with head `bea521...`; PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- PR run #1579 / ID `46834382457` is pending on the immediately prior SHA `081083b837fabe1894f0d547b2df3363720a48b8`; its jobs endpoint was empty at poll. It does not validate `bea521...`. Exact current-head PR workflow lookup returns no run/status contexts. Exact Push CI remains unverified/unavailable via connected tooling.
+- New source finding: official iX700M catalogue KR/EN PDF attachments (post 2025-11-17, file date 2025-12-05) also return “잘못된 접근입니다” on both official download endpoints. No extra electrical specs obtained. Ver.1.4 manual remains inaccessible; 2024 presentation is bounded nominal DC24V/DC24G comparator only.
+- Source register and project state now record both attachment blockers. PR #3 body updated to the exact branch head and pending CI boundary. New test/PCB/library changes remain unvalidated by CI on this SHA.
+- Next: inspect PR #1579 if it completes (but do not transfer to newer SHA); await a run for the latest head, diagnose C11 DRC and unittest stage markers, keep all safety and regression invariants. **NO STACK / NO POWER**.
