@@ -917,3 +917,11 @@ Source URL: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2B
 - Followed the official attachment link. The resolved download endpoint is `https://lsmecapion.com/bbs/download.php?bo_table=manual&no=0&sca=Servo&wr_id=12652`; the returned official error page states “잘못된 접근입니다.” The PDF bytes/body were not obtained or reviewed.
 - The separate inspectable 2024-04-01 LS Mecapion iX7M/iX700M presentation remains the only usable official iX700M auxiliary evidence in this review: DC24V/DC24G terminals; separate from 3-phase AC380–480V main input and DC535–675V DC link. It does not provide input tolerance, current/power, startup/hold-up/brownout, transients/EMI, ambient or isolation, and does not call the interface C1/C2.
 - Review disposition: Ver.1.4 source-access blocker persists. Do not infer missing data from the presentation, iX7NH/iX7M, or AEL-002 requirements. Keep all missing electrical/interface details TBD.
+
+
+
+### Additional official iX700M catalogue access check — 2026-12-02
+
+- LS Mecapion official Servo catalogue post identifies **iX700M Catalogue KR/EN (2025 July)**: `https://lsmecapion.com/bbs/board.php?bo_table=catalog&sca=Servo&wr_id=12110`. The post metadata lists Korean and English attachments `iX700M 브로셔 최종KR_251205.pdf` and `iX700M 브로셔 최종EN_251205.pdf`, both 10.7 MB and dated 2025-12-05.
+- Followed both official attachment links. The Korean download endpoint `https://lsmecapion.com/bbs/download.php?bo_table=catalog&no=0&sca=Servo&wr_id=12110` and English endpoint `https://lsmecapion.com/bbs/download.php?bo_table=catalog&no=1&sca=Servo&wr_id=12110` both returned the official error page “잘못된 접근입니다.” The catalog PDFs were not inspected.
+- This adds a second official attachment-access blocker; it does not add new electrical specifications. Continue using only the inspectable 2024 presentation's bounded DC24V/DC24G comparator fact. All missing input tolerance/current/power/startup/hold-up/brownout/transient/EMI/ambient/isolation data and C1/C2 mapping remain TBD.
