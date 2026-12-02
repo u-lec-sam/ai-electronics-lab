@@ -48,6 +48,27 @@ for step in (0.50e-6, 0.25e-6, 0.125e-6):
 events = [run["phase_current_zero_events_s"] for run in runs]
 assert all(len(item) >= 3 for item in events)
 keys = [[(phase, direction) for _, phase, direction in item] for item in events]
+for step, event_list, key_list in zip((0.50e-6, 0.25e-6, 0.125e-6), events, keys):
+    counts = {key: key_list.count(key) for key in sorted(set(key_list))}
+    times_us = [event[0] * 1e6 for event in event_list]
+    print(
+        f"EVENT_DIAGNOSTIC timestep_s={step:.9g}: key_counts={counts}, "
+        f"first_events_us={[round(x, 6) for x in times_us[:12]]}, "
+        f"last_events_us={[round(x, 6) for x in times_us[-12:]]}",
+        flush=True,
+    )
+for left, right in zip(keys, keys[1:]):
+    first_difference = next(
+        (index for index, pair in enumerate(zip(left, right)) if pair[0] != pair[1]),
+        min(len(left), len(right)),
+    )
+    print(
+        f"EVENT_KEY_COMPARISON lengths=({len(left)},{len(right)}), "
+        f"first_difference_index={first_difference}, "
+        f"left={left[max(0, first_difference-2):first_difference+3]}, "
+        f"right={right[max(0, first_difference-2):first_difference+3]}",
+        flush=True,
+    )
 assert keys[0] == keys[1] == keys[2]
 for coarse, medium, fine in zip(events[0], events[1], events[2]):
     assert coarse[1:] == fine[1:] and medium[1:] == fine[1:]
