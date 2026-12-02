@@ -15,7 +15,7 @@ The schematic and PCB blob SHAs are identical at the earlier validated candidate
 
 ## 2. What is actually captured
 
-The schematic contains 13 placed components: U1 (TMS320F280039C PZ symbol), C1–C10, R1 and R2. The intended capture scope is MCU supply/reference pins, reset, JTAG TMS pull-up and local decoupling. It does not contain the complete external motor-control interface.
+The schematic contains 14 placed components: U1 (TMS320F280039C PZ symbol), C1–C11, R1 and R2. The intended capture scope is MCU supply/reference pins, reset, JTAG TMS pull-up and local decoupling. It does not contain the complete external motor-control interface.
 
 | Reference | Value / role | Pad 1 net | Pad 2 net | Notes |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@ The schematic contains 13 placed components: U1 (TMS320F280039C PZ symbol), C1�
 | C8 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
 | C9 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
 | C10 | 100 nF DNP optional XRSn filter | MCU_XRSN | GND | Optional only; reset timing review required |
+| C11 | 2.2 µF minimum VREF decoupling candidate | ADC_VREFHI_TBD | AGND | TI minimum; effective capacitance, MPN and 0603 footprint suitability TBD |
 | R1 | 4.7 kΩ XRSn pull-up | +3V3_MCU | MCU_XRSN | Candidate value; open-drain reset behavior retained |
 | R2 | 2.2 kΩ JTAG TMS pull-up | +3V3_MCU | JTAG_TMS | Candidate value |
 
@@ -39,7 +40,7 @@ The exported netlist showed C5's return as AGND while the other listed local dec
 Push run #46788590952 on candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32` completed overall as Cancelled because the scaffold job hit its 30-minute limit. Its separate KiCad job succeeded:
 
 - 43 intended schematic pin-to-net assignments across 13 components.
-- 43 corresponding PCB pad-net assignments across 13 footprints.
+- 47 corresponding PCB pad-net assignments across 14 footprints (pending exact-head CI for the C11 update).
 - ERC: 0 errors, 0 warnings.
 - DRC: 0 geometric violations, 37 unconnected pads, 0 footprint errors.
 - No copper routing; the 37 unconnected pads are expected at this placement-only checkpoint.
@@ -83,3 +84,7 @@ This table records MCU-side intent only. It does not approve external voltage le
 ## 7. PZ package footprint status
 
 The current U1 footprint is `AEL_F28003x:TMS320F280039C_PZ_LQFP100_PROVISIONAL`. TI SPRSP61C Rev. C confirms PZ/LQFP/100, 16 mm × 16 mm package envelope including leads and 14 mm × 14 mm nominal body. The reviewed TI package-material A0/B0/K0 dimensions are tape-carrier cavity data, not PCB pad dimensions. A generic TI PJM / R-PQFP-G100 drawing was not proven equivalent to PZ. See `F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md`; exact PZ land pattern remains TBD.
+
+## 9. VREFHI / VREFLO source-backed capture update
+
+TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26/27, and requires at least 2.2 µF directly between the reference pins close to the MCU in either internal or external reference mode. C11 has been added to the native schematic and placement-only PCB from `ADC_VREFHI_TBD` to `AGND`; both VREFHI pins share the TBD net. The 0603 footprint is only a provisional CAD placeholder: effective capacitance under bias and the actual MPN/package remain unselected. Internal 2.5-V, internal 3.3-V-range, and external-reference modes remain open pending sensor range/accuracy requirements. See `F280039C_VREF_REFERENCE_DESIGN_GATE.md`. The C11 schematic/PCB change awaits exact-head KiCad CI; no ERC/DRC pass is claimed for it yet.
