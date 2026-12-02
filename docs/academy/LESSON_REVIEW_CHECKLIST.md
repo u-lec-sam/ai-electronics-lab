@@ -538,9 +538,10 @@
 - [x] Confirm Qrr no-feedback test completed successfully in the retrieved scaffold log.
 - [x] Correct test-order analysis: the next lexicographic method after Qrr is `test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence`, not the later resistive current-zero test.
 - [x] Add stage wall-time markers to the RK4 cross-check without changing its assertions.
-- [x] Add a bounded isolated RK4 test job and 30-second per-test heartbeat to full unittest discovery.
+- [x] Add a bounded isolated RK4 test job; it passes in 32.854 s and is not the 30-minute stall cause.
+- [x] Add 30-second per-test heartbeat to full unittest discovery; first runner attempt had a top-level import error and a corrected discover context is on the follow-up branch.
 - [x] Add a diagnostic-only current-zero event comparison against the independent active-set MNA reference.
 - [x] Chapter 07 now contains seven worked exercises, including regenerative DC-link energy.
 - [ ] Complete claim-by-claim source review, independent technical review and exact-head CI for the new content.
-- [ ] Verify C11 VREF capacitor netlist/PCB mapping, ERC and placement DRC on exact HEAD.
+- [x] Verify C11 VREF capacitor netlist/PCB mapping, ERC and placement DRC on exact SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9 (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads).
 - [x] Preserve **NO STACK / NO POWER**, PR #3/#4 Open/Draft/Unmerged, and all model assertions.
