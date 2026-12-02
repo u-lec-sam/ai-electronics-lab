@@ -1628,3 +1628,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Current active branch at the time of this update: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`. Follow-up branch `agent/ael-002-ci-fixes2-20261202` contains the corrected unittest discovery context and 62.5 ns MNA event-time comparison; it is not yet fast-forwarded or exact-head validated.
 - Push CI for SHA 0dd9 remained pending/in progress at last poll; PR CI #46808670972 completed with overall failure due scaffold and raw zero-event probe. Do not claim overall CI pass.
 - **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
+
+
+## 2026-12-02 — bounded post-Qrr isolation and 31.25 ns refinement
+
+- Active branch before next fast-forward: `688286fb62f6405180cb1c9b90cf7f9ea87333ea`; fix2 branch now adds a 31.25 ns MNA event-time refinement and a 10-minute post-Qrr test-slice job with 30-second per-method heartbeat.
+- The post-Qrr slice runs every lexicographically later method in SixDiodeCapacitorInputTests after the Qrr test, preserving all original methods and assertions. This should identify a slow method faster than waiting for the 30-minute full-suite cap.
+- PR CI #46809204345 is running on SHA 53c7; Qrr/Lian/RK4/KiCad/MNA 62.5 ns diagnostics passed, raw zero-event probe failed unchanged, and scaffold test step remained in progress at last poll. Exact Push runs for SHA 53c7 were pending/cancelled.
+- Experiment 0007 is Korean-first and records 62.5 ns event timing. 31.25 ns result is pending.
+- C11 KiCad capture has already passed exact PR CI on SHA 0dd9 (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pad islands).
+- **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
