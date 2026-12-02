@@ -474,3 +474,14 @@ Working branch: `agent/ael-002-mna-event-heartbeat-20261202`, based on active HE
 - Exact-target VREF design gate and source-review register updates.
 - Corrected cancellation candidate: after Qrr, the next lexicographic method is `test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence`; resistive current-zero timing is later and separately failing.
 - New changes are not yet validated by exact-head Push or PR CI. Refresh both independently after fast-forwarding the candidate branch. Never merge PR #3/#4; **NO STACK / NO POWER**.
+
+
+## User-facing progress and latency reporting
+
+- Do not leave the user waiting silently during GitHub or other tool operations. When a repository lookup, CI run, file inspection, or multi-step operation is taking noticeable time, send a concise progress message in the conversation as soon as practical.
+- Work incrementally and report useful verified findings while continuing. Do not withhold all results until a long workflow finishes.
+- Explicitly identify the current stage (repository/HEAD lookup, file review, implementation, validation, commit/PR) and distinguish a slow response from an actual tool/API failure.
+- If an operation is blocked, times out, is cancelled, or cannot be verified, say so promptly. Never imply that a cancelled or uncompleted operation succeeded.
+- Before claiming that an instruction or decision is persisted, verify the corresponding GitHub file/commit.
+- Keep progress reports concise and factual; do not send repetitive status-only messages when there is no new information.
+
