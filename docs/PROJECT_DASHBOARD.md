@@ -12,13 +12,13 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `0ec526243dbea9fe3279a8f669bb23535e666f6a` (이번 상태기록 commit) |
+| 현재 PR #3 HEAD | `058e0182f6b28593ca3f74ada3de75c80e8763b4` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| main 대비 (현재 HEAD 3f707b 기준) | 843 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
+| main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
 PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge도 수행하지 않는다. PR #4 역시 Draft 상태로 둔다. 이 대시보드 업데이트 자체가 새 커밋을 생성하므로, 그 결과 HEAD는 GitHub 브랜치/커밋 화면에서 확인하고 해당 SHA의 Push CI를 별도로 확인한다.
@@ -939,3 +939,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Documentation closeout commit: `0ec526243dbea9fe3279a8f669bb23535e666f6a` (updates this dashboard, operator loop, PROJECT_STATE and native capture report; CAD source files unchanged).
 - Exact commit Push #1664 / `46862157201` and PR #1665 / `46862166578` both target this SHA; both Pending at refresh. No results transferred from the parent SHA.
 - The native KiCad validation limitation remains: authoring environment has no KiCad CLI; both exact-head jobs must be polled and their KiCad job/artifact inspected before any ERC/DRC/netlist claim.
+
+
+## 2026-12-02 — exact-head CI/netlist contract update
+
+- Current PR #3 HEAD: `058e0182f6b28593ca3f74ada3de75c80e8763b4`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Exact-head Push #1670 / `46863968871` and PR #1671 / `46863975747`: both Pending, empty jobs lists at last poll.
+- KiCad workflow now installs/guards KiCad 9, aggregates all ERC/DRC sheet/board results, and reports missing outputs instead of exiting after the first loop iteration.
+- Root CTRL-01 netlist validator now specifies 78 expected pin-net assignments including the schematic-only JTAG header and R3–R7. PCB comparator excludes components without a footprint so schematic-only items are not mistaken for missing PCB footprints.
+- This validation code is unexecuted until exact-head KiCad CI starts. Child CTRL-02/03 strict pin mapping remains a separate follow-up; current 10/10 and 4/4 hierarchy-label checks are manual only.
+- SysConfig exact-device evidence remains unavailable: no `.syscfg`/C2000Ware artifacts in repository. GPIO10–13 remain AEL_ASSUMPTION. CTRL-01 power/reset/boot open gates and connector/isolation TBDs remain unchanged.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.

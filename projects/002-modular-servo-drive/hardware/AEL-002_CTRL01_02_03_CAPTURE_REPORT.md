@@ -113,3 +113,16 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - CTRL-01 power/reset/JTAG capture is present, but exact 100PZ SysConfig mux confirmation is still outstanding. GPIO10–13 remain AEL_ASSUMPTION. Reset supervisor, USER OTP boot/recovery/security, VREF mode and capacitor DC-bias derating remain review gates. C2000Ware installer/export approval was not available at last recorded review; no generated SysConfig project or target build is claimed.
 - J201 and R3–R7 are schematic-only until connector MPN/pitch/footprint approval. CTRL-02/03 composite symbol pins are logical design interfaces, not vendor pin numbers; no exact component/package selection is made without official datasheet review. No HV-to-AGND connection; isolation ratings remain TBD.
 - Next verification: exact-head KiCad netlist/ERC/DRC; correct errors; pinned SysConfig pinmux audit; finish CTRL-01 release gates. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — CI workflow and strict CTRL-01 netlist update
+
+- Current exact HEAD: `058e0182f6b28593ca3f74ada3de75c80e8763b4`. Exact Push #1670 / `46863968871` and PR #1671 / `46863975747` are Pending with empty jobs at last poll; no reports/artifacts yet.
+- CI workflow now targets KiCad 9 explicitly and checks CLI version. ERC and DRC loops process every discovered schematic/PCB, aggregate failures, and fail on missing reports. Previous implementation exited inside each loop after the first file; corrected.
+- `validate_ael002_netlist.py` now checks 78 root CTRL-01 pin-net assignments including U1 JTAG pins, 18 connected pins on J201 and R3–R7. J201 pins 2 and 6 remain NC. Root-sheet references are explicitly scoped to avoid confusing hierarchical child components with CTRL-01.
+- `validate_ael002_pcb_netlist.py` compares only components with non-empty footprint fields. This correctly keeps J201/R3–R7 schematic-only and excludes them from the 14-footprint PCB mapping.
+- These scripts have not yet run in KiCad 9. No netlist/ERC/DRC pass is claimed. CTRL-02/03 manual hierarchy-label audit remains 10/10 and 4/4; child-sheet strict pin-to-net comparison remains unimplemented.
+- CTRL-01 design review: VREGENZ pin 73 tied low for internal VREG; VDD 4×3.3 µF = 13.2 µF nominal is not approved until DC-bias/tolerance effective capacitance is confirmed against TI's 10-µF minimum / 26.8-µF maximum guidance. XRSn pin 2 uses 4.7-kΩ pull-up candidate; C10 100-nF is DNP and timing review pending; external open-drain supervisor remains TBD. Preserve zero-pin Flash boot; no USER OTP programming or JTAGLOCK policy is committed. VREFHI/VREFLO mode and C11 effective capacitance remain TBD. No arbitrary AGND/GND net tie.
+- Repository tree contains no .syscfg project, C2000Ware package or generated pin_map.h. Exact TMS320F280039C / 100PZ SysConfig mux verification is NOT DONE; GPIO10–13 remain AEL_ASSUMPTION.
+- No exact CTRL-02/03 parts are selected without closure of external logic levels, fault behavior, common-mode, bandwidth, thermal and isolation requirements. J201/R3–R7 remain schematic-only pending physical connector contract. Isolation ratings TBD; no HV-to-AGND tie.
+- **NO STACK / NO POWER**. No physical assembly, energization, motor drive or HIL.

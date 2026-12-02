@@ -3,16 +3,16 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `0ec526243dbea9fe3279a8f669bb23535e666f6a` (PR #3 Open / Draft / Unmerged; documentation closeout commit)
+**Latest branch HEAD at status refresh:** `058e0182f6b28593ca3f74ada3de75c80e8763b4` (PR #3 Open / Draft / Unmerged; KiCad CI/netlist-validator correction)
 **Latest verified CAD implementation SHA:** `1a63d6ad279b95c26cd525abba0bda32d1f11877` contains the current CAD files; this is manual audit only, not KiCad validation.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1664 / `46862157201`, Pending at last poll; jobs not yet available
-**Exact-head PR CI:** run #1665 / `46862166578`, Pending at last poll; jobs not yet available
+**Exact-head Push CI:** run #1670 / `46863968871`, Pending at last poll; jobs endpoint empty
+**Exact-head PR CI:** run #1671 / `46863975747`, Pending at last poll; jobs endpoint empty
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
 **Validation status:** parenthesis/string balance and manual connectivity audits passed. KiCad CLI unavailable in authoring environment. KiCad netlist export, ERC and DRC remain **pending exact-head CI**; no electrical validation pass is claimed. PCB remains prior 14-footprint placement-only, unrouted.
-**Active priority:** inspect exact-head CI #1652/#1653, export native netlist, verify pin-to-net, ERC/DRC, fix actual errors; continue CTRL-01 remaining power/reset/boot/JTAG and 100PZ SysConfig mux confirmation. GPIO10–13 safety-control assignments remain AEL_ASSUMPTION.
+**Active priority:** poll exact-head CI #1670/#1671; inspect KiCad netlist/ERC/DRC artifacts; strict CTRL-01 root-sheet mapping now includes 78 expected pin assignments (not yet executed). KiCad workflow now targets v9 and aggregates all schematic/board reports. Continue child-sheet netlist contract and CTRL-01 power/reset/boot + exact 100PZ SysConfig gates. GPIO10–13 remain AEL_ASSUMPTION.
 **Safety/review:** PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
 
 ## Verified repository state
@@ -2052,3 +2052,19 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Current PR #3 branch HEAD after the documentation closeout: `0ec526243dbea9fe3279a8f669bb23535e666f6a`. CAD source blobs remain unchanged from the preceding HEAD `1a63d6ad279b95c26cd525abba0bda32d1f11877`.
 - Exact-head Push #1664 / `46862157201` and PR #1665 / `46862166578` both target `0ec526243dbea9fe3279a8f669bb23535e666f6a`; both Pending at the last poll. Do not transfer results from parent SHA `1a63d6ad...`.
 - Re-fetch verified the dashboard, operator loop, PROJECT_STATE and capture report were committed in `0ec526243...`. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — KiCad CI and CTRL-01 netlist contract correction
+
+- Current PR #3 branch HEAD: `058e0182f6b28593ca3f74ada3de75c80e8763b4`; main remains `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 and #4 remain Open / Draft / Unmerged.
+- Exact-head Push #1670 / `46863968871` and PR #1671 / `46863975747` both target this SHA. Both Pending; job lists empty at last poll. No pass/fail or artifact is claimed.
+- Found and corrected a real CI control-flow defect: ERC and DRC loops exited from inside the first iteration. They now aggregate results and process every discovered schematic/board, report missing report files, and return failure after the full loop.
+- KiCad CI now explicitly installs the KiCad 9.0 PPA package and asserts CLI major version 9, matching the native schematic/PCB file format baseline.
+- Strict root CTRL-01 netlist contract expanded to 78 expected pin-to-net assignments across U1, C1–C11, R1–R7 and schematic-only J201. It includes the TI Fig. 6-26 header's connected pins, leaving header pins 2 and 6 intentionally NC. The validator scopes the contract to root-sheet references so child-sheet components in a hierarchical export do not masquerade as root pins.
+- PCB netlist comparison now includes only components with non-empty footprint fields; schematic-only J201 and R3–R7 are not incorrectly required to exist on the placement-only PCB. PCB still expects 14 fitted/placed footprints and no copper/zone.
+- These are code changes only. The updated strict contract, KiCad 9 installation and all-sheet ERC/DRC loops have NOT yet been executed because exact-head CI is Pending and local authoring environment has no KiCad CLI.
+- Known limitation: CTRL-02/03 still have manual hierarchy-label audits (10/10 and 4/4); a full child-sheet pin-to-net expected map is not yet implemented. Do not claim complete multi-sheet strict netlist coverage.
+- CTRL-01 power/reset/boot review gates: VDD 4×3.3 µF nominal total 13.2 µF remains subject to effective capacitance/DC-bias and tolerance check against TI 10 µF minimum / 26.8 µF maximum; VDDA/VDDIO rail source and ramp remain TBD; XRSn R1=4.7 kΩ candidate and C10=100 nF DNP remain timing-dependent; external open-drain reset supervisor MPN/source remains TBD; USER OTP boot/recovery/JTAGLOCK policy remains unconfigured; VREF mode remains TBD and C11 effective capacitance not approved; AGND/VSSA-to-GND strategy remains unresolved with no arbitrary net tie.
+- SysConfig check: repository recursive tree contains no `.syscfg`, C2000Ware installation or generated `pin_map.h` evidence. Exact F280039C / 100PZ SysConfig mux confirmation remains NOT DONE. GPIO10–13 remain AEL_ASSUMPTION.
+- CTRL-02/03 exact MPN/package selection remains conditional; official datasheet candidates exist but no external voltage/fault/bandwidth/common-mode/isolation/thermal contract closes the choice. J201 and R3–R7 remain schematic-only. Isolation working voltage/creepage/clearance remain TBD; no HV-to-AGND tie.
+- Safety: **NO STACK / NO POWER**. No physical assembly, energization, motor drive or HIL. PR #3/#4 not merged.

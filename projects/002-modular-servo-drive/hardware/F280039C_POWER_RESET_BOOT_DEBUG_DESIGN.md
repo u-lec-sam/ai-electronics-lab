@@ -119,3 +119,32 @@ References:
 ## 2026-12-02 native JTAG capture source note
 
 TI SPRSP61C Rev. C §6.12.6 and Figures 6-25/6-26 define the JTAG/cJTAG electrical interface, header pin assignments, pull-ups, PD series connection, TCK/RTCK loopback and RESET open-drain behavior. See https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf (especially pp. 101–102). The schematic uses the 20-pin Figure 6-26 pin numbering. Connector MPN/footprint/pitch remains TBD; no physical connector is released. The MCU does not support EMU0/EMU1, although the standard header diagram shows these pins pulled up; they are therefore header-side pull-ups only.
+
+
+## 2026-12-02 source-backed release-gate review — CTRL-01
+
+This review closes the interpretation of the existing preliminary circuit, not the hardware release. No component or power-source MPN is approved where the external supply, package/derating evidence or operating contract is missing.
+
+| Block | Current captured design | Review conclusion / remaining gate |
+|---|---|---|
+| VDDIO / VDDA | Pins 3/47/70/88 and 34 on +3V3_MCU | Shared 3.3-V rail is consistent with the TI design basis; upstream regulator MPN, tolerance, ramp, current budget and sequencing are still TBD. Do not treat this as an approved external supply contract. |
+| Internal core VREG | VREGENZ pin 73 to GND; VDD pins 4/46/71/87 on +1V2_CORE | Internal regulator mode selected as the schematic candidate. Four 3.3-µF nominal capacitors total 13.2 µF nominal, but effective capacitance after DC bias, tolerance, temperature and ageing must be established before approval against TI's 10-µF minimum / 26.8-µF maximum guidance. No capacitor MPN/derating pass claimed. |
+| Ground/reference | VSS pins 5/45/72/86 to GND; VSSA 33 and VREFLO 26/27 to AGND | Keep domains separate in schematic. Do not add an arbitrary AGND-GND tie. Final single-point/plane return strategy requires TI layout guidance and current-return analysis. |
+| XRSn | Pin 2; R1 4.7-kΩ pull-up; C10 100-nF DNP option | Open-drain reset behavior retained. C10 remains DNP pending reset timing and power-ramp analysis. External supervisor/reset distribution MPN and supply source remain TBD; do not fan raw XRSn out to other ICs. |
+| Boot/security | Zero-pin Flash boot preliminary default | No strap bank. USER OTP BMSP/boot table, recovery/update path and JTAGLOCK lifecycle remain intentionally unprogrammed/unselected. No irreversible security setting. |
+| VREF | Pins 24/25 VREFHI; 26/27 VREFLO; C11 candidate | ADC reference mode (internal 2.5-V, internal 3.3-V range, or external) is not selected. C11 4.7-µF nominal candidate must prove effective capacitance ≥ TI minimum under bias/temp/tolerance. Do not drive VREFHI from a guessed rail. |
+| JTAG | TI SPRSP61C Rev.C Fig.6-26 20-pin mapping; J201/R3–R7 schematic-only | Header electrical mapping captured; connector MPN/pitch/keying/footprint and external debug probe target-reference contract remain TBD. R3–R7 values are candidates only and excluded from PCB/BOM. |
+
+### SysConfig/pinmux evidence status
+
+The pinned target is TMS320F280039C / F28003x 100PZ with C2000Ware 26.02.00.00.LTS. The repository recursive tree contains no `.syscfg` project, C2000Ware install tree or generated `pin_map.h`; the prior TI installer/export flow required approval/login. Therefore exact SysConfig-generated pin mux is NOT VERIFIED. Datasheet-derived candidates remain design intent only; GPIO10–13 remain `AEL_ASSUMPTION` and must not be treated as approved functions. Do not claim a SysConfig export or target build.
+
+### Closure evidence required
+
+1. Exact C2000Ware 26.02 LTS and SysConfig version/build, actual selected 100PZ device/package, committed `.syscfg` and generated source, then compare generated GPIO mux constants against SPRSP61C Rev.C and the board allocation.
+2. Supplier-backed effective capacitance and regulator sequencing/source data for VDDIO/VDDA/VDD.
+3. Reset supervisor electrical/timing analysis and USER OTP boot/recovery/security decision.
+4. Selected ADC reference mode and effective C11 evidence.
+5. Approved analog/digital return strategy; no arbitrary net tie.
+
+**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive or HIL.

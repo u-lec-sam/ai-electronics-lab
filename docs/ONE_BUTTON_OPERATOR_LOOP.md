@@ -320,3 +320,18 @@ Commit `858e603b81a28880d3372f14f601700e325ca2e3` adds J201 using TI SPRSP61C Re
 **Current blocker:** authoring runtime has no `kicad-cli` executable; exact-head Push #1662 and PR #1663 remain Pending with empty job lists. Do not wait silently: continue source-backed pin/mux and schematic review, poll only at meaningful checkpoints, and record any unavailable validation. GPIO10–13 remain AEL_ASSUMPTION. Connector MPN/pitch/footprint and isolated-domain ratings remain TBD.
 
 **Safety:** NO STACK / NO POWER; no assembly, energization, motor drive, HIL or physical tests. PR #3/#4 stay Open/Draft/Unmerged.
+
+
+## 2026-12-02 — KiCad CI corrections and current release gates
+
+**Current HEAD:** `058e0182f6b28593ca3f74ada3de75c80e8763b4` on `agent/ael-002-48v-modular-servo-brief`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3/#4 remain Open/Draft/Unmerged.
+
+**Exact-head CI:** Push #1670 (`46863968871`) and PR #1671 (`46863975747`) both target the current SHA. Both were Pending with empty job lists at last poll. Do not wait silently; poll at a checkpoint, and continue independent work. No CI result or artifact is claimed.
+
+**Changes committed before this task:** KiCad CI explicitly installs KiCad 9 and checks its major version; ERC/DRC loops now process all discovered schematics/boards and aggregate failures instead of exiting after the first item. Root CTRL-01 strict netlist contract now contains 78 expected pin-net mappings including JTAG header and schematic-only R3–R7. PCB comparator filters schematic-only components by empty footprint.
+
+**Validation scope and limitations:** no local `kicad-cli` or `kicad` executable. Updated script/workflow not yet executed. CTRL-02/03 remain manual hierarchy-label audits (10/10 and 4/4); strict child-sheet pin-to-net contracts still need implementation. Never call these full multi-sheet netlist verification.
+
+**CTRL-01 closeout gates:** verify effective C of VDD 4×3.3 µF candidate against TI limits; source/ramp of VDDIO/VDDA; XRSn open-drain supervisor source/MPN and optional C10 timing; USER OTP zero-pin Flash recovery/JTAGLOCK policy; VREF mode and C11 effective capacitance; AGND/VSSA-to-GND return strategy. No arbitrary net tie. Exact F280039C / 100PZ SysConfig project and generated pin mux are absent; GPIO10–13 remain AEL_ASSUMPTION.
+
+**Parts and safety:** CTRL-02/03 exact MPN/package remain conditional on official datasheet review and external contracts. J201 and R3–R7 remain schematic-only. Isolation ratings/creepage/clearance TBD; no HV-to-AGND tie. **NO STACK / NO POWER**; no assembly, energization, motor drive or HIL.
