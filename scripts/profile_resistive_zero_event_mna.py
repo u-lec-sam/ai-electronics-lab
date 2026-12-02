@@ -55,7 +55,7 @@ def summarize(label, events):
     print(
         f"{label}: count={len(events)}, key_counts={counts}, "
         f"first_us={[round(x, 6) for x in times[:12]]}, "
-        f"last_us={[round(x, 6) for x in times[-12:]}",
+        f"last_us={[round(x, 6) for x in times[-12:]]}",
         flush=True,
     )
     return keys
