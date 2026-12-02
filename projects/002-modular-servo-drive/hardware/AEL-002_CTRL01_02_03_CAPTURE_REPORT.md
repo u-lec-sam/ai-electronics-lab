@@ -61,6 +61,7 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - Parent root file references both child sheet files; child `sheet_instances` paths use the corresponding root/sheet UUIDs.
 - Parenthesis/string-balance check passed for all three generated KiCad S-expression files.
 - Structural counts: root 18 placed symbols / 23 wires / 23 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
+- A post-generation pin-direction review found that the first root-sheet wire pass extended some labels inward/across adjacent MCU pins. This was corrected in the follow-up root schematic commit by routing each pin outward according to its symbol side (left/right/top/bottom); the 23 root wires remain 23 but their endpoints/directions changed. The first generated root must not be used as a validation baseline.
 - These are authoring-time structural checks only. **No KiCad CLI was available in the authoring environment.** Netlist export, pin-to-net verification, ERC and DRC must be established by exact-HEAD CI; no result is claimed in this report.
 
 ## Sources and release gates
