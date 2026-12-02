@@ -981,3 +981,8 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Netlist strict contract: 192 assignments / 39 refs, not executed yet. JTAG TDI/TDO/PD/EMU0 mismatch from stale SHA remains the primary electrical blocker.
 - Old #1666/#1667 remain In Progress on stale SHA `644e1490...`; KiCad and resistive-zero-event-probe jobs failed, scaffold remains In Progress.
 - Exact TI orderable review and CTRL-03 duplicate-reference correction are committed. No physical parts selected/released. **NO STACK / NO POWER**.
+
+
+## GPIO10–GPIO13 pinmux evidence
+
+TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms GPIO10–13 package pins 93/52/51/50 and their relevant mux alternatives. Current candidate use is GATE_EN / GATE_FAULT_B / GATE_FAULT_A / TRIP_LATCH_CLEAR on GPIO mux0, but remains AEL_ASSUMPTION until the exact SysConfig project/export is verified. See `F280039C_GPIO10_13_PINMUX_AUDIT.md`.

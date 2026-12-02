@@ -165,3 +165,10 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - CTRL-03 duplicate ref fixed: U3V phase current and U3VBUS bus voltage. Conditional TI MPN/package review recorded. Logical composites excluded from BOM/PCB.
 - KiCad 9 workflow is configured to run ERC/DRC and upload reports after netlist failure. Local KiCad CLI unavailable; no current ERC/DRC/netlist pass.
 - Exact SysConfig and CTRL-01 power/reset/boot gates remain open. GPIO10–13 AEL_ASSUMPTION. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 GPIO10–GPIO13 mux evidence
+
+- Datasheet-only facts confirmed: GPIO10=PZ93, GPIO11=PZ52, GPIO12=PZ51, GPIO13=PZ50; relevant ePWM6/7, eQEP1 and MCAN alternatives recorded in `F280039C_GPIO10_13_PINMUX_AUDIT.md`.
+- Current board allocation GATE_EN / GATE_FAULT_B / GATE_FAULT_A / TRIP_LATCH_CLEAR on GPIO mux0 remains AEL_ASSUMPTION pending generated SysConfig.
+- No .syscfg export or target build; do not claim exact mux verification.

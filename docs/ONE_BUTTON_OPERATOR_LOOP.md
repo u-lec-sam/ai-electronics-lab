@@ -372,3 +372,8 @@ Snapshot base: `64c293dbb9c6982ee7173ada6265cbc0794c77d6`; main `7262e002473f1cc
 Exact-head Push #1682 (`46866827415`) and PR #1683 (`46866839475`) both target this SHA; both Pending, jobs empty. Old #1666/#1667 remain In Progress on stale `644e1490...`; KiCad and resistive-zero-event-probe jobs failed, scaffold remains in progress.
 
 The 192-pin / 39-ref full-hierarchy netlist contract is authored but not yet executed on this SHA. JTAG TDI/TDO/PD/EMU0 net resolution to +3V3 in the older KiCad export remains unresolved; inspect uploaded netlist XML before editing geometry. CTRL-03 U3V/U3VBUS duplicate reference is fixed. Exact TI candidates are documented but not released; SysConfig and CTRL-01 power/reset/boot gates remain open. **NO STACK / NO POWER**.
+
+
+## GPIO10–GPIO13 pinmux audit — datasheet facts only
+
+SPRSP61C Rev.C confirms GPIO10/11/12/13 on 100-PZ pins 93/52/51/50 and relevant ePWM/eQEP/MCAN mux options. Candidate board allocation remains GPIO10=GATE_EN, GPIO11=GATE_FAULT_B, GPIO12=GATE_FAULT_A, GPIO13=TRIP_LATCH_CLEAR, all proposed GPIO mux0 and still AEL_ASSUMPTION. Do not promote to selected until C2000Ware 26.02.00.00.LTS SysConfig for F280039C/100PZ produces and commits .syscfg, pin_map.h and matching DriverLib configuration. See `F280039C_GPIO10_13_PINMUX_AUDIT.md`.

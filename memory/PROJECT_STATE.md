@@ -2108,3 +2108,11 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - CTRL-03 duplicate U3V ref corrected; bus channel is U3VBUS. Exact part review and conditional TI orderables committed. Logical composite symbols excluded from BOM/PCB.
 - KiCad 9 workflow continues ERC/DRC on netlist failure and uploads reports. Local CLI unavailable due DNS. Exact SysConfig remains unavailable; GPIO10–13 AEL_ASSUMPTION. CTRL-01 power/reset/boot gates open.
 - NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 — GPIO10–GPIO13 datasheet mux audit
+
+- TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms 100-PZ package pins: GPIO10=PZ93, GPIO11=PZ52, GPIO12=PZ51, GPIO13=PZ50.
+- Relevant alternate muxes: GPIO10 ePWM6_A(1)/eQEP1_A(5); GPIO11 ePWM6_B(1)/eQEP1_B(5); GPIO12 ePWM7_A(1)/MCAN_RX(3); GPIO13 ePWM7_B(1)/MCAN_TX(3). GPIO function positions include mux0/4/8/12.
+- Current board candidates remain GPIO10=GATE_EN, GPIO11=GATE_FAULT_B, GPIO12=GATE_FAULT_A, GPIO13=TRIP_LATCH_CLEAR, proposed mux0. These are still AEL_ASSUMPTION pending generated SysConfig for F280039C/100PZ.
+- Audit committed in `F280039C_GPIO10_13_PINMUX_AUDIT.md`; no SysConfig project/export or target build claimed.

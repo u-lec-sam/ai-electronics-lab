@@ -1,0 +1,49 @@
+# F280039C / 100-PZ GPIO10–GPIO13 pin-mux audit
+
+**Device:** TMS320F280039C, 100-pin PZ  
+**Source:** TI SPRSP61C Rev.C, §5.2, Table 5-1 (GPIO mux table), plus §5.1 Figure 5-1 package pin map  
+**Status:** Datasheet pin/package facts verified; selected board functions remain `AEL_ASSUMPTION` pending generated SysConfig output for F280039C / 100PZ.
+
+## 1. Package pin and mux facts
+
+| GPIO | 100-PZ package pin | GPIO function mux positions | Relevant alternate functions (mux position) |
+|---|---:|---|---|
+| GPIO10 | 93 | 0, 4, 8, 12 | ePWM6_A (1), ADCSOCB0 (3), eQEP1_A (5), SCIB_TX (6) |
+| GPIO11 | 52 | 0, 4, 8, 12 | ePWM6_B (1), OUTPUTXBAR7 (3), eQEP1_B (5), SCIB_RX (6) |
+| GPIO12 | 51 | 0, 4, 8, 12 | ePWM7_A (1), MCAN_RX (3), eQEP1_STROBE (5), SCIB_TX (6) |
+| GPIO13 | 50 | 0, 4, 8, 12 | ePWM7_B (1), MCAN_TX (3), eQEP1_INDEX (5), SCIB_RX (6) |
+
+The table establishes package pin numbers and available mux alternatives only. It does not prove the board's final allocation or SysConfig-generated configuration.
+
+## 2. Current schematic candidate allocation
+
+| GPIO | PZ pin | Current CTRL-01 net | Intended direction | Current decision |
+|---|---:|---|---|---|
+| GPIO10 | 93 | GATE_EN_MCU | Output | AEL_ASSUMPTION |
+| GPIO11 | 52 | GATE_FAULT_B_MCU | Input | AEL_ASSUMPTION |
+| GPIO12 | 51 | GATE_FAULT_A_MCU | Input | AEL_ASSUMPTION |
+| GPIO13 | 50 | TRIP_LATCH_CLEAR_MCU | Output | AEL_ASSUMPTION |
+
+All four are proposed as GPIO mux 0. The external gate interface polarity, isolator output default state, input pulls, boot/reset behavior and trip-latch semantics must be confirmed before treating these as selected. Do not move any signal to an alternate peripheral function merely because the mux exists.
+
+## 3. Verification boundary
+
+Verified from the official datasheet:
+- GPIO10–GPIO13 are present on the 100-PZ package at pins 93, 52, 51 and 50.
+- Their GPIO and listed alternate-function mux positions are as shown above.
+
+Not verified:
+- Actual selected part/package in a generated SysConfig project.
+- Generated `.syscfg`, `pin_map.h`, DriverLib `GPIO_setPinConfig()` constants, direction, pad configuration and qualification.
+- Pin conflict analysis against the full project, including boot straps, JTAG/cJTAG, ePWM, eQEP, MCAN and board-level fault routing.
+
+The pinned target remains TMS320F280039C / F28003x_100PZ and C2000Ware 26.02.00.00.LTS. No SysConfig installer/export was obtained and no target build is claimed. Keep GPIO10–13 as `AEL_ASSUMPTION` until the generated output is committed and compared against this audit.
+
+## 4. Official source
+
+TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev.C:
+- §5.1 Figure 5-1, 100-pin PZ pin assignment (GPIO10=93, GPIO11=52, GPIO12=51, GPIO13=50).
+- §5.2 Table 5-1, GPIO mux functions and positions (GPIO10–GPIO13 groups).
+- https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+
+**Disposition:** datasheet facts verified; mux selection remains provisional. NO STACK / NO POWER.

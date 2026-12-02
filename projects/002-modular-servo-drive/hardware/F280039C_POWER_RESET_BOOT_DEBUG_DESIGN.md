@@ -164,3 +164,8 @@ The source schematic contains labels for these signal nets, so the discrepancy i
 Expected CTRL-01 contract: U1.61=TDO, U1.63=TDI; J201.3=TDI, J201.5=PD, J201.7=TDO, J201.13=EMU0; R3/R4/R5/R6/R7 each have +3V3 on one side and their respective named JTAG signal on the other. Header pins 2 and 6 remain NC. No physical JTAG connector MPN/footprint is approved.
 
 **Status:** unresolved netlist discrepancy; no KiCad/ERC/DRC pass. NO STACK / NO POWER.
+
+
+## 2026-12-02 GPIO10–GPIO13 datasheet mux audit
+
+TI SPRSP61C Rev.C Figure 5-1 and §5.2 Table 5-1 confirm the 100-PZ package pins and relevant mux alternatives. GPIO10=PZ93 (ePWM6_A mux1, eQEP1_A mux5); GPIO11=PZ52 (ePWM6_B mux1, eQEP1_B mux5); GPIO12=PZ51 (ePWM7_A mux1, MCAN_RX mux3); GPIO13=PZ50 (ePWM7_B mux1, MCAN_TX mux3). GPIO function is available at mux positions 0/4/8/12. The current candidate mapping is GPIO10=GATE_EN_MCU, GPIO11=GATE_FAULT_B_MCU, GPIO12=GATE_FAULT_A_MCU, GPIO13=TRIP_LATCH_CLEAR_MCU, all proposed at GPIO mux0. These board assignments remain AEL_ASSUMPTION until exact TMS320F280039C / 100PZ SysConfig output is generated and compared. See `F280039C_GPIO10_13_PINMUX_AUDIT.md`.
