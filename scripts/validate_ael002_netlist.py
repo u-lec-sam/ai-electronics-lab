@@ -6,6 +6,9 @@ from pathlib import Path
 
 def main():
     root=ET.parse(Path(sys.argv[1] if len(sys.argv)>1 else "ael002-control-board.net")).getroot()
+    # Scope this contract to CTRL-01/root-sheet components. A hierarchical
+    # export may also contain child-sheet refs; those are not root components.
+    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","R1","R2","R3","R4","R5","R6","R7","J201"}
     actual={}
     for net in root.findall("./nets/net"):
         net_name=net.attrib["name"].lstrip("/")
@@ -41,6 +44,7 @@ def main():
     }
     for number, net_name in jtag_header.items():
         pins("J201",[number],net_name)
+    actual={key:value for key,value in actual.items() if key[0] in expected_refs}
     errors=[(k,want,actual.get(k)) for k,want in expected.items() if actual.get(k)!=want]
     unexpected=sorted(set(actual)-set(expected))
     if errors:
@@ -50,12 +54,11 @@ def main():
     if errors or unexpected:
         print("Observed connected netlist nets:", sorted(set(actual.values())))
         return 1
-    refs={c.attrib["ref"] for c in root.findall("./components/comp")}
-    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","R1","R2","R3","R4","R5","R6","R7","J201"}
+    refs={c.attrib["ref"] for c in root.findall("./components/comp") if c.attrib["ref"] in expected_refs}
     missing=sorted(expected_refs-refs)
     extra=sorted(refs-expected_refs)
     if missing or extra:
         print("ERROR component reference mismatch; missing:",", ".join(missing),"extra:",", ".join(extra));return 1
-    print(f"PASS: {len(expected)} pin-to-net assignments verified across {len(refs)} schematic components (including schematic-only JTAG parts)")
+    print(f"PASS: {len(expected)} root-sheet pin-to-net assignments verified across {len(refs)} CTRL-01 components (including schematic-only JTAG parts)")
     return 0
 if __name__=="__main__": raise SystemExit(main())

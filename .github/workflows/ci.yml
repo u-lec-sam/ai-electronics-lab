@@ -138,6 +138,7 @@ jobs:
       - name: Install KiCad CLI
         if: ${{ hashFiles('projects/**/*.kicad_sch', 'projects/**/*.kicad_pcb') != '' }}
         run: |
+          sudo apt-get install -y software-properties-common
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
           sudo apt-get update
           sudo apt-get install -y kicad
