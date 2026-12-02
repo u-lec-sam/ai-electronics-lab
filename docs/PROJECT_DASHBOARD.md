@@ -537,3 +537,8 @@ Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #4
 The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
 
 Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.
+
+
+## 2026-12-02 — isolated probe harness correction
+
+The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No module named 'evals'` because executing a script under `scripts/` places that directory, not the repository root, at `sys.path[0]`. This was a probe harness/import-path failure, not a Qrr simulation or invariant failure. Both Qrr and resistive-zero-event probe scripts now prepend the repository root to `sys.path`; rerun them on a new exact SHA before interpreting timing. The full unittest suite's module invocation is separate and was not affected by this script import issue.

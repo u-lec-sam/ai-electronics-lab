@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Isolated timing probe for six-diode resistive-load current-zero convergence."""
 from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import math
 import time
 from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm

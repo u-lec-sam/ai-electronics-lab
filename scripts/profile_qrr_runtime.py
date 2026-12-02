@@ -7,6 +7,11 @@ It reports wall time per call; it does not alter solver settings or tolerances.
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import math
 import time
 
