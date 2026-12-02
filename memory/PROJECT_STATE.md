@@ -1897,3 +1897,15 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Corrected C11 reference field to local y=-3.0 in both board-embedded and custom library footprints; fixed embedded 3D model path from 0603 to 0805 and added the matching 0805 model to the custom library. Added regression assertions for the correct transform and model parity. New DRC is not yet available.
 - Current HEAD 6597ae1213ca5d9aeba5deb2e42429aaa8bbea83: Push CI #1612 / run ID 46839213368 and PR CI #1613 / run ID 46839219595, both pending with zero jobs at last poll. Do not transfer #1610/#1611 outcomes to this SHA.
 - PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## AEL-002 product baseline and Academy traceability — 2026-12-02
+
+- Added `projects/002-modular-servo-drive/design/AEL-002_PRODUCT_BASELINE_AND_ACADEMY_TRACEABILITY.md` (AEL2-PB-001 Rev.A) to prevent design work stalling on missing product specifications.
+- Provisional design-start assumptions: 1-phase 220 VAC / 1.0 kW / 380-V DC link; 3-phase 380 VAC / 5.0 kW / 650-V DC link; control-board auxiliary input 24 VDC nominal (18–30 V); 16-kHz PWM; 5-mΩ current-shunt candidate; 150%/3-s and 200%/1-s overload targets. These are `AEL_ASSUMPTION`, not LS specifications, released ratings, or validated hardware limits.
+- Power architecture uses separate 1P220 PFC and 3P380 AFE input modules with a common controller/product software architecture. 650-V 3P bus uses 1200-V switch class; 380-V 1P bus uses 650-V switch class. Verify every value with device datasheets, loss/thermal models, transient and protection analysis before BOM release.
+- LS official product table confirms different product families: iX700M 380–480 V, iX7M 200–240 V, iX7NH 100–120/200–240 V. Never transfer ratings or wiring across them. iX7M official manual attachment was listed but download was inaccessible in this review; exact model manual claims not extracted are not represented as confirmed.
+- Added a Chapters 00–19 to product-design-block mapping in the baseline document and a detailed section-to-circuit mapping in Chapter 07. Remaining chapters need equivalent section-level mapping as they are edited.
+- Native KiCad capture remains partial: CTRL-01 MCU power/reset/decoupling/JTAG only. PWR-01~04 and CTRL-02~04 are not complete schematics. NO STACK / NO POWER remains in force.
+- LS source review and limitations recorded in `docs/academy/SOURCE_REVIEW_REGISTER.md`; product and Academy portals link to the new traceability document.
+- Current PR #3 head before this state update: `da414e6380765485533ede672d964d5bc2e0c9e7`. Exact-head Push/PR CI for the current branch must be rechecked after this commit; prior runs are not transferable.
