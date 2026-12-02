@@ -1,4 +1,5 @@
 import math
+import time
 import unittest
 from bisect import bisect_right
 
@@ -61,11 +62,24 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             self.assertAlmostEqual(base[key], stressed[key], delta=1e-12)
 
     def test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence(self):
+        started = time.perf_counter()
+        print("RK4_CROSSCHECK_START stage=coarse-midpoint cycles=3 dt_s=5e-7", flush=True)
+        stage_started = time.perf_counter()
         coarse = simulate_six_diode_cap_input(cycles=3, timestep_s=0.5e-6)
+        print(f"RK4_CROSSCHECK_DONE stage=coarse-midpoint wall_s={time.perf_counter()-stage_started:.3f}", flush=True)
+
+        print("RK4_CROSSCHECK_START stage=fine-midpoint cycles=3 dt_s=2.5e-7", flush=True)
+        stage_started = time.perf_counter()
         fine = simulate_six_diode_cap_input(cycles=3, timestep_s=0.25e-6, return_waveform=True)
+        print(f"RK4_CROSSCHECK_DONE stage=fine-midpoint wall_s={time.perf_counter()-stage_started:.3f}", flush=True)
+
+        print("RK4_CROSSCHECK_START stage=fine-rk4-reference cycles=3 dt_s=2.5e-7", flush=True)
+        stage_started = time.perf_counter()
         reference = simulate_six_diode_cap_input_rk4_reference(
             cycles=3, timestep_s=0.25e-6, return_waveform=True,
         )
+        print(f"RK4_CROSSCHECK_DONE stage=fine-rk4-reference wall_s={time.perf_counter()-stage_started:.3f}", flush=True)
+        print(f"RK4_CROSSCHECK_TOTAL wall_s={time.perf_counter()-started:.3f}", flush=True)
         for key in ("vdc_mean_V", "vdc_ripple_pp_V", "rectifier_peak_A",
                     "rectifier_rms_A", "capacitor_rms_A"):
             scale = max(abs(fine[key]), 1e-12)
