@@ -138,8 +138,11 @@ jobs:
       - name: Install KiCad CLI
         if: ${{ hashFiles('projects/**/*.kicad_sch', 'projects/**/*.kicad_pcb') != '' }}
         run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
           sudo apt-get update
           sudo apt-get install -y kicad
+          kicad-cli version
+          kicad-cli version | grep -E '^9\.'
       - name: Configure custom symbol library for KiCad CLI
         if: hashFiles('projects/002-modular-servo-drive/hardware/sym-lib-table') != ''
         run: |
@@ -174,39 +177,49 @@ jobs:
         run: |
           shopt -s globstar nullglob
           files=(projects/**/*.kicad_sch)
+          failed=0
           for f in "${files[@]}"; do
             rc=0
             dir="$(dirname "$f")"
             file="$(basename "$f")"
             pushd "$dir" >/dev/null
             kicad-cli sch erc --exit-code-violations "$file" || rc=$?
-            cat "$(basename "${file%.kicad_sch}")-erc.rpt"
+            report="$(basename "${file%.kicad_sch}")-erc.rpt"
+            if [[ -f "$report" ]]; then cat "$report"; else echo "ERROR: missing ERC report $dir/$report"; rc=1; fi
             popd >/dev/null
-            exit "$rc"
+            if (( rc != 0 )); then failed=1; fi
           done
+          exit "$failed"
       - name: DRC when boards exist
         if: ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
         shell: bash
         run: |
           shopt -s globstar nullglob
           files=(projects/**/*.kicad_pcb)
+          failed=0
           for f in "${files[@]}"; do
             rc=0
             dir="$(dirname "$f")"
             file="$(basename "$f")"
             pushd "$dir" >/dev/null
+            report="$(basename "${file%.kicad_pcb}")-drc.rpt"
             if [[ "$file" == "AEL-002_CONTROL_BOARD.kicad_pcb" ]]; then
               kicad-cli pcb drc "$file" || rc=$?
-              cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
-              python "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$(basename "${file%.kicad_pcb}")-drc.rpt"
-              rc=$?
+              if [[ -f "$report" ]]; then
+                cat "$report"
+                python "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$report" || rc=1
+              else
+                echo "ERROR: missing DRC report $dir/$report"
+                rc=1
+              fi
             else
               kicad-cli pcb drc --exit-code-violations "$file" || rc=$?
-              cat "$(basename "${file%.kicad_pcb}")-drc.rpt"
+              if [[ -f "$report" ]]; then cat "$report"; else echo "ERROR: missing DRC report $dir/$report"; rc=1; fi
             fi
             popd >/dev/null
-            exit "$rc"
+            if (( rc != 0 )); then failed=1; fi
           done
+          exit "$failed"
 
       - name: Upload KiCad ERC/DRC reports
         if: always() && hashFiles('*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''

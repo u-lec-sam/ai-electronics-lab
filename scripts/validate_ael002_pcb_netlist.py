@@ -53,7 +53,14 @@ def parse_netlist(netlist):
             if key in assignments:
                 raise ValueError(f"duplicate schematic net assignment for {key}")
             assignments[key] = name
-    refs = {component.attrib["ref"] for component in root.findall("./components/comp")}
+    # Only components with a non-empty footprint belong to the PCB comparison.
+    # J201 and R3-R7 remain schematic-only pending connector/footprint approval.
+    refs = set()
+    for component in root.findall("./components/comp"):
+        footprint = component.findtext("footprint", default="").strip()
+        if footprint:
+            refs.add(component.attrib["ref"])
+    assignments = {key: value for key, value in assignments.items() if key[0] in refs}
     return assignments, refs
 
 
