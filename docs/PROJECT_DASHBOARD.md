@@ -585,3 +585,12 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - AEL-002 C11 now captures the TI-mandated 2.2 µF minimum between both VREFHI pins and VREFLO/AGND; actual effective capacitance/MPN and 0603 suitability remain TBD. Exact-head KiCad netlist/ERC/DRC pending.
 - Chapter 07 source register updated for regenerative DC-link energy; chapter has seven exercises, with full source/technical review still open.
 - No CI results from parent SHA are transferred to this new candidate. Push and PR CI must be checked separately after fast-forward. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## 17. Exact PR CI #46808000480 and C11 correction — 2026-12-02
+
+- Tested SHA `e04ff612e78ef5911085947149ac6466babc1ba1`; PR CI #46808000480. Exact Push CI #46807993620 was pending at last poll.
+- Qrr SUCCESS, Lian SUCCESS, RK4 isolated test SUCCESS (32.854 s), active-set MNA comparison SUCCESS; resistive zero-event assertion FAILED; scaffold failed early due heartbeat-runner import path and stale board pad-count expectation; KiCad failed because U1 pads 24/25 had no PCB net assignment.
+- Active-set MNA raw zero crossings: six-diode 9,952/19,881/39,980 vs independent MNA 2,472/4,860/9,616 at 0.50/0.25/0.125 µs. Both scale with timestep; raw phase-current zero crossing is not a stable discrete commutation event measure. New diagnostic compares hysteretic diode-state transitions.
+- Fix branch adds repository root to heartbeat runner imports, updates expected board pad count to 126 and expected placement DRC unconnected count to 40, includes C11 in PCB contract and assigns U1 pads 24/25 to ADC_VREFHI_TBD. These changes are not yet exact-head validated.
+- See Experiment 0006 and AEL-002 capture baseline. PR #3/#4 remain Open/Draft/Unmerged; **NO STACK / NO POWER**.
