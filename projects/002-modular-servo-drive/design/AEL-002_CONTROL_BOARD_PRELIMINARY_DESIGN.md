@@ -142,16 +142,16 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 
 | Gate | 상태 | 근거 / 남은 일 |
 |---|---|---|
-| 100-pin PZ symbol 생성 및 pin number/name 구성 | <badge>완료</badge> | Native symbol `AEL_MCU:TMS320F280039C_PZ`에 100개 핀 정의 |
-| SPRSP61C Rev. C pin attributes / electrical type 감사 | <badge>완료</badge> | 100-row `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`; GPIO와 alternate mux type 구분 |
-| Schematic pin-to-net / PCB pad-net mapping | <badge>CI 검증</badge> | 이전 exact-head KiCad CI에서 43/43 + 43/43; 현재 native CAD blob은 동일 |
-| ERC / DRC geometry | <badge>CI 검증</badge> | 이전 exact-head KiCad CI ERC 0/0, DRC 0 geometry; 37 pads remain unrouted |
-| Exact PZ land pattern | <badge color="warning">미완료</badge> | [PZ package audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md); package envelope only, U1 footprint remains provisional |
-| VDDIO/VDD/VDDA/VSSA/VREFHI/VREFLO and VREGENZ review | <badge color="warning">진행 중</badge> | Current local decoupling/reset capture exists; reference pin configuration, return strategy and complete source-backed power review remain open |
-| XRSn / reset / boot / JTAG final contract | <badge color="warning">진행 중</badge> | Preliminary reset pull-up and optional DNP filter/JTAG TMS pull-up captured; supervisor, boot-state and header contracts require final review |
-| External PWM/fault, ADC/sensor, eQEP/encoder, MCAN interfaces | <badge color="warning">미완료</badge> | Voltage levels, protection, isolation, connectors and external equipment requirements remain TBD |
-| PCB routing, BOM and manufacturing release | <badge color="warning">미완료</badge> | No copper routing; placement-only CAD checkpoint |
-| C2000Ware/SysConfig exact-device export and target firmware build | <badge color="warning">미완료</badge> | No generated exact-device configuration or target build claimed |
+| 100-pin PZ symbol 생성 및 pin number/name 구성 | **완료** | Native symbol `AEL_MCU:TMS320F280039C_PZ`에 100개 핀 정의 |
+| SPRSP61C Rev. C pin attributes / electrical type 감사 | **완료** | 100-row `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`; GPIO와 alternate mux type 구분 |
+| Schematic pin-to-net / PCB pad-net mapping | **CI 검증** | 이전 exact-head KiCad CI에서 43/43 + 43/43; 현재 native CAD blob은 동일 |
+| ERC / DRC geometry | **CI 검증** | 이전 exact-head KiCad CI ERC 0/0, DRC 0 geometry; 37 pads remain unrouted |
+| Exact PZ land pattern | **미완료** | [PZ package audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md); package envelope only, U1 footprint remains provisional |
+| VDDIO/VDD/VDDA/VSSA/VREFHI/VREFLO and VREGENZ review | **진행 중** | Current local decoupling/reset capture exists; reference pin configuration, return strategy and complete source-backed power review remain open |
+| XRSn / reset / boot / JTAG final contract | **진행 중** | Preliminary reset pull-up and optional DNP filter/JTAG TMS pull-up captured; supervisor, boot-state and header contracts require final review |
+| External PWM/fault, ADC/sensor, eQEP/encoder, MCAN interfaces | **미완료** | Voltage levels, protection, isolation, connectors and external equipment requirements remain TBD |
+| PCB routing, BOM and manufacturing release | **미완료** | No copper routing; placement-only CAD checkpoint |
+| C2000Ware/SysConfig exact-device export and target firmware build | **미완료** | No generated exact-device configuration or target build claimed |
 
 이 상태를 “회로도/PCB 완성” 또는 제조 승인으로 부르지 않는다. 다음 개발은 남은 gate를 source-backed evidence로 닫되, 외부 전압·커넥터·절연·부품값을 임의로 확정하지 않는 것이다. **NO STACK / NO POWER**.
 
