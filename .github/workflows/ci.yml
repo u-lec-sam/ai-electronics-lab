@@ -132,18 +132,16 @@ jobs:
 
   kicad:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/kicad/kicad:9.0.8
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI
+      - name: Verify KiCad CLI
         if: ${{ hashFiles('projects/**/*.kicad_sch', 'projects/**/*.kicad_pcb') != '' }}
         run: |
-          sudo apt-get install -y software-properties-common
-          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
-          sudo apt-get update
-          sudo apt-get install -y kicad
           kicad-cli version
-          kicad-cli version | grep -E '^9\.'
+          kicad-cli version | grep -E '^9\\.'
       - name: Configure custom symbol library for KiCad CLI
         if: hashFiles('projects/002-modular-servo-drive/hardware/sym-lib-table') != ''
         run: |
@@ -151,6 +149,7 @@ jobs:
           cat > "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
           (sym_lib_table (version 7)
             (lib (name "AEL_MCU") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym") (options "") (descr "AEL custom symbols"))
+            (lib (name "AEL_DEBUG") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_DEBUG.kicad_sym") (options "") (descr "AEL JTAG/debug connector symbols"))
           )
           EOF
       - name: Configure custom footprint library for KiCad CLI
