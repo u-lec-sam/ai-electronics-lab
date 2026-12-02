@@ -88,3 +88,17 @@ The current U1 footprint is `AEL_F28003x:TMS320F280039C_PZ_LQFP100_PROVISIONAL`.
 ## 9. VREFHI / VREFLO source-backed capture update
 
 TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26/27, and requires at least 2.2 µF directly between the reference pins close to the MCU in either internal or external reference mode. C11 has been added to the native schematic and placement-only PCB from `ADC_VREFHI_TBD` to `AGND`; both VREFHI pins share the TBD net. The 0603 footprint is only a provisional CAD placeholder: effective capacitance under bias and the actual MPN/package remain unselected. Internal 2.5-V, internal 3.3-V-range, and external-reference modes remain open pending sensor range/accuracy requirements. See `F280039C_VREF_REFERENCE_DESIGN_GATE.md`. The C11 schematic/PCB change awaits exact-head KiCad CI; no ERC/DRC pass is claimed for it yet.
+
+
+## 10. C11 and U1 VREFHI pad-net mapping — pending exact-head KiCad validation
+
+| Object | Pin/pad | Net |
+|---|---:|---|
+| U1 | 24 | ADC_VREFHI_TBD |
+| U1 | 25 | ADC_VREFHI_TBD |
+| U1 | 26 | AGND (VREFLO) |
+| U1 | 27 | AGND (VREFLO) |
+| C11 | 1 | ADC_VREFHI_TBD |
+| C11 | 2 | AGND |
+
+The initial C11 KiCad run confirmed 47 schematic pin-to-net assignments across 14 components, but PCB comparison correctly failed because U1 footprint pads 24/25 were still net 0. Both pads have now been assigned to `ADC_VREFHI_TBD`. The placement-only DRC expectation is **40** unconnected pad islands after the new three-pad VREF net and C11 AGND pad are accounted for. This is a predicted stage count, not a verified DRC result.
