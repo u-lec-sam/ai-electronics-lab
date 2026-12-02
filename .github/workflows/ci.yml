@@ -173,7 +173,7 @@ jobs:
           python scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
 
       - name: ERC when schematics exist
-        if: ${{ hashFiles('projects/**/*.kicad_sch') != '' }}
+        if: always() && ${{ hashFiles('projects/**/*.kicad_sch') != '' }}
         shell: bash
         run: |
           shopt -s globstar nullglob
@@ -192,7 +192,7 @@ jobs:
           done
           exit "$failed"
       - name: DRC when boards exist
-        if: ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
+        if: always() && ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
         shell: bash
         run: |
           shopt -s globstar nullglob
@@ -223,7 +223,7 @@ jobs:
           exit "$failed"
 
       - name: Upload KiCad ERC/DRC reports
-        if: always() && hashFiles('*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
+        if: always() && hashFiles('ael002-control-board.net', '*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
         uses: actions/upload-artifact@v4
         with:
           name: kicad-validation-reports-${{ github.sha }}
