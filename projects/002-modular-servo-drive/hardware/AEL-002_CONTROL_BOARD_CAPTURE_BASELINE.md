@@ -29,7 +29,7 @@ The schematic contains 14 placed components: U1 (TMS320F280039C PZ symbol), C1�
 | C8 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
 | C9 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
 | C10 | 100 nF DNP optional XRSn filter | MCU_XRSN | GND | Optional only; reset timing review required |
-| C11 | 2.2 µF minimum VREF decoupling candidate | ADC_VREFHI_TBD | AGND | TI minimum; effective capacitance, MPN and 0603 footprint suitability TBD |
+| C11 | 4.7 µF nominal VREF bypass candidate | ADC_VREFHI_TBD | AGND | TDK C2012X7R1A475K125AC provisional; 0805; effective C approval pending |
 | R1 | 4.7 kΩ XRSn pull-up | +3V3_MCU | MCU_XRSN | Candidate value; open-drain reset behavior retained |
 | R2 | 2.2 kΩ JTAG TMS pull-up | +3V3_MCU | JTAG_TMS | Candidate value |
 
@@ -40,10 +40,10 @@ The exported netlist showed C5's return as AGND while the other listed local dec
 Push run #46788590952 on candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32` completed overall as Cancelled because the scaffold job hit its 30-minute limit. Its separate KiCad job succeeded:
 
 - 43 intended schematic pin-to-net assignments across 13 components.
-- 47 corresponding PCB pad-net assignments across 14 footprints (pending exact-head CI for the C11 update).
+- 47 corresponding PCB pad-net assignments across 14 footprints (validated on prior 0603 placement SHA 0dd9; new 0805 footprint/placement revalidation pending).
 - ERC: 0 errors, 0 warnings.
 - Prior 13-component baseline DRC: 0 geometric violations, 37 unconnected pads, 0 footprint errors.
-- C11 adds two unconnected placement-only pads. The new 14-component checkpoint therefore expects 40 unrouted pads; exact-head KiCad CI must confirm 0 geometry violations, 39 expected unrouted pads and 0 footprint errors.
+- C11 adds two unconnected placement-only pads. The new 14-component checkpoint therefore expects 40 unrouted pads; exact-head KiCad CI must re-confirm 0 geometry violations, 40 expected unrouted pads and 0 footprint errors after the 0805 footprint update.
 
 The KiCad job result is successful for the stated checks only. It does not mean the board is routed, manufacturable, electrically complete, powered, thermally validated or safe. The overall Push run is not green because scaffold was cancelled.
 
@@ -87,7 +87,7 @@ The current U1 footprint is `AEL_F28003x:TMS320F280039C_PZ_LQFP100_PROVISIONAL`.
 
 ## 9. VREFHI / VREFLO source-backed capture update
 
-TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26/27, and requires at least 2.2 µF directly between the reference pins close to the MCU in either internal or external reference mode. C11 has been added to the native schematic and placement-only PCB from `ADC_VREFHI_TBD` to `AGND`; both VREFHI pins share the TBD net. The 0603 footprint is only a provisional CAD placeholder: effective capacitance under bias and the actual MPN/package remain unselected. Internal 2.5-V, internal 3.3-V-range, and external-reference modes remain open pending sensor range/accuracy requirements. See `F280039C_VREF_REFERENCE_DESIGN_GATE.md`. The C11 schematic/PCB change awaits exact-head KiCad CI; no ERC/DRC pass is claimed for it yet.
+TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26/27, and requires at least 2.2 µF directly between the reference pins close to the MCU in either internal or external reference mode. C11 has been added to the native schematic and placement-only PCB from `ADC_VREFHI_TBD` to `AGND`; both VREFHI pins share the TBD net. The current 0805 footprint is based on the TDK 4.7 µF candidate but remains provisional until the approval sheet and effective capacitance under bias/temperature are confirmed. Internal 2.5-V, internal 3.3-V-range, and external-reference modes remain open pending sensor range/accuracy requirements. See `F280039C_VREF_REFERENCE_DESIGN_GATE.md`. The C11 schematic/PCB change awaits exact-head KiCad CI; no ERC/DRC pass is claimed for it yet.
 
 
 ## 10. C11 and U1 VREFHI pad-net mapping — pending exact-head KiCad validation
@@ -101,9 +101,14 @@ TI SPRSP61C Rev. C Table 5-1 identifies VREFHI on PZ pins 24/25 and VREFLO on 26
 | C11 | 1 | ADC_VREFHI_TBD |
 | C11 | 2 | AGND |
 
-The initial C11 KiCad run confirmed 47 schematic pin-to-net assignments across 14 components, but PCB comparison correctly failed because U1 footprint pads 24/25 were still net 0. Both pads have now been assigned to `ADC_VREFHI_TBD`. The placement-only DRC expectation is **40** unconnected pad islands after the new three-pad VREF net and C11 AGND pad are accounted for. This is a predicted stage count, not a verified DRC result.
+The initial C11 KiCad run confirmed 47 schematic pin-to-net assignments across 14 components, but PCB comparison correctly failed because U1 footprint pads 24/25 were still net 0. Both pads have now been assigned to `ADC_VREFHI_TBD`. The previous 0603 checkpoint predicted and then verified **40** unconnected pad islands after the new three-pad VREF net and C11 AGND pad were accounted for. The subsequent 0805 footprint/placement change requires a fresh exact-head DRC run.
 
 
 ## 12. C11 placement refinement after the verified checkpoint
 
-After the exact KiCad run on SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9, C11 was moved from the provisional far-side location to (91, 108, 180°) so its VREFHI net pad (pad 1) faces the MCU's VREF pins 24/25. This improves the intended short local bypass path. The schematic and pad-net mapping are unchanged, but the PCB blob changed; the prior 0-geometry-violation result does not validate this revised placement. Exact-head KiCad netlist/ERC/DRC must re-confirm the new position. No copper routing was added.
+After the exact KiCad run on SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9, C11 was moved to (91, 108, 180°) so VREFHI pad 1 faces U1 pins 24/25. The footprint was then upgraded from 0603 to a provisional 0805 nominal land pattern for the TDK 4.7 µF candidate. The schematic and pad-net mapping remain the same, but the PCB blob and footprint geometry changed; the earlier DRC result does not validate the current 0805 placement. Exact-head KiCad netlist/ERC/DRC must re-confirm it. No copper routing was added.
+
+
+## 13. C11 candidate component and footprint
+
+TDK C2012X7R1A475K125AC is recorded as a provisional candidate: 4.7 µF ±10%, 10 VDC, X7R ±15%, 0805 (2012), 2.00×1.25×1.25 mm, production status. TDK's reference DC-bias curve is about -8% at 3.2 V (nominal typical estimate ≈4.32 µF). This curve is reference data, not a guaranteed combined worst-case. The 0805 footprint AEL_Passives:C_0805_2012Metric is now used for C11, with VREFHI pad 1 facing U1. Manufacturer approval-sheet confirmation of bias/temperature/tolerance margin above 2.2 µF remains an open release gate; MPN_STATUS remains PROVISIONAL.
