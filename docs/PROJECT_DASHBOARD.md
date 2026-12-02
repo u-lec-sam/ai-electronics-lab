@@ -706,3 +706,9 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Exact PR CI #1587 / workflow ID `46834627540` has now appeared for SHA `13688f51...`, status pending; jobs endpoint was empty at first poll. No result yet. Run #1579 remains a prior-SHA pending run and must not be transferred.
 - Exact Push CI for `13688f51...` is not exposed by available connected tooling; combined commit status is empty. Push result remains UNVERIFIED / NOT OBSERVED.
 - The next state-file commit will create a new branch SHA; this run will not validate that later SHA. **NO STACK / NO POWER**.
+
+
+
+### CI poll correction — 2026-12-02
+
+PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`, changed from pending to **cancelled**. Its jobs endpoint remained empty; no job-level test results exist. Do not treat it as a failure of tests or a pass. It does not validate final branch SHA `535df2b391bb3373aa62185ba1b4dcf715afccbe`. Exact final-head PR run/status has not yet been returned; Push CI remains unverified.
