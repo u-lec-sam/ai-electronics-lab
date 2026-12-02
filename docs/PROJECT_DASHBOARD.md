@@ -612,3 +612,15 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - PR CI #46809204345 on SHA 53c7 still had scaffold unittest in progress at last poll. Qrr, Lian, RK4, KiCad and 62.5 ns MNA diagnostic passed; raw zero-event probe failed unchanged.
 - C11 native capture remains validated on SHA 0dd9: 47/47 schematic/PCB nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads / 0 footprint errors.
 - **NO STACK / NO POWER**; PR #3/#4 remain Open/Draft/Unmerged.
+
+
+## 22. Current HEAD and C11 candidate gate — 2026-12-02
+
+- Active branch `agent/ael-002-48v-modular-servo-brief` HEAD `d31dccc67241b75c342a78262ec01ecf9b7d3584`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`; ahead 983 / behind 0.
+- PR #3 Open/Draft/Unmerged at current HEAD; PR #4 Open/Draft/Unmerged. Never merge.
+- Exact-head Push #46811550556 and #46811874874 pending; PR CI #46811881708 pending. Previous PR CI #46809204345 on SHA 53c7 remains in progress at last poll and is not current-head validation.
+- New post-Qrr test slice has a 10-minute cap and 30-second per-test heartbeat; full suite retains 30-minute cap and unchanged tests.
+- C11 is now a provisional TDK C2012X7R1A475K125AC 4.7 µF / 10 V / X7R / 0805 candidate, Commercial Grade / AEC-Q200 NO. Effective capacitance approval remains open. Custom footprint uses TDK PA/PB/PC midpoint geometry; C11 moved near U1 VREF pins, pad 1 facing U1; generic 3D model omitted. Exact-head KiCad DRC pending.
+- Historical KiCad #46808670972 validated the preceding 0603 placement only (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads / 0 footprint errors). Do not transfer its DRC result to the current 0805 geometry.
+- Experiment 0007: 62.5 ns hysteretic event timing documented; 31.25 ns comparison pending. Chapter 07 has seven worked exercises; source review remains open.
+- **NO STACK / NO POWER**.
