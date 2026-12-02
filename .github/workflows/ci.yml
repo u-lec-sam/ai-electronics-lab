@@ -65,6 +65,17 @@ jobs:
           python-version: "3.12"
       - name: Isolate and time Qrr stress-only no-feedback regression
         run: python -u scripts/profile_qrr_runtime.py
+  post-qrr-test-slice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate all six-diode tests after Qrr with per-test heartbeat
+        run: python -u scripts/profile_post_qrr_tests.py
+
   resistive-zero-event-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
