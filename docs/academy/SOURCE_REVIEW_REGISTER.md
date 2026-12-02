@@ -908,3 +908,12 @@ TDK land-pattern diagram cross-check: TDK C Series Open Mode Design catalog B11,
 **Review disposition:** the 2024 official presentation is an alternative inspectable LS source and supports nominal DC24V/DC24G control power for the iX700M architecture shown. It does not support a C1/C2 rating and must not be silently rewritten as one. The Ver.1.4 manual download link returned an error page stating “잘못된 접근입니다”. Keep all missing details TBD. Do not transfer the iX700M DC24V fact to iX7NH/iX7M or AEL-002. AEL-002 upstream source contract remains TBD pending its own product requirement.
 
 Source URL: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2BELECTRIC%2B%EC%98%A4%ED%94%88%EC%84%B8%EB%AF%B8%EB%82%98%5D%2B%EC%84%9C%EB%B3%B4%2B%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C%2B%EC%8B%A0%EC%A0%9C%ED%92%88%2B%EC%86%8C%EA%B0%9C%2BiX7M_iX700M_LS%EB%A9%94%EC%B9%B4%ED%94%BC%EC%98%A8.pdf
+
+
+
+### iX700M Ver.1.4 attachment access reproduction — 2026-12-02
+
+- Official LS Mecapion Servo index identifies “iX700M DRIVE 400[V] 매뉴얼 Ver1.4” (list item 18). Its detail page is `https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652`, posted 2026-05-26 17:15. The attachment metadata names `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf`, DATE 2026-09-16 11:07:12 (note the post date and attachment date differ).
+- Followed the official attachment link. The resolved download endpoint is `https://lsmecapion.com/bbs/download.php?bo_table=manual&no=0&sca=Servo&wr_id=12652`; the returned official error page states “잘못된 접근입니다.” The PDF bytes/body were not obtained or reviewed.
+- The separate inspectable 2024-04-01 LS Mecapion iX7M/iX700M presentation remains the only usable official iX700M auxiliary evidence in this review: DC24V/DC24G terminals; separate from 3-phase AC380–480V main input and DC535–675V DC link. It does not provide input tolerance, current/power, startup/hold-up/brownout, transients/EMI, ambient or isolation, and does not call the interface C1/C2.
+- Review disposition: Ver.1.4 source-access blocker persists. Do not infer missing data from the presentation, iX7NH/iX7M, or AEL-002 requirements. Keep all missing electrical/interface details TBD.
