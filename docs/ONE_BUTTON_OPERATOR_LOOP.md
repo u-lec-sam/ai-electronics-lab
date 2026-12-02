@@ -26,15 +26,17 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 — scaffold CI failure diagnosis and bounded recovery
+### Chapter 07 — Q_rr no-feedback regression test runtime diagnosis
 
-**확인된 결과:** exact SHA 71e8be158f4ac432f2b0efda4b17956512bc795c, Push run #1294 / 46777546941에서 Lian 30,000 samples/60-Hz line cycle 독립 회귀는 통과했다. 상대 RMS 오차는 VDC 0.09337%, 정류기 전류 3.6123%, 커패시터 전류 4.74435%이며 기존 1% / 12% / 12% 기준을 유지했다. KiCad netlist 43/43 매핑, ERC 0 violation, DRC 0 geometry violation도 통과했다. DRC의 37 unconnected pads는 NO STACK / NO POWER 배치 체크포인트의 의도된 미배선 패드다.
+**기준 상태:** branch candidate `aaaef24c998f0ade0149414255dbb664ed813cd1`. Push run #46788590952 on its parent candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32` completed `cancelled` at the scaffold 30-minute limit. Lian and KiCad jobs passed; scaffold did not complete.
 
-**실패/차단 요인:** Push 전체 run은 30분 후 Cancelled다. scaffold의 test_ci_preserves_running_jobs_and_isolates_lian_regression는 workflow의 timeout-minutes: 30과 맞지 않게 이전 값 15를 기대해 FAIL했다. 이 회귀 테스트의 기대값을 30으로 고치되 테스트 자체는 유지한다. 마지막으로 확인된 완료 테스트는 Q_rr no-feedback test이며, 이후 unittest 요약이 나오지 않아 장시간 구간의 정확한 원인은 아직 미확정이다.
+**확인된 차단 지점:** unittest의 마지막 시작 기록은 `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` (01:37:28 UTC)이며 02:06:56 UTC 취소까지 완료 기록이 없다. 동일 테스트가 앞선 취소 실행에서도 마지막으로 관찰됐다. 원인은 아직 확정하지 않았다. 해당 테스트는 3 cycles, 1 µs timestep으로 base/stressed 시뮬레이션을 각각 실행한다. 50 Hz 기준 각 60,000 steps, 총 120,000 steps다. RHS 2회/step, bisection 24회/RHS, 3 phase slopes/iteration으로 계산하면 두 실행 합계 약 5.76 million bisection-loop evaluations 및 17.28 million phase-slope evaluations가 예상된다. 이는 연산량 추정치이지 프로파일링으로 측정한 실행시간은 아니다.
 
-**다음 작업:** stale contract assertion을 수정하고 exact-head Push CI를 다시 실행한다. scaffold 전체 suite의 남은 실행 시간을 계측·프로파일링하고, 느린 테스트를 확인하더라도 검증 범위·수치 허용치·물리 모델 제약을 완화하지 않는다. 같은 SHA의 PR-triggered CI는 발견되지 않아 미검증이다.
+**다음 작업:** 테스트와 solver 경로를 격리 실행해 wall time, CPU time, per-step cost 및 메모리를 계측한다. 먼저 현재 구현의 재현 가능한 baseline을 확보한 뒤 병목을 확인한다. Q_rr no-feedback waveform-invariance assertion, 6-diode KCL/branch constraints, integration accuracy와 기존 tolerance를 유지한다. 테스트 삭제·축소, 임계값 완화 또는 30분 timeout 연장은 하지 않는다.
 
-**운영 설정:** cancel-in-progress: false, Lian 5분, scaffold 30분, KiCad 20분. 모든 timeout은 유한 상한이며, 실행이 끝나지 않으면 성공으로 표시하지 않는다.
+**CI 대기:** intermediate SHA `92552170ad1a23e95994798bbbd05a17696b6b17` Push run #46792811794는 scaffold/KiCad 실행 중이고, latest SHA `aaaef24c998f0ade0149414255dbb664ed813cd1` Push run #46792978843은 pending으로 확인됐다. 최신 SHA의 PR-triggered CI는 별도 조회 결과 아직 없다.
+
+**운영 설정:** cancel-in-progress: false, Lian 5분, scaffold 30분, KiCad 20분. 유한 timeout을 유지하고, 실행이 끝나지 않으면 성공으로 표시하지 않는다.
 
 **모델/안전 경계:** 3선식 KCL, 6개 다이오드 branch/complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM 대 full six-diode MNA, constant-power 대 equivalent-resistive load를 유지한다. **NO STACK / NO POWER**.
 
