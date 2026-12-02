@@ -1565,3 +1565,10 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - For pre-refresh SHA `9ace4635a2d06342aae4f9f231ecd66034dc73c4`, combined commit status returned no contexts and the PR-triggered workflow-run query returned no runs. The available connector does not expose Push-run listing for this SHA; therefore its Push CI and PR CI are both unverified. Do not transfer run #46797207876 results from parent SHA.
 - Latest code change in the diagnostic chain adds event-key counts and first-difference output to `scripts/profile_resistive_zero_event.py`; all convergence assertions remain intact.
 - **NO STACK / NO POWER**; no local-device access; never merge PR #3/#4.
+
+
+## 2026-12-02 — Chapter 07 regenerative-energy exercise
+
+- Added Problem 7 and worked answer to `docs/academy/07-dc-link-and-three-phase-inverter.md`: capacitor-only regenerative energy raises a hypothetical 470 µF / 500 V bus to about 578.88 V after 20 J injection.
+- At a hypothetical 550 V ceiling, the capacitor's remaining energy margin is 12.3375 J; 7.6625 J must be handled by another valid path. The exercise distinguishes capacitor energy capacity from brake-chopper/AFE/other energy paths and notes pulse/thermal requirements.
+- Python arithmetic independently checked: initial energy 58.75 J; final energy 78.75 J; final voltage 578.8837387 V. These are teaching-only assumptions, not AEL-002 ratings. Chapter 07 now has seven worked exercises; source review remains open.
