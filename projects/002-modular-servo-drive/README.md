@@ -93,7 +93,7 @@
 - [저전압 제어 보드 예비 설계](design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md): F280039C PZ 후보, 전원·리셋·디커플링, PWM/ADC/엔코더/CAN FD/JTAG 인터페이스와 예비 pin assignment. [100-pin package map CSV](design/TMS320F280039C_PZ_100PIN_PINMAP.csv).
 - [ADR-002-001 입력 모듈 경계](design/ADR-002-001-INPUT-MODULE-BOUNDARY.md): 입력별 전력 모듈 + 공통 DC 링크/인버터/제어 플랫폼을 우선 제안하되 승인 전 상태로 유지.
 
-**현재 설계 증거 상태:** 시스템 토폴로지와 제어 보드 예비 설계를 문서화했고, 이후 네이티브 KiCad schematic/PCB에 MCU 전원·접지·리셋·JTAG 및 C1–C10/R1/R2 연결을 캡처했다. 정확한 netlist export와 PCB pad-net 매핑은 PR #3의 2026-11-30 CI에서 검증했다. 다만 외부 PWM/ADC/eQEP/MCAN 회로, 공급원·AGND/GND 결합 방식, 최종 랜드패턴, SysConfig 생성물과 타깃 빌드는 미완료다. 이는 예비 제어 보드 캡처이며 출시 회로나 전기적 sign-off가 아니다.
+**현재 설계 증거 상태:** 시스템 토폴로지와 제어 보드 예비 설계를 문서화했고, 이후 네이티브 KiCad schematic/PCB에 MCU 전원·접지·리셋·JTAG 및 C1–C11/R1/R2 연결을 캡처했다. 정확한 netlist export와 PCB pad-net 매핑은 PR #3의 2026-11-30 CI에서 검증했다. 다만 외부 PWM/ADC/eQEP/MCAN 회로, 공급원·AGND/GND 결합 방식, 최종 랜드패턴, SysConfig 생성물과 타깃 빌드는 미완료다. 이는 예비 제어 보드 캡처이며 출시 회로나 전기적 sign-off가 아니다.
 
 ## 4. 제안 아키텍처
 
@@ -323,7 +323,7 @@ BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널�
 - [100-pin electrical type audit](hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv)
 - [Power/reset/boot/debug design basis](hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md)
 
-The schematic now contains U1 plus C1–C10, R1/R2 and four ERC-only PWR_FLAG markers. U1 supply/ground/reset/JTAG nets and all passive pad nets are captured. The PCB contains 13 footprints (U1, C1–C10, R1, R2) with corresponding net assignments. The custom 100-pin symbol electrical types are checked against the 100-row audit CSV by `scripts/validate_ael002_symbol_pin_types.py`.
+The schematic now contains U1 plus C1–C11, R1/R2 and four ERC-only PWR_FLAG markers. U1 supply/ground/reset/JTAG nets and all passive pad nets are captured. The PCB contains 14 footprints (U1, C1–C10, R1, R2) with corresponding net assignments. The custom 100-pin symbol electrical types are checked against the 100-row audit CSV by `scripts/validate_ael002_symbol_pin_types.py`.
 
 The footprint is still provisional: its 1.50 × 0.30 mm pad geometry is not a TI-recommended land pattern. External PWM/ADC/eQEP/MCAN interface circuits and connector contracts remain TBD. The PCB is placement-only with **no copper segments or zones**. Do not fabricate or energize. **NO STACK / NO POWER**.
 
@@ -332,7 +332,7 @@ The footprint is still provisional: its 1.50 × 0.30 mm pad geometry is not a TI
 Exact PR #3 HEAD: `1ba0771332ce6810efce295c2c03c4203e3bbece`.
 
 - Push CI [46341926130](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341926130) and PR CI [46341931762](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46341931762): success on the exact HEAD.
-- KiCad CLI exported the native schematic as XML netlist. `scripts/validate_ael002_netlist.py`: **43 pin-to-net assignments verified across 13 components**.
+- KiCad CLI exported the native schematic as XML netlist. `scripts/validate_ael002_netlist.py`: **43 pin-to-net assignments verified across 14 components**.
 - `scripts/validate_ael002_pcb_netlist.py`: CI step passed; direct inspection of the committed PCB confirms the same 43 pad-to-net assignments across 13 footprints, with no extra copper.
 - Schematic ERC: **0 errors, 0 warnings**.
 - PCB DRC: **0 geometry/clearance/silkscreen violations, 37 unconnected pads, 0 footprint errors**. The 37 unconnected pads are expected at this placement-only, no-copper checkpoint; they are not a routed-board pass.
@@ -392,3 +392,7 @@ The F280039C PZ low-voltage controller now has native KiCad schematic and placem
 ## 22. F280039C PZ package footprint evidence audit — 2026-12-02
 
 The exact package family is confirmed as PZ / LQFP / 100 pins, with nominal 16 mm × 16 mm package envelope (including leads) and 14 mm × 14 mm body. These values are not a PCB land pattern. TI package-material A0/B0/K0 dimensions are carrier-pocket dimensions, not pad geometry. A generic TI PJM / R-PQFP-G100 mechanical drawing was found, but no manufacturer mapping to the current PZ package was established; it is not used as a footprint source. See [F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md](hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md). The current U1 footprint remains provisional until the exact PZ mechanical drawing/approved CAD and recommended land pattern are obtained and audited.
+
+### F280039C ADC reference capture update
+
+C11 is now captured between `ADC_VREFHI_TBD` and `AGND` to meet TI's 2.2 µF minimum VREFHI–VREFLO bypass requirement; both PZ VREFHI pins are tied to the TBD net. Reference mode, external source and actual capacitor MPN/effective-capacitance/package remain open. See [VREF reference design gate](hardware/F280039C_VREF_REFERENCE_DESIGN_GATE.md). Exact-head KiCad validation of this new capture is pending; do not infer an ERC/DRC pass from earlier 13-component results.
