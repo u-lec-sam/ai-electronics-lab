@@ -135,6 +135,9 @@ jobs:
     container:
       image: ghcr.io/kicad/kicad:9.0.8
       options: --user root
+    env:
+      HOME: /root
+      XDG_CONFIG_HOME: /root/.config
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -157,6 +160,20 @@ jobs:
             (lib (name "AEL_AFE") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_AFE.kicad_sym") (options "") (descr "AEL analog-front-end symbols"))
           )
           EOF
+      - name: Verify custom symbol library files and table
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/*.kicad_sym', 'projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/*.kicad_sym') != '' }}
+        run: |
+          echo "HOME=$HOME XDG_CONFIG_HOME=$XDG_CONFIG_HOME"
+          cat "$HOME/.config/kicad/9.0/sym-lib-table"
+          dir="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/hardware"
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym; do
+            test -s "$dir/$lib"
+          done
+          mkdir -p /tmp/kicad-symbol-svg
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym; do
+            kicad-cli sym export svg --output /tmp/kicad-symbol-svg "$dir/$lib"
+          done
+          find /tmp/kicad-symbol-svg -maxdepth 1 -type f -printf '%f\n'
       - name: Configure custom footprint library for KiCad CLI
         if: hashFiles('projects/**/fp-lib-table') != ''
         run: |
