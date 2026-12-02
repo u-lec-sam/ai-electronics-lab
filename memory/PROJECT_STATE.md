@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `858e603b81a28880d3372f14f601700e325ca2e3` (PR #3 Open / Draft / Unmerged)
+**Latest branch HEAD at status refresh:** `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22` (PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** `858e603b81a28880d3372f14f601700e325ca2e3`
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1658 / `46858267880`, Pending at last inspection; jobs endpoint returned no jobs
-**Exact-head PR CI:** run #1659 / `46858277695`, Pending at last inspection; jobs endpoint returned no jobs
+**Exact-head Push CI:** run #1660 / `46858449130`, Pending at last inspection; jobs endpoint returned no jobs
+**Exact-head PR CI:** run #1661 / `46858461818`, Pending at last inspection; jobs endpoint returned no jobs
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2025,3 +2025,10 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Custom authoring audit: 24/24 MCU signal pins, 18/18 JTAG header pins, 10/10 JTAG resistor pins; 10/10 CTRL-02 and 4/4 CTRL-03 hierarchy nets. Not a KiCad netlist.
 - Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 target this SHA; both Pending with empty jobs lists. KiCad CLI unavailable; netlist/ERC/DRC remain unverified.
 - Next: inspect exact-head CI/artifacts, export netlist, verify pin-to-net/ERC/DRC and fix errors; finish CTRL-01 reset/boot/power release gates and SysConfig mux verification. NO STACK / NO POWER.
+
+
+## 2026-12-02 — status refresh after JTAG capture
+
+- Latest inspected branch HEAD: b3b1186d049c2c572bcc5d6e14dac8cb161fdb22. Latest CAD implementation remains 858e603b81a28880d3372f14f601700e325ca2e3.
+- Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; both Pending with empty jobs lists.
+- Main remains 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. KiCad netlist/ERC/DRC still unverified.

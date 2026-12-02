@@ -94,3 +94,10 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - JTAG-native CAD commit: `858e603b81a28880d3372f14f601700e325ca2e3`. Root: 24 symbols, 52 wires/global labels, two hierarchical sheets. J201/R3–R7 are schematic-only pending physical connector contract.
 - Authoring-time audits: MCU 24/24, JTAG header 18/18, JTAG resistors 10/10, CTRL-02/03 hierarchy 14/14. No KiCad-exported netlist or ERC/DRC pass claimed.
 - Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 target this SHA; Pending with empty jobs lists at last poll.
+
+
+## Latest branch status snapshot
+
+- Latest inspected branch HEAD: `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; latest CAD implementation: `858e603b81a28880d3372f14f601700e325ca2e3`.
+- Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; both Pending, jobs endpoint empty.
+- PR #3/#4 Open/Draft/Unmerged. No KiCad netlist/ERC/DRC pass claimed.

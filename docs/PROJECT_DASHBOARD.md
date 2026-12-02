@@ -914,3 +914,10 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Custom authoring audit: 24/24 MCU signal pins, 18/18 JTAG header pins, 10/10 JTAG resistor pins and 14/14 child-sheet interface labels matched.
 - Exact-head Push #1658 (`46858267880`) and PR #1659 (`46858277695`) Pending; jobs endpoint returned no jobs. KiCad CLI not available; netlist/ERC/DRC not yet proven.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## 2026-12-02 — exact branch/CI status after JTAG capture
+
+- Latest inspected branch HEAD: `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; CAD implementation commit: `858e603b81a28880d3372f14f601700e325ca2e3`.
+- Push #1660 (`46858449130`) and PR #1661 (`46858461818`) target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; Pending, jobs endpoint empty.
+- Main `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3/#4 Open/Draft/Unmerged. Netlist/ERC/DRC not yet verified.

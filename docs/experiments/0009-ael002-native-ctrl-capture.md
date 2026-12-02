@@ -65,3 +65,9 @@
 - JTAG tranche committed as `858e603b81a28880d3372f14f601700e325ca2e3`; root 24 symbols / 52 wires/global labels. J201/R3–R7 remain schematic-only pending connector and footprint contract.
 - Custom audits: 24/24 MCU signal pins, 18/18 JTAG header pins, 10/10 JTAG resistor pins, 14/14 child hierarchy interface labels.
 - Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 Pending; jobs endpoint empty. KiCad netlist/ERC/DRC not yet verified.
+
+
+## Latest branch status snapshot
+
+- Latest inspected branch HEAD `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; latest CAD implementation `858e603b81a28880d3372f14f601700e325ca2e3`.
+- Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 Pending with no jobs returned. Netlist/ERC/DRC not verified.
