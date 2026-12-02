@@ -323,7 +323,7 @@ BOOSTXL-3PHGANINV는 문서상 3개의 INA240 인라인 상전류 센싱 채널�
 - [100-pin electrical type audit](hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv)
 - [Power/reset/boot/debug design basis](hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md)
 
-The schematic now contains U1 plus C1–C11, R1/R2 and four ERC-only PWR_FLAG markers. U1 supply/ground/reset/JTAG nets and all passive pad nets are captured. The PCB contains 14 footprints (U1, C1–C10, R1, R2) with corresponding net assignments. The custom 100-pin symbol electrical types are checked against the 100-row audit CSV by `scripts/validate_ael002_symbol_pin_types.py`.
+The schematic now contains U1 plus C1–C11, R1/R2 and four ERC-only PWR_FLAG markers. U1 supply/ground/reset/JTAG nets and all passive pad nets are captured. The PCB contains 14 footprints (U1, C1–C11, R1, R2) with corresponding net assignments. The custom 100-pin symbol electrical types are checked against the 100-row audit CSV by `scripts/validate_ael002_symbol_pin_types.py`.
 
 The footprint is still provisional: its 1.50 × 0.30 mm pad geometry is not a TI-recommended land pattern. External PWM/ADC/eQEP/MCAN interface circuits and connector contracts remain TBD. The PCB is placement-only with **no copper segments or zones**. Do not fabricate or energize. **NO STACK / NO POWER**.
 
@@ -386,7 +386,7 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 
 ## 21. Native control-board capture baseline — 2026-12-02
 
-The F280039C PZ low-voltage controller now has native KiCad schematic and placement-only PCB artifacts. The current capture includes U1 supply/reference/reset/JTAG, C1–C11 and R1/R2 (14 components). The C11 addition raises the exported schematic/PCB pad assignment target from 43 to 47 and the expected unrouted placement pads from 37 to 39. Exact-head KiCad CI must confirm these new counts, ERC and DRC; do not reuse the 13-component baseline result as validation of C11. See [AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md](hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md). This is not a routed/released board. U1 footprint remains provisional; C11 effective capacitance/MPN, AGND/GND tie, external PWM/fault/ADC/eQEP/MCAN contracts, exact SysConfig generation and target build remain open. **NO STACK / NO POWER**.
+The F280039C PZ low-voltage controller now has native KiCad schematic and placement-only PCB artifacts. The current capture includes U1 supply/reference/reset/JTAG, C1–C11 and R1/R2 (14 components). The C11 addition raises the exported schematic/PCB pad assignment target from 43 to 47 and the expected unrouted placement pads from 37 to 40. Exact-head KiCad CI must confirm these new counts, ERC and DRC; do not reuse the 13-component baseline result as validation of C11. See [AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md](hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md). This is not a routed/released board. U1 footprint remains provisional; C11 effective-capacitance approval and MPN finalization (provisional TDK 4.7 µF 10 V X7R 0805 candidate), AGND/GND tie, external PWM/fault/ADC/eQEP/MCAN contracts, exact SysConfig generation and target build remain open. **NO STACK / NO POWER**.
 
 
 ## 22. F280039C PZ package footprint evidence audit — 2026-12-02
@@ -395,9 +395,14 @@ The exact package family is confirmed as PZ / LQFP / 100 pins, with nominal 16 m
 
 ### F280039C ADC reference capture update
 
-C11 is now captured between `ADC_VREFHI_TBD` and `AGND` to meet TI's 2.2 µF minimum VREFHI–VREFLO bypass requirement; both PZ VREFHI pins are tied to the TBD net. Reference mode, external source and actual capacitor MPN/effective-capacitance/package remain open. See [VREF reference design gate](hardware/F280039C_VREF_REFERENCE_DESIGN_GATE.md). Exact-head KiCad validation of this new capture is pending; do not infer an ERC/DRC pass from earlier 13-component results.
+C11 is now captured between `ADC_VREFHI_TBD` and `AGND` to meet TI's 2.2 µF minimum VREFHI–VREFLO bypass requirement; both PZ VREFHI pins are tied to the TBD net. TDK C2012X7R1A475K125AC (4.7 µF, 10 V, X7R, 0805) is a provisional candidate; approval-sheet effective-capacitance verification and final MPN release remain open. See [VREF reference design gate](hardware/F280039C_VREF_REFERENCE_DESIGN_GATE.md). Exact-head KiCad validation of this new capture is pending; do not infer an ERC/DRC pass from earlier 13-component results.
 
 
 ### C11 배치 개선
 
 C11을 MCU VREF 핀 가까이 PCB 좌표 (91,108)에 재배치하고 180° 회전해 VREFHI pad가 U1을 향하도록 했다. 앞선 47/47 net 및 ERC/DRC 검증은 이전 배치에 대한 결과이며, 새 exact-head KiCad DRC에서 새 위치를 다시 확인해야 한다. 동박 배선은 추가하지 않았다.
+
+
+### C11 provisional component candidate
+
+TDK C2012X7R1A475K125AC is a 4.7 µF ±10%, 10 V X7R 0805 candidate (2.00×1.25×1.25 mm). The TDK reference DC-bias curve indicates about -8% at 3.2 V, but this is typical reference data rather than a guaranteed combined worst-case. C11 now uses the custom AEL_Passives:C_0805_2012Metric footprint at (91,108), rotated 180° so VREFHI pad 1 faces U1. MPN and footprint remain provisional pending approval-sheet and new exact-head KiCad validation.
