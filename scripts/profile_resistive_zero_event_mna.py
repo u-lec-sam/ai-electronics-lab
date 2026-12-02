@@ -13,7 +13,7 @@ from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
 from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
 
-steps = (0.50e-6, 0.25e-6, 0.125e-6)
+steps = (0.50e-6, 0.25e-6, 0.125e-6, 0.0625e-6)
 lian = solve_lian_2008_dcm()
 common = dict(
     line_voltage_V=lian["line_voltage_rms_V"],
@@ -99,8 +99,32 @@ def summarize_conduction(label, events):
     )
     return keys
 
+def compare_event_times_by_key(left_events, right_events):
+    left = {}
+    right = {}
+    for time_s, group, phase, action in left_events:
+        left.setdefault((group, phase, action), []).append(time_s)
+    for time_s, group, phase, action in right_events:
+        right.setdefault((group, phase, action), []).append(time_s)
+    comparisons = {}
+    for key in sorted(set(left) | set(right)):
+        a = sorted(left.get(key, []))
+        b = sorted(right.get(key, []))
+        if len(a) != len(b):
+            comparisons[str(key)] = {"counts": (len(a), len(b)), "max_abs_delta_us": None}
+        else:
+            deltas_us = [abs(x-y) * 1e6 for x, y in zip(a, b)]
+            comparisons[str(key)] = {
+                "counts": (len(a), len(b)),
+                "max_abs_delta_us": round(max(deltas_us, default=0.0), 6),
+            }
+    valid = [v["max_abs_delta_us"] for v in comparisons.values()
+             if v["max_abs_delta_us"] is not None]
+    return comparisons, max(valid, default=None)
+
 
 started = time.perf_counter()
+conduction_by_dt = {}
 for dt in steps:
     print(f"START MNA_COMPARISON timestep_s={dt:.9g}", flush=True)
     t0 = time.perf_counter()
@@ -152,6 +176,15 @@ for dt in steps:
     mna_conduction_keys = summarize_conduction(
         f"ACTIVE_SET_MNA_HYSTERETIC dt={dt:.9g}", mna_conduction
     )
+    conduction_by_dt[dt] = (six_conduction, mna_conduction)
+    timing_detail, max_timing_delta_us = compare_event_times_by_key(
+        six_conduction, mna_conduction
+    )
+    print(
+        f"HYSTERETIC_EVENT_TIME_MATCH dt={dt:.9g}: "
+        f"max_abs_delta_us={max_timing_delta_us}, per_key={timing_detail}",
+        flush=True,
+    )
     conduction_difference = next(
         (i for i, pair in enumerate(zip(six_conduction_keys, mna_conduction_keys))
          if pair[0] != pair[1]),
@@ -166,4 +199,15 @@ for dt in steps:
         f"reported_switches=({six['upper_group_switches']},{six['lower_group_switches']})",
         flush=True,
     )
+for coarse_dt, fine_dt in ((0.125e-6, 0.0625e-6),):
+    for model_index, label in ((0, "SIX_DIODE"), (1, "ACTIVE_SET_MNA")):
+        coarse_events = conduction_by_dt[coarse_dt][model_index]
+        fine_events = conduction_by_dt[fine_dt][model_index]
+        detail, max_delta = compare_event_times_by_key(coarse_events, fine_events)
+        print(
+            f"HYSTERETIC_TIMESTEP_CONVERGENCE model={label}: "
+            f"coarse_dt={coarse_dt:.9g}, fine_dt={fine_dt:.9g}, "
+            f"max_abs_event_time_delta_us={max_delta}, per_key={detail}",
+            flush=True,
+        )
 print(f"PASS diagnostic-only MNA comparison: wall_s={time.perf_counter()-started:.6f}", flush=True)
