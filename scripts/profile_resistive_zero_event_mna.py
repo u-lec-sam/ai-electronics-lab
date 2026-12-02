@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
+from evals.phase_current_events import hysteretic_conduction_events
 from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
 
@@ -59,33 +60,6 @@ def summarize(label, events):
         flush=True,
     )
     return keys
-
-def hysteretic_conduction_events(waveform, dt, transition_on_A, transition_off_A):
-    """Extract upper/lower diode active-set transitions using the model's hysteresis."""
-    first_index = math.ceil(eval_start / dt - 1e-12)
-    first_time = first_index * dt
-    active_upper = set()
-    active_lower = set()
-    events = []
-    for index, sample in enumerate(waveform):
-        time_s = first_time + index * dt
-        for phase, current in enumerate(sample[3]):
-            if phase in active_upper:
-                if current <= transition_off_A:
-                    active_upper.remove(phase)
-                    events.append((time_s, "upper", phase, "off"))
-            elif current >= transition_on_A:
-                active_upper.add(phase)
-                events.append((time_s, "upper", phase, "on"))
-            if phase in active_lower:
-                if current >= -transition_off_A:
-                    active_lower.remove(phase)
-                    events.append((time_s, "lower", phase, "off"))
-            elif current <= -transition_on_A:
-                active_lower.add(phase)
-                events.append((time_s, "lower", phase, "on"))
-    return events
-
 
 def summarize_conduction(label, events):
     keys = [(group, phase, action) for _, group, phase, action in events]
@@ -165,10 +139,10 @@ for dt in steps:
     transition_on = six["transition_on_A"]
     transition_off = six["transition_off_A"]
     six_conduction = hysteretic_conduction_events(
-        six["waveform"], dt, transition_on, transition_off
+        six["waveform"], dt, transition_on, transition_off, start_time_s=eval_start
     )
     mna_conduction = hysteretic_conduction_events(
-        mna["waveform"], dt, transition_on, transition_off
+        mna["waveform"], dt, transition_on, transition_off, start_time_s=eval_start
     )
     six_conduction_keys = summarize_conduction(
         f"SIX_DIODE_HYSTERETIC dt={dt:.9g}", six_conduction

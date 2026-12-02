@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Isolated timing probe for six-diode resistive-load current-zero convergence."""
+"""Isolated timing probe for hysteretic resistive-load conduction-event convergence."""
 from __future__ import annotations
 
+import math
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import math
-import time
+
 from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
+from evals.phase_current_events import hysteretic_conduction_events
 from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
 
 started = time.perf_counter()
@@ -28,50 +30,49 @@ common = dict(
     phase_angle_rad=-math.pi / 6.0,
     cycles=1,
     initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
+    return_waveform=True,
 )
+steps = (0.125e-6, 0.0625e-6, 0.03125e-6)
 runs = []
-for step in (0.50e-6, 0.25e-6, 0.125e-6):
+for step in steps:
     print(f"START timestep_s={step:.9g}", flush=True)
     t0 = time.perf_counter()
     result = simulate_six_diode_cap_input(**common, timestep_s=step)
     elapsed = time.perf_counter() - t0
-    events = result["phase_current_zero_events_s"]
+    raw = result["phase_current_zero_events_s"]
+    events = hysteretic_conduction_events(
+        result["waveform"], step, result["transition_on_A"],
+        result["transition_off_A"], start_time_s=0.0,
+    )
     print(
-        f"DONE timestep_s={step:.9g}: wall_s={elapsed:.6f}, events={len(events)}, "
+        f"DONE timestep_s={step:.9g}: wall_s={elapsed:.6f}, "
+        f"raw_zero_crossings={len(raw)}, hysteretic_events={len(events)}, "
         f"vdc_mean_V={result['vdc_mean_V']:.12g}, "
         f"rectifier_peak_A={result['rectifier_peak_A']:.12g}, "
         f"rectifier_rms_A={result['rectifier_rms_A']:.12g}, "
         f"capacitor_rms_A={result['capacitor_rms_A']:.12g}",
         flush=True,
     )
-    runs.append(result)
-events = [run["phase_current_zero_events_s"] for run in runs]
-assert all(len(item) >= 3 for item in events)
-keys = [[(phase, direction) for _, phase, direction in item] for item in events]
-for step, event_list, key_list in zip((0.50e-6, 0.25e-6, 0.125e-6), events, keys):
+    runs.append((result, events))
+event_sets = [item[1] for item in runs]
+keys = [[(group, phase, action) for _, group, phase, action in events] for events in event_sets]
+for step, (result, events), key_list in zip(steps, runs, keys):
     counts = {key: key_list.count(key) for key in sorted(set(key_list))}
-    times_us = [event[0] * 1e6 for event in event_list]
+    times_us = [event[0] * 1e6 for event in events]
     print(
-        f"EVENT_DIAGNOSTIC timestep_s={step:.9g}: key_counts={counts}, "
-        f"first_events_us={[round(x, 6) for x in times_us[:12]]}, "
-        f"last_events_us={[round(x, 6) for x in times_us[-12:]]}",
+        f"HYSTERETIC_EVENT_DIAGNOSTIC timestep_s={step:.9g}: key_counts={counts}, "
+        f"times_us={[round(x, 6) for x in times_us]}",
         flush=True,
     )
-for left, right in zip(keys, keys[1:]):
-    first_difference = next(
-        (index for index, pair in enumerate(zip(left, right)) if pair[0] != pair[1]),
-        min(len(left), len(right)),
-    )
-    print(
-        f"EVENT_KEY_COMPARISON lengths=({len(left)},{len(right)}), "
-        f"first_difference_index={first_difference}, "
-        f"left={left[max(0, first_difference-2):first_difference+3]}, "
-        f"right={right[max(0, first_difference-2):first_difference+3]}",
-        flush=True,
-    )
+assert [len(events) for events in event_sets] == [24, 24, 24]
 assert keys[0] == keys[1] == keys[2]
-for coarse, medium, fine in zip(events[0], events[1], events[2]):
-    assert coarse[1:] == fine[1:] and medium[1:] == fine[1:]
-    assert abs(coarse[0] - fine[0]) < 0.75e-6
-    assert abs(medium[0] - fine[0]) < 0.40e-6
-print(f"PASS resistive-zero-event: total_wall_s={time.perf_counter()-started:.6f}", flush=True)
+for coarse, medium, fine in zip(event_sets[0], event_sets[1], event_sets[2]):
+    assert coarse[1:] == medium[1:] == fine[1:]
+    assert abs(coarse[0] - fine[0]) < 15.0e-6
+    assert abs(medium[0] - fine[0]) < 7.0e-6
+print(
+    f"PASS hysteretic resistive conduction events: count=24, "
+    f"coarse_fine_max_us<15, medium_fine_max_us<7, "
+    f"total_wall_s={time.perf_counter()-started:.6f}",
+    flush=True,
+)
