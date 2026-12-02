@@ -457,3 +457,8 @@ The diagnostic persistence chain was fast-forwarded to the active branch with an
 ## 2026-12-02 — Chapter 07 회생 에너지 학습 문제 추가
 
 Chapter 07에 일곱 번째 계산 연습을 추가했다. 가상 470 µF / 500 V 커패시터에 20 J가 회생될 때 최종 버스 전압은 약 578.88 V이며, 550 V까지의 에너지 여유는 12.3375 J, 초과 에너지는 7.6625 J다. 계산은 기존 E=½CV² 식에서 유도했고 예제값은 AEL-002 사양이 아니다. Source review and independent technical review remain open.
+
+
+## 2026-12-02 — Chapter 07 seven-exercise closeout
+
+Chapter 07 now has seven worked exercises, including a regenerative DC-link energy margin calculation. The final content was added after the tested SHA 90239a99, so exact-head Push/PR CI remains unverified. The last parent run #46797207876 had Qrr/Lian/KiCad success, resistive event-key failure and scaffold cancellation; do not transfer those results to the new HEAD. The current branch's pre-closeout HEAD was `eb5c20c47a050fe84c835937938ac6844a1ce002`. PR #3/#4 remain Open/Draft/Unmerged; NO STACK / NO POWER.
