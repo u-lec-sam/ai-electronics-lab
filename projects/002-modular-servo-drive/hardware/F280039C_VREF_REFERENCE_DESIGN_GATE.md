@@ -59,3 +59,8 @@ PR CI #46808670972, SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`에서 schemat
 - K085AC 얇은 변형은 TDK 제품 페이지에서 Production (NRND)로 표시되고 K125AC를 alternate로 안내한다. Alternate interchangeability는 자동 보증되지 않으므로 K125AC를 별도 후보로 평가했으며 K085AC를 설계 후보로 채택하지 않았다.
 - Nominal 4.7 µF는 TI 최소 2.2 µF 요구에 여유를 주기 위한 후보 선택이다. 유효 용량 ≥2.2 µF가 모든 허용 전압/온도/공차에서 보증되기 전까지 MPN은 provisional로 남긴다.
 - C11은 PCB 좌표 (91,108), 180° 회전으로 배치해 pad 1 (ADC_VREFHI_TBD)이 U1 VREFHI 핀을 향하도록 했다. 0805 footprint geometry는 새 exact-head KiCad run에서 검증해야 한다.
+
+
+### TDK footprint / grade cross-check
+
+TDK 제품 페이지는 C2012X7R1A475K125AC를 Commercial Grade로 분류하고 AEC-Q200은 NO로 표시한다. reflow용 권장 land pattern 범위는 PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm다. 현재 사용자 정의 footprint는 nominal KiCad 0805 pad geometry(각 pad 1.0×1.25 mm, pad gap 0.9 mm)를 사용한다. TDK PA/PB/PC 그림과 치수 방향을 직접 대조하기 전에는 제조사 권장 패턴과 일치한다고 주장하지 않는다. 최종 release 전 footprint geometry를 manufacturer land-pattern drawing에 맞춰 검증하고, 차량용 등급이 요구되면 이 Commercial Grade 후보를 사용하지 말고 별도 AEC-Q200 part를 선정한다.
