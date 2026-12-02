@@ -1808,3 +1808,12 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - The official LS Mecapion iX700M catalogue post (KR/EN brochures) was inspected; both attachment downloads returned “잘못된 접근입니다”. Ver1.4 manual download remains inaccessible. No new electrical data; iX700M DC24V/DC24G remains only a nominal comparator from the 2024 official presentation. AEL-002 source stays TBD.
 - All durable changes from this continuation were re-fetched: corrected source-contract regression phrase; added unittest stage markers; moved C11 reference field in PCB/library and aligned library value; appended official source access details, exact PR #1554 CI diagnosis, DRC report and full-suite stall to source register, capture baseline, experiment 0006, dashboard and operator loop. Current PCB/library blobs are `e4ff49b87e860dcf3d37bba317af8a3e5942d24b` / `3200bbb3c47c69f80ecc80447c03a0ac07795752`. New exact-head validation remains pending/unobserved.
 - **NO STACK / NO POWER**. Do not merge PR #3/#4, do not access local device, and do not claim new test/DRC success until exact final SHA CI is observed.
+
+
+
+## 2026-12-02 — PR #1587 pending on closeout parent
+
+- Branch HEAD immediately before this state entry: `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`; ahead 1,044 / behind 0. PR #3 confirmed Open/Draft/Unmerged at that SHA. PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact PR CI #1587 / workflow ID `46834627540` appeared on `13688f51...`, status pending, jobs endpoint empty at first poll. Run #1579 remains pending on older SHA `081083b...`. Neither result can be transferred to a later HEAD. Exact Push CI remains unverified/not observable via the connected workflow-run interface; combined status empty.
+- Dashboard update commit `332e6de51631f303eb63e412fbdcfa8d4f0b67db` records the #1587 enqueue and current parent. This state-file commit itself will create a new final HEAD; refresh it in the next session and inspect exact-head CI again.
+- Final changes verified in GitHub include all test/PCB/library corrections and durable source/experiment/dashboard/operator records described above. New C11 DRC and unittest stage markers are still pending exact-head CI. **NO STACK / NO POWER**; no physical/hardware activity; never merge PR #3/#4.
