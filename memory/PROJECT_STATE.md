@@ -1502,3 +1502,10 @@ The repeated last-test symptom is a diagnosis priority, not a proven cause. Next
 ## 2026-12-02 — Chapter 07 wording correction
 
 The new learner-path wording was corrected: voltage is energy per unit charge, current is charge flow rate, and power is energy transfer rate. This prevents a basic conceptual error in the introductory explanation. The Chapter 07 exercise results and AEL-002 native capture baseline remain unchanged. Next exact-head CI is required; no pass is inferred from the previous pending run. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — F280039C PZ footprint audit
+
+- TI SPRSP61C Rev. C Package Information confirms TMS320F280039C PZ (LQFP, 100), nominal 16 mm × 16 mm package envelope including leads and 14 mm × 14 mm body. It does not establish the exact PCB land pattern in the package summary.
+- TI tape/reel A0/B0/K0 values are carrier cavity dimensions, not PCB pad dimensions. A generic PJM / R-PQFP-G100 drawing was not proven to map to PZ and was excluded from the footprint decision.
+- Added `F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md`. Current U1 footprint remains provisional; no pad geometry was guessed or released. **NO STACK / NO POWER**.

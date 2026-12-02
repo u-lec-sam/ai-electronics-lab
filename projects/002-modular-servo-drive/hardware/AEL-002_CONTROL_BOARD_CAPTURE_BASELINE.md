@@ -78,3 +78,8 @@ This table records MCU-side intent only. It does not approve external voltage le
 - Project source-backed design basis: `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`, `hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md`, `hardware/F280039C_CONNECTOR_CONTRACTS.md`.
 
 **Release state:** Preliminary native capture only. **NO STACK / NO POWER.**
+
+
+## 7. PZ package footprint status
+
+The current U1 footprint is `AEL_F28003x:TMS320F280039C_PZ_LQFP100_PROVISIONAL`. TI SPRSP61C Rev. C confirms PZ/LQFP/100, 16 mm × 16 mm package envelope including leads and 14 mm × 14 mm nominal body. The reviewed TI package-material A0/B0/K0 dimensions are tape-carrier cavity data, not PCB pad dimensions. A generic TI PJM / R-PQFP-G100 drawing was not proven equivalent to PZ. See `F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md`; exact PZ land pattern remains TBD.

@@ -499,3 +499,11 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - Candidate before correction: `a70a6404fba04b9767d074b2b926acf1554f22d7`; the new Chapter 07 learning-path sentence was corrected to the physically accurate definitions: voltage = energy per unit charge, current = charge flow rate, power = energy transfer rate. The former wording had incorrectly associated current with energy-transfer rate.
 - Chapter 07 exercises and AEL-002 capture baseline remain as documented. The baseline CAD blobs are unchanged; inherited KiCad results are from exact candidate `4b248f6d...`, not a new CI result for the documentation candidate.
 - Next exact-head Push run after this correction must be checked independently. Keep Q_rr diagnosis separate and preserve all safety/model constraints.
+
+
+## 2026-12-02 — PZ footprint evidence gate
+
+- TI SPRSP61C Rev. C confirms F280039C PZ/LQFP/100 and the nominal 16 mm × 16 mm package envelope / 14 mm × 14 mm body. The package envelope includes leads; it is not a land pattern.
+- TI tape-and-reel A0/B0/K0 values are carrier-pocket dimensions and are explicitly excluded from PCB pad geometry.
+- A generic TI PJM / R-PQFP-G100 mechanical drawing was found, but its mapping to the device's PZ package is not established. It is not used to release the footprint.
+- New source-audit document records known/unknown dimensions and the exact release gate. U1 footprint remains provisional.

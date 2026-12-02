@@ -136,9 +136,9 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 - GPIO5 package pin 89, GPIO6 package pin 97, GPIO7 package pin 84 등은 package diagram과 pin attributes를 함께 확인한다. 숫자만 같은 다른 보드 헤더 핀과 혼동하지 않는다.
 - 위 pin map을 기준으로 custom KiCad symbol을 만들 때 100개 pin number와 pin name, power pin, hidden/visible pin, electrical type을 1:1 감사한다. pin map이 바뀌면 schematic/PCB/firmware interface version을 함께 올린다.
 
-## 7. KiCad 캡처 전 필수 작업과 금지 사항
+## 7. Native KiCad 캡처 이후의 릴리스 검증 게이트
 
-KiCad schematic/PCB를 만들기 전:
+현재 native schematic/placement PCB 캡처는 존재한다. 다음 항목은 회로·PCB를 제조 가능한 상태로 승격하기 전에 닫아야 할 검증 게이트다:
 1. PZ 100-pin symbol을 TI SPRSP61C Rev. C pin diagram/table에 대조해 자체 라이브러리로 만든다.
 2. symbol pin number와 TI package pin number 1:1 audit를 수행한다.
 3. exact footprint body/pitch/land pattern을 TI package drawing과 대조한다. LQFP100은 nominal package 16 × 16 mm, body 14 × 14 mm이나 pad geometry는 package drawing으로 확인해야 한다.
@@ -150,7 +150,7 @@ KiCad schematic/PCB를 만들기 전:
 
 현재 확인된 경계:
 - KiCad CI는 43 schematic pin-to-net 및 43 PCB pad-net assignment를 검사했고 ERC 0 errors/0 warnings, DRC 0 geometry violations, 37 unconnected pads, 0 footprint errors를 보고했다. 37 pads는 placement-only checkpoint의 미배선 상태다.
-- U1 footprint는 provisional이다. TI package drawing 기반 pad geometry release 검토가 남아 있다.
+- U1 footprint는 provisional이다. [F280039C PZ package/footprint evidence audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md)에 따르면 TI datasheet는 16 × 16 mm package envelope와 14 × 14 mm body만 확인해 주며, exact PZ land pattern은 아직 source-closed가 아니다.
 - C5 return은 AGND, 나머지 decoupling return은 GND다. AGND/GND tie를 임의로 만들지 않는다.
 - PWM/fault, ADC front end, encoder/eQEP, MCAN external circuits/connectors는 전기적 계약과 isolation requirements가 확정될 때까지 TBD다.
 - C2000Ware/SysConfig exact-device generation, firmware target build, PCB routing, BOM release는 아직 완료되지 않았다.

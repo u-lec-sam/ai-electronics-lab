@@ -387,3 +387,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ## 21. Native control-board capture baseline — 2026-12-02
 
 The F280039C PZ low-voltage controller now has native KiCad schematic and placement-only PCB artifacts. The capture includes U1 supply/reference/reset/JTAG and C1–C10/R1/R2 (13 components). See [AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md](hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md) for exact schematic/PCB blob SHAs, capacitor/resistor pad-net mapping, inherited exact-head CI evidence and remaining release gates. The prior KiCad CI candidate validated 43 schematic pin-to-net and 43 matching PCB pad-net assignments, ERC 0/0, and DRC 0 geometry violations with 37 unrouted pads. This is not a routed/released board. U1 footprint remains provisional; AGND/GND tie, external PWM/fault/ADC/eQEP/MCAN contracts, exact SysConfig generation and target build remain open. **NO STACK / NO POWER**.
+
+
+## 22. F280039C PZ package footprint evidence audit — 2026-12-02
+
+The exact package family is confirmed as PZ / LQFP / 100 pins, with nominal 16 mm × 16 mm package envelope (including leads) and 14 mm × 14 mm body. These values are not a PCB land pattern. TI package-material A0/B0/K0 dimensions are carrier-pocket dimensions, not pad geometry. A generic TI PJM / R-PQFP-G100 mechanical drawing was found, but no manufacturer mapping to the current PZ package was established; it is not used as a footprint source. See [F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md](hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md). The current U1 footprint remains provisional until the exact PZ mechanical drawing/approved CAD and recommended land pattern are obtained and audited.
