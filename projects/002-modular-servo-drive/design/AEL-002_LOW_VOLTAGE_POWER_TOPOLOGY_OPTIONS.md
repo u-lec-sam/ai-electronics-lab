@@ -76,7 +76,7 @@ This is a possible architecture if the product supplies a documented low-voltage
 Documented auxiliary source (input and isolation TBD)
   -> primary-side protection / conversion
   -> isolated 3.3-V control domain -> +3V3_MCU -> F280039C
-  -> isolated 5-V bus-side domain -> +5V_BUS -> ISO1042 VCC2
+  -> isolated 5-V bus-side domain -> +5V_BUS_ISO -> ISO1042 VCC2
   -> optional separate gate-driver / sensor domains (requirements TBD)
 ```
 
