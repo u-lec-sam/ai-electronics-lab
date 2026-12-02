@@ -19,11 +19,12 @@ def main():
     pins("U1",[3,47,70,88,34],"+3V3_MCU");pins("U1",[4,46,71,87],"+1V2_CORE")
     pins("U1",[5,45,72,86],"GND");pins("U1",[33,26,27],"AGND")
     pins("U1",[2],"MCU_XRSN");pins("U1",[73],"GND")
-    pins("U1",[62],"JTAG_TMS")
+    pins("U1",[62],"JTAG_TMS");pins("U1",[24,25],"ADC_VREFHI_TBD")
     for ref in ("C1","C2","C3","C4"): pins(ref,[1],"+3V3_MCU");pins(ref,[2],"GND")
     pins("C5",[1],"+3V3_MCU");pins("C5",[2],"AGND")
     for ref in ("C6","C7","C8","C9"): pins(ref,[1],"+1V2_CORE");pins(ref,[2],"GND")
     pins("C10",[1],"MCU_XRSN");pins("C10",[2],"GND")
+    pins("C11",[1],"ADC_VREFHI_TBD");pins("C11",[2],"AGND")
     pins("R1",[1],"+3V3_MCU");pins("R1",[2],"MCU_XRSN")
     pins("R2",[1],"+3V3_MCU");pins("R2",[2],"JTAG_TMS")
     errors=[(k,want,actual.get(k)) for k,want in expected.items() if actual.get(k)!=want]
@@ -36,7 +37,7 @@ def main():
         print("Observed connected netlist nets:", sorted(set(actual.values())))
         return 1
     refs={c.attrib["ref"] for c in root.findall("./components/comp")}
-    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","R1","R2"}
+    expected_refs={"U1","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","R1","R2"}
     missing=sorted(expected_refs-refs)
     extra=sorted(refs-expected_refs)
     if missing or extra:
