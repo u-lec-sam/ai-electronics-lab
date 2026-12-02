@@ -1704,3 +1704,11 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - AEL-002 auxiliary-power comparison is source-neutral and improved with model-scoped iX7NH and iX7M evidence; iX700M C1/C2 remains TBD because the official Ver1.4 attachment could not be retrieved through the LS download endpoint. Native board still has no +5V_IF, +5V_BUS_ISO or auxiliary entry connector.
 - Next action: obtain inspectable official iX700M Ver1.4 power-input pages; otherwise preserve the explicit source-access blocker and do not guess. Then run/inspect exact Push and PR CI for the latest PR #3 SHA before treating the new regression assertions as validated.
 - **NO STACK / NO POWER**; PR #3/#4 must not be merged.
+
+
+## 2026-12-02 CI refresh after closeout snapshot
+
+- Exact PR-triggered run #1500 (`46823112169`) is now associated with candidate SHA `9cdc332bc66c7b5c2fbbafcb1508a001ec3de194`. The run is **pending**; the first jobs query returned an empty list, so no job has yet been observed starting. Do not infer a pass/failure or wait idly for it.
+- Combined commit status for `9cdc332...` is empty. The connector's `fetch_commit_workflow_runs` confirms this is a PR-triggered run; it does not expose repository-wide Push-run enumeration. Push CI for this SHA remains unverified.
+- The latest six source/design/test/state/operator files were re-fetched and content markers verified. The final commit after this note will have a new SHA and must be checked independently; do not transfer run #1500 to that next SHA.
+- `docs/SESSION_CLOSEOUT.md` is present on PR #4 branch `agent/mandatory-session-closeout` but returns 404 on both `main` and PR #3 branch. It remains unmerged because PR #4 must stay Draft/Unmerged.
