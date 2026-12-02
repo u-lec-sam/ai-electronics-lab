@@ -153,6 +153,8 @@ jobs:
           (sym_lib_table (version 7)
             (lib (name "AEL_MCU") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym") (options "") (descr "AEL custom symbols"))
             (lib (name "AEL_DEBUG") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_DEBUG.kicad_sym") (options "") (descr "AEL JTAG/debug connector symbols"))
+            (lib (name "AEL_CTRL") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_CTRL.kicad_sym") (options "") (descr "AEL control-interface symbols"))
+            (lib (name "AEL_AFE") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_AFE.kicad_sym") (options "") (descr "AEL analog-front-end symbols"))
           )
           EOF
       - name: Configure custom footprint library for KiCad CLI
@@ -171,8 +173,8 @@ jobs:
         if: hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch') != ''
         run: |
           kicad-cli sch export netlist --format kicadxml -o ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch
-          python scripts/validate_ael002_netlist.py ael002-control-board.net
-          python scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
+          python3 scripts/validate_ael002_netlist.py ael002-control-board.net
+          python3 scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
 
       - name: Hierarchical ERC for AEL-002 root schematic
         if: ${{ always() && hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch') != '' }}
