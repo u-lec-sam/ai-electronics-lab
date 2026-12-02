@@ -595,5 +595,8 @@
 (global_label "GATE_FAULT_A_MCU" (shape input) (at 195.58 74.93 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000222"))
 (wire (pts (xy 180.34 64.77) (xy 180.34 59.69)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000223"))
 (global_label "GATE_FAULT_B_MCU" (shape input) (at 180.34 59.69 90) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000223"))
+
+(wire (pts (xy 190.50 102.87) (xy 195.58 102.87)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000225"))
+(global_label "JTAG_TMS_MCU" (shape bidirectional) (at 195.58 102.87 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000225"))
 (sheet_instances (path "/" (page "1"))) (embedded_fonts no)
 )

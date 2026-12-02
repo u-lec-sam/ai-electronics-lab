@@ -7,7 +7,7 @@
 
 ## Native CAD changes in this tranche
 
-- Root `AEL-002_CONTROL_BOARD.kicad_sch`: added 23 routed wire segments / global net labels and two hierarchical sheet references.
+- Root `AEL-002_CONTROL_BOARD.kicad_sch`: added 24 routed wire segments / global net labels and two hierarchical sheet references.
 - `CTRL-02_PWM_TRIP.kicad_sch`: 3 logical 3-forward/1-reverse isolator symbols (36 electrical pins), 38 wires/global labels, and R201 10-kΩ candidate pull-down on isolated gate enable.
 - `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`: 3 four-terminal Kelvin shunt symbols, 4 isolated AFE composite symbols (three phase-current plus one bus-voltage), 4 series resistors and 4 shunt capacitors; 56 wires/global labels.
 - All candidate footprints are intentionally blank where exact orderable device/package/land pattern is not established. The logical pin numbers in the composite isolator/AFE symbols are **not vendor package pin numbers**.
@@ -61,7 +61,7 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - Parent root file references both child sheet files; child `sheet_instances` paths use the corresponding root/sheet UUIDs.
 - Parenthesis/string-balance check passed for all three generated KiCad S-expression files.
 - Structural counts: root 18 placed symbols / 23 wires / 23 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
-- A post-generation pin-direction review found that the first root-sheet wire pass extended some labels inward/across adjacent MCU pins. This was corrected in the follow-up root schematic commit by routing each pin outward according to its symbol side (left/right/top/bottom); the 23 root wires remain 23 but their endpoints/directions changed. The first generated root must not be used as a validation baseline.
+- A post-generation pin-direction review found that the first root-sheet wire pass extended some labels inward/across adjacent MCU pins. This was corrected in the follow-up root schematic commit by routing each pin outward according to its symbol side (left/right/top/bottom); the 23 original signal wires were retained with corrected endpoints and a 24th wire exposes JTAG_TMS_MCU. The first generated root must not be used as a validation baseline.
 - These are authoring-time structural checks only. **No KiCad CLI was available in the authoring environment.** Netlist export, pin-to-net verification, ERC and DRC must be established by exact-HEAD CI; no result is claimed in this report.
 
 ## Sources and release gates
