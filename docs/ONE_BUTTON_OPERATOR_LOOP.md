@@ -462,3 +462,15 @@ Chapter 07에 일곱 번째 계산 연습을 추가했다. 가상 470 µF / 500 
 ## 2026-12-02 — Chapter 07 seven-exercise closeout
 
 Chapter 07 now has seven worked exercises, including a regenerative DC-link energy margin calculation. The final content was added after the tested SHA 90239a99, so exact-head Push/PR CI remains unverified. The last parent run #46797207876 had Qrr/Lian/KiCad success, resistive event-key failure and scaffold cancellation; do not transfer those results to the new HEAD. The current branch's pre-closeout HEAD was `eb5c20c47a050fe84c835937938ac6844a1ce002`. PR #3/#4 remain Open/Draft/Unmerged; NO STACK / NO POWER.
+
+
+## 2026-12-02 — current active development batch
+
+Working branch: `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEAD `12f5b7daeede73df211d4d37847434f9c5d81762`. Changes staged on this branch:
+- Isolated RK4 cross-check stage timers and a 10-minute exact-method CI job; the test's existing assertions are unchanged.
+- Full-suite runner with per-test start/end and 30-second heartbeat, without changing discovery or suite timeout.
+- Diagnostic comparison of the resistive current-zero event sequences against independent active-set MNA.
+- AEL-002 C11 capture between `ADC_VREFHI_TBD` and `AGND`, with both PZ VREFHI pins connected; provisional 0603 footprint and effective capacitance/MPN remain TBD.
+- Exact-target VREF design gate and source-review register updates.
+- Corrected cancellation candidate: after Qrr, the next lexicographic method is `test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence`; resistive current-zero timing is later and separately failing.
+- New changes are not yet validated by exact-head Push or PR CI. Refresh both independently after fast-forwarding the candidate branch. Never merge PR #3/#4; **NO STACK / NO POWER**.
