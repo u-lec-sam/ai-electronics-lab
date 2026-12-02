@@ -26,25 +26,27 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 교차 검토 + AEL-002 PZ/전원·인터페이스 설계 게이트
+### Chapter 07 검증 + AEL-002 C2000 제어보드 설계 진전
 
-**최신 branch HEAD:** `9b5b781de4e4de183fcbf676a29da502c093ee3a`; Push run #46795626346 (exact SHA) pending at last check. The previous exact-head Push run #46795154212 was cancelled when the newer commit was pushed; its status is not transferable.
+**최신 기준 HEAD:** `efcff32f78778d1b952da73cfc5fe9c92129a353`. Exact-head Push run #46795824879는 pending으로 확인됐다. PR #3은 최신 HEAD를 가리키는 Open/Draft/Unmerged 상태이고, PR #4는 Open/Draft/Unmerged로 유지한다. 이 SHA의 PR-triggered CI는 아직 발견되지 않았다.
 
-**완료된 산출물**
-- Chapter 07: learning path, six worked exercises/answers, unit checks and self-assessment rubric. The voltage/current/power definition sentence was corrected after review.
-- AEL-002: native KiCad capture baseline, 13-component pad-net mapping, inherited exact-head KiCad validation and remaining-gate register.
-- PZ package audit: confirmed nominal package/body envelope but did not guess the exact land pattern; U1 remains provisional.
-- Preliminary design's stale “no KiCad files” statement was corrected and its release gates are now status-tracked.
+**이번 작업 주기에서 GitHub에 반영한 산출물**
+- Chapter 07에 학습 경로, 6개 수치 연습, 단계별 풀이/단위 검산, 자기 점검표를 추가하고 voltage/current/power 개념 문장을 교정했다.
+- AEL-002 native capture baseline을 추가해 schematic/PCB blob SHA, 13-component 범위, C1–C10/R1/R2 pad-net mapping, 이전 exact-head KiCad 결과와 제한을 기록했다.
+- Preliminary design의 stale “KiCad 파일이 없다” 문구를 수정하고 release gate를 상태표로 구분했다.
+- F280039C PZ footprint evidence audit를 추가했다. PZ package/body envelope는 확인했지만 exact land pattern은 확인되지 않아 U1 footprint는 provisional로 유지한다.
 
 **다음 개발**
-1. Chapter 07: independently review formula assumptions, terminology, worked answers and references; keep chapter completion unchecked until the full lesson/source review passes.
-2. AEL-002: source-review VREFHI/VREFLO, VSSA/AGND return strategy, VREGENZ, XRSn/reset and boot/JTAG requirements. Update the schematic only when exact source requirements support the change.
-3. Obtain the exact PZ package drawing or manufacturer-approved CAD/land pattern; compare dimensions and orientation before replacing the provisional footprint.
-4. Q_rr stress-only/no-feedback test runtime remains a separate bounded diagnosis. Measure before optimizing; preserve assertions and model invariants.
+1. Chapter 07의 수식·가정·용어·참고자료를 독립 교차검토하고 lesson checklist의 미완료 source review를 닫는다.
+2. AEL-002 VREFHI/VREFLO, VSSA/AGND return, VREGENZ, XRSn/reset, boot/JTAG를 SPRSP61C와 errata에 대조한다. source evidence 없이 schematic tie/pin/value를 변경하지 않는다.
+3. exact PZ mechanical drawing 또는 제조사 승인 CAD를 확보하기 전까지 footprint를 provisional로 유지한다.
+4. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. 측정된 runtime/CPU evidence 없이 원인을 확정하거나 solver를 바꾸지 않는다.
 
-**검증:** expected-SHA protected commit, refetch all changed files, inspect diff, and verify new exact-head Push and PR-triggered CI independently. Pending/cancelled is not pass.
+**CI 운영:** 중간 SHA run #46792811794는 오래된 scaffold 계약 테스트 단계에서 30분 제한에 접근 중이다. 최신 SHA run #46795824879가 실제 실행되면 그 exact SHA만을 기준으로 검증한다. Pending/cancelled는 pass가 아니다. Scaffold logs는 해당 job 완료 후 가져온다.
 
-**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. Preserve six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM/full six-diode MNA boundary, and iX7 220 VAC single-phase / 380 VAC three-phase product distinction.
+**완료 기준:** expected-SHA 보호 commit, 변경 파일 재조회, diff 검토, exact-head Push와 PR CI 별도 확인. 이전 SHA의 성공을 최신 SHA로 승격하지 않는다.
+
+**안전·모델 경계:** **NO STACK / NO POWER**, no local-device access, PR #3/#4 미병합. 3상 380 VAC와 단상 220 VAC 제품 입력을 구분한다. six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM/full six-diode MNA 경계를 보존한다.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 

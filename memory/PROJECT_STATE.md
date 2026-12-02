@@ -1514,3 +1514,12 @@ The new learner-path wording was corrected: voltage is energy per unit charge, c
 ## 2026-12-02 — AEL-002 release-gate status
 
 The 100-pin F280039C symbol and pin electrical-type audit are complete; prior KiCad CI validated 43/43 intended schematic and PCB pad-net assignments with ERC 0/0 and DRC 0 geometry. Exact PZ land-pattern geometry remains unverified, so U1 footprint remains provisional. Analog reference/return, reset/boot/JTAG finalization, external interfaces, routing/BOM and exact SysConfig/target build remain open. New package audit and status matrix were recorded in the current branch. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — final exact-head status for this work cycle
+
+- Latest branch HEAD at closeout: `efcff32f78778d1b952da73cfc5fe9c92129a353`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Push run #46795824879 is pending on this exact SHA. Older run #46792811794 is still in progress on SHA `92552170ad1a23e95994798bbbd05a17696b6b17`, with scaffold stuck at the contract unittest stage; no result is attributed to the latest SHA.
+- PR #3 Open/Draft/Unmerged at latest HEAD; PR #4 Open/Draft/Unmerged. No exact-SHA PR-triggered CI found.
+- Chapter 07 now includes six calculation exercises, worked solutions and a self-check rubric; source review remains incomplete. AEL-002 native capture baseline and F280039C PZ package audit are documented. Exact PZ land pattern remains unverified, U1 footprint provisional, PCB unrouted.
+- Q_rr runtime diagnosis remains unconfirmed; isolate and measure before changing the solver. Preserve all model constraints and **NO STACK / NO POWER**.

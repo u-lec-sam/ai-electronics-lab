@@ -514,3 +514,12 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - Added [F280039C PZ package/footprint evidence audit](../projects/002-modular-servo-drive/hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md): nominal 16 × 16 mm package envelope and 14 × 14 mm body are confirmed, but exact PZ land-pattern dimensions remain unverified. U1 footprint stays provisional.
 - AEL-002 preliminary design section 7 now distinguishes completed symbol/pin audit and prior CI checks from unfinished package land pattern, analog reference/return strategy, reset/boot/JTAG, external interface, routing/BOM and target build gates.
 - Current candidate HEAD before this status refresh: `9b5b781de4e4de183fcbf676a29da502c093ee3a`; latest exact-head Push #46795626346 was pending at last check. No exact-SHA PR-triggered CI was found.
+
+
+## 2026-12-02 — final exact-head status for this work cycle
+
+- Latest branch HEAD at this closeout: `efcff32f78778d1b952da73cfc5fe9c92129a353`; main remains `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Push run #46795824879 is pending for this exact SHA. The older run #46792811794 is still in progress on SHA `92552170ad1a23e95994798bbbd05a17696b6b17`; its scaffold remains at the contract unittest stage, 5/12, with no update since 02:08:52 UTC. Do not transfer its result to the latest SHA.
+- PR #3: Open/Draft/Unmerged at latest HEAD. PR #4: Open/Draft/Unmerged. No exact-SHA PR-triggered run found.
+- This work cycle produced Chapter 07 exercises/solutions, AEL-002 capture baseline and PZ package-footprint evidence audit; no physical assembly/power or motor test. U1 footprint remains provisional; no copper routing.
+- Next: Chapter 07 source review; AEL-002 analog reference/reset/debug source review; bounded Q_rr performance measurement. **NO STACK / NO POWER**.
