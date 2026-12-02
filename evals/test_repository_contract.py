@@ -696,6 +696,11 @@ class RepositoryContractTests(unittest.TestCase):
             "200–240 Vac",
             "does **not** establish that C1/C2 is a SELV/PELV",
             "Do not transfer iX7NH values to iX7M or iX700M",
+            "Derating iX7M with Single Phase 230 VAC",
+            "L/N to L1/L3 for main power",
+            "L/N to C1/C2 for control power",
+            "iX700M DRIVE 400[V] Manual Ver.1.4",
+            "C1/C2 input voltage",
         ):
             with self.subTest(variant_scoped_fact=variant_scoped_fact):
                 self.assertIn(variant_scoped_fact, design)
