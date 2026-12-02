@@ -1838,3 +1838,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - New reporting rule: every substantive response ends with a concise, factual one- or two-line summary immediately above the two continuation buttons. Label actual work (coding, inspection, lesson writing, or blocked/partial work); never describe unperformed tasks as completed.
 - Next: inspect exact-head PR run #1595 when jobs/logs become available; verify C11 DRC and regression behavior on the exact SHA; continue Chapter 07 source review independently. Preserve the 40-pad placement checkpoint and raw event assertions.
 - **NO STACK / NO POWER**. No local-device access, physical assembly, energization, motor drive, HIL or hardware tests. PR #3/#4 remain unmerged.
+
+
+
+## 2026-12-02 — exact-head Push/PR 조회 경로와 상태 정정
+
+- Parent HEAD `f9d38ed694453ca90a4db941817a8d81fe7bd14e`의 Push CI #1596 (`46835712204`) 및 PR CI #1597 (`46835720256`)가 정확한 SHA에 연결되어 생성된 것을 Actions API에서 확인했다. 조회 시점 둘 다 pending, jobs 0.
+- 이전 SHA `e256f07a90591ce0dff8828df3af3bc5168ec6aa`의 Push #1594 / PR #1595는 cancelled, jobs 0으로 종료됐다. 결과를 전이하지 않는다.
+- 운영 개선: exact-head Push CI는 `actions/runs?head_sha=<SHA>`에서 event=push, PR CI는 event=pull_request로 분리 조회한다. 좁은 PR-only workflow helper의 빈 결과를 Push CI 부재로 단정하지 않는다.
+- 이번 기록으로 생성되는 새 HEAD의 Push/PR CI를 별도 재조회해야 한다. C11 DRC, stage-marker 및 회귀 테스트는 새 exact-head CI 결과가 나올 때까지 미검증.
+- **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.

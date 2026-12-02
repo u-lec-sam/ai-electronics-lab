@@ -443,3 +443,13 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 ## 응답 하단의 작업 요약 표기 — 2026-12-02
 
 모든 실질적인 프로젝트 응답에서 이어가기 버튼 바로 위에 이번 응답에서 실제로 수행한 일을 한두 줄로 요약한다. 예: `코딩·수정: ...`, `점검: ...`, `강의 집필: ...`, `대기·제한: ...`. 수행하지 않은 작업을 완료한 것처럼 쓰지 않으며, CI 대기·조회 실패·부분 수행은 그 이유와 미검증 범위를 짧게 표시한다. 이 요약은 계획이나 다음 작업 목록이 아니라 이번 응답에서 확인된 실제 작업만을 대상으로 한다.
+
+
+
+## Exact-head CI refresh after reporting-rule commit — 2026-12-02
+
+- Active branch head before this note: `f9d38ed694453ca90a4db941817a8d81fe7bd14e`.
+- Exact Push CI #1596 / run ID `46835712204` and exact PR CI #1597 / run ID `46835720256` were both created for that exact SHA and were pending at last poll; both jobs endpoints returned zero jobs while queued.
+- Previous PR CI #1595 / run ID `46834835379` and Push CI #1594 / run ID `46834826139` on parent SHA `e256f07a90591ce0dff8828df3af3bc5168ec6aa` are now cancelled, with no job results. Do not transfer results.
+- The generic GitHub Actions runs endpoint exposes both Push and PR events; use it with exact `head_sha` to inspect them separately. The narrower connected workflow-run helper only lists PR-triggered runs and must not be treated as a complete Push CI inventory.
+- Next: poll exact-head Push/PR jobs; inspect stage markers and C11 DRC artifact when jobs start. Preserve raw event assertions, all DRC categories and 40 expected unrouted pads.

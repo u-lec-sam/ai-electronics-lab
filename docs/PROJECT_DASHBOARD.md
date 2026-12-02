@@ -729,3 +729,13 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive, HIL or hardware tests.
 
 이번 세션에서 확인한 실제 작업: GitHub 저장소/PR/HEAD/CI 재조회, stage-marker 및 C11 native footprint source 재검토, 하단 작업 요약 표기 규칙의 운영 문서 반영. 다음으로는 exact-head CI가 제공하는 로그에서 unittest 진행 단계와 C11 DRC를 확인한다.
+
+
+
+## CI 조회 경로 정정 및 exact-head 결과 — 2026-12-02
+
+- Exact parent SHA `f9d38ed694453ca90a4db941817a8d81fe7bd14e`에서 GitHub Actions API의 `actions/runs?head_sha=...`를 직접 조회해 Push와 PR 이벤트를 각각 확인했다.
+- Push CI #1596 (`46835712204`)와 PR CI #1597 (`46835720256`) 모두 해당 SHA에 정확히 연결되어 생성됐으며, 조회 시점에는 둘 다 pending, jobs count 0이었다. 성공/실패/테스트 결과는 아직 없다.
+- 앞선 SHA `e256f07a90591ce0dff8828df3af3bc5168ec6aa`의 Push #1594 (`46834826139`)와 PR #1595 (`46834835379`)는 이후 cancelled로 종료됐고 jobs count 0이다. 취소된 실행을 테스트 실패나 성공으로 해석하지 않는다.
+- Push CI는 더 이상 단순히 “조회 불가”로 기록하지 않는다. 좁은 commit-workflow helper는 PR 이벤트만 반환하지만, GitHub Actions runs endpoint를 exact `head_sha`로 조회하면 Push/PR을 분리 확인할 수 있다.
+- 이 문서 갱신으로 새 HEAD가 생성되므로, 새 HEAD의 exact Push/PR CI를 다시 확인한다. **NO STACK / NO POWER**.
