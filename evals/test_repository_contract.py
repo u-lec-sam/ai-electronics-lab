@@ -707,10 +707,10 @@ class RepositoryContractTests(unittest.TestCase):
 
         for ix700m_evidence_boundary in (
             "DC24V/DC24G",
-            "DC535–675 V",
+            "535–675 V",
             "does not establish the permitted DC input range/tolerance, input current or continuous/peak power",
-            "does not identify C1/C2 as the iX700M control-power terminals",
-            "Do not transfer the presentation's nominal DC24V to AEL-002",
+            "does not label this interface C1/C2 in the shown connection diagram",
+            "Do not transfer the iX700M presentation's DC24V architecture to iX7NH, iX7M, or AEL-002 without exact product evidence",
         ):
             with self.subTest(ix700m_evidence_boundary=ix700m_evidence_boundary):
                 self.assertIn(ix700m_evidence_boundary, design)
