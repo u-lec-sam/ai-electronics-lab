@@ -516,7 +516,7 @@
 - [x] Record candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32` and Push run #46788590952 outcome: scaffold cancelled at 30-minute limit.
 - [x] Lian regression passed: 30,000 samples / 60-Hz line cycle; relative RMS errors 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158.
 - [x] KiCad passed: 43/43 schematic pin-to-net and 43/43 PCB pad-net assignments; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 expected unconnected pads at placement-only checkpoint, 0 footprint errors; no copper routing.
-- [ ] Full scaffold unittest suite: not completed. Last started test was `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms`; no final unittest summary.
+- [ ] Full scaffold unittest suite: not completed. The Qrr stress-only/no-feedback test completed 'ok'; no final unittest summary. The resistive-load current-zero timing test is the next name-sorted diagnostic candidate, not a confirmed root cause.
 - [ ] C syntax, AEL-002 schema/provenance, parameter-store host tests and payload-codec host tests: skipped, not passed.
 - [ ] Diagnose Q_rr test runtime in isolation without weakening assertions or changing timeout.
 - [ ] Verify exact-SHA PR-triggered CI independently; no PR run found for the candidate.
@@ -531,3 +531,12 @@
 - [ ] Independently review all Chapter 07 formulas and source references against current manufacturer/technical sources before marking the chapter complete.
 - [ ] Run the full lesson review, language/equation readability audit and exact-head CI.
 - [x] Preserve **NO STACK / NO POWER** and do not turn educational calculations into assembly/power-up instructions.
+
+
+## 2026-12-02 — correction: Qrr test passed; next candidate is resistive event timing
+
+Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #46792811794 (SHA 92552170...) show 'test_qrr_is_stress_only_and_does_not_change_electrical_waveforms ... ok'. Qrr completed; it was not the test left running. The earlier diagnosis naming Qrr as the stall was incorrect and is superseded by this note.
+
+The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
+
+Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.

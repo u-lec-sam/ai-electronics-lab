@@ -477,7 +477,7 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 
 ## 2026-12-02 — Push run #46788590952 evidence (candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`)
 
-- Push overall: `cancelled`; scaffold job 143144892607 cancelled at 30-minute limit. Repository structure/table and 100-pin F280039C pin-type validators passed. Contract unittest phase did not complete; last started test was `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` at 01:37:28 UTC, followed by cancellation at 02:06:56 UTC. No final unittest summary. C syntax, schema/provenance, parameter-store and payload-codec steps skipped.
+- Push overall: `cancelled`; scaffold job 143144892607 cancelled at 30-minute limit. Repository structure/table and 100-pin F280039C pin-type validators passed. Contract unittest phase did not complete; the Qrr stress-only/no-feedback test completed 'ok' before cancellation at 02:06:56 UTC. The next name-sorted resistive zero-event test is a candidate only; log buffering prevents identifying the active test. No final unittest summary. C syntax, schema/provenance, parameter-store and payload-codec steps skipped.
 - Lian regression passed at 30,000 samples / 60-Hz line cycle. Relative RMS errors: VDC 0.0009337089330984141; rectifier current 0.0361232700602991; capacitor current 0.04744349699772158. Existing 1% / 12% / 12% limits unchanged.
 - KiCad passed: 43/43 schematic pin-to-net and 43/43 PCB pad-net assignments across 13 components/footprints; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 unconnected pads at placement-only checkpoint, 0 footprint errors. No copper routing.
 - Exact-SHA PR-triggered CI was not found. PR #3 remains Open/Draft/Unmerged at candidate SHA; PR #4 remains Open/Draft/Unmerged.
@@ -528,3 +528,12 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 ## 2026-12-02 — bounded Qrr runtime probe added
 
 The prior full scaffold run repeatedly stopped at the Qrr stress-only/no-feedback waveform-invariance test. A separate 5-minute `qrr-runtime-probe` CI job now runs the exact same base/stressed model calls in isolation, prints wall time for each call, and repeats the no-feedback metric invariance assertions. This is diagnostic instrumentation only: no model equations, time step, tolerances, thresholds or assertions are weakened. The probe has not yet run on this commit; its measured result must be read from the exact-head CI. If it completes quickly while the full suite still stalls at this test, investigate test-runner interaction/order and environment rather than assuming the solver kernel itself is the cause.
+
+
+## 2026-12-02 — correction: Qrr test passed; next candidate is resistive event timing
+
+Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #46792811794 (SHA 92552170...) show 'test_qrr_is_stress_only_and_does_not_change_electrical_waveforms ... ok'. Qrr completed; it was not the test left running. The earlier diagnosis naming Qrr as the stall was incorrect and is superseded by this note.
+
+The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
+
+Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.

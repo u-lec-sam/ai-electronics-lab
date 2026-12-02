@@ -1482,7 +1482,7 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 
 ## 2026-12-02 — exact-head CI closeout and active diagnosis
 
-Candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed `cancelled` after scaffold hit the 30-minute limit. Lian regression and KiCad jobs passed; scaffold did not. The contract unittest phase was cancelled while `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` was the last started test (01:37:28 UTC); cancellation was logged 02:06:56 UTC. No final unittest summary. C syntax, JSON schema/provenance, parameter-store and payload-codec stages were skipped. Earlier scaffold steps (repository structure/tables; 100-pin F280039C pin-type audit) passed.
+Candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed `cancelled` after scaffold hit the 30-minute limit. Lian regression and KiCad jobs passed; scaffold did not. The contract unittest phase was cancelled after the Qrr stress-only/no-feedback test had completed 'ok'; cancellation was logged 02:06:56 UTC. The next name-sorted candidate is the resistive-load current-zero event timing test, but the buffered log does not prove it was active. No final unittest summary. C syntax, JSON schema/provenance, parameter-store and payload-codec stages were skipped. Earlier scaffold steps (repository structure/tables; 100-pin F280039C pin-type audit) passed.
 
 Lian: 30,000 samples / 60-Hz line cycle; relative RMS errors 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158 (VDC / rectifier current / capacitor current), within existing 1% / 12% / 12% limits. KiCad: 43/43 schematic and PCB pin/pad net assignments; ERC 0 errors/0 warnings; DRC 0 geometric violations, 37 expected unconnected pads, 0 footprint errors; no copper routing.
 
@@ -1528,3 +1528,12 @@ The 100-pin F280039C symbol and pin electrical-type audit are complete; prior Ki
 ## 2026-12-02 — bounded Qrr runtime probe added
 
 The prior full scaffold run repeatedly stopped at the Qrr stress-only/no-feedback waveform-invariance test. A separate 5-minute `qrr-runtime-probe` CI job now runs the exact same base/stressed model calls in isolation, prints wall time for each call, and repeats the no-feedback metric invariance assertions. This is diagnostic instrumentation only: no model equations, time step, tolerances, thresholds or assertions are weakened. The probe has not yet run on this commit; its measured result must be read from the exact-head CI. If it completes quickly while the full suite still stalls at this test, investigate test-runner interaction/order and environment rather than assuming the solver kernel itself is the cause.
+
+
+## 2026-12-02 — correction: Qrr test passed; next candidate is resistive event timing
+
+Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #46792811794 (SHA 92552170...) show 'test_qrr_is_stress_only_and_does_not_change_electrical_waveforms ... ok'. Qrr completed; it was not the test left running. The earlier diagnosis naming Qrr as the stall was incorrect and is superseded by this note.
+
+The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
+
+Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.

@@ -26,27 +26,22 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 검증 + AEL-002 C2000 제어보드 설계 진전
+### Chapter 07 검증 + AEL-002 설계 + resistive zero-event 진단
 
-**최신 기준 HEAD:** `efcff32f78778d1b952da73cfc5fe9c92129a353`. Exact-head Push run #46795824879는 pending으로 확인됐다. PR #3은 최신 HEAD를 가리키는 Open/Draft/Unmerged 상태이고, PR #4는 Open/Draft/Unmerged로 유지한다. 이 SHA의 PR-triggered CI는 아직 발견되지 않았다.
+**기준 SHA:** 69878b6164f624df1178156ff613fef562bb1fb7. Latest branch HEAD and exact-head Push/PR CI must be refreshed after each new commit.
 
-**이번 작업 주기에서 GitHub에 반영한 산출물**
-- Chapter 07에 학습 경로, 6개 수치 연습, 단계별 풀이/단위 검산, 자기 점검표를 추가하고 voltage/current/power 개념 문장을 교정했다.
-- AEL-002 native capture baseline을 추가해 schematic/PCB blob SHA, 13-component 범위, C1–C10/R1/R2 pad-net mapping, 이전 exact-head KiCad 결과와 제한을 기록했다.
-- Preliminary design의 stale “KiCad 파일이 없다” 문구를 수정하고 release gate를 상태표로 구분했다.
-- F280039C PZ footprint evidence audit를 추가했다. PZ package/body envelope는 확인했지만 exact land pattern은 확인되지 않아 U1 footprint는 provisional로 유지한다.
+**완료 산출물**
+- Chapter 07: 학습 경로, 6개 계산 연습, 정답/단위 검산, 자기 점검표.
+- AEL-002: native control-board capture baseline, C1–C10/R1/R2 pad-net mapping, PZ package evidence audit. Exact PZ land pattern remains unverified; U1 footprint provisional.
+- CI: Qrr test has now been confirmed 'ok' in both retrieved scaffold logs. Do not diagnose it as the stall.
 
 **다음 개발**
-1. Chapter 07의 수식·가정·용어·참고자료를 독립 교차검토하고 lesson checklist의 미완료 source review를 닫는다.
-2. AEL-002 VREFHI/VREFLO, VSSA/AGND return, VREGENZ, XRSn/reset, boot/JTAG를 SPRSP61C와 errata에 대조한다. source evidence 없이 schematic tie/pin/value를 변경하지 않는다.
-3. exact PZ mechanical drawing 또는 제조사 승인 CAD를 확보하기 전까지 footprint를 provisional로 유지한다.
-4. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. CI에 추가한 5분 격리 probe에서 base/stressed call의 wall time과 기존 invariance assertion을 측정한다. 측정 전 원인을 확정하거나 solver를 바꾸지 않는다.
+1. Run isolated resistive-zero-event-probe (5-minute cap) and inspect per-timestep timing/event convergence.
+2. Full scaffold uses python -u to expose each test start; use the unbuffered log to identify the actual first unfinished test.
+3. If the candidate passes quickly, isolate subsequent name-sorted tests, especially transition-hysteresis and RK4/timestep-refinement paths.
+4. Continue Chapter 07 source review and AEL-002 VREFHI/VREFLO, AGND, reset/boot/JTAG evidence closure.
 
-**CI 운영:** 중간 SHA run #46792811794는 오래된 scaffold 계약 테스트 단계에서 30분 제한에 접근 중이다. 최신 SHA run #46795824879가 실제 실행되면 그 exact SHA만을 기준으로 검증한다. Pending/cancelled는 pass가 아니다. Scaffold logs는 해당 job 완료 후 가져온다.
-
-**완료 기준:** expected-SHA 보호 commit, 변경 파일 재조회, diff 검토, exact-head Push와 PR CI 별도 확인. 이전 SHA의 성공을 최신 SHA로 승격하지 않는다.
-
-**안전·모델 경계:** **NO STACK / NO POWER**, no local-device access, PR #3/#4 미병합. 3상 380 VAC와 단상 220 VAC 제품 입력을 구분한다. six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM/full six-diode MNA 경계를 보존한다.
+**안전·모델:** NO STACK / NO POWER; no local-device access; PR #3/#4 Open/Draft/Unmerged; never merge. Preserve six-diode KCL/branch constraints, Qrr stress-only/no-feedback and reduced two-diode DCM/full six-diode MNA boundary.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
@@ -420,11 +415,20 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 
 - Exact candidate SHA: `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed with overall conclusion `cancelled`. Lian regression and KiCad jobs succeeded; scaffold job 143144892607 was cancelled at the configured 30-minute job limit (log cancellation 02:06:56 UTC).
 - Scaffold steps 1–5 succeeded, including repository structure/table validation and F280039C electrical pin-type audit (100 audited MCU pin types). Step 6, `Test repository and recursive-improvement contracts`, was cancelled. Steps 7–10 (C syntax, AEL-002 parameter schema/provenance, parameter-store host tests, payload codec host tests) were skipped. No full unittest summary exists.
-- The last unittest line before the 30-minute cancellation is `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms`, started at 01:37:28 UTC. No subsequent test completion line appears before cancellation at 02:06:56 UTC. This is the reproducible leading suspect for the long-running section, not yet a proven root cause. Do not weaken this test or its assertions. Next diagnostic: inspect its implementation and called simulation paths, then run it in isolation with bounded timing/profiling and compare the preceding test's state/caches.
-- The same Q_rr test was the last visible test in the preceding cancelled scaffold run; this repeated symptom strengthens prioritization but does not prove the cause.
+- Correction: the full logs show the Qrr stress-only/no-feedback test completed 'ok' before cancellation; Qrr was not the stalled test. The next name-sorted candidate is the resistive-load current-zero event timing test, but buffered unittest output means the active test at cancellation is not proven. See the 2026-12-02 correction below.
+- The earlier apparent repeated Q_rr stall was a log-buffering misinterpretation; both retrieved logs show the Qrr test passed.
 - Lian regression passed: 30,000 samples / 60-Hz line cycle; relative RMS errors VDC 0.0009337089330984141, rectifier current 0.0361232700602991, capacitor current 0.04744349699772158. Existing 1% / 12% / 12% thresholds unchanged.
 - KiCad passed: 43 schematic pin-to-net assignments across 13 components and 43 matching PCB pad-net assignments across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 37 unconnected pads and 0 footprint errors. The 37 unconnected pads are consistent with the placement-only checkpoint; no copper routing is claimed.
 - PR #3 remains Open/Draft/Unmerged at this SHA; PR #4 remains Open/Draft/Unmerged. No PR-triggered run was returned for this exact SHA; PR CI is unverified, not passed.
 - Do not claim full-suite completion. Do not change the 30-minute timeout, test coverage, thresholds, model constraints or safety boundary without measured evidence and a separately reviewed change. **NO STACK / NO POWER**.
 
 **Active next task:** diagnose the Q_rr waveform no-feedback test's runtime and computational complexity; reproduce it independently and preserve its waveform-invariance assertion. Then rerun exact-head Push and separately verify PR CI.
+
+
+## 2026-12-02 — correction: Qrr test passed; next candidate is resistive event timing
+
+Full scaffold logs for both cancelled runs #46788590952 (SHA 4b248f6d...) and #46792811794 (SHA 92552170...) show 'test_qrr_is_stress_only_and_does_not_change_electrical_waveforms ... ok'. Qrr completed; it was not the test left running. The earlier diagnosis naming Qrr as the stall was incorrect and is superseded by this note.
+
+The next test in the name-sorted SixDiodeCapacitorInputTests order is 'test_resistive_load_current_zero_event_timing_converges', which calls the six-diode model at 0.50, 0.25 and 0.125 µs with the equivalent-resistive load. However, unittest progress output buffers the next test's start line until it completes; therefore the missing line does not prove that this exact method was active at cancellation. Treat it as the first candidate to isolate, not a confirmed root cause.
+
+Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest ...' to expose test starts immediately; a separate 5-minute 'resistive-zero-event-probe' repeats the exact three calls and event-time convergence assertions with per-run wall-time output. The separate 5-minute Qrr probe remains a no-feedback invariant check, not a stall diagnosis. No solver equations, test coverage, timesteps, tolerances or thresholds were weakened. Full-suite summary is still absent; later C syntax/schema/host-test stages remain unverified on the cancelled runs.
