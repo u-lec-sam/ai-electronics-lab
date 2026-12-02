@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22` (PR #3 Open / Draft / Unmerged)
-**Latest verified CAD implementation SHA:** `858e603b81a28880d3372f14f601700e325ca2e3`
+**Latest branch HEAD at status refresh:** `0ec526243dbea9fe3279a8f669bb23535e666f6a` (PR #3 Open / Draft / Unmerged; documentation closeout commit)
+**Latest verified CAD implementation SHA:** `1a63d6ad279b95c26cd525abba0bda32d1f11877` contains the current CAD files; this is manual audit only, not KiCad validation.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1660 / `46858449130`, Pending at last inspection; jobs endpoint returned no jobs
-**Exact-head PR CI:** run #1661 / `46858461818`, Pending at last inspection; jobs endpoint returned no jobs
+**Exact-head Push CI:** run #1664 / `46862157201`, Pending at last poll; jobs not yet available
+**Exact-head PR CI:** run #1665 / `46862166578`, Pending at last poll; jobs not yet available
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2045,3 +2045,10 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - CTRL-01: power/reset/JTAG capture exists, but release gates remain. GPIO10–13 are AEL_ASSUMPTION pending exact F280039C / 100PZ SysConfig. Verify reset supervisor, USER OTP/zero-pin Flash recovery/security, VREF configuration, capacitor DC-bias derating and upstream auxiliary supply. C2000Ware 26.02.00.00.LTS was previously not installed because installer export approval was unavailable; no SysConfig output or target build is claimed.
 - J201 and R3–R7 remain schematic-only until connector MPN/pitch/footprint is approved. CTRL-02/03 logical composite pins are not vendor package pins; exact parts require official datasheet/package review. Isolation ratings remain TBD; no HV-to-AGND tie.
 - Next: obtain exact-head KiCad netlist/ERC/DRC, correct actual errors, then finish pinned SysConfig and CTRL-01 release-gate review. Keep PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Documentation closeout commit — exact CI tracking
+
+- Current PR #3 branch HEAD after the documentation closeout: `0ec526243dbea9fe3279a8f669bb23535e666f6a`. CAD source blobs remain unchanged from the preceding HEAD `1a63d6ad279b95c26cd525abba0bda32d1f11877`.
+- Exact-head Push #1664 / `46862157201` and PR #1665 / `46862166578` both target `0ec526243dbea9fe3279a8f669bb23535e666f6a`; both Pending at the last poll. Do not transfer results from parent SHA `1a63d6ad...`.
+- Re-fetch verified the dashboard, operator loop, PROJECT_STATE and capture report were committed in `0ec526243...`. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. **NO STACK / NO POWER**.

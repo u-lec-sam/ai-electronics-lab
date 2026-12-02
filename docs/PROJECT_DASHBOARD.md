@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `1a63d6ad279b95c26cd525abba0bda32d1f11877` |
+| 현재 PR #3 HEAD | `0ec526243dbea9fe3279a8f669bb23535e666f6a` (이번 상태기록 commit) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
@@ -932,3 +932,10 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - KiCad CLI is absent in the authoring runtime (`kicad-cli` and `kicad` not found). Native netlist export/ERC/DRC are therefore unverified; do not claim a pass. Re-attempt through exact-head CI as soon as jobs become available.
 - CTRL-01 remaining gates: exact F280039C 100PZ SysConfig mux output; GPIO10–13 remain AEL_ASSUMPTION; verify reset supervisor/boot USER OTP and VREF mode; confirm capacitor derating and source contract. J201/R3–R7 remain schematic-only pending connector MPN/pitch/footprint. Preserve HV/AGND isolation.
 - NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
+
+
+## 2026-12-02 — documentation closeout commit and its exact-head CI
+
+- Documentation closeout commit: `0ec526243dbea9fe3279a8f669bb23535e666f6a` (updates this dashboard, operator loop, PROJECT_STATE and native capture report; CAD source files unchanged).
+- Exact commit Push #1664 / `46862157201` and PR #1665 / `46862166578` both target this SHA; both Pending at refresh. No results transferred from the parent SHA.
+- The native KiCad validation limitation remains: authoring environment has no KiCad CLI; both exact-head jobs must be polled and their KiCad job/artifact inspected before any ERC/DRC/netlist claim.
