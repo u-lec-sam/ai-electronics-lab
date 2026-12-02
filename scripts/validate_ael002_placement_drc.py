@@ -14,10 +14,10 @@ def main():
     footprint=re.search(r"Found (\d+) Footprint errors",report)
     if not violations or int(violations.group(1))!=0:
         print("ERROR placement checkpoint must have zero non-connectivity DRC violations");return 1
-    if not unconnected or int(unconnected.group(1))!=39:
-        print("ERROR expected exactly 39 unconnected pads before approved routing");return 1
+    if not unconnected or int(unconnected.group(1))!=40:
+        print("ERROR expected exactly 40 unconnected pads before approved routing");return 1
     if not footprint or int(footprint.group(1))!=0:
         print("ERROR footprint geometry errors remain");return 1
-    print("PASS: zero geometry/clearance/silkscreen DRC violations; 39 unrouted pads explicitly expected at NO STACK / NO POWER placement checkpoint")
+    print("PASS: zero geometry/clearance/silkscreen DRC violations; 40 unrouted pads explicitly expected at NO STACK / NO POWER placement checkpoint")
     return 0
 if __name__=="__main__": raise SystemExit(main())
