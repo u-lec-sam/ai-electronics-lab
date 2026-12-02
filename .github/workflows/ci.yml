@@ -89,6 +89,20 @@ jobs:
       - name: Compare current-zero events against independent active-set MNA
         run: python -u scripts/profile_resistive_zero_event_mna.py
 
+  rk4-crosscheck-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate and time the exact midpoint-versus-RK4 convergence unittest
+        run: >-
+          python -u -m unittest
+          evals.test_three_phase_cap_input_six_diode.SixDiodeCapacitorInputTests.test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence
+          -v
+
   kicad:
     runs-on: ubuntu-latest
     timeout-minutes: 20
