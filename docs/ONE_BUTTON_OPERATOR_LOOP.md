@@ -461,3 +461,12 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - Repository contract test checks this coordinate transform and keeps the C11 courtyard gap assertion. A test-ordering mistake introduced in the first candidate was corrected in commit f274b13; the test defines u1_left before using it.
 - Exact Push CI #1602 / run ID 46836316092 and PR CI #1603 / run ID 46836326000 both target f274b13, pending at last poll with jobs count 0. No current-head tests or DRC result yet.
 - Next: inspect the exact-head CI pair and KiCad report; do not claim DRC pass until the artifact confirms it. Preserve all DRC categories, 40 expected unrouted pads, raw zero-event assertions, KCL and branch constraints.
+
+## Chapter 07 energy balance addition and current exact-head CI — 2026-12-02
+
+- Current code/document candidate before this note: 8d1bb1ea5c383a7e4c25950e336b57df490c95e4.
+- Chapter 07 now generalizes the regenerative DC-link example with ΔE_C = E_bus,regen − E_load − E_loss − E_other_sink and V₂ = √(V₁² + 2×ΔE_C/C). It distinguishes energy delivered to the DC bus from mechanical kinetic-energy reduction and lists the assumptions behind the +20 J capacitor-only example.
+- Added source-register traceability and regression test test_regenerative_dc_link_energy_budget_is_conservative, preserving the existing Chapter 07 model and safety boundaries.
+- Exact Push CI #1606 / run ID 46836883423 and PR CI #1607 / run ID 46836893356 target this exact SHA; both pending with jobs count 0 at last poll. No test result is claimed.
+- C11 reference local y=+3.0 mm candidate and placement regression are also in this branch; exact KiCad DRC remains pending.
+- Next: inspect exact-head CI and KiCad artifact; continue Chapter 07 source/claim audit. NO STACK / NO POWER.

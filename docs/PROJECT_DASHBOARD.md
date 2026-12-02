@@ -747,3 +747,12 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - 회귀 테스트를 강화해 좌표 부호와 U1 courtyard로부터의 기준문자 간격을 검사한다. 최초 테스트 수정에서 변수를 정의하기 전에 참조한 순서 오류를 발견해 f274b13에서 바로잡았다.
 - 정확한 HEAD f274b13의 Push CI #1602 (46836316092) 및 PR CI #1603 (46836326000)는 모두 pending, jobs count 0으로 확인했다. 테스트·KiCad 결과는 아직 없다.
 - 이 문서 커밋으로 HEAD가 다시 바뀌므로, 새 SHA의 Push/PR CI를 재확인한다. C11 DRC 성공을 선행 SHA에 소급하지 않는다. **NO STACK / NO POWER**.
+
+## Chapter 07 에너지 수지 보강 및 최신 exact-head CI — 2026-12-02
+
+- 이 기록 직전 코드/문서 HEAD: 8d1bb1ea5c383a7e4c25950e336b57df490c95e4.
+- Chapter 07 회생 에너지 예제에 일반 DC 링크 에너지 수지 ΔE_C = E_bus,regen − E_load − E_loss − E_other_sink 및 V₂ = √(V₁² + 2×ΔE_C/C)를 추가했다. 기계적 운동에너지 감소와 실제 DC 링크 커패시터에 전달되는 에너지를 구분하고, +20 J 예제는 다른 부하·손실·흡수 경로가 모두 0인 가정임을 명시했다.
+- SOURCE_REVIEW_REGISTER에 근거/범위 표를 추가하고 test_regenerative_dc_link_energy_budget_is_conservative 회귀 테스트를 추가했다. 기존 모델, KCL/branch 제약, DRC 분류 및 안전 제한은 변경하지 않았다.
+- 정확한 HEAD 8d1bb1e의 Push CI #1606 (46836883423), PR CI #1607 (46836893356)은 pending, jobs count 0. 테스트 결과는 미확인.
+- C11 기준문자 local y=+3.0 mm 수정과 회귀 테스트도 현재 브랜치에 있으나 KiCad DRC는 미검증.
+- 다음: exact-head CI와 KiCad artifact 확인, Chapter 07 출처/주장 단위 교차검토 지속. **NO STACK / NO POWER**.

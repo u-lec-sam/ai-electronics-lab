@@ -1856,3 +1856,12 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Exact Push CI #1602 (46836316092)와 PR CI #1603 (46836326000)는 SHA f274b13...에서 pending, jobs 0. DRC/회귀 테스트 결과는 미확인.
 - 다음 작업: 새 문서 갱신 커밋 이후 exact-head Push/PR CI를 확인하고, KiCad DRC artifact에서 C11 silk_overlap, silk_over_copper, lib_footprint_mismatch가 해결됐는지 확인한다. 40 expected unrouted pads와 모든 DRC 카테고리를 유지한다. Raw zero-event assertion, KCL 및 6개 branch-current 제약을 약화하지 않는다.
 - **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.
+
+## 2026-12-02 — Chapter 07 에너지 수지 회귀와 CI 대기
+
+- PR #3 코드/문서 후보 8d1bb1ea5c383a7e4c25950e336b57df490c95e4에서 Chapter 07 회생 에너지 예제를 일반 에너지 수지로 확장했다: ΔE_C = E_bus,regen − E_load − E_loss − E_other_sink; V₂ = √(V₁² + 2×ΔE_C/C).
+- 모터의 기계적 에너지 감소가 모두 DC 링크로 전달되는 것은 아니라는 점, 동시 부하·손실·브레이크 저항·AFE 등 별도 경로를 분리했다. 기존 +20 J 예제의 가정과 550 V/470 µF 수치가 제품 사양이 아님을 유지했다.
+- SOURCE_REVIEW_REGISTER에 주장 범위와 근거를 기록하고, 계산값 58.75 J / 578.8837 V / 12.3375 J / 7.6625 J를 검증하는 신규 회귀 테스트를 추가했다.
+- Exact Push CI #1606 (46836883423) 및 PR CI #1607 (46836893356)은 해당 SHA에서 pending, jobs 0. 아직 테스트/DRC pass를 주장하지 않는다.
+- C11 reference local y=+3.0 mm 수정은 native PCB/library/test에 저장됐으나 KiCad DRC는 미검증.
+- 다음 작업: 새 문서 기록 커밋의 exact Push/PR CI 확인, C11 DRC artifact 점검, Chapter 07 source/claim audit 지속. **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.
