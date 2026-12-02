@@ -470,3 +470,11 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - Exact Push CI #1606 / run ID 46836883423 and PR CI #1607 / run ID 46836893356 target this exact SHA; both pending with jobs count 0 at last poll. No test result is claimed.
 - C11 reference local y=+3.0 mm candidate and placement regression are also in this branch; exact KiCad DRC remains pending.
 - Next: inspect exact-head CI and KiCad artifact; continue Chapter 07 source/claim audit. NO STACK / NO POWER.
+
+## Final session snapshot — 2026-12-02
+
+- Active PR #3 branch HEAD before this closeout record: ab8dcea556325338f562d8ab87e104a83537a081; PR #3 remains Open/Draft/Unmerged. PR #4 head f2c0ca7570818bd2298aad096bed03217123d9d1 remains Open/Draft/Unmerged. main remains 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- Exact Push CI #1608 / 46837050480 and PR CI #1609 / 46837059863 target that exact SHA; both pending, jobs count 0 at last poll. Earlier parent SHA 8d1bb1e runs #1606/#1607 were cancelled with zero jobs; no tests ran.
+- Current session code/doc work: C11 embedded and library reference fields moved to local y=+3.0 mm with a regression geometry assertion; Chapter 07 adds a general DC-link net-energy balance, source-register row and arithmetic regression test. These are committed and re-fetched from GitHub.
+- Exact-head C11 DRC and new Chapter 07 test remain unverified until the latest SHA's CI runs complete. Keep all DRC categories, 40 expected unrouted pads, raw event assertions, KCL and six diode branch constraints unchanged.
+- No hardware/physical validation. **NO STACK / NO POWER**.

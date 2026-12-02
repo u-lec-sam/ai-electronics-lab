@@ -1865,3 +1865,12 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Exact Push CI #1606 (46836883423) 및 PR CI #1607 (46836893356)은 해당 SHA에서 pending, jobs 0. 아직 테스트/DRC pass를 주장하지 않는다.
 - C11 reference local y=+3.0 mm 수정은 native PCB/library/test에 저장됐으나 KiCad DRC는 미검증.
 - 다음 작업: 새 문서 기록 커밋의 exact Push/PR CI 확인, C11 DRC artifact 점검, Chapter 07 source/claim audit 지속. **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.
+
+## 2026-12-02 — closeout snapshot and verified work
+
+- PR #3 active branch HEAD before this closeout record: ab8dcea556325338f562d8ab87e104a83537a081; PR #3 Open/Draft/Unmerged. PR #4 head f2c0ca7570818bd2298aad096bed03217123d9d1; Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- Exact Push CI #1608 (46837050480) and PR CI #1609 (46837059863) for ab8dcea were pending with zero jobs at last poll. Parent SHA 8d1bb1e runs #1606/#1607 were cancelled before jobs were created; no tests ran.
+- Persisted and re-fetched this session's changes: C11 embedded/custom-library reference text local y=+3.0 mm and geometry regression; Chapter 07 net regenerative DC-link energy equation, assumptions and source-review entry; new arithmetic/energy-budget regression test.
+- Newest exact-head C11 DRC and Chapter 07 test results remain unverified. Preserve DRC categories, 40 expected unrouted pads, raw zero-event assertions, KCL and all six branch-current constraints.
+- Next: poll the latest exact-head Push and PR runs; inspect the C11 DRC report and scaffold stage-marker output; continue Chapter 07 source/claim audit.
+- **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive, HIL or hardware tests. PR #3/#4 remain unmerged.

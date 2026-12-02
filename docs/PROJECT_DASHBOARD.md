@@ -756,3 +756,11 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - 정확한 HEAD 8d1bb1e의 Push CI #1606 (46836883423), PR CI #1607 (46836893356)은 pending, jobs count 0. 테스트 결과는 미확인.
 - C11 기준문자 local y=+3.0 mm 수정과 회귀 테스트도 현재 브랜치에 있으나 KiCad DRC는 미검증.
 - 다음: exact-head CI와 KiCad artifact 확인, Chapter 07 출처/주장 단위 교차검토 지속. **NO STACK / NO POWER**.
+
+## 최신 세션 최종 스냅샷 — 2026-12-02
+
+- 이 기록 직전 PR #3 HEAD: ab8dcea556325338f562d8ab87e104a83537a081. PR #3 Open/Draft/Unmerged. PR #4 HEAD f2c0ca7570818bd2298aad096bed03217123d9d1, Open/Draft/Unmerged. main HEAD 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- 정확한 HEAD ab8dcea의 Push CI #1608 (46837050480), PR CI #1609 (46837059863)는 pending, jobs count 0. 부모 SHA 8d1bb1e의 #1606/#1607은 jobs 없이 cancelled; 테스트 결과 없음.
+- 이번 세션 변경: C11 PCB embedded/library 기준문자 local y=+3.0 mm와 좌표/간격 회귀 테스트, Chapter 07 DC 링크 순에너지 수지 설명, SOURCE_REVIEW_REGISTER 항목, 회생 에너지 계산 회귀 테스트. GitHub 커밋 후 변경 파일을 다시 읽어 확인했다.
+- 최신 exact-head CI가 끝나기 전 C11 DRC, Chapter 07 테스트 또는 전체 scaffold 성공을 주장하지 않는다. DRC 카테고리, 40 expected unrouted pads, raw event assertion, KCL 및 6개 다이오드 branch 제약은 그대로 보존한다.
+- **NO STACK / NO POWER**; 물리 조립·전원 인가·모터 구동·HIL·하드웨어 테스트 없음.
