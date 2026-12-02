@@ -84,3 +84,12 @@ This snapshot is a dated summary, not a substitute for live repository reads. Re
 - Regression coverage added/updated in evals/test_repository_contract.py to enforce these operating rules.
 - Exact candidate commit, re-fetch verification, and exact-HEAD CI are pending at the time of this state update; do not claim validated or merged until verified.
 - Safety: NO STACK / NO POWER. PR #3 remains unmerged.
+
+
+## 2026-12-02 — exact test failure and correction
+
+- Actions run 46822072323 on candidate SHA fb3807cf8f58c3f5cc686756b38aa115da9ff1ef: scaffold validation passed; 9 repository contract tests ran, with one failure in the new conversational-feedback test due to an assertion wording mismatch ('explicit write this to github' versus policy wording 'explicitly say write this to github').
+- KiCad job succeeded but KiCad install/ERC/DRC were skipped; no hardware/CAD validation is claimed.
+- Inspected the full job log and corrected the assertion. Correction commit: d7a3e2e67de360923a7fcd4bd0978ff2ab570eae.
+- All seven changed files were re-fetched and content markers verified at that commit. No exact-head CI run for the corrected SHA has yet been observed; prior failure is not attributed to the corrected SHA, and no pass is claimed.
+- Next action: obtain and inspect CI for the exact corrected branch/PR head. PR #3 remains unmerged; NO STACK / NO POWER.
