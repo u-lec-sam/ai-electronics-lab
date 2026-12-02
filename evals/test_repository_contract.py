@@ -626,7 +626,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn('"Footprint" "AEL_Passives:C_0805_2012Metric"', schematic)
         self.assertIn("TDK C2012X7R1A475K125AC", schematic)
         self.assertIn("MPN_STATUS", schematic)
-        self.assertIn("(pad 1 smd roundrect (at -0.95 0) (size 1.0 1.25)", vref_footprint.read_text(encoding="utf-8"))
+        self.assertIn("(pad 1 smd roundrect (at -0.925 0) (size 0.8 1.05)", vref_footprint.read_text(encoding="utf-8"))
     def test_ael002_symbol_pin_type_audit_is_ci_enforced(self):
         validator = ROOT / "scripts/validate_ael002_symbol_pin_types.py"
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
