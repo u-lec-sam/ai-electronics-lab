@@ -6,7 +6,7 @@
 
 대상은 TMS320F280039C PZ 100-pin 패키지다. TI 데이터시트 SPRSP61C Rev. C Table 5-1에서 VREFHI는 PZ 핀 24와 25, VREFLO는 핀 26과 27로 확인된다. TI는 내부/외부 기준전압 모드 모두에서 VREFHI와 VREFLO 사이에 최소 2.2 µF를 연결하고 MCU에 최대한 가깝게 배치하도록 요구한다.
 
-현재 native schematic은 두 VREFHI 핀을 `ADC_VREFHI_TBD`로 연결하고 VREFLO는 AGND/VSSA로 반환한다. C11은 `ADC_VREFHI_TBD`와 `AGND` 사이의 2.2 µF 최소 용량 후보로 캡처했고 PCB에도 placement-only footprint와 pad-net을 반영했다. 다만 0603 footprint는 임시 CAD 후보일 뿐이다. 실제 부품 데이터시트에서 DC bias, 정격전압, 유전체, 허용오차, ESR/ESL, 온도 및 패키지를 확인해 유효 용량이 최소 2.2 µF인지 검증해야 한다. MPN은 아직 선정하지 않았다.
+현재 native schematic은 두 VREFHI 핀을 `ADC_VREFHI_TBD`로 연결하고 VREFLO는 AGND/VSSA로 반환한다. C11 후보는 `ADC_VREFHI_TBD`와 `AGND` 사이의 4.7 µF nominal MLCC다. TDK `C2012X7R1A475K125AC`(4.7 µF, 10 V, X7R ±10%, 0805 / 2012, 2.00×1.25×1.25 mm)를 provisional MPN candidate로 기록하고 0805 footprint를 생성했다. 이는 최종 승인 BOM이 아니다.
 
 ## 기준전압 모드 선택지
 
@@ -30,7 +30,7 @@ TI F2800x Hardware Design Guide SPRACZ9A Rev. A §3.3.3은 내부 기준전압�
 
 1. 센서 전압 범위, 필요한 정확도, calibration 구조를 확정한 후 내부/외부 기준전압 모드를 선택한다.
 2. 외부 모드라면 기준전압 IC의 초기 정확도, 온도 드리프트, 출력 노이즈, 부하 안정성, 소스 임피던스, 기동 및 고장 동작을 확인한다.
-3. C11의 실제 MPN/패키지를 선정해 관련 DC bias와 온도에서 유효 용량이 최소 2.2 µF인지 확인하고 정격전압/수명 조건을 검증한다.
+3. C11 candidate TDK C2012X7R1A475K125AC의 제조사 approval sheet 및 DC-bias/온도 worst-case 자료를 확인해 모든 허용 조건에서 유효 용량이 최소 2.2 µF인지 보증한다. 현재 그래프는 typical reference data이므로 이것만으로 worst-case 보증을 주장하지 않는다.
 4. 정확한 commit에서 schematic netlist, pin-to-net, PCB pad-net, ERC 및 placement DRC를 다시 실행한다.
 5. C2000Ware 26.02.00.00.LTS 설치 및 export 권한이 확인되면 정확한 TMS320F280039C / F28003x_100PZ SysConfig 프로젝트를 생성하고 검토한다. 현재 SysConfig 생성이나 target build를 완료했다고 주장하지 않는다.
 
@@ -50,3 +50,12 @@ PR CI #46808670972, SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`에서 schemat
 ## 배치 개선 상태
 
 앞선 netlist 검증 이후 C11을 PCB 좌표 (91,108)에 배치하고 180° 회전해 VREFHI 네트 pad 1이 U1의 VREFHI 핀 24/25를 향하도록 변경했다. 이는 로컬 bypass 경로를 짧게 만들기 위한 배치 개선이다. PCB blob이 이전 KiCad 검증 이후 변경됐으므로 새 위치의 ERC/DRC 기하 검증은 새 정확한 HEAD에서 다시 확인해야 한다. 동박/배선은 추가하지 않았다.
+
+
+## C11 provisional MPN / 유효 용량 검토
+
+- 후보: TDK `C2012X7R1A475K125AC`, 4.7 µF ±10%, 10 VDC, X7R ±15%, -55~125°C, 0805(2012), 2.00×1.25×1.25 mm. TDK 제품 페이지는 Production 상태를 표시한다.
+- TDK characterization sheet의 DC-bias reference curve는 약 3.2 V에서 약 -8% 변화를 보인다. 따라서 nominal typical 추정은 4.7×0.92 ≈ 4.32 µF다. 그래프는 보증 한계가 아니며, 3.3 V에서의 정확한 값과 bias/temperature/tolerance 결합 worst case는 approval sheet 또는 제조사 계산 도구로 확인해야 한다.
+- K085AC 얇은 변형은 TDK 제품 페이지에서 Production (NRND)로 표시되고 K125AC를 alternate로 안내한다. Alternate interchangeability는 자동 보증되지 않으므로 K125AC를 별도 후보로 평가했으며 K085AC를 설계 후보로 채택하지 않았다.
+- Nominal 4.7 µF는 TI 최소 2.2 µF 요구에 여유를 주기 위한 후보 선택이다. 유효 용량 ≥2.2 µF가 모든 허용 전압/온도/공차에서 보증되기 전까지 MPN은 provisional로 남긴다.
+- C11은 PCB 좌표 (91,108), 180° 회전으로 배치해 pad 1 (ADC_VREFHI_TBD)이 U1 VREFHI 핀을 향하도록 했다. 0805 footprint geometry는 새 exact-head KiCad run에서 검증해야 한다.
