@@ -377,7 +377,7 @@
   (property "Reference" "C11" (at 228.59 173.96 0) (effects (font (size 1 1)) (justify left)))
   (property "Value" "2.2uF minimum; effective capacitance and MPN TBD" (at 228.59 176.56 0) (effects (font (size 1 1)) (justify left)))
   (property "Footprint" "AEL_Passives:C_0603_1608Metric" (at 224.79 175.26 0) (effects (font (size 1 1)) hide))
-  (property "Datasheet" "~" (at 224.79 152.40 0) (effects (font (size 1 1)) hide))
+  (property "Datasheet" "~" (at 224.79 175.26 0) (effects (font (size 1 1)) hide))
   (pin "1" (uuid "b2002000-0000-4000-8000-000000000326")) (pin "2" (uuid "b2002000-0000-4000-8000-000000000327"))
   (instances (project "AEL-002_CONTROL_BOARD" (path "/a1002000-0000-4000-8000-000000000001" (reference "C11") (unit 1))))
  )
