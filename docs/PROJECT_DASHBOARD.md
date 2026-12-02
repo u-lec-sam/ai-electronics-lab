@@ -808,3 +808,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Raw event assertion, KCL, six diode branch constraints and waveform thresholds remain unchanged. Do not whitelist lib_footprint_mismatch. 40 unrouted pads are placement-only expected status, not completed PCB evidence.
 - LS official manual index rechecked: iX700M DRIVE 400[V] Ver1.4 listed 2026-05-26; iX7M Ver1.3 attachment iX7M_KOR_Ver1.3_260605.pdf (2026-06-05); iX7NH 200[V] Ver1.7 attachment iX7NH_KOR_Ver1.7_260605.pdf (2026-06-05). Index metadata only; PDF bodies were not independently inspected, so no model-specific electrical limits are newly claimed.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
+
+## Final session closeout — 2026-12-02
+
+- Session baseline main SHA: 7262e002473f1cc39924d5c803ba9ee557f6b819. This closeout records branch HEAD before this commit: 5a85939460a7466df1c80e1be6741a659d4c12cf.
+- Added CTRL-02/03 circuit design specification and Academy Chapters 08–19 section-level mapping. Re-fetched both files and confirmed content at the branch.
+- Updated PR #3 description and re-fetched PR metadata: Open/Draft/Unmerged. PR #4 re-fetched: Open/Draft/Unmerged.
+- Re-fetched and verified PROJECT_DASHBOARD, PROJECT_STATE, SOURCE_REVIEW_REGISTER, ONE_BUTTON_OPERATOR_LOOP and the two new design/traceability files.
+- Exact SHA 6872aacf1c638dff016a7acf17f9484cec566ffa: Push run 46842325440 and PR run 46842334054 remain API-level in_progress at last poll despite their jobs showing failed probes/DRC and cancelled long test slices; scaffold jobs still in progress. Do not report overall run conclusion as completed.
+- Latest new-document HEAD 5a85939460a7466df1c80e1be6741a659d4c12cf: Push run 46847320319 and PR run 46847330040 were pending with zero jobs at last poll. They target exactly 5a85939460a7466df1c80e1be6741a659d4c12cf, not earlier SHAs.
+- Next work: native KiCad hierarchical CTRL-02/03 sheets, then PWR-01/02 documentary calculations and SIL models. Preserve all raw event assertions and electrical constraints.
+- PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware tests.
