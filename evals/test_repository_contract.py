@@ -26,6 +26,21 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
 
+    def test_user_facing_progress_summary_contract_is_explicit(self):
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        )
+        for required in (
+            "작업 요약:",
+            "이어가기 버튼 바로 위",
+            "이번 응답에서 실제로 수행",
+            "pending",
+            "조회 불가",
+            "GitHub 기록 완료",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, operator)
+
     def test_recursive_loop_and_evidence_gates_are_documented(self):
         protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
             encoding="utf-8"
@@ -738,12 +753,16 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn('(tags "capacitor 0805 2012")', c11)
         self.assertIn('(tags "capacitor 0805 2012")', footprint_library)
         u1_left = 100.0 - 8.3
-        # At +90 degrees, footprint-local +Y maps toward global -X.
-        # Put the reference text left of U1 rather than over its left-side pads.
-        self.assertIn('(property "Reference" "C11" (at 0 3.0 0)', c11)
-        self.assertIn('(fp_text reference REF** (at 0 3.0)', footprint_library)
+        # KiCad's +90 degree footprint rotation maps local -Y to global -X.
+        # Keep the reference field left of the C11 pads and U1 copper.
+        self.assertIn('(property "Reference" "C11" (at 0 -3.0 0)', c11)
+        self.assertIn('(fp_text reference REF** (at 0 -3.0)', footprint_library)
         c11_reference_global_x = 90.5 - 3.0
         self.assertLess(c11_reference_global_x + 1.5, u1_left)
+        expected_3d_model = "C_0805_2012Metric.wrl"
+        self.assertIn(expected_3d_model, c11)
+        self.assertIn(expected_3d_model, footprint_library)
+        self.assertNotIn("C_0603_1608Metric.wrl", c11)
         self.assertIn('(fp_text value 4.7uF (at 0 1.65)', footprint_library)
 
         # Provisional U1 courtyard is +/-8.3 mm around (100,100).

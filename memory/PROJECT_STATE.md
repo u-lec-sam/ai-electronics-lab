@@ -1874,3 +1874,15 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Newest exact-head C11 DRC and Chapter 07 test results remain unverified. Preserve DRC categories, 40 expected unrouted pads, raw zero-event assertions, KCL and all six branch-current constraints.
 - Next: poll the latest exact-head Push and PR runs; inspect the C11 DRC report and scaffold stage-marker output; continue Chapter 07 source/claim audit.
 - **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive, HIL or hardware tests. PR #3/#4 remain unmerged.
+
+
+
+## 2026-12-02 — 사용자 응답 작업 요약 규칙 강화 및 CI 기반 C11 재수정
+
+- 사용자가 버튼 바로 위에 "이번 응답에서 실제 무엇을 했는지"를 아주 짧게 쓰라고 요청한 기존 규칙은 PR #3 브랜치의 이 문서에 이미 있었으나, main에는 아직 반영되지 않았다.
+- 규칙을 고정 문구/형식으로 강화했다: `작업 요약: [실제 수행 분야] — [이번 응답의 실제 완료 결과]. [검증 상태/미완료 사유]`. 다음 작업을 완료 실적으로 섞지 않고, CI pending/failure/not run/unavailable 및 SHA 범위를 명시한다. 요약과 버튼 사이에는 다른 내용을 넣지 않는다.
+- 이 규칙을 확인하는 RepositoryContractTests 회귀 테스트를 추가했다.
+- Exact Push/PR CI #1610/#1611 on SHA 861e8745...의 resistive-zero-event-probe 실패 로그를 읽었다. 세 timestep 모두 시뮬레이션은 끝났고 event-key sequence assertion에서 실패했다. dt=0.5/0.25/0.125 µs event counts는 9952/19881/39980, 첫 mismatch index는 6과 0. 물리 assertion을 약화하지 않는다.
+- 같은 SHA의 KiCad DRC는 2건: C11 silk_over_copper at global (93.5,107.0), lib_footprint_mismatch; 40 unconnected pads는 기존 placement-only expected count. Netlist and ERC passed. The prior local +Y to global -X explanation was wrong; DRC evidence shows local +3 maps to global +X for this +90° footprint.
+- C11 reference local Y를 +3에서 -3 mm로 되돌리고, embedded 3D model의 잘못된 C_0603_1608Metric.wrl을 C_0805_2012Metric.wrl로 수정했다. Custom library에 같은 0805 3D model declaration을 추가해 embedded/library definitions align 시도. New exact-head DRC and test are pending; do not claim resolved.
+- Keep all DRC categories and 40 expected unrouted pads. Preserve raw event assertion, KCL, six branch constraints, and waveform thresholds. **NO STACK / NO POWER**.
