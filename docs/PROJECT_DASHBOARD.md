@@ -636,3 +636,13 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Historical KiCad #46808670972 validates the preceding 0603 placement only, not current 0805 geometry.
 - Experiment 0007 records 62.5 ns hysteretic event timing; 31.25 ns refinement pending. Chapter 07 has seven worked exercises; source review open.
 - **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — iX700M official DC24V evidence and current CI boundary
+
+- Main HEAD: 7262e002473f1cc39924d5c803ba9ee557f6b819. Active PR #3 branch baseline before this documentation update: 12f5b7daeede73df211d4d37847434f9c5d81762; PR #3/#4 remain Open/Draft/Unmerged.
+- Official LS Mecapion 2024-04-01 iX7M/iX700M presentation shows iX700M separate DC24V/DC24G control input, 3-phase AC380–480V main input and DC535–675V DC link. This is comparator evidence only; input tolerance, current/power, startup, isolation, transients and ambient remain unknown. Ver.1.4 manual attachment is still inaccessible.
+- AEL-002 upstream source remains TBD. No 24V/48V/mains-derived source is assumed. +3V3_MCU mandatory; +5V_IF and +5V_BUS_ISO conditional; +1V2_CORE internal. Native KiCad board has no implemented auxiliary input or +5V rails.
+- Push #46797207876 on SHA 90239a99...: Qrr/Lian/KiCad success; resistive raw-zero-event failed; scaffold cancelled at 30 min. KiCad netlist/ERC passed; DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. Older PR #1459 DRC validator failure is an older synthetic merge SHA, not this later Push.
+- Latest active candidate SHA 12f5b7daeede73df211d4d37847434f9c5d81762 has no PR-triggered run/status returned; Push CI enumeration is unavailable through current connector. Exact-head Push/PR remain unverified. Pending PR run #1504 belongs to prior SHA 9a233552... only.
+- Next: continue official iX700M Ver.1.4 source retrieval; preserve TBD if inaccessible. Diagnose raw event chatter against hysteretic active-set MNA, localize scaffold stall with heartbeat, and inspect exact final SHA Push/PR CI separately. NO STACK / NO POWER.
