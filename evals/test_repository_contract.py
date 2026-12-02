@@ -700,7 +700,7 @@ class RepositoryContractTests(unittest.TestCase):
             "L/N to L1/L3 for main power",
             "L/N to C1/C2 for control power",
             "iX700M DRIVE 400[V] Manual Ver.1.4",
-            "C1/C2 input voltage",
+            "C1/C2 input specifications",
         ):
             with self.subTest(variant_scoped_fact=variant_scoped_fact):
                 self.assertIn(variant_scoped_fact, design)
@@ -710,7 +710,7 @@ class RepositoryContractTests(unittest.TestCase):
             "535–675 V",
             "does not establish the permitted DC input range/tolerance, input current or continuous/peak power",
             "does not label this interface C1/C2 in the shown connection diagram",
-            "Do not transfer the iX700M presentation's DC24V architecture to iX7NH, iX7M, or AEL-002 without exact product evidence",
+            "do not transfer the iX700M presentation's DC24V architecture to iX7NH, iX7M, or AEL-002 without exact product evidence",
         ):
             with self.subTest(ix700m_evidence_boundary=ix700m_evidence_boundary):
                 self.assertIn(ix700m_evidence_boundary, design)
