@@ -697,3 +697,12 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - New source finding: official iX700M catalogue KR/EN PDF attachments (post 2025-11-17, file date 2025-12-05) also return “잘못된 접근입니다” on both official download endpoints. No extra electrical specs obtained. Ver.1.4 manual remains inaccessible; 2024 presentation is bounded nominal DC24V/DC24G comparator only.
 - Source register and project state now record both attachment blockers. PR #3 body updated to the exact branch head and pending CI boundary. New test/PCB/library changes remain unvalidated by CI on this SHA.
 - Next: inspect PR #1579 if it completes (but do not transfer to newer SHA); await a run for the latest head, diagnose C11 DRC and unittest stage markers, keep all safety and regression invariants. **NO STACK / NO POWER**.
+
+
+
+## 27. Final-head CI enqueue — 2026-12-02
+
+- PR #3 was refreshed and its head confirmed as `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`; ahead 1,044 / behind 0. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact PR CI #1587 / workflow ID `46834627540` has now appeared for SHA `13688f51...`, status pending; jobs endpoint was empty at first poll. No result yet. Run #1579 remains a prior-SHA pending run and must not be transferred.
+- Exact Push CI for `13688f51...` is not exposed by available connected tooling; combined commit status is empty. Push result remains UNVERIFIED / NOT OBSERVED.
+- The next state-file commit will create a new branch SHA; this run will not validate that later SHA. **NO STACK / NO POWER**.
