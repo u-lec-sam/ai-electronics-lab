@@ -567,3 +567,11 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 ## 14. Chapter 07 teaching expansion — 2026-12-02
 
 Chapter 07 now contains seven worked exercises. New Problem 7 calculates the bus-voltage rise from regenerative energy, the energy margin up to a hypothetical voltage ceiling, and the energy that must be handled elsewhere. Checked values: 58.75 J initial capacitor energy; 78.75 J final energy; 578.88 V final bus; 12.3375 J margin to 550 V; 7.6625 J excess. This is a teaching example, not an AEL-002 specification. Source-by-source and independent technical review remain open.
+
+
+## 15. Chapter 07 regeneration exercise and current CI boundary — 2026-12-02
+
+- Chapter 07 has seven worked exercises. The new regenerative-energy example calculates 578.88 V after a hypothetical 20 J injection into 470 µF initially at 500 V; only 12.3375 J is available up to a hypothetical 550 V ceiling, leaving 7.6625 J for another energy path.
+- The exercise and Experiment 0006 update are on the active branch after pre-update HEAD `eb5c20c47a050fe84c835937938ac6844a1ce002`.
+- The last measured CI run #46797207876 belongs to parent SHA 90239a99, not the new Chapter 07 edit. Exact-head Push and PR CI for the latest post-update SHA remain unverified; do not reuse parent results.
+- Expected-SHA ref update for the final diagnostic note encountered GitHub GraphQL internal errors; the file update was safely applied with the freshly fetched content blob SHA. **NO STACK / NO POWER**.
