@@ -896,3 +896,15 @@ TDK product data for C2012X7R1A475K125AC classifies it as Commercial Grade, AEC-
 
 
 TDK land-pattern diagram cross-check: TDK C Series Open Mode Design catalog B11, “Recommended Soldering Land Pattern” (C2012 / EIA 0805), diagram maps A to the gap between the two lands, B to land width, and C to land length: https://media.digikey.com/pdf/Data%20Sheets/TDK%20PDFs/C_Series_OpenMode_B11.pdf#page=14. The candidate-specific product page provides PA/PB/PC reflow ranges. The footprint uses their midpoints (A/PA 1.05 mm, B/PB 0.80 mm, C/PC 1.05 mm).
+
+## 2026-12-02 — iX700M DC24V control-power architecture (official presentation; manual access blocked)
+
+| Claim | Primary source / exact location | Supported scope | Not established |
+|---|---|---|---|
+| iX700M control-power interface is shown as DC24V/DC24G | LS Mecapion, *서보 드라이브 신제품 소개(iX7M, iX700M)*, 2024-04-01 presentation, “iX700M Series_Modular Servo Drive” connection-view slide | Official presentation identifies separate DC24V/DC24G control-power input terminals | Input tolerance, current/power, polarity protection, startup/hold-up/brownout, isolation and exact order-code applicability |
+| iX700M Converter Unit uses 3-phase AC380–480V main input, produces DC535–675V bus, and passes separate DC24V control power through bus-bar | Same official presentation, Converter (Power) Unit and Drive Unit descriptions | Architecture-level description of the shown iX700M modular family | Exact Ver.1.4 manual details, power sequencing, insulation boundary, safety classification, EMC/transient and ambient limits |
+| iX700M Ver.1.4 manual is published/listed but not inspectable via official attachment endpoint in this pass | LS Mecapion official detail page https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652; attachment `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf`, uploaded 2026-09-16 | Confirms official title/revision and attachment metadata | PDF body; C1/C2 specification; whether any C1/C2 terminals are present; voltage tolerance, startup and isolation |
+
+**Review disposition:** the 2024 official presentation is an alternative inspectable LS source and supports nominal DC24V/DC24G control power for the iX700M architecture shown. It does not support a C1/C2 rating and must not be silently rewritten as one. The Ver.1.4 manual download link returned an error page stating “잘못된 접근입니다”. Keep all missing details TBD. Do not transfer the iX700M DC24V fact to iX7NH/iX7M or AEL-002. AEL-002 upstream source contract remains TBD pending its own product requirement.
+
+Source URL: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2BELECTRIC%2B%EC%98%A4%ED%94%88%EC%84%B8%EB%AF%B8%EB%82%98%5D%2B%EC%84%9C%EB%B3%B4%2B%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C%2B%EC%8B%A0%EC%A0%9C%ED%92%88%2B%EC%86%8C%EA%B0%9C%2BiX7M_iX700M_LS%EB%A9%94%EC%B9%B4%ED%94%BC%EC%98%A8.pdf
