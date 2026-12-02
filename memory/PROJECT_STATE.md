@@ -1886,3 +1886,14 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - 같은 SHA의 KiCad DRC는 2건: C11 silk_over_copper at global (93.5,107.0), lib_footprint_mismatch; 40 unconnected pads는 기존 placement-only expected count. Netlist and ERC passed. The prior local +Y to global -X explanation was wrong; DRC evidence shows local +3 maps to global +X for this +90° footprint.
 - C11 reference local Y를 +3에서 -3 mm로 되돌리고, embedded 3D model의 잘못된 C_0603_1608Metric.wrl을 C_0805_2012Metric.wrl로 수정했다. Custom library에 같은 0805 3D model declaration을 추가해 embedded/library definitions align 시도. New exact-head DRC and test are pending; do not claim resolved.
 - Keep all DRC categories and 40 expected unrouted pads. Preserve raw event assertion, KCL, six branch constraints, and waveform thresholds. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — 응답 작업 요약 계약 및 C11 exact-head 재진단
+
+- 사용자 요청 확인 결과: 작업 요약 규칙은 이전부터 이 PR #3 브랜치의 ONE_BUTTON_OPERATOR_LOOP에 존재했으나 main에는 미반영이었다. 이번 변경에서 고정 형식, 버튼과의 인접성, 실제 수행 분야/결과만 기록, 미검증 CI 상태 명시, GitHub 재조회 전 기록 완료 금지 조건을 구체화했다. RepositoryContractTests에 규칙 존재를 검사하는 테스트도 추가했다.
+- 이전 SHA 861e8745bd96d6982aff3399b97dec4eecd82d18의 Push #1610 (46837224581) / PR #1611 (46837232994) 로그를 직접 확인했다.
+- Zero-event probe: reference 0.763 s; dt=0.5/0.25/0.125 µs runs 1.163/2.350/5.116 s; event counts 9,952/19,881/39,980. Ordered event-key assertion fails at first difference index 6 and 0 for adjacent timestep comparisons. Preserve assertion; no root-cause fix claimed.
+- KiCad: netlist export passed; ERC passed; DRC has exactly 2 violations: silk_over_copper at C11 Reference field global (93.5,107.0) and lib_footprint_mismatch for C11. Exactly 40 unconnected pads remain expected for placement-only checkpoint. Previous claim that local +Y maps to global -X was wrong for this +90° footprint; observed DRC coordinate confirms local +3 maps global +X.
+- Corrected C11 reference field to local y=-3.0 in both board-embedded and custom library footprints; fixed embedded 3D model path from 0603 to 0805 and added the matching 0805 model to the custom library. Added regression assertions for the correct transform and model parity. New DRC is not yet available.
+- Current HEAD 6597ae1213ca5d9aeba5deb2e42429aaa8bbea83: Push CI #1612 / run ID 46839213368 and PR CI #1613 / run ID 46839219595, both pending with zero jobs at last poll. Do not transfer #1610/#1611 outcomes to this SHA.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.

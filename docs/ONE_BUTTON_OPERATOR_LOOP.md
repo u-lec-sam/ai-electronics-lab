@@ -15,6 +15,7 @@
 9. **한국어를 기본 언어로 사용한다.** 설명·강의·설계 판단·작업 지시·테스트 보고는 한국어 우선이며, 전문 용어와 약어는 최초 등장 시 영어를 병기합니다. 공식 식별자와 원문 인용은 보존합니다. 세부 규칙은 docs/LANGUAGE_POLICY.md를 따릅니다.
 10. **수식은 읽을 수 있게 제공한다.** 사용자용 설명에서는 raw LaTeX 명령어만 내놓지 않습니다. 일반 텍스트/Unicode 수식, 한국어로 읽는 문장, 기호 정의, 단위와 적용 조건을 함께 제공합니다. LaTeX 렌더링은 복잡한 식의 보조 표현으로만 사용합니다.
 11. **프로젝트 현황판을 시작점으로 삼는다.** 작업 시작·종료 시 docs/PROJECT_DASHBOARD.md와 memory/PROJECT_STATE.md를 맞추고, branch/HEAD/PR/CI를 구분합니다. 이전 SHA의 성공을 최신 HEAD의 성공으로 옮겨 쓰지 않습니다.
+12. **버튼 바로 위에 작업 요약을 고정 표시한다.** 모든 실질적 프로젝트 응답의 마지막 문장은 `작업 요약: [실제 수행 분야] — [이번 응답에서 실제로 끝낸 일]. [검증 상태/미완료 사유]` 형식으로 쓴다. 요약과 버튼 사이에는 다른 내용을 넣지 않는다. 계획·다음 할 일은 완료 실적으로 쓰지 않고, pending/failed/not run/unavailable CI는 해당 SHA와 함께 짧게 밝힌다.
 
 ## 자율 실행의 경계
 
@@ -28,7 +29,7 @@
 
 ### AEL-002 iX700M source contract + six-diode event convergence
 
-**Baseline:** active branch candidate SHA `12f5b7daeede73df211d4d37847434f9c5d81762`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Refresh the branch ref and exact-head Push/PR CI separately after each commit.
+**Baseline:** active PR #3 branch HEAD `6597ae1213ca5d9aeba5deb2e42429aaa8bbea83`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Exact Push #1612 and PR #1613 are pending at this SHA. Refresh branch ref and exact-head Push/PR CI separately after each commit.
 
 **Verified product evidence**
 - Official LS Mecapion 2024-04-01 iX7M/iX700M presentation shows iX700M control-power terminals DC24V/DC24G, separate from 3-phase AC380–480V main input and DC535–675V DC link. This is comparator-only nominal DC24V evidence; input tolerance/current/power, startup/hold-up/brownout, transient/EMI, ambient and isolation are unspecified. The slide does not call the terminals C1/C2.
@@ -487,3 +488,14 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - Current session code/doc work: C11 embedded and library reference fields moved to local y=+3.0 mm with a regression geometry assertion; Chapter 07 adds a general DC-link net-energy balance, source-register row and arithmetic regression test. These are committed and re-fetched from GitHub.
 - Exact-head C11 DRC and new Chapter 07 test remain unverified until the latest SHA's CI runs complete. Keep all DRC categories, 40 expected unrouted pads, raw event assertions, KCL and six diode branch constraints unchanged.
 - No hardware/physical validation. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — 응답 작업 요약 계약 및 C11 exact-head 재진단
+
+- 사용자 요청 확인 결과: 작업 요약 규칙은 이전부터 이 PR #3 브랜치의 ONE_BUTTON_OPERATOR_LOOP에 존재했으나 main에는 미반영이었다. 이번 변경에서 고정 형식, 버튼과의 인접성, 실제 수행 분야/결과만 기록, 미검증 CI 상태 명시, GitHub 재조회 전 기록 완료 금지 조건을 구체화했다. RepositoryContractTests에 규칙 존재를 검사하는 테스트도 추가했다.
+- 이전 SHA 861e8745bd96d6982aff3399b97dec4eecd82d18의 Push #1610 (46837224581) / PR #1611 (46837232994) 로그를 직접 확인했다.
+- Zero-event probe: reference 0.763 s; dt=0.5/0.25/0.125 µs runs 1.163/2.350/5.116 s; event counts 9,952/19,881/39,980. Ordered event-key assertion fails at first difference index 6 and 0 for adjacent timestep comparisons. Preserve assertion; no root-cause fix claimed.
+- KiCad: netlist export passed; ERC passed; DRC has exactly 2 violations: silk_over_copper at C11 Reference field global (93.5,107.0) and lib_footprint_mismatch for C11. Exactly 40 unconnected pads remain expected for placement-only checkpoint. Previous claim that local +Y maps to global -X was wrong for this +90° footprint; observed DRC coordinate confirms local +3 maps global +X.
+- Corrected C11 reference field to local y=-3.0 in both board-embedded and custom library footprints; fixed embedded 3D model path from 0603 to 0805 and added the matching 0805 model to the custom library. Added regression assertions for the correct transform and model parity. New DRC is not yet available.
+- Current HEAD 6597ae1213ca5d9aeba5deb2e42429aaa8bbea83: Push CI #1612 / run ID 46839213368 and PR CI #1613 / run ID 46839219595, both pending with zero jobs at last poll. Do not transfer #1610/#1611 outcomes to this SHA.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
