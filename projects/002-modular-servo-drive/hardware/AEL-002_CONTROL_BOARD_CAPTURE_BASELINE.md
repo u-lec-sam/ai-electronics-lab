@@ -43,7 +43,7 @@ Push run #46788590952 on candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32
 - 47 corresponding PCB pad-net assignments across 14 footprints (pending exact-head CI for the C11 update).
 - ERC: 0 errors, 0 warnings.
 - Prior 13-component baseline DRC: 0 geometric violations, 37 unconnected pads, 0 footprint errors.
-- C11 adds two unconnected placement-only pads. The new 14-component checkpoint therefore expects 39 unrouted pads; exact-head KiCad CI must confirm 0 geometry violations, 39 expected unrouted pads and 0 footprint errors.
+- C11 adds two unconnected placement-only pads. The new 14-component checkpoint therefore expects 40 unrouted pads; exact-head KiCad CI must confirm 0 geometry violations, 39 expected unrouted pads and 0 footprint errors.
 
 The KiCad job result is successful for the stated checks only. It does not mean the board is routed, manufacturable, electrically complete, powered, thermally validated or safe. The overall Push run is not green because scaffold was cancelled.
 
