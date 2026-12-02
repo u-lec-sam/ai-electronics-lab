@@ -616,9 +616,14 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(f'"{ref}"', board)
         self.assertIn('(net 2 "+3V3_MCU")', board)
         self.assertIn('(net 1 "+1V2_CORE")', board)
-        self.assertIn("AEL_Passives:C_0603_1608Metric", board)
+        self.assertIn("AEL_Passives:C_0805_2012Metric", board)
         self.assertNotIn("(segment ", board)
         self.assertNotIn("(zone ", board)
+        vref_footprint = ROOT / "projects/002-modular-servo-drive/hardware/AEL_Passives.pretty/C_0805_2012Metric.kicad_mod"
+        schematic = (ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch").read_text(encoding="utf-8")
+        self.assertTrue(vref_footprint.is_file())
+        self.assertIn("TDK C2012X7R1A475K125AC", schematic)
+        self.assertIn("MPN_STATUS", schematic)
     def test_ael002_symbol_pin_type_audit_is_ci_enforced(self):
         validator = ROOT / "scripts/validate_ael002_symbol_pin_types.py"
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
