@@ -172,25 +172,21 @@ jobs:
           python scripts/validate_ael002_netlist.py ael002-control-board.net
           python scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
 
-      - name: ERC when schematics exist
-        if: ${{ always() && hashFiles('projects/**/*.kicad_sch') != '' }}
+      - name: Hierarchical ERC for AEL-002 root schematic
+        if: ${{ always() && hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch') != '' }}
         shell: bash
         run: |
-          shopt -s globstar nullglob
-          files=(projects/**/*.kicad_sch)
-          failed=0
-          for f in "${files[@]}"; do
-            rc=0
-            dir="$(dirname "$f")"
-            file="$(basename "$f")"
-            pushd "$dir" >/dev/null
-            kicad-cli sch erc --exit-code-violations "$file" || rc=$?
-            report="$(basename "${file%.kicad_sch}")-erc.rpt"
-            if [[ -f "$report" ]]; then cat "$report"; else echo "ERROR: missing ERC report $dir/$report"; rc=1; fi
-            popd >/dev/null
-            if (( rc != 0 )); then failed=1; fi
-          done
-          exit "$failed"
+          set -euo pipefail
+          dir="projects/002-modular-servo-drive/hardware"
+          file="AEL-002_CONTROL_BOARD.kicad_sch"
+          report="AEL-002_CONTROL_BOARD-erc.rpt"
+          pushd "$dir" >/dev/null
+          kicad-cli sch erc "$file"
+          test -f "$report"
+          cat "$report"
+          popd >/dev/null
+          python "$GITHUB_WORKSPACE/scripts/validate_ael002_erc.py" "$dir/$report"
+
       - name: DRC when boards exist
         if: ${{ always() && hashFiles('projects/**/*.kicad_pcb') != '' }}
         shell: bash
