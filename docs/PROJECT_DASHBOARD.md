@@ -552,3 +552,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - C syntax, parameter schemas, parameter-store and payload-codec steps were skipped. Exact-head PR CI was not observed; Push and PR CI are not interchangeable.
 - See [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md) and the refreshed [operator loop](ONE_BUTTON_OPERATOR_LOOP.md). The probe emits detailed event-key diagnostics without changing assertions.
 - Chapter 07 has six worked exercises; source and independent technical review remain open. AEL-002 PZ land pattern remains unverified; U1 footprint provisional. **NO STACK / NO POWER**; PR #3/#4 remain Open/Draft/Unmerged.
+
+
+## 13. Persistence follow-up and exact-SHA CI boundary — 2026-12-02
+
+- The tested SHA for Push run [#46797207876](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46797207876) is `90239a99d285682dd902854e7bc18c0dba54d8ba`; it has mixed results recorded in Experiment 0006.
+- The documentation/probe diagnostic commits were fast-forwarded onto the active branch with an expected-SHA ref update. Pre-refresh active branch HEAD was `9ace4635a2d06342aae4f9f231ecd66034dc73c4`.
+- PR #3 and #4 were re-queried with the open + draft filters; both remain Open/Draft/Unmerged.
+- For pre-refresh SHA `9ace4635a2d06342aae4f9f231ecd66034dc73c4`, combined status returned no contexts and the PR-triggered workflow lookup returned no runs. Push-run listing for this SHA is not exposed by the connected GitHub interface. Both exact-SHA Push and PR CI are therefore unverified; do not reuse the parent run's results.
+- Diagnostic probe prints event-key distributions and first-difference context before unchanged assertions. Full-suite cancellation remains unexplained; see [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md).
+- **NO STACK / NO POWER**; U1 PZ footprint provisional; no copper routing or physical validation.
