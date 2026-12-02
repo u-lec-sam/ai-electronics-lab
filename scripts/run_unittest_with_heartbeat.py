@@ -46,9 +46,7 @@ class HeartbeatTextResult(unittest.TextTestResult):
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.discover(
-        str(REPOSITORY_ROOT / "evals"),
-        pattern="test_*.py",
-        top_level_dir=str(REPOSITORY_ROOT),
+        "evals", pattern="test_*.py"
     )
     runner = unittest.TextTestRunner(
         verbosity=2, resultclass=HeartbeatTextResult
