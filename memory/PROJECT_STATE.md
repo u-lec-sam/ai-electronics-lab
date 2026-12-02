@@ -1817,3 +1817,10 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Exact PR CI #1587 / workflow ID `46834627540` appeared on `13688f51...`, status pending, jobs endpoint empty at first poll. Run #1579 remains pending on older SHA `081083b...`. Neither result can be transferred to a later HEAD. Exact Push CI remains unverified/not observable via the connected workflow-run interface; combined status empty.
 - Dashboard update commit `332e6de51631f303eb63e412fbdcfa8d4f0b67db` records the #1587 enqueue and current parent. This state-file commit itself will create a new final HEAD; refresh it in the next session and inspect exact-head CI again.
 - Final changes verified in GitHub include all test/PCB/library corrections and durable source/experiment/dashboard/operator records described above. New C11 DRC and unittest stage markers are still pending exact-head CI. **NO STACK / NO POWER**; no physical/hardware activity; never merge PR #3/#4.
+
+
+
+## 2026-12-02 — PR #1587 cancellation correction
+
+- Re-polled exact prior-head PR run #1587 / ID `46834627540` for SHA `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`: status is now **cancelled**; jobs endpoint remains empty. No job-level test results exist, so this is neither a test failure nor a pass. Do not transfer it to final SHA `535df2b391bb3373aa62185ba1b4dcf715afccbe`.
+- Dashboard correction commit `45a02fe65fc3680f9b0ea30e6c6a9ff24bc0b9b8` records this. The state update creates another new branch HEAD; refresh it before next work. Exact final-head PR run is still unobserved; Push CI remains unverified.
