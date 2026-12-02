@@ -26,15 +26,17 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 — Lian 30k benchmark 통과 후 전체 CI 완료
+### Chapter 07 — scaffold CI failure diagnosis and bounded recovery
 
-**확인된 결과:** Push run 46769555420의 정확한 HEAD `da6c1febaf158ecab16b8aa7cd77ffc7d37f54f1`에서 Lian 전용 테스트가 통과했다. 30,000 samples/60-Hz line cycle에서 VDC 0.09337%, 정류기 전류 3.6123%, 커패시터 전류 4.74435% 상대 RMS 오차로 각각 1% / 12% / 12% 기준을 만족했다. 기존 12,000 samples/cycle의 커패시터 전류 12.5281% 실패와 0.12 기준은 그대로 보존한다. KiCad job도 성공했다.
+**확인된 결과:** exact SHA 71e8be158f4ac432f2b0efda4b17956512bc795c, Push run #1294 / 46777546941에서 Lian 30,000 samples/60-Hz line cycle 독립 회귀는 통과했다. 상대 RMS 오차는 VDC 0.09337%, 정류기 전류 3.6123%, 커패시터 전류 4.74435%이며 기존 1% / 12% / 12% 기준을 유지했다. KiCad netlist 43/43 매핑, ERC 0 violation, DRC 0 geometry violation도 통과했다. DRC의 37 unconnected pads는 NO STACK / NO POWER 배치 체크포인트의 의도된 미배선 패드다.
 
-**현재 차단 요인:** 전체 Push run은 scaffold의 15분 job timeout에서 취소됐다. 이는 테스트 assertion 실패로 확인된 것이 아니다. `.github/workflows/ci.yml`의 scaffold timeout만 30분으로 늘려 유한한 실행 상한을 확보한다. Lian 5분, KiCad 20분, `cancel-in-progress: false`는 유지한다. 테스트 삭제·완화 및 수치 허용치 변경은 금지한다.
+**실패/차단 요인:** Push 전체 run은 30분 후 Cancelled다. scaffold의 test_ci_preserves_running_jobs_and_isolates_lian_regression는 workflow의 timeout-minutes: 30과 맞지 않게 이전 값 15를 기대해 FAIL했다. 이 회귀 테스트의 기대값을 30으로 고치되 테스트 자체는 유지한다. 마지막으로 확인된 완료 테스트는 Q_rr no-feedback test이며, 이후 unittest 요약이 나오지 않아 장시간 구간의 정확한 원인은 아직 미확정이다.
 
-**다음 작업:** 변경된 정확한 HEAD의 Push CI에서 전체 unittest suite가 끝까지 통과하는지 확인하고, PR-triggered CI는 별도 조회한다. 실패 시 로그와 실제 실패 테스트를 분리해 원인을 진단한다. 변경 파일을 재조회해 SHA와 내용까지 확인한다.
+**다음 작업:** stale contract assertion을 수정하고 exact-head Push CI를 다시 실행한다. scaffold 전체 suite의 남은 실행 시간을 계측·프로파일링하고, 느린 테스트를 확인하더라도 검증 범위·수치 허용치·물리 모델 제약을 완화하지 않는다. 같은 SHA의 PR-triggered CI는 발견되지 않아 미검증이다.
 
-**모델 경계:** 3선식 KCL, 6개 다이오드 branch/complementarity, Qrr stress-only/no-feedback, reduced two-diode DCM 대 full six-diode MNA 경계를 유지한다. **NO STACK / NO POWER**.
+**운영 설정:** cancel-in-progress: false, Lian 5분, scaffold 30분, KiCad 20분. 모든 timeout은 유한 상한이며, 실행이 끝나지 않으면 성공으로 표시하지 않는다.
+
+**모델/안전 경계:** 3선식 KCL, 6개 다이오드 branch/complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM 대 full six-diode MNA, constant-power 대 equivalent-resistive load를 유지한다. **NO STACK / NO POWER**.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
@@ -384,4 +386,21 @@ Keep iX7 220 VAC single-phase and 380 VAC three-phase separate, AEL-002 24–48 
 
 ## Canonical continuation prompt for both controls
 
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, PROJECT_STATE, operating protocol, Chapter 07, source register, checklist, language policy/audit and exact-head Push/PR CI. Continue the Lian matched six-diode waveform/harmonic benchmark: the isolated test measured 0.1252814657 relative RMS error for capacitor-current waveform column 2 against a 0.12 limit at 12,000 samples per 60-Hz cycle. Do not relax the limit. The current candidate refines the grid to 30,000 samples per cycle and logs all three waveform errors. Inspect exact-head CI; if the error persists, diagnose time-origin, state initialization, integration, source-loop and conduction-mode assumptions with independent calculations before changing the model. Keep cancel-in-progress false, isolate the regression and use explicit timeouts. Preserve six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, and reduced two-diode DCM versus full six-diode MNA boundaries. Record findings immediately in GitHub, re-fetch changed files, and inspect Push and PR CI separately. PR #3 Open/Draft/Unmerged; PR #4 Draft; NO STACK / NO POWER; no local-device access.
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, PROJECT_STATE, operating protocol, Chapter 07, source register, checklist, language policy/audit and exact-head Push/PR CI. First fix the stale repository-contract assertion that still expects scaffold timeout-minutes: 15 although the workflow intentionally uses 30; preserve the assertion and all tests. Then re-run exact-head Push CI and profile the full scaffold suite because run 46777546941 was cancelled at its 30-minute bound after the last visible unittest completion; do not guess which test is slow. The 30,000-sample Lian isolated regression passed with relative RMS errors 0.0009337089 / 0.0361232701 / 0.0474434970 and unchanged 1% / 12% / 12% limits. KiCad netlist mapping passed 43/43 across 13 components/footprints, ERC 0 violations, DRC 0 geometric violations and 37 expected unrouted pads at the NO STACK / NO POWER placement checkpoint. PR-triggered CI for SHA 71e8be158f4ac432f2b0efda4b17956512bc795c was not found and remains unverified. Keep cancel-in-progress false, Lian timeout 5 min, scaffold timeout 30 min and KiCad timeout 20 min unless profiling justifies a bounded change. Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM versus full six-diode MNA boundaries, and constant-power versus equivalent-resistive load distinction. Record evidence immediately in GitHub and re-fetch changed files. PR #3 Open/Draft/Unmerged; PR #4 Draft; NO STACK / NO POWER; no local-device access.
+
+
+## 2026-12-02 — exact-head CI #1294 closeout and corrective action
+
+- Repository: u-lec-sam/ai-electronics-lab; branch: agent/ael-002-48v-modular-servo-brief; inspected HEAD: 71e8be158f4ac432f2b0efda4b17956512bc795c; default main: 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #3: Open / Draft / Unmerged, head 71e8be158f4ac432f2b0efda4b17956512bc795c; PR #4: Open / Draft / Unmerged. No merge, rebase, stack, or local-device access.
+- Push workflow run #1294 / 46777546941, event push, exact SHA 71e8be158f4ac432f2b0efda4b17956512bc795c: overall Completed / Cancelled, not green.
+- lian-regression: Success. One test / 7.401 s. Relative RMS errors: VDC 0.0009337089 (0.09337%, limit 1%); rectifier current 0.0361232701 (3.6123%, limit 12%); capacitor current 0.0474434970 (4.74435%, limit 12%). The 30,000-sample-per-60-Hz-cycle matched test passes without changing thresholds. The prior 12,000-sample capacitor-current error 0.1252814657 (12.5281%) against 0.12 remains historical failure evidence.
+- kicad: Success. Netlist validation reports 43 schematic pin-to-net assignments across 13 components and 43/43 corresponding PCB pad-net assignments across 13 footprints; no copper routing. ERC reports 0 violations (0 errors / 0 warnings). DRC reports 0 geometry violations, 37 unconnected pads, 0 footprint errors. The 37 unrouted pads are explicitly accepted only at the NO STACK / NO POWER placement checkpoint; this is not routed-board or powered validation. Artifact kicad-validation-reports-71e8be158f4ac432f2b0efda4b17956512bc795c (ID 15557500511; 5,212 bytes) was uploaded.
+- scaffold: Cancelled after 30 minutes. Structure/table validation and F280039C symbol pin-type validation passed. The repository-contract test test_ci_preserves_running_jobs_and_isolates_lian_regression emitted FAIL because its assertion still expected timeout-minutes: 15, while the intentional workflow setting is now timeout-minutes: 30. This is a stale test expectation, not a reason to revert the bounded timeout. The test must assert 30 minutes; no assertion is removed and no engineering threshold is relaxed.
+- The last visible unittest completion in the scaffold log was the Q_rr stress-only/no-feedback test at 00:18:21 UTC; no final unittest summary was emitted before cancellation at 00:47:34 UTC. Logs do not establish which subsequent test or process consumed the remaining time. Profile the full suite after correcting the stale assertion; do not speculate about the exact slow test.
+- Exact-SHA check-runs show only the three Push jobs above. The PR-triggered workflow-run lookup returned no PR run; PR CI remains unverified, not passed.
+- Corrective source change in this commit: update the repository contract to expect the existing 30-minute scaffold bound. Preserve cancel-in-progress: false, Lian 5-minute bound, KiCad 20-minute bound, all test coverage and numerical thresholds.
+- Preserve three-wire KCL, all six diode branch-current direction/complementarity constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM versus full six-diode active-set MNA boundaries, and the distinct constant-power / equivalent-resistive load laws.
+- Safety: NO STACK / NO POWER. No physical assembly, power application, motor drive, HIL, or local-device access.
+
+Next task: re-run exact-head Push CI after this contract correction; inspect the full scaffold job log and profile any remaining long-running suite segment. Check exact-head PR-triggered CI independently. Do not increase timeouts or reduce test coverage without measured runtime evidence.

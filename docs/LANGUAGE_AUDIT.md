@@ -223,3 +223,13 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Distinguish current-zero event timestamp interpolation from an actual device commutation measurement.
 - Diagnostic transition hysteresis may change event/group counters only; it must not change electrical state integration.
 - Keep Q_rr symbolic/stress-only; no reverse-recovery feedback is represented.
+
+
+## 2026-12-02 — Chapter 07 Lian 30k terminology and evidence-state audit
+
+- Korean-first labels remain distinct: 등가 저항 부하(equivalent resistive load), 정전력 부하(constant-power load), 불연속 전도 모드(DCM), 정류기 전류(rectifier current), 커패시터 전류(capacitor current), 상대 RMS 오차(relative RMS error), 미배선 패드(unrouted pads).
+- Correct current matched-waveform description to 30,000 samples per 60-Hz line cycle. Keep the earlier 12,000-sample capacitor-current error 12.5281% as a historical failed candidate; it is not the current benchmark result.
+- Exact Push run #1294 / 46777546941 on SHA 71e8be158f4ac432f2b0efda4b17956512bc795c: isolated Lian test passed with errors 0.09337% / 3.6123% / 4.74435%; limits remain 1% / 12% / 12%. KiCad netlist/ERC/DRC job passed with 43 matched pin/pad nets, ERC 0 violations, DRC 0 geometry violations and 37 explicitly expected unrouted pads.
+- Overall Push run was Cancelled because scaffold did not finish within 30 minutes. Its repository-contract test failed on a stale expected value (15 rather than workflow's 30 minutes); update the expected value without removing the test. Do not label the full suite passed.
+- PR-triggered CI for this exact SHA was not found and remains unverified. Korean language completeness and technical chapter completion remain partial; this CI closeout is not a chapter-completion claim.
+- Preserve model scope: reduced two-diode Lian DCM reference versus full six-diode active-set MNA; no extrapolation to overlap/CCM/reverse recovery; Q_rr remains stress-only/no-feedback. **NO STACK / NO POWER**.

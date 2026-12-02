@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-01 (GitHub 재조회; 코드·회귀 HEAD 기준)  
+**갱신 기준:** 2026-12-02 (GitHub exact-head run #1294 및 PR/branch 재조회)  
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,10 +12,10 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이번 작업 시작 HEAD | `733a2f0488801c8cd6fdcad99e785e9c5068efd0` |
+| 이번 작업 시작 HEAD | `71e8be158f4ac432f2b0efda4b17956512bc795c` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
-| 현재 6다이오드/Lian 코드 후보 | `3f707b264661dee033cf8775e4b15f5d3a9476a2` — Push CI #1289 / run 46659767939 진행 중 |
-| 활성 다음 작업 | exact-head Push CI #1289 결과 확인 후 파형·고조파·current-zero 수렴 결과를 기록하고 PR CI 별도 조회 |
+| 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
+| 활성 다음 작업 | stale scaffold timeout contract assertion 수정 후 exact-head Push 재검증 및 전체 suite 장시간 구간 프로파일링; PR CI 별도 확인 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 (현재 HEAD 3f707b 기준) | 843 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -443,3 +443,33 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Next action: increase scaffold timeout from 15 to 30 minutes (finite bound only), then re-run exact-head full Push suite and inspect PR CI separately. Keep `cancel-in-progress: false`; Lian timeout 5 min; KiCad timeout 20 min; all assertions and limits unchanged.
 - Lian 30k sample benchmark passed without relaxing the 0.12 current-waveform criterion. Prior 12k error 0.1252814657 remains historical evidence.
 - Safety: **NO STACK / NO POWER**; no local-device access.
+
+
+## 2026-12-02 — exact-head Push run #1294 closeout
+
+- Active branch agent/ael-002-48v-modular-servo-brief HEAD 71e8be158f4ac432f2b0efda4b17956512bc795c; main 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #3: Open / Draft / Unmerged; PR #4: Open / Draft / Unmerged. No merge/rebase/stack.
+- Push run #1294 / 46777546941, event push, exact SHA 71e8be158f4ac432f2b0efda4b17956512bc795c: **Completed / Cancelled**.
+- Lian isolated regression: Success; 30,000 samples per 60-Hz cycle; relative RMS errors VDC 0.09337%, rectifier current 3.6123%, capacitor current 4.74435%; limits 1% / 12% / 12% unchanged.
+- KiCad: netlist export/validation Success; 43 schematic pin-to-net assignments across 13 components and 43 matching PCB pad-net assignments across 13 footprints; no copper routing. ERC 0 violations (0 errors/0 warnings). DRC 0 geometric violations, 37 unconnected pads, 0 footprint errors. 37 unrouted pads are expected only at the NO STACK / NO POWER placement checkpoint. Artifact ID 15557500511 uploaded.
+- Scaffold: Cancelled at 30-minute job bound. test_ci_preserves_running_jobs_and_isolates_lian_regression failed because it still asserted timeout-minutes: 15 while workflow correctly declares 30. Update the test expectation to 30; retain the test. Last visible completed unittest was Q_rr no-feedback at 00:18:21 UTC; no final suite summary before cancellation at 00:47:34 UTC, so the remaining runtime cause is not yet identified.
+- Exact SHA check-runs show Push jobs only; PR-triggered workflow lookup returned no run. PR CI unverified.
+- Next: correct stale assertion, rerun exact-head Push, profile full scaffold suite, inspect exact-head PR CI independently. Preserve all numerical/model constraints and bounded timeouts.
+- Safety: **NO STACK / NO POWER**, no local-device access.
+
+
+## 2026-12-02 — exact-head CI #1294 closeout and corrective action
+
+- Repository: u-lec-sam/ai-electronics-lab; branch: agent/ael-002-48v-modular-servo-brief; inspected HEAD: 71e8be158f4ac432f2b0efda4b17956512bc795c; default main: 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #3: Open / Draft / Unmerged, head 71e8be158f4ac432f2b0efda4b17956512bc795c; PR #4: Open / Draft / Unmerged. No merge, rebase, stack, or local-device access.
+- Push workflow run #1294 / 46777546941, event push, exact SHA 71e8be158f4ac432f2b0efda4b17956512bc795c: overall Completed / Cancelled, not green.
+- lian-regression: Success. One test / 7.401 s. Relative RMS errors: VDC 0.0009337089 (0.09337%, limit 1%); rectifier current 0.0361232701 (3.6123%, limit 12%); capacitor current 0.0474434970 (4.74435%, limit 12%). The 30,000-sample-per-60-Hz-cycle matched test passes without changing thresholds. The prior 12,000-sample capacitor-current error 0.1252814657 (12.5281%) against 0.12 remains historical failure evidence.
+- kicad: Success. Netlist validation reports 43 schematic pin-to-net assignments across 13 components and 43/43 corresponding PCB pad-net assignments across 13 footprints; no copper routing. ERC reports 0 violations (0 errors / 0 warnings). DRC reports 0 geometry violations, 37 unconnected pads, 0 footprint errors. The 37 unrouted pads are explicitly accepted only at the NO STACK / NO POWER placement checkpoint; this is not routed-board or powered validation. Artifact kicad-validation-reports-71e8be158f4ac432f2b0efda4b17956512bc795c (ID 15557500511; 5,212 bytes) was uploaded.
+- scaffold: Cancelled after 30 minutes. Structure/table validation and F280039C symbol pin-type validation passed. The repository-contract test test_ci_preserves_running_jobs_and_isolates_lian_regression emitted FAIL because its assertion still expected timeout-minutes: 15, while the intentional workflow setting is now timeout-minutes: 30. This is a stale test expectation, not a reason to revert the bounded timeout. The test must assert 30 minutes; no assertion is removed and no engineering threshold is relaxed.
+- The last visible unittest completion in the scaffold log was the Q_rr stress-only/no-feedback test at 00:18:21 UTC; no final unittest summary was emitted before cancellation at 00:47:34 UTC. Logs do not establish which subsequent test or process consumed the remaining time. Profile the full suite after correcting the stale assertion; do not speculate about the exact slow test.
+- Exact-SHA check-runs show only the three Push jobs above. The PR-triggered workflow-run lookup returned no PR run; PR CI remains unverified, not passed.
+- Corrective source change in this commit: update the repository contract to expect the existing 30-minute scaffold bound. Preserve cancel-in-progress: false, Lian 5-minute bound, KiCad 20-minute bound, all test coverage and numerical thresholds.
+- Preserve three-wire KCL, all six diode branch-current direction/complementarity constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM versus full six-diode active-set MNA boundaries, and the distinct constant-power / equivalent-resistive load laws.
+- Safety: NO STACK / NO POWER. No physical assembly, power application, motor drive, HIL, or local-device access.
+
+Next task: re-run exact-head Push CI after this contract correction; inspect the full scaffold job log and profile any remaining long-running suite segment. Check exact-head PR-triggered CI independently. Do not increase timeouts or reduce test coverage without measured runtime evidence.

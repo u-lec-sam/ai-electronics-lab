@@ -689,7 +689,7 @@ class RepositoryContractTests(unittest.TestCase):
             workflow,
         )
         self.assertIn("timeout-minutes: 5", workflow)
-        self.assertIn("timeout-minutes: 15", workflow)
+        self.assertIn("timeout-minutes: 30", workflow)
 
 
 if __name__ == "__main__":

@@ -494,3 +494,18 @@
 - [ ] Inspect exact-head PR CI independently; no run returned is not a pass.
 - [ ] Obtain Push CI through an Actions run-list interface; if unavailable, retain explicit unverified status.
 - [ ] Verify Fig. 11 zero-order DC digitization target uses approximately 290 V, not the earlier rough 285 V read.
+
+
+### 2026-12-02 — Chapter 07 Lian 30k benchmark / exact-head CI closeout
+
+- [x] Run isolated matched Lian regression at 30,000 samples per 60-Hz cycle without changing the 1% / 12% / 12% limits.
+- [x] Record exact relative RMS errors: VDC 0.0009337089; rectifier current 0.0361232701; capacitor current 0.0474434970.
+- [x] Preserve the prior 12,000-sample capacitor-current failure 0.1252814657 as historical evidence; do not rewrite it as a pass.
+- [x] Verify exact-SHA KiCad netlist: 43/43 schematic pin-to-net assignments and 43/43 matching PCB pad-net assignments across 13 components/footprints.
+- [x] Verify exact-SHA ERC 0 violations (0 errors / 0 warnings) and DRC 0 geometric violations / 0 footprint errors.
+- [x] Explicitly classify 37 unconnected PCB pads as expected unrouted pads at the NO STACK / NO POWER placement-only checkpoint; no copper routing or physical board validation is claimed.
+- [x] Identify stale CI contract failure: test_ci_preserves_running_jobs_and_isolates_lian_regression expected timeout-minutes: 15 while workflow declares 30; retain the test and update its expected timeout to 30.
+- [ ] Complete the full scaffold unittest suite; run #1294 was cancelled at its 30-minute bound before a unittest summary.
+- [ ] Profile the remaining full-suite runtime after the stale contract assertion is corrected; do not guess which test is slow or reduce test coverage.
+- [ ] Verify exact-SHA PR-triggered CI independently; no PR run was found for SHA 71e8be158f4ac432f2b0efda4b17956512bc795c.
+- [x] Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA boundaries, and NO STACK / NO POWER.
