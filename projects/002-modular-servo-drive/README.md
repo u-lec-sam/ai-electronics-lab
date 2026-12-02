@@ -415,3 +415,12 @@ TDK C2012X7R1A475K125AC is a 4.7 µF ±10%, 10 V X7R 0805 candidate (2.00×1.25�
 
 
 C11 candidate limitation: TDK lists C2012X7R1A475K125AC as Commercial Grade and AEC-Q200 = NO. The custom 0805 footprint uses the midpoint of TDK's reflow PA/PB/PC ranges (gap 1.05 mm, pad width 0.80 mm, pad length 1.05 mm); exact KiCad DRC and assembly review remain required. It remains a provisional industrial candidate, not an automotive-qualified BOM selection.
+
+## 2026-12-02 — current design tranche
+
+- [CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE design contract](design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md) — native hierarchical sheet capture remains pending.
+- [PWR-01 1P220 bridge + boost PFC study](design/AEL-002_PWR-01_1P220_BOOST_PFC_STUDY.md) and [ideal model](../../scripts/simulate_pwr01_boost_pfc.py).
+- [PWR-02 3P380 AFE study](design/AEL-002_PWR-02_3P380_AFE_STUDY.md) and [averaged dq/RK4 model](../../scripts/simulate_pwr02_afe_averaged.py).
+- Academy mapping: [00–07](../../docs/academy/AEL-002_TRACEABILITY_CH00_07.md), [08–19](../../docs/academy/AEL-002_TRACEABILITY_CH08_19.md).
+- LS product-family table differentiates iX700M 380–480VAC, iX7M 200–240VAC and iX7NH 100/200–240VAC. Exact manual PDF bodies remain inaccessible through official download endpoints; see SOURCE_REVIEW_REGISTER. Never transfer specifications between families.
+- NO STACK / NO POWER. PWR studies are not construction instructions or released ratings.

@@ -541,3 +541,7 @@ NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or har
 ## 2026-12-02 — active continuation
 
 Latest branch work includes PWR-01/02 calculation studies, ideal/averaged software models, four host regression tests, and a dedicated fast CI job. CTRL-02 isolator channel-count correction: 3× 3-forward/1-reverse isolator candidates are needed to allocate six PWM, GATE_EN and latch-clear forward channels plus two fault-return reverse channels. A targeted C11 3D-model footprint copy fix was applied after inspecting the original DRC artifact. Native hierarchical CTRL-02/03 capture remains the highest-priority unfinished task. Preserve raw event assertions and all electrical constraints. PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+## 2026-12-02 — active continuation
+
+PWR-01/PWR-02 calculation studies, ideal/averaged software models, host tests and fast CI job are now committed. CTRL-02 isolator channel allocation has been corrected to three 3F1R candidate devices. A targeted C11 footprint model-copy fix is awaiting exact-head DRC. Highest-priority unfinished work is native hierarchical KiCad CTRL-02/03 capture, followed by netlist/ERC/DRC and PWR model refinement. Preserve all raw event assertions and electrical constraints. PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.

@@ -235,3 +235,10 @@
 
 
 **18장 범위:** 모터/부하 파라미터 (R_s,L_d,L_q,\psi_f,K_t,J,B,T_c,T_L) 정의와 offline/online 식별, rank deficiency/persistent excitation, encoder PPR/CPR/x4 scaling, uncertainty propagation, evidence grade, current/speed/position tuning gates, reproducible measurement records, schema/version/CRC/rollback, 완전 풀이 가상 계산, host test 및 SIL 계획과 20 fault-injection cases. 모든 AEL-002 실물 파라미터는 TBD이며 **NO STACK / NO POWER**.
+
+## AEL-002 section-to-design traceability
+
+- [Chapters 00–07 traceability](AEL-002_TRACEABILITY_CH00_07.md)
+- [Chapters 08–19 traceability](AEL-002_TRACEABILITY_CH08_19.md)
+
+These are draft mapping documents. Verify exact section headings against each chapter file; planned sheet IDs do not imply native sheets have been captured.

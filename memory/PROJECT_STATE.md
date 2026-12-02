@@ -1956,3 +1956,17 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - LS official product family table and three manual attachment pages checked separately. PDF body download endpoints failed with "잘못된 접근입니다"; body-level specs remain unverified.
 - Native hierarchical CTRL-02/03 KiCad sheet capture remains NOT COMPLETE. Chat runtime has no kicad-cli; CI runner does. No sheet files were added without native validation.
 - NO STACK / NO POWER. PR #3/#4 Open/Draft/Unmerged.
+
+## 2026-12-02 session closeout — PWR tranche and next native capture
+
+- Latest code/docs commit before this closeout: 87c77e319396a14539fac04fa156014bc31ba535; parent at task start was 383983007f3b5da78b9a7af093ad52adf8a75554.
+- Added PWR-01 1P220 bridge+boost PFC study and ideal analytical model; PWR-02 3P380 AFE study and averaged dq/RK4 model; four host regression tests and a dedicated fast CI job.
+- Numerical spot checks: PWR-01 220VAC/50Hz gives 4.833 A estimated input current, 17.823 Vpp ideal 100Hz bus ripple, 0.974 A ideal boost-inductor ripple near half bus. PWR-02 ideal averaged loop converges with id error <0.001 A and iq≈0. Corrected nominal line current to 7.91 Arms and d-axis peak to 11.08 A. These are model-only results.
+- CTRL-02 isolator allocation corrected to 3× 3-forward/1-reverse candidate devices (6 PWM + GATE_EN + latch clear + one spare forward; two reverse fault returns). Exact parts/ratings TBD.
+- Old DRC artifact 15585033065 inspected: sole lib_footprint_mismatch is C11 C_0805_2012Metric at (90.5,107.0) mm. Library footprint contains a 3D model declaration missing from the PCB-embedded copy; matching declaration added to C11. Exact-head DRC must confirm. 40 unrouted pads remain placement-stage and are not waived.
+- Raw event log: 9,952 / 19,881 / 39,980 sign-change records at 0.5 / 0.25 / 0.125µs; ordered keys diverge at indices 6 and 0. The implementation records every adjacent-step current sign reversal. Near-zero event chatter is plausible but not proven. Preserve assertions and compare current magnitude and independent MNA conduction transitions.
+- LS family table values: iX700M AC380–480V/4.5–75kW/16.1–168A; iX7M AC200–240V/0.2–1kW/1.7–6.75A; iX7NH AC100–120V and AC200–240V/0.1–15kW/1.4–76A. Three manual attachment pages were checked separately, but PDF downloads return access error; no PDF body review is claimed.
+- Root README, AEL-002 README and Academy portal updated with new study/model/mapping links and current CAD status.
+- Native hierarchical CTRL-02/03 KiCad sheets are still NOT COMPLETE. No fabricated sheet files or connector pin numbers have been committed. This remains the highest-priority next task.
+- Pre-closeout SHA 87c77e319396a14539fac04fa156014bc31ba535: exact Push run 46848675231 and PR run 46848682452 were Pending with zero jobs at last poll. The new closeout SHA requires its own exact-head Push and PR runs.
+- PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware tests.
