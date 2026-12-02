@@ -1931,3 +1931,15 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Latest new-document HEAD 5a85939460a7466df1c80e1be6741a659d4c12cf: Push run 46847320319 and PR run 46847330040 were pending with zero jobs at last poll. They target exactly 5a85939460a7466df1c80e1be6741a659d4c12cf, not earlier SHAs.
 - Next work: native KiCad hierarchical CTRL-02/03 sheets, then PWR-01/02 documentary calculations and SIL models. Preserve all raw event assertions and electrical constraints.
 - PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware tests.
+
+## 2026-12-02 — PWR-01/PWR-02 model tranche and LS source audit
+
+- Added PWR-01 single-phase 220VAC bridge+boost PFC study and ideal analytical sizing model; added PWR-02 3-phase 380VAC AFE study and averaged dq current-loop RK4 model. All assumed efficiency, PF, input tolerance, L/R/C, PFC frequency and model limits are explicitly AEL_ASSUMPTION, not LS product ratings.
+- Added host regression tests for nominal PFC current/ripple, voltage sensitivity, AFE modulation headroom/DC-link energy and averaged dq current tracking. These scripts require CI execution before being called validated.
+- Added Academy 00–07 traceability bridge; section headings remain draft pending line-by-line reconciliation with the live chapter files. Chapters 08–19 map remains separate.
+- LS official product table separately lists iX700M AC 380–480V 4.5–75kW/16.1–168A; iX7M AC 200–240V 0.2–1kW/1.7–6.75A; iX7NH AC 100–120V and 200–240V 0.1–15kW/1.4–76A. These are family table values only, not detailed manual specifications.
+- Each official manual page/attachment was checked separately. iX700M Ver1.4 attachment metadata shows iX700M_KOR_Ver1.4_260915.pdf.pdf (2026-09-16); iX7M Ver1.3 and iX7NH Ver1.7 attachments show 260605 filenames. All three PDF download endpoints returned the site error "잘못된 접근입니다"; PDF body, pages and terminal specifications remain unverified. Never transfer model ratings.
+- Old exact SHA 6872aacf... logs were re-opened: raw event counts 9,952 / 19,881 / 39,980 at dt 0.5 / 0.25 / 0.125µs; event sequence first diverged at index 6 between first two grids and index 0 between next grids. The event count scales roughly with timestep refinement and zero crossings appear sensitive to timestep/event chatter. Keep assertions intact; investigate conduction active-set and MNA event semantics, not relax tests.
+- KiCad DRC exact old run reports category lib_footprint_mismatch; same report also lists missing connections for U1/C11 ADC_VREFHI_TBD and U1 pads 24/25. The actual footprint mismatch detail was not visible in log tail; fetch artifact/report before deciding a fix. Do not whitelist. The KiCad CLI is not installed in this chat runtime; use CI for actual ERC/DRC.
+- Existing CTRL-02/03 design contract remains a design input; native hierarchical sheet capture is still pending and must not be reported complete.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware test.

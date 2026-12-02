@@ -952,3 +952,30 @@ Source URL: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2B
 Official LS sources: https://www.lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo ; https://lsmecapion.com/bbs/board.php?bo_table=manual&page=1&sca=%EC%84%9C%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&spt=-12630&wr_id=12633 ; https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=%EC%84%9C%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&wr_id=12433 ; https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive
 
 Index metadata confirms model families and attachment names/dates only. Detailed electrical specifications remain unresolved until each exact PDF body is read.
+## 2026-12-02 — LS servo family source review (PDF body access limited)
+
+### Official product table — family-specific, not interchangeable
+
+LS Mecapion's official Drive product table lists:
+- iX700M: AC 380–480 V, 4.5–75 kW, rated current 16.1–168 A.
+- iX7M: AC 200–240 V, 0.2–1 kW, rated current 1.7–6.75 A.
+- iX7NH: AC 100–120 V and AC 200–240 V, 0.1–15 kW, rated current 1.4–76.0 A.
+Source: https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive
+
+### Manuals identified independently
+
+| Family | Manual | Official attachment metadata | PDF body status |
+|---|---|---|---|
+| iX700M | DRIVE 400[V] Ver1.4 | Page 2026-05-26; attachment [LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf, 12.3 MB, 2026-09-16 11:07:12 | Download endpoint returned "잘못된 접근입니다"; body not inspected |
+| iX7M | DRIVE Ver1.3 | Page 2023-10-24; iX7M_KOR_Ver1.3_260605.pdf, 12.4 MB, 2026-06-05 11:48:11 | Download endpoint returned "잘못된 접근입니다"; body not inspected |
+| iX7NH | DRIVE 200[V] Ver1.7 | Page 2021-05-14; iX7NH_KOR_Ver1.7_260605.pdf, 19.5 MB, 2026-06-05 11:47:26 | Download endpoint returned "잘못된 접근입니다"; body not inspected |
+
+Official pages:
+- Index: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo
+- iX700M: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652
+- iX7M: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12633
+- iX7NH: https://lsmecapion.com/bbs/board.php?bo_table=manual&page=1&sca=%EC%84%9C%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&spt=-12629&wr_id=12433
+
+### Evidence boundary
+
+The official family table differentiates iX700M 400-V, iX7M 200-V and iX7NH 100/200-V variants. This is family-level product evidence only. Do not infer detailed input current, control supply, terminal assignment, protection threshold, EMC, regeneration or derating from the manual title/table. Never transfer ratings between model families. Obtain exact PDFs through an accessible official channel before model-specific claims are approved.
