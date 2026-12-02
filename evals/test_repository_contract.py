@@ -725,7 +725,7 @@ class RepositoryContractTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         marker = '(footprint "AEL_Passives:C_0805_2012Metric"'
         start = pcb.index(marker)
-        end = pcb.index("\\n(footprint ", start + len(marker))
+        end = pcb.index("(footprint ", start + len(marker))
         c11 = pcb[start:end]
         self.assertIn('(property "Reference" "C11"', c11)
         self.assertIn("(at 90.5 107 90)", c11)
