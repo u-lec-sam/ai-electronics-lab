@@ -705,6 +705,16 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(variant_scoped_fact=variant_scoped_fact):
                 self.assertIn(variant_scoped_fact, design)
 
+        for ix700m_evidence_boundary in (
+            "DC24V/DC24G",
+            "DC535–675 V",
+            "does not specify allowable DC input tolerance/current/power",
+            "does not identify C1/C2 as the iX700M control-power terminals",
+            "Do not transfer the presentation's nominal DC24V to AEL-002",
+        ):
+            with self.subTest(ix700m_evidence_boundary=ix700m_evidence_boundary):
+                self.assertIn(ix700m_evidence_boundary, design)
+        self.assertIn("AEL-002 upstream source contract remains TBD", design)
 
     def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
