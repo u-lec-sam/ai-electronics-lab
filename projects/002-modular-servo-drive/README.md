@@ -14,6 +14,7 @@
 ## Product baseline and lecture-to-design map
 
 - [AEL-002 product baseline + Engineering Academy traceability](design/AEL-002_PRODUCT_BASELINE_AND_ACADEMY_TRACEABILITY.md): provisional 1P220/1-kW and 3P380/5-kW product targets, input-specific power modules, auxiliary supply assumption, interface targets, circuit-sheet plan, and Chapters 00–19 mapping to actual design blocks. Values marked `AEL_ASSUMPTION` are design-start assumptions, not LS specifications or released ratings.
+- **새 기준선 해석:** 기존 문서의 `TBD`는 제조사 확인 전의 확정 사양에 관한 표현이다. AEL2-PB-001 Rev.A는 설계를 진행하기 위한 잠정값을 별도로 부여한다. 24 VDC/18–30 VDC는 제어보드 보조전원 입력의 AEL 가정이며, BOOSTXL의 12–60 VDC EVM 입력이나 LS iX7 입력 사양과는 전혀 다른 전원 경계다.
 ## 1. 제품 목표
 
 특정 모터 하나에 종속된 컨트롤러가 아니라, 모션 제어 인터페이스·펌웨어 아키텍처·진단·모터/피드백 설정 모델을 공유하고 전력단은 독립적으로 용량을 정할 수 있는 서보 드라이브 제품군을 장기 목표로 한다.
