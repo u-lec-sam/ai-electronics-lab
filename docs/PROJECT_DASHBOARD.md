@@ -507,3 +507,10 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - TI tape-and-reel A0/B0/K0 values are carrier-pocket dimensions and are explicitly excluded from PCB pad geometry.
 - A generic TI PJM / R-PQFP-G100 mechanical drawing was found, but its mapping to the device's PZ package is not established. It is not used to release the footprint.
 - New source-audit document records known/unknown dimensions and the exact release gate. U1 footprint remains provisional.
+
+
+## 2026-12-02 — current engineering release gates
+
+- Added [F280039C PZ package/footprint evidence audit](../projects/002-modular-servo-drive/hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md): nominal 16 × 16 mm package envelope and 14 × 14 mm body are confirmed, but exact PZ land-pattern dimensions remain unverified. U1 footprint stays provisional.
+- AEL-002 preliminary design section 7 now distinguishes completed symbol/pin audit and prior CI checks from unfinished package land pattern, analog reference/return strategy, reset/boot/JTAG, external interface, routing/BOM and target build gates.
+- Current candidate HEAD before this status refresh: `9b5b781de4e4de183fcbf676a29da502c093ee3a`; latest exact-head Push #46795626346 was pending at last check. No exact-SHA PR-triggered CI was found.

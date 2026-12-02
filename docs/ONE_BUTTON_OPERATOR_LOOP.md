@@ -26,23 +26,25 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 기술 교정 + AEL-002 제어보드 인터페이스 설계 진전
+### Chapter 07 교차 검토 + AEL-002 PZ/전원·인터페이스 설계 게이트
 
-**최신 확인 HEAD:** `a70a6404fba04b9767d074b2b926acf1554f22d7`; Push run #46794969867 (exact SHA) pending at last check. Earlier pending run #46793386636 was superseded/cancelled by the new push; do not transfer its status.
+**최신 branch HEAD:** `9b5b781de4e4de183fcbf676a29da502c093ee3a`; Push run #46795626346 (exact SHA) pending at last check. The previous exact-head Push run #46795154212 was cancelled when the newer commit was pushed; its status is not transferable.
 
-**완료된 이번 주기 산출물**
-- Chapter 07: 학습 경로, 6개 계산 문제, 정답·단위 검산, 자기 점검표를 추가했다.
-- AEL-002: native KiCad capture baseline과 C1–C10/R1/R2 pad-net map을 문서화했다. preliminary design의 stale “KiCad 파일 없음” 설명을 현재 상태로 교정했다.
-- 변경 파일은 exact commit에서 다시 가져와 blob SHA를 확인했고, 8개 파일 변경 diff를 확인했다.
+**완료된 산출물**
+- Chapter 07: learning path, six worked exercises/answers, unit checks and self-assessment rubric. The voltage/current/power definition sentence was corrected after review.
+- AEL-002: native KiCad capture baseline, 13-component pad-net mapping, inherited exact-head KiCad validation and remaining-gate register.
+- PZ package audit: confirmed nominal package/body envelope but did not guess the exact land pattern; U1 remains provisional.
+- Preliminary design's stale “no KiCad files” statement was corrected and its release gates are now status-tracked.
 
-**다음 개발 작업**
-1. Chapter 07의 수식·독음·가정과 참고자료를 독립 교차검토하고, 잘못된 초심자 설명을 발견하면 바로 수정한다.
-2. AEL-002 schematic의 C5 AGND/GND 경계, provisional PZ footprint, VREFHI/VREFLO, reset/debug 및 외부 인터페이스 release gates를 source-backed decision log로 정리한다. 근거 없는 tie/pin/부품값은 만들지 않는다.
-3. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. wall/CPU timing을 실제 계측하기 전까지 원인을 확정하지 않는다.
+**다음 개발**
+1. Chapter 07: independently review formula assumptions, terminology, worked answers and references; keep chapter completion unchecked until the full lesson/source review passes.
+2. AEL-002: source-review VREFHI/VREFLO, VSSA/AGND return strategy, VREGENZ, XRSn/reset and boot/JTAG requirements. Update the schematic only when exact source requirements support the change.
+3. Obtain the exact PZ package drawing or manufacturer-approved CAD/land pattern; compare dimensions and orientation before replacing the provisional footprint.
+4. Q_rr stress-only/no-feedback test runtime remains a separate bounded diagnosis. Measure before optimizing; preserve assertions and model invariants.
 
-**CI/기록:** 각 작업 주기 후 branch HEAD 재조회, expected-SHA 보호 commit, 모든 변경 파일 재조회·diff, 새 exact-head Push CI와 PR CI 별도 확인. pending/timeout/cancelled는 pass가 아니다.
+**검증:** expected-SHA protected commit, refetch all changed files, inspect diff, and verify new exact-head Push and PR-triggered CI independently. Pending/cancelled is not pass.
 
-**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. iX7 220 VAC single-phase와 380 VAC three-phase 변형 구분. Q_rr stress-only/no-feedback, six-diode KCL/branch constraints, reduced two-diode DCM/full six-diode MNA 경계 유지.
+**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. Preserve six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM/full six-diode MNA boundary, and iX7 220 VAC single-phase / 380 VAC three-phase product distinction.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 

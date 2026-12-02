@@ -1509,3 +1509,8 @@ The new learner-path wording was corrected: voltage is energy per unit charge, c
 - TI SPRSP61C Rev. C Package Information confirms TMS320F280039C PZ (LQFP, 100), nominal 16 mm × 16 mm package envelope including leads and 14 mm × 14 mm body. It does not establish the exact PCB land pattern in the package summary.
 - TI tape/reel A0/B0/K0 values are carrier cavity dimensions, not PCB pad dimensions. A generic PJM / R-PQFP-G100 drawing was not proven to map to PZ and was excluded from the footprint decision.
 - Added `F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md`. Current U1 footprint remains provisional; no pad geometry was guessed or released. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — AEL-002 release-gate status
+
+The 100-pin F280039C symbol and pin electrical-type audit are complete; prior KiCad CI validated 43/43 intended schematic and PCB pad-net assignments with ERC 0/0 and DRC 0 geometry. Exact PZ land-pattern geometry remains unverified, so U1 footprint remains provisional. Analog reference/return, reset/boot/JTAG finalization, external interfaces, routing/BOM and exact SysConfig/target build remain open. New package audit and status matrix were recorded in the current branch. **NO STACK / NO POWER**.

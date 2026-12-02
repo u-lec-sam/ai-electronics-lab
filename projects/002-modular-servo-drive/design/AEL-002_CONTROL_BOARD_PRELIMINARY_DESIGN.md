@@ -138,24 +138,22 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 
 ## 7. Native KiCad 캡처 이후의 릴리스 검증 게이트
 
-현재 native schematic/placement PCB 캡처는 존재한다. 다음 항목은 회로·PCB를 제조 가능한 상태로 승격하기 전에 닫아야 할 검증 게이트다:
-1. PZ 100-pin symbol을 TI SPRSP61C Rev. C pin diagram/table에 대조해 자체 라이브러리로 만든다.
-2. symbol pin number와 TI package pin number 1:1 audit를 수행한다.
-3. exact footprint body/pitch/land pattern을 TI package drawing과 대조한다. LQFP100은 nominal package 16 × 16 mm, body 14 × 14 mm이나 pad geometry는 package drawing으로 확인해야 한다.
-4. all power pins, VREGENZ, XRSn, boot pins, JTAG, analog references, decoupling을 독립 검토한다.
-5. external 3V3 source isolation and power sequencing, external interfaces, ESD and return paths를 정한다.
-6. 회로도 작성 후 ERC, PCB layout 후 DRC, pin-to-pad audit, schematic/PCB consistency, BOM audit를 수행한다.
+현재 native schematic과 placement-only PCB capture는 존재한다. 아래 표는 완료된 캡처 작업과 제조 가능한 설계로 승격하기 전에 남은 검증을 구분한다.
 
-**현재 Native KiCad 캡처 상태 (2026-12-02):** `hardware/AEL-002_CONTROL_BOARD.kicad_sch`와 `hardware/AEL-002_CONTROL_BOARD.kicad_pcb`가 저장소에 존재한다. MCU 전원·reference·reset·JTAG 및 C1–C10/R1/R2의 13-component preliminary capture다. 정확한 blob SHA, pad-net mapping, CI ERC/DRC 결과와 미해결 항목은 [AEL-002 native control-board capture baseline](../hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md)에 기록한다. 따라서 “KiCad 파일이 없다”는 이전 문구는 더 이상 유효하지 않다.
+| Gate | 상태 | 근거 / 남은 일 |
+|---|---|---|
+| 100-pin PZ symbol 생성 및 pin number/name 구성 | <badge>완료</badge> | Native symbol `AEL_MCU:TMS320F280039C_PZ`에 100개 핀 정의 |
+| SPRSP61C Rev. C pin attributes / electrical type 감사 | <badge>완료</badge> | 100-row `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`; GPIO와 alternate mux type 구분 |
+| Schematic pin-to-net / PCB pad-net mapping | <badge>CI 검증</badge> | 이전 exact-head KiCad CI에서 43/43 + 43/43; 현재 native CAD blob은 동일 |
+| ERC / DRC geometry | <badge>CI 검증</badge> | 이전 exact-head KiCad CI ERC 0/0, DRC 0 geometry; 37 pads remain unrouted |
+| Exact PZ land pattern | <badge color="warning">미완료</badge> | [PZ package audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md); package envelope only, U1 footprint remains provisional |
+| VDDIO/VDD/VDDA/VSSA/VREFHI/VREFLO and VREGENZ review | <badge color="warning">진행 중</badge> | Current local decoupling/reset capture exists; reference pin configuration, return strategy and complete source-backed power review remain open |
+| XRSn / reset / boot / JTAG final contract | <badge color="warning">진행 중</badge> | Preliminary reset pull-up and optional DNP filter/JTAG TMS pull-up captured; supervisor, boot-state and header contracts require final review |
+| External PWM/fault, ADC/sensor, eQEP/encoder, MCAN interfaces | <badge color="warning">미완료</badge> | Voltage levels, protection, isolation, connectors and external equipment requirements remain TBD |
+| PCB routing, BOM and manufacturing release | <badge color="warning">미완료</badge> | No copper routing; placement-only CAD checkpoint |
+| C2000Ware/SysConfig exact-device export and target firmware build | <badge color="warning">미완료</badge> | No generated exact-device configuration or target build claimed |
 
-현재 확인된 경계:
-- KiCad CI는 43 schematic pin-to-net 및 43 PCB pad-net assignment를 검사했고 ERC 0 errors/0 warnings, DRC 0 geometry violations, 37 unconnected pads, 0 footprint errors를 보고했다. 37 pads는 placement-only checkpoint의 미배선 상태다.
-- U1 footprint는 provisional이다. [F280039C PZ package/footprint evidence audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md)에 따르면 TI datasheet는 16 × 16 mm package envelope와 14 × 14 mm body만 확인해 주며, exact PZ land pattern은 아직 source-closed가 아니다.
-- C5 return은 AGND, 나머지 decoupling return은 GND다. AGND/GND tie를 임의로 만들지 않는다.
-- PWM/fault, ADC front end, encoder/eQEP, MCAN external circuits/connectors는 전기적 계약과 isolation requirements가 확정될 때까지 TBD다.
-- C2000Ware/SysConfig exact-device generation, firmware target build, PCB routing, BOM release는 아직 완료되지 않았다.
-
-이 상태를 “회로도/PCB 완성” 또는 제조 승인으로 부르지 않는다. 다음 개발은 capture baseline의 미해결 gate를 하나씩 닫되, 외부 전압·커넥터·절연·부품값을 임의로 확정하지 않는 것이다.
+이 상태를 “회로도/PCB 완성” 또는 제조 승인으로 부르지 않는다. 다음 개발은 남은 gate를 source-backed evidence로 닫되, 외부 전압·커넥터·절연·부품값을 임의로 확정하지 않는 것이다. **NO STACK / NO POWER**.
 
 ## 8. 검토 근거
 
