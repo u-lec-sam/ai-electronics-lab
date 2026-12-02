@@ -39,3 +39,15 @@ A robust placement checkpoint should compare the exported KiCad XML netlist (gen
 Adopt the netlist-to-PCB comparison as the required CI evidence gate. First retrieve CI for the latest exact PR #3 head and inspect the new test and KiCad jobs/artifacts. If the connector still cannot expose exact-head Push runs, report that limitation without treating an earlier run as equivalent. Separately obtain the upstream auxiliary source contract before selecting any input topology, regulator or protection component.
 
 **Safety:** NO STACK / NO POWER.
+
+
+
+## 2026-12-02 — PR DRC failure root cause and corrective C11 placement
+
+- Retrieved the complete KiCad job log for PR run #1459 / workflow run ID 46812310240, synthetic merge SHA 43f5b16668481d565375e6f5bf89362847ee900d. Netlist export and both schematic-to-PCB mapping checks passed (47/47 assignments across 14 components/footprints); ERC passed. DRC found exactly two violations and 40 unconnected pads.
+- `courtyards_overlap`: U1 at (100,100) overlaps C11 at (91,108). U1's provisional courtyard spans x=91.7..108.3 mm and y=91.7..108.3 mm. C11's 3.0×1.9 mm courtyard at (91,108), rotated 180°, intersects the lower-left U1 courtyard corner.
+- `lib_footprint_mismatch`: C11's embedded footprint had TDK-specific description/tags while the custom AEL_Passives library copy retained generic description/tags. Pad numbering and nominal 0.80×1.05 mm pad geometry at ±0.925 mm were the same. The library metadata has now been aligned to the embedded candidate footprint; exact KiCad DRC must confirm whether the mismatch is resolved.
+- Corrective placement candidate moves C11 to (90.5,107), rotated 90°. Its rotated courtyard horizontal half-span is 0.95 mm, so the right edge is 91.45 mm, leaving 0.25 mm to U1's left courtyard edge at 91.7 mm. Pad 1 remains ADC_VREFHI_TBD and faces the U1 VREF pins. This is a provisional CAD geometry correction, not a footprint/package/manufacturing release.
+- The placement validator was not weakened: it still rejects every category except expected `unconnected_items`, requires zero geometric violations, exactly 40 unconnected pads and zero footprint errors. The 40 unconnected pads are expected at this no-copper checkpoint and are not to be hidden.
+- Updated C11 library metadata, PCB placement, baseline audit and added a regression test for the courtyard clearance and library metadata. The regression test and DRC correction have not yet been executed by exact-head CI. Current corrective PCB blob: `2a7b1a715331a927f60dc381a4a621ce8e3e5845`.
+- **NO STACK / NO POWER.** No physical assembly, copper routing, energization, motor drive, HIL or hardware tests.
