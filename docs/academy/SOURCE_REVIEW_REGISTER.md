@@ -889,3 +889,7 @@ Design boundary: no external reference IC or sensor scaling is selected. C11 now
 
 
 | C11 provisional VREF bypass capacitor: TDK C2012X7R1A475K125AC | TDK official product page: https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1A475K125AC | TDK characterization sheet: https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1a475k125ac.pdf | Product page lists 4.7 µF ±10%, 10 V, X7R, 0805 (2.00×1.25×1.25 mm), Production. Reference curve shows about -8% at 3.2 V; curve is typical/reference only. Candidate, not final approval; verify guaranteed effective C ≥2.2 µF with manufacturer approval sheet. The thinner K085AC is NRND and its alternate interchangeability is not guaranteed: https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1A475K085AC |
+
+### C11 footprint geometry / qualification caveat
+
+TDK product data for C2012X7R1A475K125AC classifies it as Commercial Grade, AEC-Q200 = NO, with reflow land-pattern ranges PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm. The current AEL_Passives 0805 footprint uses 1.0×1.25 mm pads / 0.9 mm gap and is provisional pending direct PA/PB/PC geometry mapping. Do not use this candidate if automotive qualification is required.
