@@ -114,4 +114,4 @@ TDK's product page classifies the candidate as Commercial Grade and AEC-Q200 = N
 
 ## 14. Current 0805 footprint geometry gate
 
-The custom footprint uses nominal pads 1.0×1.25 mm with a 0.9 mm gap. TDK's reflow PA/PB/PC ranges are listed in the VREF design gate; the exact dimension mapping is not yet confirmed. Compare the footprint directly against TDK's recommended land-pattern drawing before release. Current DRC must show 0 geometric violations and the expected 40 unconnected pad islands; any count or geometry difference must be investigated rather than accepted by changing thresholds.
+The custom footprint uses the midpoint of TDK's reflow ranges: PA (pad gap) 1.05 mm, PB (pad width) 0.80 mm, PC (pad length) 1.05 mm. Each pad is 0.80×1.05 mm at ±0.925 mm center offset. Exact KiCad DRC and assembly review remain required. Current DRC must show 0 geometric violations and the expected 40 unconnected pad islands; any count or geometry difference must be investigated rather than accepted by changing thresholds.
