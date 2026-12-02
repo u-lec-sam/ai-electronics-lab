@@ -390,7 +390,7 @@
   (instances (project "AEL-002_CONTROL_BOARD" (path "/a1002000-0000-4000-8000-000000000001" (reference "R1") (unit 1))))
  )
 
-(label "ADC_VREFHI_TBD" (at 109.22 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000545"))
+(label "ADC_VREFHI_TBD" (at 109.22 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000549"))
 (label "ADC_VREFHI_TBD" (at 109.22 74.93 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000546"))
 (label "ADC_VREFHI_TBD" (at 224.79 171.45 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000547"))
 (label "AGND" (at 224.79 179.07 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000000548"))
