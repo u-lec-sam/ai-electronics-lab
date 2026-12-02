@@ -140,3 +140,31 @@ Official references found in this research pass:
 - iX7NH Korean manual PDF: https://asseti.ls-electric.com/uploads/document/16401412453260/%5BLSMecapion%5D%2BiX7NH_KOR_Ver1.1_210830.pdf
 
 Do not infer the exact iX7NH control-power ratings apply to iX700M or iX7M. Do not infer galvanic isolation merely from separate C1/C2 control-power terminals. NO STACK / NO POWER.
+
+
+## 10. iX7 reference-family evidence — separate AC control-power precedent, not an AEL input decision
+
+The exact iX7 variant matters. The official LS Mecapion **iX7NH Korean manual Ver.1.1 (2021-08-30)** provides a useful, bounded precedent:
+
+- The product-configuration drawing identifies separate main-power terminals L1/L2/L3 and control-power terminals C1/C2. The manual labels C1/C2 as control-power input terminals.
+- For the documented **100 W–3.5 kW / 200-V class** wiring diagram, the main-power wiring is AC 200–240 V. The manual's internal block diagram for the 100–400 W / 200-V class separately shows AC 200–240 V applied to the C1/C2 control-power input path.
+- Alarm AL-43 (control-power failure) specifies checking the voltage **between C1 and C2** within 200–240 Vac. This is model/manual-specific evidence, not a rating for every iX7NH size or every iX7-family model.
+- The manual's iX7NH family product information lists AC 100–120 V and AC 200–240 V input variants. Do not combine those family-level input variants with the narrower C1/C2 table entry and claim all variants share one control-power range.
+
+**What this evidence does and does not mean:**
+
+1. It confirms that at least the cited iX7NH 200-V configurations use a distinct AC control-power input interface in addition to the main-power terminal group. This is a useful product architecture precedent for separately defining main and control power.
+2. It does **not** establish that C1/C2 is a SELV/PELV low-voltage output, a DC auxiliary rail, or a galvanically isolated supply. The cited terminal and alarm evidence alone does not establish the isolation barrier, insulation class, working voltage, creepage/clearance or internal power-conversion topology.
+3. It does **not** authorize using 200–240 Vac on the AEL-002 control board. AEL-002 still has no approved upstream auxiliary source contract or mains-derived control-power design.
+4. Do not transfer iX7NH values to iX7M or iX700M. Retrieve the exact applicable model/revision manual before making any variant-specific comparison. The product-family distinction is a research boundary, not a source of AEL-002 ratings.
+
+**AEL-002 implication:** add “separate AC control-power input, iX7NH-specific precedent” as a documented system-level alternative to the existing external regulated DC, separate DC auxiliary, isolated main-module auxiliary, and offline AC/DC concepts. Keep it outside the low-voltage control-board implementation scope until a product-level decision explicitly chooses it and a separate safety-reviewed power architecture is authorized. No AC input connector, fuse, rectifier, converter, isolation rating or protection component is selected here.
+
+Sources (official LS Mecapion / LS Electric material):
+- iX7NH Korean manual Ver.1.1, product configuration / C1-C2 terminal description: https://sol.ls-electric.com/uploads/document/16401412453260/_LSMecapion_%20iX7NH_KOR_Ver1.1_210830.pdf (printed §1, product configuration).
+- Same manual, §3.3.1 internal block diagram, 100–400 W / 200-V class: https://sol.ls-electric.com/uploads/document/16401412453260/_LSMecapion_%20iX7NH_KOR_Ver1.1_210830.pdf#page=67.
+- Same manual, §3.4.1 power wiring diagram, 100 W–3.5 kW / 200-V class: https://sol.ls-electric.com/uploads/document/16401412453260/_LSMecapion_%20iX7NH_KOR_Ver1.1_210830.pdf#page=70.
+- Same manual, AL-43 control-power failure check (C1-C2 200–240 Vac): https://sol.ls-electric.com/uploads/document/16401412453260/_LSMecapion_%20iX7NH_KOR_Ver1.1_210830.pdf#page=364.
+- LS Mecapion iX7NH product family listing: https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive&wr_id=11.
+
+**Conclusion unchanged:** this precedent improves the comparison but does not resolve the AEL-002 upstream source. Preserve +3V3_MCU as mandatory, +5V_IF as conditional, +5V_BUS_ISO as conditional on isolated bus loads, and +1V2_CORE as internal VREG. No upstream source is selected. **NO STACK / NO POWER.**
