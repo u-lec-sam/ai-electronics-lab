@@ -1555,3 +1555,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Experiment record: [0006-resistive-zero-event-diagnostic.md](../docs/experiments/0006-resistive-zero-event-diagnostic.md). Probe now emits event-key diagnostics while preserving all original assertions.
 - Chapter 07's six worked exercises and AEL-002 capture/PZ audit remain available; Chapter 07 source review remains open; PZ land pattern is unresolved and U1 footprint provisional.
 - **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
+
+
+## 2026-12-02 — persistence branch / PR and CI refresh
+
+- Exact CI evidence applies to tested parent SHA `90239a99d285682dd902854e7bc18c0dba54d8ba`, Push run #46797207876: Qrr, Lian and KiCad success; resistive event probe failure; scaffold cancelled. See Experiment 0006.
+- Diagnostic and state records were committed on a temporary branch and fast-forwarded to the active branch using an expected-SHA lease. The active branch was at `9ace4635a2d06342aae4f9f231ecd66034dc73c4` immediately before this final state refresh.
+- PR #3 and PR #4 were both re-queried with `is:open draft:true`; both are Open/Draft and remain unmerged.
+- For pre-refresh SHA `9ace4635a2d06342aae4f9f231ecd66034dc73c4`, combined commit status returned no contexts and the PR-triggered workflow-run query returned no runs. The available connector does not expose Push-run listing for this SHA; therefore its Push CI and PR CI are both unverified. Do not transfer run #46797207876 results from parent SHA.
+- Latest code change in the diagnostic chain adds event-key counts and first-difference output to `scripts/profile_resistive_zero_event.py`; all convergence assertions remain intact.
+- **NO STACK / NO POWER**; no local-device access; never merge PR #3/#4.
