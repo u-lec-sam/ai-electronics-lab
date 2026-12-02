@@ -26,28 +26,28 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 검증 + AEL-002 설계 + resistive zero-event 진단
+### AEL-002 iX700M source contract + six-diode event convergence
 
-**기준 SHA:** `90239a99d285682dd902854e7bc18c0dba54d8ba`. Exact-head Push #46797207876 completed with mixed job results; refresh branch HEAD and Push/PR CI separately after each new commit.
+**Baseline:** active branch candidate SHA `12f5b7daeede73df211d4d37847434f9c5d81762`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Refresh the branch ref and exact-head Push/PR CI separately after each commit.
 
-**완료 산출물**
-- Chapter 07: 학습 경로, 7개 계산 연습, 정답/단위 검산, 자기 점검표. Source-by-source and independent technical review remain open.
-- AEL-002: native control-board capture baseline, C1–C10/R1/R2 pad-net mapping, PZ package evidence audit. Exact PZ land pattern remains unverified; U1 footprint provisional.
-- CI: exact-head Qrr probe, Lian regression and KiCad jobs succeeded. Qrr is not the stalled test.
+**Verified product evidence**
+- Official LS Mecapion 2024-04-01 iX7M/iX700M presentation shows iX700M control-power terminals DC24V/DC24G, separate from 3-phase AC380–480V main input and DC535–675V DC link. This is comparator-only nominal DC24V evidence; input tolerance/current/power, startup/hold-up/brownout, transient/EMI, ambient and isolation are unspecified. The slide does not call the terminals C1/C2.
+- Official iX700M DRIVE 400[V] Manual Ver.1.4 is listed, but the official attachment returns “잘못된 접근입니다”. Exact Ver.1.4 terminal/input/sequence/isolation details remain TBD.
+- Do not transfer iX700M DC24V to AEL-002 or iX7NH/iX7M. AEL-002 upstream source contract remains TBD. Preserve +3V3_MCU mandatory, +5V_IF conditional, +5V_BUS_ISO conditional isolated, and +1V2_CORE internal. Native KiCad files still have no auxiliary input or +5-V rails.
 
-**확인된 문제**
-- Resistive-zero-event probe completed the 0.50/0.25/0.125 µs simulations in 1.524/3.172/6.441 s but failed the unchanged event-key equality assertion. Recorded event counts were 9,952/19,881/39,980; event topology is timestep-sensitive and requires diagnosis.
-- Scaffold was cancelled at 30 minutes after the Qrr unittest printed OK; no following test-start line or unittest summary exists. The next name-sorted method is the resistive zero-event test, but its isolated calls complete in ~11 s, so this does not explain the full-suite cancellation. Root cause remains unconfirmed.
-- C syntax, parameter schema, parameter-store and payload-codec stages were skipped on this exact run.
+**CI diagnosis**
+- Push #46797207876 on SHA 90239a99...: Qrr success, Lian success, KiCad success, resistive-zero-event failure, scaffold cancelled. KiCad netlist/ERC passed; DRC 0 geometric violations / 37 expected unrouted pads / 0 footprint errors. Artifact 15565502614.
+- Older PR #1459 DRC validator failure categories courtyards_overlap and lib_footprint_mismatch belong to an older synthetic merge SHA 43f5b166... / PR head 3460e3..., not the later Push #46797207876.
+- Raw current-zero events were 9,952 / 19,881 / 39,980 at 0.50 / 0.25 / 0.125 µs. The unchanged ordered event-key assertion failed; this is timestep-sensitive raw sign-crossing chatter/over-counting, not yet the physical commutation sequence.
+- Scaffold was cancelled at 30 minutes after Qrr printed OK; no later test start or final unittest summary exists. The isolated event probe takes ~11 s and does not explain the full-suite cancellation. Root cause remains unconfirmed.
 
-**다음 개발**
-1. Use the updated probe's event-key count/first-difference diagnostics; preserve every existing assertion and threshold.
-2. Isolate the exact unittest method and compare it with the script; compare event sequences against independent active-set MNA before changing event detection.
-3. Add per-test timeout/heartbeat localization without reducing the 30-minute suite timeout or skipping tests.
-4. Continue Chapter 07 source review and AEL-002 VREFHI/VREFLO, AGND, reset/boot/JTAG evidence closure.
+**Next work and acceptance**
+1. Obtain an inspectable official iX700M Ver.1.4 or other official model-specific LS source for permissible DC24V range/current/power, startup/hold-up, transients, ambient and isolation. If unavailable, retain the source-access blocker and leave these fields TBD.
+2. Compare raw zero-crossings with hysteretic diode conduction-state transitions and the independent active-set MNA reference. Preserve raw-event assertions, KCL, all six diode branch constraints and waveform thresholds; do not weaken the test.
+3. Localize the full-suite stall using per-test heartbeat without skipping tests or reducing the 30-minute timeout.
+4. Re-run and inspect exact final SHA Push and PR CI separately. The pending PR run #1504 belongs to prior SHA 9a233552... only; current candidate 12f5b7... had no PR runs/status contexts returned and Push CI enumeration is unavailable through the current connector.
 
-**안전·모델:** NO STACK / NO POWER; no local-device access; PR #3/#4 Open/Draft/Unmerged; never merge. Preserve six-diode KCL/branch constraints, Qrr stress-only/no-feedback and reduced two-diode DCM/full six-diode MNA boundary.
-
+**Safety/review:** NO STACK / NO POWER; no local-device access, assembly, energization, motor drive, HIL or hardware tests. PR #3 and #4 stay Open/Draft/Unmerged; never merge.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
@@ -191,113 +191,7 @@ The control-board power-entry topology cannot be selected without the actual ups
 Every substantive response must include both buttons with identical prompt text:
 
 ```text
-Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact branch HEADs and CI, docs/PROJECT_DASHBOARD.md, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Keep equations human-readable: provide a plain-text/Unicode equation, Korean verbal reading, symbol definitions, units and assumptions; never leave raw LaTeX commands as the only presentation. Do not rely on prior chat summaries when GitHub can be checked. Execute the next Academy task, currently convert Chapter 04 AC circuits and three-phase power after reading its entire source, cross-checking authoritative references, and preserving equation meaning in Korean plain-text/Unicode. Include Korean readings, symbol/unit definitions, conditions, semantic review, learning rationale and AEL-002 applications for every core equation. Keep the separate AEL-002 upstream auxiliary source contract as an unresolved product blocker for a later task; do not assume 24 V, 48 V or mains-derived auxiliary power. Preserve NO STACK / NO POWER. Inspect actual native files and CI evidence; require CI to compare the just-exported schematic netlist against every connected native PCB pad; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
-```
-
-
-## 2026-11-30 — native schematic/PCB cross-check requirement
-
-The native PCB currently contains 13 footprints and 43 connected pad-net assignments at the audited starting revision. That is a PCB-only observation, not a schematic-to-PCB match. CI must pass the netlist exported from the native schematic into the PCB validator and compare the complete connected pin/pad mapping in both directions. The former static PCB expectation table was removed from the cross-check path; its regression tests and exact-head CI remain pending until the current branch tip is validated.
-
-
-## AEL-002 reference product — do not ask again
-
-The user has explicitly identified the LS Mecapion iX7 series as the reference product family. Research official iX7 variant manuals first; distinguish iX700M (380–480 VAC family), iX7M (200–240 VAC), and iX7NH (100–120/200–240 VAC). AEL-002's stated target remains three-phase 380 VAC and single-phase 220 VAC. Do not apply one variant's ratings to another or assume control-power isolation from terminal separation alone. Never ask the user again which product example they meant.
-
-
-## 사용자용 문서 가독성 및 운영 확인 개선 — 2026-11-30
-
-- GitHub는 단순 저장소가 아니라 사용자가 스마트폰에서 직접 읽고 현재 상태를 파악하는 기본 문서 포털이다. 모든 설명은 한국어 우선, 짧은 문단, 적절한 제목·목록·최소 열 표로 작성한다.
-- 수식은 일반 텍스트/Unicode를 기본으로 한다. 핵심 수식마다 읽기, 기호 정의, 단위, 적용 조건, 원문 의미 동등성, 설계 사용 예를 제공한다. LaTeX 소스만 제시하지 않는다.
-- 각 주요 이론·법칙·수학 도구·부품 특성에는 왜 배워야 하는지, 실제 설계에서 어디에 쓰는지, 어떻게 확인하는지, 한계가 무엇인지 설명한다.
-- 상시 확인(기본 브랜치/작업 HEAD/PR #3/exact-head CI/공통 운영 문서/안전 경계/최근 미완료 기록)과 상황별 확인(교육·수식·회로·PCB·펌웨어·부품·CI·출처 조사)을 분리해 [운영 확인 매트릭스](OPERATING_CHECK_MATRIX.md)에 기록했다.
-- 세부 작성 기준은 [GitHub 문서 가독성 표준](GITHUB_DOCUMENTATION_STANDARD.md)을 따른다. 변경한 파일은 GitHub에서 다시 읽고 검증 수준을 분리해 기록한다.
-
-
-## 2026-12-01 — Chapter 04 active task (equation conversion complete; final exact-head CI pending)
-
-**Task:** Continue the sequential Engineering Academy readability and technical review with Chapter 04, AC circuits and three-phase power.
-
-**Required start checks:** refresh main, PR #3/#4, branch HEAD, exact-head Push/PR CI, operating matrix and current active-task documents; read the entire Chapter 04 source, lesson checklist, language policy/audit, source register, and related AEL-002 AC input architecture and iX7 variant source records.
-
-**Scope:** preserve AC peak/RMS/phase/phasor meanings, frequency/period, impedance and power-factor definitions, balanced three-phase line/phase relationships, active/reactive/apparent power, sign conventions and all applicability assumptions. Use Korean plain-text/Unicode equations and per-equation reading, symbols, units, conditions, semantic check, why it matters and AEL-002 application. Distinguish educational examples from product ratings.
-
-**Acceptance:** full source comparison; source register update; chapter-specific audit/checklist; regression tests; GitHub re-fetch of changed files; exact final HEAD CI verified. Report only tests actually executed. PR #3 remains Open/Draft/Unmerged; no rebase/merge without explicit approval. **NO STACK / NO POWER**.
-
-## 2026-12-01 — Chapter 04 execution correction
-
-The active Academy task remains Chapter 04 AC circuits and three-phase power. The upstream auxiliary power source contract is a deferred AEL-002 product blocker, not the current active task. Do not allow the older auxiliary-power heading to override the latest Chapter 04 queue entry.
-
-Chapter 04 was fully re-read. Its previous AEL-002 text incorrectly described a first 24–48 VDC prototype as the product baseline. The chapter's AEL-002 section, exercises and answers were corrected to the LS Mecapion iX7 series reference and the separate single-phase 220 VAC / three-phase 380 VAC product requirements. Exact SKU and phase capability remain TBD pending model-specific official manuals. BOOSTXL low-voltage evaluation context is kept separate.
-
-The Chapter 04 source register, review checklist and equation audit were updated. A regression test was added. First run #1109 exposed an assertion wording mismatch (the test expected bold markdown not present in the actual heading); the assertion was corrected in the next commit. Do not claim the corrected test passes until exact-head CI for the corrected SHA completes.
-
-## 2026-12-01 — Chapter 04 conversion closeout and next queue
-
-**Current state:** the full Chapter 04 readability conversion is now implemented and GitHub-re-fetched. All 81 display-math blocks and 107 inline math expressions were converted to plain-text/Unicode. The chapter contains 21 core-equation reading cards with Korean reading, symbols/units, applicability, semantic/dimensional check, learning rationale and AEL-002 application. The examples and answer values were recomputed.
-
-**CI distinction:** Push CI #1112 passed at exact SHA `da01e3f210ae3f42992158c86c93704a2305a433` with 71 tests and KiCad checks. That SHA predates the full Chapter 04 conversion and the four new conversion regression tests. The new tests have been added but must not be marked passed until Push CI for the final current SHA completes. PR-triggered CI remains a separate check; a missing PR run is not success.
-
-**Product-source limitation:** LS Mecapion official product listings and model-specific manual post metadata for iX700M Ver1.4, iX7M Ver1.3 and iX7NH Ver1.7 were found. The manufacturer PDF download endpoint returned an invalid-access error, so model-specific input phase/wiring and exact SKU tables remain unverified and TBD. Do not claim PDF-body review. AEL-002 remains the user's iX7-series product reference with separate single-phase 220 VAC and three-phase 380 VAC input requirements; no single-SKU dual-input assumption. BOOSTXL 24–48 VDC remains separate.
-
-**Chapter 04 closeout:** Push CI #1129 completed successfully on exact SHA `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`; 75 tests, all Chapter 04 tests, and KiCad jobs passed. Dashboard/state/checklist and changed files were re-fetched. PR-triggered CI was not observed and remains unverified.
-
-**Next active Academy task:** Chapter 05 — magnetism, induction and motor fundamentals. Re-read the complete chapter, source register, checklist, related AEL-002 motor/encoder docs and adjacent chapters before editing. Apply the same full equation readability and source cross-check standard.
-
-PR #3 stays Open/Draft/Unmerged; no rebase/merge. **NO STACK / NO POWER**.
-
-
-## 2026-12-01 — Chapter 04 final closeout and Chapter 05 queue activation
-
-Push CI #1129 completed successfully on exact branch HEAD `32cb9778a6472fcd97c8b0a8196586ed8fa0c8e2`: 75 tests passed, all Chapter 04 checks passed, and KiCad netlist/ERC/DRC jobs passed. Artifact ID `15432032747`. PR-triggered CI was not observed. The dashboard, checklist, audit and project state have been reconciled with this evidence.
-
-**Next active task:** Chapter 05 — magnetism, electromagnetic induction and motor fundamentals. Keep the LS Mecapion iX7 series product reference and separate single-phase 220 VAC / three-phase 380 VAC requirements. Continue NO STACK / NO POWER. Do not claim model-specific iX7 manual review until the PDF body is accessible.
-
-
-## 2026-12-01 — Chapter 05 closeout and next task
-
-Chapter 05 was reviewed against OpenStax University Physics Vol. 2 §§11.4, 11.5, 12.5–12.7 and 13.1–13.3/13.6, NIST CODATA 2022, imperix TN111 and TI C2000Ware MotorControl SDK documentation. The chapter now uses readable plain-text/Unicode equations (47 display blocks and 38 inline expressions converted) and 20 complete core-equation reading cards.
-
-AEL-002 product correction: the reference product is LS Mecapion iX7 series; product input requirements are separate single-phase 220 VAC and three-phase 380 VAC variants. Do not assume a single SKU supports both. BOOSTXL-3PHGANINV 24–48 VDC remains a separate low-voltage evaluation path, not the product input. Exact iX7 SKU input wiring and motor parameters remain TBD until official model-specific source material is available.
-
-The full Lorentz-force expression and magnetic-force component are distinguished; Ampère's integral form is scoped to magnetostatic/quasi-static conditions; μ₀ CODATA 2022 and the conventional engineering approximation are distinguished. No physical testing was performed. **NO STACK / NO POWER**.
-
-The next active Academy task is **Chapter 07 capacitor-input phase-resolved six-diode/DC-link-capacitor coupling model**. Refresh Chapter 07, source register, checklist, language audit, dashboard/state and exact-head CI before editing. Keep the continuous-current DC-choke overlap model distinct from the capacitor-input pulsed model.
-
-
-## User operating rule — no idle waiting (2026-12-01)
-
-The user explicitly permits long substantive engineering work, potentially up to a day when justified, but prohibits idle waiting. Apply this to every autonomous operator-loop run:
-
-1. Never leave the conversation silent while GitHub API, Actions, CI, downloads or remote review is pending. Report meaningful delays and the exact current status.
-2. Use bounded remote checks. Do not run long polling loops or hold the entire task for one pending job.
-3. When a remote job is queued/in progress, immediately switch to independent useful work: inspect logs from completed jobs, review source material, check calculations, audit artifacts, prepare regression tests, or improve documentation.
-4. If the remaining step genuinely requires a remote result, return the verified partial state and resume after the result is available. Do not pretend a pending check passed.
-5. Spend time on correctness, evidence, design rationale, tests and artifact quality—not on waiting. Record the reason, intended outcome, test evidence, unresolved items and next task in GitHub.
-6. Long elapsed time is acceptable only when it produces substantive engineering value. No idle waiting, no unannounced delays, no fabricated completion.
-
-
-## 2026-12-01 — Chapter 05 finalization and Chapter 06 preparation
-
-Chapter 05 now distinguishes the AEL-002 project-defined 24–48 VDC evaluation candidate window from the BOOSTXL-3PHGANINV EVM's published 12–60 VDC input range (nominal 48 V, TI SLUUBP1A Rev. A §1.3.1 p.4). Do not treat either range as authorization to power hardware. EVM current/thermal values remain source-condition dependent and are not AEL-002 ratings.
-
-Chapter 05 additionally distinguishes induction-machine rotor slip frequency f_r=s×f_s from synchronous rotor electrical frequency f_e=p×n/60. Its educational example at 3% slip and 60 Hz gives 1.8 Hz rotor frequency. This distinction is cross-checked against MIT OCW 6.685 and the Wiley induction-motor excerpt.
-
-**Next active Academy task:** Chapter 06 — motor electrical, mechanical and thermal models. The current Chapter 06 source still contains the stale phrase that AEL-002 begins as a 24–48 VDC product and should be corrected to the iX7 product requirements (single-phase 220 VAC and three-phase 380 VAC variants), while keeping low-voltage evaluation as a separate path. Chapter 06 contains 86 display-math blocks and 147 inline math expressions; apply full readability conversion, source cross-check, data-sheet convention checks, example recalculation and regression tests.
-
-
-**Chapter 06 closeout (2026-12-01):** 86 display equations and 147 inline expressions were converted to readable plain text/Unicode; 17 core equation cards were added. TI TIDUF67, imperix TN111, MathWorks PMSM DQ0, Kollmorgen terminology and NASA lumped-mass thermal model were cross-checked. Numerical examples were recalculated. Chapter 06 remains **partial** for remaining table/terminology localization and independent review. Actual motor parameters remain TBD. iX7 220/380 VAC input variants remain separate; BOOSTXL is a distinct low-voltage evaluation path. NO STACK / NO POWER.
-
-
-## 2026-12-01 — Chapter 07 closeout and next task
-
-Chapter 07 received a first-pass technical and numerical review. It distinguishes single-phase 220 VAC and three-phase 380 VAC iX7-style product input variants, keeps BOOSTXL-3PHGANINV low-voltage evaluation separate, and documents rectifier/PFC/AFE choices, DC-link energy/ripple/capacitor sizing, 2-level VSI states, SPWM/SVPWM voltage limits, deadtime, losses, precharge/discharge and regeneration/brake chopper models. Eighteen formula reading cards include Korean readings, symbols/units, assumptions, dimensional checks and AEL-002 relevance. Chapter 07 remains **partial** pending remaining language review and independent engineering review. No physical test or high-voltage design release is claimed. **NO STACK / NO POWER**.
-
-**Next active task:** Chapter 07 independent review — verify rectifier waveform and capacitor recharge conduction-angle models, cross-check ripple/ESR and source applicability, finish Korean table/terminology audit. Chapter 08 Clarke/Park transforms and PMSM FOC begins only after the Chapter 07 review gate passes.
-
-**Canonical continuation prompt for both controls:**
-
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, project state, operating protocol, AEL-002 power architecture documents, native KiCad schematic/PCB, source register, and exact-head Push/PR CI separately. Do not rely on prior chat summaries when GitHub can be checked. Continue the AEL-002 upstream auxiliary power comparison by obtaining an inspectable official iX700M DRIVE 400[V] Manual Ver1.4 or another official LS source that specifies its C1/C2 control-power input voltage, frequency, tolerance, startup sequence and isolation relationship. The official iX7M single-phase 230-V technical sheet already confirms L/N to L1/L3 for main power and L/N to C1/C2 for control power; preserve model-specific torque derating. The iX7NH Ver.1.1 evidence is also model/size-specific. Do not transfer iX7NH or iX7M ratings to iX700M or other variants. If the iX700M manual remains inaccessible, record that source-access blocker and leave its C1/C2 contract TBD rather than guessing. Keep AEL-002 source type, min/nominal/max voltage, continuous/peak power, isolation relationship, startup/hold-up/brownout, transient/EMI and ambient requirements TBD until supported by product evidence or user input. Preserve mandatory +3V3_MCU, conditional +5V_IF, conditional isolated +5V_BUS_ISO, and internal +1V2_CORE; do not assume 24 V, 48 V or mains-derived supply. Inspect native files and netlist/CI evidence, not prose alone. Diagnose the current PR #3 resistive zero-event and KiCad DRC failures without weakening assertions or hiding categories. Keep PR #3 and PR #4 Open/Draft/Unmerged. Record all durable user feedback, technical decisions, failures, exact test outcomes and next actions in GitHub during the same session. Add regression tests for repeatable process errors. Re-fetch changed files and commit metadata; inspect exact final SHA Push and PR CI separately. Report material delays and continue independent safe work during waits. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive or hardware tests.
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, project state, operating protocol, AEL-002 power architecture documents, native KiCad schematic/PCB, Academy source register, and exact-head Push/PR CI separately. Do not rely on prior chat summaries when GitHub can be checked. Continue obtaining an inspectable official iX700M DRIVE 400[V] Manual Ver.1.4 or another official model-specific LS source. The official LS Mecapion 2024-04-01 iX7M/iX700M presentation shows iX700M control-power terminals DC24V/DC24G, separate from 3-phase AC380–480V main input and DC535–675V DC link; this supports only nominal DC24V comparator evidence, not tolerance/current/power/startup/hold-up/transient/ambient/isolation, and does not identify C1/C2. The Ver.1.4 attachment remains inaccessible (“잘못된 접근입니다”). Do not transfer iX700M DC24V to AEL-002, iX7NH or iX7M. Keep AEL-002 source type, min/nominal/max voltage, continuous/peak power, isolation, startup/hold-up/brownout, transient/EMI and ambient requirements TBD until AEL-specific evidence or user input exists. Preserve +3V3_MCU mandatory, +5V_IF conditional, +5V_BUS_ISO conditional isolated, and internal +1V2_CORE; no 24-V/48-V/mains-derived assumption. Inspect native files and netlist/CI evidence. Push #46797207876 on SHA 90239a99 had Qrr/Lian/KiCad success, raw resistive zero-event failure, scaffold cancellation; KiCad netlist/ERC passed and DRC had 0 geometric violations / 37 expected unrouted pads / 0 footprint errors. Older PR #1459 DRC validator categories courtyards_overlap/lib_footprint_mismatch were on an older synthetic merge SHA and must not be transferred. Diagnose raw event chatter against hysteretic conduction transitions and independent active-set MNA without weakening assertions, KCL, branch constraints or waveform thresholds. Localize the full-suite stall with per-test heartbeat without skipping tests or reducing the 30-minute bound. Keep PR #3/#4 Open/Draft/Unmerged. Record all durable findings, exact outcomes and next actions in GitHub, add regression tests, re-fetch changed files and commit metadata, and inspect exact final SHA Push and PR CI separately. Report material delays. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive or hardware tests.
 
 ## Chapter 07 CI #1150 correction — 2026-12-01
 
