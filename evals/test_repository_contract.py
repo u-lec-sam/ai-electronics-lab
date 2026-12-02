@@ -737,6 +737,11 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn(candidate_descr, footprint_library)
         self.assertIn('(tags "capacitor 0805 2012")', c11)
         self.assertIn('(tags "capacitor 0805 2012")', footprint_library)
+        # The rotated reference field is deliberately moved clear of the
+        # footprint's own silk marker and solder-mask copper region.
+        self.assertIn('(property "Reference" "C11" (at 0 -3.0 0)', c11)
+        self.assertIn('(fp_text reference REF** (at 0 -3.0)', footprint_library)
+        self.assertIn('(fp_text value 4.7uF (at 0 1.65)', footprint_library)
 
         # Provisional U1 courtyard is +/-8.3 mm around (100,100).
         # C11's 3.0 x 1.9 mm courtyard rotated 90 degrees has 0.95 mm
