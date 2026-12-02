@@ -103,3 +103,17 @@ The corrected full-suite heartbeat runner now preserves the original unittest di
 - Cross-model per-key maximum event-time difference shrinks from 23.75 µs at 125 ns to 9.625 µs at 62.5 ns and 3.875 µs at 31.25 ns. Six-diode timestep-convergence max event-time difference falls 14.125 → 6.53125 µs; MNA falls 5.9375 → 1.875 µs.
 - Scalar waveform deltas (six-diode minus MNA) shrink at 31.25 ns versus 125 ns: VDC mean +0.001324 V, VDC ripple −0.028792 V, rectifier peak −0.016007 A, rectifier RMS −0.007448 A, capacitor RMS −0.014048 A. The MNA diagnostic job passed, but the overall PR run did not; the raw event probe still failed and KiCad DRC failed separately.
 - See Experiment 0007 for the full table and limitations. Keep the raw event-key assertion unchanged until a diode-complementarity-based event contract is reviewed; preserve KCL, all six branch-current constraints and waveform tolerances.
+
+
+
+## 2026-12-02 — exact PR HEAD #1554: raw-event failure and full-suite stall localized
+
+**Exact revision:** PR #3 HEAD `d707205e3c69cb1a205f6b897ab911f2613756ca`; PR workflow run #1554 / ID `46825754407`. This is the exact SHA tested, not a synthetic merge SHA.
+
+- The isolated `resistive-zero-event-probe` job (ID `143273443873`) ran the three production-model simulations successfully in 1.5925 s / 3.3212 s / 6.5095 s for 0.50 / 0.25 / 0.125 µs, with raw event counts 9,952 / 19,881 / 39,980. The unchanged ordered event-key assertion then failed: first difference index 6 for the first pair, index 0 for the second. The probe did not hang.
+- The separate independent active-set MNA comparison job (ID `143273443200`) passed and completed the 31.25 ns sweep; see Experiment 0007 for raw/hysteretic counts, event-time convergence and waveform deltas.
+- The full scaffold job (ID `143273443619`) completed repository structure and symbol pin-type validation, then entered unittest discovery. Its per-test heartbeat identifies the exact stall point: `SixDiodeCapacitorInputTests.test_resistive_load_current_zero_event_timing_converges`. It emitted heartbeats every 30 s for at least 1,740.7 s, then the operation was cancelled at 07:12:23Z; subsequent scaffold steps were skipped. This is the direct cause of the 30-minute full-suite timeout on this SHA, not a general silent CI wait.
+- The same method's source calls `solve_lian_2008_dcm()` and the same three `simulate_six_diode_cap_input` steps as the isolated profile script, which completes in about 11.4 s in a separate job. Therefore the discrepancy is process/order/environment-dependent and is not yet explained. Do not infer which stage hangs. A follow-up commit adds explicit reference-start/reference-done and per-timestep start/done prints inside the unittest method so the next exact-head run can identify the blocked stage.
+- Qrr, Lian, RK4 and MNA isolated jobs passed. The raw-event probe failed by design/known assertion. Full scaffold and post-Qrr slice were cancelled. Overall PR run #1554 failed.
+
+**Next diagnosis:** inspect the new stage markers on the next full-suite run. If the full-suite method stalls but isolated profile remains fast, capture process CPU/memory and compare the in-process state after preceding tests; do not remove the method, skip it, loosen assertions, or raise the 30-minute timeout.
