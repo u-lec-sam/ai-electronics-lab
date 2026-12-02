@@ -1,7 +1,7 @@
 # AEL-002 F280039C native control-board capture baseline
 
 **상태:** Native KiCad schematic + placement-only PCB checkpoint; preliminary, not released.  
-**검토 기준 candidate branch SHA:** `f27fe1a587d2bb0b460d1fbcffad371589d39c16`.  
+**검토 기준 candidate branch SHA:** `89c4fe76ba54c48e089c5c77bf5cf93b3ad1c359`.  
 **안전 경계:** **NO STACK / NO POWER**. This record is a CAD/netlist audit, not permission to assemble, power or drive a motor.
 
 ## 1. Exact native CAD artifacts
@@ -9,7 +9,7 @@
 | Artifact | Repository path | Current blob SHA |
 |---|---|---|
 | Schematic | `hardware/AEL-002_CONTROL_BOARD.kicad_sch` | `f63c55ba3bf5e637eb0c0ddfb3cac8558289359b` |
-| PCB | `hardware/AEL-002_CONTROL_BOARD.kicad_pcb` | `ecc38a774e0172d159449c2c7b365f2b25ed71b4` |
+| PCB | `hardware/AEL-002_CONTROL_BOARD.kicad_pcb` | `662b80e693c3c0debc59aaa4768cbb97e9f2dc00` |
 
 These are the current candidate CAD blobs with C11 changed to the provisional TDK 4.7 µF / 0805 footprint. The current PCB blob has not yet received exact-head KiCad validation.
 
@@ -40,7 +40,7 @@ The exported netlist showed C5's return as AGND while the other listed local dec
 - Historical Push run #46788590952 on SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32`: the 13-component baseline passed its separate KiCad job with 43 schematic pin-net assignments, ERC 0/0, DRC 0 geometry violations / 37 unconnected pads / 0 footprint errors. The overall Push run was cancelled because scaffold reached 30 minutes.
 - Intermediate PR CI [#46808670972](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46808670972) on SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`: 47/47 schematic pin-net assignments across 14 components; 47/47 PCB pad-net assignments across 14 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations / 40 unconnected pad islands / 0 footprint errors. That run used the earlier C11 0603 footprint at its prior location.
 - The current candidate replaces C11 with a provisional 0805 footprint and moves it adjacent to U1 VREF pins. The schematic/net mapping is unchanged, but the PCB blob and footprint geometry changed after run #46808670972. Its DRC evidence does **not** validate the current 0805 geometry.
-- Exact-head KiCad CI for the current PCB blob `ecc38a774e0172d159449c2c7b365f2b25ed71b4` is pending. Do not claim current ERC/DRC success until the new exact SHA job completes.
+- Exact-head KiCad CI for the current PCB blob `662b80e693c3c0debc59aaa4768cbb97e9f2dc00` is pending. Do not claim current ERC/DRC success until the new exact SHA job completes.
 
 The prior KiCad results are limited to schematic/netlist and placement geometry. No copper routing, manufacturing release, powered validation or physical safety is claimed.
 
