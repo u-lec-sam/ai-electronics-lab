@@ -78,3 +78,38 @@
 
 
 **CAD 후속 메모:** 위 KiCad 검증 결과는 SHA 0dd9 기준이다. 이후 C11을 (91,108)에 배치하고 180° 회전해 VREFHI pad가 U1을 향하도록 변경했다. 회로도와 net assignment는 바뀌지 않았지만 새 PCB 배치의 exact-head DRC는 아직 검증되지 않았다.
+
+
+
+## 2026-12-02 — full 31.25 ns MNA log extracted from PR run #1459
+
+**Source:** PR-triggered workflow run #1459 / ID `46812310240`, job `resistive-zero-event-mna-compare` (job ID `143227087948`), synthetic merge SHA `43f5b16668481d565375e6f5bf89362847ee900d`. The MNA diagnostic job completed successfully; this is not an overall PR CI pass.
+
+| dt | Six-diode raw zero crossings | MNA raw zero crossings | Six-diode hysteretic transitions | MNA hysteretic transitions | Six-diode ↔ MNA max event-time delta |
+|---:|---:|---:|---:|---:|---:|
+| 0.50 µs | 9,952 | 2,472 | 19,931 | 1,638 | no per-key match |
+| 0.25 µs | 19,881 | 4,860 | 3,004 | 24 | no per-key match |
+| 0.125 µs | 39,980 | 9,616 | 24 | 24 | 23.75 µs |
+| 0.0625 µs | 80,467 | 19,559 | 24 | 24 | 9.625 µs |
+| 0.03125 µs | 160,622 | 34,420 | 24 | 24 | 3.875 µs |
+
+The raw event detector in `simulate_six_diode_cap_input` records every per-sample sign reversal where `left > 0 and right <= 0` or `left < 0 and right >= 0`; it does not use the solver's 0.50-A ON / 0.25-A OFF hysteresis. As dt halves, this sample-level crossing count approximately doubles in both models, while the six-diode model produces roughly 4.1× as many as MNA. This is consistent with repeated near-zero sign chatter being counted as separate events; it is not a stable count of diode commutations.
+
+The diagnostic hysteretic post-processing uses the same 0.50-A ON / 0.25-A OFF thresholds for upper/lower phase-current conduction groups. At 31.25 ns, both models produce 24 events (12 upper and 12 lower group switches) with matching per-key counts. However, coarse steps still chatter badly (notably 0.50 µs and six-diode at 0.25 µs), so this is a resolution-dependent diagnostic, not yet a replacement regression oracle.
+
+Timestep convergence of per-key event times:
+- Six-diode 125 ns → 62.5 ns: maximum 14.125 µs; 62.5 ns → 31.25 ns: 6.53125 µs.
+- Active-set MNA 125 ns → 62.5 ns: maximum 5.9375 µs; 62.5 ns → 31.25 ns: 1.875 µs.
+- Cross-model maximum event-time difference decreases 23.75 → 9.625 → 3.875 µs at 125 / 62.5 / 31.25 ns.
+
+Six-diode minus MNA scalar waveform differences also shrink from 125 ns to 31.25 ns:
+
+| Metric | 125 ns | 62.5 ns | 31.25 ns |
+|---|---:|---:|---:|
+| VDC mean (V) | +0.003344 | +0.002616 | +0.001324 |
+| VDC ripple p-p (V) | −0.104334 | −0.048372 | −0.028792 |
+| Rectifier peak (A) | −0.063240 | −0.026903 | −0.016007 |
+| Rectifier RMS (A) | −0.027964 | −0.015567 | −0.007448 |
+| Capacitor RMS (A) | −0.053584 | −0.028793 | −0.014048 |
+
+**Interpretation:** the evidence supports separating raw sample sign-crossing diagnostics from diode conduction-state transition metrics. It does not prove the six-diode model is physically exact, does not justify weakening the existing raw-event assertion, and does not establish a product or hardware rating. Before changing tests, review the event definition against diode complementarity, active-set admissibility, KCL and all six branch-current constraints. The raw assertion remains an explicit failing diagnostic until a defensible event contract is designed.
