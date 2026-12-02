@@ -59,3 +59,14 @@ Continue AI Electronics Lab autonomously from the latest GitHub state. First ref
 ```
 
 New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
+
+
+## Interaction feedback and latency discipline
+
+- Treat every user interaction as a possible source of durable project improvement, not only explicit implementation commands. Questions, complaints, corrections, approvals, and observations must be reviewed for reusable decisions, defects, operating constraints, or lessons. If any are found, record them in the appropriate GitHub source of truth during the same work session; do not defer them to a later task. If nothing durable is found, no log entry is required.
+- Distinguish elapsed wall-clock time from active analysis/development, external-tool/CI wait, and avoidable idle wait. Never estimate active work time from a spinner or total elapsed time; report it as unknown unless instrumented timestamps support it.
+- Waiting is justified while an operation is making observable progress or is a necessary dependency. Poll with a reasonable cadence and inspect job/step status or logs when available. If progress is stale, diagnose the specific job/step and API/tool state rather than repeatedly waiting without new evidence.
+- While a dependency is pending, continue independent safe work (documentation, source review, design analysis, test preparation, or another non-conflicting task). Do not duplicate or mutate work that depends on the pending result.
+- Do not impose an arbitrary short cap on legitimate engineering work. Long analysis and validation are acceptable when they produce evidence or are necessary; the objective is to eliminate unproductive waiting, not to minimize duration.
+- If a tool call is slow, pending, unavailable, or fails, report the stage and the last verified state promptly. Never imply that time spent waiting was productive work or that a pending check passed.
+- Before closeout, record known timestamps and durations with their source; label unavailable timing data explicitly. Capture avoidable wait incidents and corrective actions as experiments when they reveal a repeatable process defect.
