@@ -62,7 +62,9 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - Parenthesis/string-balance check passed for all three generated KiCad S-expression files.
 - Structural counts: root 18 placed symbols / 23 wires / 23 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
 - A post-generation pin-direction review found that the first root-sheet wire pass extended some labels inward/across adjacent MCU pins. This was corrected in the follow-up root schematic commit by routing each pin outward according to its symbol side (left/right/top/bottom); the 23 original signal wires were retained with corrected endpoints and a 24th wire exposes JTAG_TMS_MCU. The first generated root must not be used as a validation baseline.
-- These are authoring-time structural checks only. **No KiCad CLI was available in the authoring environment.** Netlist export, pin-to-net verification, ERC and DRC must be established by exact-HEAD CI; no result is claimed in this report.
+- A source-coordinate audit matched **24/24** root wire starts to the intended MCU symbol pin number/name and the correct global-label endpoint. A separate hierarchy-name audit matched all **10/10 CTRL-02** and **4/4 CTRL-03** parent/child interface nets. This is a custom authoring-time coordinate/name audit, **not** a KiCad-exported netlist.
+- The first generated root-wire direction was found to point inward or across adjacent MCU pins. It was corrected by routing each pin outward according to its symbol side; the current 24-wire root file is the corrected version. Do not use earlier commits as validation baselines.
+- **No KiCad CLI was available in the authoring environment.** Netlist export, KiCad ERC and DRC must be established by exact-HEAD CI; no electrical validation pass is claimed in this report.
 
 ## Sources and release gates
 
@@ -71,3 +73,10 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - CTRL-02/03 design assumptions: `design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`.
 
 **Release is blocked** on exact 100PZ SysConfig pin/mux confirmation, selected part/package datasheets, power-source contracts, analog range/acquisition calculations, isolation/safety design, connector contracts, exact-head netlist/pin mapping/ERC/DRC, and independent review. No PCB routing or fabrication release is implied.
+
+
+## Exact-head verification snapshot — a599db41f1e5810330cb06572d033d2ee81d00cd
+
+- Root MCU coordinate audit: 24/24 expected pin endpoints and net labels matched. Four-wire JTAG TCK/TMS/TDI/TDO are all exposed; JTAG_TMS retains its existing pull-up/local net and now also has global label JTAG_TMS_MCU.
+- Parent/child global-net audit: CTRL-02 10/10 MCU-side nets matched; CTRL-03 4/4 ADC-side nets matched.
+- Push CI #1652 / 46856812865 and PR CI #1653 / 46856823205 target this exact SHA and were Pending with empty jobs lists at last poll. No KiCad netlist/ERC/DRC result is yet available.

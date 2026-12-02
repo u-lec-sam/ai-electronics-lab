@@ -1,15 +1,17 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-02 (refreshed after persistence-correction commit)
-**Default branch:** `main` — PR #3 base SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
+**Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
+**Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Current candidate exact-head:** `5d189102d52ec7cc81e30206129b45c073ca634f` (PR #3 Open / Draft / Unmerged)
+**Latest verified CAD implementation SHA:** `a599db41f1e5810330cb06572d033d2ee81d00cd` (PR #3 Open / Draft / Unmerged)
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1644 / `46854159416`, Pending at last inspection (zero jobs returned)
-**Exact-head PR CI:** run #1645 / `46854169462`, Pending at last inspection (zero jobs returned)
-**Prior exact-head SHA `896461653aefe6e682d7f0f0a4039b162b2d5b02`:** Push #1642 and PR #1643 had KiCad DRC failure and resistive-zero-event probe failure; other listed numerical/model jobs succeeded; scaffold and post-Qrr slice were still running. Do not treat as green.
-**Active product status:** CTRL-01 is an early MCU power/reset/decoupling capture only (18 symbols, 0 wire objects, 0 hierarchical sheets); PCB has 14 footprints and is unrouted. CTRL-02/03 native sheets do not exist yet.
-**Current active priority:** implement actual native hierarchical CTRL-01/02/03 KiCad circuit capture, then export/compare netlist and run ERC/DRC. Documentation and CI work must not displace circuit implementation.
+**Exact-head Push CI:** run #1652 / `46856812865`, Pending at last inspection; jobs endpoint returned no jobs
+**Exact-head PR CI:** run #1653 / `46856823205`, Pending at last inspection; jobs endpoint returned no jobs
+**Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
+**Native CAD content:** root CTRL-01: 18 symbols, 24 outward-routed wires/global labels, 2 hierarchical child sheets. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
+**Authoring-time connectivity audit:** root MCU pin coordinate/name/net 24/24 matched; hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
+**Validation status:** parenthesis/string balance and manual connectivity audits passed. KiCad CLI unavailable in authoring environment. KiCad netlist export, ERC and DRC remain **pending exact-head CI**; no electrical validation pass is claimed. PCB remains prior 14-footprint placement-only, unrouted.
+**Active priority:** inspect exact-head CI #1652/#1653, export native netlist, verify pin-to-net, ERC/DRC, fix actual errors; continue CTRL-01 remaining power/reset/boot/JTAG and 100PZ SysConfig mux confirmation. GPIO10–13 safety-control assignments remain AEL_ASSUMPTION.
 **Safety/review:** PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
 
 ## Verified repository state
@@ -1996,3 +1998,13 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 6. If a GitHub/CI read is delayed, state the exact delay or pending job and continue independent implementation. Do not sit silently waiting for a workflow.
 
 **This commit records the incident and resets the active priority; it does not claim CTRL-02/03 native sheets have been implemented.**
+
+
+## 2026-12-02 — native CAD connectivity correction and audit
+
+- CAD commits: initial tranche f6774d0279a1238c950739cceac3bf301c5cf653; wire-direction correction 908826770cb5829aef16bf7cbd04e024424b3ff7; JTAG TMS breakout and final tranche a599db41f1e5810330cb06572d033d2ee81d00cd.
+- Review found the first root wiring pass pointed several wires inward/across neighboring MCU pins. The defect was corrected before treating any connectivity as verified. The current root routes all 24 signal wires outward from the correct side of the MCU symbol.
+- Custom authoring-time parser verified 24/24 root pin endpoint → global label mappings against embedded MCU symbol coordinates; zero unmatched. A hierarchy-name audit confirmed 10/10 CTRL-02 and 4/4 CTRL-03 interface nets on both parent and child sheets.
+- This is not KiCad netlist export. KiCad CLI unavailable in authoring environment; ERC/DRC and actual KiCad netlist remain pending.
+- Exact-head Push #1652 / 46856812865 and PR #1653 / 46856823205 target a599db41f1e5810330cb06572d033d2ee81d00cd; Pending with no jobs returned at last poll. Earlier runs #1648/#1649 and #1650/#1651 were cancelled when newer commits superseded their SHAs; do not treat as failures or passes for the current SHA.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.

@@ -1,0 +1,42 @@
+# Experiment 0009 — native CTRL-01/02/03 KiCad capture tranche
+
+- Date: 2026-12-02
+- Branch: `agent/ael-002-48v-modular-servo-brief`
+- Baseline: `f4442226d1e1262b294e1202a9ecaa85a15d99c8`
+- CAD commits: initial tranche `f6774d0279a1238c950739cceac3bf301c5cf653`; corrected root wire direction `908826770cb5829aef16bf7cbd04e024424b3ff7`; JTAG TMS breakout / current CAD SHA `a599db41f1e5810330cb06572d033d2ee81d00cd`.
+
+## Implementation
+
+- Root `AEL-002_CONTROL_BOARD.kicad_sch`: 24 outward-routed wires/global labels and two hierarchical child-sheet references; 18 placed symbols.
+- `CTRL-02_PWM_TRIP.kicad_sch`: three 3-forward/1-reverse isolator logical candidates, 36 isolator electrical pins, 38 wires/global labels including two 10-kΩ gate-enable pull-down terminals; 4 placed symbols total.
+- `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`: three 4-terminal Kelvin shunt logical symbols, four isolated AFE composite logical symbols, four 100-Ω series resistor candidates and four 1-nF shunt capacitor candidates; 15 placed symbols, 56 wires/global labels.
+- `AEL-002_CTRL01_02_03_CAPTURE_REPORT.md`: signal mapping, source basis, assumptions, limitations and release gates.
+
+## MCU mapping
+
+- TI SPRSP61C Rev. C Figure 5-1 identifies the 100-pin PZ package pinout; Table 5-1 defines muxed signal/pin attributes.
+- ePWM candidate allocation: GPIO0/1 PZ79/78, GPIO2/3 PZ77/76, GPIO4/5 PZ75/89.
+- eQEP1: GPIO6/7/9 PZ97/84/90. MCAN: GPIO60/61 PZ44/91.
+- ADC: A0 PZ23, B0 PZ41, C0 PZ20; VBUS A1 PZ22; temperature A2 PZ17.
+- JTAG: TCK/TMS/TDI/TDO PZ60/62/63/61.
+- GPIO10–13 PZ93/52/51/50 for gate-enable, latch-clear and two fault returns are **AEL_ASSUMPTION** pending generated SysConfig verification.
+
+## Correction and authoring-time audit
+
+- Initial root-wire generation had incorrect outward direction for some MCU pin sides and could have crossed adjacent pins. It was corrected before any electrical-validation claim; use only the current root file.
+- Custom coordinate audit parsed the embedded MCU symbol and matched **24/24** root wire starts to the correct MCU pin number/name and corresponding global-label endpoint; zero unmatched.
+- Hierarchy global-net name audit matched **10/10 CTRL-02** and **4/4 CTRL-03** parent/child interface nets.
+- These custom audits are not a KiCad-exported netlist. No KiCad CLI was available in the authoring environment.
+
+## Candidate and safety boundaries
+
+- CTRL-02 logical isolator pins and CTRL-03 AFE composite pins are not vendor package pin numbers. Exact MPN suffix, package, footprint, CMTI, isolation working voltage, creepage/clearance, field-side supplies and connector pinout remain TBD.
+- Shunt (5 mΩ / 2 W), series resistor (100 Ω), capacitor (1 nF), and gate-enable pull-down (10 kΩ) are AEL_ASSUMPTION candidates, not approved ratings. No HV return is tied to MCU AGND.
+- PCB remains placement-only, unrouted; no physical validation.
+
+## Exact-head CI
+
+- Push #1652 / 46856812865 and PR #1653 / 46856823205 target exact CAD SHA `a599db41f1e5810330cb06572d033d2ee81d00cd`. Both were Pending and the jobs endpoint returned an empty list at last poll.
+- Earlier CI runs on superseded SHAs were cancelled when newer commits were pushed; do not transfer those outcomes to the current SHA.
+- Netlist export, KiCad ERC and DRC remain unverified. Next: inspect exact-head CI/artifacts, fix actual errors, then finish CTRL-01 power/reset/boot/JTAG and 100PZ SysConfig validation.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.

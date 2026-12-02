@@ -889,3 +889,13 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Exact-head Push #1644 (`46854159416`) and PR #1645 (`46854169462`) are Pending; no jobs were returned yet.
 - Previous exact-head `896461653aefe6e682d7f0f0a4039b162b2d5b02` had KiCad DRC failure and resistive-zero-event probe failure in both Push and PR runs.
 - CTRL-01 is an early MCU power/reset/decoupling capture, not a completed controller circuit. CTRL-02/03 native hierarchical sheets are not yet present. This is the active implementation priority.
+
+
+## 2026-12-02 — corrected native KiCad connectivity audit
+
+- Latest CAD implementation SHA: `a599db41f1e5810330cb06572d033d2ee81d00cd`. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged.
+- Corrected the first generated root-wire orientation before validation: all 24 root wires now leave the corresponding MCU pin outward according to left/right/top/bottom symbol side. Four-wire JTAG TCK/TMS/TDI/TDO are exposed.
+- Custom coordinate audit matched 24/24 root MCU pin endpoints to the intended pin numbers/names/nets. Child sheet global net audit matched 10/10 CTRL-02 and 4/4 CTRL-03 interface nets. These checks are not a KiCad-exported netlist.
+- Root: 18 symbols, 24 wires/global labels, 2 hierarchical child sheets. CTRL-02: 4 symbols, 38 wires/global labels. CTRL-03: 15 symbols, 56 wires/global labels.
+- Exact-head Push #1652 (`46856812865`) and PR #1653 (`46856823205`) Pending; jobs endpoint returned no jobs. KiCad CLI not available locally; netlist/ERC/DRC not yet proven.
+- Earlier exact-head runs for superseded SHAs were cancelled by newer pushes; no result is transferred to current SHA. PCB remains placement-only and unrouted. NO STACK / NO POWER.

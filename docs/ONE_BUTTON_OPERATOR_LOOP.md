@@ -27,266 +27,23 @@
 
 ## 활성 다음 작업
 
-### AEL-002 native controller-circuit implementation — highest priority
+### AEL-002 native KiCad exact-head validation and CTRL-01 completion — highest priority
 
-**Baseline:** PR #3 branch HEAD `5d189102d52ec7cc81e30206129b45c073ca634f`; main/base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 and #4 remain Open/Draft/Unmerged.
+**Latest CAD implementation:** `a599db41f1e5810330cb06572d033d2ee81d00cd`. PR #3/#4 remain Open/Draft/Unmerged.
 
-**Verified status:** CTRL-01 is only an early MCU power/reset/decoupling capture (18 symbols, no wire objects, no hierarchical sheets); PCB has 14 footprints and is unrouted. CTRL-02/03 are still design notes, not native CAD. Exact-head Push #1644 (`46854159416`) and PR #1645 (`46854169462`) are pending at last inspection. Previous SHA `896461653aefe6e682d7f0f0a4039b162b2d5b02` had KiCad DRC and resistive-zero-event probe failures; no green CI claim.
+**Verified native files:** root CTRL-01 (18 symbols, 24 outward wires/global labels, 2 hierarchical sheet refs); CTRL-02 (4 symbols, 38 wires/global labels); CTRL-03 (15 symbols, 56 wires/global labels). All changed CAD files and capture report were re-fetched.
 
-**Required next tranche:**
-1. Complete CTRL-01 actual power/reset/boot/debug wiring and MCU interface allocation with source-backed pin mapping.
-2. Create native hierarchical CTRL-02 PWM/Trip schematic: six PWM channels, gate-enable default-off, fault-return path, independent hardware inhibit/latch, and test points.
-3. Create native hierarchical CTRL-03 Current/Voltage AFE schematic: three phase-current channels, DC-link measurement variants, analog supply/reference/filter, and ADC outputs.
-4. Mark provisional parts/values `AEL_ASSUMPTION`; do not fabricate package pin numbers, connector pinouts, isolation ratings, or safety claims.
-5. Export netlist, compare intended pin-to-net assignments, run ERC/DRC, and record unresolved items separately. Only then proceed to encoder/communications and power-stage sheets.
+**Authoring-time audit:** 24/24 root MCU wire endpoints matched the expected embedded symbol pin number/name/net; 10/10 CTRL-02 and 4/4 CTRL-03 parent/child interface nets matched. This is not a KiCad-exported netlist.
 
-**Acceptance:** native symbols/components + electrical pins + wires/nets + hierarchy; reproducible netlist; ERC/DRC reports with all errors and unrouted pads accounted for. Documentation-only progress does not satisfy this task.
+**Unverified:** Push #1652 (46856812865) and PR #1653 (46856823205) on this exact SHA are Pending; jobs endpoint returned no jobs. KiCad CLI is unavailable in the authoring environment. Native netlist, ERC and DRC are not yet verified. CTRL-01 power/reset/boot/JTAG still needs completion/review; GPIO10–13 safety control assignments remain AEL_ASSUMPTION pending 100PZ SysConfig.
 
-**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
+**Next:** inspect exact-head CI and artifacts, export netlist, compare all pin-to-net mappings and child hierarchy, run ERC/DRC and correct errors. Then complete CTRL-01 power/reset/boot/JTAG and verify mux choices against TI SPRSP61C Rev C plus pinned C2000Ware 100PZ SysConfig. Do not claim electrical completion from authoring-time audits.
 
-### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
-
-**제품/안전 경계:** iX7-style 단상 220 VAC와 삼상 380 VAC는 별도 제품 입력 변형이다. AEL-002 24–48 VDC 저전압 평가 후보와 BOOSTXL-3PHGANINV 12–60 VDC 제조사 EVM 범위를 분리한다. 실제 부품·계통 정격은 TBD. **NO STACK / NO POWER**. PR #3 Open/Draft/Unmerged, PR #4 Draft 유지.
-
-## 2026-11-29 — AEL-002 native CAD checkpoint
-
-**산출물:** hardware/AEL-002_CONTROL_BOARD.kicad_sch, hardware/AEL-002_CONTROL_BOARD.kicad_pcb, custom 100-pin symbol, 100-pad provisional PZ footprint, F280039C_PZ_CAD_AUDIT.md. 현재는 MCU symbol/placement checkpoint다. 전원·decoupling·reset·boot·JTAG/cJTAG 회로는 아직 배선되지 않았고 PCB는 U1 배치만 있으며 copper routing/net 없음. ERC/DRC는 exact SHA CI 결과를 확인한 후 기록한다.
-
-**다음 활성 작업:** AEL-002 제어보드 upstream auxiliary power source를 사용자에게 확인한다. 3.3/5V regulated, 별도 저전압 DC auxiliary(정격 범위 명시), main power module의 isolated auxiliary, mains/DC-link-derived isolated supply 중 실제 제품 계약을 확인한 뒤 regulator와 input protection을 설계한다. 답을 받기 전에는 24V/48V를 가정하거나 부품을 선택하지 않는다. NO STACK / NO POWER 및 PR #3 Open/Draft/Unmerged를 유지한다.
-
-
-## 2026-11-29 — native KiCad baseline verified
-
-MCU-only native schematic and U1-only PCB placement exist. KiCad 9 exact baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: ERC 0 errors/0 warnings; DRC 0 violations/0 unconnected pads/0 footprint errors; Push #838 and PR #839 both passed. The zero ERC result is only an ERC-neutral parse baseline because all MCU pins are temporarily passive and no circuits are wired. DRC is only for U1 placement; there are no board nets or copper routes. Report artifact: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228.
-
-**Next active work:** electrical pin type and GPIO mux audit against SPRSP61C/C2000Ware/SysConfig/errata; complete VDDIO/VDD/VDDA/VSS/VSSA/VREF power and decoupling, VREGENZ, XRSn, boot and JTAG/cJTAG circuits; then add PWM/ADC/eQEP/MCAN circuits under explicit TBD connector contracts. Route only after net definitions, stack-up and return-current constraints are approved. Maintain NO STACK / NO POWER and PR #3 Open/Draft/Unmerged.
-
-
-## 2026-11-30 — next electrical design checkpoint
-
-1. Use the 100-row pin electrical audit; eQEP1 GPIO6/7/9 PZ97/84/90; MCAN GPIO60/61 PZ44/91 to avoid GPIO50/51 eQEP conflict.
-2. Capture VDDIO/VDDA/VDD/VSS/VSSA/VREF, decoupling and VREGENZ using TI SPRSP61C values.
-3. Capture XRSn with 2.2–10 kΩ pull-up and ≤100 nF filter; external reset open-drain only; never distribute raw XRSn to other ICs due SPRZ496E BOR erratum.
-4. Capture JTAG/cJTAG; retain debugger header contract TBD.
-5. Preserve zero-pin Flash boot until USER OTP and recovery/security policy are defined.
-6. Add PWM/ADC/eQEP/MCAN circuits only after interface voltage, direction, protection, termination and isolation contracts are approved.
-7. Current native schematic/PCB remain MCU-only/U1-only without nets or copper; do not claim circuit capture/routing. Run exact-HEAD ERC/DRC after each native capture step.
-
-Maintain PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
-
-
-## 2026-11-30 — native netlist, PCB mapping and symbol audit checkpoint
-
-- PR #3 baseline inspected at `1ba0771332ce6810efce295c2c03c4203e3bbece`.
-- KiCad CLI exported the actual schematic XML netlist in Push/PR CI. 43 connected pin-to-net assignments across U1, C1–C10, R1 and R2 passed; the 13 actual PCB footprints carry the same 43 pad-net assignments.
-- ERC: 0 errors / 0 warnings. DRC: 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. No copper or zones.
-- Corrected nine MCU symbol pin electrical types (pin 16 and pins 35–42 from bidirectional to input); adjusted audit rows for muxed DAC and GPIO/JTAG directions. Added a 100-pin symbol-vs-CSV validator and tightened schematic/PCB validators to reject unexpected connected pins/pads and extra/missing refs.
-- Latest branch changes now require fresh exact-HEAD CI. Do not reuse the earlier baseline CI as evidence for the new commits.
-- **Next active task:** inspect exact-HEAD Push/PR CI for these validator and symbol updates, re-fetch the changed files, then continue external connector-contract design.
-- Safety: **NO STACK / NO POWER**. The PCB is placement-only; no physical assembly, energization, motor drive, or HIL.
-
-
-### 2026-11-30 ERC follow-up
-
-The first updated candidate head `420df9a4edf6ad0fbfc66ca3da0103a58fe62a7b` failed KiCad ERC due to one `lib_symbol_mismatch` warning after the external U1 symbol pin types changed but the schematic's embedded symbol copy remained stale. The embedded copy has now been synchronized, and the validator checks library/embedded/audit pin signatures. Latest candidate head `f09caa9f097b1c55c3893168f6a74850149b039f`; exact-head CI is pending. Do not report completion until Push/PR CI and ERC/DRC evidence are inspected.
-
-
-## 2026-11-30 — next engineering task after native CAD verification
-
-### AEL-002: review and design external low-voltage connector interfaces
-
-**Scope:**
-- Review the current PWM/gate-driver, trip/fault, ADC/sensing, encoder/eQEP, MCAN/CAN-FD and debug contracts.
-- Check the F280039C electrical limits, mux assignments, analog input requirements, GPIO drive/thresholds, and applicable errata against official TI sources.
-- Define candidate interface blocks (driver/buffer, fault receiver, analog protection/filter, differential encoder receiver, CAN transceiver, isolation and connector protection) only where source-backed requirements support them.
-- Keep external equipment voltage, encoder standard, sensor ranges, cable length, isolation working voltage, connector family and termination values as TBD until the user/product requirement or selected part datasheet supports a value.
-- Update schematic only for circuits whose electrical contract is sufficiently defined; otherwise record the missing requirement and design alternatives.
-
-**Acceptance criteria:**
-- Every interface signal has MCU pin/mux, direction, electrical domain, absolute/operating range, source/sink/current or analog range, frequency/bandwidth, protection and fail-safe requirements documented where known.
-- Each proposed external IC has an exact part number and official datasheet/errata review before placement.
-- No 5-V tolerance, encoder standard, isolation rating, CAN data rate, connector pinout or cable assumptions are invented.
-- Open questions and decisions are explicit; no copper until stack-up, return path and AGND/GND strategy are approved.
-- CI, ERC/DRC and GitHub persistence closeout are inspected on the exact candidate HEAD.
-
-**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL, or hardware tests.
-
-
-## 2026-11-30 — next task: interface block architecture
-
-Create block-level interface options and a requirement-gap table for:
-1. ePWM command and trip/fault return;
-2. phase-current, DC-bus and temperature ADC sensing;
-3. incremental encoder/eQEP (differential RS-422 vs single-ended alternatives kept separate);
-4. MCAN/CAN-FD transceiver and bus protection;
-5. debug/JTAG/cJTAG connector boundary.
-
-Use the MCU-side limits now recorded in `F280039C_CONNECTOR_CONTRACTS.md`. Do not assume external voltage, signal standard, cable, connector, sensor output, CAN-FD data rate, isolation rating or termination. Each block should show the MCU-side pins/domain, external-side boundary, protection/translation/isolation function, power domains, fault behavior and unresolved inputs. Do not place an external IC until its exact datasheet and required interface contract are known.
-
-
-## 2026-11-30 — next task: source-backed interface IC candidate review
-
-Research candidate families and, where evidence is sufficient, exact parts for:
-- CAN/CAN-FD transceiver (MCAN logic-side VIO, bus common-mode, data rate, standby/wakeup, ESD/surge, optional isolation);
-- differential encoder receiver (RS-422 A/B/Z) versus single-ended buffer alternatives;
-- ADC front-end options (precision amplifier, current-sense amplifier, differential/isolated amplifier) matched to still-TBD sensor topology;
-- PWM logic buffer/digital isolator and fault receiver.
-
-For each candidate, capture exact orderable part/package, supply rails, logic thresholds, data-rate/bandwidth, output drive, protection, isolation rating, temperature range, fail-safe behavior, errata and official datasheet revision. Do not choose a final component or value until the external equipment requirements and power/isolation domains are defined.
-
-
-## 2026-11-30 — next task: low-voltage control-board power topology options
-
-Develop source-backed options for the low-voltage control-board power tree:
-- +3V3_MCU source and input protection;
-- optional +5V_IF for CAN / interface devices;
-- optional isolated +5V_BUS for ISO1042 or other isolated interfaces;
-- internal 1.2-V VREG already generated by F280039C when VREGENZ is low;
-- GND/AGND, isolated return and chassis/shield domains;
-- sequencing, reset release, back-power prevention and safe PWM default state.
-
-Do not assume the system provides 24 V, 48 V, or an auxiliary AC/DC rail. Compare possible source architectures and mark dependencies. Do not choose a regulator, input range, isolation working voltage or connector until the upstream power contract is known.
-
-
-## 2026-11-30 — next task: upstream auxiliary power contract
-
-Compare possible upstream sources without assuming one exists:
-- externally regulated 3.3 V;
-- externally regulated 5 V;
-- a separate low-voltage DC auxiliary source with its actual voltage range **TBD**;
-- an isolated auxiliary output from the main power-conversion assembly;
-- a mains/DC-link-derived isolated supply (conceptual comparison only; no offline power-stage design or safety claim).
-
-For each option, record the actual input range, available continuous/peak power, isolation relationship, startup/brownout/hold-up behavior, transient/surge/EMI environment, thermal and service implications. **Do not use 24 V or 48 V as assumed or default input values.** Do not select a regulator, fuse, connector, or isolation component until the actual upstream source contract is known. Ask the user only for the missing product-level source decision.
-
-## 2026-11-30 — product-level blocker requiring one user decision
-
-The control-board power-entry topology cannot be selected without the actual upstream auxiliary source and its voltage range/isolation relationship. The main 3-phase 380-VAC / single-phase 220-VAC drive input specification does not establish that the control board receives 24 V, 48 V, regulated 5 V, or a mains-derived isolated rail. The exact blocker and alternatives are documented in `design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md`. Do not infer this requirement.
-
-
-## 2026-11-30 — active task and verified power architecture comparison
-
-### Completed in current turn
-- Re-fetched the repository identity, active PRs, operating protocol, PR #4 closeout document, current AEL-002 power-domain documents and native KiCad CI artifact.
-- Exact PR #3 candidate baseline `0aebc886bccfca4ffa68a76e3581913e5a63b320`, Push run `46381290175`: scaffold + KiCad jobs passed. Netlist has 43 connected assignments across 13 components; ERC 0/0; DRC 0 geometric violations, 37 expected unrouted pads, 0 footprint errors. PR CI for this SHA not observed.
-- Compared five upstream auxiliary source architectures and separated the mandatory/conditional rail functions in `design/AEL-002_AUX_POWER_ARCHITECTURE_COMPARISON.md`; experiment 0006 records the baseline and evidence.
-
-### Deferred product blocker — obtain upstream auxiliary power contract (after Chapter 04)
-
-**Scope:** ask for the actual source type and nominal/minimum/maximum voltage, available continuous/peak power, and isolation relationship to the HV DC link, PE/chassis and external interfaces. Then derive the power tree and rail budgets. Do not assume 24 V, 48 V or mains-derived power.
-
-**Why:** A regulator/input protection design cannot be calculated without the source envelope. The 220/380-VAC product input does not define the control-board auxiliary rail.
-
-**Acceptance:** source and voltage range explicit; available power and isolation boundary explicit; startup/brownout/transient environment specified or left as named TBDs; no regulator/fuse/connector/isolation component selected without evidence; exact-head CI and file re-fetch verified.
-
-**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
-
-## Cross-chat continuation controls
-
-Every substantive response must include both buttons with identical prompt text:
-
-```text
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, project state, operating protocol, AEL-002 power architecture, native KiCad schematic/PCB/custom footprints, Academy source register and exact-head Push/PR CI separately. PR #3 exact HEAD d707205e3c69cb1a205f6b897ab911f2613756ca had PR run #1554 failure: 47/47 netlist match and ERC 0/0, but DRC has silk_overlap and silk_over_copper at C11 reference field plus lib_footprint_mismatch; 40 unrouted pads remain expected. A corrective candidate after that run moves C11 reference field to local y=-3.0 and aligns library value to 4.7uF; inspect the exact new DRC and diagnose normalized embedded/library mismatch without suppressing categories. The repository contract regression failed because it expected positive “C1/C2 input voltage” although the source says iX700M does not provide C1/C2 input specifications; this is corrected to the negative-evidence phrase. The full suite stalled specifically in SixDiodeCapacitorInputTests.test_resistive_load_current_zero_event_timing_converges for 1,740.7 s before the 30-min scaffold cancellation, while the same three simulations in the isolated profile took 1.59/3.32/6.51 s. Per-stage reference and timestep start/done markers are now added; inspect them on the next exact-head run. Do not skip tests, loosen raw-event assertions, or extend the 30-minute bound. The isolated raw-event probe still fails unchanged event-key equality; independent active-set MNA job passes and hysteretic transition counts are timestep-sensitive at coarse steps. Preserve KCL, all six branch-current constraints and waveform thresholds. Official LS Mecapion Ver.1.4 iX700M detail page lists the manual (post 2026-05-26; attachment date 2026-09-16), but official download endpoint returns “잘못된 접근입니다”. The inspectable 2024-04-01 LS presentation shows iX700M DC24V/DC24G control power, separate from 3-phase AC380–480V main input and DC535–675V DC link; no input tolerance/current/power/startup/hold-up/brownout/transient/EMI/ambient/isolation or C1/C2 specification is given. Do not transfer this to iX7NH/iX7M/AEL-002. Keep AEL-002 source type, min/nom/max voltage, continuous/peak power, isolation, startup/hold-up/brownout, transient/EMI and ambient requirements TBD. Preserve +3V3_MCU mandatory, +5V_IF conditional, isolated +5V_BUS_ISO conditional and internal +1V2_CORE; no 24-V/48-V/mains-derived assumption. Keep PR #3/#4 Open/Draft/Unmerged. Record all durable findings, exact outcomes and next actions in GitHub; re-fetch changed files and commit metadata; inspect exact final SHA Push and PR CI separately. Report material delays. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive or hardware tests.
-
-## Chapter 07 CI #1150 correction — 2026-12-01
-
-Push CI #1150 on SHA 1f4523bf790f860ae341a6ffb82e06b4810e40c4 found one new regression assertion mismatch: 85 of 86 scaffold tests passed; the KiCad job completed successfully. The chapter wording was made explicit and the assertion was preserved. Follow-up commit SHA: 6da5b96a0ae956ca4626540c14d10932a3c224f0. Do not idle-wait: continue review while exact-head CI starts. Keep PR #3 Open/Draft/Unmerged and NO STACK / NO POWER.
-
-
-## Chapter 07 derivation expansion — 2026-12-01
-
-Chapter 07 now includes a derivation supplement for the three-phase six-pulse rectifier average (60° line-to-line segment integration), capacitor charge/current/energy and sizing, SPWM/SVPWM voltage limits, dwell-time vector averaging, deadtime volt-seconds, ESR loss, RC precharge/discharge and regenerative/brake energy. The formula cards are 18. Prior exact-head Push CI #1152 passed on SHA 642526eac6c38182fff4f4f74507be5f6b69fda2 (86 tests + KiCad success); this derivation change needs a fresh exact-head run.
-
-
-## Chapter 07 exact-head validation — 2026-12-01
-
-Push CI #1153 succeeded on exact SHA 1f411d57f98e8f4fe7adf0af6c3eb977db96ae6a: scaffold 86 tests OK; KiCad job success. ERC 0 errors/0 warnings; DRC 0 geometry violations with 37 unconnected pads still present at placement-only stage. PR-triggered CI was not found for this SHA. Chapter 07 now contains 18 formula reading cards and a derivation supplement; it remains partial pending independent expert review, full Korean table audit and detailed rectifier waveform analysis. The current documentation closeout commit will need its own CI check. Next active task after the Chapter 07 review gate: Chapter 08 Clarke/Park transforms and PMSM FOC. NO STACK / NO POWER.
-
-
-## Chapter 07 three-phase rectifier waveform refinement — 2026-12-01
-
-The ideal six-pulse capacitor-input envelope model now distinguishes two estimates: 237 µF for the conservative assumption of no recharge during a full 60° interval, and 157.0 µF from a 2 µs discrete-time ideal-envelope/constant-power model at 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple. The numerical model is validated by a new regression test. It omits finite source impedance, wiring inductance, diode drops/commutation overlap, ESR/ESL and thermal current stress. These are not AEL-002 component values. Continue Chapter 07 independent review and model refinement; Chapter 08 remains queued behind this review gate.
-
-
-## Chapter 07 exact-head model regression — Push CI #1156
-
-Push CI #1156 succeeded on content SHA 715253108261894af576800ae3370791b489ef84: 87 scaffold tests OK, KiCad job success. The added ideal 6-pulse rectifier-envelope model yields C≈157.0 µF for 380 V line-line, 50 Hz, 1 kW and 5% peak-to-peak ripple under zero-source-impedance, constant-power, instantaneous-clamp assumptions. The 237 µF full-60° no-recharge estimate remains a separate conservative bound. Neither is a component selection. Next active task remains Chapter 07 finite-source-impedance/diode-current/capacitor-thermal review and Korean table audit. PR CI remains unverified. NO STACK / NO POWER.
-
-
-## Academy portal boundary alignment — 2026-12-01
-
-The Engineering Academy README was corrected to match the AEL-002 iX7-style product concept: separate single-phase 220 VAC and three-phase 380 VAC product input variants; 24–48 VDC project candidate and BOOSTXL 12–60 VDC EVM remain separate low-voltage evaluation paths. It no longer describes AEL-002 as a 24–48 VDC bench prototype or 200/400 VAC as an unrelated product stage. Preserve NO STACK / NO POWER. The correction requires exact-head CI.
-
-
-## Academy README alignment — exact-head Push CI #1158
-
-The portal boundary correction passed Push CI #1158 on content SHA 4bcdf6a43f798b266013ccee578b40d272d3866c: 87 scaffold tests OK and KiCad job success. It now clearly separates the iX7-style 220 VAC single-phase / 380 VAC three-phase product input variants from the 24–48 VDC evaluation candidate and BOOSTXL's 12–60 VDC EVM range. PR CI for that SHA was not found. Continue Chapter 07 finite-source-impedance and capacitor thermal review; Chapter 08 remains queued.
-
-
-## Chapter 07 phase-resolved bridge and PWM spectrum — current review gate
-
-The continuous-current DC-choke six-diode model is implemented with per-phase R_s/L_s, upper/lower diode transitions, three-diode overlap, RK4 transfer and a phase-current KCL invariant. Its 380 V/50 Hz/1.889 A/0.50 mH case gives 2.688° overlap versus 2.693° analytical and 510.159 V average versus 510.141 V analytical. A separate illustrative triangular Q_rr pulse is a stress sensitivity, not a device model. The ideal min/max-injection PWM model gives 2.923 A capacitor ripple RMS versus 2.925 A Kolar-Round Eq. (28); FFT bins are recorded. Kolar Eq. (25) separated-band sum gives 3.9175 A; Eq. (26) fully correlated bound gives 5.5293 A.
-
-**Not yet complete:** the continuous-current model is not the capacitor-input pulsed rectifier. Next build the phase-resolved capacitor-input six-diode/source-R-L/DC-link-capacitor coupled model and compare with the existing DC-side equivalent model. No actual diode or capacitor series is selected, so keep Q_rr/ESR(f,T)/K_f/thermal/lifetime inputs illustrative or symbolic. Chapter 07 remains partial. **NO STACK / NO POWER**.
-
-### Chapter 07 finite-source model CI evidence — 2026-12-01
-Push CI #1160 passed on exact content SHA 498ef34b7123011bbafb434fdff7012cf1fe1167: 89 scaffold tests OK, KiCad job success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The model is a first-order DC-side equivalent with lumped R-L; the next gate is a phase-resolved six-diode source R-L model with commutation overlap/reverse recovery and PWM-band capacitor thermal-current analysis. Chapter 07 remains partial. **NO STACK / NO POWER**.
-
-
-**추가 기술 구분:** Chapter 07에는 이제 연속 DC 전류 6펄스 브리지의 overlap-angle 근사식도 있다. 이는 stiff sinusoidal source 조건의 이론 참고이며, 커패시터 입력 정류기의 실제 펄스 도통/overlap을 대체하지 않는다. 다음 단계는 위상별 다이오드 상태를 직접 모델링하는 것이다.
-
-
-**커패시터 열 모델 완료 기준 보강:** 제조사 시리즈별 주파수 보정계수와 ESR(f,T), 복합 주파수 손실 합산, 주변/코어 온도 및 수명 한계를 반영한다. 현재 저주파 정류 모델의 20 mΩ/5 K/W 예제는 가상 가정이며 제조사 열 한계를 의미하지 않는다.
-
-
-### Chapter 07 exact-head CI #1163 and next review gate
-Push CI #1163 succeeded on content SHA 3cfee5e663b2ea50cac89f4ac14b262dbba95be2: 89 scaffold tests OK; KiCad success; ERC 0/0; DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. Chapter 07 has 26 formula cards and manufacturer-backed frequency-dependent capacitor loss/thermal guidance. Continue with phase-resolved six-diode commutation/reverse-recovery and PWM-band capacitor-current/thermal analysis; Chapter 07 remains partial. **NO STACK / NO POWER**.
-
-
-### Exact-head Push CI #1166
-Content SHA a17214fe61411a97172f675824b0ee862c7032d7 passed Push CI #1166: 93 scaffold tests OK, KiCad job success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR CI was not found. The capacitor ripple note now includes both separated-band quadrature (3.9175 A) and fully correlated worst-case sum (5.5293 A) per Kolar-Round Eqs. (25)–(26). **NO STACK / NO POWER**.
-
-
-### Exact-head Push CI #1167
-SHA e13766d08a3a4475015e3ba41fe898169058e6af passed Push CI #1167: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR CI was not found. Follow-up review keeps T_core and T_can separate; exact capacitor series remains unselected.
-
-
-### Exact-head Push CI #1168 — final reviewed state
-SHA ec74d3eba7fb0897a5089397021ff4c57f045c50 passed Push CI #1168: 93 scaffold tests OK, KiCad success, ERC 0/0, DRC 0 geometry violations with 37 unconnected pads. PR-triggered CI was not found. The core/can temperature notation is corrected: T_core=T_amb+ΔT_core; T_can is estimated separately from ESR loss and can-to-ambient thermal resistance. **NO STACK / NO POWER**.
-
-
-
-## Previous task — Chapter 07 capacitor-input phase-resolved rectifier
-
-Continue from the latest GitHub state, not conversation assumptions. Refresh PR #3 active branch HEAD, PR #3/#4, main, dashboard, project state, operating rules, Chapter 07, source register, lesson checklist, language policy/audit, and exact-head Push/PR CI. Implement and independently verify the phase-resolved three-phase six-diode capacitor-input rectifier/DC-link model; compare against the existing DC-side equivalent and continuous-current DC-choke models. Keep Q_rr explicitly bounded and stress-only unless a selected diode datasheet supports a more detailed model. Keep iX7 single-phase 220 VAC and three-phase 380 VAC as separate product variants; keep AEL-002 24–48 VDC evaluation candidate separate from BOOSTXL 12–60 VDC EVM range. Do not invent exact diode/capacitor series values. Add regression tests without weakening existing tests, update all governing records and experiment notes, re-fetch every changed file, inspect the complete diff, and inspect final exact-SHA Push CI and PR CI separately. Do not idle-wait for remote jobs. Preserve PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER, no local-device access.
-
-
-
-## Next active task — exact-head CI closeout and full-model transient/harmonic cross-validation
-
-Continue autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, PROJECT_STATE, operating protocol, Chapter 07, source register, checklist, language policy/audit and exact-head Push/PR CI. First inspect the exact current HEAD and obtain the matching Push CI run from an Actions run-list interface; the currently available commit-run wrapper exposes PR-triggered runs only. If Push CI cannot be queried, explicitly record it as unverified and continue useful engineering work without idle-wait. Inspect PR-triggered CI separately and never infer a pass from a previous SHA.
-
-The Lian–Perkins–Lehn (2008) DCM reference now reconstructs six 60° sectors and calculates current space-vector harmonics h=−17,−11,−5,1,7,13,19 and DC-link harmonics h=0,6,12,18. Figure 10/11 approximate bar values and digitization uncertainties are documented and covered by tests. Next, validate these tests on exact HEAD; then compare full six-diode resistive-load production and independent active-set MNA waveforms/harmonics against the reduced DCM reference under the matched Lian conditions. Do not claim full-model pointwise equality with the reduced two-diode mode where commutation/overlap changes the operating mode.
-
-Extend the full six-diode resistive-load event timing and test 0.50 / 0.25 / 0.125 µs convergence, current-zero interpolation and diagnostic transition hysteresis sensitivity. Confirm hysteresis does not feed back into electrical states. Preserve the constant-power case as the unchanged default, existing independent active-set MNA cross-checks, six diode branch-current complementarity and three-phase KCL. Q_rr remains symbolic and stress-only.
-
-Keep iX7 220 VAC single-phase and 380 VAC three-phase separate, AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC, PR #3 Open/Draft/Unmerged, PR #4 Draft, NO STACK / NO POWER, and no local-device access.
-
-## Next active task — refine and diagnose the Lian capacitor-current waveform mismatch
-
-**Exact isolated failure on SHA `00aa4ced16a57be9add05dee3151688894b0c709`:** `test_lian_matched_full_six_diode_waveforms_and_harmonics` fails only at the Lian reduced-DCM comparison for waveform column 2 (capacitor current): relative RMS error = `0.1252814657142626`, limit = `0.12`. The isolated job ran in 2.885 s and emitted the full traceback. VDC and rectifier-current comparisons passed before the failure.
-
-**Next action:** refine the matched line-cycle sample grid from 12,000 to 30,000 samples/cycle while retaining the 12% capacitor-current threshold. Print all three relative RMS errors before assertions. Run the isolated regression and full suite on the new exact SHA. If the error remains, independently investigate time origin, initial conditions, midpoint integration error, source-loop equivalence and DCM conduction-mode differences. Do not increase tolerances or suppress harmonics without a physics-backed explanation.
-
-**CI safeguards:** `cancel-in-progress: false`; isolated Lian job timeout 5 min; scaffold timeout 15 min. A full suite that exceeds its bound must be reported as timed out, not passed.
-
-**Acceptance:** all Lian waveform errors meet existing thresholds on the refined grid; independent active-set MNA phase and six branch-current comparisons/harmonics pass; KCL and complementarity remain intact; exact Push and PR CI outcomes recorded separately.
-
-**Safety:** NO STACK / NO POWER. PR #3 remains Open/Draft/Unmerged; PR #4 remains Draft. No physical assembly, energization, motor drive, HIL or hardware tests.
+**Safety:** no guessed connector pins, package pin numbers, isolation ratings or HV-to-AGND ties. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
 
 ## Canonical continuation prompt for both controls
 
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, dashboard, PROJECT_STATE, operating protocol, Chapter 07, source register, checklist, language policy/audit and exact-head Push/PR CI. First fix the stale repository-contract assertion that still expects scaffold timeout-minutes: 15 although the workflow intentionally uses 30; preserve the assertion and all tests. Then re-run exact-head Push CI and profile the full scaffold suite because run 46777546941 was cancelled at its 30-minute bound after the last visible unittest completion; do not guess which test is slow. The 30,000-sample Lian isolated regression passed with relative RMS errors 0.0009337089 / 0.0361232701 / 0.0474434970 and unchanged 1% / 12% / 12% limits. KiCad netlist mapping passed 43/43 across 13 components/footprints, ERC 0 violations, DRC 0 geometric violations and 37 expected unrouted pads at the NO STACK / NO POWER placement checkpoint. PR-triggered CI for SHA 71e8be158f4ac432f2b0efda4b17956512bc795c was not found and remains unverified. Keep cancel-in-progress false, Lian timeout 5 min, scaffold timeout 30 min and KiCad timeout 20 min unless profiling justifies a bounded change. Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM versus full six-diode MNA boundaries, and constant-power versus equivalent-resistive load distinction. Record evidence immediately in GitHub and re-fetch changed files. PR #3 Open/Draft/Unmerged; PR #4 Draft; NO STACK / NO POWER; no local-device access.
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, PROJECT_STATE, dashboard, operating protocol, and exact-head Push/PR CI. Current native CAD implementation commit is a599db41f1e5810330cb06572d033d2ee81d00cd. Root CTRL-01 has 18 symbols, 24 outward-routed MCU wires/global labels and two hierarchical sheet references; CTRL-02 has 4 symbols and 38 wires/labels; CTRL-03 has 15 symbols and 56 wires/labels. A source-coordinate audit matched all 24 root MCU pin endpoints to the intended pin number/name/net and matched 10 CTRL-02 plus 4 CTRL-03 interface nets between parent and child pages. This is an authoring-time coordinate audit, NOT a KiCad-exported netlist or ERC/DRC result. Exact-head Push #1652 (46856812865) and PR #1653 (46856823205) target a599db41f1e5810330cb06572d033d2ee81d00cd and were pending with no jobs returned at last poll. Inspect jobs, logs and artifacts promptly; do not wait silently. Run KiCad netlist export, compare pin-to-net and child-sheet hierarchy, ERC and DRC; fix actual errors. The first generated root-wire direction was found to point inward/cross adjacent pins and was corrected in follow-up commits; use only the current corrected SHA. Complete CTRL-01 remaining power/reset/boot/JTAG review and verify all mux selections against TI SPRSP61C Rev C and a pinned TMS320F280039C / 100PZ SysConfig project. GPIO10–13 safety-control assignments remain AEL_ASSUMPTION pending SysConfig. Refine CTRL-02/03 exact component selection only after official datasheet/package review; logical symbol pin numbers are not vendor package pins. Preserve AEL_ASSUMPTION tags, TBD connector/footprint/ratings, and no HV-to-AGND tie. Record outcomes, commit and re-fetch changed files, and report exact SHA/CI truth. PR #3/#4 stay Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or local-device access.
 
 
 ## 2026-12-02 — exact-head CI #1294 closeout and corrective action
@@ -542,3 +299,8 @@ PWR-01/PWR-02 calculation studies, ideal/averaged software models, host tests an
 ## 2026-12-02 — actual-circuit-first correction
 
 A prior assistant response proposed continuing work but did not write the requested continuation into GitHub. This was a real persistence failure. The assistant must not claim repository recording without commit + re-fetch proof. AEL-002 progress must be measured by native CAD artifacts: symbols, electrical pin types, wires/nets, hierarchy, exported netlist, ERC, DRC, and routed PCB as separate gates. Documentation, CI, research and model work are supporting evidence only. Current active work is CTRL-01 completion plus native hierarchical CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE capture. The exact current head and CI are recorded in PROJECT_STATE; the latest exact-head Push/PR runs have KiCad DRC and resistive-zero-event failures and must not be described as green. Keep PR #3/#4 Open/Draft/Unmerged and NO STACK / NO POWER.
+
+
+## 2026-12-02 — corrected native schematic and manual pin audit
+
+The first root-wire generation was found to route some wires inward/across adjacent MCU pins. It was corrected before any KiCad validation claim. Current CAD SHA `a599db41f1e5810330cb06572d033d2ee81d00cd` has 24/24 root pin-coordinate/net matches and 14/14 child-sheet interface-name matches. This is not a KiCad netlist. Exact-head Push #1652 / 46856812865 and PR #1653 / 46856823205 are Pending with no jobs returned at last poll. Continue with KiCad netlist/ERC/DRC as soon as CI jobs/artifacts are available, while preserving NO STACK / NO POWER.
