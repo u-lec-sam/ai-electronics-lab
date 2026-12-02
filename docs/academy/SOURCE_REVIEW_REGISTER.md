@@ -893,3 +893,6 @@ Design boundary: no external reference IC or sensor scaling is selected. C11 now
 ### C11 footprint geometry / qualification caveat
 
 TDK product data for C2012X7R1A475K125AC classifies it as Commercial Grade, AEC-Q200 = NO, with reflow land-pattern ranges PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm. The current AEL_Passives 0805 footprint uses the midpoint of the TDK reflow PA/PB/PC ranges: pad gap 1.05 mm, pad width 0.80 mm, pad length 1.05 mm (pads 0.80×1.05 mm, centers ±0.925 mm). Exact KiCad DRC and assembly review remain required. Do not use this candidate if automotive qualification is required.
+
+
+TDK land-pattern diagram cross-check: TDK C Series Open Mode Design catalog B11, “Recommended Soldering Land Pattern” (C2012 / EIA 0805), diagram maps A to the gap between the two lands, B to land width, and C to land length: https://media.digikey.com/pdf/Data%20Sheets/TDK%20PDFs/C_Series_OpenMode_B11.pdf#page=14. The candidate-specific product page provides PA/PB/PC reflow ranges. The footprint uses their midpoints (A/PA 1.05 mm, B/PB 0.80 mm, C/PC 1.05 mm).
