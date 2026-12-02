@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Compare six-diode zero crossings with an independent active-set MNA reference."""
+from __future__ import annotations
+
+import math
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
+from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
+from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
+
+steps = (0.50e-6, 0.25e-6, 0.125e-6)
+lian = solve_lian_2008_dcm()
+common = dict(
+    line_voltage_V=lian["line_voltage_rms_V"],
+    frequency_Hz=lian["frequency_Hz"],
+    phase_resistance_ohm=lian["phase_resistance_ohm"],
+    phase_inductance_H=lian["phase_inductance_H"],
+    capacitance_F=lian["capacitance_F"],
+    load_model="equivalent_resistive",
+    load_resistance_ohm=lian["load_resistance_ohm"],
+    diode_drop_V=0.0,
+    phase_angle_rad=-math.pi / 6.0,
+    cycles=1,
+    initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
+)
+eval_start = (common["cycles"] - 1.0) / common["frequency_Hz"]
+
+
+def crossing_events(waveform, dt):
+    if len(waveform) < 2:
+        return []
+    first_index = math.ceil(eval_start / dt - 1e-12)
+    first_time = first_index * dt
+    found = []
+    for index in range(1, len(waveform)):
+        previous = waveform[index - 1][3]
+        current = waveform[index][3]
+        for phase, (left, right) in enumerate(zip(previous, current)):
+            if (left > 0.0 and right <= 0.0) or (left < 0.0 and right >= 0.0):
+                fraction = 1.0 if right == 0.0 else abs(left) / (abs(left) + abs(right))
+                found.append((first_time + (index - 1 + fraction) * dt,
+                              phase, 1 if left > 0.0 else -1))
+    return found
+
+
+def summarize(label, events):
+    keys = [(phase, direction) for _, phase, direction in events]
+    counts = {key: keys.count(key) for key in sorted(set(keys))}
+    times = [event[0] * 1e6 for event in events]
+    print(
+        f"{label}: count={len(events)}, key_counts={counts}, "
+        f"first_us={[round(x, 6) for x in times[:12]]}, "
+        f"last_us={[round(x, 6) for x in times[-12:]}",
+        flush=True,
+    )
+    return keys
+
+
+started = time.perf_counter()
+for dt in steps:
+    print(f"START MNA_COMPARISON timestep_s={dt:.9g}", flush=True)
+    t0 = time.perf_counter()
+    six = simulate_six_diode_cap_input(**common, timestep_s=dt)
+    six_elapsed = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    mna = simulate_active_set_reference(
+        **common, timestep_s=dt, return_waveform=True
+    )
+    mna_elapsed = time.perf_counter() - t0
+    six_events = six["phase_current_zero_events_s"]
+    mna_events = crossing_events(mna["waveform"], dt)
+    six_keys = summarize(f"SIX_DIODE dt={dt:.9g}", six_events)
+    mna_keys = summarize(f"ACTIVE_SET_MNA dt={dt:.9g}", mna_events)
+    first_difference = next(
+        (i for i, pair in enumerate(zip(six_keys, mna_keys))
+         if pair[0] != pair[1]),
+        min(len(six_keys), len(mna_keys)),
+    )
+    print(
+        f"EVENT_SEQUENCE_COMPARE dt={dt:.9g}: "
+        f"six_count={len(six_keys)}, mna_count={len(mna_keys)}, "
+        f"first_difference={first_difference}, "
+        f"six_context={six_keys[max(0, first_difference-2):first_difference+3]}, "
+        f"mna_context={mna_keys[max(0, first_difference-2):first_difference+3]}, "
+        f"six_wall_s={six_elapsed:.6f}, mna_wall_s={mna_elapsed:.6f}",
+        flush=True,
+    )
+    print(
+        f"WAVEFORM_COMPARE dt={dt:.9g}: "
+        f"vdc_mean_delta_V={six['vdc_mean_V']-mna['vdc_mean_V']:.12g}, "
+        f"vdc_ripple_delta_V={six['vdc_ripple_pp_V']-mna['vdc_ripple_pp_V']:.12g}, "
+        f"rectifier_peak_delta_A={six['rectifier_peak_A']-mna['rectifier_peak_A']:.12g}, "
+        f"rectifier_rms_delta_A={six['rectifier_rms_A']-mna['rectifier_rms_A']:.12g}, "
+        f"capacitor_rms_delta_A={six['capacitor_rms_A']-mna['capacitor_rms_A']:.12g}",
+        flush=True,
+    )
+print(f"PASS diagnostic-only MNA comparison: wall_s={time.perf_counter()-started:.6f}", flush=True)
