@@ -712,3 +712,20 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 ### CI poll correction — 2026-12-02
 
 PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`, changed from pending to **cancelled**. Its jobs endpoint remained empty; no job-level test results exist. Do not treat it as a failure of tests or a pass. It does not validate final branch SHA `535df2b391bb3373aa62185ba1b4dcf715afccbe`. Exact final-head PR run/status has not yet been returned; Push CI remains unverified.
+
+
+## 최신 세션 스냅샷 — 2026-12-02 (응답 요약 규칙 반영)
+
+- Repository default branch: `main`; main HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Active PR #3 branch: `agent/ael-002-48v-modular-servo-brief`; PR head `e256f07a90591ce0dff8828df3af3bc5168ec6aa`. PR #3 Open / Draft / Unmerged.
+- PR #4 head `f2c0ca7570818bd2298aad096bed03217123d9d1`; PR #4 Open / Draft / Unmerged.
+- Exact PR CI for PR #3 head: run #1595 / workflow ID `46834835379`, status `pending`; jobs endpoint returned an empty list at this inspection. No test or KiCad conclusion is available for this SHA yet.
+- Exact PR CI for PR #4 head: run #1474 / workflow ID `46822207811`, completed success. Its KiCad steps were skipped because PR #4 has no KiCad files; this is not AEL-002 CAD validation.
+- Combined status contexts for both PR heads and main returned empty lists. Push-triggered runs are not exposed by the connected workflow-run listing; exact Push CI remains unverified.
+- PR #3 branch re-fetch confirms C11 is at (90.5, 107) mm, rotation 90°, with its embedded reference field at local y=-3.0 mm; the custom 0805 library reference field is also y=-3.0 mm and library value is 4.7uF. These are source-file observations only; the DRC correction is not yet confirmed on the current exact SHA.
+- The long resistive zero-event unittest now emits reference-start/done and per-timestep simulation-start/done markers. The raw event-key equality assertions remain unchanged. Run #1595 has not yet exposed job logs, so the full-suite stall stage is not newly diagnosed.
+- Chapter 07 has seven worked exercises including regenerative DC-link energy. It remains partial pending source-by-source review, independent technical review and remaining Korean terminology/table audit.
+- No Push CI pass, current-head regression pass, or current-head KiCad ERC/DRC pass is claimed. Preserve the 40 expected unrouted-pad checkpoint and all DRC categories.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive, HIL or hardware tests.
+
+이번 세션에서 확인한 실제 작업: GitHub 저장소/PR/HEAD/CI 재조회, stage-marker 및 C11 native footprint source 재검토, 하단 작업 요약 표기 규칙의 운영 문서 반영. 다음으로는 exact-head CI가 제공하는 로그에서 unittest 진행 단계와 C11 DRC를 확인한다.

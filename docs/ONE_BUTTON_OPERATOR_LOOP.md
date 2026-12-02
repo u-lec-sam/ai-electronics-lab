@@ -438,3 +438,8 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - The isolated profile completes the same three model runs in ~11.4 s, so the full-suite stall is order/process-context dependent. New per-stage markers are committed to the unittest; next run must reveal whether reference solve or a timestep simulation stalls.
 - Follow-up C11 candidate moves reference field local y=-3.0 and aligns library value field to 4.7uF; exact DRC still required. Contract test corrected to check the documented negative C1/C2 evidence boundary. iX700M Ver1.4 remains blocked at official download endpoint.
 - Next gate: inspect exact final-head Push/PR CI; resolve C11 DRC without hiding categories; diagnose suite stall; retain raw-event assertions and all physics constraints. **NO STACK / NO POWER**; PR #3/#4 never merge.
+
+
+## 응답 하단의 작업 요약 표기 — 2026-12-02
+
+모든 실질적인 프로젝트 응답에서 이어가기 버튼 바로 위에 이번 응답에서 실제로 수행한 일을 한두 줄로 요약한다. 예: `코딩·수정: ...`, `점검: ...`, `강의 집필: ...`, `대기·제한: ...`. 수행하지 않은 작업을 완료한 것처럼 쓰지 않으며, CI 대기·조회 실패·부분 수행은 그 이유와 미검증 범위를 짧게 표시한다. 이 요약은 계획이나 다음 작업 목록이 아니라 이번 응답에서 확인된 실제 작업만을 대상으로 한다.

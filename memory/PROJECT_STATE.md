@@ -1824,3 +1824,17 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 
 - Re-polled exact prior-head PR run #1587 / ID `46834627540` for SHA `13688f51da49a807bcd10cded5d34bfdc9e6b1f4`: status is now **cancelled**; jobs endpoint remains empty. No job-level test results exist, so this is neither a test failure nor a pass. Do not transfer it to final SHA `535df2b391bb3373aa62185ba1b4dcf715afccbe`.
 - Dashboard correction commit `45a02fe65fc3680f9b0ea30e6c6a9ff24bc0b9b8` records this. The state update creates another new branch HEAD; refresh it before next work. Exact final-head PR run is still unobserved; Push CI remains unverified.
+
+
+## 2026-12-02 — 최신 세션 확인 및 응답 요약 규칙
+
+- Repository: `u-lec-sam/ai-electronics-lab`; main HEAD `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #3 branch HEAD at session refresh: `e256f07a90591ce0dff8828df3af3bc5168ec6aa`; Open/Draft/Unmerged. PR #4 HEAD: `f2c0ca7570818bd2298aad096bed03217123d9d1`; Open/Draft/Unmerged.
+- PR #3 exact-head PR CI #1595 (`46834835379`) is pending; jobs endpoint empty. Exact-head Push CI is not observable via the connected workflow-run listing; combined status contexts empty. Do not claim either passed.
+- PR #4 exact-head PR CI #1474 (`46822207811`) succeeded for repository contract/scaffold and C syntax; KiCad checks were skipped because no KiCad files changed.
+- Re-fetched stage-marker unittest and profile script. Unittest includes reference and per-timestep start/done markers; raw current-zero event-key assertions are unchanged. The pending run has not exposed logs, so no new stall root cause is confirmed.
+- Re-fetched native PCB and custom C_0805 library: C11 placement is (90.5,107), 90°; embedded/library reference field y=-3.0; library value 4.7uF. This is an unvalidated corrective candidate until exact-head DRC runs.
+- Chapter 07 contains seven worked exercises; source/independent technical review remains open. No new lesson content was written in this session.
+- New reporting rule: every substantive response ends with a concise, factual one- or two-line summary immediately above the two continuation buttons. Label actual work (coding, inspection, lesson writing, or blocked/partial work); never describe unperformed tasks as completed.
+- Next: inspect exact-head PR run #1595 when jobs/logs become available; verify C11 DRC and regression behavior on the exact SHA; continue Chapter 07 source review independently. Preserve the 40-pad placement checkpoint and raw event assertions.
+- **NO STACK / NO POWER**. No local-device access, physical assembly, energization, motor drive, HIL or hardware tests. PR #3/#4 remain unmerged.
