@@ -542,3 +542,13 @@ Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest
 ## 2026-12-02 — isolated probe harness correction
 
 The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No module named 'evals'` because executing a script under `scripts/` places that directory, not the repository root, at `sys.path[0]`. This was a probe harness/import-path failure, not a Qrr simulation or invariant failure. Both Qrr and resistive-zero-event probe scripts now prepend the repository root to `sys.path`; rerun them on a new exact SHA before interpreting timing. The full unittest suite's module invocation is separate and was not affected by this script import issue.
+
+
+## 12. Exact-head CI diagnostic — 2026-12-02
+
+- Candidate branch base SHA `90239a99d285682dd902854e7bc18c0dba54d8ba`, Push run [#46797207876](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46797207876): Qrr probe SUCCESS, Lian SUCCESS, KiCad SUCCESS, resistive-zero-event probe FAILURE, scaffold CANCELLED.
+- Resistive probe completed all three timesteps (1.524/3.172/6.441 s) but the unchanged event-key convergence assertion failed; event counts (9,952/19,881/39,980) double approximately as timestep halves. This is evidence of timestep-sensitive event detection, not a justified basis to relax assertions.
+- Scaffold's last visible unittest was Qrr no-feedback (OK), followed by 30-minute cancellation with no next test-start line or final summary. Current-zero timing is a candidate only; its isolated three runs complete in ~11 s, so the full-suite stall remains unexplained.
+- C syntax, parameter schemas, parameter-store and payload-codec steps were skipped. Exact-head PR CI was not observed; Push and PR CI are not interchangeable.
+- See [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md) and the refreshed [operator loop](ONE_BUTTON_OPERATOR_LOOP.md). The probe emits detailed event-key diagnostics without changing assertions.
+- Chapter 07 has six worked exercises; source and independent technical review remain open. AEL-002 PZ land pattern remains unverified; U1 footprint provisional. **NO STACK / NO POWER**; PR #3/#4 remain Open/Draft/Unmerged.
