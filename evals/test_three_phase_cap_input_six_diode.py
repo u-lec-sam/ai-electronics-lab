@@ -229,7 +229,16 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
 
     def test_resistive_load_current_zero_event_timing_converges(self):
+        # Stage heartbeats distinguish an unexpectedly slow reference solve from
+        # a particular six-diode timestep run when this method executes in the
+        # full discovery suite. The standalone profile script is a separate process.
+        print("RESISTIVE_ZERO_TEST_STAGE reference-start", flush=True)
+        reference_started = time.perf_counter()
         lian = solve_lian_2008_dcm()
+        print(
+            f"RESISTIVE_ZERO_TEST_STAGE reference-done wall_s={time.perf_counter()-reference_started:.3f}",
+            flush=True,
+        )
         common = dict(
             line_voltage_V=lian["line_voltage_rms_V"],
             frequency_Hz=lian["frequency_Hz"],
@@ -243,10 +252,18 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             cycles=1,
             initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
         )
-        runs = [
-            simulate_six_diode_cap_input(**common, timestep_s=step)
-            for step in (0.50e-6, 0.25e-6, 0.125e-6)
-        ]
+        runs = []
+        for step in (0.50e-6, 0.25e-6, 0.125e-6):
+            print(f"RESISTIVE_ZERO_TEST_STAGE simulation-start dt_s={step:.9g}", flush=True)
+            stage_started = time.perf_counter()
+            run = simulate_six_diode_cap_input(**common, timestep_s=step)
+            print(
+                f"RESISTIVE_ZERO_TEST_STAGE simulation-done dt_s={step:.9g} "
+                f"wall_s={time.perf_counter()-stage_started:.3f} "
+                f"events={len(run['phase_current_zero_events_s'])}",
+                flush=True,
+            )
+            runs.append(run)
         events = [run["phase_current_zero_events_s"] for run in runs]
         self.assertTrue(all(len(item) >= 3 for item in events))
         key_lists = [
