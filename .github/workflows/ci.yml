@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: electronics-lab-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
-  # Cancel superseded SHA runs so a hung/stale job cannot block latest-head validation.
+  # Keep Push and PR checks independent, but cancel superseded runs for the same branch and event.
+  group: electronics-lab-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
