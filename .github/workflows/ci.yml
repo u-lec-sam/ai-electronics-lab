@@ -141,8 +141,10 @@ jobs:
       - name: Verify KiCad CLI
         if: ${{ hashFiles('projects/**/*.kicad_sch', 'projects/**/*.kicad_pcb') != '' }}
         run: |
-          kicad-cli version
-          kicad-cli version | grep -E '^9\\.'
+          version="$(kicad-cli version)"
+          echo "$version"
+          test "$version" = "9.0.8"
+          python3 --version
       - name: Configure custom symbol library for KiCad CLI
         if: hashFiles('projects/002-modular-servo-drive/hardware/sym-lib-table') != ''
         run: |
@@ -185,7 +187,7 @@ jobs:
           test -f "$report"
           cat "$report"
           popd >/dev/null
-          python "$GITHUB_WORKSPACE/scripts/validate_ael002_erc.py" "$dir/$report"
+          python3 "$GITHUB_WORKSPACE/scripts/validate_ael002_erc.py" "$dir/$report"
 
       - name: DRC when boards exist
         if: ${{ always() && hashFiles('projects/**/*.kicad_pcb') != '' }}
@@ -204,7 +206,7 @@ jobs:
               kicad-cli pcb drc "$file" || rc=$?
               if [[ -f "$report" ]]; then
                 cat "$report"
-                python "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$report" || rc=1
+                python3 "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$report" || rc=1
               else
                 echo "ERROR: missing DRC report $dir/$report"
                 rc=1
