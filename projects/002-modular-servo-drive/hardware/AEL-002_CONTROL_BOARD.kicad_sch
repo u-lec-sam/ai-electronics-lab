@@ -441,7 +441,7 @@
 (instances (project "AEL-002_CONTROL_BOARD" (path "/a1002000-0000-4000-8000-000000000001" (reference "R2") (unit 1))))
 )
 (label "+3V3_MCU" (at 255.27 171.45 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000001103"))
-(label "JTAG_TMS" (at 255.27 179.07 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000001104"))
+
 (text "TI SPRSP61C Rev C recommends 2.2k external pull-up from TMS to VDDIO; R2 fitted as 2.2k candidate." (at 205 60 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000001105"))
 (no_connect (at 109.22 135.89) (uuid "c3002000-0000-4000-8000-000000000001"))
 (no_connect (at 109.22 123.19) (uuid "c3002000-0000-4000-8000-000000000002"))
