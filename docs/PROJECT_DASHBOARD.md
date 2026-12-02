@@ -594,3 +594,12 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Active-set MNA raw zero crossings: six-diode 9,952/19,881/39,980 vs independent MNA 2,472/4,860/9,616 at 0.50/0.25/0.125 µs. Both scale with timestep; raw phase-current zero crossing is not a stable discrete commutation event measure. New diagnostic compares hysteretic diode-state transitions.
 - Fix branch adds repository root to heartbeat runner imports, updates expected board pad count to 126 and expected placement DRC unconnected count to 40, includes C11 in PCB contract and assigns U1 pads 24/25 to ADC_VREFHI_TBD. These changes are not yet exact-head validated.
 - See Experiment 0006 and AEL-002 capture baseline. PR #3/#4 remain Open/Draft/Unmerged; **NO STACK / NO POWER**.
+
+
+## 19. Exact C11 KiCad pass and event study — 2026-12-02
+
+- PR CI [#46808670972](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46808670972), SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`: KiCad SUCCESS, 47/47 schematic pin-net assignments, 47/47 PCB pad-net matches, ERC 0/0, DRC 0 geometry / 40 expected unrouted pad islands / 0 footprint errors. Artifact [15570271887](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46808670972/artifacts/15570271887).
+- Qrr, Lian, RK4 (32.854 s) and active-set MNA diagnostics passed. Resistive raw zero-event assertion remains failed; scaffold failed due runner top-level import context. Overall PR CI is therefore FAILURE, not pass.
+- Hysteretic conduction transitions at 125 ns: 24 events in both six-diode and active-set MNA; coarser steps have excess transitions. See [Experiment 0007](experiments/0007-hysteretic-diode-event-convergence.md). 62.5 ns event-time comparison is in the follow-up branch.
+- Current active branch SHA at this record: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; fix2 branch contains the unittest discovery correction and finer event timing comparison. Exact Push CI remained pending/in progress at last poll.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
