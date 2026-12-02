@@ -112,3 +112,6 @@ After the exact KiCad run on SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9, C11 w
 ## 13. C11 candidate component and footprint
 
 TDK C2012X7R1A475K125AC is recorded as a provisional candidate: 4.7 µF ±10%, 10 VDC, X7R ±15%, 0805 (2012), 2.00×1.25×1.25 mm, production status. TDK's reference DC-bias curve is about -8% at 3.2 V (nominal typical estimate ≈4.32 µF). This curve is reference data, not a guaranteed combined worst-case. The 0805 footprint AEL_Passives:C_0805_2012Metric is now used for C11, with VREFHI pad 1 facing U1. Manufacturer approval-sheet confirmation of bias/temperature/tolerance margin above 2.2 µF remains an open release gate; MPN_STATUS remains PROVISIONAL.
+
+
+TDK's product page classifies the candidate as Commercial Grade and AEC-Q200 = NO. Reflow land-pattern ranges are PA 0.90–1.20 mm, PB 0.70–0.90 mm and PC 0.90–1.20 mm. The custom 0805 footprint currently uses 1.0×1.25 mm pads and 0.9 mm gap; its geometry must be compared directly with the manufacturer PA/PB/PC drawing before release. The candidate is not suitable if an automotive-qualified component is required.
