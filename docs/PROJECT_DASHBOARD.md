@@ -432,3 +432,14 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Discovered a reliable Actions retrieval fallback: exact SHA /commits/{sha}/check-runs returns check-run IDs and details URLs; fetch /actions/runs/{run_id} to inspect event/head SHA and /jobs for all jobs/steps. fetch_commit_workflow_runs remains PR-triggered-only; an empty result does not mean no Push run. This method is now added to the recursive-improvement protocol.
 - Added phase-aligned full six-diode vs Lian reduced DCM waveform comparison, independent active-set phase/diode branch waveform comparison, MNA current/voltage harmonic comparison, and a synthetic harmonic-normalization regression. Exact-head CI is pending; no test pass is claimed.
 - **NO STACK / NO POWER**; no local-device access; Q_rr remains symbolic/stress-only; iX7 220 VAC single-phase and 380 VAC three-phase separate; AEL-002 24–48 VDC separate from BOOSTXL 12–60 VDC.
+
+
+## 2026-12-02 live refresh — Lian matched benchmark
+
+- Current pre-update branch HEAD: `da6c1febaf158ecab16b8aa7cd77ffc7d37f54f1`; default `main`: `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #3: Open / Draft / Unmerged; PR #4: Open / Draft / Unmerged.
+- Push run [46769555420](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46769555420), exact SHA `da6c1febaf158ecab16b8aa7cd77ffc7d37f54f1`: Lian regression **Success** (VDC 0.09337%, rectifier current 3.6123%, capacitor current 4.74435%); KiCad **Success**; scaffold **Cancelled** at its 15-minute timeout. Overall run is **Cancelled**, not Success.
+- Exact-head PR-triggered run: none returned by commit workflow-run lookup; PR CI remains **unverified**.
+- Next action: increase scaffold timeout from 15 to 30 minutes (finite bound only), then re-run exact-head full Push suite and inspect PR CI separately. Keep `cancel-in-progress: false`; Lian timeout 5 min; KiCad timeout 20 min; all assertions and limits unchanged.
+- Lian 30k sample benchmark passed without relaxing the 0.12 current-waveform criterion. Prior 12k error 0.1252814657 remains historical evidence.
+- Safety: **NO STACK / NO POWER**; no local-device access.

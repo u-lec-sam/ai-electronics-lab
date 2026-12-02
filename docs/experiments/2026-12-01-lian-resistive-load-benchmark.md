@@ -122,3 +122,12 @@ The matched DCM waveform/harmonic test now uses one periodic line cycle with exa
 - Candidate refinement: use 30,000 integer samples per 60-Hz line cycle, retain all existing error limits, and print all three relative RMS errors before asserting. No threshold is relaxed.
 - Next validation: exact-head isolated Lian job plus full scaffold and KiCad jobs. If mismatch persists, analyze time origin, periodic bus boundary, source-loop equivalence, energy integration and DCM/full six-diode conduction-mode limits.
 - NO STACK / NO POWER; software-only analysis.
+
+
+## 2026-12-02 — Lian 30,000 samples/cycle result and CI timeout diagnosis
+
+- Candidate SHA `da6c1febaf158ecab16b8aa7cd77ffc7d37f54f1`, Push run `46769555420`: isolated `lian-regression` **SUCCESS**; exact job log reports 1 test / 9.462 s and relative RMS errors `{0: 0.0009337089330984141, 1: 0.0361232700602991, 2: 0.04744349699772158}`. DC-link voltage 0.09337% (limit 1%), rectifier current 3.6123% (limit 12%), capacitor current 4.74435% (limit 12%). All three pass; the 0.12 threshold is unchanged. The prior 12,000-sample capacitor-current error 0.1252814657 remains a recorded failure, not overwritten.
+- Same Push run: KiCad job **SUCCESS** (netlist export/checks, ERC and DRC completed); scaffold job **CANCELLED** at its 15-minute job timeout while full unittest discovery was still running. Its log shows multiple tests passing, including independent active-set MNA, Lian matched waveform, Qrr stress-only and six-diode regression tests; no Python assertion failure is reported before cancellation. Overall Push CI is not green and the full suite remains unverified.
+- CI diagnosis: scaffold's 15-minute timeout is insufficient for the current full test suite. Increase only this explicit bounded timeout to 30 minutes; preserve the isolated Lian 5-minute timeout, KiCad 20-minute timeout, `cancel-in-progress: false`, and every test/acceptance threshold. This is a runtime-budget correction, not a test relaxation.
+- Independent audit: t=k·dt sample indexing matches the recorded state; strict two-diode source-loop and resistive DC-link equations reduce consistently to Lian's DCM model. Remaining work is to verify the full suite under the 30-minute bound and exact-head PR-triggered CI separately.
+- Preserve 3-wire KCL, six branch-current direction/complementarity constraints, Qrr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA boundary, PR #3 Open/Draft/Unmerged, PR #4 Draft, and NO STACK / NO POWER.

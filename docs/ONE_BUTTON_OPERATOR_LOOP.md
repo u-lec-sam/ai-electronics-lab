@@ -26,13 +26,15 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 — six-diode capacitor-input phase-current validation
+### Chapter 07 — Lian 30k benchmark 통과 후 전체 CI 완료
 
-**범위:** evals/three_phase_cap_input_six_diode.py의 세 상전류·여섯 다이오드 분기전류 모델을 기준으로 진행한다. 기존 three_phase_cap_input.py는 단일 DC 전류·한 그룹씩 전이시키는 과거 하이브리드 비교 모델로 남긴다. 새 모델은 3선식 KCL(i_a+i_b+i_c=0)을 유지하며 상단/하단 도통 집합을 동시에 갱신한다. 독립 midpoint/RK4 비교와 dt 세분화의 예비 결과는 기록했지만, 정확한 PLECS/논문 파형 일치 및 장시간 정상상태 수렴은 미완료다.
+**확인된 결과:** Push run 46769555420의 정확한 HEAD `da6c1febaf158ecab16b8aa7cd77ffc7d37f54f1`에서 Lian 전용 테스트가 통과했다. 30,000 samples/60-Hz line cycle에서 VDC 0.09337%, 정류기 전류 3.6123%, 커패시터 전류 4.74435% 상대 RMS 오차로 각각 1% / 12% / 12% 기준을 만족했다. 기존 12,000 samples/cycle의 커패시터 전류 12.5281% 실패와 0.12 기준은 그대로 보존한다. KiCad job도 성공했다.
 
-**다음 작업:** (1) exact-head CI와 신규 회귀 결과를 확인한다. (2) Lian et al. 2008의 capacitor-filtered 6-diode R/L 모델 또는 PLECS 모델과 같은 부하/소스 조건으로 파형을 맞춘 독립 benchmark를 만든다. (3) 6개 다이오드 전류의 방향·차단 complementarity, 상단/하단 동시 active-set 전환, zero-current event 및 dt convergence를 추가 검증한다. (4) DC측 등가 R-L 및 연속전류 DC 초크 모델과 다른 부하 가정임을 수치·문서에서 계속 분리한다. (5) Q_rr는 정확한 선정 부품 데이터시트가 없으므로 stress-only symbolic envelope로 유지한다.
+**현재 차단 요인:** 전체 Push run은 scaffold의 15분 job timeout에서 취소됐다. 이는 테스트 assertion 실패로 확인된 것이 아니다. `.github/workflows/ci.yml`의 scaffold timeout만 30분으로 늘려 유한한 실행 상한을 확보한다. Lian 5분, KiCad 20분, `cancel-in-progress: false`는 유지한다. 테스트 삭제·완화 및 수치 허용치 변경은 금지한다.
 
-**물리적 상태 수 해석:** 3상 3선식 브리지에서 3개 상전류는 합이 0이므로 독립 전기 자유도는 2개다. 여섯 다이오드 분기전류는 각각 관찰·검증하지만, 여섯 개를 서로 무관한 동적 상태로 만들지 않는다. 이는 KCL과 다이오드 방향 제약을 위반하지 않기 위한 의도적 모델 구조다.
+**다음 작업:** 변경된 정확한 HEAD의 Push CI에서 전체 unittest suite가 끝까지 통과하는지 확인하고, PR-triggered CI는 별도 조회한다. 실패 시 로그와 실제 실패 테스트를 분리해 원인을 진단한다. 변경 파일을 재조회해 SHA와 내용까지 확인한다.
+
+**모델 경계:** 3선식 KCL, 6개 다이오드 branch/complementarity, Qrr stress-only/no-feedback, reduced two-diode DCM 대 full six-diode MNA 경계를 유지한다. **NO STACK / NO POWER**.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
