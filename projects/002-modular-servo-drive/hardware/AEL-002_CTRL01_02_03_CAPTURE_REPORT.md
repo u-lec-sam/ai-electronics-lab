@@ -126,3 +126,11 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - Repository tree contains no .syscfg project, C2000Ware package or generated pin_map.h. Exact TMS320F280039C / 100PZ SysConfig mux verification is NOT DONE; GPIO10–13 remain AEL_ASSUMPTION.
 - No exact CTRL-02/03 parts are selected without closure of external logic levels, fault behavior, common-mode, bandwidth, thermal and isolation requirements. J201/R3–R7 remain schematic-only pending physical connector contract. Isolation ratings TBD; no HV-to-AGND tie.
 - **NO STACK / NO POWER**. No physical assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 — logical-vs-physical component review
+
+- Official TI package review identified that CTRL-02 U201–U203 are 12-pin logical 3F/1R abstractions, not the 16-pin ISO7741F package; they omit physical EN1/EN2. CTRL-03 U3U/U3V/U3W/U3VBUS are 7-pin functional abstractions, not physical AMC1300/AMC1311/OPA320 pinouts.
+- Exact orderable candidates reviewed: ISO7741FDWR (DW-16), AMC1300BDWV (DWV-8), AMC1311BDWV (DWV-8), OPA320AIDBVR (DBV-5). They remain conditional candidates, not selected/released MPNs.
+- Logical composite blocks and 4-terminal shunt abstractions are now excluded from BOM/PCB (in_bom=no, on_board=no); no footprint assigned. Physical symbol replacement is a required follow-up after interface and isolation contracts close.
+- Key open checks: ISO7741F EN1/EN2 safe-state wiring and channel assignment; AMC1300 differential output-to-ADC conversion; 5-mΩ shunt current/thermal/pulse rating; AMC1311 SHTDN pin and differential output conversion; DC-link divider sizing. No system isolation rating inferred from device withstand values.

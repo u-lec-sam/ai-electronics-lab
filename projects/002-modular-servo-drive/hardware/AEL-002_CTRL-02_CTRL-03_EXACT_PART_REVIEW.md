@@ -1,0 +1,89 @@
+# AEL-002 CTRL-02 / CTRL-03 exact-part datasheet and package review
+
+**Review date:** 2026-12-02  
+**Scope:** TI official datasheets, package pin maps and exact orderable part pages.  
+**Decision:** Exact orderable candidates identified; none is yet a released/approved physical part. The existing child-sheet symbols are functional abstractions and must not receive physical footprints.
+
+## 1. Candidate comparison
+
+| Function / logical ref | Exact orderable candidate | Package and pin count | Official evidence | Decision |
+|---|---|---|---|---|
+| PWM / trip digital isolation U201–U203 | `ISO7741FDWR` | DW wide-body SOIC, 16 pins | ISO774x Rev.K, SLLSEP4K; TI orderable page | Conditional candidate only |
+| Phase current isolation U3U/U3V/U3W | `AMC1300BDWV` | DWV SOIC, 8 pins | AMC1300 Rev.D, SBAS895D | Conditional candidate only |
+| Phase current output conditioning | `OPA320AIDBVR` | DBV SOT-23, 5 pins | OPAx320 Rev.F, SBOS513F | Conditional candidate only |
+| DC-link voltage isolation U3VBUS | `AMC1311BDWV` | DWV SOIC, 8 pins | AMC1311 Rev.C, SBAS786C | Conditional candidate only |
+
+TI's product pages marked these exact orderables ACTIVE at review time. The TI direct-buy pages showed sample/inventory restrictions or out-of-stock status for the queried parts; this is not a distributor-wide availability determination.
+
+## 2. CTRL-02 — ISO7741FDWR
+
+TI's ISO7741 is a 4-channel 3-forward/1-reverse digital isolator. The suffix F selects default-low outputs when input power or signal is lost. The DW package has a 5000-VRMS UL1577 isolation withstand rating; TI describes projected lifetime above 30 years at 1500-VRMS working voltage. The family supports up to 100 Mbps, 2.25–5.5-V supplies, and ±100-kV/µs typical CMTI. These device ratings do not establish the drive's required working voltage, creepage, clearance or safety certification.
+
+**DW-16 pin map (ISO7741F):**
+
+| Pin | Name | Direction / role |
+|---:|---|---|
+| 1 | VCC1 | Input-side supply |
+| 2 | GND1 | Input-side ground |
+| 3 | INA | Forward input A |
+| 4 | INB | Forward input B |
+| 5 | INC | Forward input C |
+| 6 | OUTD | Reverse output D |
+| 7 | EN1 | Input-side enable |
+| 8 | GND1 | Input-side ground |
+| 9 | GND2 | Output-side ground |
+| 10 | EN2 | Output-side enable |
+| 11 | IND | Reverse input D |
+| 12 | OUTC | Forward output C |
+| 13 | OUTB | Forward output B |
+| 14 | OUTA | Forward output A |
+| 15 | GND2 | Output-side ground |
+| 16 | VCC2 | Output-side supply |
+
+**Critical CAD mismatch:** current U201–U203 symbols have 12 logical pins (A1/A2/A3/B1/B2/B3/B4/A4/VCCA/GNDA/VCCB/GNDB). They are not ISO7741F package symbols. They omit EN1/EN2 and do not preserve TI's 16-pin numbers. Do not assign a DW-16 footprint or netlist map to the existing logical symbol. Replace each with a physical 16-pin symbol, explicitly allocate EN1/EN2 to safe states, map all 3F/1R channels, and then verify the actual symbol-to-footprint pad numbers.
+
+**Functional checks before selection:** confirm the gate-driver input polarity and safe state; prove that default-low and both enable pins produce all six PWM outputs disabled through supply ramp, MCU reset, isolator-side power loss and fault conditions; allocate all reverse channels; verify propagation delay/skew against dead-time requirements; and close each side's isolated supply. The present channel allocation is not a safety proof.
+
+## 3. CTRL-03 — phase-current chain
+
+### AMC1300BDWV
+
+AMC1300B provides a ±250-mV linear differential input, fixed gain 8.2, 3.0–5.5-V high-side supply, 3.0–5.5-V low-side supply, 100-kV/µs minimum CMTI, and up to 5000-VRMS UL1577 withstand. DWV is an 8-pin SOIC. Pin map: 1 VDD1, 2 INP, 3 INN, 4 GND1, 5 GND2, 6 OUTN, 7 OUTP, 8 VDD2.
+
+The current 5-mΩ shunt placeholder reaches 250 mV at 50 A (I = V/R). This is only a range arithmetic check, not a selected current rating: actual phase peak current, overload, switching ripple, fault current, shunt pulse energy, TCR, power derating, Kelvin geometry and thermal path are unknown. Do not select the shunt or finalize gain from this nominal example.
+
+### OPA320AIDBVR
+
+OPA320 is an active catalog candidate in DBV 5-pin SOT-23: pin 1 OUT, 2 V−, 3 +IN, 4 −IN, 5 V+. TI specifies 1.8–5.5-V supply, 20-MHz bandwidth, 10-V/µs slew rate, 150-µV maximum offset and rail-to-rail I/O. It is a single amplifier, not a differential-output isolator. A difference-amplifier implementation needs a resistor network and must be checked for resistor ratio matching, common-mode range, output swing, noise, settling and C2000 ADC sample/hold loading. The current logical AFE block's single ADC_OUT pin does not describe this physical topology.
+
+**Decision:** AMC1300BDWV + OPA320AIDBVR are conditional candidates only. The three phase channels require actual physical symbols, 8-pin and 5-pin footprints, a full pin-to-pad/net map and a verified single-ended ADC conversion design before schematic replacement.
+
+## 4. CTRL-03 — DC-link voltage chain
+
+AMC1311B is a high-impedance 2-V input isolated amplifier with gain 1, 3.0–5.5-V high-side supply, 3.0–5.5-V low-side supply, 100-kV/µs minimum CMTI, and 5000-VRMS UL1577 withstand. The exact candidate `AMC1311BDWV` is an 8-pin DWV SOIC. Pin map: 1 VDD1, 2 IN, 3 SHTDN (active high; internal pull-up), 4 GND1, 5 GND2, 6 OUTN, 7 OUTP, 8 VDD2.
+
+The existing symbol has seven logical pins and omits the physical SHTDN pin; it also collapses differential OUTP/OUTN to one ADC_OUT. It is not a package symbol. The bus maximum, rectifier/PFC/regeneration operating envelope, divider ratio, resistor series count, individual resistor working voltage/power/pulse ratings, high-side supply and differential-output-to-ADC topology remain TBD. No divider or insulation design is released.
+
+**Decision:** AMC1311BDWV is a conditional candidate only. Replace the logical symbol with its exact 8-pin physical symbol and design the divider, shutdown state, decoupling and output conversion from the actual DC-link envelope before selecting it.
+
+## 5. CAD disposition
+
+- U201–U203 and U3U/U3V/U3W/U3VBUS are functional/logical blocks, not single physical ICs. Their schematic instances are marked `in_bom=no` and `on_board=no`; no footprints are assigned.
+- RSH_U/RSH_V/RSH_W are logical Kelvin-shunt placeholders, not approved MPNs or footprints; they are marked `in_bom=no` and `on_board=no`.
+- No physical footprints or PCB pads are created by this review.
+- Exact orderable candidates are recorded for traceability only. No purchase, fit, production or isolation suitability is implied.
+- System working voltage, overvoltage category, pollution degree, altitude, CTI/material group, clearance/creepage, surge/transient and required safety standard remain TBD. Do not translate component withstand voltage into a product-level isolation approval.
+- Preserve separate field-side and MCU-side supply/ground domains. No HV-to-AGND tie.
+
+## 6. Official TI source register
+
+1. ISO774x Rev.K, SLLSEP4K (March 2016, revised August 2026): https://www.ti.com/lit/ds/symlink/iso7741.pdf
+2. ISO7741FDWR exact orderable / DW-16 package: https://www.ti.com/product/ISO7741/part-details/ISO7741FDWR
+3. AMC1300 Rev.D, SBAS895D (May 2018, revised May 2022): https://www.ti.com/lit/ds/symlink/amc1300.pdf
+4. AMC1300BDWV exact orderable / DWV-8 package: https://www.ti.com/product/AMC1300/part-details/AMC1300BDWV
+5. AMC1311 Rev.C, SBAS786C (December 2017, revised June 2022): https://www.ti.com/lit/ds/symlink/amc1311.pdf
+6. AMC1311BDWV exact orderable / DWV-8 package: https://www.ti.com/product/AMC1311/part-details/AMC1311BDWV
+7. OPAx320 Rev.F, SBOS513F (August 2010, revised December 2016): https://www.ti.com/lit/ds/symlink/opa320.pdf
+8. OPA320AIDBVR exact orderable / DBV-5 package: https://www.ti.com/product/OPA320/part-details/OPA320AIDBVR
+
+**Status:** Datasheet/package review recorded; exact physical selection, footprints, isolation approval, PCB layout and power testing remain incomplete. NO STACK / NO POWER.
