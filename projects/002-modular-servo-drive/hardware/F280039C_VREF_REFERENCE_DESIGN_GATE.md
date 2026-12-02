@@ -1,42 +1,47 @@
-# F280039C VREFHI / VREFLO reference design gate
+# F280039C VREFHI / VREFLO 기준전압 설계 검토
 
-Status: source-backed preliminary capture requirement; reference mode and external reference source remain TBD.
+상태: TI 원문으로 확인한 회로 캡처 요구사항. 기준전압 모드와 외부 기준전압 소자는 미확정.
 
-## Exact target and package pins
+## 대상 MCU와 PZ 패키지 핀
 
-Target is TMS320F280039C in the PZ 100-pin package. TI datasheet SPRSP61C Rev. C, Table 5-1, identifies VREFHI at PZ pins 24 and 25 and VREFLO at pins 26 and 27. The datasheet requires at least 2.2 µF between VREFHI and VREFLO, placed as close to the device as possible, in either internal or external reference mode.
+대상은 TMS320F280039C PZ 100-pin 패키지다. TI 데이터시트 SPRSP61C Rev. C Table 5-1에서 VREFHI는 PZ 핀 24와 25, VREFLO는 핀 26과 27로 확인된다. TI는 내부/외부 기준전압 모드 모두에서 VREFHI와 VREFLO 사이에 최소 2.2 µF를 연결하고 MCU에 최대한 가깝게 배치하도록 요구한다.
 
-The native schematic now connects both VREFHI pins to `ADC_VREFHI_TBD`, retains VREFLO on AGND/VSSA, and captures C11 as a 2.2 µF minimum candidate between those nets. The PCB has a corresponding placement-only footprint and pad-net assignment. Its 0603 footprint is provisional only; effective capacitance under DC bias, voltage rating, dielectric, tolerance, ESR/ESL, temperature and package size must be checked against an actual capacitor datasheet before release. No MPN is selected.
+현재 native schematic은 두 VREFHI 핀을 `ADC_VREFHI_TBD`로 연결하고 VREFLO는 AGND/VSSA로 반환한다. C11은 `ADC_VREFHI_TBD`와 `AGND` 사이의 2.2 µF 최소 용량 후보로 캡처했고 PCB에도 placement-only footprint와 pad-net을 반영했다. 다만 0603 footprint는 임시 CAD 후보일 뿐이다. 실제 부품 데이터시트에서 DC bias, 정격전압, 유전체, 허용오차, ESR/ESL, 온도 및 패키지를 확인해 유효 용량이 최소 2.2 µF인지 검증해야 한다. MPN은 아직 선정하지 않았다.
 
-## Reference-mode options
+## 기준전압 모드 선택지
 
-| Mode | VREFHI behavior / nominal value | ADC conversion range | Design implications |
+| 모드 | VREFHI 동작 / 대표 전압 | ADC 변환 범위 | 설계 주의점 |
 |---|---|---|---|
-| Internal 2.5 V range | Device drives about 2.5 V on VREFHI | 0 to 2.5 V | Do not drive an external source into VREFHI |
-| Internal 3.3 V range | Device drives about 1.65 V on VREFHI | 0 to 3.3 V | VREFHI voltage is not 3.3 V; it is the internal reference output |
-| External reference | Drive VREFHI externally; datasheet operating table specifies 2.4 V minimum and up to VDDA, with 2.5 V or 3.0 V typical options | VREFLO to VREFHI | Requires a selected reference IC, supply/noise/accuracy/temperature analysis and startup sequencing |
+| 내부 2.5 V 범위 | MCU가 VREFHI를 약 2.5 V로 구동 | 0~2.5 V | VREFHI에 외부 전압원을 구동하지 않는다 |
+| 내부 3.3 V 범위 | MCU가 VREFHI를 약 1.65 V로 구동 | 0~3.3 V | ADC 변환 범위가 3.3 V라고 VREFHI 핀이 3.3 V인 것은 아니다 |
+| 외부 기준전압 | VREFHI를 외부에서 구동. 데이터시트 동작 조건은 2.4 V 최소, VDDA 이하이며 2.5 V 또는 3.0 V 대표값을 제시 | VREFLO~VREFHI | 기준전압 IC 선정, 노이즈/정확도/온도/기동 시퀀스 검토 필요 |
 
-TI's F28003x Hardware Design Guide SPRACZ9A, §3.3.3, states that the internal reference modes are 1.65 V output for the 0–3.3 V conversion range and 2.5 V output for the 0–2.5 V range; external mode requires an external source and the 2.2 µF capacitor between VREFHI/VREFLO. The exact target datasheet remains the authority for device limits.
+TI F2800x Hardware Design Guide SPRACZ9A Rev. A §3.3.3은 내부 기준전압의 경우 0~3.3 V 변환 범위에서 VREFHI 출력이 약 1.65 V, 0~2.5 V 범위에서는 약 2.5 V임을 설명한다. 외부 모드에서는 VREFHI에 외부 기준전압을 공급하며 VREFHI/VREFLO 사이의 2.2 µF 커패시터가 필요하다. 세부 전압 제한은 대상 MCU 데이터시트를 최종 기준으로 삼는다.
 
-## Firmware and analog front-end contract
+## 펌웨어와 아날로그 프런트엔드 계약
 
-- DriverLib `ADC_setVREF()` selects internal or external mode and the 2.5 V / 3.3 V range. The range argument is ignored in external mode.
-- TI DriverLib documentation states the reference configuration is common across all ADC instances on this device; do not configure ADC modules with conflicting reference modes.
-- Sensor full-scale, current/voltage divider ratios, ADC channel selection, acquisition window, source impedance, amplifier settling, clamp leakage, anti-alias filter and calibration requirements must be closed before selecting the reference mode.
-- Keep VREFHI below VDDA + 0.3 V. This is an absolute functional boundary, not a design target.
-- VREFLO returns to VSSA/AGND. The AGND-to-GND tie remains a separate PCB return-current decision and is not silently bridged by this capture.
+- DriverLib의 `ADC_setVREF()`가 내부/외부 모드와 2.5 V / 3.3 V 변환 범위를 설정한다. 외부 모드에서는 range 인자가 무시된다.
+- TI DriverLib 문서는 이 MCU의 ADC 기준전압 설정이 모든 ADC 인스턴스에 공통으로 적용됨을 명시한다. ADC 모듈마다 서로 다른 기준전압 모드를 설정하지 않는다.
+- 기준전압 모드를 고르기 전에 센서 full-scale, 전류/전압 분압비, ADC 채널, acquisition window, 소스 임피던스, 증폭기 settling, clamp leakage, anti-alias filter와 calibration 요구를 확정해야 한다.
+- VREFHI는 VDDA + 0.3 V보다 낮게 유지해야 한다. 이는 절대 동작 경계이지 설계 목표 전압이 아니다.
+- VREFLO는 VSSA/AGND로 반환한다. AGND와 GND를 PCB에서 연결할지는 별도 귀환전류/레이아웃 검토 사항이며 현재 임의로 연결하지 않았다.
 
-## Release gates
+## 출시 전 남은 검증 항목
 
-1. Select internal or external reference only after sensor ranges, required accuracy and calibration architecture are defined.
-2. For external mode, select an exact reference IC and verify output noise, initial accuracy, drift, load stability, source impedance, startup and fault behavior.
-3. Select C11's actual MPN/package so effective capacitance is at least 2.2 µF at the relevant DC bias and temperature; verify its voltage and lifetime ratings.
-4. Re-run schematic netlist export, pin-to-net and PCB pad-net validation, ERC and placement DRC on the exact commit.
-5. Generate and inspect the exact TMS320F280039C / F28003x_100PZ SysConfig project when C2000Ware 26.02.00.00.LTS installation/export approval is available. No SysConfig generation or target build is claimed now.
+1. 센서 전압 범위, 필요한 정확도, calibration 구조를 확정한 후 내부/외부 기준전압 모드를 선택한다.
+2. 외부 모드라면 기준전압 IC의 초기 정확도, 온도 드리프트, 출력 노이즈, 부하 안정성, 소스 임피던스, 기동 및 고장 동작을 확인한다.
+3. C11의 실제 MPN/패키지를 선정해 관련 DC bias와 온도에서 유효 용량이 최소 2.2 µF인지 확인하고 정격전압/수명 조건을 검증한다.
+4. 정확한 commit에서 schematic netlist, pin-to-net, PCB pad-net, ERC 및 placement DRC를 다시 실행한다.
+5. C2000Ware 26.02.00.00.LTS 설치 및 export 권한이 확인되면 정확한 TMS320F280039C / F28003x_100PZ SysConfig 프로젝트를 생성하고 검토한다. 현재 SysConfig 생성이나 target build를 완료했다고 주장하지 않는다.
 
-**NO STACK / NO POWER.** This is a schematic/documentation checkpoint only. No physical assembly, energization, motor drive or local-device access.
+## 정확한 KiCad 캡처 검증 결과
 
+PR CI #46808670972, SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`에서 schematic pin-net 47/47, PCB pad-net 47/47, ERC 오류 0/경고 0, DRC 기하 위반 0, 배치 단계 미배선 pad island 40개, footprint 오류 0을 확인했다. 보고서 artifact ID는 15570271887이다. 이 검증은 회로도/netlist 및 무동박 배치 PCB의 기하 검증에 한정되며 C11의 유효 용량, 실제 MPN, 배선, EMC, 전기적 동작 또는 전원 인가를 검증하지 않는다.
 
-## Exact KiCad capture validation
+**NO STACK / NO POWER.** 문서와 schematic/placement 단계만 진행했다. 실물 조립, 전원 인가, 모터 구동 및 로컬 장치 접근은 하지 않는다.
 
-PR CI #46808670972 on SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9` verified 47/47 schematic pin-net assignments and 47/47 PCB pad-net matches across 14 footprints, ERC 0 errors/0 warnings, DRC 0 geometric violations, 40 expected unrouted pad islands and 0 footprint errors. See report artifact 15570271887. This verifies only the schematic/netlist and placement-only PCB geometry; it does not verify C11 effective capacitance, the actual capacitor MPN, routing, EMC, electrical operation or powered hardware.
+## 공식 근거 자료
+
+- TI SPRSP61C Rev. C, *TMS320F28003x Real-Time Microcontrollers*, Table 5-1 및 §6.13.3.2.1: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI SPRACZ9A Rev. A, *F2800x C2000 Real-Time MCU Series Hardware Design Guide*, §3.3.3: https://www.ti.com/lit/an/spracz9a/spracz9a.pdf
+- TI C2000 DriverLib F28003x ADC API, `ADC_setVREF`, `ADC_ReferenceMode`, `ADC_ReferenceVoltage`: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html
