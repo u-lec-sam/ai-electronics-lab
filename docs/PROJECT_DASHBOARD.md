@@ -575,3 +575,13 @@ Chapter 07 now contains seven worked exercises. New Problem 7 calculates the bus
 - The exercise and Experiment 0006 update are on the active branch after pre-update HEAD `eb5c20c47a050fe84c835937938ac6844a1ce002`.
 - The last measured CI run #46797207876 belongs to parent SHA 90239a99, not the new Chapter 07 edit. Exact-head Push and PR CI for the latest post-update SHA remain unverified; do not reuse parent results.
 - Expected-SHA ref update for the final diagnostic note encountered GitHub GraphQL internal errors; the file update was safely applied with the freshly fetched content blob SHA. **NO STACK / NO POWER**.
+
+
+## 16. Active development batch — 2026-12-02
+
+Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEAD `12f5b7daeede73df211d4d37847434f9c5d81762`.
+- CI stall candidate corrected by lexicographic method order: RK4 integrator cross-check is immediately after Qrr; resistive current-zero timing is later.
+- Added per-stage RK4 timing, 10-minute isolated test job, 30-second full-suite heartbeat, and independent active-set MNA event sequence diagnostic.
+- AEL-002 C11 now captures the TI-mandated 2.2 µF minimum between both VREFHI pins and VREFLO/AGND; actual effective capacitance/MPN and 0603 suitability remain TBD. Exact-head KiCad netlist/ERC/DRC pending.
+- Chapter 07 source register updated for regenerative DC-link energy; chapter has seven exercises, with full source/technical review still open.
+- No CI results from parent SHA are transferred to this new candidate. Push and PR CI must be checked separately after fast-forward. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
