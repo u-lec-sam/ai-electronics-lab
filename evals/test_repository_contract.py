@@ -694,7 +694,7 @@ class RepositoryContractTests(unittest.TestCase):
             "iX7NH Korean manual Ver.1.1",
             "C1/C2",
             "200–240 Vac",
-            "not a SELV/PELV",
+            "does **not** establish that C1/C2 is a SELV/PELV",
             "Do not transfer iX7NH values to iX7M or iX700M",
         ):
             with self.subTest(variant_scoped_fact=variant_scoped_fact):
