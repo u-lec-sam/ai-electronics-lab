@@ -840,13 +840,12 @@ K. L. Lian, B. K. Perkins, and P. W. Lehn, “Harmonic Analysis of a Three-Phase
 **CI limitation:** overall Push run Completed / Cancelled because scaffold did not complete within its 30-minute bound. The repository contract test itself failed because it expected the previous 15-minute timeout; the workflow now intentionally uses 30 minutes. Correct the stale assertion to 30 without removing it. Full-suite completion and PR-triggered CI remain unverified. Preserve the reduced two-diode DCM / full six-diode MNA boundary, six branch-current complementarity, three-wire KCL and Q_rr stress-only/no-feedback.
 
 
-## 2026-12-02 — CI evidence / lesson-review gate
+## 2026-12-02 — source review evidence: Push run #46788590952
 
-- [x] Record exact candidate SHA and Push run outcome: `4b248f6d550101f12405e1ed2648cddb82e7fc32`, run #46788590952 = Cancelled at scaffold's 30-minute limit.
-- [x] Record Lian regression success and exact errors: 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158 (VDC / rectifier current / capacitor current); limits unchanged.
-- [x] Record KiCad success: 43 schematic pin-to-net + 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry, 37 unconnected placement-only pads, 0 footprint errors; no copper routing.
-- [ ] Full scaffold unittest completion: not achieved. Last started test was Q_rr stress-only/no-feedback waveform-invariance; job cancelled before summary.
-- [ ] C syntax, parameter schema/provenance, parameter-store and payload-codec CI steps: skipped, not passed.
-- [ ] Diagnose and profile Q_rr test in isolation without weakening assertions or changing 30-minute timeout.
-- [ ] Verify exact-SHA PR-triggered CI independently; no run found for this candidate.
-- [x] Preserve PR #3/#4 Open/Draft/Unmerged, six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, and NO STACK / NO POWER.
+- Candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed `cancelled` at the scaffold 30-minute limit. Lian regression and KiCad jobs succeeded; scaffold contract unittest did not complete.
+- Lian matched-waveform regression: 30,000 samples / 60-Hz line cycle; relative RMS errors VDC 0.0009337089330984141, rectifier current 0.0361232700602991, capacitor current 0.04744349699772158. Existing acceptance thresholds unchanged.
+- KiCad CI evidence: 43 schematic pin-to-net assignments and 43 corresponding PCB pad-net assignments across 13 components/footprints; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 expected unconnected pads at placement-only checkpoint, 0 footprint errors. No copper routing.
+- Scaffold log evidence: repository structure/table checks and 100-pin F280039C symbol electrical-type audit passed. The last started unittest was `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` (01:37:28 UTC); job cancellation was logged 02:06:56 UTC. No final unittest summary. C syntax, schema/provenance, parameter-store and payload-codec stages were skipped.
+- This run supplies software regression/CI evidence only. PR-triggered CI for this exact SHA was not found. Do not promote a skipped/unverified check to a pass.
+
+**Next evidence action:** profile the Q_rr waveform-invariance test in isolation and preserve its no-feedback assertion. The repeated long runtime is a diagnosis lead, not a proven cause. Keep six-diode KCL/branch complementarity, reduced two-diode DCM vs full six-diode MNA, and **NO STACK / NO POWER**.

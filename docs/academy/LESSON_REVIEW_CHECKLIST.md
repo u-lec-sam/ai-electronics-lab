@@ -511,9 +511,13 @@
 - [x] Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA boundaries, and NO STACK / NO POWER.
 
 
-## 2026-12-02 — language audit evidence note (CI is not content completion)
+## 2026-12-02 — lesson review checklist: exact-head CI closeout
 
-- Korean-first technical content and identifier-preservation rules remain unchanged. This CI run does not establish completion of Chapter 07 or the broader language audit.
-- Exact candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32`, Push run #46788590952: Lian and KiCad jobs passed; scaffold was cancelled at its 30-minute limit while the Q_rr stress-only/no-feedback waveform-invariance test was the last started unittest. No full-suite summary; later C/schema/host-test steps were skipped.
-- Lian errors (VDC / rectifier current / capacitor current): 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158, within existing thresholds. KiCad netlist mapping 43/43 schematic + 43/43 PCB, ERC 0/0, DRC 0 geometric violations and 37 unrouted placement-only pads.
-- Keep the Q_rr test and physical model boundaries intact. The repeated long-running test is a software validation issue, not evidence that the engineering model is invalid or complete. No chapter completion, physical test, or target firmware build is claimed. **NO STACK / NO POWER**.
+- [x] Record candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32` and Push run #46788590952 outcome: scaffold cancelled at 30-minute limit.
+- [x] Lian regression passed: 30,000 samples / 60-Hz line cycle; relative RMS errors 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158.
+- [x] KiCad passed: 43/43 schematic pin-to-net and 43/43 PCB pad-net assignments; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 expected unconnected pads at placement-only checkpoint, 0 footprint errors; no copper routing.
+- [ ] Full scaffold unittest suite: not completed. Last started test was `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms`; no final unittest summary.
+- [ ] C syntax, AEL-002 schema/provenance, parameter-store host tests and payload-codec host tests: skipped, not passed.
+- [ ] Diagnose Q_rr test runtime in isolation without weakening assertions or changing timeout.
+- [ ] Verify exact-SHA PR-triggered CI independently; no PR run found for the candidate.
+- [x] Preserve six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, PR #3/#4 Open/Draft/Unmerged and NO STACK / NO POWER.

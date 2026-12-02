@@ -233,4 +233,11 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Overall Push run was Cancelled because scaffold did not finish within 30 minutes. Its repository-contract test failed on a stale expected value (15 rather than workflow's 30 minutes); update the expected value without removing the test. Do not label the full suite passed.
 - PR-triggered CI for this exact SHA was not found and remains unverified. Korean language completeness and technical chapter completion remain partial; this CI closeout is not a chapter-completion claim.
 - Preserve model scope: reduced two-diode Lian DCM reference versus full six-diode active-set MNA; no extrapolation to overlap/CCM/reverse recovery; Q_rr remains stress-only/no-feedback. **NO STACK / NO POWER**.
-undefined
+
+
+## 2026-12-02 — language-audit status and CI boundary
+
+- This exact-head CI result does not mark Chapter 07 or the overall Korean-first language audit complete. Chapter status remains governed by the existing per-chapter technical and language review criteria.
+- Push run #46788590952 on candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32`: Lian and KiCad jobs passed; scaffold was cancelled at its 30-minute limit during `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms`. No full unittest summary; later C syntax, schema/provenance and host-test stages were skipped.
+- Preserve exact identifiers, units, model boundaries and Korean explanations. Do not translate or alter code/API identifiers, equations' meaning, thresholds or engineering assumptions to make CI pass.
+- The repeated Q_rr test runtime is a software-test diagnosis lead, not proof of a technical-model failure or chapter completion. **NO STACK / NO POWER**.
