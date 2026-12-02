@@ -102,7 +102,7 @@ The 47/47 schematic and PCB pad-net mapping was validated on the prior 0603 chec
 
 ## 12. C11 placement and footprint refinement
 
-C11 is placed at PCB coordinate (91,108), rotated 180° so pad 1 (ADC_VREFHI_TBD) faces U1 VREFHI pins 24/25. Its footprint was upgraded from 0603 to a provisional custom 0805 nominal land pattern to support a 4.7 µF candidate. The schematic and pad-net mapping are unchanged, but the PCB blob and footprint geometry changed after the prior exact KiCad run. Current exact-head KiCad netlist/ERC/DRC must re-confirm it. No copper routing was added.
+C11's previous placement at PCB coordinate (91,108), rotated 180°, was found to overlap the provisional U1 courtyard. The current corrective candidate is (90.5,107), rotated 90°, with pad 1 (ADC_VREFHI_TBD) facing U1 VREFHI pins 24/25. This geometry is provisional and must be confirmed by exact-head KiCad DRC. Its footprint was upgraded from 0603 to a provisional custom 0805 nominal land pattern to support a 4.7 µF candidate. The schematic and pad-net mapping are unchanged, but the PCB blob and footprint geometry changed after the prior exact KiCad run. Current exact-head KiCad netlist/ERC/DRC must re-confirm it. No copper routing was added.
 
 ## 13. C11 candidate component and footprint
 
@@ -118,3 +118,16 @@ The custom footprint uses the midpoint of TDK's reflow ranges: PA (pad gap) 1.05
 
 
 C11의 일반 KiCad 0805 3D model은 실제 후보 부품 두께 1.25 mm와 다를 수 있어 연결하지 않았다. 제조사 exact 3D model이 확보되기 전까지 2D land pattern만 사용한다.
+
+
+## 15. C11 0805 DRC failure diagnosis and corrective candidate (2026-12-02)
+
+- PR-triggered run #1459 (workflow run ID 46812310240) on synthetic merge SHA 43f5b16668481d565375e6f5bf89362847ee900d checked out the prior PR head 3460e3c... and exported/validated 47 schematic pin-to-net assignments across 14 components; 47/47 PCB pad-net assignments matched and ERC passed.
+- KiCad DRC reported exactly two violations: `courtyards_overlap` between U1 at (100,100) and C11 at (91,108), and `lib_footprint_mismatch` for C11's `AEL_Passives:C_0805_2012Metric`. The report separately listed 40 unconnected pads, which are expected at the placement-only no-copper stage. The placement validator correctly rejected the two unexpected categories; do not suppress them or change its allowed-category/40-pad assertions.
+- Geometric diagnosis: U1's provisional courtyard is a 16.6 mm square (±8.3 mm around its origin). The 3.0 × 1.9 mm C11 courtyard at (91,108), 180°, intruded into U1's left/bottom courtyard corner. Corrective placement candidate: C11 at (90.5,107), 90°. With the footprint's 3.0 × 1.9 mm courtyard rotated 90°, its horizontal half-span is 0.95 mm; right edge = 91.45 mm, versus U1's left courtyard edge = 91.7 mm, leaving 0.25 mm horizontal clearance. Pad 1 remains on ADC_VREFHI_TBD and faces the U1 VREF pins. This is a CAD geometry calculation, not a manufacturing approval.
+- Footprint-library diagnosis: the embedded C11 footprint's TDK-specific `descr` and `tags` differed from the custom library copy even though pad numbers and nominal pad geometry matched. The library metadata was aligned with the embedded footprint; pad geometry was not widened or reduced. Exact-head DRC must confirm whether this resolves KiCad's library mismatch warning.
+- Added a repository regression test for C11's placement clearance and embedded/library metadata consistency. It has not yet been executed by exact-head CI.
+- C11 remains a provisional TDK C2012X7R1A475K125AC 4.7 µF / 10 V / X7R 0805 candidate. Effective capacitance under combined bias/temperature/tolerance and exact TI package land-pattern approval remain open. No copper routing, assembly, power or hardware test is authorized.
+- Current corrective PCB blob: `2a7b1a715331a927f60dc381a4a621ce8e3e5845`; exact-head KiCad DRC is pending and must be inspected before claiming the fix.
+
+**NO STACK / NO POWER.**
