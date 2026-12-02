@@ -494,3 +494,8 @@ Working branch: `agent/ael-002-mna-event-heartbeat-20261202`, based on active HE
 - Follow-up branch `agent/ael-002-ci-fixes2-20261202` removes explicit top_level_dir while retaining root sys.path and extends hysteretic event timing comparison to 62.5 ns. Exact-head CI is pending.
 - See Experiment 0007 for current-zero versus hysteretic conduction-state findings. Do not change the original raw event assertion until the event definition is reviewed.
 - NO STACK / NO POWER; PR #3/#4 remain Open/Draft/Unmerged; never merge.
+
+
+## 2026-12-02 — bounded post-Qrr isolation added
+
+The current candidate adds a 10-minute post-Qrr test slice with 30-second per-method heartbeat, in addition to the full-suite heartbeat. It runs all methods lexicographically after Qrr in the same class and preserves their existing assertions. The MNA event diagnostic now extends to 31.25 ns; its output is pending. The previous PR run #46809204345 on SHA 53c7 still had the full-suite test step in progress at the last poll. C11 KiCad validation on SHA 0dd9 passed (47/47 nets, ERC 0/0, DRC 0 geometry / 40 expected unrouted pads). Keep raw zero-event assertion unchanged; NO STACK / NO POWER; never merge PR #3/#4.
