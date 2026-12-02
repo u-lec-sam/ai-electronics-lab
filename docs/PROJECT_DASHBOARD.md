@@ -646,3 +646,12 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Push #46797207876 on SHA 90239a99...: Qrr/Lian/KiCad success; resistive raw-zero-event failed; scaffold cancelled at 30 min. KiCad netlist/ERC passed; DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. Older PR #1459 DRC validator failure is an older synthetic merge SHA, not this later Push.
 - Latest active candidate SHA 12f5b7daeede73df211d4d37847434f9c5d81762 has no PR-triggered run/status returned; Push CI enumeration is unavailable through current connector. Exact-head Push/PR remain unverified. Pending PR run #1504 belongs to prior SHA 9a233552... only.
 - Next: continue official iX700M Ver.1.4 source retrieval; preserve TBD if inaccessible. Diagnose raw event chatter against hysteretic active-set MNA, localize scaffold stall with heartbeat, and inspect exact final SHA Push/PR CI separately. NO STACK / NO POWER.
+
+
+## 2026-12-02 — C11 KiCad DRC diagnosis and corrective candidate
+
+- PR CI #1459 / run ID 46812310240: schematic/PCB netlist match 47/47, ERC passed; DRC found two violations: U1/C11 courtyard overlap and C11 0805 library mismatch. Forty unconnected pads are expected at this no-copper checkpoint.
+- Cause: C11 at (91,108), 180° overlaps U1's provisional courtyard; its embedded TDK description/tags differ from the library entry. The validator correctly rejects both categories.
+- Corrective candidate: library metadata aligned; C11 moved to (90.5,107), 90°. Rotated courtyard right edge x=91.45 mm vs U1 left edge x=91.7 mm, 0.25 mm clearance. Pad 1 remains VREFHI. Regression test added; exact-head KiCad DRC and test are still pending. No validator rules were weakened.
+- Earlier Push #46797207876 DRC pass on SHA 90239a99... predates this C11 0805 placement and is not current-board validation. Current final exact SHA CI must be inspected separately.
+- AEL-002 upstream auxiliary source remains TBD despite the iX700M DC24V comparator fact; do not infer a 24-V source. NO STACK / NO POWER.
