@@ -1487,3 +1487,13 @@ Candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 comp
 Lian: 30,000 samples / 60-Hz line cycle; relative RMS errors 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158 (VDC / rectifier current / capacitor current), within existing 1% / 12% / 12% limits. KiCad: 43/43 schematic and PCB pin/pad net assignments; ERC 0 errors/0 warnings; DRC 0 geometric violations, 37 expected unconnected pads, 0 footprint errors; no copper routing.
 
 The repeated last-test symptom is a diagnosis priority, not a proven cause. Next: inspect and profile the Q_rr test and simulation path in isolation; do not reduce test coverage, loosen thresholds, or raise the timeout. Exact-SHA PR-triggered CI was not found. PR #3 and #4 remain Open/Draft/Unmerged. Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, and **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — engineering and academy deliverables in parallel
+
+- Baseline HEAD before this work: `02eeeed724e890ea9bd0cdce13467270ff7fc28a`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Push run #46793386636 on the baseline was pending; no pass is inferred.
+- Chapter 07 is being advanced as a teaching artifact, not merely diagnosed: added a guided learning path, six worked calculation exercises with answer derivations and unit checks, and a student self-assessment rubric. Exercise values are explicitly illustrative, not AEL-002 component selections.
+- AEL-002 native controller-board capture is documented in `hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md`: exact native CAD blob SHAs, 13-component scope, C1–C10/R1/R2 pad-net map, inherited exact-head KiCad evidence, placement-only limits and open release gates.
+- The preliminary design note is corrected to acknowledge existing native KiCad files; the provisional footprint, AGND/GND tie, external interfaces, SysConfig generation and target build remain open.
+- Current CAD blobs are unchanged from the previously validated KiCad candidate. The inherited CI evidence is 43 schematic + 43 PCB pad-net assignments, ERC 0/0, DRC 0 geometry violations, 37 unconnected pads and 0 footprint errors. This is not a new CI run on the next documentation commit and does not constitute a routed/released board.
+- Separate Q_rr runtime diagnosis remains bounded and must preserve the no-feedback assertion and all model constraints. No physical assembly, power-up, motor drive or local-device access. **NO STACK / NO POWER**.

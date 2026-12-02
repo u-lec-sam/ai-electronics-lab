@@ -146,7 +146,16 @@ KiCad schematic/PCB를 만들기 전:
 5. external 3V3 source isolation and power sequencing, external interfaces, ESD and return paths를 정한다.
 6. 회로도 작성 후 ERC, PCB layout 후 DRC, pin-to-pad audit, schematic/PCB consistency, BOM audit를 수행한다.
 
-**아직 KiCad 파일이 없는 이유를 숨기지 않는다:** 현재 공식 자료로 확인된 것은 MCU 기능·패키지 옵션·전원 구조와 reset/decoupling 요구다. 100-pin full pin mapping, exact package land pattern, encoder/transceiver choice, external interface electrical levels와 isolation boundary는 아직 회로 캡처 승인 수준으로 검증되지 않았다. 미확인 pin number나 footprint를 임의로 채워 “회로도 완성”이라고 만드는 것은 안전하지 않다. 다음 단계는 이 자료를 기준으로 symbol/pin audit와 실제 KiCad schematic capture를 수행하는 것이다.
+**현재 Native KiCad 캡처 상태 (2026-12-02):** `hardware/AEL-002_CONTROL_BOARD.kicad_sch`와 `hardware/AEL-002_CONTROL_BOARD.kicad_pcb`가 저장소에 존재한다. MCU 전원·reference·reset·JTAG 및 C1–C10/R1/R2의 13-component preliminary capture다. 정확한 blob SHA, pad-net mapping, CI ERC/DRC 결과와 미해결 항목은 [AEL-002 native control-board capture baseline](../hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md)에 기록한다. 따라서 “KiCad 파일이 없다”는 이전 문구는 더 이상 유효하지 않다.
+
+현재 확인된 경계:
+- KiCad CI는 43 schematic pin-to-net 및 43 PCB pad-net assignment를 검사했고 ERC 0 errors/0 warnings, DRC 0 geometry violations, 37 unconnected pads, 0 footprint errors를 보고했다. 37 pads는 placement-only checkpoint의 미배선 상태다.
+- U1 footprint는 provisional이다. TI package drawing 기반 pad geometry release 검토가 남아 있다.
+- C5 return은 AGND, 나머지 decoupling return은 GND다. AGND/GND tie를 임의로 만들지 않는다.
+- PWM/fault, ADC front end, encoder/eQEP, MCAN external circuits/connectors는 전기적 계약과 isolation requirements가 확정될 때까지 TBD다.
+- C2000Ware/SysConfig exact-device generation, firmware target build, PCB routing, BOM release는 아직 완료되지 않았다.
+
+이 상태를 “회로도/PCB 완성” 또는 제조 승인으로 부르지 않는다. 다음 개발은 capture baseline의 미해결 gate를 하나씩 닫되, 외부 전압·커넥터·절연·부품값을 임의로 확정하지 않는 것이다.
 
 ## 8. 검토 근거
 

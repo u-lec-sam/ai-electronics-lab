@@ -482,3 +482,13 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - KiCad passed: 43/43 schematic pin-to-net and 43/43 PCB pad-net assignments across 13 components/footprints; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 unconnected pads at placement-only checkpoint, 0 footprint errors. No copper routing.
 - Exact-SHA PR-triggered CI was not found. PR #3 remains Open/Draft/Unmerged at candidate SHA; PR #4 remains Open/Draft/Unmerged.
 - Diagnostic lead: repeated cancellation at Q_rr no-feedback waveform-invariance test. Root cause unproven; profile isolated test before modifying implementation. Keep test and model constraints intact.
+
+
+## 2026-12-02 — parallel engineering and Engineering Academy progress
+
+- Baseline branch HEAD: `02eeeed724e890ea9bd0cdce13467270ff7fc28a`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Push run #46793386636 was pending at the last baseline check. PR #3 and #4 remain Open/Draft/Unmerged; no merge/rebase/stack.
+- Chapter 07 teaching development: add a guided learning sequence, six calculation exercises (DC-link energy, 6-pulse hold-up capacitance, VSI state 101, deadtime voltage error, precharge RC, regenerative kinetic energy), worked answers with units and model assumptions, and self-assessment criteria. All values are educational examples, not product ratings.
+- AEL-002 development: add `projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md` documenting the current native schematic/PCB exact blob SHAs, 13-component capture, capacitor/resistor pad-net assignments, prior KiCad CI evidence and remaining gates. Update preliminary design/README to remove stale claims that no native CAD files exist.
+- Inherited KiCad evidence belongs to unchanged CAD blobs from candidate `4b248f6d...`: 43/43 schematic and PCB pad-net assignments; ERC 0/0; DRC 0 geometry violations, 37 unconnected pads at placement-only stage, 0 footprint errors. No copper routing. This is not current-commit CI.
+- Next: verify all documentation changes at the resulting exact SHA; watch the new Push run; keep Q_rr runtime profiling separate and bounded. Do not relax tests or model constraints.
+- Safety: **NO STACK / NO POWER**, no local-device access. Keep PR #3/#4 unmerged and draft.

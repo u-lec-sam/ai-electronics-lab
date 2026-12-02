@@ -521,3 +521,13 @@
 - [ ] Diagnose Q_rr test runtime in isolation without weakening assertions or changing timeout.
 - [ ] Verify exact-SHA PR-triggered CI independently; no PR run found for the candidate.
 - [x] Preserve six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, PR #3/#4 Open/Draft/Unmerged and NO STACK / NO POWER.
+
+
+## 2026-12-02 — Chapter 07 teaching deliverable review
+
+- [x] Add a learner-oriented sequence connecting AC rectification, DC-link energy, VSI switching states, modulation, losses and regeneration.
+- [x] Add six calculation exercises with worked answers: capacitor energy, 6-pulse hold-up estimate, VSI state 101, deadtime scale, precharge RC and regenerative kinetic energy.
+- [x] Include units, assumptions, approximation boundaries and explicit statement that example values are not AEL-002 ratings.
+- [ ] Independently review all Chapter 07 formulas and source references against current manufacturer/technical sources before marking the chapter complete.
+- [ ] Run the full lesson review, language/equation readability audit and exact-head CI.
+- [x] Preserve **NO STACK / NO POWER** and do not turn educational calculations into assembly/power-up instructions.

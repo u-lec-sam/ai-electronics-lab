@@ -26,19 +26,20 @@
 
 ## 활성 다음 작업
 
-### Chapter 07 — Q_rr no-feedback regression test runtime diagnosis
+### 병행 트랙 — Chapter 07 교육 산출물 + AEL-002 제어보드 캡처 진전
 
-**기준 상태:** branch candidate `aaaef24c998f0ade0149414255dbb664ed813cd1`. Push run #46788590952 on its parent candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32` completed `cancelled` at the scaffold 30-minute limit. Lian and KiCad jobs passed; scaffold did not complete.
+**현재 기준:** branch `02eeeed724e890ea9bd0cdce13467270ff7fc28a`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. 최신 Push run #46793386636은 pending 상태로 확인됐다. CI 대기 중에도 독립적인 문서·설계 작업을 멈추지 않는다.
 
-**확인된 차단 지점:** unittest의 마지막 시작 기록은 `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` (01:37:28 UTC)이며 02:06:56 UTC 취소까지 완료 기록이 없다. 동일 테스트가 앞선 취소 실행에서도 마지막으로 관찰됐다. 원인은 아직 확정하지 않았다. 해당 테스트는 3 cycles, 1 µs timestep으로 base/stressed 시뮬레이션을 각각 실행한다. 50 Hz 기준 각 60,000 steps, 총 120,000 steps다. RHS 2회/step, bisection 24회/RHS, 3 phase slopes/iteration으로 계산하면 두 실행 합계 약 5.76 million bisection-loop evaluations 및 17.28 million phase-slope evaluations가 예상된다. 이는 연산량 추정치이지 프로파일링으로 측정한 실행시간은 아니다.
+**이번 개발 주기 산출물**
+1. Chapter 07에 학습 경로, 6개 계산 연습, 단계별 정답/단위 검산, 자기 점검표를 추가한다. 모든 숫자는 교육용 가상값임을 명시한다.
+2. AEL-002 native KiCad control-board capture baseline을 작성한다. 실제 schematic/PCB blob SHA, C1–C10/R1/R2 pad-net mapping, 기존 43/43 netlist CI evidence, ERC/DRC의 placement-only 한계와 미해결 release gates를 추적한다.
+3. Preliminary design의 오래된 “KiCad 파일이 아직 없다”는 설명을 현재 native capture 상태로 교정한다. 미확정 AGND/GND tie, provisional footprint, external interface contracts, SysConfig/target build는 TBD로 유지한다.
 
-**다음 작업:** 테스트와 solver 경로를 격리 실행해 wall time, CPU time, per-step cost 및 메모리를 계측한다. 먼저 현재 구현의 재현 가능한 baseline을 확보한 뒤 병목을 확인한다. Q_rr no-feedback waveform-invariance assertion, 6-diode KCL/branch constraints, integration accuracy와 기존 tolerance를 유지한다. 테스트 삭제·축소, 임계값 완화 또는 30분 timeout 연장은 하지 않는다.
+**별도 제한 진단:** Q_rr stress-only/no-feedback waveform-invariance test의 runtime을 별도 트랙으로 격리 측정한다. 기존 assertions, timestep accuracy, six-diode KCL/branch constraints를 보존한다. 측정되지 않은 병목 원인을 확정된 사실처럼 기록하지 않는다.
 
-**CI 대기:** intermediate SHA `92552170ad1a23e95994798bbbd05a17696b6b17` Push run #46792811794는 scaffold/KiCad 실행 중이고, latest SHA `aaaef24c998f0ade0149414255dbb664ed813cd1` Push run #46792978843은 pending으로 확인됐다. 최신 SHA의 PR-triggered CI는 별도 조회 결과 아직 없다.
+**검증/완료 기준:** 변경 전 branch HEAD 재조회 → expected-SHA 보호 commit → 변경 파일 전부 재조회 및 diff 검사 → 새 exact-head Push CI와 PR-triggered CI 별도 조회. 이전 SHA의 CI를 새 SHA 성공으로 대체하지 않는다.
 
-**운영 설정:** cancel-in-progress: false, Lian 5분, scaffold 30분, KiCad 20분. 유한 timeout을 유지하고, 실행이 끝나지 않으면 성공으로 표시하지 않는다.
-
-**모델/안전 경계:** 3선식 KCL, 6개 다이오드 branch/complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM 대 full six-diode MNA, constant-power 대 equivalent-resistive load를 유지한다. **NO STACK / NO POWER**.
+**안전·모델 경계:** NO STACK / NO POWER, no local-device access, PR #3/#4 Open/Draft/Unmerged, no merge/rebase/stack. iX7 단상 220 VAC와 삼상 380 VAC 제품 입력 변형을 구분하고, BOOSTXL 12–60 VDC와 프로젝트 평가 후보 24–48 VDC를 혼동하지 않는다. Q_rr는 stress-only/no-feedback, six-diode branch/KCL 조건과 reduced two-diode DCM/full six-diode MNA 경계를 유지한다.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 

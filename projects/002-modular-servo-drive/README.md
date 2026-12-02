@@ -382,3 +382,8 @@ TI SPRSP61C Rev. C §6.4/§6.6/§6.13.3.2.3 now constrains the interface archite
 ### Upstream auxiliary power decision
 
 - [AEL-002 upstream control-board auxiliary power source decision](design/AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md): compares externally regulated 3.3/5-V, low-voltage DC auxiliary, isolated auxiliary and mains/DC-link-derived isolated supply options. This is a product-level input required before regulator selection.
+
+
+## 21. Native control-board capture baseline — 2026-12-02
+
+The F280039C PZ low-voltage controller now has native KiCad schematic and placement-only PCB artifacts. The capture includes U1 supply/reference/reset/JTAG and C1–C10/R1/R2 (13 components). See [AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md](hardware/AEL-002_CONTROL_BOARD_CAPTURE_BASELINE.md) for exact schematic/PCB blob SHAs, capacitor/resistor pad-net mapping, inherited exact-head CI evidence and remaining release gates. The prior KiCad CI candidate validated 43 schematic pin-to-net and 43 matching PCB pad-net assignments, ERC 0/0, and DRC 0 geometry violations with 37 unrouted pads. This is not a routed/released board. U1 footprint remains provisional; AGND/GND tie, external PWM/fault/ADC/eQEP/MCAN contracts, exact SysConfig generation and target build remain open. **NO STACK / NO POWER**.

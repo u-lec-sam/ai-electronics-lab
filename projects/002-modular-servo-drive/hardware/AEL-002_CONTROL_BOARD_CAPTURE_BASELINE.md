@@ -1,0 +1,80 @@
+# AEL-002 F280039C native control-board capture baseline
+
+**상태:** Native KiCad schematic + placement-only PCB checkpoint; preliminary, not released.  
+**검토 기준 branch SHA:** `02eeeed724e890ea9bd0cdce13467270ff7fc28a` (the schematic and PCB blobs below are unchanged from the earlier exact-head KiCad CI candidate).  
+**안전 경계:** **NO STACK / NO POWER**. This record is a CAD/netlist audit, not permission to assemble, power or drive a motor.
+
+## 1. Exact native CAD artifacts
+
+| Artifact | Repository path | Blob SHA at reviewed HEAD |
+|---|---|---|
+| Schematic | `hardware/AEL-002_CONTROL_BOARD.kicad_sch` | `b5df1e42e4a435ed6a669d79b593090a74f1183b` |
+| PCB | `hardware/AEL-002_CONTROL_BOARD.kicad_pcb` | `6aab3dfc07743f5180d77fda08b6a20f0571b421` |
+
+The schematic and PCB blob SHAs are identical at the earlier validated candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32` and the documentation descendant `02eeeed724e890ea9bd0cdce13467270ff7fc28a`. Therefore the KiCad CI evidence below applies to these unchanged CAD file contents; it is not a new KiCad run on a later documentation-only commit.
+
+## 2. What is actually captured
+
+The schematic contains 13 placed components: U1 (TMS320F280039C PZ symbol), C1–C10, R1 and R2. The intended capture scope is MCU supply/reference pins, reset, JTAG TMS pull-up and local decoupling. It does not contain the complete external motor-control interface.
+
+| Reference | Value / role | Pad 1 net | Pad 2 net | Notes |
+|---|---|---|---|---|
+| C1 | 100 nF, VDDIO local decoupling | +3V3_MCU | GND | 0603 candidate |
+| C2 | 100 nF, VDDIO local decoupling | +3V3_MCU | GND | 0603 candidate |
+| C3 | 100 nF, VDDIO local decoupling | +3V3_MCU | GND | 0603 candidate |
+| C4 | 100 nF, VDDIO local decoupling | +3V3_MCU | GND | 0603 candidate |
+| C5 | 2.2 µF, VDDA local decoupling | +3V3_MCU | AGND | AGND/GND tie not yet defined |
+| C6 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
+| C7 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
+| C8 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
+| C9 | 3.3 µF candidate, VDD decoupling | +1V2_CORE | GND | DC-bias derating TBD |
+| C10 | 100 nF DNP optional XRSn filter | MCU_XRSN | GND | Optional only; reset timing review required |
+| R1 | 4.7 kΩ XRSn pull-up | +3V3_MCU | MCU_XRSN | Candidate value; open-drain reset behavior retained |
+| R2 | 2.2 kΩ JTAG TMS pull-up | +3V3_MCU | JTAG_TMS | Candidate value |
+
+The exported netlist showed C5's return as AGND while the other listed local decouplers return to GND. No schematic evidence establishes an AGND-to-GND tie; do not silently merge these nets. The tie/return strategy remains a PCB-layout decision requiring TI guidance and return-current review.
+
+## 3. Exact-head KiCad CI evidence inherited by unchanged CAD blobs
+
+Push run #46788590952 on candidate SHA `4b248f6d550101f12405e1ed2648cddb82e7fc32` completed overall as Cancelled because the scaffold job hit its 30-minute limit. Its separate KiCad job succeeded:
+
+- 43 intended schematic pin-to-net assignments across 13 components.
+- 43 corresponding PCB pad-net assignments across 13 footprints.
+- ERC: 0 errors, 0 warnings.
+- DRC: 0 geometric violations, 37 unconnected pads, 0 footprint errors.
+- No copper routing; the 37 unconnected pads are expected at this placement-only checkpoint.
+
+The KiCad job result is successful for the stated checks only. It does not mean the board is routed, manufacturable, electrically complete, powered, thermally validated or safe. The overall Push run is not green because scaffold was cancelled.
+
+## 4. MCU-side pin/function map currently represented as design intent
+
+| Function | MCU resource | PZ package pin | Current status |
+|---|---|---:|---|
+| U/V/W complementary PWM | GPIO0/1, GPIO2/3, GPIO4/5 | 79/78, 77/76, 75/89 | Candidate pinmux; external gate-driver contract TBD |
+| Phase-current inputs | ADCINA0 / ADCINB0 / ADCINC0 | 23 / 41 / 20 | Sensor range, AFE, RC and sampling contract TBD |
+| DC bus feedback | ADCINA1 | 22 | Measurement/isolation topology TBD; no HV connection approved |
+| Temperature | ADCINA2 | 17 | Sensor and diagnostic contract TBD |
+| Encoder A/B/INDEX | GPIO6 / GPIO7 / GPIO9, eQEP1 mux 5 | 97 / 84 / 90 | Receiver, voltage standard and cable TBD |
+| MCAN TX/RX | GPIO60 / GPIO61, mux 3 | 44 / 91 | Transceiver and bus-side contract TBD |
+| JTAG TCK/TMS/TDI/TDO | Dedicated/debug mux | 60 / 62 / 63 / 61 | Header, target reference and pull policy TBD |
+| XRSn | Reset pin | 2 | Open-drain reset; independent supervisor for other ICs TBD |
+| VREGENZ | Internal regulator control | 73 | Low for internal VREG; schematic tie to VSS must remain source-backed |
+
+This table records MCU-side intent only. It does not approve external voltage levels, connector pinouts, gate-driver signals, encoder wiring, CAN bus connection or DC-bus sensing. Do not drive a MCU pin directly from an unspecified external source.
+
+## 5. Remaining design gates
+
+1. Reconcile C5 AGND and the digital GND return using the selected datasheet/layout strategy; do not create an arbitrary net tie.
+2. Verify the provisional LQFP100 footprint pad geometry against TI's exact package drawing before footprint release.
+3. Recheck all power/reference pins, VREGENZ, XRSn, boot and JTAG contracts against SPRSP61C Rev. C and applicable silicon errata.
+4. Complete external PWM/fault, ADC/sensor, eQEP/encoder and MCAN connector contracts only after the external equipment electrical requirements are known.
+5. Generate and review C2000Ware 26.02.00.00.LTS SysConfig output for the exact TMS320F280039C / 100PZ device. The installer/export approval was not available in the previous checkpoint; no generated .syscfg output or target build is claimed.
+6. Complete schematic ERC, PCB DRC, pin-to-pad mapping, BOM, footprint audit and routing only as separate documented gates. Physical assembly and power-up remain prohibited.
+
+## 6. Primary references
+
+- TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI, *TMS320F28003x Real-Time MCUs Silicon Errata*, SPRZ496E Rev. E: https://www.ti.com/lit/er/sprz496e/sprz496e.pdf
+- Project source-backed design basis: `design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md`, `hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md`, `hardware/F280039C_CONNECTOR_CONTRACTS.md`.
+
+**Release state:** Preliminary native capture only. **NO STACK / NO POWER.**
