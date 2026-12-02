@@ -1542,3 +1542,16 @@ Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest
 ## 2026-12-02 — isolated probe harness correction
 
 The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No module named 'evals'` because executing a script under `scripts/` places that directory, not the repository root, at `sys.path[0]`. This was a probe harness/import-path failure, not a Qrr simulation or invariant failure. Both Qrr and resistive-zero-event probe scripts now prepend the repository root to `sys.path`; rerun them on a new exact SHA before interpreting timing. The full unittest suite's module invocation is separate and was not affected by this script import issue.
+
+
+## 2026-12-02 — exact-head Push #46797207876 diagnostic update
+
+- Candidate branch base SHA: `90239a99d285682dd902854e7bc18c0dba54d8ba`; exact tested Push run [#46797207876](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46797207876).
+- Jobs: Qrr probe SUCCESS, Lian regression SUCCESS, KiCad SUCCESS, resistive-zero-event probe FAILURE, scaffold CANCELLED at 30 minutes.
+- Qrr base/stress runs completed in 1.727/1.811 s with identical electrical metrics, qrr_peak=0.5 A, qrr_event_count=6476, feedback disabled. Qrr is not the stall.
+- Resistive probe completed its three simulations in 1.524/3.172/6.441 s at 0.50/0.25/0.125 µs, but event-key equality failed. Event counts 9952/19881/39980 are strongly timestep-dependent. This suggests event detector chatter/over-counting, but actual key sequences and independent MNA correspondence remain to be inspected.
+- Scaffold log's final visible test was the Qrr no-feedback test (OK); the next name-sorted candidate is current-zero timing, but no next test-start line or final unittest summary exists. Since the isolated calls finish in ~11 s, they do not explain the 30-minute cancellation. Root cause is not confirmed.
+- C syntax, JSON schema, parameter-store and payload-codec CI steps were skipped. Exact-head PR-triggered CI was not found in the available PR-run/status queries; do not claim PR CI passed.
+- Experiment record: [0006-resistive-zero-event-diagnostic.md](../docs/experiments/0006-resistive-zero-event-diagnostic.md). Probe now emits event-key diagnostics while preserving all original assertions.
+- Chapter 07's six worked exercises and AEL-002 capture/PZ audit remain available; Chapter 07 source review remains open; PZ land pattern is unresolved and U1 footprint provisional.
+- **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged; never merge.
