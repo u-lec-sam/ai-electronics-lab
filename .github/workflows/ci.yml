@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: electronics-lab-${{ github.workflow }}-${{ github.ref }}
+  group: electronics-lab-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
   # Cancel superseded SHA runs so a hung/stale job cannot block latest-head validation.
   cancel-in-progress: true
 
