@@ -131,3 +131,19 @@ C11의 일반 KiCad 0805 3D model은 실제 후보 부품 두께 1.25 mm와 다�
 - Current corrective PCB blob: `2a7b1a715331a927f60dc381a4a621ce8e3e5845`; exact-head KiCad DRC is pending and must be inspected before claiming the fix.
 
 **NO STACK / NO POWER.**
+
+
+
+## 14. Exact-head KiCad CI result and C11 silk/footprint follow-up (2026-12-02)
+
+PR workflow run #1554 / ID `46825754407` checked out exact PR HEAD `d707205e3c69cb1a205f6b897ab911f2613756ca`. Its KiCad job (ID `143273443458`) exported the schematic netlist and matched 47/47 pin-to-net assignments across 14 footprints; ERC reported 0 errors / 0 warnings. DRC reported 3 violations and 40 unconnected pads (expected at this placement-only/no-copper checkpoint):
+
+- `silk_overlap`: C11 reference field at (88.8500,107.0000) overlaps a C11 F.Silkscreen segment at (89.7650,107.1800).
+- `silk_over_copper`: C11 reference field at (88.8500,107.0000) is clipped by solder mask.
+- `lib_footprint_mismatch`: C11 `C_0805_2012Metric` differs from the AEL_Passives library copy.
+
+The previous courtyard overlap is absent from this exact report. The 40 unconnected pads remain expected and are not being suppressed. DRC artifact ID: `15578340647` (run #1554).
+
+Corrective candidate after this run: moved both embedded C11 reference field and library reference field from local y=-1.65 mm to y=-3.0 mm (world x≈87.5 mm after 90° rotation), away from the reported C11 silk/copper overlap. Aligned library value field to the placed candidate value `4.7uF` to remove another possible embedded/library field mismatch. The library-mismatch cause is not proven yet; exact-head DRC must determine whether this resolves it. Added contract assertions for the reference/value field alignment. This is not yet validated.
+
+Native board is still a placement-only checkpoint: no copper routing, no manufacturing release, no assembly, no power. The C11 MPN/effective capacitance and custom land-pattern approval remain open.
