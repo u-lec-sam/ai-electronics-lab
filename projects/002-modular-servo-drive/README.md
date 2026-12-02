@@ -396,3 +396,8 @@ The exact package family is confirmed as PZ / LQFP / 100 pins, with nominal 16 m
 ### F280039C ADC reference capture update
 
 C11 is now captured between `ADC_VREFHI_TBD` and `AGND` to meet TI's 2.2 µF minimum VREFHI–VREFLO bypass requirement; both PZ VREFHI pins are tied to the TBD net. Reference mode, external source and actual capacitor MPN/effective-capacitance/package remain open. See [VREF reference design gate](hardware/F280039C_VREF_REFERENCE_DESIGN_GATE.md). Exact-head KiCad validation of this new capture is pending; do not infer an ERC/DRC pass from earlier 13-component results.
+
+
+### C11 배치 개선
+
+C11을 MCU VREF 핀 가까이 PCB 좌표 (91,108)에 재배치하고 180° 회전해 VREFHI pad가 U1을 향하도록 했다. 앞선 47/47 net 및 ERC/DRC 검증은 이전 배치에 대한 결과이며, 새 exact-head KiCad DRC에서 새 위치를 다시 확인해야 한다. 동박 배선은 추가하지 않았다.
