@@ -40,7 +40,7 @@
 1. Chapter 07의 수식·가정·용어·참고자료를 독립 교차검토하고 lesson checklist의 미완료 source review를 닫는다.
 2. AEL-002 VREFHI/VREFLO, VSSA/AGND return, VREGENZ, XRSn/reset, boot/JTAG를 SPRSP61C와 errata에 대조한다. source evidence 없이 schematic tie/pin/value를 변경하지 않는다.
 3. exact PZ mechanical drawing 또는 제조사 승인 CAD를 확보하기 전까지 footprint를 provisional로 유지한다.
-4. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. 측정된 runtime/CPU evidence 없이 원인을 확정하거나 solver를 바꾸지 않는다.
+4. Q_rr stress-only/no-feedback test는 별도 제한 진단으로 유지한다. CI에 추가한 5분 격리 probe에서 base/stressed call의 wall time과 기존 invariance assertion을 측정한다. 측정 전 원인을 확정하거나 solver를 바꾸지 않는다.
 
 **CI 운영:** 중간 SHA run #46792811794는 오래된 scaffold 계약 테스트 단계에서 30분 제한에 접근 중이다. 최신 SHA run #46795824879가 실제 실행되면 그 exact SHA만을 기준으로 검증한다. Pending/cancelled는 pass가 아니다. Scaffold logs는 해당 job 완료 후 가져온다.
 

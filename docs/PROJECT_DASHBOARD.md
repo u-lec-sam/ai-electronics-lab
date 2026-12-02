@@ -523,3 +523,8 @@ Next task: re-run exact-head Push CI after this contract correction; inspect the
 - PR #3: Open/Draft/Unmerged at latest HEAD. PR #4: Open/Draft/Unmerged. No exact-SHA PR-triggered run found.
 - This work cycle produced Chapter 07 exercises/solutions, AEL-002 capture baseline and PZ package-footprint evidence audit; no physical assembly/power or motor test. U1 footprint remains provisional; no copper routing.
 - Next: Chapter 07 source review; AEL-002 analog reference/reset/debug source review; bounded Q_rr performance measurement. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — bounded Qrr runtime probe added
+
+The prior full scaffold run repeatedly stopped at the Qrr stress-only/no-feedback waveform-invariance test. A separate 5-minute `qrr-runtime-probe` CI job now runs the exact same base/stressed model calls in isolation, prints wall time for each call, and repeats the no-feedback metric invariance assertions. This is diagnostic instrumentation only: no model equations, time step, tolerances, thresholds or assertions are weakened. The probe has not yet run on this commit; its measured result must be read from the exact-head CI. If it completes quickly while the full suite still stalls at this test, investigate test-runner interaction/order and environment rather than assuming the solver kernel itself is the cause.

@@ -1523,3 +1523,8 @@ The 100-pin F280039C symbol and pin electrical-type audit are complete; prior Ki
 - PR #3 Open/Draft/Unmerged at latest HEAD; PR #4 Open/Draft/Unmerged. No exact-SHA PR-triggered CI found.
 - Chapter 07 now includes six calculation exercises, worked solutions and a self-check rubric; source review remains incomplete. AEL-002 native capture baseline and F280039C PZ package audit are documented. Exact PZ land pattern remains unverified, U1 footprint provisional, PCB unrouted.
 - Q_rr runtime diagnosis remains unconfirmed; isolate and measure before changing the solver. Preserve all model constraints and **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — bounded Qrr runtime probe added
+
+The prior full scaffold run repeatedly stopped at the Qrr stress-only/no-feedback waveform-invariance test. A separate 5-minute `qrr-runtime-probe` CI job now runs the exact same base/stressed model calls in isolation, prints wall time for each call, and repeats the no-feedback metric invariance assertions. This is diagnostic instrumentation only: no model equations, time step, tolerances, thresholds or assertions are weakened. The probe has not yet run on this commit; its measured result must be read from the exact-head CI. If it completes quickly while the full suite still stalls at this test, investigate test-runner interaction/order and environment rather than assuming the solver kernel itself is the cause.
