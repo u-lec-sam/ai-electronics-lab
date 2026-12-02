@@ -31,7 +31,7 @@
 **기준 SHA:** `90239a99d285682dd902854e7bc18c0dba54d8ba`. Exact-head Push #46797207876 completed with mixed job results; refresh branch HEAD and Push/PR CI separately after each new commit.
 
 **완료 산출물**
-- Chapter 07: 학습 경로, 6개 계산 연습, 정답/단위 검산, 자기 점검표. Source-by-source and independent technical review remain open.
+- Chapter 07: 학습 경로, 7개 계산 연습, 정답/단위 검산, 자기 점검표. Source-by-source and independent technical review remain open.
 - AEL-002: native control-board capture baseline, C1–C10/R1/R2 pad-net mapping, PZ package evidence audit. Exact PZ land pattern remains unverified; U1 footprint provisional.
 - CI: exact-head Qrr probe, Lian regression and KiCad jobs succeeded. Qrr is not the stalled test.
 
@@ -452,3 +452,8 @@ See [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md). The 
 ## 2026-12-02 — final remote status boundary
 
 The diagnostic persistence chain was fast-forwarded to the active branch with an expected-SHA lease. Its pre-refresh HEAD was `9ace4635a2d06342aae4f9f231ecd66034dc73c4`. PR #3/#4 were re-queried and both remain Open/Draft/Unmerged. For that pre-refresh SHA, the available connector returned no combined status contexts and no PR-triggered workflow runs; it does not expose Push-run listing. Do not claim exact-head Push or PR CI success until the new SHA is independently checked. The only verified mixed-result run is #46797207876 on parent SHA `90239a99...`.
+
+
+## 2026-12-02 — Chapter 07 회생 에너지 학습 문제 추가
+
+Chapter 07에 일곱 번째 계산 연습을 추가했다. 가상 470 µF / 500 V 커패시터에 20 J가 회생될 때 최종 버스 전압은 약 578.88 V이며, 550 V까지의 에너지 여유는 12.3375 J, 초과 에너지는 7.6625 J다. 계산은 기존 E=½CV² 식에서 유도했고 예제값은 AEL-002 사양이 아니다. Source review and independent technical review remain open.
