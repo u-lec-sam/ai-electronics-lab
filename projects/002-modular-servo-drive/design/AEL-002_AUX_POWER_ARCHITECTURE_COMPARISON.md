@@ -181,19 +181,27 @@ This is direct model-family evidence that iX7M single-phase 230-V operation uses
 
 Source: LS ELECTRIC, *Technical Data Sheet: Derating iX7M with Single Phase 230 VAC*, 2025-03-11: https://sol.ls-electric.com/uploads/document/17416883819620/Technical%2BData%2Bfor%2BiX7%2BSeries%2Bwith%2B230VAC%2Bsingle%2BPhase%2B2025.03.11.pdf#page=3.
 
-### 10.2 iX700M 400-V class — manual identified, control-power rating not yet verified
+### 10.2 iX700M 400-V modular family — official DC24V control-power evidence; Ver.1.4 manual still inaccessible
 
-The official LS Mecapion manual library currently lists **iX700M DRIVE 400[V] Manual Ver.1.4**, uploaded 2026-09-16, and a distinct iX7M Manual Ver.1.3. The accessible listing confirms the exact iX700M manual revision exists, but the attachment download endpoint returned an access-error page in this research pass. No primary-source excerpt confirming the iX700M C1/C2 control-power voltage was retrieved.
+The official LS Mecapion product presentation **“서보 드라이브 신제품 소개(iX7M, iX700M)”** (presentation metadata dated 2024-04-01) gives a more specific iX700M architecture reference than the manual-index metadata alone:
 
-Therefore:
-- Record iX700M as the 400-V-class reference product family and the official manual/revision as identified.
-- Keep its C1/C2 input voltage, frequency, permissible range, source relationship, startup sequence and isolation characteristics **TBD** until the actual Ver.1.4 manual pages or another official model-specific source are inspected.
-- Do not infer the iX7NH 200-V or iX7M 230-V C1/C2 values apply to iX700M. Do not transfer statements from older L7/L7NH families to iX700M.
+- The iX700M connection-view labels the control-power input **DC24V / DC24G**; it does not label this interface C1/C2 in the shown connection diagram.
+- The Converter (Power) Unit description says the main supply is 3-phase AC 380–480 V, rectified to a DC bus of 535–675 V, while a separate DC24V control input is passed through the bus-bar to the Drive Unit.
+- The Drive Unit description says it uses the DC24V control-power bus and has a motor-brake output rated DC24V, 2 A maximum. That brake-output rating is not the input-current or power rating of the control supply.
 
-Official source listing: LS Mecapion Servo manual library, iX700M DRIVE 400[V] Ver.1.4 and iX7M Ver.1.3 entries: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo. The iX700M detail page identifies the attachment as `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf` (uploaded 2026-09-16): https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652.
+This supports only the **nominal DC24V control-power architecture shown in that official presentation**. It does not establish the permitted DC input range/tolerance, input current or continuous/peak power, polarity/reverse protection, sequencing/hold-up/brownout, transient/EMI limits, temperature range, or galvanic-isolation relationship to the AC/DC power stage. The presentation does not provide C1/C2 input specifications; do not relabel DC24V/DC24G as C1/C2.
+
+The official LS Mecapion manual library separately lists **iX700M DRIVE 400[V] Manual Ver.1.4**, uploaded 2026-09-16. The detail page identifies attachment `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf`, but following the official attachment link returned an error page stating “잘못된 접근입니다”. The Ver.1.4 manual body therefore remains uninspected. Its exact model/order-code input tolerance, startup sequence, protection and isolation details remain **TBD**.
+
+Do not transfer iX7NH C1/C2 200–240 Vac or iX7M C1/C2 230 Vac values to iX700M. Equally, do not transfer the iX700M presentation's DC24V architecture to iX7NH, iX7M, or AEL-002 without exact product evidence.
+
+Official sources:
+- LS Mecapion, *서보 드라이브 신제품 소개(iX7M, iX700M)*, presentation dated 2024-04-01, iX700M connection-view and Converter/Drive Unit description: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2BELECTRIC%2B%EC%98%A4%ED%94%88%EC%84%B8%EB%AF%B8%EB%82%98%5D%2B%EC%84%9C%EB%B3%B4%2B%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C%2B%EC%8B%A0%EC%A0%9C%ED%92%88%2B%EC%86%8C%EA%B0%9C%2BiX7M_iX700M_LS%EB%A9%94%EC%B9%B4%ED%94%BC%EC%98%A8.pdf (PDF slides headed “iX700M Series_Modular Servo Drive”).
+- LS Mecapion Servo manual library: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo.
+- iX700M Ver.1.4 detail page and attachment metadata: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652 (attachment download currently returns “잘못된 접근입니다”).
 
 ### 10.3 Reference-family synthesis for AEL-002
 
-The available model-scoped evidence now supports separate AC control-power inputs on both the cited iX7NH 200-V configuration and the iX7M single-phase 230-V operation. It does **not** yet establish the iX700M 400-V C1/C2 rating, nor does it prove that any of these C1/C2 inputs are galvanically isolated from the drive power stage. This evidence strengthens the case for treating main-power and control-power input contracts as separate product interfaces; it does not choose AEL-002's source architecture.
+The official comparator evidence now demonstrates that control-power architecture is variant-specific: the cited iX7NH 200-V configuration and iX7M 230-V single-phase operation use separate AC control-power input arrangements, while the iX700M presentation shows a separate DC24V/DC24G control-power input alongside its 3-phase 380–480-V main converter input. These are distinct model-family examples, not interchangeable ratings or a universal iX7 design rule. None of these documents establishes galvanic isolation merely from separate terminals or supply paths.
 
-For AEL-002's 3-phase 380-V and single-phase 220-V product variants, maintain variant-specific front-end and control-power requirements rather than assuming a single shared C1/C2 rating. A common low-voltage control-board rail partition may be reusable only after each variant's auxiliary source, isolation boundary, power budget, startup and fault behavior are defined. No C1/C2 AC wiring is added to the native KiCad controller board in this documentation-only phase.
+For AEL-002's 3-phase 380-V and single-phase 220-V product variants, maintain variant-specific front-end and control-power requirements. A common low-voltage control-board rail partition may be reusable only after each AEL product variant's actual source, input range, power budget, isolation boundary, startup/fault behavior and EMC environment are defined. The iX700M DC24V evidence is a benchmark fact only; it does **not** authorize assuming a 24-V AEL-002 input. No C1/C2 AC wiring or DC24V input is added to the native KiCad controller board in this documentation-only phase.
