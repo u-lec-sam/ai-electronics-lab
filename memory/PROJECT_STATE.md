@@ -1,13 +1,17 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-02 (exact-head Push #1294 inspection; scaffold cancelled, Lian and KiCad jobs passed)
-**Default branch:** `main`
+**Snapshot date:** 2026-12-02 (refreshed after persistence-correction commit)
+**Default branch:** `main` — PR #3 base SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Last successful full-suite baseline:** `faadc7bf56a89706b4a635e0dcc28613d6c105e8` (Push CI run 46606322278); the current Lian isolated regression and KiCad validation passed on `71e8be158f4ac432f2b0efda4b17956512bc795c`, but full scaffold suite is not yet green.
-**Current candidate exact-head:** `71e8be158f4ac432f2b0efda4b17956512bc795c`; Push CI run 46777546941 (#1294, `push`) Completed / Cancelled; Lian and KiCad jobs succeeded, scaffold cancelled after 30 minutes with a stale timeout-contract assertion failure.
-**Current main HEAD:** `7262e002473f1cc39924d5c803ba9ee557f6b819`
-**PR #3 merge base:** `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899`
-**Branch divergence:** 843 commits ahead / 2 behind main; no rebase or merge performed.
+**Current candidate exact-head:** `5d189102d52ec7cc81e30206129b45c073ca634f` (PR #3 Open / Draft / Unmerged)
+**PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
+**Exact-head Push CI:** run #1644 / `46854159416`, Pending at last inspection (zero jobs returned)
+**Exact-head PR CI:** run #1645 / `46854169462`, Pending at last inspection (zero jobs returned)
+**Prior exact-head SHA `896461653aefe6e682d7f0f0a4039b162b2d5b02`:** Push #1642 and PR #1643 had KiCad DRC failure and resistive-zero-event probe failure; other listed numerical/model jobs succeeded; scaffold and post-Qrr slice were still running. Do not treat as green.
+**Active product status:** CTRL-01 is an early MCU power/reset/decoupling capture only (18 symbols, 0 wire objects, 0 hierarchical sheets); PCB has 14 footprints and is unrouted. CTRL-02/03 native sheets do not exist yet.
+**Current active priority:** implement actual native hierarchical CTRL-01/02/03 KiCad circuit capture, then export/compare netlist and run ERC/DRC. Documentation and CI work must not displace circuit implementation.
+**Safety/review:** PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
 ## Verified repository state
 
 - Public GitHub repository; connected GitHub integration has read/write permissions.

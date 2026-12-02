@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-02 (GitHub exact-head run #1294 및 PR/branch 재조회)  
+**갱신 기준:** 2026-12-02 (persistence correction commit and exact-head CI refresh)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,10 +12,10 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이번 작업 시작 HEAD | `71e8be158f4ac432f2b0efda4b17956512bc795c` |
+| 이번 작업 시작 HEAD | `5d189102d52ec7cc81e30206129b45c073ca634f` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
-| 활성 다음 작업 | stale scaffold timeout contract assertion 수정 후 exact-head Push 재검증 및 전체 suite 장시간 구간 프로파일링; PR CI 별도 확인 |
+| 활성 다음 작업 | CTRL-01 실제 연결 보완 + CTRL-02 PWM/Trip 및 CTRL-03 Current/Voltage AFE 네이티브 계층형 KiCad 캡처; 문서/CI가 회로 구현을 대체하지 않음 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 (현재 HEAD 3f707b 기준) | 843 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -880,3 +880,12 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 6. If a GitHub/CI read is delayed, state the exact delay or pending job and continue independent implementation. Do not sit silently waiting for a workflow.
 
 **This commit records the incident and resets the active priority; it does not claim CTRL-02/03 native sheets have been implemented.**
+
+
+## 2026-12-02 persistence correction and actual CAD status
+
+- Current branch HEAD at this dashboard refresh: `5d189102d52ec7cc81e30206129b45c073ca634f`.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged.
+- Exact-head Push #1644 (`46854159416`) and PR #1645 (`46854169462`) are Pending; no jobs were returned yet.
+- Previous exact-head `896461653aefe6e682d7f0f0a4039b162b2d5b02` had KiCad DRC failure and resistive-zero-event probe failure in both Push and PR runs.
+- CTRL-01 is an early MCU power/reset/decoupling capture, not a completed controller circuit. CTRL-02/03 native hierarchical sheets are not yet present. This is the active implementation priority.

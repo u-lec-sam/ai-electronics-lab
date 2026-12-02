@@ -27,30 +27,22 @@
 
 ## 활성 다음 작업
 
-### AEL-002 iX700M source contract + six-diode event convergence
+### AEL-002 native controller-circuit implementation — highest priority
 
-**Baseline:** active PR #3 branch HEAD `6597ae1213ca5d9aeba5deb2e42429aaa8bbea83`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. Exact Push #1612 and PR #1613 are pending at this SHA. Refresh branch ref and exact-head Push/PR CI separately after each commit.
+**Baseline:** PR #3 branch HEAD `5d189102d52ec7cc81e30206129b45c073ca634f`; main/base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 and #4 remain Open/Draft/Unmerged.
 
-**Verified product evidence**
-- Official LS Mecapion 2024-04-01 iX7M/iX700M presentation shows iX700M control-power terminals DC24V/DC24G, separate from 3-phase AC380–480V main input and DC535–675V DC link. This is comparator-only nominal DC24V evidence; input tolerance/current/power, startup/hold-up/brownout, transient/EMI, ambient and isolation are unspecified. The slide does not call the terminals C1/C2.
-- Official iX700M DRIVE 400[V] Manual Ver.1.4 is listed, but the official attachment returns “잘못된 접근입니다”. Exact Ver.1.4 terminal/input/sequence/isolation details remain TBD.
-- Do not transfer iX700M DC24V to AEL-002 or iX7NH/iX7M. AEL-002 upstream source contract remains TBD. Preserve +3V3_MCU mandatory, +5V_IF conditional, +5V_BUS_ISO conditional isolated, and +1V2_CORE internal. Native KiCad files still have no auxiliary input or +5-V rails.
+**Verified status:** CTRL-01 is only an early MCU power/reset/decoupling capture (18 symbols, no wire objects, no hierarchical sheets); PCB has 14 footprints and is unrouted. CTRL-02/03 are still design notes, not native CAD. Exact-head Push #1644 (`46854159416`) and PR #1645 (`46854169462`) are pending at last inspection. Previous SHA `896461653aefe6e682d7f0f0a4039b162b2d5b02` had KiCad DRC and resistive-zero-event probe failures; no green CI claim.
 
-**CI diagnosis**
-- Push #46797207876 on SHA 90239a99...: Qrr success, Lian success, KiCad success, resistive-zero-event failure, scaffold cancelled. KiCad netlist/ERC passed; DRC 0 geometric violations / 37 expected unrouted pads / 0 footprint errors. Artifact 15565502614.
-- Older PR #1459 DRC validator failure categories courtyards_overlap and lib_footprint_mismatch belong to an older synthetic merge SHA 43f5b166... / PR head 3460e3..., not the later Push #46797207876.
-- Detailed PR #1459 KiCad log identifies the two DRC causes: U1/C11 courtyard overlap (U1 at 100,100; C11 at 91,108) and C11 0805 embedded/library metadata mismatch. Corrective candidate now aligns library metadata and moves C11 to (90.5,107), 90°; calculated courtyard gap is 0.25 mm. Regression test added. Exact-head KiCad DRC must confirm this correction; do not weaken validator categories or the 40 expected unconnected-pad assertion.
-- Raw current-zero events were 9,952 / 19,881 / 39,980 at 0.50 / 0.25 / 0.125 µs. The unchanged ordered event-key assertion failed; this is timestep-sensitive raw sign-crossing chatter/over-counting, not yet the physical commutation sequence.
-- Independent active-set MNA job #143227087948 (run #46812310240) extended to 31.25 ns: raw crossings rise to 160,622 (six-diode) / 34,420 (MNA), while hysteretic 0.50-A ON / 0.25-A OFF conduction transitions are 24 in both models at 125/62.5/31.25 ns. Cross-model event-time max delta falls 23.75 → 9.625 → 3.875 µs. Coarser steps still chatter. Keep raw assertion unchanged; see Experiment 0007.
-- Scaffold was cancelled at 30 minutes after Qrr printed OK; no later test start or final unittest summary exists. The isolated event probe takes ~11 s and does not explain the full-suite cancellation. Root cause remains unconfirmed.
+**Required next tranche:**
+1. Complete CTRL-01 actual power/reset/boot/debug wiring and MCU interface allocation with source-backed pin mapping.
+2. Create native hierarchical CTRL-02 PWM/Trip schematic: six PWM channels, gate-enable default-off, fault-return path, independent hardware inhibit/latch, and test points.
+3. Create native hierarchical CTRL-03 Current/Voltage AFE schematic: three phase-current channels, DC-link measurement variants, analog supply/reference/filter, and ADC outputs.
+4. Mark provisional parts/values `AEL_ASSUMPTION`; do not fabricate package pin numbers, connector pinouts, isolation ratings, or safety claims.
+5. Export netlist, compare intended pin-to-net assignments, run ERC/DRC, and record unresolved items separately. Only then proceed to encoder/communications and power-stage sheets.
 
-**Next work and acceptance**
-1. Obtain an inspectable official iX700M Ver.1.4 or other official model-specific LS source for permissible DC24V range/current/power, startup/hold-up, transients, ambient and isolation. If unavailable, retain the source-access blocker and leave these fields TBD.
-2. Compare raw zero-crossings with hysteretic diode conduction-state transitions and the independent active-set MNA reference. Preserve raw-event assertions, KCL, all six diode branch constraints and waveform thresholds; do not weaken the test.
-3. Localize the full-suite stall using per-test heartbeat without skipping tests or reducing the 30-minute timeout.
-4. Re-run and inspect exact final SHA Push and PR CI separately. The pending PR run #1504 belongs to prior SHA 9a233552... only; current candidate 12f5b7... had no PR runs/status contexts returned and Push CI enumeration is unavailable through the current connector.
+**Acceptance:** native symbols/components + electrical pins + wires/nets + hierarchy; reproducible netlist; ERC/DRC reports with all errors and unrouted pads accounted for. Documentation-only progress does not satisfy this task.
 
-**Safety/review:** NO STACK / NO POWER; no local-device access, assembly, energization, motor drive, HIL or hardware tests. PR #3 and #4 stay Open/Draft/Unmerged; never merge.
+**Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
