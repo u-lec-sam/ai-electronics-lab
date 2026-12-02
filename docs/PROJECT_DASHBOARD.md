@@ -562,3 +562,8 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - For pre-refresh SHA `9ace4635a2d06342aae4f9f231ecd66034dc73c4`, combined status returned no contexts and the PR-triggered workflow lookup returned no runs. Push-run listing for this SHA is not exposed by the connected GitHub interface. Both exact-SHA Push and PR CI are therefore unverified; do not reuse the parent run's results.
 - Diagnostic probe prints event-key distributions and first-difference context before unchanged assertions. Full-suite cancellation remains unexplained; see [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md).
 - **NO STACK / NO POWER**; U1 PZ footprint provisional; no copper routing or physical validation.
+
+
+## 14. Chapter 07 teaching expansion — 2026-12-02
+
+Chapter 07 now contains seven worked exercises. New Problem 7 calculates the bus-voltage rise from regenerative energy, the energy margin up to a hypothetical voltage ceiling, and the energy that must be handled elsewhere. Checked values: 58.75 J initial capacitor energy; 78.75 J final energy; 578.88 V final bus; 12.3375 J margin to 550 V; 7.6625 J excess. This is a teaching example, not an AEL-002 specification. Source-by-source and independent technical review remain open.
