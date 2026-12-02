@@ -1848,3 +1848,11 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - 운영 개선: exact-head Push CI는 `actions/runs?head_sha=<SHA>`에서 event=push, PR CI는 event=pull_request로 분리 조회한다. 좁은 PR-only workflow helper의 빈 결과를 Push CI 부재로 단정하지 않는다.
 - 이번 기록으로 생성되는 새 HEAD의 Push/PR CI를 별도 재조회해야 한다. C11 DRC, stage-marker 및 회귀 테스트는 새 exact-head CI 결과가 나올 때까지 미검증.
 - **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.
+
+## 2026-12-02 — C11 기준문자 좌표 수정 및 exact-head CI 대기
+
+- PR #3 코드 후보 f274b13ecc7d44c58443eff264e16f622c3ac676에서 C11의 embedded PCB reference field와 custom 0805 library reference field를 local y=+3.0 mm로 변경했다. +90° footprint rotation을 적용하면 global x=87.5 mm로 이동해 U1 왼쪽 패드 영역에서 벗어난다.
+- evals/test_repository_contract.py의 C11 placement test를 강화해 좌표 변환 및 U1 courtyard와의 간격을 검사했다. 최초 패치의 assertion ordering 문제를 후속 커밋에서 수정하고 GitHub에서 재조회해 확인했다.
+- Exact Push CI #1602 (46836316092)와 PR CI #1603 (46836326000)는 SHA f274b13...에서 pending, jobs 0. DRC/회귀 테스트 결과는 미확인.
+- 다음 작업: 새 문서 갱신 커밋 이후 exact-head Push/PR CI를 확인하고, KiCad DRC artifact에서 C11 silk_overlap, silk_over_copper, lib_footprint_mismatch가 해결됐는지 확인한다. 40 expected unrouted pads와 모든 DRC 카테고리를 유지한다. Raw zero-event assertion, KCL 및 6개 branch-current 제약을 약화하지 않는다.
+- **NO STACK / NO POWER**; PR #3/#4 Open/Draft/Unmerged.

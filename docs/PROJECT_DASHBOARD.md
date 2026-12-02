@@ -739,3 +739,11 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - 앞선 SHA `e256f07a90591ce0dff8828df3af3bc5168ec6aa`의 Push #1594 (`46834826139`)와 PR #1595 (`46834835379`)는 이후 cancelled로 종료됐고 jobs count 0이다. 취소된 실행을 테스트 실패나 성공으로 해석하지 않는다.
 - Push CI는 더 이상 단순히 “조회 불가”로 기록하지 않는다. 좁은 commit-workflow helper는 PR 이벤트만 반환하지만, GitHub Actions runs endpoint를 exact `head_sha`로 조회하면 Push/PR을 분리 확인할 수 있다.
 - 이 문서 갱신으로 새 HEAD가 생성되므로, 새 HEAD의 exact Push/PR CI를 다시 확인한다. **NO STACK / NO POWER**.
+
+## C11 기준문자 좌표 수정 및 최신 CI — 2026-12-02
+
+- 코드 수정 전 기준 HEAD f274b13ecc7d44c58443eff264e16f622c3ac676; PR #3 Open/Draft/Unmerged.
+- Native PCB와 custom C_0805 library에서 C11 Reference local Y를 -3.0에서 +3.0 mm로 변경했다. Footprint rotation +90°에서 local +Y는 global -X이므로 기준문자 중심은 global x=87.5 mm (C11 origin x=90.5 mm)로 이동해 U1 쪽 패드와 courtyard에서 멀어진다.
+- 회귀 테스트를 강화해 좌표 부호와 U1 courtyard로부터의 기준문자 간격을 검사한다. 최초 테스트 수정에서 변수를 정의하기 전에 참조한 순서 오류를 발견해 f274b13에서 바로잡았다.
+- 정확한 HEAD f274b13의 Push CI #1602 (46836316092) 및 PR CI #1603 (46836326000)는 모두 pending, jobs count 0으로 확인했다. 테스트·KiCad 결과는 아직 없다.
+- 이 문서 커밋으로 HEAD가 다시 바뀌므로, 새 SHA의 Push/PR CI를 재확인한다. C11 DRC 성공을 선행 SHA에 소급하지 않는다. **NO STACK / NO POWER**.

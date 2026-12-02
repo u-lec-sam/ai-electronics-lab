@@ -453,3 +453,11 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - Previous PR CI #1595 / run ID `46834835379` and Push CI #1594 / run ID `46834826139` on parent SHA `e256f07a90591ce0dff8828df3af3bc5168ec6aa` are now cancelled, with no job results. Do not transfer results.
 - The generic GitHub Actions runs endpoint exposes both Push and PR events; use it with exact `head_sha` to inspect them separately. The narrower connected workflow-run helper only lists PR-triggered runs and must not be treated as a complete Push CI inventory.
 - Next: poll exact-head Push/PR jobs; inspect stage markers and C11 DRC artifact when jobs start. Preserve raw event assertions, all DRC categories and 40 expected unrouted pads.
+
+## C11 reference-field correction and current exact-head CI — 2026-12-02
+
+- Latest inspected code candidate before this note: f274b13ecc7d44c58443eff264e16f622c3ac676.
+- Native KiCad board and custom 0805 library now place C11 reference text at footprint-local y=+3.0 mm, not -3.0 mm. At +90° this maps to global x=87.5 mm from C11 origin x=90.5 mm, away from U1's left-side pads/courtyard.
+- Repository contract test checks this coordinate transform and keeps the C11 courtyard gap assertion. A test-ordering mistake introduced in the first candidate was corrected in commit f274b13; the test defines u1_left before using it.
+- Exact Push CI #1602 / run ID 46836316092 and PR CI #1603 / run ID 46836326000 both target f274b13, pending at last poll with jobs count 0. No current-head tests or DRC result yet.
+- Next: inspect the exact-head CI pair and KiCad report; do not claim DRC pass until the artifact confirms it. Preserve all DRC categories, 40 expected unrouted pads, raw zero-event assertions, KCL and branch constraints.
