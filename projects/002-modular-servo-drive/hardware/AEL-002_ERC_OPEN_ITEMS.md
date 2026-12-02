@@ -30,3 +30,11 @@ The workflow runs ERC only on AEL-002_CONTROL_BOARD.kicad_sch, which includes th
 The staged ERC script accepts only the explicitly listed unresolved pins. Any new/unlisted ERC error fails CI. A staged pass does not mean ERC is clean; all listed open items remain design blockers.
 
 **Safety:** NO STACK / NO POWER. No physical assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 DRC and staged ERC status update
+
+- Root-only hierarchical ERC is used; the child sheets are included by the root and must not be checked as independent roots.
+- The staged ERC validator permits only the documented open interfaces/power rails in this register and fails on any unlisted errors, multiple_net_names or lib_symbol_issues. A staged pass is not a clean ERC.
+- The earlier DRC report had 40 expected unrouted pads and one C11 local footprint-library override warning, with zero footprint geometry errors. The C11 library file has since been modernized; exact-head DRC rerun will confirm whether the warning is gone. At most that one documented warning may be waived; no other DRC category is accepted.
+- CI now uses official KiCad 9.0.8 container with root workspace permissions and branch/event concurrency grouping. Exact-head Push/PR reruns are pending; no later-SHA pass is claimed.

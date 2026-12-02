@@ -377,3 +377,15 @@ The 192-pin / 39-ref full-hierarchy netlist contract is authored but not yet exe
 ## GPIO10–GPIO13 pinmux audit — datasheet facts only
 
 SPRSP61C Rev.C confirms GPIO10/11/12/13 on 100-PZ pins 93/52/51/50 and relevant ePWM/eQEP/MCAN mux options. Candidate board allocation remains GPIO10=GATE_EN, GPIO11=GATE_FAULT_B, GPIO12=GATE_FAULT_A, GPIO13=TRIP_LATCH_CLEAR, all proposed GPIO mux0 and still AEL_ASSUMPTION. Do not promote to selected until C2000Ware 26.02.00.00.LTS SysConfig for F280039C/100PZ produces and commits .syscfg, pin_map.h and matching DriverLib configuration. See `F280039C_GPIO10_13_PINMUX_AUDIT.md`.
+
+
+## 2026-12-02 — latest AEL-002 closeout and next operator loop
+
+1. Refresh main, PR #3/#4, branch HEAD, PROJECT_STATE, dashboard, this loop, and exact-head Push/PR runs separately.
+2. Poll latest KiCad 9.0.8 container jobs; confirm checkout succeeds with root permissions. Inspect the XML netlist and require 192/192 hierarchy pin-to-net and 70/70 placed-PCB pad-net comparisons on the exact HEAD.
+3. Inspect root-only hierarchical ERC and placement DRC artifacts. Staged ERC may accept only the documented open pins in AEL-002_ERC_OPEN_ITEMS.md; it is not a clean ERC. DRC may allow only the documented C11 library warning (if still present) and exactly 40 unrouted pads at placement-only stage. No fabrication-ready claim.
+4. Finish CTRL-01 reset supervisor threshold/pull-up decision and exact F280039C 100PZ SysConfig pin mux. GPIO10–13 remain AEL_ASSUMPTION until pinned SysConfig export is reviewed. Preserve the no-HV-to-AGND boundary.
+5. Review CTRL-02/03 exact device package pins, including ISO7741 EN1/EN2 and AMC1311 SHTDN/differential-output mapping; do not equate logical composite symbols with vendor package pins.
+6. Re-fetch and commit every meaningful result to PROJECT_STATE, dashboard, capture report, and this loop. Verify exact-head Push/PR CI; do not wait silently on queued/running jobs.
+
+**Current snapshot SHA:** `a38f008b473f8547d8710b12f77d32051e20b30b`. **Safety:** NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.

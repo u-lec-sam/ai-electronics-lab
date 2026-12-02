@@ -12,10 +12,10 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `64c293dbb9c6982ee7173ada6265cbc0794c77d6` |
+| 현재 PR #3 HEAD | `a38f008b473f8547d8710b12f77d32051e20b30b` (CI concurrency correction; current CAD files pending exact-head revalidation) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
-| 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
+| 활성 다음 작업 | exact-head KiCad 9.0.8 container 검증 완료, staged ERC/DRC 결과 확인, CTRL-01 reset supervisor 및 SysConfig release gate 닫기 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
@@ -986,3 +986,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 ## GPIO10–GPIO13 pinmux evidence
 
 TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms GPIO10–13 package pins 93/52/51/50 and their relevant mux alternatives. Current candidate use is GATE_EN / GATE_FAULT_B / GATE_FAULT_A / TRIP_LATCH_CLEAR on GPIO mux0, but remains AEL_ASSUMPTION until the exact SysConfig project/export is verified. See `F280039C_GPIO10_13_PINMUX_AUDIT.md`.
+
+
+## 2026-12-02 — native CAD validation and CI execution findings
+
+- Latest branch HEAD at snapshot: `a38f008b473f8547d8710b12f77d32051e20b30b`; main remains `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 and #4 remain Open / Draft / Unmerged.
+- KiCad 9.0.8 XML netlist export on root schematic SHA `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`: strict hierarchy pin-to-net comparison passed 192/192. The earlier JTAG TMS/TDI/TDO/PD/EMU overlap was traced to adjacent pull-up stubs and corrected; later duplicate local JTAG_TMS labels were removed.
+- PCB netlist synchronization at SHA `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`: 70/70 connected pins across 14 placed footprints matched the exported schematic netlist. J201 and R3-R7 remain schematic-only; no copper routing or fabrication release is claimed.
+- KiCad ERC/DRC report at the earlier SHA `f75463ad...`: hierarchical root ERC contained 13 documented interface/power errors and 199 warnings; DRC showed 40 expected unrouted pads and one C11 local-footprint-library warning. The C11 library copy was modernized; local/global JTAG and power-label cleanup plus AEL_DEBUG symbol library registration were committed. Current exact-head rerun is required before claiming these later fixes are validated.
+- CI reliability: apt/PPA KiCad install stalled and the first official container run failed checkout due to container UID permissions. Workflow now uses official KiCad 9.0.8 container with `--user root`, adds AEL_DEBUG to the CLI symbol table, runs hierarchical ERC from the root schematic only, and uses strict staged ERC/placement-DRC validators. Concurrency group now keys on workflow + event + branch, preserving separate Push/PR checks while cancelling superseded same-event branch runs.
+- Exact-head Push #1714 / `46872270941` and PR #1715 / `46872291304` were queued for this snapshot SHA; do not treat them as pass. Subsequent documentation commit will trigger fresh exact-head checks.
+- Independent simulation CI still has a known resistive zero-event probe failure: event counts scale with timestep and exhibit numerical zero-current chatter; do not weaken the assertion until the active-set model/event detection is corrected. Scaffold/post-Qrr jobs may be slow; per-test heartbeat/timeout remains enabled.

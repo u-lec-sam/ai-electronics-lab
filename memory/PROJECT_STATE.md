@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `64c293dbb9c6982ee7173ada6265cbc0794c77d6` (PR #3 Open / Draft / Unmerged; final state-recording commit)
-**Latest verified CAD implementation SHA:** `1a63d6ad279b95c26cd525abba0bda32d1f11877` contains the current CAD files; this is manual audit only, not KiCad validation.
+**Latest branch HEAD at status refresh:** `a38f008b473f8547d8710b12f77d32051e20b30b` (PR #3 Open / Draft / Unmerged; CI concurrency correction)
+**Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1682 / `46866827415`, Pending at last poll; jobs endpoint empty
-**Exact-head PR CI:** run #1683 / `46866839475`, Pending at last poll; jobs endpoint empty
+**Exact-head Push CI:** #1714 / `46872270941`, queued at snapshot; not a pass
+**Exact-head PR CI:** #1715 / `46872291304`, queued at snapshot; not a pass
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2116,3 +2116,17 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Relevant alternate muxes: GPIO10 ePWM6_A(1)/eQEP1_A(5); GPIO11 ePWM6_B(1)/eQEP1_B(5); GPIO12 ePWM7_A(1)/MCAN_RX(3); GPIO13 ePWM7_B(1)/MCAN_TX(3). GPIO function positions include mux0/4/8/12.
 - Current board candidates remain GPIO10=GATE_EN, GPIO11=GATE_FAULT_B, GPIO12=GATE_FAULT_A, GPIO13=TRIP_LATCH_CLEAR, proposed mux0. These are still AEL_ASSUMPTION pending generated SysConfig for F280039C/100PZ.
 - Audit committed in `F280039C_GPIO10_13_PINMUX_AUDIT.md`; no SysConfig project/export or target build claimed.
+
+
+## 2026-12-02 — AEL-002 KiCad native validation and CI closeout snapshot
+
+- main HEAD: `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3 branch HEAD at snapshot: `a38f008b473f8547d8710b12f77d32051e20b30b`; PR #3/#4 Open / Draft / Unmerged.
+- Root schematic XML netlist exported by KiCad 9.0.8 on SHA `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`: 192/192 expected connected pins matched. The initial JTAG mismatches were caused by resistor pull-up wire stubs crossing adjacent JTAG signal stubs; corrected in the root schematic. Duplicate legacy JTAG_TMS labels were subsequently removed, and local/global power/reset labels were normalized.
+- PCB pad-net validation on SHA `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`: 70/70 pins across 14 placed footprints matched the schematic XML. U1's 23 previously unassigned signal pads and R2/U1 JTAG_TMS naming were synchronized. Board remains placement-only, with 40 unrouted pads; no copper routing/fabrication readiness.
+- Root hierarchical ERC at SHA `f75463ad...`: 13 expected open interface/power errors and 199 warnings. The workflow was changed to run ERC only on the root schematic (which includes children hierarchically) and a strict staged validator accepts only the allow-listed unresolved interfaces. AEL_DEBUG JTAG symbol library added; duplicate JTAG net names and local/global label collisions addressed. The current exact-head report must confirm no unlisted errors and no multiple_net_names/lib_symbol_issues warnings.
+- DRC at SHA `f75463ad...`: 40 expected unrouted pads plus one C11 local footprint library override warning; no footprint geometry errors. The C11 library footprint was modernized in the later commit. Current exact-head DRC must confirm whether the warning is eliminated; otherwise only the single documented C11 override is waived.
+- CI KiCad runner now uses official KiCad 9.0.8 container and `--user root` after apt/PPA install stalled and initial container checkout failed due permissions. Concurrency group now uses workflow + event + branch (not SHA), so new Push cancels old Push and new PR cancels old PR while preserving separate event checks.
+- Exact-head Push #1714 / `46872270941` and PR #1715 / `46872291304` were queued at this snapshot and are not passes. Newer docs commit will trigger fresh runs. Previous apt-based run #1704 failed after long install wait; container run #1710 failed checkout due UID permission; fixed in workflow.
+- Remaining CTRL-01 release gates: pinned TMS320F280039C 100PZ SysConfig pinmux; GPIO10–13 remain AEL_ASSUMPTION; reset supervisor threshold/pull-up decision; verify USER OTP/zero-pin boot and VREF mode. CTRL-02/03 exact package-pin mapping remains gated by official datasheet review; ISO7741 EN1/EN2 and AMC1311 SHTDN/differential output must be represented before exact selection. J201 and R3–R7 remain schematic-only until connector MPN/pitch/footprint approval. No HV-to-AGND tie; isolation ratings TBD.
+- Separate simulation blocker: resistive zero-event probe still sees timestep-dependent high-frequency zero-current chatter; do not relax test to hide the numerical-model defect. Investigate the active-set neutral-node solution and event extraction independently.
+- **NO STACK / NO POWER.** No physical assembly, energization, motor drive or HIL.
