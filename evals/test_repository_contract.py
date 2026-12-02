@@ -716,7 +716,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(ix700m_evidence_boundary, design)
         self.assertIn("AEL-002 upstream source contract remains TBD", design)
 
-    def test_ael002_c11_0805_placement_clears_u1_courtyard(self):
+    def test_ael002_c11_0805_placement_and_reference_clear_u1_courtyard(self):
         pcb = (
             ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb"
         ).read_text(encoding="utf-8")
@@ -737,10 +737,12 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn(candidate_descr, footprint_library)
         self.assertIn('(tags "capacitor 0805 2012")', c11)
         self.assertIn('(tags "capacitor 0805 2012")', footprint_library)
-        # The rotated reference field is deliberately moved clear of the
-        # footprint's own silk marker and solder-mask copper region.
-        self.assertIn('(property "Reference" "C11" (at 0 -3.0 0)', c11)
-        self.assertIn('(fp_text reference REF** (at 0 -3.0)', footprint_library)
+        # At +90 degrees, footprint-local +Y maps toward global -X.
+        # Put the reference text left of U1 rather than over its left-side pads.
+        self.assertIn('(property "Reference" "C11" (at 0 3.0 0)', c11)
+        self.assertIn('(fp_text reference REF** (at 0 3.0)', footprint_library)
+        c11_reference_global_x = 90.5 - 3.0
+        self.assertLess(c11_reference_global_x + 1.5, u1_left)
         self.assertIn('(fp_text value 4.7uF (at 0 1.65)', footprint_library)
 
         # Provisional U1 courtyard is +/-8.3 mm around (100,100).
