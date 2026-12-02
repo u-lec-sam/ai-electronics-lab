@@ -27,7 +27,7 @@ jobs:
       - name: Validate F280039C symbol electrical pin types
         run: python scripts/validate_ael002_symbol_pin_types.py
       - name: Test repository and recursive-improvement contracts
-        run: python -m unittest discover -s evals -p 'test_*.py' -v
+        run: python -u -m unittest discover -s evals -p 'test_*.py' -v
       - name: Check C scaffold syntax
         run: gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only projects/001-stm32g0b1-sensor-io/firmware/src/main.c
       - name: Validate AEL-002 parameter schemas and provenance template
@@ -65,6 +65,17 @@ jobs:
           python-version: "3.12"
       - name: Isolate and time Qrr stress-only no-feedback regression
         run: python -u scripts/profile_qrr_runtime.py
+  resistive-zero-event-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate and time resistive-load current-zero event convergence test
+        run: python -u scripts/profile_resistive_zero_event.py
+
 
 
   kicad:
