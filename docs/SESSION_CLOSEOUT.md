@@ -41,3 +41,15 @@ This gate does not authorize local-device access, credentials, paid services, pu
 ## Cross-chat continuation controls
 
 Every substantive final response must include both **Run next task** and **Copy for new chat** controls, using the identical canonical continuation prompt in `docs/ONE_BUTTON_OPERATOR_LOOP.md`. The copy control is required for starting a new conversation; do not rely on the old conversation's action button carrying over. The copied prompt is a user-pasted instruction, not a transfer of hidden chat state or background execution.
+
+
+## Conversational feedback capture
+
+At every user turn, including apparently casual questions, review whether it contains a durable project decision, correction, operating preference, defect report, failure observation, or improvement opportunity. If so, record it in the same session in the governing protocol, project state, and an incident/experiment record as appropriate. Do not wait for the user to explicitly say write this to GitHub. Avoid logging transient small talk or duplicating content without future value.
+
+## Time accounting and waiting
+
+- Report wall-clock elapsed time separately from active development/analysis, necessary CI/tool waiting, and avoidable idle waiting.
+- Only report measured durations supported by timestamps or instrumentation. Otherwise mark active work duration as unknown.
+- Waiting is acceptable when progress is observable or the result is a necessary dependency. When progress stalls, inspect job/step status and logs, report the delay, and continue independent safe work.
+- Do not optimize for shortest total duration at the expense of engineering quality. Optimize for useful work and remove idle wait.
