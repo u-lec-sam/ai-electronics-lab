@@ -940,3 +940,15 @@ Source URL: https://sol.ls-electric.com/uploads/document/17120093352290/%5BLS%2B
 | AEL 1P220 1-kW / 380-V bus and 3P380 5-kW / 650-V bus, 24-V auxiliary input, 16-kHz PWM, 5-mΩ shunt, 150%/3-s overload target | AEL2-PB-001 Rev.A project assumptions and explicit calculations | Cross-checked against the above LS product-family envelope and TI TIDA-010025 / selected device data sheets as candidates | These are AEL_ASSUMPTION / MODEL_DERIVED design-start values, not LS ratings, not measured, not certified and not a released BOM. Replace after motor/load/thermal/EMC/safety design review. Accessed/created 2026-12-02. |
 
 **Review note:** LS official manual attachment download for iX7M/iX7NH model-specific current manual revisions was not consistently accessible through the review interface. The review therefore uses the official product-family table, accessible LS-hosted technical block diagram and single-phase application note, and records exact limits not extracted from the current model manual as unresolved. AEL-002 design work proceeds using explicitly labeled AEL_ASSUMPTION values rather than silently treating them as LS specifications.
+
+## 2026-12-02 — LS iX7 manual index re-check (metadata only)
+
+| Model | Official index entry | Attachment metadata visible | Evidence boundary |
+|---|---|---|---|
+| iX700M | DRIVE 400[V] Ver1.4; listed 2026-05-26 | PDF body not inspected | Listing/title/date only; no terminal/input/current/power/sequence/isolation claims |
+| iX7M | DRIVE Ver1.3; entry 2023-10-24 | iX7M_KOR_Ver1.3_260605.pdf; attachment 2026-06-05 | Metadata only; no PDF body claim |
+| iX7NH | DRIVE 200[V] Ver1.7; entry 2021-05-14 | iX7NH_KOR_Ver1.7_260605.pdf; attachment 2026-06-05 | Metadata only; never transfer values to other families |
+
+Official LS sources: https://www.lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo ; https://lsmecapion.com/bbs/board.php?bo_table=manual&page=1&sca=%EC%84%9C%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&spt=-12630&wr_id=12633 ; https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=%EC%84%9C%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C&wr_id=12433 ; https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive
+
+Index metadata confirms model families and attachment names/dates only. Detailed electrical specifications remain unresolved until each exact PDF body is read.

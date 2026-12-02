@@ -499,3 +499,17 @@ Next operator prompt: Continue AI Electronics Lab from the refreshed exact branc
 - Corrected C11 reference field to local y=-3.0 in both board-embedded and custom library footprints; fixed embedded 3D model path from 0603 to 0805 and added the matching 0805 model to the custom library. Added regression assertions for the correct transform and model parity. New DRC is not yet available.
 - Current HEAD 6597ae1213ca5d9aeba5deb2e42429aaa8bbea83: Push CI #1612 / run ID 46839213368 and PR CI #1613 / run ID 46839219595, both pending with zero jobs at last poll. Do not transfer #1610/#1611 outcomes to this SHA.
 - PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+## 2026-12-02 — active next task refresh
+
+### Native CTRL-02/CTRL-03 capture, then PWR-01/02 simulation design
+
+Baseline main SHA 7262e002473f1cc39924d5c803ba9ee557f6b819; PR #3 branch head before this closeout c96a1806dccb9344c54350b4ac678aaa346111ef. Newly committed design and Academy traceability documents are detailed design inputs, not native KiCad capture.
+
+Next: create hierarchical native KiCad CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE sheets with candidate parts clearly marked, no guessed connector pin numbers, then export netlist and verify pin-to-net/ERC/DRC. Next create PWR-01 1P220 bridge+boost PFC and PWR-02 3P380 AFE calculation and simulation documents.
+
+Known exact-head blockers on SHA 6872aacf1c638dff016a7acf17f9484cec566ffa: Push #1629 / 46842325440 raw resistive event-key assertion and KiCad failures; PR #1630 / 46842334054 DRC lib_footprint_mismatch and 600-second test-slice cancellation. Preserve raw assertions and electrical constraints; diagnose, do not whitelist or skip.
+
+LS official index lists iX700M Ver1.4, iX7M Ver1.3, iX7NH Ver1.7 with recent attachment metadata. Index only; inspect each PDF separately and do not transfer model specifications.
+
+NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or hardware tests. PR #3/#4 stay Open/Draft/Unmerged.

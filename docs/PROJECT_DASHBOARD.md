@@ -797,3 +797,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Corrected C11 reference field to local y=-3.0 in both board-embedded and custom library footprints; fixed embedded 3D model path from 0603 to 0805 and added the matching 0805 model to the custom library. Added regression assertions for the correct transform and model parity. New DRC is not yet available.
 - Current HEAD 6597ae1213ca5d9aeba5deb2e42429aaa8bbea83: Push CI #1612 / run ID 46839213368 and PR CI #1613 / run ID 46839219595, both pending with zero jobs at last poll. Do not transfer #1610/#1611 outcomes to this SHA.
 - PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+## 2026-12-02 — AEL-002 CTRL-02/03 설계 및 exact-head CI 재진단
+
+- main at session start: 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #3 branch prior HEAD: c96a1806dccb9344c54350b4ac678aaa346111ef.
+- 신규 산출물: projects/002-modular-servo-drive/design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md (CTRL-02 PWM/Trip 및 CTRL-03 Current/Voltage AFE 설계 계약·계산·후보·firmware mapping) 및 docs/academy/AEL-002_TRACEABILITY_CH08_19.md (Academy 08–19 절별 회로/펌웨어/변수/예제/검증 추적성).
+- 신규 문서는 상세 설계 입력이며 native KiCad CTRL-02/03 sheet capture 완료를 의미하지 않는다. 기존 KiCad는 partial CTRL-01. PWR-01/02는 문서 기반 계산·시뮬레이션 작업으로 남는다.
+- CTRL-03 계산: 9 Arms × 5 mΩ = 45 mVrms, 0.405 W; sinusoidal peak 12.73 A, 63.6 mV. G=16/Vmid=1.65 V이면 약 0.632–2.668 V. 200% overload에서 clipping 가능; 2W shunt는 pulse/thermal review 전 미승인.
+- Exact SHA 6872aacf1c638dff016a7acf17f9484cec566ffa: Push #1629/run 46842325440 — Qrr, RK4, Lian, MNA jobs success; resistive-zero-event-probe failed (raw event counts 9,952/19,881/39,980; ordered event-key sequence mismatch); KiCad job failed; scaffold in progress at last poll. PR #1630/run 46842334054 — netlist/ERC success, DRC failed with lib_footprint_mismatch; post-Qrr test slice cancelled after the first resistive zero-event test reached 600s heartbeat without completion; scaffold in progress at last poll.
+- Raw event assertion, KCL, six diode branch constraints and waveform thresholds remain unchanged. Do not whitelist lib_footprint_mismatch. 40 unrouted pads are placement-only expected status, not completed PCB evidence.
+- LS official manual index rechecked: iX700M DRIVE 400[V] Ver1.4 listed 2026-05-26; iX7M Ver1.3 attachment iX7M_KOR_Ver1.3_260605.pdf (2026-06-05); iX7NH 200[V] Ver1.7 attachment iX7NH_KOR_Ver1.7_260605.pdf (2026-06-05). Index metadata only; PDF bodies were not independently inspected, so no model-specific electrical limits are newly claimed.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
