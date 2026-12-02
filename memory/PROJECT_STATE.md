@@ -1692,3 +1692,15 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Exact-head PR CI for the final branch SHA remains pending/not yet returned by the current connector lookup. No pass is claimed. Prior PR #3 run #1459 failures remain the last observed CI for the earlier head; they must not be transferred to the new SHA.
 - Next task: obtain an inspectable official copy of iX700M Ver1.4 or an official LS source for C1/C2 input contract. If unavailable, preserve the rating as TBD and continue the AEL-002 variant-level source contract without guessing.
 - **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive or hardware tests.
+
+
+## 2026-12-02 closeout snapshot — PR #3 auxiliary-power update
+
+- PR #3 branch head observed after the documentation/test/operator-queue updates: `6fe8ee1249052ff8f7c6708aa258253f5d7616ff` (commit message: refresh operator queue with iX700M evidence blocker). PR #3 remains Open/Draft/Unmerged. Main remains `7262e002473f1cc39924d5c803ba9ee557f6b819` at last verified read.
+- The six changed files were re-fetched from the PR #3 branch; returned blob SHAs and expected content markers were verified. Commit metadata for `6fe8ee...` was fetched and matched the branch head reported by the PR listing.
+- For exact candidate SHA `6fe8ee...`, `fetch_commit_workflow_runs` returned no PR-triggered runs and combined commit status returned no contexts at the time of closeout. The connected wrapper is PR-triggered-only and does not expose repository-wide Push run listing. Therefore Push CI and PR CI for this exact SHA are **UNVERIFIED / NOT OBSERVED**; do not claim the new regression tests passed.
+- Last observed PR #3 run remains #1459 (`46812310240`) for the prior PR head `3460e3...` via synthetic merge SHA `43f5b166...`, with zero-event failure, DRC validator failure and scaffold/post-Qrr cancellation. This result must not be transferred to `6fe8ee...`.
+- PR #4 exact head `f2c0ca7570818bd2298aad096bed03217123d9d1` has PR run #1474 (`46822207811`) success for its repository contract suite and C syntax; its KiCad checks were skipped because PR #4 has no KiCad changes. PR #4 remains Open/Draft/Unmerged.
+- AEL-002 auxiliary-power comparison is source-neutral and improved with model-scoped iX7NH and iX7M evidence; iX700M C1/C2 remains TBD because the official Ver1.4 attachment could not be retrieved through the LS download endpoint. Native board still has no +5V_IF, +5V_BUS_ISO or auxiliary entry connector.
+- Next action: obtain inspectable official iX700M Ver1.4 power-input pages; otherwise preserve the explicit source-access blocker and do not guess. Then run/inspect exact Push and PR CI for the latest PR #3 SHA before treating the new regression assertions as validated.
+- **NO STACK / NO POWER**; PR #3/#4 must not be merged.
