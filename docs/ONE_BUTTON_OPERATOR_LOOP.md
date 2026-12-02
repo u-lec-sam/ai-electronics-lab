@@ -485,3 +485,12 @@ Working branch: `agent/ael-002-mna-event-heartbeat-20261202`, based on active HE
 - Before claiming that an instruction or decision is persisted, verify the corresponding GitHub file/commit.
 - Keep progress reports concise and factual; do not send repetitive status-only messages when there is no new information.
 
+
+
+## 2026-12-02 — verified C11 KiCad and remaining test diagnosis
+
+- Exact PR CI #46808670972 / SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`: C11 native capture validated (47/47 schematic and PCB pad-net assignments, ERC 0/0, DRC 0 geometry, 40 expected unrouted pad islands, 0 footprint errors). Artifact 15570271887.
+- Qrr, Lian, RK4 and MNA diagnostic passed; raw zero-event probe retains its failure; scaffold failed because explicit top_level_dir made evals non-importable. RK4 is ruled out as 30-minute stall cause (32.854 s). The next method after RK4 is independent active-set MNA waveform comparison.
+- Follow-up branch `agent/ael-002-ci-fixes2-20261202` removes explicit top_level_dir while retaining root sys.path and extends hysteretic event timing comparison to 62.5 ns. Exact-head CI is pending.
+- See Experiment 0007 for current-zero versus hysteretic conduction-state findings. Do not change the original raw event assertion until the event definition is reviewed.
+- NO STACK / NO POWER; PR #3/#4 remain Open/Draft/Unmerged; never merge.
