@@ -80,6 +80,16 @@ PR #3은 사용자 지시에 따라 병합하지 않는다. 자동 rebase/merge�
 - [Source review register](academy/SOURCE_REVIEW_REGISTER.md)
 - [Equation readability audit](academy/EQUATION_READABILITY_AUDIT_2026-11-30.md)
 
+## AEL-002 잠정 제품 기준선 및 Academy 연결 — 2026-12-02
+
+- [AEL-002 Product Baseline + Academy Traceability](../projects/002-modular-servo-drive/design/AEL-002_PRODUCT_BASELINE_AND_ACADEMY_TRACEABILITY.md): AEL2-PB-001 Rev.A.
+- 설계 진행 기준값: 단상 220 VAC / 1 kW / 380-V DC bus, 삼상 380 VAC / 5 kW / 650-V DC bus, 24-VDC 제어보드 보조전원 입력(18–30 VDC), 16-kHz PWM, 5-mΩ current-shunt 후보.
+- 위 값은 `AEL_ASSUMPTION`이며 LS iX7 정격이나 출시 사양이 아니다. 입력별 전력 모듈과 공통 제어 플랫폼을 설계하는 출발값이다.
+- LS 공식 제품표에서 iX700M 380–480 V, iX7M 200–240 V, iX7NH 100–120/200–240 V 계열을 별도 확인했다. 모델 사양을 서로 전용하지 않는다.
+- Engineering Academy 00–19장을 실제 설계 블록에 연결하는 추적 문서를 만들었고, Chapter 07에는 단락별 PWR-01~04 적용표를 추가했다. 다른 장의 절 단위 매핑은 본문 편집과 함께 계속 보강한다.
+- 현재 KiCad 회로는 CTRL-01 일부이며 전력단 PWR-01~04는 아직 완성 회로도가 아니다.
+- 이번 세션의 LS 출처 검토는 `docs/academy/SOURCE_REVIEW_REGISTER.md`에 기록했다. iX7M 매뉴얼 PDF 다운로드가 리뷰 인터페이스에서 열리지 않아, 읽지 못한 세부 정격은 LS 확인값으로 주장하지 않는다.
+
 ## 4. AEL-002 — iX7 제품 기준 및 검증 한계
 
 **제품 기준:** LS메카피온 **iX7 series** 참조. 사용자 요구는 **단상 220 VAC 입력 변형**과 **삼상 380 VAC 입력 변형**으로 구분한다. 한 SKU가 두 입력을 모두 지원한다고 가정하지 않는다.
