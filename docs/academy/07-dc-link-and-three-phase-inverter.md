@@ -1263,6 +1263,9 @@ SVPWM의 여섯 활성벡터 크기는 2V_DC/3이고, 선형 합성 가능 영�
 7. TI, *Torque Ripple Due to DC-bus Voltage Ripple in Mains-operated Motor Drives*, SSZTBM0. DC 링크 리플이 전류 왜곡과 토크 리플로 연결될 수 있음을 확인했다. [기술 자료](https://www.ti.com/document-viewer/lit/html/SSZTBM0)
 8. Infineon, *XMC7000 Industrial Drives* application block diagram. 정류기·프리차지 저항/릴레이·브레이크 초퍼·DC 링크·인버터가 분리된 시스템 경계의 보조 사례로 사용했다. [자료](https://www.infineon.com/assets/row/public/documents/30/156/infineon-xmc7000-introduction-productpresentation-en.pdf)
 
+9. Texas Instruments, *System Design Considerations for High-Power Motor Driver Applications*, SLVAF66, June 2021, §7.1.2–7.1.3, pp.20–21. Motor back-EMF can raise the supply/DC bus; bulk capacitance and an external active-brake path are discussed. This is a low-voltage DRV8x motor-driver example and supports the qualitative energy-path concept only, not an AEL-002 high-voltage brake circuit. [공식 PDF](https://www.ti.com/lit/an/slvaf66/slvaf66.pdf)
+10. Omron, *Servo — Using Braking Resistors* knowledge-base article. General servo braking-resistor context; it is not an iX7 model-specific parameter manual and does not supply AEL-002 resistor values. [자료](https://automation-knowledge-base.omron.eu/support/solutions/articles/103000420674-servo-using-braking-resistors)
+
 **출처 사용 원칙:** 제조사 EVM/reference design의 특정 전압·전류·커패시터·데드타임·시험값은 해당 설계에만 적용한다. 실제 iX7 모델·정확한 SKU의 입력 결선과 정격은 공식 모델별 매뉴얼을 확보해 확인해야 한다. 표준 적합성·안전 인증·실물 측정은 이 장의 범위가 아니다.
 
 ---
