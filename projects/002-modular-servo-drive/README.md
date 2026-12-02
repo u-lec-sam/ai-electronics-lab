@@ -9,6 +9,11 @@
 - **AEL-002 저전압 평가 후보:** 프로젝트 정의 24–48 VDC 범위(후보이며 전원 인가 승인 아님). **BOOSTXL-3PHGANINV EVM 제조사 입력 범위:** TI 사용자 가이드 SLUUBP1A Rev. A 기준 12–60 VDC, 공칭 48 V. 두 범위를 같은 사양으로 취급하지 않으며, 이는 최종 제품의 AC 입력 사양이 아니다.
 - **안전 경계:** 현재 **NO STACK / NO POWER**. 실물 보드 결합·전원 인가·모터 구동·물리적 플래시 기록·HIL 금지.
 
+
+
+## Product baseline and lecture-to-design map
+
+- [AEL-002 product baseline + Engineering Academy traceability](design/AEL-002_PRODUCT_BASELINE_AND_ACADEMY_TRACEABILITY.md): provisional 1P220/1-kW and 3P380/5-kW product targets, input-specific power modules, auxiliary supply assumption, interface targets, circuit-sheet plan, and Chapters 00–19 mapping to actual design blocks. Values marked `AEL_ASSUMPTION` are design-start assumptions, not LS specifications or released ratings.
 ## 1. 제품 목표
 
 특정 모터 하나에 종속된 컨트롤러가 아니라, 모션 제어 인터페이스·펌웨어 아키텍처·진단·모터/피드백 설정 모델을 공유하고 전력단은 독립적으로 용량을 정할 수 있는 서보 드라이브 제품군을 장기 목표로 한다.
