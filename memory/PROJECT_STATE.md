@@ -1712,3 +1712,11 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Combined commit status for `9cdc332...` is empty. The connector's `fetch_commit_workflow_runs` confirms this is a PR-triggered run; it does not expose repository-wide Push-run enumeration. Push CI for this SHA remains unverified.
 - The latest six source/design/test/state/operator files were re-fetched and content markers verified. The final commit after this note will have a new SHA and must be checked independently; do not transfer run #1500 to that next SHA.
 - `docs/SESSION_CLOSEOUT.md` is present on PR #4 branch `agent/mandatory-session-closeout` but returns 404 on both `main` and PR #3 branch. It remains unmerged because PR #4 must stay Draft/Unmerged.
+
+
+## Final observed PR #3 HEAD — 2026-12-02
+
+- PR #3 head is now `2c874a122d4016100c62c51aba14395dc1d46520`; PR listing confirms Open/Draft/Unmerged. PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact-head `fetch_commit_workflow_runs` and combined status for `2c874a...` returned no PR workflow runs and no status contexts at final check. Push CI cannot be enumerated through the current connected wrapper. Therefore exact Push/PR CI for `2c874a...` is **UNVERIFIED / NOT OBSERVED**.
+- Run #1500 (`46823112169`) was observed pending for its parent candidate SHA `9cdc332bc66c7b5c2fbbafcb1508a001ec3de194`; the jobs endpoint returned an empty list. Do not transfer that pending run to `2c874a...`.
+- All six AEL-002 design/experiment/test/state/operator files were re-fetched and expected content markers verified at the branch. The newly added Python contract test source is committed but not yet executed by CI for the final head.
