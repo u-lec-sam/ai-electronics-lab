@@ -1,6 +1,6 @@
 # F280039C PZ power, reset, boot and debug design basis — preliminary
 
-Revision: 0.2-PRELIMINARY (2026-11-30). Source-backed capture specification only; not yet wired in the native schematic.
+Revision: 0.3-PRELIMINARY (2026-12-02). Source-backed capture specification; CTRL-01 power/reset/JTAG and signal nets are in native schematic, but KiCad CLI netlist/ERC/DRC and PCB placement remain pending.
 
 ## Power architecture
 
@@ -25,7 +25,7 @@ VREGENZ pin 73: tie low to VSS for internal VREG. Do not feed external 1.2 V in 
 | C_VDD_1..4 | 3.3 µF each | Each VDD pin to VSS | Candidate total 13.2 µF nominal; confirm tolerance/DC bias |
 | C_VREF | Per selected reference mode | VREFHI to VREFLO | Not finalized |
 
-Capacitor ratings, dielectric, DC-bias loss, tolerance, ESR/ESL and source stability remain selection tasks. None of these components are yet placed in KiCad.
+C1–C11 are present in the native schematic: C1–C4 100 nF, C5 2.2 µF, C6–C9 3.3 µF candidates, C10 100 nF DNP reset-filter option, C11 4.7 µF VREF candidate. Capacitor ratings, dielectric, DC-bias loss, tolerance, ESR/ESL and source stability remain selection tasks. PCB placement and copper are not released.
 
 ## XRSn reset
 
@@ -39,12 +39,17 @@ Capacitor ratings, dielectric, DC-bias loss, tolerance, ESR/ESL and source stabi
 
 F28003x supports zero-pin boot and programmable boot-mode-select pins configured through USER OTP. Preliminary hardware default: preserve zero-pin Flash boot, no hardwired boot strap switches. Do not select GPIO BMSP assignments or bootloader mode until recovery/update/security requirements are defined. JTAGLOCK and zero-pin Boot-to-Flash are production security choices; permanent JTAG lock can prevent ordinary debug/programming.
 
-## JTAG / cJTAG
+## JTAG / cJTAG — TI 20-pin emulation header
 
-- Four-wire JTAG: TCK PZ60 (input), TMS PZ62 (I/O), TDI PZ63 (input), TDO PZ61 (output/tri-state).
-- Two-wire cJTAG is explicitly supported: TMS/TCK are the two wires; TDI/TDO GPIO pins may be reused in cJTAG.
-- TMS external 2.2 kΩ pull-up recommended. TDI/TDO must not float when JTAG selected; pull-up policy TBD. TCK has internal pull-up.
-- Header standard, target-reference/PD, TDIS, RTCK loopback and RESET support TBD pending actual debugger/cable.
+- Four-wire JTAG: TCK PZ60 (input), TMS PZ62 (I/O), TDI PZ63 (input), TDO PZ61 (output/tri-state). cJTAG uses TMS/TCK; GPIO35/TDI and GPIO37/TDO can be reused in cJTAG.
+- Native schematic contains J201, a **schematic-only** 20-pin header symbol using TI SPRSP61C Rev. C Figure 6-26 pin numbers. Physical connector MPN, pitch, keying, footprint and PCB placement remain TBD; J201 and R3–R7 are excluded from PCB/BOM pending that contract.
+- Header pin mapping: 1 TMS; 2 TRST (no external connection shown); 3 TDI; 4 TDIS→GND; 5 PD←3.3 V through 100 Ω; 6 KEY (no connection); 7 TDO; 8/10/12/16/20 GND; 9 RTCK tied to pin 11 TCK; 11 TCK; 13 EMU0 and 14 EMU1 each pulled up at the header through 4.7 kΩ; 15 RESET open-drain to MCU_XRSN; 17 EMU2, 18 EMU3 and 19 EMU4 grounded.
+- R2 = 2.2 kΩ is the existing TMS pull-up; TI §6.12.6 permits 2.2–4.7 kΩ and says 2.2 kΩ is typical. R3 = 10 kΩ TDI pull-up; R4 = 10 kΩ TDO pull-up; R5 = 100 Ω PD series; R6/R7 = 4.7 kΩ EMU0/EMU1 header pull-ups. R3–R7 are AEL_ASSUMPTION candidate values, not yet PCB-populated.
+- TI states TDI/TDO internal pull-ups are disabled by default; external pull-ups or enabling internal pull-ups is required to avoid floating when JTAG is selected. This schematic chooses external 10-kΩ candidates.
+- F28003x does not support MCU EMU0/EMU1 signals; these are header-side pull-up pins only. TI says EMU2/3/4 are unused and should be grounded.
+- Typical JTAG needs no buffers when target-to-header distance is <6 in (15.24 cm) and there are no other devices on the chain. Otherwise, buffer each signal. For typical 10-MHz probe operation, series resistors are not needed; if ~35-MHz emulation is required, TI recommends 22-Ω series resistors on each JTAG signal. Current schematic does not include these optional high-speed resistors.
+- Header RESET is open-drain and is tied to XRSn so the debug probe can reset the board. TRST and KEY are left without external connections per Figure 6-26.
+
 
 ## First-pass pin mux
 
@@ -75,7 +80,8 @@ Read actual device REVID and track applicable silicon revision.
 
 ## Native CAD scope
 
-Partially captured in the native KiCad schematic and PCB. U1 power/ground/reset/JTAG nets, C1–C10 decoupling candidates, R1 XRSn pull-up and R2 JTAG TMS pull-up are present. The exported netlist and PCB pad-net mapping passed the PR #3 exact-HEAD CI checks (43 assignments). External supply source, AGND/GND tie strategy, reset supervisor, boot policy, debug header and all external PWM/ADC/eQEP/MCAN circuits remain TBD. PCB has no copper; the 37 unconnected pads are intentional at this placement checkpoint. ERC 0/0 is not electrical sign-off.
+The native root schematic contains U1 power/ground/reset/boot nets, C1–C11 decoupling/reference candidates, R1 XRSn pull-up, R2 TMS pull-up, J201 TI Figure 6-26 20-pin JTAG schematic symbol and R3–R7 JTAG pull-up/PD resistors. The new J201/R3–R7 symbols are schematic-only (`on_board=no`) pending connector/footprint approval and are not yet in the PCB. Root CTRL-01 additionally exposes PWM/ADC/eQEP/MCAN candidate nets and two hierarchical child sheets CTRL-02/CTRL-03. Custom authoring-time coordinate audit verified 24/24 MCU signal-pin endpoints, 18/18 connected JTAG header pins, and 10/10 JTAG resistor pin endpoints; child-sheet interface audit verified 10/10 CTRL-02 and 4/4 CTRL-03 labels. These checks are not a KiCad-exported netlist. KiCad CLI netlist, ERC and DRC are pending exact-head CI. External supply source, AGND/GND tie strategy, reset supervisor MPN, boot recovery/security policy, connector physical contract and external signal circuits remain TBD. PCB remains placement-only and unrouted; no electrical validation is implied.
+
 
 **NO STACK / NO POWER.**
 
@@ -108,3 +114,8 @@ References:
 - TI SPRSP61C Rev. C, Table 5-1 and §6.13.3.2.1: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
 - TI SPRACZ9A Rev. A, §3.3.3, Hardware Design Guide for F2800x C2000 Real-Time MCU Series: https://www.ti.com/lit/an/spracz9a/spracz9a.pdf
 - TI F28003x DriverLib ADC API, ADC_setVREF and ADC_ReferenceMode: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html
+
+
+## 2026-12-02 native JTAG capture source note
+
+TI SPRSP61C Rev. C §6.12.6 and Figures 6-25/6-26 define the JTAG/cJTAG electrical interface, header pin assignments, pull-ups, PD series connection, TCK/RTCK loopback and RESET open-drain behavior. See https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf (especially pp. 101–102). The schematic uses the 20-pin Figure 6-26 pin numbering. Connector MPN/footprint/pitch remains TBD; no physical connector is released. The MCU does not support EMU0/EMU1, although the standard header diagram shows these pins pulled up; they are therefore header-side pull-ups only.

@@ -47,3 +47,14 @@
 - Latest inspected branch HEAD: `b98ca109f720e01b02971832e7d45dfe20e32a9b`.
 - Exact-head Push #1654 / 46857084636 and PR #1655 / 46857095256 target this SHA; both Pending with empty jobs lists at last poll.
 - CAD implementation SHA remains `a599db41f1e5810330cb06572d033d2ee81d00cd`; manual coordinate audit 24/24 and hierarchy label audit 14/14. KiCad netlist/ERC/DRC not yet verified.
+
+
+## CTRL-01 JTAG completion tranche — TI Figure 6-26
+
+- Added a 20-pin JTAG header symbol J201 to root CTRL-01 with TI SPRSP61C Rev. C Figure 6-26 pin numbers. The connector and footprint remain TBD; J201 is schematic-only (`on_board=no`).
+- Added R3/R4 10-kΩ TDI/TDO pull-up candidates, R5 100-Ω PD series candidate, and R6/R7 4.7-kΩ header-side EMU0/EMU1 pull-up candidates. Existing R2=2.2-kΩ TMS pull-up is retained.
+- Wired TCK↔RTCK loopback, RESET open-drain to MCU_XRSN, TDIS and EMU2/3/4 plus header grounds to GND. TRST and KEY are intentionally no-connect.
+- Custom audit: 18/18 J201 wired pins mapped to expected nets; 2/20 header pins (TRST, KEY) intentionally no-connect. R3–R7: 10/10 pin endpoints mapped to intended pull-up/series nets.
+- TI notes EMU0/EMU1 are not MCU signals on F28003x; these pull-ups are header-side only. Header target distance <6 in; buffers may be needed if longer or on multi-device chain. Optional 22-Ω series resistors are only needed for high emulation speeds around 35 MHz; not included in the current typical-speed capture.
+- Source: TI SPRSP61C Rev. C §6.12.6 and Figures 6-25/6-26, pp.101–102, https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf.
+- Physical connector MPN, pitch, keying, footprint, board placement and final probe/cable contract remain TBD. NO STACK / NO POWER.

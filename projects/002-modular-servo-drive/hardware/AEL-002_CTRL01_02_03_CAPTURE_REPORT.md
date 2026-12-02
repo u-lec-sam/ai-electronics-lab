@@ -7,7 +7,7 @@
 
 ## Native CAD changes in this tranche
 
-- Root `AEL-002_CONTROL_BOARD.kicad_sch`: added 24 routed wire segments / global net labels and two hierarchical sheet references.
+- Root `AEL-002_CONTROL_BOARD.kicad_sch`: 24 placed symbols, 52 routed wire segments / global net labels, two hierarchical child-sheet references, and a schematic-only TI 20-pin JTAG header plus R3–R7 conditioning.
 - `CTRL-02_PWM_TRIP.kicad_sch`: 3 logical 3-forward/1-reverse isolator symbols (36 electrical pins), 38 wires/global labels, and R201 10-kΩ candidate pull-down on isolated gate enable.
 - `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`: 3 four-terminal Kelvin shunt symbols, 4 isolated AFE composite symbols (three phase-current plus one bus-voltage), 4 series resistors and 4 shunt capacitors; 56 wires/global labels.
 - All candidate footprints are intentionally blank where exact orderable device/package/land pattern is not established. The logical pin numbers in the composite isolator/AFE symbols are **not vendor package pin numbers**.
@@ -26,7 +26,7 @@ Physical PZ pin numbers below are the package pin identifiers from the existing 
 | Phase U/V/W current ADC | ADCINA0 / ADCINB0 / ADCINC0 | 23 / 41 / 20 | IA/IB/IC_SENSE_ADC_MCU | source mapping; analog range TBD |
 | DC-link voltage ADC | ADCINA1 | 22 | VBUS_SENSE_ADC_MCU | divider/isolation TBD |
 | Temperature ADC | ADCINA2 | 17 | TEMP_SENSE_ADC_MCU | sensor/bias TBD |
-| JTAG TCK/TMS/TDI/TDO | TCK / TMS / GPIO35-TDI / GPIO37-TDO | 60 / 62 / 63 / 61 | JTAG_*_MCU | four-wire debug nets; header TBD |
+| JTAG TCK/TMS/TDI/TDO | TCK / TMS / GPIO35-TDI / GPIO37-TDO | 60 / 62 / 63 / 61 | JTAG_*_MCU | 20-pin TI Figure 6-26 header symbol captured; connector/footprint TBD |
 | Gate enable request | GPIO10 | 93 | GATE_EN_MCU | **AEL_ASSUMPTION** |
 | Trip latch clear request | GPIO11 | 52 | TRIP_LATCH_CLEAR_MCU | **AEL_ASSUMPTION** |
 | Fault return A/B | GPIO12 / GPIO13 | 51 / 50 | GATE_FAULT_A/B_MCU | **AEL_ASSUMPTION** |
@@ -54,16 +54,16 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - VREGENZ is configured conceptually for internal VREG; no external 1.2-V source is to be connected in that mode.
 - XRSn is open-drain and R1 is a 4.7-kΩ pull-up candidate; no supervisor IC has been selected or captured.
 - Zero-pin Flash boot remains the provisional policy; no boot strap switches are added. USER OTP/BMSP and recovery/security policy are not finalized.
-- Four-wire JTAG nets are now broken out; debug header, target reference, TDI/TDO pulls and security policy remain TBD. Existing TMS pull-up is a candidate only.
+- J201 is a schematic-only 20-pin JTAG header using TI SPRSP61C Rev.C Figure 6-26 pin numbering. R2=2.2k TMS pull-up; R3/R4=10k TDI/TDO pull-ups; R5=100R PD series; R6/R7=4.7k EMU0/EMU1 header pull-ups. Pin9 RTCK loops to pin11 TCK; pin15 RESET open-drain ties to XRSn; TDIS and EMU2/3/4 are grounded; TRST and KEY are left unconnected. J201 and R3–R7 are schematic-only (on_board=no); physical connector/footprint/placement remain TBD.
 
 ## Structural checks performed in authoring
 
 - Parent root file references both child sheet files; child `sheet_instances` paths use the corresponding root/sheet UUIDs.
 - Parenthesis/string-balance check passed for all three generated KiCad S-expression files.
-- Structural counts: root 18 placed symbols / 23 wires / 23 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
+- Structural counts: root 24 placed symbols / 52 wires / 52 global labels / 2 child sheets; CTRL-02 4 placed symbols / 38 wires / 38 global labels; CTRL-03 15 placed symbols / 56 wires / 56 global labels.
 - A post-generation pin-direction review found that the first root-sheet wire pass extended some labels inward/across adjacent MCU pins. This was corrected in the follow-up root schematic commit by routing each pin outward according to its symbol side (left/right/top/bottom); the 23 original signal wires were retained with corrected endpoints and a 24th wire exposes JTAG_TMS_MCU. The first generated root must not be used as a validation baseline.
-- A source-coordinate audit matched **24/24** root wire starts to the intended MCU symbol pin number/name and the correct global-label endpoint. A separate hierarchy-name audit matched all **10/10 CTRL-02** and **4/4 CTRL-03** parent/child interface nets. This is a custom authoring-time coordinate/name audit, **not** a KiCad-exported netlist.
-- The first generated root-wire direction was found to point inward or across adjacent MCU pins. It was corrected by routing each pin outward according to its symbol side; the current 24-wire root file is the corrected version. Do not use earlier commits as validation baselines.
+- A source-coordinate audit matched **24/24** root MCU signal-wire starts to the intended symbol pin number/name and global-label endpoint. The JTAG header audit matched **18/18** wired J201 pins (pins 2 and 6 are intentionally no-connect); JTAG resistor audit matched **10/10** R3–R7 pin endpoints to their intended pull-up/series nets. A separate hierarchy-name audit matched all **10/10 CTRL-02** and **4/4 CTRL-03** parent/child interface nets. This is a custom authoring-time coordinate/name audit, **not** a KiCad-exported netlist.
+- The first generated root-wire direction was found to point inward or across adjacent MCU pins. It was corrected by routing each pin outward according to its symbol side; the current root file is the corrected version. Do not use earlier commits as validation baselines.
 - **No KiCad CLI was available in the authoring environment.** Netlist export, KiCad ERC and DRC must be established by exact-HEAD CI; no electrical validation pass is claimed in this report.
 
 ## Sources and release gates
@@ -80,3 +80,10 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 - Root MCU coordinate audit: 24/24 expected pin endpoints and net labels matched. Four-wire JTAG TCK/TMS/TDI/TDO are all exposed; JTAG_TMS retains its existing pull-up/local net and now also has global label JTAG_TMS_MCU.
 - Parent/child global-net audit: CTRL-02 10/10 MCU-side nets matched; CTRL-03 4/4 ADC-side nets matched.
 - Push CI #1652 / 46856812865 and PR CI #1653 / 46856823205 target this exact SHA and were Pending with empty jobs lists at last poll. No KiCad netlist/ERC/DRC result is yet available.
+
+
+## CTRL-01 TI 20-pin JTAG header capture
+
+J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract. Pin1 TMS, pin3 TDI, pin7 TDO, pin9 RTCK, pin11 TCK, pin15 open-drain RESET→MCU_XRSN; pin5 PD is fed from +3V3_MCU through R5=100Ω. R2=2.2k is the TMS pull-up; R3/R4=10k are TDI/TDO pull-ups; R6/R7=4.7k pull up header-only EMU0/EMU1. TCK and RTCK share the same net. TDIS and pins8/10/12/16/17/18/19/20 are grounded; pins2 TRST and 6 KEY are intentionally unconnected. TI notes F28003x does not support MCU EMU0/EMU1, and EMU2/3/4 should be grounded. Target-to-header distance must be <6 in (15.24 cm); buffers may be required if longer or on a multi-device chain. The connector and footprint are TBD; J201 and R3–R7 are schematic-only and not yet on PCB.
+
+**Source:** TI SPRSP61C Rev. C §6.12.6, Figures 6-25/6-26, pp.101–102: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
