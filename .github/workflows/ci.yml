@@ -10,13 +10,13 @@ permissions:
 
 concurrency:
   group: electronics-lab-${{ github.workflow }}-${{ github.ref }}
-  # Preserve the running validation; GitHub keeps only the newest pending run.
-  cancel-in-progress: false
+  # Cancel superseded SHA runs so a hung/stale job cannot block latest-head validation.
+  cancel-in-progress: true
 
 jobs:
   scaffold:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

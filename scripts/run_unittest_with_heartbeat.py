@@ -2,6 +2,7 @@
 """Run the unchanged unittest discovery suite with per-test start/end heartbeats."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 import threading
@@ -15,6 +16,7 @@ sys.path.insert(0, str(REPOSITORY_ROOT))
 
 class HeartbeatTextResult(unittest.TextTestResult):
     heartbeat_interval_s = 30.0
+    test_timeout_s = float(os.environ.get("AEL_UNITTEST_TIMEOUT_S", "180"))
 
     def startTest(self, test):
         super().startTest(test)
@@ -34,11 +36,27 @@ class HeartbeatTextResult(unittest.TextTestResult):
             target=heartbeat, name="unittest-heartbeat", daemon=True
         )
         self._heartbeat_thread.start()
-        print(f"TEST_START test={test_id}", flush=True)
+
+        def watchdog():
+            if not self._heartbeat_stop.wait(self.test_timeout_s):
+                elapsed = time.monotonic() - self._test_started
+                print(
+                    f"TEST_TIMEOUT test={test_id} elapsed_s={elapsed:.1f} "
+                    f"limit_s={self.test_timeout_s:.1f}",
+                    flush=True,
+                )
+                os._exit(124)
+
+        self._watchdog_thread = threading.Thread(
+            target=watchdog, name="unittest-timeout-watchdog", daemon=True
+        )
+        self._watchdog_thread.start()
+        print(f"TEST_START test={test_id} timeout_s={self.test_timeout_s:.1f}", flush=True)
 
     def stopTest(self, test):
         self._heartbeat_stop.set()
         self._heartbeat_thread.join(timeout=0.1)
+        self._watchdog_thread.join(timeout=0.1)
         elapsed = time.monotonic() - self._test_started
         print(f"TEST_END test={test.id()} elapsed_s={elapsed:.3f}", flush=True)
         super().stopTest(test)
