@@ -1,61 +1,63 @@
-# Experiment 0007 — Hysteretic diode-state event convergence
+# 실험 0007 — 히스테리시스 기반 다이오드 도통 상태 이벤트 수렴성
 
-Date: 2026-12-02  
-Reference implementation: six-diode midpoint model and independent active-set MNA / RK4 reference  
-Safety boundary: **NO STACK / NO POWER**; simulation and documentation only.
+- 날짜: 2026-12-02
+- 비교 모델: 6다이오드 midpoint 모델 및 독립 active-set MNA / RK4 기준 모델
+- 안전 경계: **NO STACK / NO POWER**. 시뮬레이션과 문서 작업만 수행한다.
 
-## Question
+## 조사 질문
 
-The existing resistive-load regression checks raw phase-current sign-crossing events. Its event-key equality assertion fails as timestep is refined. Are those raw crossings physical commutation events, or are they dominated by zero-current sign chatter? Can the existing hysteretic diode conduction-state thresholds provide a more stable event definition?
+기존 등가 저항 부하 회귀 테스트는 상전류의 원시 부호 교차(raw zero crossing) 이벤트를 추출하고 시간 간격별 이벤트 key가 같아야 한다고 검사한다. 이 검사는 시간 간격을 줄일수록 실패한다. 이 현상이 실제 다이오드 정류 도통 상태 전환인지, 아니면 전류가 0 A 부근에서 수치적으로 부호를 왕복하는 현상인지 구분한다. 기존 히스테리시스 임계값을 이용하면 더 안정적인 도통 상태 이벤트를 얻을 수 있는지 확인한다.
 
-## Method
+## 방법
 
-- Use the same equivalent-resistive Lian-matched operating point, one line cycle, zero diode drop and timesteps 0.50, 0.25 and 0.125 µs.
-- Run the existing six-diode midpoint model and the independent active-set MNA / classical RK4 reference.
-- Extract raw phase-current sign crossings from both sampled current waveforms.
-- Separately extract upper/lower diode conduction-state transitions using the existing model thresholds: transition-on = 0.50 A and transition-off = 0.25 A. The diagnostic applies the same hysteresis state machine to each model's sampled phase currents. This is a diagnostic post-process; no production solver or threshold was changed.
-- Compare scalar waveform metrics and transition counts. The original raw zero-event assertion remains unchanged and failing.
+- Lian 기준 등가 저항 부하 조건, 한 주기, 다이오드 전압 강하 0 V를 사용한다.
+- 시간 간격은 0.50 µs, 0.25 µs, 0.125 µs로 설정한다.
+- 6다이오드 midpoint 모델과 독립 active-set MNA / 고전적 RK4 기준 모델을 각각 실행한다.
+- 두 모델의 샘플 상전류에서 원시 부호 교차 이벤트를 추출한다.
+- 별도로 기존 모델의 히스테리시스 기준인 도통 ON 0.50 A / OFF 0.25 A를 동일하게 적용해 상단/하단 다이오드 도통 상태 전환을 추출한다. 이는 진단용 후처리이며 실제 solver 식이나 임계값을 변경하지 않는다.
+- 전기 파형의 주요 수치와 도통 상태 전환 횟수를 비교한다. 기존 raw zero-event assertion은 그대로 유지하며 현재도 실패 상태다.
 
-## Results from exact PR CI #46808670972, SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9
+## 결과 — PR CI #46808670972, 정확한 SHA 0dd9c49f46c0244023503c7f8b80c5c7482904b9
 
-| Timestep | Six-diode raw crossings | Active-set MNA raw crossings | Six-diode hysteretic transitions | Active-set MNA hysteretic transitions |
+| 시간 간격 | 6다이오드 원시 부호 교차 | Active-set MNA 원시 부호 교차 | 6다이오드 히스테리시스 전환 | Active-set MNA 히스테리시스 전환 |
 |---:|---:|---:|---:|---:|
 | 0.50 µs | 9,952 | 2,472 | 19,931 | 1,638 |
 | 0.25 µs | 19,881 | 4,860 | 3,004 | 24 |
 | 0.125 µs | 39,980 | 9,616 | 24 | 24 |
 
-Raw crossings approximately double each time the timestep halves in both models, with the six-diode model producing about 4.1× as many as MNA. They are therefore not a stable discrete commutation-event count.
+원시 부호 교차 수는 두 모델 모두 시간 간격을 절반으로 줄일 때 거의 두 배로 증가한다. 6다이오드 모델의 이벤트 수는 MNA보다 약 4.1배 많다. 따라서 이 원시 부호 교차 목록을 실제 다이오드 정류의 이산 commutation 이벤트 수로 간주하기 어렵다.
 
-The hysteretic transition count is also timestep-sensitive at coarse steps: both models show excessive transitions at 0.50 µs, and the six-diode model still shows excess transitions at 0.25 µs. At 0.125 µs, both models report 24 transitions total (12 upper-group and 12 lower-group changes), with two on/off events for each phase/group key. This is evidence that a sufficiently fine timestep resolves the discrete conduction-state transitions; it does not yet prove event-time convergence.
+히스테리시스 상태 전환도 거친 시간 간격에서는 안정적이지 않다. 0.50 µs에서 두 모델 모두 과도한 전환이 발생하고, 0.25 µs에서도 6다이오드 모델은 3,004회로 과다 전환한다. 0.125 µs에서는 두 모델 모두 총 24회(상단 그룹 12회, 하단 그룹 12회)를 보고하며 각 상/그룹 key마다 ON/OFF 두 이벤트가 나타난다. 이는 충분히 작은 시간 간격에서 도통 상태 전환을 더 잘 분해한다는 증거이지, 이벤트 시각 수렴까지 입증한 것은 아니다.
 
-At 0.125 µs, six-diode minus MNA scalar waveform differences were:
-- VDC mean: +0.003344 V
-- VDC ripple: −0.104334 V
-- Rectifier peak: −0.063240 A
-- Rectifier RMS: −0.027964 A
-- Capacitor RMS: −0.053584 A
+0.125 µs에서 6다이오드 모델 − MNA 기준 모델의 주요 파형 차이는 다음과 같다.
 
-These scalar differences trend smaller as timestep is reduced from 0.50 to 0.125 µs.
+- DC 링크 평균 전압: +0.003344 V
+- DC 링크 리플: −0.104334 V
+- 정류기 피크 전류: −0.063240 A
+- 정류기 RMS 전류: −0.027964 A
+- 커패시터 RMS 전류: −0.053584 A
 
-## Other exact-SHA CI evidence
+시간 간격을 0.50 µs에서 0.125 µs로 줄일수록 이 scalar waveform 차이는 작아지는 경향을 보였다.
 
-- Qrr stress-only/no-feedback probe: SUCCESS.
-- Lian matched waveform/harmonic regression: SUCCESS.
-- Isolated midpoint-vs-RK4 cross-check: SUCCESS in 32.854 s (coarse midpoint 5.217 s, fine midpoint 10.532 s, RK4 reference 17.105 s). This method is not the historical 30-minute stall cause.
-- KiCad: SUCCESS — 47/47 schematic pin-to-net assignments across 14 components; 47/47 PCB pad-net matches across 14 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 40 expected unconnected pads at the no-copper placement checkpoint, 0 footprint errors.
-- Full scaffold failed before running tests because the heartbeat runner's explicit top-level directory required evals to be an importable package. The follow-up runner retains the repository root on sys.path but restores the original unittest discover -s evals import context.
-- Resistive raw zero-event probe: FAILURE at the original event-key equality assertion. No assertion was weakened.
+## 동일 SHA의 추가 CI 검증
 
-## Interpretation and limits
+- Qrr stress-only / no-feedback probe: 성공.
+- Lian matched waveform / harmonic regression: 성공.
+- Midpoint 대 RK4 독립 테스트: 32.854초에 성공. 단계별 실행시간은 coarse midpoint 5.217초, fine midpoint 10.532초, RK4 기준 17.105초다. 따라서 Qrr 다음에 실행된 이 테스트는 과거 30분 취소의 원인이 아니다.
+- KiCad: 성공. 14개 부품의 회로도 pin-to-net 47/47, 14개 footprint의 PCB pad-net 47/47, ERC 오류 0 / 경고 0, DRC 기하 위반 0, 배치 전용 단계의 미배선 pad island 40개, footprint 오류 0.
+- 전체 scaffold는 heartbeat runner가 명시적 top_level_dir를 사용해 evals 디렉터리를 import 가능한 package로 요구하면서 테스트 실행 전에 실패했다. 후속 runner는 저장소 루트를 sys.path에 추가하되 기존 unittest discover -s evals import 방식을 유지하도록 수정했다.
+- 원시 zero-event probe는 기존 event-key 동일성 assertion에서 실패했다. assertion을 완화하거나 제거하지 않았다.
 
-1. Raw current sign changes close to zero are not equivalent to diode conduction-state transitions. Counting every sign reversal creates a timestep-dependent event list.
-2. Hysteresis gives a more physically meaningful state definition, but coarse timesteps still create spurious state transitions. The 0.125 µs match is promising, not a release criterion.
-3. At 0.125 µs the six-diode and MNA event counts match, but their chronological ordering can differ for near-simultaneous transitions. The next probe sorts events by phase/group/action and compares event times per key, then refines from 0.125 to 0.0625 µs.
-4. Do not replace or relax the existing raw event-key assertion yet. Keep it as an explicit failing diagnostic until a reviewed change defines the intended event observable and a justified tolerance.
-5. Do not infer electrical hardware safety, device ratings, or physical validation from these simulations.
+## 해석과 한계
 
-## Next steps
+1. 0 A 부근의 전류 부호 변화가 곧 다이오드 도통 상태 전환을 뜻하지 않는다. 매 샘플의 부호 반전을 세면 시간 간격에 따라 이벤트가 증가한다.
+2. 히스테리시스는 더 물리적인 상태 정의를 제공하지만, 시간 간격이 거칠면 여전히 가짜 상태 전환이 생긴다. 0.125 µs에서의 24회 일치는 유망한 결과이지 제품 검증 기준이 아니다.
+3. 0.125 µs에서 두 모델의 이벤트 수는 같지만 거의 동시에 발생한 전환의 시간 순서는 달라질 수 있다. 후속 probe는 phase/group/action별로 정렬하고 key별 이벤트 시각을 비교하며 0.0625 µs까지 세분화한다.
+4. 기존 raw zero-event key assertion은 아직 교체하거나 완화하지 않는다. 이벤트 정의와 허용 오차를 근거 있게 재설계하기 전까지 명시적인 실패 진단으로 유지한다.
+5. 이 결과로 전력 하드웨어의 안전성, 제품 정격, 실물 동작 또는 전원 인가 검증을 주장하지 않는다.
 
-- Run the 62.5 ns MNA comparison and report per-key event-time deltas between 125 ns and 62.5 ns for each model.
-- Run the corrected full unittest heartbeat runner to identify the later method responsible for any long-running full-suite job. RK4 has been ruled out as the immediate slow method.
-- Only after event semantics are reviewed, propose a separate regression test for hysteretic diode-state event timing; preserve the existing raw crossing test and all KCL/branch-current/waveform assertions until that decision is documented.
+## 다음 작업
+
+- 62.5 ns MNA 비교에서 125 ns 대 62.5 ns의 key별 이벤트 시각 차이를 각 모델별로 계산한다.
+- 수정된 전체 unittest heartbeat runner를 실행해 전체 테스트에서 장시간 소요되는 정확한 method를 찾는다. RK4 method는 30분 지연 원인 후보에서 제외됐다.
+- 이벤트 의미를 검토한 후 별도 히스테리시스 기반 도통 상태 전환 회귀 테스트를 제안한다. 그 전까지 기존 raw crossing 테스트와 KCL/branch-current/waveform assertion은 모두 보존한다.
