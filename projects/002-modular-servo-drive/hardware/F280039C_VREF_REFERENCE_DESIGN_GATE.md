@@ -35,3 +35,8 @@ TI's F28003x Hardware Design Guide SPRACZ9A, §3.3.3, states that the internal r
 5. Generate and inspect the exact TMS320F280039C / F28003x_100PZ SysConfig project when C2000Ware 26.02.00.00.LTS installation/export approval is available. No SysConfig generation or target build is claimed now.
 
 **NO STACK / NO POWER.** This is a schematic/documentation checkpoint only. No physical assembly, energization, motor drive or local-device access.
+
+
+## Exact KiCad capture validation
+
+PR CI #46808670972 on SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9` verified 47/47 schematic pin-net assignments and 47/47 PCB pad-net matches across 14 footprints, ERC 0 errors/0 warnings, DRC 0 geometric violations, 40 expected unrouted pad islands and 0 footprint errors. See report artifact 15570271887. This verifies only the schematic/netlist and placement-only PCB geometry; it does not verify C11 effective capacitance, the actual capacitor MPN, routing, EMC, electrical operation or powered hardware.
