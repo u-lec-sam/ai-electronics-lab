@@ -93,3 +93,13 @@ The exact PR run overall failed because the scaffold heartbeat runner's top_leve
 ### 2026-12-02 — post-Qrr isolation slice added
 
 The corrected full-suite heartbeat runner now preserves the original unittest discovery context. Because the previous scaffold job remains in progress for an extended period and logs are only available after job completion through the current GitHub interface, a bounded 10-minute post-Qrr slice was added. It executes every method lexicographically after the Qrr test in the same test class and prints a 30-second heartbeat per active method. This is diagnostic-only and does not change tests or their assertions.
+
+
+
+## 2026-12-02 — independent active-set event comparison expanded to 31.25 ns
+
+- Extracted the full successful diagnostic-only MNA job log from PR run #1459 (workflow ID 46812310240, job ID 143227087948). At 0.50/0.25/0.125/0.0625/0.03125 µs, six-diode raw crossing counts were 9,952/19,881/39,980/80,467/160,622; independent active-set MNA counts were 2,472/4,860/9,616/19,559/34,420. Both grow roughly 2× per timestep halving, while the six-diode count is ~4.1× MNA. The raw event detector counts every sample sign reversal and ignores the solver's hysteretic conduction-state thresholds.
+- Hysteretic upper/lower conduction-state post-processing (0.50-A ON / 0.25-A OFF) produces 24 events in both models at 0.125/0.0625/0.03125 µs (12 upper + 12 lower). At 0.50 µs both chatter; at 0.25 µs the six-diode model still reports 3,004 transitions while MNA reports 24. The 24-event count is therefore not a timestep-independent oracle at coarse resolution.
+- Cross-model per-key maximum event-time difference shrinks from 23.75 µs at 125 ns to 9.625 µs at 62.5 ns and 3.875 µs at 31.25 ns. Six-diode timestep-convergence max event-time difference falls 14.125 → 6.53125 µs; MNA falls 5.9375 → 1.875 µs.
+- Scalar waveform deltas (six-diode minus MNA) shrink at 31.25 ns versus 125 ns: VDC mean +0.001324 V, VDC ripple −0.028792 V, rectifier peak −0.016007 A, rectifier RMS −0.007448 A, capacitor RMS −0.014048 A. The MNA diagnostic job passed, but the overall PR run did not; the raw event probe still failed and KiCad DRC failed separately.
+- See Experiment 0007 for the full table and limitations. Keep the raw event-key assertion unchanged until a diode-complementarity-based event contract is reviewed; preserve KCL, all six branch-current constraints and waveform tolerances.
