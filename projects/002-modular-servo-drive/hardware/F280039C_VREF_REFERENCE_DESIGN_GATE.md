@@ -64,3 +64,5 @@ PR CI #46808670972, SHA `0dd9c49f46c0244023503c7f8b80c5c7482904b9`에서 schemat
 ### TDK footprint / grade cross-check
 
 TDK 제품 페이지는 C2012X7R1A475K125AC를 Commercial Grade로 분류하고 AEC-Q200은 NO로 표시한다. reflow용 권장 land pattern 범위는 PA 0.90–1.20 mm, PB 0.70–0.90 mm, PC 0.90–1.20 mm다. 현재 사용자 정의 footprint는 TDK reflow 권장 범위의 중간값을 사용한다: PA(패드 사이 간격)=1.05 mm, PB(패드 폭)=0.80 mm, PC(패드 길이)=1.05 mm. 따라서 각 pad는 0.80×1.05 mm, 중심 위치는 ±0.925 mm다. TDK catalog land-pattern diagram으로 PA/PB/PC 방향을 교차 확인했으며, exact KiCad DRC와 실제 assembly 검토는 별도로 필요하다. 차량용 등급이 요구되면 이 Commercial Grade 후보를 사용하지 말고 별도 AEC-Q200 part를 선정한다.
+
+TDK C Series Open Mode Design catalog B11, “Recommended Soldering Land Pattern” (C2012/EIA 0805), provides the A/B/C diagram mapping A to pad gap, B to pad width and C to pad length: https://media.digikey.com/pdf/Data%20Sheets/TDK%20PDFs/C_Series_OpenMode_B11.pdf#page=14. The candidate-specific product page supplies PA/PB/PC reflow ranges used for the footprint midpoint.
