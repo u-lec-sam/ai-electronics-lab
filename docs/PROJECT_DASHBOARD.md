@@ -473,3 +473,12 @@ LaTeX 소스 코드를 사용자에게 읽으라고 내놓지 않는다. 기본 
 - Safety: NO STACK / NO POWER. No physical assembly, power application, motor drive, HIL, or local-device access.
 
 Next task: re-run exact-head Push CI after this contract correction; inspect the full scaffold job log and profile any remaining long-running suite segment. Check exact-head PR-triggered CI independently. Do not increase timeouts or reduce test coverage without measured runtime evidence.
+
+
+## 2026-12-02 — Push run #46788590952 evidence (candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`)
+
+- Push overall: `cancelled`; scaffold job 143144892607 cancelled at 30-minute limit. Repository structure/table and 100-pin F280039C pin-type validators passed. Contract unittest phase did not complete; last started test was `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` at 01:37:28 UTC, followed by cancellation at 02:06:56 UTC. No final unittest summary. C syntax, schema/provenance, parameter-store and payload-codec steps skipped.
+- Lian regression passed at 30,000 samples / 60-Hz line cycle. Relative RMS errors: VDC 0.0009337089330984141; rectifier current 0.0361232700602991; capacitor current 0.04744349699772158. Existing 1% / 12% / 12% limits unchanged.
+- KiCad passed: 43/43 schematic pin-to-net and 43/43 PCB pad-net assignments across 13 components/footprints; ERC 0 errors/0 warnings; DRC 0 geometry violations, 37 unconnected pads at placement-only checkpoint, 0 footprint errors. No copper routing.
+- Exact-SHA PR-triggered CI was not found. PR #3 remains Open/Draft/Unmerged at candidate SHA; PR #4 remains Open/Draft/Unmerged.
+- Diagnostic lead: repeated cancellation at Q_rr no-feedback waveform-invariance test. Root cause unproven; profile isolated test before modifying implementation. Keep test and model constraints intact.

@@ -1478,3 +1478,12 @@ The user reported that LaTeX source-style formulas are not readable and asked ho
 - Safety: NO STACK / NO POWER. No physical assembly, power application, motor drive, HIL, or local-device access.
 
 Next task: re-run exact-head Push CI after this contract correction; inspect the full scaffold job log and profile any remaining long-running suite segment. Check exact-head PR-triggered CI independently. Do not increase timeouts or reduce test coverage without measured runtime evidence.
+
+
+## 2026-12-02 — exact-head CI closeout and active diagnosis
+
+Candidate `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed `cancelled` after scaffold hit the 30-minute limit. Lian regression and KiCad jobs passed; scaffold did not. The contract unittest phase was cancelled while `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms` was the last started test (01:37:28 UTC); cancellation was logged 02:06:56 UTC. No final unittest summary. C syntax, JSON schema/provenance, parameter-store and payload-codec stages were skipped. Earlier scaffold steps (repository structure/tables; 100-pin F280039C pin-type audit) passed.
+
+Lian: 30,000 samples / 60-Hz line cycle; relative RMS errors 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158 (VDC / rectifier current / capacitor current), within existing 1% / 12% / 12% limits. KiCad: 43/43 schematic and PCB pin/pad net assignments; ERC 0 errors/0 warnings; DRC 0 geometric violations, 37 expected unconnected pads, 0 footprint errors; no copper routing.
+
+The repeated last-test symptom is a diagnosis priority, not a proven cause. Next: inspect and profile the Q_rr test and simulation path in isolation; do not reduce test coverage, loosen thresholds, or raise the timeout. Exact-SHA PR-triggered CI was not found. PR #3 and #4 remain Open/Draft/Unmerged. Preserve six-diode KCL/branch complementarity, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, and **NO STACK / NO POWER**.

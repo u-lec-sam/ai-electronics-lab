@@ -838,3 +838,15 @@ K. L. Lian, B. K. Perkins, and P. W. Lehn, “Harmonic Analysis of a Three-Phase
 **KiCad evidence on the same SHA:** 43 schematic pin-to-net assignments across 13 components and matching 43 PCB pad-net assignments across 13 footprints. ERC: 0 violations (0 errors / 0 warnings). DRC: 0 geometry violations, 37 unconnected pads and 0 footprint errors. The 37 unconnected pads are explicitly expected at the placement-only NO STACK / NO POWER checkpoint; no copper routing is claimed. Artifact ID 15557500511 contains the exported netlist and ERC/DRC reports.
 
 **CI limitation:** overall Push run Completed / Cancelled because scaffold did not complete within its 30-minute bound. The repository contract test itself failed because it expected the previous 15-minute timeout; the workflow now intentionally uses 30 minutes. Correct the stale assertion to 30 without removing it. Full-suite completion and PR-triggered CI remain unverified. Preserve the reduced two-diode DCM / full six-diode MNA boundary, six branch-current complementarity, three-wire KCL and Q_rr stress-only/no-feedback.
+
+
+## 2026-12-02 — CI evidence / lesson-review gate
+
+- [x] Record exact candidate SHA and Push run outcome: `4b248f6d550101f12405e1ed2648cddb82e7fc32`, run #46788590952 = Cancelled at scaffold's 30-minute limit.
+- [x] Record Lian regression success and exact errors: 0.0009337089330984141 / 0.0361232700602991 / 0.04744349699772158 (VDC / rectifier current / capacitor current); limits unchanged.
+- [x] Record KiCad success: 43 schematic pin-to-net + 43 PCB pad-net matches; ERC 0/0; DRC 0 geometry, 37 unconnected placement-only pads, 0 footprint errors; no copper routing.
+- [ ] Full scaffold unittest completion: not achieved. Last started test was Q_rr stress-only/no-feedback waveform-invariance; job cancelled before summary.
+- [ ] C syntax, parameter schema/provenance, parameter-store and payload-codec CI steps: skipped, not passed.
+- [ ] Diagnose and profile Q_rr test in isolation without weakening assertions or changing 30-minute timeout.
+- [ ] Verify exact-SHA PR-triggered CI independently; no run found for this candidate.
+- [x] Preserve PR #3/#4 Open/Draft/Unmerged, six-diode KCL/branch constraints, Q_rr stress-only/no-feedback, reduced two-diode DCM vs full six-diode MNA, and NO STACK / NO POWER.

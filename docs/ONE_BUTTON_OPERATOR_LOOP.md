@@ -404,3 +404,17 @@ Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh m
 - Safety: NO STACK / NO POWER. No physical assembly, power application, motor drive, HIL, or local-device access.
 
 Next task: re-run exact-head Push CI after this contract correction; inspect the full scaffold job log and profile any remaining long-running suite segment. Check exact-head PR-triggered CI independently. Do not increase timeouts or reduce test coverage without measured runtime evidence.
+
+
+## 2026-12-02 — Push #46788590952 scaffold 30-minute cancellation
+
+- Exact candidate SHA: `4b248f6d550101f12405e1ed2648cddb82e7fc32`; Push run #46788590952 completed with overall conclusion `cancelled`. Lian regression and KiCad jobs succeeded; scaffold job 143144892607 was cancelled at the configured 30-minute job limit (log cancellation 02:06:56 UTC).
+- Scaffold steps 1–5 succeeded, including repository structure/table validation and F280039C electrical pin-type audit (100 audited MCU pin types). Step 6, `Test repository and recursive-improvement contracts`, was cancelled. Steps 7–10 (C syntax, AEL-002 parameter schema/provenance, parameter-store host tests, payload codec host tests) were skipped. No full unittest summary exists.
+- The last unittest line before the 30-minute cancellation is `test_qrr_is_stress_only_and_does_not_change_electrical_waveforms`, started at 01:37:28 UTC. No subsequent test completion line appears before cancellation at 02:06:56 UTC. This is the reproducible leading suspect for the long-running section, not yet a proven root cause. Do not weaken this test or its assertions. Next diagnostic: inspect its implementation and called simulation paths, then run it in isolation with bounded timing/profiling and compare the preceding test's state/caches.
+- The same Q_rr test was the last visible test in the preceding cancelled scaffold run; this repeated symptom strengthens prioritization but does not prove the cause.
+- Lian regression passed: 30,000 samples / 60-Hz line cycle; relative RMS errors VDC 0.0009337089330984141, rectifier current 0.0361232700602991, capacitor current 0.04744349699772158. Existing 1% / 12% / 12% thresholds unchanged.
+- KiCad passed: 43 schematic pin-to-net assignments across 13 components and 43 matching PCB pad-net assignments across 13 footprints; ERC 0 errors / 0 warnings; DRC 0 geometry violations, 37 unconnected pads and 0 footprint errors. The 37 unconnected pads are consistent with the placement-only checkpoint; no copper routing is claimed.
+- PR #3 remains Open/Draft/Unmerged at this SHA; PR #4 remains Open/Draft/Unmerged. No PR-triggered run was returned for this exact SHA; PR CI is unverified, not passed.
+- Do not claim full-suite completion. Do not change the 30-minute timeout, test coverage, thresholds, model constraints or safety boundary without measured evidence and a separately reviewed change. **NO STACK / NO POWER**.
+
+**Active next task:** diagnose the Q_rr waveform no-feedback test's runtime and computational complexity; reproduce it independently and preserve its waveform-invariance assertion. Then rerun exact-head Push and separately verify PR CI.

@@ -233,3 +233,4 @@ SPRSP61C Rev. C pin attributes now have a separate 100-row audit CSV. Corrected 
 - Overall Push run was Cancelled because scaffold did not finish within 30 minutes. Its repository-contract test failed on a stale expected value (15 rather than workflow's 30 minutes); update the expected value without removing the test. Do not label the full suite passed.
 - PR-triggered CI for this exact SHA was not found and remains unverified. Korean language completeness and technical chapter completion remain partial; this CI closeout is not a chapter-completion claim.
 - Preserve model scope: reduced two-diode Lian DCM reference versus full six-diode active-set MNA; no extrapolation to overlap/CCM/reverse recovery; Q_rr remains stress-only/no-feedback. **NO STACK / NO POWER**.
+undefined
