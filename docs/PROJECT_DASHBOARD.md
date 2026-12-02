@@ -655,3 +655,11 @@ Working branch `agent/ael-002-mna-event-heartbeat-20261202`, based on active HEA
 - Corrective candidate: library metadata aligned; C11 moved to (90.5,107), 90°. Rotated courtyard right edge x=91.45 mm vs U1 left edge x=91.7 mm, 0.25 mm clearance. Pad 1 remains VREFHI. Regression test added; exact-head KiCad DRC and test are still pending. No validator rules were weakened.
 - Earlier Push #46797207876 DRC pass on SHA 90239a99... predates this C11 0805 placement and is not current-board validation. Current final exact SHA CI must be inspected separately.
 - AEL-002 upstream auxiliary source remains TBD despite the iX700M DC24V comparator fact; do not infer a 24-V source. NO STACK / NO POWER.
+
+
+
+## 2026-12-02 — raw zero-crossing versus hysteretic MNA event diagnosis
+
+- PR #1459 MNA diagnostic job #143227087948 (workflow run #46812310240) passed independently. Raw zero-crossings at 0.50/0.25/0.125/0.0625/0.03125 µs: six-diode 9,952/19,881/39,980/80,467/160,622; MNA 2,472/4,860/9,616/19,559/34,420. Counts scale with sample density and do not form a stable physical event count.
+- Hysteretic 0.50-A ON / 0.25-A OFF conduction events settle to 24 (12 upper + 12 lower) in both models at 125/62.5/31.25 ns, but chatter at coarser dt. Cross-model maximum event-time difference shrinks 23.75 → 9.625 → 3.875 µs. Full evidence and limits are in Experiment 0007.
+- Keep the failing raw-event assertion unchanged until event semantics are reviewed against diode complementarity and active-set admissibility. Preserve KCL, all six branch-current constraints and waveform thresholds.
