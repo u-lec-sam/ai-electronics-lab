@@ -580,7 +580,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("NO COPPER / PLACEMENT CHECKPOINT ONLY", board)
         drc_gate = (ROOT / "scripts/validate_ael002_placement_drc.py").read_text(encoding="utf-8")
         self.assertIn('cats-{"unconnected_items"}', drc_gate)
-        self.assertIn("!=39", drc_gate)
+        self.assertIn("!=40", drc_gate)
         self.assertTrue((base / "fp-lib-table").is_file())
         self.assertTrue((base / "sym-lib-table").is_file())
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))
