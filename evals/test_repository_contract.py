@@ -716,6 +716,35 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(ix700m_evidence_boundary, design)
         self.assertIn("AEL-002 upstream source contract remains TBD", design)
 
+    def test_ael002_c11_0805_placement_clears_u1_courtyard(self):
+        pcb = (
+            ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb"
+        ).read_text(encoding="utf-8")
+        footprint_library = (
+            ROOT / "projects/002-modular-servo-drive/hardware/AEL_Passives.pretty/C_0805_2012Metric.kicad_mod"
+        ).read_text(encoding="utf-8")
+        marker = '(footprint "AEL_Passives:C_0805_2012Metric"'
+        start = pcb.index(marker)
+        end = pcb.index("\\n(footprint ", start + len(marker))
+        c11 = pcb[start:end]
+        self.assertIn('(property "Reference" "C11"', c11)
+        self.assertIn("(at 90.5 107 90)", c11)
+        candidate_descr = (
+            'TDK C2012X7R1A475K125AC provisional candidate: '
+            '4.7uF 10V X7R 0805; body 2.00 x 1.25 x 1.25 mm'
+        )
+        self.assertIn(candidate_descr, c11)
+        self.assertIn(candidate_descr, footprint_library)
+        self.assertIn('(tags "capacitor 0805 2012")', c11)
+        self.assertIn('(tags "capacitor 0805 2012")', footprint_library)
+
+        # Provisional U1 courtyard is +/-8.3 mm around (100,100).
+        # C11's 3.0 x 1.9 mm courtyard rotated 90 degrees has 0.95 mm
+        # horizontal half-span; the 0.25 mm horizontal gap avoids overlap.
+        c11_right = 90.5 + 0.95
+        u1_left = 100.0 - 8.3
+        self.assertLess(c11_right, u1_left)
+
     def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
             encoding="utf-8"
