@@ -28,20 +28,26 @@
 
 ### Chapter 07 검증 + AEL-002 설계 + resistive zero-event 진단
 
-**기준 SHA:** 69878b6164f624df1178156ff613fef562bb1fb7. Latest branch HEAD and exact-head Push/PR CI must be refreshed after each new commit.
+**기준 SHA:** `90239a99d285682dd902854e7bc18c0dba54d8ba`. Exact-head Push #46797207876 completed with mixed job results; refresh branch HEAD and Push/PR CI separately after each new commit.
 
 **완료 산출물**
-- Chapter 07: 학습 경로, 6개 계산 연습, 정답/단위 검산, 자기 점검표.
+- Chapter 07: 학습 경로, 6개 계산 연습, 정답/단위 검산, 자기 점검표. Source-by-source and independent technical review remain open.
 - AEL-002: native control-board capture baseline, C1–C10/R1/R2 pad-net mapping, PZ package evidence audit. Exact PZ land pattern remains unverified; U1 footprint provisional.
-- CI: Qrr test has now been confirmed 'ok' in both retrieved scaffold logs. Do not diagnose it as the stall.
+- CI: exact-head Qrr probe, Lian regression and KiCad jobs succeeded. Qrr is not the stalled test.
+
+**확인된 문제**
+- Resistive-zero-event probe completed the 0.50/0.25/0.125 µs simulations in 1.524/3.172/6.441 s but failed the unchanged event-key equality assertion. Recorded event counts were 9,952/19,881/39,980; event topology is timestep-sensitive and requires diagnosis.
+- Scaffold was cancelled at 30 minutes after the Qrr unittest printed OK; no following test-start line or unittest summary exists. The next name-sorted method is the resistive zero-event test, but its isolated calls complete in ~11 s, so this does not explain the full-suite cancellation. Root cause remains unconfirmed.
+- C syntax, parameter schema, parameter-store and payload-codec stages were skipped on this exact run.
 
 **다음 개발**
-1. Run isolated resistive-zero-event-probe (5-minute cap) and inspect per-timestep timing/event convergence.
-2. Full scaffold uses python -u to expose each test start; use the unbuffered log to identify the actual first unfinished test.
-3. If the candidate passes quickly, isolate subsequent name-sorted tests, especially transition-hysteresis and RK4/timestep-refinement paths.
+1. Use the updated probe's event-key count/first-difference diagnostics; preserve every existing assertion and threshold.
+2. Isolate the exact unittest method and compare it with the script; compare event sequences against independent active-set MNA before changing event detection.
+3. Add per-test timeout/heartbeat localization without reducing the 30-minute suite timeout or skipping tests.
 4. Continue Chapter 07 source review and AEL-002 VREFHI/VREFLO, AGND, reset/boot/JTAG evidence closure.
 
 **안전·모델:** NO STACK / NO POWER; no local-device access; PR #3/#4 Open/Draft/Unmerged; never merge. Preserve six-diode KCL/branch constraints, Qrr stress-only/no-feedback and reduced two-diode DCM/full six-diode MNA boundary.
+
 
 ### ael-001: 별도 STM32 센서 I/O 프로젝트는 AEL-002 우선 작업 이후 보류한다.
 
@@ -437,3 +443,7 @@ Corrective CI instrumentation: the full suite now runs as 'python -u -m unittest
 ## 2026-12-02 — isolated probe harness correction
 
 The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No module named 'evals'` because executing a script under `scripts/` places that directory, not the repository root, at `sys.path[0]`. This was a probe harness/import-path failure, not a Qrr simulation or invariant failure. Both Qrr and resistive-zero-event probe scripts now prepend the repository root to `sys.path`; rerun them on a new exact SHA before interpreting timing. The full unittest suite's module invocation is separate and was not affected by this script import issue.
+
+## 2026-12-02 — exact-head #46797207876 diagnostic closeout
+
+See [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md). The isolated resistive probe exposed timestep-sensitive event-key lists; the full scaffold cancellation is still not localized. The probe now prints event-key distributions and first-difference context before retaining the original assertion.
