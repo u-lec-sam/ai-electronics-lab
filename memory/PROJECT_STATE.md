@@ -1681,3 +1681,14 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Main still lacks `docs/SESSION_CLOSEOUT.md`; it exists on PR #4's separate branch and remains unmerged. Do not claim it is part of main.
 - Next safe task: inspect official iX7M and iX700M model/revision manuals for their separate control-power arrangements and record only model-specific facts; keep AEL-002 upstream source contract unresolved until a product decision supplies source type/range/power/isolation/startup/transient requirements.
 - **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive or hardware tests.
+
+
+## 2026-12-02 — iX7 variant-specific control-power research update
+
+- Official LS ELECTRIC technical data sheet *Derating iX7M with Single Phase 230 VAC* (2025-03-11) confirms iX7M single-phase 230-V wiring uses L/N to L1/L3 for main power and L/N to C1/C2 for control power. The iX7M family is designed for 3-phase 220/230 V; single-phase operation has model-specific maximum-torque derating. This is separate AC control input evidence, not low-voltage DC or proof of galvanic isolation.
+- Official LS Mecapion manual library lists iX7M Manual Ver1.3 and iX700M DRIVE 400[V] Manual Ver1.4. The iX700M Ver1.4 detail page identifies the attachment filename and upload date, but the official download endpoint returned an access-error page in this pass. Exact iX700M C1/C2 voltage/frequency/tolerance/sequence/isolation remain TBD; do not infer from iX7NH or iX7M.
+- AEL-002 3-phase 380-V and single-phase 220-V product variants should retain separate variant-specific upstream control-power contracts. Common low-voltage control-board rail partitioning is not approval to share an AC input or isolation design.
+- Updated the auxiliary power comparison, experiment 0006, and regression test with these evidence boundaries. Latest PR #3 branch changes after initial refresh: iX7NH/iX7M model-scoped source evidence, canonical +5V_BUS_ISO rail label, and assertions that iX700M remains unresolved until its official manual is inspected.
+- Exact-head PR CI for the final branch SHA remains pending/not yet returned by the current connector lookup. No pass is claimed. Prior PR #3 run #1459 failures remain the last observed CI for the earlier head; they must not be transferred to the new SHA.
+- Next task: obtain an inspectable official copy of iX700M Ver1.4 or an official LS source for C1/C2 input contract. If unavailable, preserve the rating as TBD and continue the AEL-002 variant-level source contract without guessing.
+- **NO STACK / NO POWER**; no local-device access, physical assembly, energization, motor drive or hardware tests.
