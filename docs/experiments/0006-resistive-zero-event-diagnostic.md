@@ -51,6 +51,11 @@ The older run #46796443921 was also cancelled: Lian passed, Qrr probe failed onl
 
 ## Other parallel work and constraints
 
-- Chapter 07 now contains six worked exercises with derivations, answers, unit checks and a self-assessment list. Source-by-source review and independent technical review remain open.
+- Chapter 07 now contains seven worked exercises with derivations, answers, unit checks and a self-assessment list. Source-by-source review and independent technical review remain open.
 - AEL-002 native capture baseline and F280039C PZ package audit are recorded. The exact PZ PCB land pattern remains unverified; U1 footprint is provisional.
 - **NO STACK / NO POWER.** No physical assembly, energization, motor drive, HIL or local-device access. PR #3 and PR #4 remain Open/Draft/Unmerged; never merge.
+
+
+### Chapter 07 follow-up added after the CI run
+
+The active Academy chapter was extended after the tested parent SHA with a seventh worked exercise on regenerative DC-link energy. For the hypothetical C=470 µF, V_initial=500 V and E_regen=20 J case: initial energy is 58.75 J, final energy is 78.75 J, and the energy-only final voltage is 578.88 V. A hypothetical 550 V ceiling leaves 12.3375 J of capacitor margin, so 7.6625 J requires another valid energy path. The arithmetic was independently recalculated; these are teaching values, not AEL-002 ratings. The new chapter edit has not yet been validated by exact-head CI.
