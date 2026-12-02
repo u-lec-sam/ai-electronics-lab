@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `3a27c77e8be94b9f62ea95bf3ac53aa877834555` (PR #3 Open / Draft / Unmerged; full-hierarchy netlist contract)
+**Latest branch HEAD at status refresh:** `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d` (PR #3 Open / Draft / Unmerged; full-hierarchy netlist contract and parts review)
 **Latest verified CAD implementation SHA:** `1a63d6ad279b95c26cd525abba0bda32d1f11877` contains the current CAD files; this is manual audit only, not KiCad validation.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** run #1678 / `46866016998`, Pending at last poll; jobs endpoint empty
-**Exact-head PR CI:** run #1679 / `46866028566`, Pending at last poll; jobs endpoint empty
+**Exact-head Push CI:** run #1680 / `46866646464`, Pending at last poll; jobs endpoint empty
+**Exact-head PR CI:** run #1681 / `46866655599`, Pending at last poll; jobs endpoint empty
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2084,3 +2084,16 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - CTRL-01 power/reset/boot remains preliminary: effective VDD capacitance, VDDA/VDDIO source/ramp, XRSn supervisor, USER OTP boot/recovery/JTAGLOCK, VREF mode/C11 and AGND return strategy remain open. No arbitrary AGND/GND tie.
 - Exact F280039C/100PZ SysConfig project/export remains unavailable; no `.syscfg`, C2000Ware install tree or generated `pin_map.h` is present. GPIO10–13 remain AEL_ASSUMPTION.
 - J201/R3–R7 remain schematic-only; isolation working voltage/creepage/clearance remain TBD; no HV-to-AGND tie. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — closeout snapshot before this state-recording commit
+
+- Snapshot base branch HEAD: `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 Open/Draft/Unmerged at this HEAD; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact-head Push #1680 / `46866646464` and PR #1681 / `46866655599` both target the snapshot SHA; both Pending, jobs endpoints empty. No pass/fail result is claimed.
+- Old Push #1666 / `46862383768` and PR #1667 / `46862392176` target stale SHA `644e1490...`; run-level In Progress, KiCad and resistive-zero-event-probe jobs Failed, scaffold In Progress. Other listed numerical checks completed successfully. Do not transfer those outcomes to current HEAD.
+- Current strict netlist validator covers 192 expected pin-to-net assignments across 39 component refs. It has not yet run on current HEAD. Prior KiCad log exposed incorrect/mismatched JTAG net resolution (+3V3 where TDI/TDO/PD/EMU0 are expected); this remains an electrical blocker until exact XML is inspected.
+- CTRL-03 duplicate U3V ref corrected: phase-V current block U3V and bus-voltage block U3VBUS are now distinct. Full-hierarchy contract includes U3V and U3VBUS separately.
+- KiCad 9 workflow continues ERC/DRC after netlist validation failure and uploads netlist/ERC/DRC artifacts on failure. Local KiCad CLI unavailable because package repository DNS resolution failed.
+- Exact TI orderable candidates and physical package review are recorded in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`; ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR are conditional only, not released parts. Logical composites excluded from BOM/PCB.
+- CTRL-01 power/reset/boot and exact 100PZ SysConfig gates remain open; no `.syscfg`, C2000Ware install or generated pin_map.h. GPIO10–13 remain AEL_ASSUMPTION.
+- J201/R3–R7 remain schematic-only; isolation ratings/creepage/clearance TBD; no HV-to-AGND tie. **NO STACK / NO POWER**.

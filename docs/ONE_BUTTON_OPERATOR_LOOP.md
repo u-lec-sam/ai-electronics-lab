@@ -350,3 +350,16 @@ Commit `858e603b81a28880d3372f14f601700e325ca2e3` adds J201 using TI SPRSP61C Re
 **CI:** KiCad 9 asserted; ERC/DRC steps use `always()`; artifacts include netlist and all reports on failure. Local KiCad CLI unavailable due package repository DNS failure. No netlist/ERC/DRC pass claimed.
 
 **Remaining gates:** exact F280039C/100PZ SysConfig pinmux; GPIO10–13 AEL_ASSUMPTION; VDD capacitor derating, rail source/ramp, reset supervisor, boot/OTP, VREF/C11 and AGND return; exact physical part symbols/footprints and system isolation contract. **NO STACK / NO POWER**.
+
+
+## 2026-12-02 — latest snapshot and exact CI status
+
+Snapshot base HEAD `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3/#4 remain Open/Draft/Unmerged.
+
+Exact-head Push #1680 (`46866646464`) and PR #1681 (`46866655599`) both Pending with empty job lists. Older Push #1666/PR #1667 are still In Progress on stale SHA `644e1490...`; their KiCad and resistive-zero-event-probe jobs failed, scaffold remains In Progress. Do not wait silently or transfer results across SHAs.
+
+The full-hierarchy netlist validator covers 192 expected pin-net assignments across 39 refs, but has not yet executed on this snapshot. Old KiCad netlist logs exposed JTAG TDI/TDO/PD/EMU0 nets resolving to +3V3; keep the intended separate JTAG nets as acceptance criteria and inspect the next uploaded XML before modifying wires. CTRL-03 duplicate ref is corrected (phase V=U3V, bus=U3VBUS).
+
+Exact TI part review is committed; ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR remain conditional candidates, not released parts. Physical symbols/footprints must replace logical composites after electrical contracts close. SysConfig exact pinmux unavailable; GPIO10–13 remain AEL_ASSUMPTION. CTRL-01 power/reset/boot, VREF, capacitance, supply, security and AGND return gates remain open.
+
+KiCad 9 CI is configured to continue ERC/DRC and upload reports even if netlist validation fails. Local KiCad CLI is unavailable due package repository DNS. No KiCad validation pass is claimed. **NO STACK / NO POWER**.

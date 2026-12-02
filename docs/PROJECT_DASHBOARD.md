@@ -12,7 +12,7 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `3a27c77e8be94b9f62ea95bf3ac53aa877834555` |
+| 현재 PR #3 HEAD | `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
@@ -961,3 +961,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Fixed duplicate CTRL-03 reference: phase-V current block is U3V; bus-voltage block is U3VBUS. Exact candidate part review is in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`.
 - KiCad workflow uses KiCad 9, continues ERC/DRC after netlist failure and uploads artifacts even on failure. Local CLI unavailable due package repository DNS failure.
 - SysConfig exact mux and CTRL-01 power/reset/boot release gates remain open. GPIO10–13 remain AEL_ASSUMPTION. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Latest exact-head status — snapshot base 2026-12-02
+
+- Branch HEAD at this snapshot: `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Push #1680 / `46866646464` and PR #1681 / `46866655599` both Pending, jobs empty.
+- Stale Push #1666 / PR #1667 remain In Progress at run level on `644e1490...`; KiCad and resistive-zero-event-probe jobs failed, scaffold remains In Progress. They are not current-head results.
+- Full-hierarchy strict netlist contract: 192 expected pin-net assignments / 39 refs, not yet executed. JTAG TDI/TDO/PD/EMU0 net discrepancy remains open.
+- CTRL-03 duplicate U3V reference fixed by naming the bus-voltage block U3VBUS. Conditional exact TI part review is recorded; no physical MPN is released.
+- KiCad local CLI unavailable; CI artifact-on-failure and all-sheet ERC/DRC paths are in place. No KiCad pass claimed.
+- PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.

@@ -145,3 +145,14 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - Official exact-orderable candidate review is in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`. ISO7741FDWR, AMC1300BDWV, AMC1311BDWV and OPA320AIDBVR remain conditional candidates; logical composite symbols are excluded from BOM/PCB and are not physical package symbols.
 - Local KiCad CLI unavailable due DNS failure on package repository; no current netlist/ERC/DRC result claimed.
 - Preserve NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
+
+
+## 2026-12-02 — latest snapshot base and CI closeout
+
+- Snapshot base HEAD `2d2e509fe3a9d8b47e8dd120df6846625ae3b85d`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Exact-head Push #1680 / `46866646464` and PR #1681 / `46866655599`: Pending with empty jobs lists. No artifacts or pass/fail results yet.
+- Stale Push #1666 / PR #1667 on `644e1490...`: KiCad and resistive-zero-event-probe jobs failed; scaffold job remains in progress. Do not transfer these results.
+- Full-hierarchy validator specifies 192 expected pin-net assignments across 39 refs. It has not yet run on the snapshot SHA. Old netlist showed JTAG TDI/TDO/PD/EMU0 pins/nets resolving to +3V3 rather than intended distinct JTAG nets; keep as unresolved schematic defect pending exact XML review.
+- CTRL-03 duplicate ref fixed: U3V is phase-V current, U3VBUS is bus voltage. Exact TI candidate review and package mismatch details are in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`.
+- CI now runs all ERC/DRC steps even after netlist failure and uploads netlist/reports on failure. Local KiCad CLI unavailable due DNS failure. No netlist/ERC/DRC pass claimed.
+- Exact SysConfig pinmux and CTRL-01 power/reset/boot gates remain open. GPIO10–13 remain AEL_ASSUMPTION. **NO STACK / NO POWER**.
