@@ -447,3 +447,8 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 ## 2026-12-02 — exact-head #46797207876 diagnostic closeout
 
 See [Experiment 0006](experiments/0006-resistive-zero-event-diagnostic.md). The isolated resistive probe exposed timestep-sensitive event-key lists; the full scaffold cancellation is still not localized. The probe now prints event-key distributions and first-difference context before retaining the original assertion.
+
+
+## 2026-12-02 — final remote status boundary
+
+The diagnostic persistence chain was fast-forwarded to the active branch with an expected-SHA lease. Its pre-refresh HEAD was `9ace4635a2d06342aae4f9f231ecd66034dc73c4`. PR #3/#4 were re-queried and both remain Open/Draft/Unmerged. For that pre-refresh SHA, the available connector returned no combined status contexts and no PR-triggered workflow runs; it does not expose Push-run listing. Do not claim exact-head Push or PR CI success until the new SHA is independently checked. The only verified mixed-result run is #46797207876 on parent SHA `90239a99...`.
