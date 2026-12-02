@@ -389,3 +389,13 @@ SPRSP61C Rev.C confirms GPIO10/11/12/13 on 100-PZ pins 93/52/51/50 and relevant 
 6. Re-fetch and commit every meaningful result to PROJECT_STATE, dashboard, capture report, and this loop. Verify exact-head Push/PR CI; do not wait silently on queued/running jobs.
 
 **Current snapshot SHA:** `a38f008b473f8547d8710b12f77d32051e20b30b`. **Safety:** NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
+
+ 
+## 2026-12-03 — 실행 지연 사고 후 강제 시간 제한
+
+- ChatGPT 응답/도구 실행은 사용자가 보지 않는 동안 지속되는 백그라운드 작업자가 아니다. GitHub Actions가 실행되는 것과 assistant의 도구 호출/응답이 지속되는 것은 별개다.
+- CI를 기다리는 polling loop를 만들지 않는다. 각 run/jobs/logs 호출은 필요한 정보를 한 번 수집하고, Pending/In Progress면 그 상태와 SHA를 보고한 뒤 독립적인 작업으로 이동한다.
+- CI 상태 확인은 최대 2회(최초 확인 + 의미 있는 후속 확인)로 제한한다. 여전히 진행 중이면 pending 상태로 기록하고 종료한다. 동일한 job/log/artifact를 반복 다운로드하지 않는다.
+- 한 응답의 원격 호출은 bounded batch로 제한하고, 각 batch 뒤 사용자에게 검증된 결과를 제공한다. 오류/지연 시 무한 재시도하지 말고 마지막 성공 SHA, 마지막 성공 호출, 실패 원인을 남긴다.
+- 중복 비용 큰 시뮬레이션을 probe job과 full test job에서 무조건 재실행하지 않는다. 한 곳에서 계산하고 다른 job은 artifact/compact metrics를 소비하거나 테스트 범위를 분리한다. coverage 손실 없이 설계를 검증한 뒤 적용한다.
+- 2026-12-03 조사: Push #1726 / PR #1727은 SHA 409d22e에서 약 3분 만에 완료. 밤샘으로 보인 지연은 GitHub Actions 실행시간이 아니며, 현재 증거만으로 도구 오케스트레이션의 정확한 내부 원인을 단정할 수 없다. 따라서 CI 대기 탓으로 돌리지 않는다.

@@ -2130,3 +2130,22 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Remaining CTRL-01 release gates: pinned TMS320F280039C 100PZ SysConfig pinmux; GPIO10–13 remain AEL_ASSUMPTION; reset supervisor threshold/pull-up decision; verify USER OTP/zero-pin boot and VREF mode. CTRL-02/03 exact package-pin mapping remains gated by official datasheet review; ISO7741 EN1/EN2 and AMC1311 SHTDN/differential output must be represented before exact selection. J201 and R3–R7 remain schematic-only until connector MPN/pitch/footprint approval. No HV-to-AGND tie; isolation ratings TBD.
 - Separate simulation blocker: resistive zero-event probe still sees timestep-dependent high-frequency zero-current chatter; do not relax test to hide the numerical-model defect. Investigate the active-set neutral-node solution and event extraction independently.
 - **NO STACK / NO POWER.** No physical assembly, energization, motor drive or HIL.
+
+ 
+## 2026-12-03 — overnight perceived stall: incident analysis and CI evidence
+
+**Observed current branch HEAD at investigation:** `409d22eff1e906e8327cdaab01687d996d0627bf`; default `main`: `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+
+**Exact-head CI:** Push #1726 / run `46875631506` and PR #1727 / run `46875640977`, both exact SHA `409d22eff1e906e8327cdaab01687d996d0627bf`. Both completed Failure. Run window was 2026-12-02 11:53:20–11:56:22 UTC (about 3 minutes), so GitHub Actions itself did not run overnight. The user-visible multi-hour delay occurred in the assistant/tool interaction and repeated orchestration/polling, not in these two CI runs. The available logs cannot establish the exact internal cause of every gap; do not attribute the delay to GitHub Actions or claim a hidden background process.
+
+**Failed jobs and evidence:**
+- `resistive-zero-event-probe`: three simulations completed in 6.29/12.94/25.78 s and each found 24 hysteretic events, but the strict ordered key-list assertion failed at event index 18 because two nearly simultaneous phase events swapped order across timestep grids.
+- `post-qrr-test-slice`: same event-order assertion failed; test elapsed 35.1 s. This is a real test/acceptance-definition failure, not a hang.
+- `scaffold`: 8 contract failures. Includes stale exact-string expectation for the PCB comparator command (workflow now correctly uses `python3`), stale C11 footprint-text formatting expectation, stale dashboard/operator-loop contract assumptions, and the same event-order failure. Do not bulk-rewrite tests to match implementation without checking intent.
+- `kicad`, `pwr-model-validation`, `resistive-zero-event-mna-compare`, `lian-regression`, `rk4-crosscheck-probe`, and `qrr-runtime-probe`: success on this exact SHA. KiCad job success means its configured netlist/PCB/ ERC/DRC acceptance scripts passed; retain the report artifact as evidence and do not generalize to fabrication readiness.
+
+**Operational corrective rules:** No repeated polling loop. For each GitHub call, inspect once; if Pending/In Progress, report that exact state and continue independent bounded work. Do not keep a tool execution alive waiting for CI. Use per-command/per-job time budgets; stop after a bounded number of polls and leave a resumable checkpoint. A new chat turn must not be represented as continuous background work. Before any long batch, report the planned bounded scope; if tool execution stalls or errors, return the last verified SHA and state rather than silently retrying. Commit status updates promptly, then verify the resulting exact SHA and its CI separately.
+
+**Next technical work:** Fix the hysteretic event comparator to compare event identity/count and per-event timing independent of arbitrary ordering for near-simultaneous events, with a physically justified matching tolerance; preserve all 24 expected transitions and timing convergence thresholds. Repair the stale contract assertions based on current workflow/footprint/dashboard intent, and reduce duplicated expensive execution of the same 47-second simulation in separate CI jobs where possible without losing coverage. Re-run exact-head Push/PR; do not claim pass until both finish on the same SHA.
+
+**Safety:** PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or local-device access.
