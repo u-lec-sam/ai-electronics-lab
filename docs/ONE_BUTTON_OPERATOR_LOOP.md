@@ -309,3 +309,14 @@ The first root-wire generation was found to route some wires inward/across adjac
 ## 2026-12-02 — TI 20-pin JTAG native capture closeout
 
 Commit `858e603b81a28880d3372f14f601700e325ca2e3` adds J201 using TI SPRSP61C Rev.C Figure 6-26 and R3–R7 JTAG conditioning candidates. Custom audits: 18/18 header wires, 10/10 resistor pins, plus prior 24/24 MCU pins and 14/14 child nets. Physical connector/footprint remains TBD and J201/R3–R7 are not yet on PCB. Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 are Pending with no jobs returned. Netlist/ERC/DRC still unverified. NO STACK / NO POWER.
+
+
+## 2026-12-02 — active next task: native KiCad verification and CTRL-01 release gates
+
+**Scope:** On the current PR #3 branch, obtain exact-head KiCad netlist export for the root and both child sheets, compare all connected symbol pins against expected pin-to-net contracts, run ERC and DRC, inspect reports and correct actual errors. In parallel, close the CTRL-01 F280039C 100PZ power/reset/boot/JTAG review and verify GPIO mux using an exact pinned C2000Ware / F28003x_100PZ SysConfig project if the approved installer is available. Do not represent a manual coordinate audit as an exported netlist.
+
+**Acceptance:** (1) netlist XML and mapping report committed; (2) every expected pin-to-net assignment passes with no unexpected connected pins; (3) ERC errors/warnings classified and corrected or explicitly waived with rationale; (4) DRC violations and unrouted pads classified, with no false claim of a routed board; (5) SysConfig version/project/export evidence pinned, or explicit unavailable blocker; (6) report, PROJECT_STATE and dashboard re-fetched at the resulting commit SHA.
+
+**Current blocker:** authoring runtime has no `kicad-cli` executable; exact-head Push #1662 and PR #1663 remain Pending with empty job lists. Do not wait silently: continue source-backed pin/mux and schematic review, poll only at meaningful checkpoints, and record any unavailable validation. GPIO10–13 remain AEL_ASSUMPTION. Connector MPN/pitch/footprint and isolated-domain ratings remain TBD.
+
+**Safety:** NO STACK / NO POWER; no assembly, energization, motor drive, HIL or physical tests. PR #3/#4 stay Open/Draft/Unmerged.

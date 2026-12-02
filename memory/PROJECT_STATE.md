@@ -2032,3 +2032,16 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - Latest inspected branch HEAD: b3b1186d049c2c572bcc5d6e14dac8cb161fdb22. Latest CAD implementation remains 858e603b81a28880d3372f14f601700e325ca2e3.
 - Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; both Pending with empty jobs lists.
 - Main remains 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. KiCad netlist/ERC/DRC still unverified.
+
+
+## 2026-12-02 — exact-head refresh and native CAD verification boundary
+
+- Fresh main SHA: `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Fresh PR #3: Open / Draft / Unmerged; branch `agent/ael-002-48v-modular-servo-brief`; exact head `1a63d6ad279b95c26cd525abba0bda32d1f11877`.
+- Fresh PR #4: Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact-head Push #1662 / run `46858666930` (event push) and PR #1663 / run `46858687093` (event pull_request) both target `1a63d6ad279b95c26cd525abba0bda32d1f11877`; both Pending. Both job endpoints return empty arrays; combined commit status contexts are empty. No pass/fail result is available.
+- Re-fetched native CAD at this SHA: root `AEL-002_CONTROL_BOARD.kicad_sch` = 24 symbols / 52 wires / 52 global labels / 2 child sheets; CTRL-02 = 4 symbols / 38 wires/labels; CTRL-03 = 15 symbols / 56 wires/labels. Manual audits: MCU 24/24; JTAG header 18/18; R3–R7 pins 10/10; CTRL-02 hierarchy labels 10/10; CTRL-03 labels 4/4. These are authoring-time coordinate/name audits only, not KiCad netlist export.
+- Environment check: `kicad-cli` and `kicad` executables are unavailable. Native netlist export, pin-to-net comparison against KiCad output, ERC and DRC have NOT been run or passed in this runtime. Re-run through CI when exact-head jobs are available; do not transfer results from another SHA.
+- CTRL-01: power/reset/JTAG capture exists, but release gates remain. GPIO10–13 are AEL_ASSUMPTION pending exact F280039C / 100PZ SysConfig. Verify reset supervisor, USER OTP/zero-pin Flash recovery/security, VREF configuration, capacitor DC-bias derating and upstream auxiliary supply. C2000Ware 26.02.00.00.LTS was previously not installed because installer export approval was unavailable; no SysConfig output or target build is claimed.
+- J201 and R3–R7 remain schematic-only until connector MPN/pitch/footprint is approved. CTRL-02/03 logical composite pins are not vendor package pins; exact parts require official datasheet/package review. Isolation ratings remain TBD; no HV-to-AGND tie.
+- Next: obtain exact-head KiCad netlist/ERC/DRC, correct actual errors, then finish pinned SysConfig and CTRL-01 release-gate review. Keep PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.

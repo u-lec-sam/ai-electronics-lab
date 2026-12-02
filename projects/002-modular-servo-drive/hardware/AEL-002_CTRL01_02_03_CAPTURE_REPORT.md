@@ -101,3 +101,15 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - Latest inspected branch HEAD: `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; latest CAD implementation: `858e603b81a28880d3372f14f601700e325ca2e3`.
 - Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; both Pending, jobs endpoint empty.
 - PR #3/#4 Open/Draft/Unmerged. No KiCad netlist/ERC/DRC pass claimed.
+
+
+## Exact-head refresh — 2026-12-02 / 1a63d6ad
+
+- Branch: `agent/ael-002-48v-modular-servo-brief`; current inspected HEAD `1a63d6ad279b95c26cd525abba0bda32d1f11877`; main `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- Live file re-fetch confirms root 24 symbols / 52 wires / 52 global labels / 2 child sheets; CTRL-02 4 symbols / 38 wires/labels; CTRL-03 15 symbols / 56 wires/labels.
+- Manual authoring-time audits: 24/24 MCU signal pin endpoints, 18/18 JTAG header pins, 10/10 JTAG resistor pins, 10/10 CTRL-02 hierarchy labels, 4/4 CTRL-03 hierarchy labels. This audit is based on symbol coordinates and label names and is NOT a KiCad-exported netlist.
+- Exact-head Push #1662 / `46858666930` and PR #1663 / `46858687093` both target this SHA; both are Pending and both jobs endpoints are empty. Combined commit status has no contexts. No CI pass/fail conclusion is available.
+- Runtime check: `kicad-cli` and `kicad` are not installed/available. Native netlist export, KiCad pin-to-net comparison, ERC and DRC remain NOT RUN / NOT VERIFIED. Do not infer them from custom parser audits or previous SHA artifacts.
+- CTRL-01 power/reset/JTAG capture is present, but exact 100PZ SysConfig mux confirmation is still outstanding. GPIO10–13 remain AEL_ASSUMPTION. Reset supervisor, USER OTP boot/recovery/security, VREF mode and capacitor DC-bias derating remain review gates. C2000Ware installer/export approval was not available at last recorded review; no generated SysConfig project or target build is claimed.
+- J201 and R3–R7 are schematic-only until connector MPN/pitch/footprint approval. CTRL-02/03 composite symbol pins are logical design interfaces, not vendor pin numbers; no exact component/package selection is made without official datasheet review. No HV-to-AGND connection; isolation ratings remain TBD.
+- Next verification: exact-head KiCad netlist/ERC/DRC; correct errors; pinned SysConfig pinmux audit; finish CTRL-01 release gates. **NO STACK / NO POWER**.

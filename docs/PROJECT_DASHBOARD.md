@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-02 (persistence correction commit and exact-head CI refresh)
+**갱신 기준:** 2026-12-02 (exact-head CI refresh; native CAD audit and pending runs)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,10 +12,10 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 이번 작업 시작 HEAD | `5d189102d52ec7cc81e30206129b45c073ca634f` |
+| 현재 PR #3 HEAD | `1a63d6ad279b95c26cd525abba0bda32d1f11877` |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
-| 활성 다음 작업 | CTRL-01 실제 연결 보완 + CTRL-02 PWM/Trip 및 CTRL-03 Current/Voltage AFE 네이티브 계층형 KiCad 캡처; 문서/CI가 회로 구현을 대체하지 않음 |
+| 활성 다음 작업 | KiCad exact-head netlist/ERC/DRC 확보 및 CTRL-01 SysConfig/전원·리셋·부트 게이트 닫기 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
 | main 대비 (현재 HEAD 3f707b 기준) | 843 commits ahead / 2 commits behind; merge base `6ca4716de7ae11e82e23ad2f61271dc9e4d1e899` |
@@ -921,3 +921,14 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - Latest inspected branch HEAD: `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; CAD implementation commit: `858e603b81a28880d3372f14f601700e325ca2e3`.
 - Push #1660 (`46858449130`) and PR #1661 (`46858461818`) target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; Pending, jobs endpoint empty.
 - Main `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3/#4 Open/Draft/Unmerged. Netlist/ERC/DRC not yet verified.
+
+
+## 2026-12-02 — latest exact-head refresh (1a63d6ad)
+
+- main: `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3 head: `1a63d6ad279b95c26cd525abba0bda32d1f11877` on `agent/ael-002-48v-modular-servo-brief`.
+- PR #3 and PR #4 are both Open / Draft / Unmerged. PR #4 head: `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- Exact-head Push #1662 (`46858666930`, event=push) and PR #1663 (`46858687093`, event=pull_request) both target `1a63d6ad...`; both Pending and both jobs endpoints return an empty list. No CI pass/fail is inferred.
+- Live root schematic re-fetch: 24 symbols, 52 wires/global labels, 2 child sheets; CTRL-02: 4 symbols/38 wires; CTRL-03: 15 symbols/56 wires. Manual coordinate/name audits remain 24/24 MCU, 18/18 JTAG, 10/10 JTAG resistor, 10/10 CTRL-02 and 4/4 CTRL-03 labels. These are not KiCad-exported netlist results.
+- KiCad CLI is absent in the authoring runtime (`kicad-cli` and `kicad` not found). Native netlist export/ERC/DRC are therefore unverified; do not claim a pass. Re-attempt through exact-head CI as soon as jobs become available.
+- CTRL-01 remaining gates: exact F280039C 100PZ SysConfig mux output; GPIO10–13 remain AEL_ASSUMPTION; verify reset supervisor/boot USER OTP and VREF mode; confirm capacitor derating and source contract. J201/R3–R7 remain schematic-only pending connector MPN/pitch/footprint. Preserve HV/AGND isolation.
+- NO STACK / NO POWER. No physical assembly, energization, motor drive, HIL or hardware tests.
