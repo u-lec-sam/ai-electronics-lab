@@ -40,6 +40,7 @@
 - Older PR #1459 DRC validator failure categories courtyards_overlap and lib_footprint_mismatch belong to an older synthetic merge SHA 43f5b166... / PR head 3460e3..., not the later Push #46797207876.
 - Detailed PR #1459 KiCad log identifies the two DRC causes: U1/C11 courtyard overlap (U1 at 100,100; C11 at 91,108) and C11 0805 embedded/library metadata mismatch. Corrective candidate now aligns library metadata and moves C11 to (90.5,107), 90°; calculated courtyard gap is 0.25 mm. Regression test added. Exact-head KiCad DRC must confirm this correction; do not weaken validator categories or the 40 expected unconnected-pad assertion.
 - Raw current-zero events were 9,952 / 19,881 / 39,980 at 0.50 / 0.25 / 0.125 µs. The unchanged ordered event-key assertion failed; this is timestep-sensitive raw sign-crossing chatter/over-counting, not yet the physical commutation sequence.
+- Independent active-set MNA job #143227087948 (run #46812310240) extended to 31.25 ns: raw crossings rise to 160,622 (six-diode) / 34,420 (MNA), while hysteretic 0.50-A ON / 0.25-A OFF conduction transitions are 24 in both models at 125/62.5/31.25 ns. Cross-model event-time max delta falls 23.75 → 9.625 → 3.875 µs. Coarser steps still chatter. Keep raw assertion unchanged; see Experiment 0007.
 - Scaffold was cancelled at 30 minutes after Qrr printed OK; no later test start or final unittest summary exists. The isolated event probe takes ~11 s and does not explain the full-suite cancellation. Root cause remains unconfirmed.
 
 **Next work and acceptance**
