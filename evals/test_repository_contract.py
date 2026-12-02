@@ -666,6 +666,10 @@ class RepositoryContractTests(unittest.TestCase):
             ROOT
             / "docs/experiments/0006-ael002-aux-power-architecture-comparison.md"
         ).read_text(encoding="utf-8")
+        topology = (
+            ROOT
+            / "projects/002-modular-servo-drive/design/AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md"
+        ).read_text(encoding="utf-8")
         for invariant in (
             "외부 규정 3.3 V",
             "외부 규정 5 V",
@@ -684,6 +688,17 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("No 24-V, 48-V or mains-derived source is assumed", experiment)
         self.assertIn("upstream source", experiment)
         self.assertIn("isolation", experiment.lower())
+        self.assertIn("+5V_BUS_ISO -> ISO1042 VCC2", topology)
+        self.assertNotIn("+5V_BUS -> ISO1042 VCC2", topology)
+        for variant_scoped_fact in (
+            "iX7NH Korean manual Ver.1.1",
+            "C1/C2",
+            "200–240 Vac",
+            "not a SELV/PELV",
+            "Do not transfer iX7NH values to iX7M or iX700M",
+        ):
+            with self.subTest(variant_scoped_fact=variant_scoped_fact):
+                self.assertIn(variant_scoped_fact, design)
 
 
     def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
