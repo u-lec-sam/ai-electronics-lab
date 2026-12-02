@@ -168,3 +168,32 @@ Sources (official LS Mecapion / LS Electric material):
 - LS Mecapion iX7NH product family listing: https://www.lsmecapion.com/bbs/board.php?bo_table=pd_drive&wr_id=11.
 
 **Conclusion unchanged:** this precedent improves the comparison but does not resolve the AEL-002 upstream source. Preserve +3V3_MCU as mandatory, +5V_IF as conditional, +5V_BUS_ISO as conditional on isolated bus loads, and +1V2_CORE as internal VREG. No upstream source is selected. **NO STACK / NO POWER.**
+
+
+### 10.1 iX7M 230-V class — official single-phase technical-data evidence
+
+The official LS ELECTRIC technical data sheet **“Derating iX7M with Single Phase 230 VAC” (2025-03-11)** states that the iX7M multi-drive is designed for three-phase 220/230-V operation and documents model-dependent maximum-torque derating when used from single-phase 230 Vac. Its wiring note explicitly distinguishes the two input groups:
+
+- Single-phase 230 Vac L/N to L1/L3 for main power.
+- Single-phase 230 Vac L/N to C1/C2 for control power.
+
+This is direct model-family evidence that iX7M single-phase 230-V operation uses separately wired main-power and control-power inputs. It does not state that C1/C2 is an isolated low-voltage output; the documented C1/C2 supply is AC 230 V. The maximum-torque values are model-specific and must not be collapsed into a single family rating or applied to AEL-002 without an exact model/load contract.
+
+Source: LS ELECTRIC, *Technical Data Sheet: Derating iX7M with Single Phase 230 VAC*, 2025-03-11: https://sol.ls-electric.com/uploads/document/17416883819620/Technical%2BData%2Bfor%2BiX7%2BSeries%2Bwith%2B230VAC%2Bsingle%2BPhase%2B2025.03.11.pdf#page=3.
+
+### 10.2 iX700M 400-V class — manual identified, control-power rating not yet verified
+
+The official LS Mecapion manual library currently lists **iX700M DRIVE 400[V] Manual Ver.1.4**, uploaded 2026-09-16, and a distinct iX7M Manual Ver.1.3. The accessible listing confirms the exact iX700M manual revision exists, but the attachment download endpoint returned an access-error page in this research pass. No primary-source excerpt confirming the iX700M C1/C2 control-power voltage was retrieved.
+
+Therefore:
+- Record iX700M as the 400-V-class reference product family and the official manual/revision as identified.
+- Keep its C1/C2 input voltage, frequency, permissible range, source relationship, startup sequence and isolation characteristics **TBD** until the actual Ver.1.4 manual pages or another official model-specific source are inspected.
+- Do not infer the iX7NH 200-V or iX7M 230-V C1/C2 values apply to iX700M. Do not transfer statements from older L7/L7NH families to iX700M.
+
+Official source listing: LS Mecapion Servo manual library, iX700M DRIVE 400[V] Ver.1.4 and iX7M Ver.1.3 entries: https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo. The iX700M detail page identifies the attachment as `[LSMecapion] iX700M_KOR_Ver1.4_260915.pdf.pdf` (uploaded 2026-09-16): https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=12652.
+
+### 10.3 Reference-family synthesis for AEL-002
+
+The available model-scoped evidence now supports separate AC control-power inputs on both the cited iX7NH 200-V configuration and the iX7M single-phase 230-V operation. It does **not** yet establish the iX700M 400-V C1/C2 rating, nor does it prove that any of these C1/C2 inputs are galvanically isolated from the drive power stage. This evidence strengthens the case for treating main-power and control-power input contracts as separate product interfaces; it does not choose AEL-002's source architecture.
+
+For AEL-002's 3-phase 380-V and single-phase 220-V product variants, maintain variant-specific front-end and control-power requirements rather than assuming a single shared C1/C2 rating. A common low-voltage control-board rail partition may be reusable only after each variant's auxiliary source, isolation boundary, power budget, startup and fault behavior are defined. No C1/C2 AC wiring is added to the native KiCad controller board in this documentation-only phase.
