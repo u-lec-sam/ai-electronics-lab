@@ -737,6 +737,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn(candidate_descr, footprint_library)
         self.assertIn('(tags "capacitor 0805 2012")', c11)
         self.assertIn('(tags "capacitor 0805 2012")', footprint_library)
+        u1_left = 100.0 - 8.3
         # At +90 degrees, footprint-local +Y maps toward global -X.
         # Put the reference text left of U1 rather than over its left-side pads.
         self.assertIn('(property "Reference" "C11" (at 0 3.0 0)', c11)
@@ -749,7 +750,6 @@ class RepositoryContractTests(unittest.TestCase):
         # C11's 3.0 x 1.9 mm courtyard rotated 90 degrees has 0.95 mm
         # horizontal half-span; the 0.25 mm horizontal gap avoids overlap.
         c11_right = 90.5 + 0.95
-        u1_left = 100.0 - 8.3
         self.assertLess(c11_right, u1_left)
 
     def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
