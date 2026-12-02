@@ -708,7 +708,7 @@ class RepositoryContractTests(unittest.TestCase):
         for ix700m_evidence_boundary in (
             "DC24V/DC24G",
             "DC535–675 V",
-            "does not specify allowable DC input tolerance/current/power",
+            "does not establish the permitted DC input range/tolerance, input current or continuous/peak power",
             "does not identify C1/C2 as the iX700M control-power terminals",
             "Do not transfer the presentation's nominal DC24V to AEL-002",
         ):
