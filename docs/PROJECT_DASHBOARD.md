@@ -906,3 +906,11 @@ PR run #1587 / workflow ID `46834627540`, on SHA `13688f51da49a807bcd10cded5d34b
 - PR #3 latest branch HEAD at this status snapshot: `b98ca109f720e01b02971832e7d45dfe20e32a9b`; PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged.
 - Exact-head Push #1654 (`46857084636`) and PR #1655 (`46857095256`) target b98ca109f720e01b02971832e7d45dfe20e32a9b; both Pending and jobs endpoint returned no jobs.
 - CAD implementation SHA remains a599db41f1e5810330cb06572d033d2ee81d00cd. Manual root pin-coordinate audit 24/24 and child hierarchy name audit 14/14 passed; this is not KiCad netlist/ERC/DRC.
+
+
+## 2026-12-02 — TI JTAG 20-pin capture
+
+- Latest CAD SHA: `858e603b81a28880d3372f14f601700e325ca2e3`. Root CTRL-01 now has 24 symbols, 52 wires/global labels and 2 child-sheet references. J201 is a schematic-only TI Figure 6-26 20-pin header; R3–R7 are schematic-only conditioning candidates. Physical connector/footprint remains TBD.
+- Custom authoring audit: 24/24 MCU signal pins, 18/18 JTAG header pins, 10/10 JTAG resistor pins and 14/14 child-sheet interface labels matched.
+- Exact-head Push #1658 (`46858267880`) and PR #1659 (`46858277695`) Pending; jobs endpoint returned no jobs. KiCad CLI not available; netlist/ERC/DRC not yet proven.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.

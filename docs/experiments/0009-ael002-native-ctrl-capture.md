@@ -58,3 +58,10 @@
 - TI notes EMU0/EMU1 are not MCU signals on F28003x; these pull-ups are header-side only. Header target distance <6 in; buffers may be needed if longer or on multi-device chain. Optional 22-Ω series resistors are only needed for high emulation speeds around 35 MHz; not included in the current typical-speed capture.
 - Source: TI SPRSP61C Rev. C §6.12.6 and Figures 6-25/6-26, pp.101–102, https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf.
 - Physical connector MPN, pitch, keying, footprint, board placement and final probe/cable contract remain TBD. NO STACK / NO POWER.
+
+
+## JTAG CAD commit / CI snapshot
+
+- JTAG tranche committed as `858e603b81a28880d3372f14f601700e325ca2e3`; root 24 symbols / 52 wires/global labels. J201/R3–R7 remain schematic-only pending connector and footprint contract.
+- Custom audits: 24/24 MCU signal pins, 18/18 JTAG header pins, 10/10 JTAG resistor pins, 14/14 child hierarchy interface labels.
+- Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 Pending; jobs endpoint empty. KiCad netlist/ERC/DRC not yet verified.

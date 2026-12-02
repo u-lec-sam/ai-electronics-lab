@@ -87,3 +87,10 @@ The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug
 J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract. Pin1 TMS, pin3 TDI, pin7 TDO, pin9 RTCK, pin11 TCK, pin15 open-drain RESET→MCU_XRSN; pin5 PD is fed from +3V3_MCU through R5=100Ω. R2=2.2k is the TMS pull-up; R3/R4=10k are TDI/TDO pull-ups; R6/R7=4.7k pull up header-only EMU0/EMU1. TCK and RTCK share the same net. TDIS and pins8/10/12/16/17/18/19/20 are grounded; pins2 TRST and 6 KEY are intentionally unconnected. TI notes F28003x does not support MCU EMU0/EMU1, and EMU2/3/4 should be grounded. Target-to-header distance must be <6 in (15.24 cm); buffers may be required if longer or on a multi-device chain. The connector and footprint are TBD; J201 and R3–R7 are schematic-only and not yet on PCB.
 
 **Source:** TI SPRSP61C Rev. C §6.12.6, Figures 6-25/6-26, pp.101–102: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+
+
+## Exact JTAG tranche commit and CI snapshot
+
+- JTAG-native CAD commit: `858e603b81a28880d3372f14f601700e325ca2e3`. Root: 24 symbols, 52 wires/global labels, two hierarchical sheets. J201/R3–R7 are schematic-only pending physical connector contract.
+- Authoring-time audits: MCU 24/24, JTAG header 18/18, JTAG resistors 10/10, CTRL-02/03 hierarchy 14/14. No KiCad-exported netlist or ERC/DRC pass claimed.
+- Exact-head Push #1658 / 46858267880 and PR #1659 / 46858277695 target this SHA; Pending with empty jobs lists at last poll.
