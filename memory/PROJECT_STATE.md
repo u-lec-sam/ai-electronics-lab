@@ -1582,3 +1582,15 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 - The expected-SHA ref update for the final diagnostic-doc-only commit returned repeated GitHub GraphQL internal errors. The experiment file was then updated on the active branch using its freshly fetched blob SHA (content-level concurrency guard); commit returned eb5c20c47a050fe84c835937938ac6844a1ce002.
 - Exact-head Push/PR CI for this post-update branch is unverified; no status contexts or PR-triggered run were returned by available queries. PR #3/#4 remain Open/Draft/Unmerged.
 - **NO STACK / NO POWER**; no local-device access; never merge.
+
+
+## 2026-12-02 — RK4 stall localization and F280039C VREF capture
+
+- Current work branch `agent/ael-002-mna-event-heartbeat-20261202` is based on active branch SHA `12f5b7daeede73df211d4d37847434f9c5d81762`; candidate changes are not yet fast-forwarded or exact-head validated.
+- Full logs for run #46796443921 (SHA `3dd6008fa3837f11bccd2cd0c345c0cc202aa7e5`) show scaffold last test Qrr no-feedback `ok` at 02:39:49 UTC and cancellation at 03:09:22 UTC. The next lexicographic method is `test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence`, not the later resistive zero-event method. RK4 test stage timers and isolated 10-minute job added; all original assertions remain.
+- Full unittest runner now emits per-test start/end and 30-second heartbeat. No suite timeout was reduced.
+- New independent active-set MNA event diagnostic compares the current zero-event key sequences, event times and scalar waveform deltas at 0.50/0.25/0.125 µs. It is diagnostic-only; it does not relax the current zero-event assertion.
+- AEL-002 native schematic/placement PCB updated with C11 (2.2 µF minimum candidate) from `ADC_VREFHI_TBD` to `AGND`; both VREFHI pins 24/25 connected to the TBD net. Validator expects 47 schematic pin-to-net assignments across 14 components. Exact-head KiCad export/ERC/DRC is pending.
+- TI SPRSP61C Rev. C Table 5-1 confirms PZ pins 24/25 VREFHI, 26/27 VREFLO and at least 2.2 µF between the reference pins. Internal 2.5-V and 3.3-V ADC ranges use different VREFHI pin voltages; external reference mode remains a decision gate. C11 effective capacitance, MPN and package remain TBD.
+- Chapter 07 has seven worked exercises. Added source references and source-register derivation for regenerative energy; full independent claim review remains open.
+- NO STACK / NO POWER; no local-device access; PR #3/#4 remain Open/Draft/Unmerged; never merge.
