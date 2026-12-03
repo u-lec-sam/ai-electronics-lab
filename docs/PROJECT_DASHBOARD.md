@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-03 (last inspected SHA 2de330bd; Push #1772 Pending; PR run not returned)
+**갱신 기준:** 2026-12-03 (last inspected SHA c6f821f8; Push #1778 Pending; PR run not returned)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,14 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `2de330bd29f3b2b9de443a8be884f697793f150a` (last inspected; Push #1772 Pending) |
+| 현재 PR #3 HEAD | `c6f821f869f1cf40208d167a199b134eae4c517d` (last inspected; Push #1778 Pending) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | refined 4-grid event candidate의 exact-head CI 확보 및 수렴 확인; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| exact-head Push CI | #1772 / `47008190361` — Pending; first jobs query empty |
-| exact-head PR CI | no matching PR run returned for `2de330bd`; not verified |
+| exact-head Push CI | #1778 / `47008299432` — Pending; first jobs query empty |
+| exact-head PR CI | no matching PR run returned for `c6f821f8`; not verified |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
@@ -1100,3 +1100,11 @@ The final event-test reporting guard formats a missing max-delta without raising
 - Matching PR CI: no run returned for this SHA in the one-time lookup.
 - No repeated polling. The earlier #1766/#1767 results apply only to parent SHA 88ed2715e0c3aac81e7ec6acb59d352419333c90. No pass is claimed for the latest branch state.
 - Implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c. Four-grid event test and GPIO10–13 assumption preservation are committed; event convergence result remains unverified pending exact-head CI.
+
+## 2026-12-03 — last inspected code/documentation HEAD and CI boundary
+
+- Last inspected HEAD: c6f821f869f1cf40208d167a199b134eae4c517d.
+- Push #1778 / run 47008299432: Pending; jobs endpoint empty on first inspection.
+- Matching PR CI: no run returned for this SHA in the one-time lookup.
+- No repeated polling. No pass is claimed. The current event-test implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c; exact-head numerical result remains unverified.
+- This status record is a documentation-only closeout after the checked HEAD; the resulting docs commit is a new descendant and has not been separately CI-checked.
