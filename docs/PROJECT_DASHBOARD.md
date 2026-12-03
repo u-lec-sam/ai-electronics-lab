@@ -1361,3 +1361,21 @@ The final event-test reporting guard formats a missing max-delta without raising
 | Target adapter / gate truth table | Blocked / TBD | Exact driver, polarity, TZ route and schematic unresolved |
 
 The first exact-head CI check for the parent SHA `0891c7a03d4144c613b9341ad9a1a664c348dec6` passed Push #2003 / `47051904196` and PR #2004 / `47051912233`. These results predate the runtime-safety code and **must not** be applied to its descendant commits. The new host test is awaiting exact-head CI. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Live CTRL-01 implementation update — 2026-12-03
+
+| Work item | Result | Validation boundary |
+|---|---|---|
+| Run #7 SysConfig files | Re-fetched, blob IDs unchanged | Byte identity retained; generated files untouched |
+| Portable safety core | Added C header/source | Host-testable callback policy; target adapter not yet written |
+| Boot/fault policy | Gate disable then all ePWM OST; OR-latched fault bits | Physical gate circuit and TZ action not proven |
+| Clear/arm/disarm | Separate explicit transitions | Clear never enables gate; zero command/current evidence required to arm |
+| MCAN runtime policy | FD/BRS/loopback default OFF; bounded wait helper | Generated board.c waits still need target-specific replacement/bypass |
+| Host CI | Strict C99 harness and Python wrapper added | New descendant SHA awaits CI |
+| CTRL-01 schematic | GPIO11/GPIO13 labels swapped to match run #7 | Exact KiCad netlist/ERC/DRC CI still required |
+| Chapter 07 | Added implementation and pin-reconciliation lesson | Korean-first explanation and traceability updated |
+
+The correction aligns GPIO11/PZ52 with Fault B, GPIO12/PZ51 with Fault A, and GPIO13/PZ50 with latch-clear. The root schematic's global-label endpoints and stale explanatory note were corrected. The strict netlist validator already checks U1 package pins 50/51/52. This is a pin-to-net correction only; all four GPIO10–13 board-level electrical roles remain AEL_ASSUMPTION.
+
+Parent SHA 0891c7a... had Push #2003 and PR #2004 SUCCESS. The later runtime and schematic commits are descendants; no prior CI status is transferable. Final exact-head Push/PR CI is checked once at closeout. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
