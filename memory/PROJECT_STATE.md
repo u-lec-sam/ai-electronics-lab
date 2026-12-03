@@ -2517,3 +2517,11 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - This note and the immediately preceding callback-contract correction are descendants of that SHA. Their CI result must be checked against the final branch HEAD once; do not transfer #2042/#2043 status.
 - New host harness and KiCad schematic pin-map regression have not yet been observed passing on an exact SHA. Do not claim either test passed until CI confirms.
 - Run #7 generated-file blob identities remain verified; no generated file changed.
+
+
+## CTRL-01 runtime ↔ CTRL-02/03 traceability — 2026-12-03
+
+- Mapped every portable runtime callback to the existing CTRL-01/02/03 circuit boundary: gate disable/release through U203 and GATE_EN_ISO; fault returns through U201/U202 to GPIO12/GPIO11; latch clear through GPIO13; arm evidence from CTRL-03 IA/IB/IC/VBUS/TEMP plus CTRL-01 eQEP; diagnostics include AFE/reference/supply and sensor plausibility.
+- R201 10 kΩ output pull-down, 5 mΩ / 2 W shunts and 100 Ω / 1 nF ADC filters remain assumptions/candidates, not selected values. No ADC scaling, bus-safe threshold, current limit, temperature limit or encoder standard invented.
+- Updated runtime architecture, Chapter 07 companion and CTRL-02/03 circuit design. This is requirements traceability, not completed independent latch/AFE validation.
+- Current exact-head CI still must be inspected once after the final state/dashboard/operator-loop updates. No repeated polling; no earlier SHA result may be transferred.
