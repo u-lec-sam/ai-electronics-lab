@@ -156,3 +156,10 @@ Important integration gates remain:
 5. The target adapter must ensure the independent hardware latch remains dominant even if firmware is stalled inside a critical section.
 
 **Status:** portable policy source and host harness added; exact-head CI is the execution gate. No F280039C target compile, flash, physical assembly, energization, motor drive or HIL is claimed. **NO STACK / NO POWER.**
+
+
+## 10. CTRL-01 schematic-to-generated-pinmux reconciliation
+
+A source review compared the actual root KiCad MCU nets with the run #7 generated pinmux and the strict exported-netlist contract. It found a real stale schematic mapping: the schematic had GPIO11/PZ52 as latch-clear and GPIO13/PZ50 as Fault B, while run #7 and scripts/validate_ael002_netlist.py require GPIO11=Fault B and GPIO13=latch-clear. The root schematic global labels were swapped at the corresponding MCU pin endpoints; GPIO12/PZ51 Fault A and GPIO10/PZ93 gate-enable are unchanged.
+
+The regression test test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux now guards the corrected S-expression label endpoints, and the strict KiCad-exported netlist validator independently expects U1.50=GATE_FAULT_B_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=TRIP_LATCH_CLEAR_MCU. Exact-head KiCad netlist/ERC/DRC CI must still confirm the exported result. The GPIO roles remain electrical assumptions, not safety approval.
