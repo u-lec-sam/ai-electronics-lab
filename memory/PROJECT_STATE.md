@@ -2187,3 +2187,16 @@ The final refetch of the contract suite exposed one assertion that had not been 
 ## 2026-12-03 — bounded final test-reporting correction
 
 The interpolated event test now formats an absent timing delta safely as the literal None before asserting identity/count equality, so a count mismatch reports the intended assertion rather than raising a formatting TypeError. Parent SHA 7d6349365d112d5a059f8349a4095be127e9d3ab had Push #1738 / 47000853288 Pending with no jobs returned and no PR run observed. This final correction is a new descendant and requires fresh exact-head CI.
+
+
+## 2026-12-03 — exact-head #1740/#1741 hysteretic event convergence failure
+
+- Tested implementation SHA: `03cbed37e8f3f5603059e0a8cab50a6cea6a9878`. Push #1740 / run `47000986114` completed Failure; matching PR #1741 / run `47000996582` completed Failure on PR merge commit `f840f06cabfe2e17e33c5b04301dd9f303ff07ff` (merge of this head into main `7262e002473f1cc39924d5c803ba9ee557f6b819`). Each run was inspected once; no polling/retry.
+- Sole failing job in both runs: `resistive-zero-event-probe`. All three midpoint simulations completed and each produced 24 interpolated hysteretic events. Identity/count matching succeeded. Coarse/fine max timing delta was `20.0641575 µs`, exceeding the unchanged `<15 µs` limit. Do not weaken thresholds or event counts.
+- The event identity comparator groups by (upper/lower, phase, on/off), then compares repeated occurrences chronologically. Interpolation is linear between adjacent current samples. The observed failure is therefore not the previous missing-delta formatting error or an event-count mismatch.
+- Exact-head job matrix: scaffold Success (repository contracts, symbol pin types, C syntax, schemas, parameter-store and codec host tests); MNA diagnostic Success; KiCad Success (CLI, symbol/footprint libraries, netlist export/validators, hierarchical ERC, placement DRC gate); PWR-01/02, Lian, Qrr and RK4 probes Success. Only the isolated hysteretic event convergence job failed. Post-Qrr slice succeeded independently.
+- Independent active-set MNA diagnostic reports 24 hysteretic events and converges for the six-diode model comparison at the tested fine grids: MNA's own 125 ns→62.5 ns maximum delta 5.953342 µs; 62.5 ns→31.25 ns 1.880853 µs. At 31.25 ns, six-diode vs MNA max per-identity difference is 3.874773 µs. However the production midpoint model's 125 ns→62.5 ns max delta is 14.123311 µs and 62.5 ns→31.25 ns 6.529634 µs. This points to timestep/integration sensitivity in the production trajectory, not event-list identity matching; further solver-level diagnosis is required before changing integration.
+- Single-owner CI contract observed: `resistive-zero-event-probe` is the only job running the three-grid test; scaffold and post-Qrr jobs completed without duplicating it. Confirm again after any workflow edits.
+- PR #3 and #4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+**Next:** diagnose midpoint vs independent active-set MNA trajectory around the worst identity `('upper', 2, 'on')` without changing thresholds, 24-event count, KCL or diode complementarity. Then resume CTRL-01 power/reset/boot and exact F280039C PZ SysConfig mux review; GPIO10–13 remain `AEL_ASSUMPTION` until a generated exact-device configuration or source-backed mux record verifies them.
