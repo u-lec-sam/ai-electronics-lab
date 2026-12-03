@@ -693,3 +693,19 @@ Exact SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`: Push #2117 / `47058037256`
 ## Latest exact-head result
 
 SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / `47058149929` IN_PROGRESS; PR #2128 / `47058158636` PENDING at one lookup. Do not poll. PR #3/#4 remain Open/Draft/Unmerged. These statuses do not transfer to descendant metadata commits. The next session should refresh branch HEAD and inspect its exact-head workflows once, then proceed without waiting.
+
+
+## Exact-head CI diagnosis and PCB pad-net correction — 2026-12-03
+
+- Starting branch HEAD `3e7fa3ec1c5d9fdfb0df3395760622156b1bc98e` matched the requested SHA. Push #2135 / run `47058232295` and PR #2136 / run `47058239090` were each inspected once; both failed on this exact SHA. No polling. PR #3/#4 remain Open/Draft/Unmerged.
+- Job logs isolated the failure: strict schematic netlist validation passed (`192` pin-to-net assignments across `39` components). PCB cross-check failed only because U1 pad 50 had `GATE_FAULT_B_MCU` and pad 52 had `TRIP_LATCH_CLEAR_MCU`, opposite the schematic/run #7 mapping. Corrected only those two PCB pad assignments and added a host regression for pads 50/51/52.
+- The same exact-head scaffold job passed, including host C runtime-safety and Python run #7 pinmux validator tests in unittest discovery. KiCad ERC validator passed with 13 documented errors / 178 warnings; staged placement DRC validator passed with 40 unconnected pads, one documented C11 library override and zero footprint geometry errors. This is not fabrication readiness.
+- Run #7 generated blobs remain immutable: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Added application-owned startup design: bypass generated Board_init/MCAN init; keep FD/BRS/loopback disabled, bounded waits and SW_INIT; retain ePWM OST; no TZA/TZB or TZ route selection.
+- Exact C2000Ware 26.02.00.00.LTS headers were not obtained: TI marks its Linux installer as requiring export approval. Public 26.00.00.00.STS headers are not a substitute. No target adapter or compile claim.
+- Chapter 07 now connects startup phases to CTRL-01/02/03. NO STACK / NO POWER.
+
+
+## Next active task after exact-head PCB diagnosis — 2026-12-03
+
+The previous exact SHA 3e7fa3ec1c5d failed only at schematic-to-PCB pad-net cross-check. Strict schematic validation passed 192 assignments/39 components; PCB U1.50 and U1.52 were swapped. The PCB and regression test now correct/guard those pad nets. Next: inspect new branch SHA and exact-head Push/PR CI once each, do not poll, and confirm PCB cross-check passes. Then continue exact C2000Ware 26.02.00.00.LTS header acquisition/compile-only validation and CTRL-01/02/03 design. Do not implement target adapter until exact headers and hardware default-OFF/gate-driver truth table are verified. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
