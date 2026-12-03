@@ -1,6 +1,6 @@
 # AEL-002 CTRL-01 — F280039C / 100PZ SysConfig pin-mux generation
 
-**Status:** AEL project-specific SysConfig candidate committed; exact CLI generation and full 100-pin comparison are pending the dedicated smoke workflow. Not a firmware release.
+**Status:** TI SysConfig CLI generation and the AEL 100-pin / 15-allocation validator passed in run #7. The generated files are preserved in the immutable workflow artifact; they have not yet been committed as repository source files. Not a firmware release.
 
 ## Target and official toolchain
 
@@ -71,3 +71,18 @@ Only after the workflow succeeds and the artifact is inspected may generated `bo
 - Preserve verified production event values: 24 events at 125/62.5/31.25/15.625 ns; 62.5→15.625 ns 9.827270 µs <15 µs; 31.25→15.625 ns 3.312963 µs <7 µs; legacy 125→31.25 ns 20.0642 µs diagnostic-only. RK2/RK4 pairing guard passed at `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`; MNA 15.625 ns max delta 1.793397 µs and upper phase-2 ON 1.419994 µs.
 - TPS389033DSET remains conditional only on all-inclusive +3V3_MCU 3.267–3.333 V; R1=4.7 kΩ and C10 DNP remain unchanged. KiCad baseline remains ERC 13 errors / 178 warnings, DRC 40 unconnected items, one C11 metadata-only mismatch and zero footprint geometry errors. No fabrication-ready claim.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## Verified generation result — 2026-12-03, run #7
+
+- Workflow run: `47038688318` (TI SysConfig workflow #7), corrected config commit `10778f5a7fe685c6bc84b482ae5ca0a9020f13c0`; conclusion SUCCESS.
+- Artifact: `15687131981`, `ael002-sysconfig-run7.zip`, 42,605 bytes, SHA-256 `97eece017ea517561684ab2fafab8b015cb87b589dcd2c5913749460220d7935`.
+- Inspected AEL-specific outputs under `_temp/ael-sysconfig-generated/`: `board.c` (23,998 bytes; SHA-256 `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`), `board.h` (8,269 bytes; SHA-256 `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`), and `pinmux.csv` (9,256 bytes; SHA-256 `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`). These are distinct from the official TI example output under `_temp/sysconfig-generated/`.
+- Independent archive inspection confirmed exactly 100 unique numeric package rows (pins 1–100) and zero selected `EQEP1_STROBE` assignments. CI's validator reports all 100 package pin names and all 15 CTRL-01 mode/owner assignments match.
+- Scope: this verifies generation and package pinmux mapping only. It does not approve electrical characteristics, external circuitry, PWM timing, MCAN bit timing, encoder electrical interface, GPIO10–13 board roles, firmware safety behavior, or hardware readiness. **NO STACK / NO POWER.**
+- Repository integration status: the immutable artifact and per-file hashes are recorded here, but the three generated source files are not yet present in the repository tree. Do not describe them as committed until their exact bytes are added and re-fetched from GitHub.
+
+## Repository contract test correction — 2026-12-03
+
+- Exact-head PR CI run `47044836293` on `0f3ec94161dc4690c1a9069c85c565526d29da34` failed only in `scaffold`; the other eight jobs succeeded.
+- The test lowercases the entire operator-loop document, then attempted to split on the mixed-case delimiter `## Canonical continuation prompt`. That split could never match the lowercased document, so the active-task count incorrectly included headings later in the file. Corrected the delimiter to `## canonical continuation prompt` in commit `ffe116b94f46e6eccfc29cf9acb91a1598c395fa`. The assertion still requires exactly one active task heading; no requirement was weakened.
