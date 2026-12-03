@@ -102,3 +102,32 @@ t_{shutdown}=t_{comparator}+t_{latch}+t_{driver}+t_{switch}
 - 현재 단계: 문서 설계. 실제 연결, polarity, 임계값, 타이밍 및 보드 전원 조건은 승인되지 않았다.
 
 **안전 경계:** NO STACK / NO POWER. 이 강의는 조립·전원 인가·모터 구동을 허가하지 않는다.
+
+
+## 8. 실제 run #7 생성 코드에서 발견한 위험 기본값
+
+이번에는 설명만 한 것이 아니라 GitHub에 저장한 실제 TI SysConfig 산출물도 확인했다. 생성 파일은 수정하지 않고, 별도 runtime safety 계층에서 위험한 기본값을 통제한다.
+
+| 확인 항목 | 생성 코드의 실제 상태 | 제품 펌웨어 설계 조치 |
+|---|---|---|
+| ePWM 주기 | TBPRD=0 | 제품 PWM 주파수/주기 확정 전에는 운전 설정 금지 |
+| ePWM 카운터 | STOP_FREEZE | 초기화 때 출력 정지 유지 |
+| Trip Zone | 설정 API 호출 없음 | ePWM1/2/3의 A/B에 one-shot trip 구성 필요 |
+| MCAN FD/BRS | 둘 다 true | 제품 기본값은 둘 다 OFF |
+| MCAN loopback | EXTERNAL loopback true | 제품 프로파일은 OFF |
+| MCAN timing | nominal 7/4/3/3, data 3/4/3/3 | 클록·트랜시버·네트워크 계약이 정해진 뒤 재계산 |
+| MCAN 대기 | 무한 대기 3곳 | 각 대기에 deadline과 실패 반환 추가 |
+
+이 표의 숫자는 **생성 코드에서 읽은 값**이지, AEL-002의 승인된 동작 사양이 아니다.
+
+## 9. 무엇이 검증되었고, 무엇이 아직 미정인가
+
+- 검증됨: 생성 산출물의 원본 바이트가 저장소에 보존됨, 100개 패키지 핀 이름 일치, 15개 CTRL-01 할당의 mode/owner 일치, 생성 코드의 Trip Zone 설정 부재와 MCAN 위험 기본값 확인.
+- 아직 검증 불가: 실제 게이트 드라이버의 입력 truth table, TZA/TZB에서 LOW 또는 high-impedance가 의미하는 안전 상태, 최종 TZ 입력 라우팅, 비교기·래치·드라이버의 최악 차단 시간.
+- 이유: 드라이버 부품 번호와 회로 인터페이스가 아직 확정되지 않았다. 따라서 임의의 LOW/ HIGH 동작을 안전하다고 단정하지 않는다.
+
+### 핵심 기억
+
+**핀 배정 성공은 보호 회로 검증 성공이 아니다.** MCU가 PWM을 멈추는 것과 하드웨어가 독립적으로 게이트를 차단하는 것도 서로 다른 검증 항목이다. 실제 드라이버의 truth table과 회로가 확정되기 전까지 Trip Zone 출력 동작은 TBD로 남긴다.
+
+**안전 경계:** NO STACK / NO POWER.
