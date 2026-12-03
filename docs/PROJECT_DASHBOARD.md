@@ -1376,7 +1376,7 @@ The first exact-head CI check for the parent SHA `0891c7a03d4144c613b9341ad9a1a6
 | CTRL-01 schematic | GPIO11/GPIO13 labels swapped to match run #7 | Exact KiCad netlist/ERC/DRC CI still required |
 | Chapter 07 | Added implementation and pin-reconciliation lesson | Korean-first explanation and traceability updated |
 
-The correction aligns GPIO11/PZ52 with Fault B, GPIO12/PZ51 with Fault A, and GPIO13/PZ50 with latch-clear. The root schematic's global-label endpoints and stale explanatory note were corrected. The strict netlist validator already checks U1 package pins 50/51/52. This is a pin-to-net correction only; all four GPIO10–13 board-level electrical roles remain AEL_ASSUMPTION.
+The correction aligns GPIO11/PZ52 with Fault B, GPIO12/PZ51 with Fault A, and GPIO13/PZ50 with latch-clear. The root schematic's global-label endpoints and stale explanatory note were corrected. The strict netlist validator is corrected to expect U1.50=Trip Clear, U1.51=Fault A and U1.52=Fault B. This is a pin-to-net correction only; all four GPIO10–13 board-level electrical roles remain AEL_ASSUMPTION.
 
 Parent SHA 0891c7a... had Push #2003 and PR #2004 SUCCESS. The later runtime and schematic commits are descendants; no prior CI status is transferable. Final exact-head Push/PR CI is checked once at closeout. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
 
@@ -1391,3 +1391,8 @@ Parent SHA 0891c7a... had Push #2003 and PR #2004 SUCCESS. The later runtime and
 ## CTRL-02/03 integration traceability — 2026-12-03
 
 The portable runtime callbacks are now mapped to the existing schematic blocks: GATE_EN through U203, Fault A/B through U201/U202, latch clear through GPIO13, and arm evidence through the CTRL-03 current/bus/temperature AFE plus CTRL-01 eQEP. Diagnostics must include reference/supply and sensor plausibility. No ADC scales or safety thresholds were invented. R201, shunt and RC values remain candidates. This advances the CTRL-01/02/03 design contract but does not prove the physical latch, gate-driver polarity, analog ranges or protection response.
+
+
+## Netlist contract correction — 2026-12-03
+
+A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
