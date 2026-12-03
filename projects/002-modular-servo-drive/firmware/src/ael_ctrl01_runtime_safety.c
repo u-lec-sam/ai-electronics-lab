@@ -6,6 +6,8 @@
 static bool ops_complete(const AEL_SafetyOps *ops)
 {
     return ops != NULL &&
+           ops->enter_critical != NULL &&
+           ops->exit_critical != NULL &&
            ops->assert_gate_disable != NULL &&
            ops->force_all_epwm_ost != NULL &&
            ops->clear_all_epwm_ost != NULL &&
