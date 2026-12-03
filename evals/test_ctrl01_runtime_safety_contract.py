@@ -89,6 +89,15 @@ class Ctrl01RuntimeSafetyContractTests(unittest.TestCase):
         self.assertNotIn('(global_label "TRIP_LATCH_CLEAR_MCU" (shape output) (at 195.58 77.47 0)', schematic)
         self.assertNotIn('(global_label "GATE_FAULT_B_MCU" (shape input) (at 180.34 59.69 90)', schematic)
 
+
+    def test_strict_netlist_validator_uses_run7_package_pin_roles(self):
+        validator = (ROOT / "scripts/validate_ael002_netlist.py").read_text(encoding="utf-8")
+        self.assertIn('pins("U1", [50], "TRIP_LATCH_CLEAR_MCU")', validator)
+        self.assertIn('pins("U1", [51], "GATE_FAULT_A_MCU")', validator)
+        self.assertIn('pins("U1", [52], "GATE_FAULT_B_MCU")', validator)
+        self.assertNotIn('pins("U1", [50], "GATE_FAULT_B_MCU")', validator)
+        self.assertNotIn('pins("U1", [52], "TRIP_LATCH_CLEAR_MCU")', validator)
+
     def test_generated_board_code_hazards_remain_explicitly_guarded(self):
         board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
         self.assertIn("initParams_aelMCAN.fdMode            = true;", board)
