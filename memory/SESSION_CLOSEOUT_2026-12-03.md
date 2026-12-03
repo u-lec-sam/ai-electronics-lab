@@ -117,3 +117,12 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 - DriverLib API signature review records exact prototypes and the source-version caveat: run #7 metadata is C2000Ware 26.02.00.00, while public vendor header cross-check is from the 26.00.00.00.STS main snapshot. Exact 26.02 target compile remains outstanding.
 - Canonical starting SHA typo corrected to `9a8203a9fdd6580221f18eafd351d24a5395f417`.
 - Final exact-head CI is inspected once after closeout commits; no polling and no result transfer across SHAs.
+
+
+## Exact-head CI closeout snapshot
+
+- Exact branch SHA after the implementation and Academy/docs updates: `65840eec048bd0b1b8054dc6563fc437fb6b1554`.
+- Push #2117 / run `47058037256`: QUEUED at the one-time lookup.
+- No exact-head PR-event run was returned. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at its own head.
+- No polling. No CI PASS claimed for host C, Python validators, KiCad exported netlist, ERC or DRC. The direct 100-pin/15-allocation data comparison is not a substitute for those CI checks.
+- This CI status is attached only to SHA 65840eec... and is not inherited by any subsequent documentation commit.
