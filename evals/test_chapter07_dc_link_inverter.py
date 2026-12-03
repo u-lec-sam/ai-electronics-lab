@@ -597,6 +597,14 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertIn("T_can≈T_amb+P_ESR,total×R_th,can-amb", self.chapter)
 
 
+    def test_pwm_command_and_independent_hardware_protection_are_separated(self):
+        self.assertIn("13.1 MCU PWM", self.chapter)
+        self.assertIn("독립 차단 경로", self.chapter)
+        self.assertIn("pin mux PASS ≠ electrical interface PASS", self.chapter)
+        self.assertIn("Trip Zone", self.chapter)
+        self.assertIn("GPIO10", self.chapter)
+        self.assertIn("MCAN", self.chapter)
+
     def test_vendor_examples_are_not_misrepresented_as_ael002_ratings(self):
         self.assertIn("DRV8302는 본 장에서 기능 설명용 저전압 부품 사례일 뿐 iX7 제품 부품 후보가 아니다", self.chapter)
         self.assertIn("AEL-002의 부품 선정값이 아니다", self.chapter)
