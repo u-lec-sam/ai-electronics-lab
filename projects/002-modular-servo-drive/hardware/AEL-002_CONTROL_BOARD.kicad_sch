@@ -576,7 +576,7 @@
  (instances (project "AEL-002_CONTROL_BOARD" (path "/a1002000-0000-4000-8000-000000000001" (page "3"))))
 )
 
-(text "AEL_ASSUMPTION only: GPIO10/PZ93 = gate-enable request; GPIO11/PZ52 = latch-clear request; GPIO12/PZ51 and GPIO13/PZ50 = two isolated fault returns. Confirm all mux selections and safety logic in pinned C2000Ware SysConfig before release." (at 205 198 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d5002000-0000-4000-8000-000000000002"))
+(text "AEL_ASSUMPTION only: GPIO10/PZ93 = gate-enable request; GPIO11/PZ52 = GATE_FAULT_B return; GPIO12/PZ51 = GATE_FAULT_A return; GPIO13/PZ50 = trip-latch-clear request. Matches run #7 generated pinmux allocation; electrical polarity, external bias, isolation and hardware safety remain unverified." (at 205 198 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d5002000-0000-4000-8000-000000000002"))
 
 (wire (pts (xy 172.72 146.05) (xy 172.72 151.13)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000201"))
 (global_label "PWM_UH_MCU" (shape output) (at 172.72 151.13 270) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000201"))
@@ -619,11 +619,11 @@
 (wire (pts (xy 137.16 146.05) (xy 137.16 151.13)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000220"))
 (global_label "GATE_EN_MCU" (shape output) (at 137.16 151.13 270) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000220"))
 (wire (pts (xy 190.50 77.47) (xy 195.58 77.47)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000221"))
-(global_label "TRIP_LATCH_CLEAR_MCU" (shape output) (at 195.58 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000221"))
+(global_label "GATE_FAULT_B_MCU" (shape input) (at 195.58 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000221"))
 (wire (pts (xy 190.50 74.93) (xy 195.58 74.93)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000222"))
 (global_label "GATE_FAULT_A_MCU" (shape input) (at 195.58 74.93 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000222"))
 (wire (pts (xy 180.34 64.77) (xy 180.34 59.69)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000223"))
-(global_label "GATE_FAULT_B_MCU" (shape input) (at 180.34 59.69 90) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000223"))
+(global_label "TRIP_LATCH_CLEAR_MCU" (shape output) (at 180.34 59.69 90) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000223"))
 
 (wire (pts (xy 190.50 102.87) (xy 195.58 102.87)) (stroke (width 0) (type default)) (uuid "d3002000-0000-4000-8000-000000000225"))
 (global_label "JTAG_TMS_MCU" (shape bidirectional) (at 195.58 102.87 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d4002000-0000-4000-8000-000000000225"))
