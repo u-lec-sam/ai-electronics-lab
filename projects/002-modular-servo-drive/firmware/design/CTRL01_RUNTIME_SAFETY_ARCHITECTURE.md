@@ -125,3 +125,34 @@ Until that contract exists:
 ### Repository-side verification
 
 The committed files pass the same 100-pin and 15-allocation comparison as the run #7 CI validator. A regression test now checks the exact three file sizes/SHA-256 values, invokes `scripts/validate_ael002_sysconfig_pinmux.py` against the committed package and generated CSV paths, and guards the known generated MCAN/ePWM hazards against silent reclassification as production-safe code. Exact-head CI is the execution gate for this regression.
+
+
+## 9. Portable host-testable policy core — implementation checkpoint
+
+A portable application-owned policy core has been added, separate from the generated SysConfig directory:
+
+- `firmware/include/ael_ctrl01_runtime_safety.h`
+- `firmware/src/ael_ctrl01_runtime_safety.c`
+
+The core has no TI header dependency. All MCU/peripheral operations are injected through `AEL_SafetyOps`; the target adapter must bind these callbacks to the selected F280039C DriverLib APIs only after the exact DriverLib version and board wiring are reviewed. The generated `board.c/.h` remain immutable.
+
+Implemented policy:
+- `AEL_Safety_Init` calls external gate-disable first, then forces all three ePWM modules into one-shot trip, then applies the MCAN safe-profile callback and runs diagnostics.
+- `AEL_Safety_ReportFault` requests gate-disable and one-shot trip before setting the software fault bits; bits are OR-latched and cannot be cleared by another report.
+- Critical-section enter/exit callbacks are mandatory so the arm transition and set-dominant fault-state update can be serialized against ISR execution. Target implementation must provide interrupt-safe, bounded critical-section hooks.
+- `AEL_Safety_RequestClear` requires explicit acknowledgement, inactive external faults, confirmed independent latch reset and passing diagnostics. It clears ePWM OST while gate-disable remains asserted; it never arms.
+- `AEL_Safety_RequestArm` is a separate explicit transition from READY_DISABLED and requires no latched faults, inactive fault inputs, passing diagnostics, valid current bus/feedback evidence and zero PWM command.
+- `AEL_Safety_Disarm` asserts gate-disable before forcing OST.
+- Default MCAN runtime profile explicitly returns FD=false, BRS=false and external-loopback=false.
+- `AEL_Safety_WaitBounded` uses a monotonic 32-bit tick source and elapsed-time comparison; zero or half-range-and-larger deadlines are rejected.
+
+The host harness is `evals/ctrl01_runtime_safety_host_test.c`; `evals/test_ctrl01_runtime_safety_host.py` compiles it with strict C99 warnings and executes it in CI. This proves the portable policy logic against fake callbacks only. It does **not** prove target register configuration, actual interrupt timing, gate-driver polarity, physical trip routing, or the hardware default-OFF circuit.
+
+Important integration gates remain:
+1. The hardware adapter must assert a physically verified default-OFF path before `Board_init()` or any generated initialization that can touch pins.
+2. The adapter's `force_all_epwm_ost` must force OSHT on ePWM1/2/3 and configure A/B actions only after the gate-driver truth table establishes a verified non-switching state. Until then, the actual TZA/TZB action remains TBD and no arm is permitted.
+3. The MCAN safe callback must explicitly disable FD, BRS and external loopback in the application-owned runtime configuration; generated defaults remain untouched.
+4. Each generated MCAN wait site must be replaced or bypassed by an application-owned bounded initialization path. The generic bounded helper is available, but target-specific polling and error-code integration are not yet implemented.
+5. The target adapter must ensure the independent hardware latch remains dominant even if firmware is stalled inside a critical section.
+
+**Status:** portable policy source and host harness added; exact-head CI is the execution gate. No F280039C target compile, flash, physical assembly, energization, motor drive or HIL is claimed. **NO STACK / NO POWER.**
