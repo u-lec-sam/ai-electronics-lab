@@ -39,6 +39,13 @@ GPIO_ASSUMPTIONS = {
     50: "GPIO13",
 }
 
+GPIO_ASSUMPTION_MUX = {
+    93: ("Table 5-6: GPIO mux 0", "mux 1 EPWM6_A", "mux 3 ADCSOCB0", "mux 5 EQEP1_A", "mux 6 SCIB_TX"),
+    52: ("Table 5-6: GPIO mux 0", "mux 1 EPWM6_B", "mux 3 OUTPUTXBAR7", "mux 5 EQEP1_B", "mux 6 SCIB_RX"),
+    51: ("Table 5-6: GPIO mux 0", "mux 1 EPWM7_A", "mux 3 MCAN_RX", "mux 5 EQEP1_STROBE", "mux 6 SCIB_TX"),
+    50: ("Table 5-6: GPIO mux 0", "mux 1 EPWM7_B", "mux 3 MCAN_TX", "mux 5 EQEP1_INDEX", "mux 6 SCIB_RX"),
+}
+
 MUX_EXPECTED = {
     79: "Table 5-6 mux 1 = EPWM1_A",
     78: "Table 5-6 mux 1 = EPWM1_B",
@@ -87,6 +94,13 @@ def main() -> None:
         assert "AEL_ASSUMPTION" in row["notes"], (
             f"{gpio} allocation must remain AEL_ASSUMPTION until exact SysConfig generation"
         )
+
+    for pin, expected_mux_tokens in GPIO_ASSUMPTION_MUX.items():
+        notes = by_pin[pin]["notes"]
+        for token in expected_mux_tokens:
+            assert token in notes, (
+                f"PZ pin {pin}: missing documented alternate function {token!r}"
+            )
 
     print(
         "PASS F280039C PZ package contract: 100 unique pins; "
