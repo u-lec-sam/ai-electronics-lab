@@ -163,3 +163,19 @@ CLEAR는 고장 원인이 사라졌는지 확인하고 래치된 차단 상태�
 CI의 호스트 시험은 fake callback으로 상태 전이, set-dominant fault bit, CLEAR와 ARM 분리, MCAN FD/BRS/loopback 기본 OFF, bounded wait 성공·timeout을 검사한다. 이는 C 정책 코드의 논리 시험이지, 실제 MCU 핀의 전압이나 MOSFET 차단을 증명하지 않는다.
 
 특히 하드웨어 어댑터가 아직 없다. GPIO10의 실제 active level, 독립 latch의 회로, ePWM TZ 입력 라우팅, TZA/TZB 출력 상태는 선택된 게이트 드라이버의 truth table과 회로도 확인 전까지 TBD다. LOW가 OFF라고 가정하지 않는다. **NO STACK / NO POWER**.
+
+
+## 11. 회로도와 생성 핀맵을 교차 검증한 실제 수정
+
+run #7 SysConfig 결과만 통과했다고 회로도가 자동으로 맞는 것은 아니다. 실제 CTRL-01 MCU 핀에서 나가는 global label을 비교했더니 GPIO11과 GPIO13이 서로 바뀌어 있었다.
+
+| MCU 핀 | 올바른 run #7 기능 | 수정된 KiCad net |
+|---|---|---|
+| GPIO10 / PZ93 | Gate enable 요청 | GATE_EN_MCU |
+| GPIO11 / PZ52 | Fault B 입력 | GATE_FAULT_B_MCU |
+| GPIO12 / PZ51 | Fault A 입력 | GATE_FAULT_A_MCU |
+| GPIO13 / PZ50 | 래치 해제 요청 | TRIP_LATCH_CLEAR_MCU |
+
+GPIO11/13의 라벨을 MCU 심볼의 실제 핀 끝점에서 교환했다. 이는 단순히 표를 바꾼 것이 아니라 회로도 연결을 수정한 것이다. 이제 호스트 회귀검사는 라벨 위치를 확인하고, KiCad CI의 strict netlist 검사는 U1.50/U1.51/U1.52의 실제 pin-to-net 결과를 검사한다.
+
+여기서 중요한 점은 핀 번호 일치가 전기적 안전성 승인을 뜻하지 않는다는 것이다. GPIO10의 active level, fault 입력의 전압/극성, 외부 pull, 절연, 독립 래치 및 TZ 경로는 여전히 별도 설계 검토가 필요하다.
