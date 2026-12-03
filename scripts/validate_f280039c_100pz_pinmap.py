@@ -40,17 +40,17 @@ GPIO_ASSUMPTIONS = {
 }
 
 MUX_EXPECTED = {
-    79: "GPIO0 mux 1 = EPWM1_A",
-    78: "GPIO1 mux 1 = EPWM1_B",
-    77: "GPIO2 mux 1 = EPWM2_A",
-    76: "GPIO3 mux 1 = EPWM2_B",
-    75: "GPIO4 mux 1 = EPWM3_A",
-    89: "GPIO5 mux 1 = EPWM3_B",
-    97: "GPIO6 mux 6 = EQEP1_A",
-    84: "GPIO7 mux 5 = EQEP1_B",
-    90: "GPIO9 mux 5 = EQEP1_INDEX",
-    44: "GPIO60 mux 3 = MCAN_TX",
-    91: "GPIO61 mux 3 = MCAN_RX",
+    79: "Table 5-6 mux 1 = EPWM1_A",
+    78: "Table 5-6 mux 1 = EPWM1_B",
+    77: "Table 5-6 mux 1 = EPWM2_A",
+    76: "Table 5-6 mux 1 = EPWM2_B",
+    75: "Table 5-6 mux 1 = EPWM3_A",
+    89: "Table 5-6 mux 1 = EPWM3_B",
+    97: "Table 5-6 mux 6 = EQEP1_A",
+    84: "Table 5-6 mux 5 = EQEP1_B",
+    90: "Table 5-6 mux 5 = EQEP1_INDEX",
+    44: "Table 5-6 mux 3 = MCAN_TX",
+    91: "Table 5-6 mux 3 = MCAN_RX",
 }
 
 
