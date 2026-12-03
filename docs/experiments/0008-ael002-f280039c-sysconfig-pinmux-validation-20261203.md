@@ -145,4 +145,9 @@ The exact run #7 generated sources remain immutable. No firmware flashing, hardw
 
 A direct MCU-pin/global-label review found that the root KiCad schematic had retained the pre-run-#7 mapping for GPIO11 and GPIO13. The strict netlist contract and actual generated Pinmux CSV require GPIO11/PZ52=GATE_FAULT_B_MCU and GPIO13/PZ50=TRIP_LATCH_CLEAR_MCU. The root schematic labels and explanatory note were corrected; GPIO12/PZ51=GATE_FAULT_A_MCU and GPIO10/PZ93=GATE_EN_MCU remain unchanged.
 
-A regression was added to evals/test_ctrl01_runtime_safety_contract.py for the schematic pin-endpoint labels. The strict netlist validator already checks U1.50/U1.51/U1.52 assignments on KiCad-exported netlist. CI on the resulting exact SHA is required to establish the actual KiCad netlist/ERC/DRC result. This is a logical net reconciliation only; GPIO10–13 remain AEL_ASSUMPTION. NO STACK / NO POWER.
+A regression was added to evals/test_ctrl01_runtime_safety_contract.py for the schematic pin-endpoint labels. The strict netlist validator now expects U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU on the KiCad-exported netlist. CI on the resulting exact SHA is required to establish the actual KiCad netlist/ERC/DRC result. This is a logical net reconciliation only; GPIO10–13 remain AEL_ASSUMPTION. NO STACK / NO POWER.
+
+
+## Netlist contract correction — 2026-12-03
+
+A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
