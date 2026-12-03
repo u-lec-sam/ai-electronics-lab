@@ -34,3 +34,13 @@
 - No physical assembly, stack, energization, flashing, motor drive or HIL.
 - **NO STACK / NO POWER.**
 - KiCad baseline remains preliminary and not fabrication-ready; do not transfer previous ERC/DRC outcomes to a new SHA.
+
+
+## Update after actual integration
+
+- Run #7 artifact files are now committed and re-fetched; exact SHA-256 and byte counts match the original artifact. Git blob IDs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Committed-path pinmux validator PASS: 100 package pin names, 100 generated pin rows, 15 selected mode/owner allocations.
+- New regression test checks all file hashes and reruns the Python validator in unittest discovery.
+- CTRL-01 runtime design and Academy companion now include exact generated source facts and the unresolved gate-driver truth-table gate.
+- The gate-driver part number and schematic are not frozen, so TZA/TZB output truth-table validation remains TBD. Do not assume LOW means OFF.
+- Current exact-head CI will be checked once after final commits; starting SHA Push #1967 / PR #1968 were in progress and are not transferable to later SHAs.
