@@ -102,17 +102,18 @@ bool AEL_Safety_RequestClear(AEL_Safety *safety, bool explicit_ack)
         return false;
     }
 
+    critical_enter(safety);
     if (!safety->ops.assert_gate_disable(safety->ops.context) ||
         !safety->ops.external_faults_inactive(safety->ops.context) ||
         !safety->ops.external_latch_reset_confirmed(safety->ops.context) ||
         !safety->ops.diagnostics_pass(safety->ops.context) ||
         !safety->ops.clear_all_epwm_ost(safety->ops.context)) {
+        critical_exit(safety);
         latch_fault(safety, AEL_FAULT_RUNTIME);
         return false;
     }
 
     safety->trip_active = false;
-    critical_enter(safety);
     safety->fault_bits = AEL_FAULT_NONE;
     safety->state = AEL_SAFETY_READY_DISABLED;
     critical_exit(safety);
@@ -166,7 +167,11 @@ bool AEL_Safety_Disarm(AEL_Safety *safety)
 
     safety->trip_active = true;
     critical_enter(safety);
-    safety->state = AEL_SAFETY_READY_DISABLED;
+    if (safety->fault_bits == AEL_FAULT_NONE) {
+        safety->state = AEL_SAFETY_READY_DISABLED;
+    } else {
+        safety->state = AEL_SAFETY_FAULT_LATCHED;
+    }
     critical_exit(safety);
     return true;
 }
