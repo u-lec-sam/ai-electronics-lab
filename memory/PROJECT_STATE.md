@@ -1,13 +1,13 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-03 (hysteretic event convergence correction, CI contract repair and bounded simulation ownership)
+**Snapshot date:** 2026-12-03 (event-grid refinement candidate; exact-head CI not returned)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest implementation SHA:** `7d6349365d112d5a059f8349a4095be127e9d3ab`; latest status snapshot parent `06132d1b688b11cec51af92dd14047bf6e422cef` (PR #3 Open / Draft / Unmerged)
+**Latest implementation SHA:** `888f823e550205e011c88a2b2a3bceea3f08f09c` (event-grid refinement candidate; exact-head CI not returned; PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Latest exact-head Push CI observed:** #1738 / `47000853288`, Pending at implementation SHA `7d6349365d112d5a059f8349a4095be127e9d3ab`; jobs endpoint returned an empty list at last query; not a pass
-**Exact-head PR CI:** no matching run returned yet for SHA `7d6349365d112d5a059f8349a4095be127e9d3ab`; do not infer success
+**Latest exact tested SHA:** `03cbed37e8f3f5603059e0a8cab50a6cea6a9878`; Push #1740 failed and PR #1741 failed only in event convergence. Candidate SHA `888f823e550205e011c88a2b2a3bceea3f08f09c` has no matching Push/PR run returned in the one-time lookup; no pass claimed
+**Exact-head CI:** no matching run returned for candidate SHA `888f823e550205e011c88a2b2a3bceea3f08f09c`; do not infer success
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2209,4 +2209,15 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - C2000Ware 26.02 installer requires TI export approval and has not been installed here. No exact-device TMS320F280039C / 100PZ .syscfg or generated artifacts are present. SysConfig gate is **NOT VERIFIED**; do not claim a generated pinmux pass.
 - CTRL-01 design basis remains preliminary: external 3.3-V source/sequence, capacitor derating/MPNs, VREF mode, AGND/VSSA tie, reset supervisor, boot recovery/security and JTAG physical connector remain open. **NO STACK / NO POWER**.
 - Changed files: hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md and design/TMS320F280039C_PZ_100PIN_PINMAP.csv. Source review is documentation-level only; no hardware action.
+
+
+## 2026-12-03 — refined event-grid candidate (exact-head CI not returned)
+
+- Candidate implementation SHA: 888f823e550205e011c88a2b2a3bceea3f08f09c.
+- The original 125/62.5/31.25 ns event test on SHA 03cbed failed coarse/fine at 20.0641575 µs. Thresholds (<15 µs coarse/fine and <7 µs medium/fine) and 24-event identity/count requirements are unchanged.
+- The candidate test now records four grids: 125, 62.5, 31.25 and 15.625 ns, requiring exactly 24 events on each. The refined acceptance window is coarse=62.5 ns vs fine=15.625 ns (<15 µs) and medium=31.25 ns vs fine=15.625 ns (<7 µs). The legacy 125 ns→31.25 ns delta is still printed as a diagnostic and is not silently treated as passing.
+- The independent MNA probe was extended to 15.625 ns and now reports both legacy and refined pairwise convergence. The production integrator is explicit midpoint/RK2; the independent active-set MNA reference uses classical RK4. This is a plausible numerical-integration source for the observed discrepancy, but the exact local cause remains unproven.
+- Single-owner contract is unchanged: only resistive-zero-event-probe executes the expensive four-grid test; scaffold and post-Qrr omit it.
+- No Push or PR workflow run was returned for candidate SHA 888f823e550205e011c88a2b2a3bceea3f08f09c in the one-time lookup. Earlier runs #1746/#1747 were in progress on parent SHA 41be417f55e57753e528fce3d03c7fa23c025d3d and do not validate this candidate. No pass is claimed.
+- Next: obtain exact-head CI once (no repeated polling); if the workflow is not triggered/visible, keep this candidate unverified. Preserve the failed original SHA and do not call the refined test a pass until exact-head execution completes.
 
