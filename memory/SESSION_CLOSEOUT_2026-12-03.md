@@ -69,7 +69,7 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 - Confirmed requested starting SHA 0891c7a03d4144c613b9341ad9a1a664c348dec6; exact-head Push #2003 / 47051904196 and PR #2004 / 47051912233 both SUCCESS. No repeated polling.
 - Added portable C safety policy API/source, host C harness, and Python strict-C99 build/run test. Target hardware is injected by callbacks; generated board.c/.h remain untouched.
 - Mandatory critical-section hooks serialize arm/clear/disarm state transitions with fault reporting. Core uses gate-disable before ePWM OST, explicit clear separate from arm, zero-PWM and valid evidence before arm, MCAN FD/BRS/loopback OFF defaults, and a wrap-safe bounded wait helper.
-- Found and fixed an actual schematic mismatch: old GPIO11 latch-clear / GPIO13 Fault B labels conflicted with run #7 pinmux and strict netlist validator. Corrected root schematic and capture report: GPIO11/PZ52=Fault B, GPIO12/PZ51=Fault A, GPIO13/PZ50=Trip-latch clear. Added endpoint regression. The exported KiCad netlist still must pass CI.
+- Found and fixed an actual schematic mismatch: old GPIO11 latch-clear / GPIO13 Fault B labels conflicted with run #7 pinmux and strict netlist validator. Corrected root schematic and capture report: GPIO11/PZ52=Fault B, GPIO12/PZ51=Fault A, GPIO13/PZ50=Trip-latch clear. Added endpoint regression and corrected the strict netlist validator to expect U1.50=Trip Clear, U1.51=Fault A and U1.52=Fault B. The exported KiCad netlist still must pass CI.
 - Updated Chapter 07 companion, CTRL-01 runtime architecture, experiment #0008, capture report, PROJECT_STATE, dashboard and operator loop.
 - Re-fetched generated board.c/.h/pinmux.csv: blob IDs match exact recorded SysConfig run #7 artifact objects. Generated source unchanged.
 - Intermediate SHA 3aa6ed8585a85dfbe4bc15646cda72dda34e326c Push #2025 / 47055285986 and PR #2026 / 47055292866 were PENDING at their single check; later schematic/docs/test commits followed, so do not transfer.
@@ -88,3 +88,8 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 ## CTRL-02/03 traceability addendum
 
 Mapped runtime callbacks to U203 gate-enable, U201/U202 fault returns, GPIO13 latch-clear, CTRL-03 phase-current/bus/temperature AFE, and CTRL-01 eQEP. Updated circuit design and Academy notes. No sensor scales, limits or interface standards were invented; R201, shunt and ADC RC values remain candidates.
+
+
+## Netlist contract correction — 2026-12-03
+
+A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
