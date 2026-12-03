@@ -2,16 +2,15 @@
 
 **Snapshot date:** 2026-12-03 (event-grid refinement candidate; exact-head CI not returned)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
-**Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
+**Candidate branch:** `agent/ael-002-48v-modular-servo-brief` — branch HEAD `88ed2715e0c3aac81e7ec6acb59d352419333c90`
 **Latest implementation SHA:** `888f823e550205e011c88a2b2a3bceea3f08f09c` (event-grid refinement candidate; exact-head CI not returned; PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Latest exact tested SHA:** `03cbed37e8f3f5603059e0a8cab50a6cea6a9878`; Push #1740 failed and PR #1741 failed only in event convergence. Candidate SHA `888f823e550205e011c88a2b2a3bceea3f08f09c` has no matching Push/PR run returned in the one-time lookup; no pass claimed
-**Exact-head CI:** no matching run returned for candidate SHA `888f823e550205e011c88a2b2a3bceea3f08f09c`; do not infer success
+**Exact-head CI on branch HEAD `88ed2715e0c3aac81e7ec6acb59d352419333c90`:** Push #1766 / `47008086511` Pending; PR #1767 / `47008089824` Pending; both jobs endpoints empty on first inspection. No pass claimed.
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
-**Validation status:** parenthesis/string balance and manual connectivity audits passed. KiCad CLI unavailable in authoring environment. KiCad netlist export, ERC and DRC remain **pending exact-head CI**; no electrical validation pass is claimed. PCB remains prior 14-footprint placement-only, unrouted.
+**Validation status:** KiCad CLI netlist export, validators, hierarchical ERC and placement-DRC job succeeded on SHA `03cbed37e8f3f5603059e0a8cab50a6cea6a9878` (Push #1740 / PR #1741); not transferred to branch HEAD `88ed2715`. Exact-head #1766/#1767 remain pending with empty jobs. PCB remains placement-only, unrouted; no electrical release is claimed.
 **Active priority:** verify exact-head CI after event interpolation and scaffold-contract corrections. The 24-event resistive-load test now uses linearly interpolated hysteresis-threshold crossings and compares events by (group, phase, action); 15 µs coarse/fine and 7 µs medium/fine limits remain. The canonical event test is owned only by resistive-zero-event-probe; generic scaffold and post-Qrr slices delegate it to avoid repeated simulations. Exact Push #1732 is Pending; matching PR CI not yet returned. KiCad remains a separate gate; CTRL-01 power/reset/boot and exact 100PZ SysConfig gates remain open. GPIO10–13 remain AEL_ASSUMPTION.
 **Safety/review:** PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
 
@@ -2221,3 +2220,13 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - No Push or PR workflow run was returned for candidate SHA 888f823e550205e011c88a2b2a3bceea3f08f09c in the one-time lookup. Earlier runs #1746/#1747 were in progress on parent SHA 41be417f55e57753e528fce3d03c7fa23c025d3d and do not validate this candidate. No pass is claimed.
 - Next: obtain exact-head CI once (no repeated polling); if the workflow is not triggered/visible, keep this candidate unverified. Preserve the failed original SHA and do not call the refined test a pass until exact-head execution completes.
 
+
+## 2026-12-03 — exact-head candidate CI #1766 / #1767
+
+- Current inspected branch HEAD at this status capture: 88ed2715e0c3aac81e7ec6acb59d352419333c90 (documentation closeout); event-test implementation candidate: 888f823e550205e011c88a2b2a3bceea3f08f09c.
+- Exact-head Push #1766 / run 47008086511: Pending; first jobs query returned an empty list.
+- Matching PR #1767 / run 47008089824: Pending; first jobs query returned an empty list.
+- Each run and jobs endpoint was inspected once. No repeated polling. No pass is claimed.
+- Previous completed exact test SHA 03cbed37e8f3f5603059e0a8cab50a6cea6a9878 remains failed in event convergence; those results are not transferred to 88ed.
+- Candidate test code retains four grids and 24-event assertions; refined acceptance comparisons and legacy diagnostic are recorded above. Exact-head numerical outcome is pending.
+- KiCad job previously succeeded on 03cbed, but exact-head 88ed KiCad validation is still pending; do not transfer old SHA results.
