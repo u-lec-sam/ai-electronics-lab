@@ -2509,3 +2509,11 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Run #7 generated board.c/.h/pinmux.csv were re-fetched; Git blob IDs still exactly match their artifact source objects (board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944). Generated files were not modified.
 - The first exact-head check after runtime core code at SHA 3aa6ed8585a85dfbe4bc15646cda72dda34e326c returned Push #2025 / 47055285986 PENDING and PR #2026 / 47055292866 PENDING. Later schematic/test/doc commits followed; do not transfer those results. A single exact-head check is required on the final closeout SHA.
 - The C core is portable policy only: no TI target adapter or target compile, no proven physical default-OFF, no selected gate-driver truth table/TZA/TZB action/TZ route. Generated MCAN's three unbounded waits still require application-owned bounded integration. **NO STACK / NO POWER.**
+
+
+## Pre-closeout CI boundary — 2026-12-03
+
+- Latest checked SHA before this state-note update: `0e3704b28cc22de62f4a43402978b42fa60a5a58`; Push #2042 / run `47055903627` was IN_PROGRESS and PR #2043 / run `47055907738` was PENDING at the one-time lookup. No polling.
+- This note and the immediately preceding callback-contract correction are descendants of that SHA. Their CI result must be checked against the final branch HEAD once; do not transfer #2042/#2043 status.
+- New host harness and KiCad schematic pin-map regression have not yet been observed passing on an exact SHA. Do not claim either test passed until CI confirms.
+- Run #7 generated-file blob identities remain verified; no generated file changed.
