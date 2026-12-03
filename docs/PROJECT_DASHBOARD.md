@@ -1386,3 +1386,8 @@ Parent SHA 0891c7a... had Push #2003 and PR #2004 SUCCESS. The later runtime and
 - Exact SHA `0e3704b28cc22de62f4a43402978b42fa60a5a58`: Push #2042 / `47055903627` IN_PROGRESS; PR #2043 / `47055907738` PENDING at the single check.
 - Later callback-contract and project-state updates created descendant commits; their exact-head CI must be checked once at closeout. No polling.
 - Host C compile/run and corrected KiCad netlist mapping remain unverified until the exact final SHA's CI results are available.
+
+
+## CTRL-02/03 integration traceability — 2026-12-03
+
+The portable runtime callbacks are now mapped to the existing schematic blocks: GATE_EN through U203, Fault A/B through U201/U202, latch clear through GPIO13, and arm evidence through the CTRL-03 current/bus/temperature AFE plus CTRL-01 eQEP. Diagnostics must include reference/supply and sensor plausibility. No ADC scales or safety thresholds were invented. R201, shunt and RC values remain candidates. This advances the CTRL-01/02/03 design contract but does not prove the physical latch, gate-driver polarity, analog ranges or protection response.
