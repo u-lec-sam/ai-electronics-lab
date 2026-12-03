@@ -1,0 +1,81 @@
+/**
+ * AI Electronics Lab — AEL-002 CTRL-01 pin-mux candidate.
+ *
+ * Device: TMS320F280039C, 100-pin PZ.
+ * Purpose: generated pin-mux/code scaffold only. This file does not select
+ * PWM operating frequency, MCAN bit timing, transceiver, encoder electrical
+ * standard, or final gate-interface behavior.
+ *
+ * GPIO10–GPIO13 are deliberately retained as AEL_ASSUMPTION board signals.
+ * Output defaults are LOW for GATE_EN and TRIP_LATCH_CLEAR in this candidate.
+ *
+ * @cliArgs --device "F28003x" --part "F28003x_100PZ" --package "100PZ" --context "system"
+ * @v2CliArgs --device "TMS320F280039C" --package "100PZ" --context "system"
+ */
+
+// Six PWM outputs — official TI F28003x ePWM module and pin assignment API.
+const epwm = scripting.addModule("/driverlib/epwm.js", {}, false);
+const epwm1 = epwm.addInstance();
+const epwm2 = epwm.addInstance();
+const epwm3 = epwm.addInstance();
+
+epwm1.$name = "aelEPWM1";
+epwm1.epwm.$assign = "EPWM1";
+epwm1.epwm.epwm_aPin.$assign = "GPIO0";
+epwm1.epwm.epwm_bPin.$assign = "GPIO1";
+
+epwm2.$name = "aelEPWM2";
+epwm2.epwm.$assign = "EPWM2";
+epwm2.epwm.epwm_aPin.$assign = "GPIO2";
+epwm2.epwm.epwm_bPin.$assign = "GPIO3";
+
+epwm3.$name = "aelEPWM3";
+epwm3.epwm.$assign = "EPWM3";
+epwm3.epwm.epwm_aPin.$assign = "GPIO4";
+epwm3.epwm.epwm_bPin.$assign = "GPIO5";
+
+// Incremental encoder interface — TI F28003x eQEP1 pin allocation.
+const eqep = scripting.addModule("/driverlib/eqep.js", {}, false);
+const eqep1 = eqep.addInstance();
+eqep1.$name = "aelEQEP1";
+eqep1.eqep.$assign = "EQEP1";
+eqep1.eqep.eqep_aPin.$assign = "GPIO6";
+eqep1.eqep.eqep_bPin.$assign = "GPIO7";
+eqep1.eqep.eqep_indexPin.$assign = "GPIO9";
+
+// MCAN controller pins only. Bus timing, FD/BRS policy, filters and external
+// transceiver remain unselected pending the CTRL-01 connector contract.
+const mcan = scripting.addModule("/driverlib/mcan.js", {}, false);
+const mcan1 = mcan.addInstance();
+mcan1.$name = "aelMCAN";
+mcan1.mcan.$assign = "MCANA";
+mcan1.mcan.mcan_txPin.$assign = "GPIO60";
+mcan1.mcan.mcan_rxPin.$assign = "GPIO61";
+
+// Candidate low-voltage GPIO contracts. No internal pull is forced because
+// external isolator outputs and their bias networks are not yet selected.
+const gpio = scripting.addModule("/driverlib/gpio.js", {}, false);
+
+const gateEnable = gpio.addInstance();
+gateEnable.$name = "aelGateEnable";
+gateEnable.direction = "GPIO_DIR_MODE_OUT";
+gateEnable.writeInitialValue = true;
+gateEnable.initialValue = 0;
+gateEnable.gpioPin.$assign = "GPIO10";
+
+const gateFaultB = gpio.addInstance();
+gateFaultB.$name = "aelGateFaultB";
+gateFaultB.direction = "GPIO_DIR_MODE_IN";
+gateFaultB.gpioPin.$assign = "GPIO11";
+
+const gateFaultA = gpio.addInstance();
+gateFaultA.$name = "aelGateFaultA";
+gateFaultA.direction = "GPIO_DIR_MODE_IN";
+gateFaultA.gpioPin.$assign = "GPIO12";
+
+const tripLatchClear = gpio.addInstance();
+tripLatchClear.$name = "aelTripLatchClear";
+tripLatchClear.direction = "GPIO_DIR_MODE_OUT";
+tripLatchClear.writeInitialValue = true;
+tripLatchClear.initialValue = 0;
+tripLatchClear.gpioPin.$assign = "GPIO13";

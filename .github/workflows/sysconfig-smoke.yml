@@ -110,6 +110,44 @@ jobs:
           test -n "$pinmux_csv"
           test -s "$pinmux_csv"
           grep -Ei 'GPIO0|EPWM1' "$pinmux_csv"
+      - name: Generate AEL CTRL-01 configuration for exact TMS320F280039C / 100PZ
+        run: |
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          sdk="$RUNNER_TEMP/c2000ware"
+          config="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg"
+          out="$RUNNER_TEMP/ael-sysconfig-generated"
+          test -s "$config"
+          grep -F '@v2CliArgs' "$config"
+          mkdir -p "$out"
+          node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$config"
+          find "$out" -maxdepth 2 -type f -printf '%P\\n'
+          test -s "$out/board.c"
+          test -s "$out/board.h"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          python3 scripts/validate_ael002_sysconfig_pinmux.py \
+            --package-csv projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv \
+            --generated-pinmux "$pinmux_csv"
+      - name: Generate AEL CTRL-01 configuration for exact TMS320F280039C / 100PZ
+        run: |
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          sdk="$RUNNER_TEMP/c2000ware"
+          config="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg"
+          out="$RUNNER_TEMP/ael-sysconfig-generated"
+          test -s "$config"
+          grep -F '@v2CliArgs' "$config"
+          mkdir -p "$out"
+          node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$config"
+          find "$out" -maxdepth 2 -type f -printf '%P\\n'
+          test -s "$out/board.c"
+          test -s "$out/board.h"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          python3 scripts/validate_ael002_sysconfig_pinmux.py \
+            --package-csv projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv \
+            --generated-pinmux "$pinmux_csv"
       - name: Upload exact-package SysConfig smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,6 +156,10 @@ jobs:
           path: |
             ${{ runner.temp }}/sysconfig-cli-help.txt
             ${{ runner.temp }}/sysconfig-generated/**
+            ${{ runner.temp }}/ael-sysconfig-generated/**
+            ${{ github.workspace }}/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg
+            ${{ runner.temp }}/ael-sysconfig-generated/**
+            ${{ github.workspace }}/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg
             ${{ runner.temp }}/c2000ware/.metadata/sdk.json
             ti-sysconfig-installer-url.txt
           if-no-files-found: warn
