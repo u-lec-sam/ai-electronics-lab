@@ -667,3 +667,10 @@ The current active task now includes explicit callback ownership across CTRL-01/
 ## Strict pin-net contract correction — 2026-12-03
 
 A stale expectation was also present in scripts/validate_ael002_netlist.py. The correct U1 package mapping is pin 50 = Trip Clear (GPIO13/PZ50), pin 51 = Fault A (GPIO12/PZ51), pin 52 = Fault B (GPIO11/PZ52). The validator and regression test now match the corrected schematic and run #7 pinmux. Exact KiCad netlist CI remains the proof gate.
+
+
+## Active task update — exact-head CI and DriverLib startup review
+
+Starting SHA `9a8203a9fdd6580221f18eafd351d24a5395f417` had Push #2083 / `47056644939` and PR #2084 / `47056653124` both IN_PROGRESS at one inspection. Do not poll. All generated run #7 blobs remain identical. Direct committed-data comparison passed 100 package-pin names and 15 allocations; Python validator/strict netlist execution and C host test are still unverified until exact-head CI completes.
+
+DriverLib signatures and semantics are recorded in `projects/002-modular-servo-drive/firmware/design/F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md`. A safe startup must not call generated `Board_init()` unchanged because it invokes generated MCAN init, which enables FD/BRS/external loopback and enters NORMAL after unbounded waits. Bypass that generated MCAN path in the future application-owned orchestrator. Do not implement TZA/TZB actions or final TZ routing until the exact gate-driver truth table is available. Exact 26.02 package header compile remains required. NO STACK / NO POWER.
