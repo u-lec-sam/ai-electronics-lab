@@ -2278,3 +2278,15 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Matching PR CI: no run returned for this SHA in the one-time lookup.
 - No repeated polling. No pass is claimed. The current event-test implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c; exact-head numerical result remains unverified.
 - This status record is a documentation-only closeout after the checked HEAD; the resulting docs commit is a new descendant and has not been separately CI-checked.
+
+
+
+## Latest CI and closeout boundary — 2026-12-03
+
+- Source SHA 8114b0e541f8f9fd94e0a4f7e75bcc9d6730449: Push #1784 / 47008394429 SUCCESS and PR #1786 / 47008398639 SUCCESS; all nine jobs passed.
+- Follow-up code SHA 0a21809f8fb20b310a654bb778d2ede44702e433 removes the extra 125→62.5 ns acceptance assertion and adds upper-phase-2 turn-on RK2/RK4 local waveform samples. These follow-up code changes are not included in the 8114b0e5 CI result.
+- Documentation/design HEAD 060828f8cf3bb0b25e18e35c0513bc4d93e6b039: Push #1804 / 47015215804 Pending; PR #1805 / 47015220132 Pending. First jobs query: Push jobs in progress (all nine); PR jobs list empty. No repeated polling.
+- KiCad artifact for 8114b0e5: ERC 13 errors / 178 warnings; DRC 40 unconnected pads, 1 footprint mismatch warning, 0 footprint errors. Workflow KiCad job success does not mean clean ERC/DRC or routed/fabrication-ready PCB.
+- SysConfig correction: TI standalone SysConfig 1.29.1.4896 is publicly listed and standalone PinMux use is supported; C2000Ware 26.02 installer export approval is not a prerequisite claim for PinMux. F28003x_100PZ is the documented device/part selection. No .syscfg or generated board.c/.h/Pinmux.csv exists yet; exact mux verification remains NOT VERIFIED.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
+- The documentation-only closeout commit that follows this snapshot is not covered by #1804/#1805; do not transfer CI to that descendant.
