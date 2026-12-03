@@ -133,3 +133,13 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 - SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / run `47058149929` IN_PROGRESS; PR #2128 / run `47058158636` PENDING at the one-time lookup.
 - PR #3 Open/Draft/Unmerged at that SHA; PR #4 Open/Draft/Unmerged. No polling or merge.
 - No host C, Python validator or KiCad netlist/ERC/DRC PASS is claimed. Subsequent state/dashboard/operator-loop metadata updates are docs-only descendants; they do not inherit this CI result.
+
+
+## Exact-head CI diagnosis and PCB pad-net correction — 2026-12-03
+
+- Starting branch HEAD `3e7fa3ec1c5d9fdfb0df3395760622156b1bc98e`: Push #2135 / run `47058232295` and PR #2136 / run `47058239090` each inspected once; both failed on this exact SHA. No polling. PR #3/#4 Open/Draft/Unmerged.
+- Job logs: strict schematic netlist validation PASS (192 assignments / 39 components); PCB cross-check failed only because U1.50 had Fault B and U1.52 had Trip Clear. Corrected PCB pads 50/52 only; added regression for U1.50/51/52.
+- Scaffold passed host C runtime safety and Python pinmux validator. ERC staged validator passed (13 documented errors / 178 warnings); placement DRC staged validator passed (40 unconnected, one C11 override, zero footprint geometry errors). Not fabrication ready.
+- Immutable run #7 blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- App-owned startup design committed; generated Board_init/MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT retained. TZA/TZB and TZ route TBD.
+- Exact C2000Ware 26.02.00.00.LTS headers not obtained because TI installer requires export approval. Public 26.00.00.00.STS is not a substitute. No target adapter/compile claim. Chapter 07 updated. NO STACK / NO POWER.
