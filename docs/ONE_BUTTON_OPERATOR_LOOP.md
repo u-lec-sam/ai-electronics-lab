@@ -29,7 +29,7 @@
 
 ### Hysteretic event convergence and exact-head CI verification — highest priority
 
-Code candidate: 7d6349365d112d5a059f8349a4095be127e9d3ab.
+Code candidate: 03cbed37e8f3f5603059e0a8cab50a6cea6a9878 (Push #1740 / PR #1741 event-convergence failure; do not treat as validated).
 
 Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
 
@@ -401,3 +401,10 @@ SPRSP61C Rev.C confirms GPIO10/11/12/13 on 100-PZ pins 93/52/51/50 and relevant 
 - 한 응답의 원격 호출은 bounded batch로 제한하고, 각 batch 뒤 사용자에게 검증된 결과를 제공한다. 오류/지연 시 무한 재시도하지 말고 마지막 성공 SHA, 마지막 성공 호출, 실패 원인을 남긴다.
 - 중복 비용 큰 시뮬레이션을 probe job과 full test job에서 무조건 재실행하지 않는다. 한 곳에서 계산하고 다른 job은 artifact/compact metrics를 소비하거나 테스트 범위를 분리한다. coverage 손실 없이 설계를 검증한 뒤 적용한다.
 - 2026-12-03 조사: Push #1726 / PR #1727은 SHA 409d22e에서 약 3분 만에 완료. 밤샘으로 보인 지연은 GitHub Actions 실행시간이 아니며, 현재 증거만으로 도구 오케스트레이션의 정확한 내부 원인을 단정할 수 없다. 따라서 CI 대기 탓으로 돌리지 않는다.
+
+
+## 2026-12-03 — exact-head #1740/#1741 failure triage
+
+Push #1740 (47000986114) on `03cbed37e8f3f5603059e0a8cab50a6cea6a9878` and matching PR #1741 (47000996582) on merge commit `f840f06cabfe2e17e33c5b04301dd9f303ff07ff` both failed only in `resistive-zero-event-probe`. Three simulations each yielded 24 events; identity/count match passes, but coarse/fine max delta is 20.0641575 µs against the unchanged <15 µs requirement. Scaffold, MNA, KiCad and all other isolated probes passed. MNA timestep convergence is materially tighter than the production midpoint trajectory, so diagnose the solver trajectory (worst event upper/phase 2/on) rather than altering event matching or thresholds. Each CI run inspected once; no polling.
+
+Next action: isolate the midpoint-vs-active-set-MNA trajectory discrepancy around upper phase 2 ON, preserving KCL and all six diode constraints; then resume CTRL-01 power/reset/boot and exact PZ SysConfig mux verification. GPIO10–13 remain AEL_ASSUMPTION. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
