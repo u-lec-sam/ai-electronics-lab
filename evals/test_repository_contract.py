@@ -77,7 +77,7 @@ class RepositoryContractTests(unittest.TestCase):
                 )
         self.assertIn("접근하지 않습니다", operator)
         self.assertIn("docs/language_policy.md", operator)
-        self.assertEqual(operator.count("### ael-002 native kicad exact-head validation and ctrl-01 completion"), 1)
+        self.assertEqual(operator.count("### hysteretic event convergence and exact-head ci verification"), 1)
 
     def test_korean_first_language_policy_is_canonical(self):
         policy_path = ROOT / "docs/LANGUAGE_POLICY.md"
@@ -595,7 +595,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("NO COPPER / PLACEMENT CHECKPOINT ONLY", board)
         drc_gate = (ROOT / "scripts/validate_ael002_placement_drc.py").read_text(encoding="utf-8")
         self.assertIn('"unconnected_items", "lib_footprint_mismatch"', drc_gate)
-        self.assertIn("!=40", drc_gate)
+        self.assertIn("!= 40", drc_gate)
         self.assertTrue((base / "fp-lib-table").is_file())
         self.assertTrue((base / "sym-lib-table").is_file())
         self.assertIn("NO STACK / NO POWER", sch.read_text(encoding="utf-8"))

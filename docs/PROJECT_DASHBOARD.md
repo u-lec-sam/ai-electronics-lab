@@ -12,14 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837` (event convergence / CI contract code candidate; exact-head CI pending) |
+| 현재 PR #3 HEAD | `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` (documentation closeout on event convergence / CI contract code; latest exact-head CI queued) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | exact-head Push #1732 / matching PR CI 확인 및 이벤트 수렴·scaffold 수정 결과 검증; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| exact-head Push CI | #1732 / `47000283793` — `fd6c0b72`, Pending at last query |
-| exact-head PR CI | matching run not returned at last query; no pass claimed |
+| exact-head Push CI | #1734 / `47000569031` — `e64ed24f`, Queued at last query |
+| exact-head PR CI | matching run not returned for `e64ed24f` at last query; no pass claimed |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
@@ -1031,3 +1031,6 @@ TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms GPIO10–13 package pins
 다음 작업: 새 문서 closeout SHA의 exact-head Push/PR jobs를 확인하고 이벤트 타이밍 수치, scaffold contract suite 및 MNA 비교를 검증한다. 그 뒤 CTRL-01 전원/리셋/부트와 정확한 F280039C 100PZ SysConfig pin mux 검증으로 복귀한다. GPIO10–13은 SysConfig 근거가 생길 때까지 AEL_ASSUMPTION.
 
 안전: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; 실물 조립·전원 인가·모터 구동·HIL 금지.
+
+
+Scaffold contract follow-up: corrected active-task heading, stage-aware DRC validator spacing (`!= 40`) and KiCad 9 python3 PCB-netlist command assertion. AEL-002 380/220 VAC input boundary and no-assumed-24/48 V auxiliary-source rule are explicit in the operator loop. Runtime verification is pending exact-head CI.

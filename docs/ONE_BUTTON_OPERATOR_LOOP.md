@@ -31,6 +31,8 @@
 
 Code candidate: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837.
 
+Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
+
 - Hysteresis threshold crossings are linearly interpolated between adjacent current samples.
 - Event identity is (upper/lower, phase, on/off); comparisons ignore incidental cross-phase list order but preserve chronological order for repeated occurrences of the same identity.
 - Acceptance remains exactly 24 events on all three grids, coarse/fine maximum delta <15 µs and medium/fine <7 µs. Coarse/medium is additionally bounded by 15 µs.

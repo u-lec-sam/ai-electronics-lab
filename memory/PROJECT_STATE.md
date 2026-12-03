@@ -3,11 +3,11 @@
 **Snapshot date:** 2026-12-03 (hysteretic event convergence correction, CI contract repair and bounded simulation ownership)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest code HEAD before this closeout:** `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837` (PR #3 Open / Draft / Unmerged; event and scaffold contract corrections)
+**Latest implementation SHA:** `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; documentation closeout parent `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` (PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** #1732 / `47000283793`, Pending at code HEAD `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; not a pass
-**Exact-head PR CI:** no run returned yet for code HEAD `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; do not infer success
+**Latest exact-head Push CI observed:** #1734 / `47000569031`, Queued at documentation SHA `e64ed24f7d3a312b8f8dff7f957fcfa21182373d`; not a pass
+**Exact-head PR CI:** no matching run returned for SHA `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` at last query; do not infer success
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2172,3 +2172,8 @@ Validation limitation: no local checkout/runtime was used to execute Python test
 Next: inspect new exact-head Push/PR jobs once; review event-probe timing metrics, scaffold contract test result and MNA cross-check; fix only measured failures. Then resume AEL-002 native CTRL-01 power/reset/boot and exact F280039C 100PZ SysConfig pin-mux work. GPIO10–13 remain AEL_ASSUMPTION until pinned SysConfig exports are reviewed.
 
 Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL. No HV-to-AGND tie; connector/footprint/isolation contracts remain TBD.
+
+
+## 2026-12-03 — scaffold contract follow-up
+
+Re-read the changed contract suite after the first documentation commit and corrected three remaining stale assertions: active task heading now matches the hysteretic-event verification task; DRC validator comparison includes its actual whitespace (`!= 40`); KiCad PCB-netlist workflow assertion expects `python3`. The current operator loop also explicitly preserves the AEL-002 3-phase 380 VAC / single-phase 220 VAC input scope and does not assume 24/48 V auxiliary input. These changes are committed with the follow-up status update; runtime CI remains the acceptance gate.
