@@ -102,7 +102,7 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 
 ## Continuation closeout — DriverLib signatures and exact pin-map cross-check
 
-- Refreshed requested starting SHA 9a8203a03d4144c613b9341ad9a1a664c348dec6; Push #2083 / run 47056644939 and PR #2084 / run 47056653124 were both IN_PROGRESS at the one-time check. No polling. PR #3/#4 remain Open/Draft/Unmerged.
+- Refreshed requested starting SHA 9a8203a9fdd6580221f18eafd351d24a5395f417; Push #2083 / run 47056644939 and PR #2084 / run 47056653124 were both IN_PROGRESS at the one-time check. No polling. PR #3/#4 remain Open/Draft/Unmerged.
 - Re-fetched generated run #7 files; blob identities unchanged. Direct data comparison confirmed 100 package pin-name sets and all 15 peripheral mode/owner allocations; this was not Python validator execution.
 - Strict package pin contract and schematic endpoints align U1.50 Trip Clear / U1.51 Fault A / U1.52 Fault B. Exported KiCad netlist validation remains pending exact-head CI.
 - Added DriverLib API signature review and Chapter 07 content. Confirmed MCAN fields fdMode/brsEnable in MCAN_InitParams, loopback API SW_INIT-only, MCAN_setOpMode void, and bounded readback requirement. ePWM OST/action/clear prototypes reviewed.
