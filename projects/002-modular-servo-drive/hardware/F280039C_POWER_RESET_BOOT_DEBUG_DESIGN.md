@@ -179,3 +179,37 @@ KiCad 9.0.8 XML netlist export on SHA 81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e p
 ## 2026-12-02 reset-supervisor candidate review
 
 A conditional TPS3808G33DBVR candidate was reviewed against TI datasheet SBVS050N Rev.N (Aug 2026). It is not selected: the 3.07V nominal threshold has ±1.5% max accuracy (3.024–3.116V), and fixed-version hysteresis is 1% typ / 2.5% max. The conservative maximum release threshold can approach 3.193V. A 3.3V rail with ±5% tolerance (3.135V minimum) would not guarantee release; a tighter rail specification (for example ±2%, min 3.234V) and ripple budget must be established first. If this candidate is selected, RESET is open-drain and its specified pull-up range is 10k–200k; R1=4.7k must change to 10k, which also meets the F280039C XRSn 2.2k–10k range. CT open gives 12–28ms (20ms typ); keep C10 DNP unless timing is reworked. Full pinout and calculations are in F280039C_RESET_SUPERVISOR_CANDIDATE_REVIEW.md.
+
+## 13. Exact 100PZ pin-mux source review and SysConfig gate — 2026-12-03
+
+### Datasheet-confirmed package pins and available muxes
+
+TI SPRSP61C Rev. C Table 5-1 identifies the following exact 100PZ package pins and available mux functions. The package pin numbers and mux choices below are source facts; they do **not** authorize allocating these signals to AEL-002.
+
+| GPIO | 100PZ package pin | Datasheet mux options relevant to this design | Current AEL-002 allocation |
+|---|---:|---|---|
+| GPIO10 | 93 | GPIO mode mux 0/4/8/12; EPWM6_A mux 1; EQEP1_A mux 5; ADCSOCB0 mux 3; other functions per Table 5-1 | **AEL_ASSUMPTION** — unassigned pending SysConfig |
+| GPIO11 | 52 | GPIO mode mux 0/4/8/12; EPWM6_B mux 1; EQEP1_B mux 5; OUTPUTXBAR7 mux 3; other functions per Table 5-1 | **AEL_ASSUMPTION** — unassigned pending SysConfig |
+| GPIO12 | 51 | GPIO mode mux 0/4/8/12; EPWM7_A mux 1; MCAN_RX mux 3; EQEP1_STROBE mux 5; other functions per Table 5-1 | **AEL_ASSUMPTION** — unassigned pending SysConfig |
+| GPIO13 | 50 | GPIO mode mux 0/4/8/12; EPWM7_B mux 1; MCAN_TX mux 3; EQEP1_INDEX mux 5; other functions per Table 5-1 | **AEL_ASSUMPTION** — unassigned pending SysConfig |
+
+These four package-pin identities and alternate functions are verified against TI SPRSP61C Rev. C Table 5-1 (GPIO10–GPIO13 groups, pp. 24–25). The project has **not** selected any of these mux functions. In particular, do not silently consume GPIO10/11 as EPWM6 or eQEP1, nor GPIO12/13 as EPWM7 or MCAN, because that would affect resource conflicts and connector contracts.
+
+### Toolchain / generated-artifact status
+
+- TI's current C2000Ware listing is **26.02.00.00.LTS**, released 2026-09-30. Its release notes list F28003x device support/DriverLib 26.02.00.00 and call out updated SysConfig example v2CliArgs, including selection of exact orderable part/package through Device View.
+- TI SysConfig 1.28.1 (build 4785, release notes dated 2026-08-25) supports selecting the exact device, part and package for low-level PinMux use. TI's C2000 Software Guide states that C2000 SysConfig generates board.c, board.h and Pinmux.csv, and exposes package-specific pin visualization and conflict detection.
+- The C2000Ware 26.02 installer is listed as a 327 MB download requiring TI export approval. It has not been downloaded/installed in this workflow; no exact-device .syscfg, generated board.c/.h, or Pinmux.csv exists in this checkpoint. Therefore the SysConfig gate remains **NOT VERIFIED**, despite the datasheet-level package-pin/mux source review above.
+- Required next evidence: exact selected part TMS320F280039C and package 100PZ in SysConfig Device View; generated .syscfg, board.c, board.h, Pinmux.csv; a machine-checkable comparison against the 100-row package CSV and current PWM/eQEP/MCAN assignments; no pinmux conflicts; then exact-head CI.
+
+### CTRL-01 power/reset/boot status boundary
+
+The existing CTRL-01 schematic and this design basis remain preliminary. Source-backed pin identity and TI electrical recommendations are not the same as final implementation approval. Outstanding items remain: external regulated 3.3-V source contract and rail sequencing; capacitor MPN/tolerance/DC-bias derating and placement; VREFHI/VREFLO mode; AGND/VSSA return and GND tie; external reset-supervisor MPN and XRSn interaction; USER OTP boot-mode-select/recovery/security policy; JTAG connector physical contract; exact SysConfig and target firmware generation. No physical assembly or power application is authorized. **NO STACK / NO POWER**.
+
+### Primary references
+
+- TI, TMS320F28003x Real-Time Microcontrollers, SPRSP61C Rev. C, Table 5-1, GPIO10–GPIO13, pp. 24–25: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+- TI, C2000Ware 26.02.00.00.LTS Release Notes: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html
+- TI, SysConfig 1.28.1 Release Notes: https://software-dl.ti.com/ccs/esd/sysconfig/docs/release_notes.html
+- TI, C2000 Software Guide, SysConfig project outputs and package PinMux workflow: https://software-dl.ti.com/C2000/docs/software_guide/_static/pdf/C2000_Software_Guide.pdf
+
