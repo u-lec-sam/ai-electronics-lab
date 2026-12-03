@@ -59,3 +59,8 @@
 - Predecessor SHA 0e3704b28cc22de62f4a43402978b42fa60a5a58: Push #2042 in progress and PR #2043 pending at the single inspection.
 - Newer callback-contract and state records follow that SHA. The final exact-head CI check must not reuse these predecessor results.
 - No CI pass is claimed for the new host harness or schematic pin-map regression yet.
+
+
+## CTRL-02/03 callback ownership
+
+Runtime callbacks are traced to gate-enable isolation, dual fault-return channels, independent latch clear, current/bus/temperature AFE and eQEP feedback. Candidate component values and all unproven analog thresholds remain explicitly TBD.
