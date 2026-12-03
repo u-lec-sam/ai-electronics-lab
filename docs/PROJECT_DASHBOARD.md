@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-03 (hysteretic event interpolation and CI contract repair; code candidate fd6c0b72)
+**갱신 기준:** 2026-12-03 (exact-head Push #1740 / PR #1741 failure triage; SHA 03cbed37)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -1040,3 +1040,24 @@ Final contract re-read found one remaining stale assertion in evals/test_ael002_
 
 
 The final event-test reporting guard formats a missing max-delta without raising a formatting error before the count/identity assertion. Push #1738 at parent SHA 7d634936 was Pending with no jobs; a new exact-head run is required for the final correction.
+
+
+## 2026-12-03 — exact-head CI #1740 / #1741
+
+| Check | Push #1740 | PR #1741 |
+|---|---|---|
+| Overall | Failure | Failure |
+| Event convergence | **Failure** — 24 events, identity counts match, coarse/fine 20.0642 µs vs <15 µs | Same failure on merge commit |
+| Scaffold | Success | Success |
+| MNA comparison | Success | Success |
+| KiCad | Success | Success |
+| Other isolated probes | Success | Success |
+
+- Push run ID: `47000986114`, implementation SHA `03cbed37e8f3f5603059e0a8cab50a6cea6a9878`.
+- PR run ID: `47000996582`, merge SHA `f840f06cabfe2e17e33c5b04301dd9f303ff07ff`.
+- Each run and its jobs/logs were inspected once. No repeated polling or retry.
+- Only `resistive-zero-event-probe` owns the expensive three-grid event test; scaffold and post-Qrr jobs do not duplicate it.
+- MNA diagnostic: 24 events; MNA 125→62.5 ns max 5.9533 µs and 62.5→31.25 ns max 1.8809 µs. Production midpoint trajectory shows 14.1233 µs and 6.5296 µs respectively; coarse→fine is 20.0642 µs. Event matching is not the observed failure; solver-level timestep sensitivity remains open.
+- KiCad success means CLI/netlist/ERC/placement-DRC workflow gate passed for this SHA; it is not manufacturing/routing/power validation. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+**활성 다음 작업:** midpoint solver와 independent active-set MNA의 upper phase 2 ON 이벤트 주변 trajectory 차이를 진단하고, 이벤트 수/허용오차/KCL/다이오드 제약을 유지한 채 수렴 원인을 수정한다. 이후 CTRL-01 power/reset/boot 및 exact F280039C 100PZ SysConfig mux 확인. GPIO10–13은 검증 전까지 AEL_ASSUMPTION.
