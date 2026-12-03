@@ -89,3 +89,39 @@ Then perform static review against the exact F280039C DriverLib headers, compile
 - TI F28003x DriverLib ePWM API: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/epwm.html
 - TI C2000 ePWM Developer's Guide, SPRAD12A, Trip Zone one-shot example: https://www.ti.com/lit/an/sprad12a/sprad12a.pdf (see page 21).
 - These references establish API availability and a configuration example, not the correct AEL-002 gate polarity or final TZ pin route.
+
+
+## 8. Run #7 source inspection — exact generated defaults and validation boundary
+
+The immutable files are now committed at:
+
+- `firmware/sysconfig/generated/board.c`
+- `firmware/sysconfig/generated/board.h`
+- `firmware/sysconfig/generated/pinmux.csv`
+
+Their byte counts and SHA-256 values are recorded in experiment #0008 and are enforced by the repository regression test. The Git blob IDs match the local Git object IDs computed from the original artifact files, so this is a byte-identity check, not a regenerated approximation.
+
+Inspection of the committed `board.c` confirms:
+
+- ePWM1/2/3 call `EPWM_setTimeBasePeriod(..., 0)` and select `EPWM_COUNTER_MODE_STOP_FREEZE`. This is not a running PWM configuration.
+- No `EPWM_setTripZoneAction`, `EPWM_enableTripZoneSignals`, `EPWM_forceTripZoneEvent`, or `EPWM_clearTripZoneFlag` call is generated.
+- MCAN has `fdMode=true`, `brsEnable=true`, and `MCAN_lpbkModeEnable(..., MCAN_LPBK_MODE_EXTERNAL, true)`.
+- The generated MCAN timing constants are nominal prescaler/segments/SJW = 7/4/3/3 and data prescaler/segments/SJW = 3/4/3/3. Without a selected MCAN kernel clock, transceiver, nominal/data bit rates, sample point and network topology, these numbers do not establish a valid bus rate.
+- MCAN initialization has three unbounded waits: memory-init completion, transition into SW_INIT, and transition into NORMAL.
+
+The production application layer must therefore override the generated MCAN feature/loopback defaults to FD=OFF, BRS=OFF and external-loopback=OFF; compute timing only from the approved clock/network contract; and replace all three waits with bounded deadlines and fail-closed error returns. The generated sources themselves remain unchanged.
+
+### Trip Zone and gate-driver truth-table review result
+
+The absence of Trip Zone configuration in generated code is verified. The runtime architecture requires one-shot trip setup for all six ePWM outputs and an independent hardware fault latch/gate-disable path. However, the final TZA/TZB action **cannot yet be selected or validated against a gate-driver truth table**: the gate-driver part number, input logic table, input biasing, propagation limits and schematic connection are not yet frozen. A generic TI example that drives TZA/TZB LOW is not sufficient evidence that LOW means power switch OFF in this design.
+
+Until that contract exists:
+- keep gate enable externally default-OFF;
+- keep ePWM outputs tripped;
+- do not release the trip latch or arm;
+- keep the actual trip action and pin route marked TBD;
+- do not claim protection validation complete.
+
+### Repository-side verification
+
+The committed files pass the same 100-pin and 15-allocation comparison as the run #7 CI validator. A regression test now checks the exact three file sizes/SHA-256 values, invokes `scripts/validate_ael002_sysconfig_pinmux.py` against the committed package and generated CSV paths, and guards the known generated MCAN/ePWM hazards against silent reclassification as production-safe code. Exact-head CI is the execution gate for this regression.
