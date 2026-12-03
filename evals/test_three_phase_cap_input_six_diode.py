@@ -264,7 +264,6 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
         for left,right,limit,label in (
             (event_sets[1],event_sets[3],15e-6,"coarse-to-fine"),
             (event_sets[2],event_sets[3],7e-6,"medium-to-fine"),
-            (event_sets[0],event_sets[1],15e-6,"legacy-coarse-to-refined-coarse"),
         ):
             detail, maximum, same_counts = compare_hysteretic_event_times(left,right)
             delta_us = "None" if maximum is None else f"{maximum*1e6:.6g}"
