@@ -83,3 +83,8 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 - The corrected root schematic and endpoint regression are committed. The portable runtime core now has mandatory interrupt critical-section hooks, and header comments specify nest-safe hooks plus bounded ISR-safe gate-disable/OST callbacks.
 - Last inspected predecessor SHA 0e3704b28cc22de62f4a43402978b42fa60a5a58 had Push #2042 / 47055903627 IN_PROGRESS and PR #2043 / 47055907738 PENDING. This is not the final SHA; no polling.
 - State/dashboard/operator-loop callback-contract and closeout updates are being committed next. Inspect exact final-head Push/PR once, then stop polling.
+
+
+## CTRL-02/03 traceability addendum
+
+Mapped runtime callbacks to U203 gate-enable, U201/U202 fault returns, GPIO13 latch-clear, CTRL-03 phase-current/bus/temperature AFE, and CTRL-01 eQEP. Updated circuit design and Academy notes. No sensor scales, limits or interface standards were invented; R201, shunt and ADC RC values remain candidates.
