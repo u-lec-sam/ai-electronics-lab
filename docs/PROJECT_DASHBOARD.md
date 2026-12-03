@@ -1298,3 +1298,33 @@ The final event-test reporting guard formats a missing max-delta without raising
 - The successful non-scaffold results include KiCad job success and the Qrr, RK4, Lian, MNA, resistive zero-event, and PWR model jobs. KiCad status remains governed by the detailed report: ERC 13 errors / 178 warnings, DRC 40 unconnected items, one C11 metadata-only mismatch, zero footprint geometry errors; not fabrication-ready.
 - Preserve the four-grid event results: 24 events at 125/62.5/31.25/15.625 ns; 62.5→15.625 ns 9.827270 µs <15 µs; 31.25→15.625 ns 3.312963 µs <7 µs; 125→31.25 ns 20.0642 µs diagnostic-only. RK2/RK4 pairing guard at `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`; MNA 15.625 ns max delta 1.793397 µs and upper phase-2 ON 1.419994 µs.
 - TPS389033DSET remains conditional only; proposed all-inclusive +3V3_MCU range 3.267–3.333 V; R1=4.7 kΩ and C10 DNP unchanged until rail/ripple/timing are proven. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Live dashboard update — 2026-12-03 (SysConfig run #7 integrated)
+
+| Track | Status | Current evidence / next gate |
+|---|---|---|
+| TI SysConfig run #7 | **Integrated, byte-identical** | Artifact 15687131981; board.c/.h/pinmux.csv committed under firmware/sysconfig/generated; re-fetched Git blob IDs match local artifact Git object IDs |
+| 100-pin / 15-allocation validator | **PASS** | 100 package pins and generated rows match; all 15 selected mode/owner assignments pass against committed paths |
+| Generated-source integrity | **PASS** | CI regression checks exact file sizes and SHA-256; generated files remain immutable |
+| CTRL-01 runtime safety | **Design updated** | ePWM Trip Zone missing in generator; separate one-shot trip + independent latch required |
+| MCAN configuration | **Safety policy defined** | generated FD/BRS and external loopback true; product profile requires OFF defaults, approved timing and bounded waits |
+| Gate-driver truth table | **Blocked / TBD** | exact driver part and interface schematic not frozen; do not assume LOW means OFF |
+| Engineering Academy Ch.07 | **Updated** | actual run #7 values and validation boundaries taught; tied to CTRL-01/02/03 |
+| Exact-head CI | **Pending final check** | starting SHA Push #1967 / PR #1968 were in progress; final SHA CI is checked once at closeout |
+
+### Integrated generated files
+
+- `board.c`: 23,998 B; SHA-256 `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`
+- `board.h`: 8,269 B; SHA-256 `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`
+- `pinmux.csv`: 9,256 B; SHA-256 `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`
+- Integration commit: `3965c12112aa4beaa6c77d59189c15f45bfe8de4`.
+
+### Immediate next actions
+
+1. Run exact-head Push and PR CI once on the final documentation/test SHA; do not poll repeatedly.
+2. If the new regression fails, fix only the evidence-backed cause and re-fetch the new SHA.
+3. Continue the CTRL-01 schematic and application-owned runtime module; keep gate-driver output truth table unresolved until the exact component is selected.
+4. Continue Chapter 07 traceability from inverter command path through independent protection, sensing and fault handling.
+
+**Governance:** PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
