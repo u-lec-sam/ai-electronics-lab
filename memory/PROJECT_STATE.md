@@ -2532,3 +2532,16 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - A second stale mapping was found after the schematic correction: scripts/validate_ael002_netlist.py had U1.50=Fault B and U1.52=Trip Clear, the inverse of GPIO13 and GPIO11. Corrected it to U1.50=TRIP_LATCH_CLEAR_MCU (GPIO13/PZ50), U1.51=GATE_FAULT_A_MCU (GPIO12/PZ51), U1.52=GATE_FAULT_B_MCU (GPIO11/PZ52).
 - Added regression assertions for exact package-pin validator entries and the three actual schematic global-label endpoints. The corrected validator and schematic must be confirmed by KiCad-exported netlist CI; no pass is claimed.
 - This correction is source-backed by run #7 generated pinmux and the F280039C symbol's pin-name/number map. Generated board.c/.h/pinmux.csv remain unchanged.
+
+
+## 2026-12-03 exact-head continuation — DriverLib review and static pin comparison
+
+- Refreshed requested starting SHA `9a8203a9fdd6580221f18eafd351d24a5395f417`; exact-head Push #2083 / run `47056644939` and PR #2084 / run `47056653124` were both IN_PROGRESS at the single lookup. No polling. PR #3/#4 Open/Draft/Unmerged.
+- Re-fetched run #7 generated board.c/.h/pinmux.csv; Git blob IDs remain unchanged: `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, `6c6428813239417ac47904b306b0a98b82a30944`.
+- Independently compared committed package pin CSV and generated pinmux CSV in a direct data pass: all 100 package-pin name sets matched after normalizing alternate delimiters; all 15 peripheral mode/owner allocations matched. This is not the Python CLI validator execution.
+- Strict netlist source and schematic are aligned: U1.50=TRIP_LATCH_CLEAR_MCU (GPIO13/PZ50), U1.51=GATE_FAULT_A_MCU (GPIO12/PZ51), U1.52=GATE_FAULT_B_MCU (GPIO11/PZ52). KiCad exported-netlist execution remains unverified pending CI.
+- Added `firmware/design/F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md` and Academy/architecture updates. Reviewed TI F28003x ePWM/MCAN prototypes and semantics. Run #7 metadata is C2000Ware 26.02.00.00 / SysConfig 1.29.1.4896. TI release notes list F28003x DriverLib 26.02.00.00. Vendor GitHub header source reviewed is 26.00.00.00.STS, so exact 26.02 installed-header compile remains required.
+- Found generated `Board_init()` invokes `MCAN_SYSCFG_init()`, which enables FD/BRS/external loopback and enters NORMAL after unbounded waits. Safe application startup must bypass generated MCAN init and keep MCAN SW_INIT until bus contract is approved.
+- No target adapter written: independent physical gate-disable circuit, exact 26.02 header compile, gate-driver truth table, TZA/TZB action and final TZ route remain unresolved. Do not assume LOW=OFF.
+- Host C harness and Python validator are not claimed PASS. Starting SHA CI results cannot be transferred to descendant commits. A final exact-head CI check is still required once at closeout.
+- NO STACK / NO POWER; no target compile, flash, assembly, energization, motor drive or HIL.
