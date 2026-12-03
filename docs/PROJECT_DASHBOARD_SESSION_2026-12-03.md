@@ -1,0 +1,36 @@
+# Session dashboard — 2026-12-03 (run #7 integration / CTRL-01 safety)
+
+## Current branch snapshot
+
+- Branch: `agent/ael-002-48v-modular-servo-brief`
+- Last recorded commit before this dashboard page: `a624a1a6107463abc7e16ba8c422521aa345232f`
+- Exact-head CI at starting SHA `9de1551c64d8f44574d903a474377ec337d1b97b`: Push #1953 SUCCESS; PR #1954 SUCCESS. These results do not validate later commits.
+- PR #3/#4: Open / Draft / Unmerged.
+
+## Workstream status
+
+| Workstream | Status | Evidence / remaining gate |
+|---|---|---|
+| SysConfig run #7 artifact | <strong>Byte provenance verified locally</strong> | ZIP + board.c / board.h / pinmux.csv hashes match; not committed |
+| Binary Git upload route | <strong>API route identified</strong> | Base64 Git blob → tree → commit → expected-SHA ref update; transaction not yet completed |
+| 100 package pins | Prior run #7 CI PASS | Re-run against committed repository paths still required |
+| 15 CTRL-01 allocations | Prior run #7 CI PASS | Re-run against committed repository paths still required |
+| CTRL-01 runtime safety | Design spec committed | Separate fail-closed layer; exact toolchain compile review pending |
+| Academy Chapter 07 | Companion committed | PWM vs independent protection, Trip Zone, MCAN defaults, questions/answers |
+| Regression test | Test file committed | New exact-head CI execution pending |
+
+## Immediate engineering gates
+
+1. Preserve the generated artifact bytes; never hand-edit `board.c` or `board.h`.
+2. Complete Base64 blob upload and verify exact SHA-256 after GitHub fetch.
+3. Run the 100-pin/15-assignment validator using the committed file paths.
+4. Verify ePWM Trip Zone routing and output action against the final gate-driver schematic and truth table; do not assume LOW means OFF.
+5. Keep MCAN FD/BRS and external loopback disabled in the default production profile until the transceiver/clock/network contract is approved; bound all waits.
+6. Continue CTRL-01/02/03 schematic capture and Academy traceability.
+
+## Safety / governance
+
+- PR #3 and PR #4 remain Open/Draft/Unmerged. Do not merge.
+- No physical assembly, stack, energization, flashing, motor drive or HIL.
+- **NO STACK / NO POWER.**
+- KiCad baseline remains preliminary and not fabrication-ready; do not transfer previous ERC/DRC outcomes to a new SHA.
