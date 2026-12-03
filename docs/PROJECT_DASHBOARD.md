@@ -1414,3 +1414,8 @@ Added a contract test to guard that generated `Board_init()` invokes the MCAN Sy
 ## Final CI snapshot — 2026-12-03
 
 At exact SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`, Push #2117 / `47058037256` was QUEUED and the exact-head PR-event lookup returned no run. PR #3 remains Open/Draft/Unmerged at that SHA; PR #4 remains Open/Draft/Unmerged. No polling. Host C, Python validator and KiCad netlist/ERC/DRC results are not claimed PASS.
+
+
+## Latest CI lookup
+
+At SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`, Push #2127 / `47058149929` was IN_PROGRESS and PR #2128 / `47058158636` was PENDING at the single lookup. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged. No polling and no test PASS claim. Later metadata-only docs commits do not inherit this CI result.
