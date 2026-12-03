@@ -45,3 +45,8 @@ Branch HEAD 88ed2715e0c3aac81e7ec6acb59d352419333c90: Push #1766 / 47008086511 P
 - Matching PR CI: no run returned for this SHA in the one-time lookup.
 - No repeated polling. The earlier #1766/#1767 results apply only to parent SHA 88ed2715e0c3aac81e7ec6acb59d352419333c90. No pass is claimed for the latest branch state.
 - Implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c. Four-grid event test and GPIO10–13 assumption preservation are committed; event convergence result remains unverified pending exact-head CI.
+
+
+## Last inspected CI boundary — 2026-12-03
+
+Last inspected HEAD c6f821f869f1cf40208d167a199b134eae4c517d: Push #1778 / 47008299432 Pending; jobs endpoint empty on first inspection; no matching PR run returned. No repeated polling and no pass claimed. The documentation closeout after this snapshot is a new descendant and has not been CI-checked separately.
