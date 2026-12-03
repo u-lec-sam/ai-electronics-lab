@@ -77,7 +77,14 @@ class RepositoryContractTests(unittest.TestCase):
                 )
         self.assertIn("접근하지 않습니다", operator)
         self.assertIn("docs/language_policy.md", operator)
-        self.assertEqual(operator.count("### hysteretic event convergence and exact-head ci verification"), 1)
+        active_section = operator.split("## 활성 다음 작업", 1)[1].split(
+            "## Canonical continuation prompt", 1
+        )[0]
+        self.assertEqual(
+            sum(line.startswith("### ") for line in active_section.splitlines()),
+            1,
+            "operator loop must expose exactly one active task heading",
+        )
 
     def test_korean_first_language_policy_is_canonical(self):
         policy_path = ROOT / "docs/LANGUAGE_POLICY.md"
