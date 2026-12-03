@@ -1,5 +1,8 @@
 from pathlib import Path
 import unittest
+import hashlib
+import subprocess
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +48,45 @@ class Ctrl01RuntimeSafetyContractTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 
+
+
+    def test_run7_generated_sources_are_immutable_and_pinmux_validates(self):
+        generated = ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated"
+        expected = {
+            "board.c": (23998, "4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489"),
+            "board.h": (8269, "55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02"),
+            "pinmux.csv": (9256, "cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e"),
+        }
+        for name, (size, digest) in expected.items():
+            payload = (generated / name).read_bytes()
+            self.assertEqual(len(payload), size, name)
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), digest, name)
+
+        validator = ROOT / "scripts/validate_ael002_sysconfig_pinmux.py"
+        package_csv = ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(validator),
+                "--package-csv", str(package_csv),
+                "--generated-pinmux", str(generated / "pinmux.csv"),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("all 100 package pin names match", result.stdout)
+        self.assertIn("15 CTRL-01 allocations match selected mode and owner", result.stdout)
+
+    def test_generated_board_code_hazards_remain_explicitly_guarded(self):
+        board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
+        self.assertIn("initParams_aelMCAN.fdMode            = true;", board)
+        self.assertIn("initParams_aelMCAN.brsEnable         = true;", board)
+        self.assertIn("MCAN_lpbkModeEnable(aelMCAN_BASE, MCAN_LPBK_MODE_EXTERNAL, true);", board)
+        self.assertEqual(board.count("while"), 3)
+        self.assertNotRegex(board, r"EPWM_(?:set|enable|force|clear)TripZone")
 
 if __name__ == "__main__":
     unittest.main()
