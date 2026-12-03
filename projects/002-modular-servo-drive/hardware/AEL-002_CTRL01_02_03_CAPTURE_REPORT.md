@@ -28,8 +28,9 @@ Physical PZ pin numbers below are the package pin identifiers from the existing 
 | Temperature ADC | ADCINA2 | 17 | TEMP_SENSE_ADC_MCU | sensor/bias TBD |
 | JTAG TCK/TMS/TDI/TDO | TCK / TMS / GPIO35-TDI / GPIO37-TDO | 60 / 62 / 63 / 61 | JTAG_*_MCU | 20-pin TI Figure 6-26 header symbol captured; connector/footprint TBD |
 | Gate enable request | GPIO10 | 93 | GATE_EN_MCU | **AEL_ASSUMPTION** |
-| Trip latch clear request | GPIO11 | 52 | TRIP_LATCH_CLEAR_MCU | **AEL_ASSUMPTION** |
-| Fault return A/B | GPIO12 / GPIO13 | 51 / 50 | GATE_FAULT_A/B_MCU | **AEL_ASSUMPTION** |
+| Fault return B | GPIO11 | 52 | GATE_FAULT_B_MCU | **AEL_ASSUMPTION**; aligned to SysConfig run #7 |
+| Fault return A | GPIO12 | 51 | GATE_FAULT_A_MCU | **AEL_ASSUMPTION** |
+| Trip latch clear request | GPIO13 | 50 | TRIP_LATCH_CLEAR_MCU | **AEL_ASSUMPTION**; aligned to SysConfig run #7 |
 
 The ePWM/eQEP/MCAN assignments are grounded in the existing F280039C power/debug and connector-contract audit, and must still be generated/checked in the exact 100PZ SysConfig project before release. The four GPIO10–13 safety-control assignments are provisional board-level allocations, not a verified final mux configuration.
 
@@ -172,3 +173,16 @@ J201 implements the TI SPRSP61C Rev. C Figure 6-26 standard pin-number contract.
 - Datasheet-only facts confirmed: GPIO10=PZ93, GPIO11=PZ52, GPIO12=PZ51, GPIO13=PZ50; relevant ePWM6/7, eQEP1 and MCAN alternatives recorded in `F280039C_GPIO10_13_PINMUX_AUDIT.md`.
 - Current board allocation GATE_EN / GATE_FAULT_B / GATE_FAULT_A / TRIP_LATCH_CLEAR on GPIO mux0 remains AEL_ASSUMPTION pending generated SysConfig.
 - No .syscfg export or target build; do not claim exact mux verification.
+
+
+## SysConfig run #7 pin-to-net reconciliation — 2026-12-03
+
+A direct comparison exposed a stale CTRL-01 schematic assignment: the root schematic had GPIO11/PZ52 labelled as `TRIP_LATCH_CLEAR_MCU` and GPIO13/PZ50 labelled as `GATE_FAULT_B_MCU`, while the actual run #7 generated pinmux and strict netlist contract require the reverse. The root schematic was corrected by moving the two MCU global labels to the corresponding pin endpoints:
+
+- GPIO11 / PZ52 → `GATE_FAULT_B_MCU` (input)
+- GPIO12 / PZ51 → `GATE_FAULT_A_MCU` (input; unchanged)
+- GPIO13 / PZ50 → `TRIP_LATCH_CLEAR_MCU` (output)
+
+GPIO10 / PZ93 remains `GATE_EN_MCU`. The CTRL-02 hierarchical signal names and logical isolator contracts are unchanged. The stale note and table in this report are corrected to match the run #7 pinmux allocation.
+
+This is a logical pin-to-net reconciliation only. GPIO10–13 remain `AEL_ASSUMPTION` as electrical safety interfaces; no active polarity, pull network, isolation rating, gate-driver truth table, TZ routing or safe-state behavior is approved. Exact-head KiCad netlist export and strict validator/ ERC/DRC CI must confirm the changed schematic. **NO STACK / NO POWER.**
