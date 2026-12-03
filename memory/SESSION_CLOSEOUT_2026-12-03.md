@@ -126,3 +126,10 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 - No exact-head PR-event run was returned. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at its own head.
 - No polling. No CI PASS claimed for host C, Python validators, KiCad exported netlist, ERC or DRC. The direct 100-pin/15-allocation data comparison is not a substitute for those CI checks.
 - This CI status is attached only to SHA 65840eec... and is not inherited by any subsequent documentation commit.
+
+
+## Latest exact-head CI result
+
+- SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / run `47058149929` IN_PROGRESS; PR #2128 / run `47058158636` PENDING at the one-time lookup.
+- PR #3 Open/Draft/Unmerged at that SHA; PR #4 Open/Draft/Unmerged. No polling or merge.
+- No host C, Python validator or KiCad netlist/ERC/DRC PASS is claimed. Subsequent state/dashboard/operator-loop metadata updates are docs-only descendants; they do not inherit this CI result.
