@@ -408,3 +408,8 @@ SPRSP61C Rev.C confirms GPIO10/11/12/13 on 100-PZ pins 93/52/51/50 and relevant 
 Push #1740 (47000986114) on `03cbed37e8f3f5603059e0a8cab50a6cea6a9878` and matching PR #1741 (47000996582) on merge commit `f840f06cabfe2e17e33c5b04301dd9f303ff07ff` both failed only in `resistive-zero-event-probe`. Three simulations each yielded 24 events; identity/count match passes, but coarse/fine max delta is 20.0641575 µs against the unchanged <15 µs requirement. Scaffold, MNA, KiCad and all other isolated probes passed. MNA timestep convergence is materially tighter than the production midpoint trajectory, so diagnose the solver trajectory (worst event upper/phase 2/on) rather than altering event matching or thresholds. Each CI run inspected once; no polling.
 
 Next action: isolate the midpoint-vs-active-set-MNA trajectory discrepancy around upper phase 2 ON, preserving KCL and all six diode constraints; then resume CTRL-01 power/reset/boot and exact PZ SysConfig mux verification. GPIO10–13 remain AEL_ASSUMPTION. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+## 2026-12-03 — F280039C PZ 100-pin mux/source gate
+
+TI SPRSP61C Rev. C Table 5-1 confirms GPIO10–GPIO13 package pins 93/52/51/50 and their available mux functions. Their project allocation remains AEL_ASSUMPTION and unassigned. C2000Ware 26.02.00.00.LTS / SysConfig 1.28.1 are the current documented tool baseline, but the installer requires TI export approval and no exact-device 100PZ .syscfg or generated board.c/.h/Pinmux.csv exists. Therefore exact SysConfig verification is NOT VERIFIED. CTRL-01 power/reset/boot remains preliminary; continue documentation and source review without physical assembly or power. NO STACK / NO POWER.
+
