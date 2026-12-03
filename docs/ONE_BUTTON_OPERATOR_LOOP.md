@@ -59,14 +59,15 @@ A new TI source review removes the assumption that C2000Ware 26.02 must be insta
 
 ## 활성 다음 작업
 
-### Integrate verified F280039C outputs and continue CTRL-01 / Chapter 07
+### Integrate exact TI SysConfig run #7 files and complete CTRL-01 safety review
 
-- Branch: `agent/ael-002-48v-modular-servo-brief`; re-fetch live HEAD before every write.
-- TI SysConfig run #7 / `47038688318` passed. Artifact `15687131981` has exact AEL-generated `board.c`, `board.h`, and `pinmux.csv`; SHA-256 values and the 100-row / 15-allocation validation are recorded in `F280039C_SYSCONFIG_PINMUX_GENERATION.md`. These files are not yet committed to the repository. Their byte sizes and SHA-256 values are recorded in experiment 0008 and the SysConfig generation review. Integrate exact artifact bytes; do not regenerate or hand-edit them.
-- Fixed the scaffold regression: `evals/test_repository_contract.py` now splits the already-lowercased operator text using lowercase `## canonical continuation prompt`; preserve the exactly-one-active-task assertion. Commit `ffe116b94f46e6eccfc29cf9acb91a1598c395fa`.
-- Experiment log `docs/experiments/0008-ael002-f280039c-sysconfig-pinmux-validation-20261203.md` now records run #7 artifact provenance. Academy and product engineering remain parallel: Chapter 07 now has evidence classes and explicit trace to PWR-01/02/03/04; continue turning its calculations into reviewed AEL-002 design inputs, keeping assumptions visibly labeled.
-- Current exact-head Push `47045625961` and PR `47045633557` are pending at SHA `83ba84958d15a9cbf87204f003c5c2538f434bab`; inspect once, no repeated polling. Update PROJECT_STATE, dashboard, experiment log and this operator loop after substantive work; re-fetch branch HEAD and report exact SHA/CI.
-- Preserve GPIO10–13 as `AEL_ASSUMPTION`, TPS389033DSET conditional, R1=4.7 kΩ/C10 DNP, current KiCad ERC/DRC limitations, PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
+- Branch: `agent/ael-002-48v-modular-servo-brief`; refresh live HEAD before each write.
+- Start SHA `9fe70cabdd83d1789372e71ed21a743c49fd3879` Push #1920 / `47045940892` and PR #1921 / `47045947012` both succeeded. Do not transfer those results to later commits.
+- Artifact `15687131981` ZIP and exact file hashes are recorded in experiment #0008 and `F280039C_SYSCONFIG_PINMUX_GENERATION.md`. Files remain artifact-only because current GitHub actions expose no direct binary-to-Git upload path; previous temporary workflow attempt was removed. Do not mark integrated.
+- Next integration method must be a supported binary Git upload path. Preserve exact bytes for `board.c`, `board.h`, `pinmux.csv`; after commit, re-fetch and verify hashes, rerun `scripts/validate_ael002_sysconfig_pinmux.py` on committed paths (100 package pins + 15 allocations), then add CI assertions.
+- Review generated-code hazards before runtime use: no ePWM Trip Zone calls; MCAN FD/BRS and external loopback enabled, generated timing defaults, unbounded init waits. Keep GPIO10–13 `AEL_ASSUMPTION`; add separately reviewed safe initialization/timeout and fault-latch design.
+- Continue Academy and product design in parallel: Chapter 07 section 13.1 now maps PWM command vs independent protection to CTRL-01; expand design evidence and review exercises.
+- Update PROJECT_STATE, dashboard, experiment log and this operator loop after substantive work; re-fetch exact branch HEAD and inspect exact-head Push/PR CI once. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
 
 ## Canonical continuation prompt for both controls
 
