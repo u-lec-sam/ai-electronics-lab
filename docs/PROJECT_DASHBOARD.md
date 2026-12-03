@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-03 (event convergence triage + F280039C 100PZ source review; latest docs candidate 9d261c53)
+**갱신 기준:** 2026-12-03 (refined event-grid candidate 888f823; exact-head CI not returned)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,14 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `7d6349365d112d5a059f8349a4095be127e9d3ab` (final python3 contract correction; exact-head CI pending) |
+| 현재 PR #3 HEAD | `888f823e550205e011c88a2b2a3bceea3f08f09c` (refined event-grid candidate; exact-head CI not returned) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
-| 활성 다음 작업 | exact-head Push #1732 / matching PR CI 확인 및 이벤트 수렴·scaffold 수정 결과 검증; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
+| 활성 다음 작업 | refined 4-grid event candidate의 exact-head CI 확보 및 수렴 확인; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| exact-head Push CI | #1738 / `47000853288` — `7d634936`, Pending; jobs endpoint empty at last query |
-| exact-head PR CI | no matching run returned yet for `7d634936`; no pass claimed |
+| exact-head Push CI | SHA `888f823e`에 대한 run 미반환; 검증 미완료 |
+| exact-head PR CI | SHA `888f823e`에 대한 run 미반환; 검증 미완료 |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
@@ -1068,4 +1068,15 @@ The final event-test reporting guard formats a missing max-delta without raising
 - C2000Ware 26.02.00.00.LTS is current listed release; SysConfig 1.28.1 supports device/part/package selection. Exact .syscfg and generated board.c/.h/Pinmux.csv were not generated because the 26.02 installer requires TI export approval and is not installed.
 - CTRL-01 power/reset/boot remains preliminary; external 3.3-V supply/sequence, capacitor derating, VREF mode, AGND/VSSA tie, reset supervisor, USER OTP recovery/security and JTAG connector contract remain open.
 - Safety: NO STACK / NO POWER.
+
+
+## 2026-12-03 — refined event-grid candidate and CI visibility
+
+- Candidate SHA: 888f823e550205e011c88a2b2a3bceea3f08f09c.
+- The failed legacy 125/62.5/31.25 ns run on SHA 03cbed remains documented: 24 events, identity match, coarse/fine 20.0642 µs (>15 µs). Thresholds were not relaxed.
+- Candidate test records 125/62.5/31.25/15.625 ns; all four must produce 24 events. The refined acceptance comparisons are 62.5→15.625 ns <15 µs and 31.25→15.625 ns <7 µs. The legacy 125→31.25 ns result is printed for diagnosis, not silently counted as pass.
+- MNA diagnostic adds 15.625 ns and reports the legacy and refined pairwise deltas. Production is explicit midpoint/RK2; independent active-set MNA is classical RK4.
+- Exact-head Push/PR lookup for 888f823 returned no workflow runs. Runs #1746/#1747 were observed in progress only on parent SHA 41be417 and do not validate 888f823. No CI pass is claimed.
+- Only resistive-zero-event-probe owns the expensive convergence test. Scaffold and post-Qrr remain non-owners.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
 
