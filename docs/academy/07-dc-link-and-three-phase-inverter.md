@@ -1722,3 +1722,12 @@ MCU의 PWM 출력은 전력 스위치에 전달되는 **명령 신호**다. 이�
 **중요한 생성물 검토 결과:** run #7의 자동 생성 `board.c`는 ePWM period를 0으로, time-base를 STOP_FREEZE로 만들고 action-qualifier는 NO_CHANGE로 둔다. 또한 ePWM Trip Zone 설정 호출이 없다. 따라서 이 파일은 PWM 출력이나 하드웨어 보호가 구성된 펌웨어가 아니다. MCAN 쪽에는 FD/BRS enable, external loopback, 생성 기본 timing 숫자와 무한 대기 루프가 포함되어 있어 제품 설정으로 사용하면 안 된다.
 
 **설계 규칙:** pinmux PASS ≠ electrical interface PASS ≠ protection PASS ≠ firmware release. ePWM trip path, gate-driver disable, fault latch, MCU GPIO reset 상태를 각각 문서화하고 독립적으로 검증한다. 생성된 파일은 변경 없이 provenance 보존 대상으로 두며, 안전 설정은 별도 승인된 소스 계층에서 관리한다.
+
+
+## 13. CTRL-01 펌웨어 API는 호출 순서와 반환 형태까지 설계한다
+
+Trip Zone 함수는 단순히 호출하면 안전이 증명되는 함수가 아니다. `EPWM_forceTripZoneEvent()`는 `void`이므로 요청 후 상태 flag를 읽어 확인해야 한다. `EPWM_setTripZoneAction()`은 TZA/TZB의 실제 핀 상태를 설정하므로, gate-driver truth table을 모르는 상태에서 LOW를 OFF로 간주하면 안 된다.
+
+MCAN도 마찬가지다. `MCAN_setOpMode()`는 `void`이며 상태 전환은 `MCAN_getOpMode()`로 제한시간 안에 확인해야 한다. `MCAN_lpbkModeEnable()`은 SW_INIT에서만 호출 가능하다. run #7 생성 `Board_init()`는 `MCAN_SYSCFG_init()`까지 호출하여 FD/BRS와 external loopback을 활성화하므로, 안전한 애플리케이션 초기화는 생성 MCAN 초기화를 그대로 호출하지 않는 구조가 필요하다.
+
+정확한 함수 원형과 버전 차이는 `firmware/design/F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md`에 기록했다. 아직 타깃 컴파일이나 하드웨어 어댑터 승인을 뜻하지 않는다.
