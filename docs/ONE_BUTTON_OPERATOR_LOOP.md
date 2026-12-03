@@ -59,19 +59,13 @@ A new TI source review removes the assumption that C2000Ware 26.02 must be insta
 
 ## 활성 다음 작업
 
-### AEL F280039C / 100PZ SysConfig — verify explicit NO STROBE generation and commit validated outputs
+### Commit verified F280039C SysConfig outputs and repair the one-active-task contract
 
-Last inspected branch HEAD before this closeout: `ba340d2e86a11ee6e14407e77aba6af2452d5a2c`. The AEL candidate now uses official TI SysConfig 1.29.1.4896 with C2000Ware 26.02 metadata.
-
-- Run #6 / `47029563580` generated real AEL `board.c`, `board.h`, and `pinmux.csv` but failed the validator because default eQEP use case `ALL` also selected `EQEP1_STROBE` on PZ pin 54 / GPIO16. All 100 package names and 15 planned allocations passed before that extra selection was rejected.
-- TI source review confirmed the F28003x `NO STROBE` use case contains only EQEP A/B/INDEX. Candidate config explicitly sets `eqep1.useCase = "NO STROBE"` in commit `10778f5a7fe685c6bc84b482ae5ca0a9020f13c0`.
-- Inspect SysConfig run #7 / `47038688318` once; it targets that corrected config SHA and was in progress at the previous single inspection. If it passes, inspect artifact and re-run all 100 package-name checks and 15 selected mode/owner checks before committing the actual generated `board.c`, `board.h`, and `Pinmux.csv`. If it fails, inspect once and correct only evidenced issues. No repeated polling.
-- The previous requested-head CI #1894/#1895 failed only two stale scaffold contract assertions. The structural active-task test and source-neutral auxiliary-power rule are now corrected. Push #1900 / `47038745226` and PR #1901 / `47038754986` were in progress at last inspection on pre-closeout SHA `ba340d2e86a11ee6e14407e77aba6af2452d5a2c`; do not transfer those results to a later SHA.
-- GPIO10–13 remain `AEL_ASSUMPTION` at board-contract level. MCAN timing/transceiver, encoder electrical interface, PWM frequency/deadtime and gate-driver behavior remain TBD.
-- TPS389033DSET conditional only if +3V3_MCU is guaranteed 3.267–3.333 V all-inclusive; keep R1=4.7 kΩ and C10 DNP. KiCad staged baseline remains ERC 13 errors / 178 warnings, DRC 40 unconnected items, one C11 metadata-only mismatch, zero footprint geometry errors; not fabrication-ready.
-- Preserve production event acceptance: 24 events at 125/62.5/31.25/15.625 ns; 9.827270 µs <15 µs and 3.312963 µs <7 µs; legacy 20.0642 µs diagnostic-only. RK2/RK4 pairing guard at `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`; MNA 1.793397 µs max delta and 1.419994 µs upper phase-2 ON.
-
-PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
+- Current branch HEAD at refresh: `8493c18f20b5afb08e2a541c029dc44a931a1425`; remote branch may advance, so re-fetch before writing.
+- TI SysConfig #7 / `47038688318` succeeded on config SHA `10778f5a7fe685c6bc84b482ae5ca0a9020f13c0`. Artifact `15687131981` was inspected; all 100 package pin names and all 15 CTRL-01 selected mode/owner assignments passed the CI validator. Commit only those exact generated `board.c`, `board.h`, and `pinmux.csv` files from artifact #7.
+- Repair `test_one_button_contract_has_single_active_next_task` based on the exact failing run #1902/#1903 evidence. Keep exactly one active task heading; do not relax or skip the contract.
+- Re-fetch the branch after each commit, update PROJECT_STATE/dashboard/experiment log/operator loop, then inspect exact-head Push and PR CI once. No repeated polling.
+- Preserve GPIO10–13 as `AEL_ASSUMPTION`; keep TPS389033DSET conditional, R1=4.7 kΩ/C10 DNP; preserve four-grid event results and KiCad limitations. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
 
 ## Canonical continuation prompt for both controls
 
