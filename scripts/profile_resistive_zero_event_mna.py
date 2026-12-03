@@ -173,7 +173,7 @@ for dt in steps:
         f"reported_switches=({six['upper_group_switches']},{six['lower_group_switches']})",
         flush=True,
     )
-for coarse_dt, fine_dt in ((0.125e-6, 0.0625e-6), (0.0625e-6, 0.03125e-6)):
+for coarse_dt, fine_dt in ((0.125e-6, 0.0625e-6), (0.0625e-6, 0.03125e-6), (0.03125e-6, 0.015625e-6), (0.0625e-6, 0.015625e-6), (0.125e-6, 0.03125e-6)):
     for model_index, label in ((0, "SIX_DIODE"), (1, "ACTIVE_SET_MNA")):
         coarse_events = conduction_by_dt[coarse_dt][model_index]
         fine_events = conduction_by_dt[fine_dt][model_index]
