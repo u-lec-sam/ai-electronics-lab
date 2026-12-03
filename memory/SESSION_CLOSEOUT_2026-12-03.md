@@ -109,3 +109,11 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 - Generated Board_init() invokes MCAN_SYSCFG_init(), enabling FD/BRS/external loopback and entering NORMAL after unbounded waits. Future safe startup must bypass generated MCAN initialization. No target adapter written until independent gate-disable, exact 26.02 header compile, gate-driver truth table and TZ route are confirmed.
 - No CI PASS claimed for host C harness or Python validators; no failure observed at the single lookup. Descendant commits require their own exact-head CI lookup.
 - NO STACK / NO POWER.
+
+
+## Final source-review addendum
+
+- Added a regression test for generated `Board_init()` invoking `MCAN_SYSCFG_init()`, which enables FD/BRS and external loopback and enters NORMAL. Future safe startup must bypass this path.
+- DriverLib API signature review records exact prototypes and the source-version caveat: run #7 metadata is C2000Ware 26.02.00.00, while public vendor header cross-check is from the 26.00.00.00.STS main snapshot. Exact 26.02 target compile remains outstanding.
+- Canonical starting SHA typo corrected to `9a8203a9fdd6580221f18eafd351d24a5395f417`.
+- Final exact-head CI is inspected once after closeout commits; no polling and no result transfer across SHAs.
