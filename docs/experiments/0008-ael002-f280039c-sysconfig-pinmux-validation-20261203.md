@@ -139,3 +139,10 @@ Result: **PASS — 100 package pins, 15 CTRL-01 allocations.** The regression te
 - Gate-driver TZA/TZB truth-table validation remains **BLOCKED/TBD** until the exact gate-driver component and interface schematic are selected. No assumption that LOW means OFF.
 
 The exact run #7 generated sources remain immutable. No firmware flashing, hardware assembly, energization, motor drive or HIL was performed. **NO STACK / NO POWER.**
+
+
+## Run #7 ↔ CTRL-01 schematic reconciliation — 2026-12-03
+
+A direct MCU-pin/global-label review found that the root KiCad schematic had retained the pre-run-#7 mapping for GPIO11 and GPIO13. The strict netlist contract and actual generated Pinmux CSV require GPIO11/PZ52=GATE_FAULT_B_MCU and GPIO13/PZ50=TRIP_LATCH_CLEAR_MCU. The root schematic labels and explanatory note were corrected; GPIO12/PZ51=GATE_FAULT_A_MCU and GPIO10/PZ93=GATE_EN_MCU remain unchanged.
+
+A regression was added to evals/test_ctrl01_runtime_safety_contract.py for the schematic pin-endpoint labels. The strict netlist validator already checks U1.50/U1.51/U1.52 assignments on KiCad-exported netlist. CI on the resulting exact SHA is required to establish the actual KiCad netlist/ERC/DRC result. This is a logical net reconciliation only; GPIO10–13 remain AEL_ASSUMPTION. NO STACK / NO POWER.
