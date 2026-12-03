@@ -78,7 +78,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("접근하지 않습니다", operator)
         self.assertIn("docs/language_policy.md", operator)
         active_section = operator.split("## 활성 다음 작업", 1)[1].split(
-            "## Canonical continuation prompt", 1
+            "## canonical continuation prompt", 1
         )[0]
         self.assertEqual(
             sum(line.startswith("### ") for line in active_section.splitlines()),
