@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-03 (overnight-stall incident analysis; exact-head CI #1726/#1727 failure)
+**갱신 기준:** 2026-12-03 (hysteretic event interpolation and CI contract repair; code candidate fd6c0b72)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -12,12 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `a38f008b473f8547d8710b12f77d32051e20b30b` (CI concurrency correction; current CAD files pending exact-head revalidation) |
+| 현재 PR #3 HEAD | `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837` (event convergence / CI contract code candidate; exact-head CI pending) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
-| 활성 다음 작업 | exact-head KiCad 9.0.8 container 검증 완료, staged ERC/DRC 결과 확인, CTRL-01 reset supervisor 및 SysConfig release gate 닫기 |
+| 활성 다음 작업 | exact-head Push #1732 / matching PR CI 확인 및 이벤트 수렴·scaffold 수정 결과 검증; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
+| exact-head Push CI | #1732 / `47000283793` — `fd6c0b72`, Pending at last query |
+| exact-head PR CI | matching run not returned at last query; no pass claimed |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
@@ -1016,3 +1018,16 @@ TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms GPIO10–13 package pins
 **Next technical work:** Fix the hysteretic event comparator to compare event identity/count and per-event timing independent of arbitrary ordering for near-simultaneous events, with a physically justified matching tolerance; preserve all 24 expected transitions and timing convergence thresholds. Repair the stale contract assertions based on current workflow/footprint/dashboard intent, and reduce duplicated expensive execution of the same 47-second simulation in separate CI jobs where possible without losing coverage. Re-run exact-head Push/PR; do not claim pass until both finish on the same SHA.
 
 **Safety:** PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or local-device access.
+
+
+## 2026-12-03 — 이벤트 수렴·CI 계약 수정 상태
+
+- 코드 후보 fd6c0b7202b5d9593d56b4ce0fe47f0569f66837: 히스테리시스 임계값 교차 시각을 선형 보간하고 이벤트를 그룹/상/ON-OFF identity로 비교한다. 이벤트 24개, coarse/fine 15 µs, medium/fine 7 µs 기준은 유지했다. 실제 통과는 exact-head CI 결과 전까지 미검증.
+- 같은 47초급 3-step 이벤트 테스트를 resistive-zero-event-probe 한 곳만 실행하도록 했다. scaffold 전체 discovery와 post-Qrr slice는 해당 테스트를 명시적으로 전담 job에 위임한다. 전담 실행은 20초 heartbeat를 출력한다.
+- Scaffold 계약 테스트의 과거 8개 실패 원인을 현재 구현/문서에 맞춰 수정했다. KiCad 9 footprint property/pad 표기, python3 netlist 비교 명령, stage-aware DRC category validator, CI concurrency/timeout, 현재 활성 AEL-002 task heading 및 220/380 VAC 경계를 반영했다.
+- Push #1732 / 47000283793는 SHA fd6c0b7202b5d9593d56b4ce0fe47f0569f66837에서 Pending. 해당 SHA의 PR run은 마지막 조회에서 반환되지 않았다. 성공으로 간주하지 않는다.
+- 앞선 Push #1728 / PR #1729는 parent SHA 274edb21919f27ff534de3f6c5210ca6a93c6a69의 검사다. KiCad/PWR/Lian/RK4/Qrr/MNA는 job success, event probe와 post-Qrr slice는 실패, scaffold는 last job query에서 in progress였다. 전체 run success로 기록하지 않는다.
+
+다음 작업: 새 문서 closeout SHA의 exact-head Push/PR jobs를 확인하고 이벤트 타이밍 수치, scaffold contract suite 및 MNA 비교를 검증한다. 그 뒤 CTRL-01 전원/리셋/부트와 정확한 F280039C 100PZ SysConfig pin mux 검증으로 복귀한다. GPIO10–13은 SysConfig 근거가 생길 때까지 AEL_ASSUMPTION.
+
+안전: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; 실물 조립·전원 인가·모터 구동·HIL 금지.

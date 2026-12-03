@@ -27,26 +27,24 @@
 
 ## 활성 다음 작업
 
-### AEL-002 native KiCad exact-head validation and CTRL-01 completion — highest priority
+### Hysteretic event convergence and exact-head CI verification — highest priority
 
-Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
+Code candidate: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837.
 
-**Latest CAD commit:** `858e603b81a28880d3372f14f601700e325ca2e3`. PR #3/#4 remain Open/Draft/Unmerged.
+- Hysteresis threshold crossings are linearly interpolated between adjacent current samples.
+- Event identity is (upper/lower, phase, on/off); comparisons ignore incidental cross-phase list order but preserve chronological order for repeated occurrences of the same identity.
+- Acceptance remains exactly 24 events on all three grids, coarse/fine maximum delta <15 µs and medium/fine <7 µs. Coarse/medium is additionally bounded by 15 µs.
+- Only resistive-zero-event-probe executes the expensive convergence test. Generic scaffold and post-Qrr slices delegate it, preventing duplicate simulation runs. The dedicated job emits a heartbeat every 20 seconds.
+- Eight stale scaffold contract assertions were updated to current KiCad 9 footprint/pad syntax, python3 netlist comparator, stage-aware DRC validator, CI concurrency/timeouts and active operator-loop content.
 
-**Verified native files:** root CTRL-01 (24 symbols, 52 wires/global labels, two hierarchical sheet references, TI 20-pin JTAG header); CTRL-02 (4 symbols, 38 wires/global labels); CTRL-03 (15 symbols, 56 wires/global labels).
+Last observed exact-head CI: Push #1732 / run 47000283793, SHA fd6c0b7202b5d9593d56b4ce0fe47f0569f66837, Pending. Matching PR CI was not returned in the last query. No pass is claimed.
 
-**Authoring-time audit:** MCU signal pins 24/24; JTAG header pins 18/18 (TRST and KEY intentionally NC); R3–R7 resistor pins 10/10; CTRL-02 interface 10/10; CTRL-03 interface 4/4. These are coordinate/name audits, not KiCad netlist validation.
+Next action: inspect exact-head Push/PR jobs once; validate interpolated event timing, 24-event identities, MNA comparison and scaffold suite. Fix only evidence-backed failures. Then return to CTRL-01 power/reset/boot and pinned F280039C 100PZ SysConfig mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified.
 
-**Unverified:** exact-head Push #1660 (46858449130) and PR #1661 (46858461818) are Pending with empty jobs lists. KiCad CLI unavailable in authoring environment; native netlist, ERC and DRC remain unverified. CTRL-01 power/reset/boot release review and 100PZ SysConfig mux validation remain open. GPIO10–13 safety control assignments are AEL_ASSUMPTION.
-
-**Next:** inspect exact-head CI and artifacts; export netlist; verify all pin-to-net mappings and child hierarchy; run ERC/DRC and correct errors. Then finish CTRL-01 power/reset/boot, verify mux selections in pinned C2000Ware SysConfig and review all source-backed pin allocations. Refine CTRL-02/03 exact MPN/package only after datasheet review.
-
-**Safety:** J201/R3–R7 schematic-only pending connector/footprint approval; no guessed connector pins or isolation ratings; no HV-to-AGND tie. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
-
+Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
 ## Canonical continuation prompt for both controls
 
-Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, PROJECT_STATE, dashboard, operating protocol, and exact-head Push/PR CI. Latest native CAD commit is 858e603b81a28880d3372f14f601700e325ca2e3; latest inspected branch/status commit is b3b1186d049c2c572bcc5d6e14dac8cb161fdb22. Root CTRL-01 now has 24 symbols, 52 wires/global labels, two child sheets, and a TI SPRSP61C Rev.C Figure 6-26 20-pin JTAG header symbol. The JTAG header has 18/18 connected pins (TRST and KEY intentionally NC), TDI/TDO 10-kΩ pull-ups, PD 100-Ω series resistor, EMU0/EMU1 header-side 4.7-kΩ pull-ups, TCK↔RTCK, and open-drain RESET to XRSn. R3–R7 and J201 are schematic-only (on_board=no) until physical connector/footprint contract is approved. CTRL-02 remains 4 symbols/38 wires and CTRL-03 15 symbols/56 wires. Manual audits: 24/24 MCU signal pin nets, 18/18 JTAG header pins, 10/10 R3–R7 resistor pins, 10/10 CTRL-02 and 4/4 CTRL-03 parent/child interface labels. These are authoring-time coordinate audits, NOT a KiCad-exported netlist. Exact-head Push #1660 (46858449130) and PR #1661 (46858461818) target b3b1186d049c2c572bcc5d6e14dac8cb161fdb22; both were Pending and jobs endpoint returned empty arrays. Inspect jobs, logs and artifacts promptly; do not wait silently. Run KiCad netlist export, compare pin-to-net and child-sheet hierarchy, ERC and DRC; fix actual errors. KiCad CLI is not available in the authoring environment, so no native netlist/ERC/DRC pass is yet claimed. Complete remaining CTRL-01 power/reset/boot details and verify all mux selections against TI SPRSP61C Rev C and a pinned TMS320F280039C / 100PZ SysConfig project. GPIO10–13 safety-control assignments remain AEL_ASSUMPTION pending SysConfig. Refine CTRL-02/03 exact component selection only after official datasheet/package review; logical symbol pin numbers are not vendor package pins. Preserve TBD connector/footprint/ratings, no HV-to-AGND tie. Record outcomes, commit and re-fetch changed files, report exact SHA/CI truth. PR #3/#4 stay Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or local-device access.
-
+Continue AI Electronics Lab from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, PROJECT_STATE, dashboard, operating loop and exact-head Push/PR CI. Inspect each run once; if pending, report it and continue bounded independent work without repeated polling. Current code candidate parent SHA: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837. Validate linearly interpolated hysteretic threshold events, identity-based event matching, 24 events, coarse/fine <15 µs and medium/fine <7 µs. Confirm only one CI job executes the expensive three-step event test and scaffold/post-Qrr delegate it. Verify all eight repaired scaffold contracts against current KiCad 9 and workflow implementation. Commit/re-fetch results and update PROJECT_STATE/dashboard/operator loop. Then resume AEL-002 CTRL-01 power/reset/boot and exact F280039C 100PZ SysConfig pin-mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
 
 ## 2026-12-02 — exact-head CI #1294 closeout and corrective action
 

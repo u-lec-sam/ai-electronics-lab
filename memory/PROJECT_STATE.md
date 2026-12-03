@@ -1,18 +1,18 @@
 # Current Project State
 
-**Snapshot date:** 2026-12-02 (native hierarchical CTRL-01/02/03 capture and manual pin-coordinate audit)
+**Snapshot date:** 2026-12-03 (hysteretic event convergence correction, CI contract repair and bounded simulation ownership)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
 **Candidate branch:** `agent/ael-002-48v-modular-servo-brief`
-**Latest branch HEAD at status refresh:** `a38f008b473f8547d8710b12f77d32051e20b30b` (PR #3 Open / Draft / Unmerged; CI concurrency correction)
+**Latest code HEAD before this closeout:** `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837` (PR #3 Open / Draft / Unmerged; event and scaffold contract corrections)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Exact-head Push CI:** #1714 / `46872270941`, queued at snapshot; not a pass
-**Exact-head PR CI:** #1715 / `46872291304`, queued at snapshot; not a pass
+**Exact-head Push CI:** #1732 / `47000283793`, Pending at code HEAD `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; not a pass
+**Exact-head PR CI:** no run returned yet for code HEAD `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; do not infer success
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
 **Validation status:** parenthesis/string balance and manual connectivity audits passed. KiCad CLI unavailable in authoring environment. KiCad netlist export, ERC and DRC remain **pending exact-head CI**; no electrical validation pass is claimed. PCB remains prior 14-footprint placement-only, unrouted.
-**Active priority:** poll exact-head CI #1670/#1671; inspect KiCad netlist/ERC/DRC artifacts; strict CTRL-01 root-sheet mapping now includes 78 expected pin assignments (not yet executed). KiCad workflow now targets v9 and aggregates all schematic/board reports. Continue child-sheet netlist contract and CTRL-01 power/reset/boot + exact 100PZ SysConfig gates. GPIO10–13 remain AEL_ASSUMPTION.
+**Active priority:** verify exact-head CI after event interpolation and scaffold-contract corrections. The 24-event resistive-load test now uses linearly interpolated hysteresis-threshold crossings and compares events by (group, phase, action); 15 µs coarse/fine and 7 µs medium/fine limits remain. The canonical event test is owned only by resistive-zero-event-probe; generic scaffold and post-Qrr slices delegate it to avoid repeated simulations. Exact Push #1732 is Pending; matching PR CI not yet returned. KiCad remains a separate gate; CTRL-01 power/reset/boot and exact 100PZ SysConfig gates remain open. GPIO10–13 remain AEL_ASSUMPTION.
 **Safety/review:** PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
 
 ## Verified repository state
@@ -2149,3 +2149,26 @@ The first Qrr runtime-probe job failed immediately with `ModuleNotFoundError: No
 **Next technical work:** Fix the hysteretic event comparator to compare event identity/count and per-event timing independent of arbitrary ordering for near-simultaneous events, with a physically justified matching tolerance; preserve all 24 expected transitions and timing convergence thresholds. Repair the stale contract assertions based on current workflow/footprint/dashboard intent, and reduce duplicated expensive execution of the same 47-second simulation in separate CI jobs where possible without losing coverage. Re-run exact-head Push/PR; do not claim pass until both finish on the same SHA.
 
 **Safety:** PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive, HIL or local-device access.
+
+
+## 2026-12-03 — hysteretic event convergence and CI duplication correction
+
+Code candidate SHA: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837; branch agent/ael-002-48v-modular-servo-brief; main 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged at f2c0ca7570818bd2298aad096bed03217123d9d1.
+
+Prior exact-head diagnosis: Push #1728 / run 46999400362 and PR #1729 / run 46999407285 targeted parent SHA 274edb21919f27ff534de3f6c5210ca6a93c6a69. The resistive event probe failed because near-simultaneous cross-phase transitions swapped array order; all three timestep grids still produced 24 events and two occurrences of every (group, phase, action) identity. KiCad, PWR model, Lian, RK4, Qrr and independent MNA jobs succeeded; post-Qrr slice failed on the same duplicated event assertion; scaffold remained in progress at last jobs inspection. Do not claim those workflow runs globally passed.
+
+Implemented at code candidate SHA:
+- evals/phase_current_events.py: linearly interpolate current-threshold crossing times between adjacent samples. This estimates the hysteresis switching-level crossing rather than assigning the event to the first sample beyond the threshold.
+- Added identity-aware comparison keyed by (upper/lower, phase, on/off), sorting only repeated occurrences within each identity; incidental ordering between phases no longer affects correspondence.
+- Preserved the 24-event expectation and original 15 µs coarse/fine and 7 µs medium/fine acceptance limits; also checks coarse/medium within 15 µs.
+- Added focused tests for exact linear-ramp interpolation and cross-phase order-independent matching.
+- Reduced duplicated simulation execution: the resistive convergence unittest is executed only by resistive-zero-event-probe; generic scaffold discovery and post-Qrr test slice explicitly delegate that one test to the dedicated job. The dedicated job now invokes the canonical unittest and emits 20-second heartbeats.
+- Repaired eight stale scaffold contract failures from previous scaffold evidence: KiCad netlist comparator command now expects python3; DRC category test matches actual stage-aware validator; KiCad 9 footprint property and quoted pad syntax are asserted; CI concurrency/timeout expectations match the current workflow; operator-loop test matches the current AEL-002 active task and 220/380 VAC input boundary.
+
+Exact-head CI at code candidate: Push #1732 / run 47000283793 targets exactly fd6c0b7202b5d9593d56b4ce0fe47f0569f66837 and was Pending at last query. No matching PR run was returned in that query. No pass is claimed. The following documentation closeout commit will create a new SHA and requires its own exact-head Push/PR verification.
+
+Validation limitation: no local checkout/runtime was used to execute Python tests in this authoring session. Changes are committed and re-fetched from GitHub; runtime validation must come from exact-head CI. The timing limits have not yet been demonstrated to pass after interpolation.
+
+Next: inspect new exact-head Push/PR jobs once; review event-probe timing metrics, scaffold contract test result and MNA cross-check; fix only measured failures. Then resume AEL-002 native CTRL-01 power/reset/boot and exact F280039C 100PZ SysConfig pin-mux work. GPIO10–13 remain AEL_ASSUMPTION until pinned SysConfig exports are reviewed.
+
+Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL. No HV-to-AGND tie; connector/footprint/isolation contracts remain TBD.
