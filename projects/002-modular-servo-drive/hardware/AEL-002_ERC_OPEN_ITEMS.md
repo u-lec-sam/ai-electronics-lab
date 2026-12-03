@@ -38,3 +38,10 @@ The staged ERC script accepts only the explicitly listed unresolved pins. Any ne
 - The staged ERC validator permits only the documented open interfaces/power rails in this register and fails on any unlisted errors, multiple_net_names or lib_symbol_issues. A staged pass is not a clean ERC.
 - The earlier DRC report had 40 expected unrouted pads and one C11 local footprint-library override warning, with zero footprint geometry errors. The C11 library file has since been modernized; exact-head DRC rerun will confirm whether the warning is gone. At most that one documented warning may be waived; no other DRC category is accepted.
 - CI now uses official KiCad 9.0.8 container with root workspace permissions and branch/event concurrency grouping. Exact-head Push/PR reruns are pending; no later-SHA pass is claimed.
+
+
+## 2026-12-03 exact-head KiCad report and C11 mismatch triage
+
+At exact-head SHA `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`, both Push and PR KiCad jobs completed. The report still contains 13 documented hierarchical ERC errors / 178 warnings (27 dangling external labels and 147 off-grid warnings), 40 unconnected PCB items, one C11 local footprint-library mismatch warning, and zero footprint geometry errors. The workflow explicitly accepted the 40 unrouted pads at the placement-only checkpoint; this is not a fabrication pass.
+
+C11 was compared directly between the embedded PCB footprint and `AEL_Passives.pretty/C_0805_2012Metric.kicad_mod`. Pad centers (±0.925 mm), pad size (0.8 × 1.05 mm), fab body outline (2.0 × 1.25 mm), courtyard (3.0 × 1.9 mm), and silk marks match. Differences are board-instance metadata (reference, UUIDs, net assignments, embedded version/generator fields), not a physical pad/outline discrepancy. Keep the single documented local-override warning rather than rewriting the board instance and risking pad-net/UUID loss. The C11 0805 reference/courtyard placement contract also passes.
