@@ -21,6 +21,8 @@ typedef struct {
     unsigned ready_calls;
 } Fake;
 
+static void enter_critical(void *p) { (void)p; }
+static void exit_critical(void *p) { (void)p; }
 static bool gate_disable(void *p) { ((Fake *)p)->gate_disable_calls++; return true; }
 static bool force_trip(void *p) { ((Fake *)p)->trip_calls++; return true; }
 static bool clear_trip(void *p) { ((Fake *)p)->clear_trip_calls++; return true; }
@@ -38,7 +40,7 @@ static AEL_SafetyOps make_ops(Fake *f)
 {
     AEL_SafetyOps o;
     memset(&o, 0, sizeof(o));
-    o.context=f; o.assert_gate_disable=gate_disable; o.force_all_epwm_ost=force_trip;
+    o.context=f; o.enter_critical=enter_critical; o.exit_critical=exit_critical; o.assert_gate_disable=gate_disable; o.force_all_epwm_ost=force_trip;
     o.clear_all_epwm_ost=clear_trip; o.configure_mcan_safe_defaults=mcan_safe;
     o.diagnostics_pass=diagnostics; o.external_faults_inactive=faults_inactive;
     o.external_latch_reset_confirmed=latch_reset; o.arm_evidence_valid=evidence;
