@@ -95,6 +95,13 @@ def report_upper_phase2_on_trajectory(dt, six_waveform, mna_waveform,
         f"mna_events_us={[round(x*1e6, 6) for x in mna_times]}",
         flush=True,
     )
+    if len(six_times) != len(mna_times):
+        print(
+            f"UPPER_PHASE2_ON_EVENT_COUNT_MISMATCH six={len(six_times)} "
+            f"mna={len(mna_times)}; waveform pairing skipped",
+            flush=True,
+        )
+        return
     for ordinal, (six_time, mna_time) in enumerate(zip(six_times, mna_times)):
         print(
             f"UPPER_PHASE2_ON_EVENT ordinal={ordinal}: "
@@ -116,12 +123,6 @@ def report_upper_phase2_on_trajectory(dt, six_waveform, mna_waveform,
                 f"delta_vdc_V={six['vdc_V']-mna['vdc_V']:.12g}",
                 flush=True,
             )
-    if len(six_times) != len(mna_times):
-        print(
-            f"UPPER_PHASE2_ON_EVENT_COUNT_MISMATCH six={len(six_times)} "
-            f"mna={len(mna_times)}",
-            flush=True,
-        )
 
 
 def compare_event_times_by_key(left_events, right_events):
