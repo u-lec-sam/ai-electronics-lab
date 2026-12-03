@@ -173,3 +173,13 @@ Added a host contract regression proving `Board_init()` calls `MCAN_SYSCFG_init(
 ## Exact-head CI closeout snapshot
 
 At SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`, Push #2117 / run `47058037256` was QUEUED. No exact-head PR-event workflow run was returned. PR #3 was Open/Draft/Unmerged at this SHA; PR #4 remained Open/Draft/Unmerged. No polling and no PASS claim for host C / Python validators / KiCad netlist/ERC/DRC.
+
+
+## Exact-head CI diagnosis and PCB pad-net correction — 2026-12-03
+
+- Starting branch HEAD `3e7fa3ec1c5d9fdfb0df3395760622156b1bc98e`: Push #2135 / run `47058232295` and PR #2136 / run `47058239090` each inspected once; both failed on this exact SHA. No polling. PR #3/#4 Open/Draft/Unmerged.
+- Job logs: strict schematic netlist validation PASS (192 assignments / 39 components); PCB cross-check failed only because U1.50 had Fault B and U1.52 had Trip Clear. Corrected PCB pads 50/52 only; added regression for U1.50/51/52.
+- Scaffold passed host C runtime safety and Python pinmux validator. ERC staged validator passed (13 documented errors / 178 warnings); placement DRC staged validator passed (40 unconnected, one C11 override, zero footprint geometry errors). Not fabrication ready.
+- Immutable run #7 blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- App-owned startup design committed; generated Board_init/MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT retained. TZA/TZB and TZ route TBD.
+- Exact C2000Ware 26.02.00.00.LTS headers not obtained because TI installer requires export approval. Public 26.00.00.00.STS is not a substitute. No target adapter/compile claim. Chapter 07 updated. NO STACK / NO POWER.
