@@ -600,7 +600,7 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
     def test_pwm_command_and_independent_hardware_protection_are_separated(self):
         self.assertIn("13.1 MCU PWM", self.chapter)
         self.assertIn("독립 차단 경로", self.chapter)
-        self.assertIn("pin mux PASS ≠ electrical interface PASS", self.chapter)
+        self.assertIn("pinmux PASS ≠ electrical interface PASS", self.chapter)
         self.assertIn("Trip Zone", self.chapter)
         self.assertIn("GPIO10", self.chapter)
         self.assertIn("MCAN", self.chapter)
