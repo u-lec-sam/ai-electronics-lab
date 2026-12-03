@@ -1,0 +1,26 @@
+# Experiment 0007 — interpolated hysteretic event convergence
+
+**Date:** 2026-12-03  
+**Implementation SHA:** `03cbed37e8f3f5603059e0a8cab50a6cea6a9878`  
+**Push CI:** [#1740 / 47000986114](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/47000986114)  
+**PR CI:** [#1741 / 47000996582](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/47000996582)  
+
+## Result
+
+Both exact-head workflows fail only in `resistive-zero-event-probe`. The three timestep simulations complete and return 24 hysteretic events each. Identity-aware matching by `(upper/lower, phase, on/off)` and per-identity occurrence order reports matching counts. The coarse/fine maximum event-time delta is 20.0641575 µs, violating the unchanged `<15 µs` acceptance threshold. The failure is a real trajectory-convergence failure, not event count or matching failure.
+
+## Independent MNA evidence
+
+The independent active-set MNA job succeeds and reports 24 hysteretic events. Its timestep deltas are 5.953342 µs for 125 ns→62.5 ns and 1.880853 µs for 62.5 ns→31.25 ns. The production midpoint trajectory reports 14.123311 µs and 6.529634 µs for the same pairs. At 31.25 ns, production vs MNA max per-identity delta is 3.874773 µs. This indicates the midpoint trajectory is more timestep-sensitive than the independent formulation. It does not yet establish which state update or neutral-node solve term causes the worst upper/phase-2/on event discrepancy.
+
+## Other CI evidence
+
+- Scaffold Success: repository contract suite, pin electrical type validator, C syntax, parameter schemas, parameter-store and payload-codec tests.
+- KiCad Success: KiCad CLI, symbol/footprint library checks, schematic netlist export and validators, hierarchical ERC, placement-stage DRC validator.
+- MNA comparison Success; PWR-01/02, Lian, Qrr, RK4 and post-Qrr jobs Success.
+- Single-owner execution: only `resistive-zero-event-probe` runs the three-grid convergence test; scaffold and post-Qrr jobs delegate/omit it.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+## Next experiment
+
+Capture production and MNA phase-current and DC-link state trajectories around the two occurrences of `('upper', 2, 'on')`; compare midpoint stage values, neutral-node residual, active diode set and interpolated threshold crossings. Preserve 24 events, `<15 µs` coarse/fine, `<7 µs` medium/fine, KCL, all six branch-current complementarity constraints and independent MNA coverage. Do not change event thresholds or weaken assertions.
