@@ -1698,3 +1698,27 @@ V₂ = √(V₁² + 2×ΔE_C/C)
 - [ ] 회생 에너지의 전부를 커패시터가 흡수한다고 가정하지 않고, 허용 전압까지의 에너지 여유와 남는 에너지 경로를 계산한다.
 
 **강의자 검토 메모:** 정답 숫자만 외우는 것을 완료로 보지 않는다. 각 답에서 단위, 부호, 전류/전압 기준점, 모델 가정, 실제 설계에서 빠진 물리 항목을 말할 수 있어야 한다.
+
+
+### 13.1 MCU PWM 명령과 독립 하드웨어 보호를 분리한다 — CTRL-01 연결
+
+MCU의 PWM 출력은 전력 스위치에 전달되는 **명령 신호**다. 이것만으로 단락·과전류를 안전하게 차단한다고 볼 수 없다. AEL-002의 CTRL-01은 아래 두 경로를 분리해 설계한다.
+
+1. **정상 제어 경로:** C2000 ePWM1/2/3 A/B → 게이트 드라이버의 논리 입력. PWM 주파수·상보 관계·deadtime·입력 polarity는 게이트 드라이버와 전력소자 선정 후 확정한다.
+2. **독립 차단 경로:** 전류 센서/비교기 또는 게이트 드라이버 DESAT/OCP → 하드웨어 fault latch / driver disable / ePWM Trip Zone. MCU는 fault를 읽고 원인을 기록하며, 재기동 허가 조건을 관리한다. MCU가 멈춰도 차단 경로가 동작하는지 별도 검증해야 한다.
+
+현재 SysConfig 후보의 GPIO 매핑은 다음과 같다.
+
+| MCU 신호 | GPIO / PZ | 후보 역할 | 현재 승인 범위 |
+|---|---|---|---|
+| ePWM1A/B | GPIO0/1, 79/78 | PWM1 명령 | 핀 mux만 검증; 게이트 연결·주파수·deadtime 미승인 |
+| ePWM2A/B | GPIO2/3, 77/76 | PWM2 명령 | 동일 |
+| ePWM3A/B | GPIO4/5, 75/89 | PWM3 명령 | 동일 |
+| GATE_EN_MCU | GPIO10, PZ93 | 드라이버 enable 요청 | GPIO 후보만 생성; active level·외부 pull·reset safe state 미승인 |
+| GATE_FAULT_B_MCU | GPIO11, PZ52 | fault 입력 후보 | source polarity·wired-OR·latency 미승인 |
+| GATE_FAULT_A_MCU | GPIO12, PZ51 | fault 입력 후보 | 동일 |
+| TRIP_LATCH_CLEAR_MCU | GPIO13, PZ50 | fault latch clear 요청 | clear 조건·pulse·전원 복귀 정책 미승인 |
+
+**중요한 생성물 검토 결과:** run #7의 자동 생성 `board.c`는 ePWM period를 0으로, time-base를 STOP_FREEZE로 만들고 action-qualifier는 NO_CHANGE로 둔다. 또한 ePWM Trip Zone 설정 호출이 없다. 따라서 이 파일은 PWM 출력이나 하드웨어 보호가 구성된 펌웨어가 아니다. MCAN 쪽에는 FD/BRS enable, external loopback, 생성 기본 timing 숫자와 무한 대기 루프가 포함되어 있어 제품 설정으로 사용하면 안 된다.
+
+**설계 규칙:** pinmux PASS ≠ electrical interface PASS ≠ protection PASS ≠ firmware release. ePWM trip path, gate-driver disable, fault latch, MCU GPIO reset 상태를 각각 문서화하고 독립적으로 검증한다. 생성된 파일은 변경 없이 provenance 보존 대상으로 두며, 안전 설정은 별도 승인된 소스 계층에서 관리한다.
