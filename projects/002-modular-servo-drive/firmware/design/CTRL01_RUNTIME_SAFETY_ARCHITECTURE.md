@@ -162,7 +162,7 @@ Important integration gates remain:
 
 A source review compared the actual root KiCad MCU nets with the run #7 generated pinmux and the strict exported-netlist contract. It found a real stale schematic mapping: the schematic had GPIO11/PZ52 as latch-clear and GPIO13/PZ50 as Fault B, while run #7 and scripts/validate_ael002_netlist.py require GPIO11=Fault B and GPIO13=latch-clear. The root schematic global labels were swapped at the corresponding MCU pin endpoints; GPIO12/PZ51 Fault A and GPIO10/PZ93 gate-enable are unchanged.
 
-The regression test test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux now guards the corrected S-expression label endpoints, and the strict KiCad-exported netlist validator independently expects U1.50=GATE_FAULT_B_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=TRIP_LATCH_CLEAR_MCU. Exact-head KiCad netlist/ERC/DRC CI must still confirm the exported result. The GPIO roles remain electrical assumptions, not safety approval.
+The regression test test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux now guards the corrected S-expression label endpoints, and the strict KiCad-exported netlist validator now expects U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. Exact-head KiCad netlist/ERC/DRC CI must still confirm the exported result. The GPIO roles remain electrical assumptions, not safety approval.
 
 
 ## 12. Runtime callback ↔ CTRL-01/02/03 circuit traceability
@@ -179,3 +179,8 @@ The regression test test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux now guards 
 | release_gate_enable | CTRL-01 GATE_EN_MCU → CTRL-02 U203 → GATE_EN_ISO | Release only after clear and explicit arm; output polarity and isolated-side threshold remain TBD. |
 
 The callback layer now has an explicit traceability map to the existing CTRL-02 isolator/latch blocks and CTRL-03 sensing blocks. This map is a design contract, not a claim that the schematic contains a completed independent fault latch or validated sensor chain. Do not add arbitrary voltage thresholds or ADC scale values to make the callback return true. The selected parts, schematics and data-sheet limits must establish them first.
+
+
+## Netlist contract correction — 2026-12-03
+
+A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
