@@ -36,3 +36,16 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 - MCAN FD/BRS and external loopback are default-OFF in the proposed production policy; timing is not selected until clock/transceiver/network requirements are known; all waits must be bounded.
 - No compile-only toolchain verification has yet been performed.
 - **NO STACK / NO POWER.** No physical assembly, energization, flashing, motor drive or HIL.
+
+
+## Final continuation — artifact integrated and committed-path checks executed
+
+- The prior blocker is resolved: original run #7 files were available in the current working session and were uploaded as Git Database Base64 blobs. The tree/commit/ref update used an expected-SHA lease, not a workflow handoff.
+- Integration commit: `3965c12112aa4beaa6c77d59189c15f45bfe8de4`, parent `5ef9283bb6d1f515a4e0bdc7720024f76ca1a307`.
+- All three files were re-fetched from GitHub; Git blob IDs match the original files' local Git object IDs and the recorded byte counts/SHA-256. The committed-path validator passed 100 package pins and 15 selected mode/owner assignments.
+- Added regression coverage for exact artifact sizes/SHA-256, Python validator invocation against the committed paths, and generated board.c hazard signatures.
+- Updated CTRL-01 runtime safety architecture, Chapter 07 companion, experiment #0008, F280039C SysConfig generation record, PROJECT_STATE, project dashboard and canonical operator loop.
+- Source hazard facts: ePWM period=0 / STOP_FREEZE and no Trip Zone API calls; MCAN FD/BRS and external loopback enabled; timing defaults 7/4/3/3 nominal and 3/4/3/3 data; three unbounded waits.
+- Gate-driver TZA/TZB truth table cannot yet be validated because the exact gate-driver part and schematic interface are not selected. Keep output action and final TZ route TBD; no LOW=OFF assumption.
+- The latest exact-head CI check will be made once after all session commits. The starting SHA's Push #1967 and PR #1968 were both in progress at the one-time start check; their status must not be transferred to later SHAs.
+- PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
