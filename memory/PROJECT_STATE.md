@@ -2475,3 +2475,10 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Temporary Library transfer staging files were removed after use.
 - The SysConfig run #7 source files remain integrated and validated as described above. The Python validator and exact hashes are now enforced by the new unittest contract; CI execution remains pending for the current SHA.
 - Gate-driver truth-table validation remains TBD until the actual gate-driver part and schematic are selected. **NO STACK / NO POWER.**
+
+
+## Terminal CI snapshot — 2026-12-03
+
+- Exact branch SHA `b4a09844f4b1ba2176ee056e961859271d881bd9`: Push #1997 / run `47051738201` QUEUED; PR #1998 / run `47051744189` PENDING. This was a single exact-SHA lookup; no repeated polling.
+- PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- This entry precedes a final state-record commit, so its CI status must not be transferred to that later SHA.
