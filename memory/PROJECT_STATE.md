@@ -2465,3 +2465,13 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - **Gate-driver truth-table validation remains blocked/TBD**: no selected gate-driver part number or frozen interface schematic. Do not assume TZA/TZB LOW means OFF. Keep gate disabled and trip active; do not arm.
 - Latest recorded branch checkpoint at this entry: `066bb33ff634624e5189c860b300e07126f727b7`. Further session commits follow this note; always refresh live HEAD before using it.
 - Safety: PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER** — no physical assembly, energization, flashing, motor drive, or HIL.
+
+
+## Final snapshot — 2026-12-03 operator closeout
+
+- After source integration and documentation/test updates, branch reached `2509af45ad2a0df21e73ea8a43983a14111e72b8`.
+- One-time exact-head CI inspection at that SHA: Push #1991 / run `47051610337` IN_PROGRESS; PR #1992 / run `47051616123` IN_PROGRESS. No polling after the first lookup. Do not describe this SHA as CI-passed.
+- PR #3 Open/Draft/Unmerged at this branch head. PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`. No merge.
+- Temporary Library transfer staging files were removed after use.
+- The SysConfig run #7 source files remain integrated and validated as described above. The Python validator and exact hashes are now enforced by the new unittest contract; CI execution remains pending for the current SHA.
+- Gate-driver truth-table validation remains TBD until the actual gate-driver part and schematic are selected. **NO STACK / NO POWER.**
