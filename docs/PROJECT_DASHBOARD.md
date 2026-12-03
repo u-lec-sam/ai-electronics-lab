@@ -1328,3 +1328,13 @@ The final event-test reporting guard formats a missing max-delta without raising
 4. Continue Chapter 07 traceability from inverter command path through independent protection, sensing and fault handling.
 
 **Governance:** PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Final exact-head CI snapshot — 2026-12-03
+
+- Last inspected branch SHA before this dashboard update: `2509af45ad2a0df21e73ea8a43983a14111e72b8`.
+- Push #1991 / run `47051610337`: IN_PROGRESS on that exact SHA.
+- PR #1992 / run `47051616123`: IN_PROGRESS on that exact SHA.
+- This is a one-time snapshot only; no repeated polling. These results do not apply to later commits.
+- After this dashboard update, refresh the live branch SHA and inspect exact-head CI once for the final closeout SHA.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
