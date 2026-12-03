@@ -62,3 +62,17 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 
 - SHA `b4a09844f4b1ba2176ee056e961859271d881bd9`: Push #1997 / `47051738201` QUEUED; PR #1998 / `47051744189` PENDING, checked once only.
 - The state/dashboard/closeout records were then updated; the live final SHA must be checked once. No repeated polling.
+
+
+## Continuation closeout — portable runtime core and schematic pin correction
+
+- Confirmed requested starting SHA 0891c7a03d4144c613b9341ad9a1a664c348dec6; exact-head Push #2003 / 47051904196 and PR #2004 / 47051912233 both SUCCESS. No repeated polling.
+- Added portable C safety policy API/source, host C harness, and Python strict-C99 build/run test. Target hardware is injected by callbacks; generated board.c/.h remain untouched.
+- Mandatory critical-section hooks serialize arm/clear/disarm state transitions with fault reporting. Core uses gate-disable before ePWM OST, explicit clear separate from arm, zero-PWM and valid evidence before arm, MCAN FD/BRS/loopback OFF defaults, and a wrap-safe bounded wait helper.
+- Found and fixed an actual schematic mismatch: old GPIO11 latch-clear / GPIO13 Fault B labels conflicted with run #7 pinmux and strict netlist validator. Corrected root schematic and capture report: GPIO11/PZ52=Fault B, GPIO12/PZ51=Fault A, GPIO13/PZ50=Trip-latch clear. Added endpoint regression. The exported KiCad netlist still must pass CI.
+- Updated Chapter 07 companion, CTRL-01 runtime architecture, experiment #0008, capture report, PROJECT_STATE, dashboard and operator loop.
+- Re-fetched generated board.c/.h/pinmux.csv: blob IDs match exact recorded SysConfig run #7 artifact objects. Generated source unchanged.
+- Intermediate SHA 3aa6ed8585a85dfbe4bc15646cda72dda34e326c Push #2025 / 47055285986 and PR #2026 / 47055292866 were PENDING at their single check; later schematic/docs/test commits followed, so do not transfer.
+- Final exact-head CI will be inspected once after these session records. If queued/pending, stop polling and report it; if failed, inspect the exact failure once.
+- Remaining blockers: actual gate-driver MPN/truth table; final hardware default-OFF circuit; TZA/TZB state and TZ route; target adapter/API compile; MCAN bounded-wait integration; exact KiCad export/ERC/DRC. No target build, flash, assembly, energization, motor drive or HIL.
+- PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
