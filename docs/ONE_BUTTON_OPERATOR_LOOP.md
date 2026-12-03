@@ -29,7 +29,7 @@
 
 ### Hysteretic event convergence and exact-head CI verification — highest priority
 
-Code candidate: 888f823e550205e011c88a2b2a3bceea3f08f09c; last inspected branch HEAD 2de330bd29f3b2b9de443a8be884f697793f150a (Push #1772 Pending; no PR run returned).
+Code candidate: 888f823e550205e011c88a2b2a3bceea3f08f09c; last inspected branch HEAD c6f821f869f1cf40208d167a199b134eae4c517d (Push #1778 Pending; no PR run returned).
 
 Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
 
@@ -39,7 +39,7 @@ Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the di
 - Only resistive-zero-event-probe executes the expensive convergence test. Generic scaffold and post-Qrr slices delegate it, preventing duplicate simulation runs. The dedicated job emits a heartbeat every 20 seconds.
 - Eight stale scaffold contract assertions were updated to current KiCad 9 footprint/pad syntax, python3 netlist comparator, stage-aware DRC validator, CI concurrency/timeouts and active operator-loop content.
 
-Original SHA 03cbed37e8f3f5603059e0a8cab50a6cea6a9878: Push #1740 / 47000986114 and PR #1741 / 47000996582 failed event convergence (20.0642 µs). Last inspected branch HEAD 2de330bd29f3b2b9de443a8be884f697793f150a: Push #1772 / 47008190361 Pending; jobs list empty on first inspection; no matching PR run returned. No pass claimed.
+Original SHA 03cbed37e8f3f5603059e0a8cab50a6cea6a9878: Push #1740 / 47000986114 and PR #1741 / 47000996582 failed event convergence (20.0642 µs). Last inspected branch HEAD c6f821f869f1cf40208d167a199b134eae4c517d: Push #1778 / 47008299432 Pending; jobs list empty on first inspection; no matching PR run returned. No pass claimed.
 
 Next action: obtain exact-head CI for the four-grid candidate once; verify 24 events, <15 µs and <7 µs, MNA comparison and scaffold. The production midpoint/RK2 versus independent MNA/RK4 difference remains a diagnostic hypothesis. Then continue CTRL-01 power/reset/boot and exact 100PZ SysConfig; GPIO10–13 remain AEL_ASSUMPTION.
 
@@ -443,3 +443,11 @@ TI SPRSP61C Rev. C Table 5-1 confirms GPIO10–GPIO13 package pins 93/52/51/50 a
 - Matching PR CI: no run returned for this SHA in the one-time lookup.
 - No repeated polling. The earlier #1766/#1767 results apply only to parent SHA 88ed2715e0c3aac81e7ec6acb59d352419333c90. No pass is claimed for the latest branch state.
 - Implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c. Four-grid event test and GPIO10–13 assumption preservation are committed; event convergence result remains unverified pending exact-head CI.
+
+## 2026-12-03 — last inspected code/documentation HEAD and CI boundary
+
+- Last inspected HEAD: c6f821f869f1cf40208d167a199b134eae4c517d.
+- Push #1778 / run 47008299432: Pending; jobs endpoint empty on first inspection.
+- Matching PR CI: no run returned for this SHA in the one-time lookup.
+- No repeated polling. No pass is claimed. The current event-test implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c; exact-head numerical result remains unverified.
+- This status record is a documentation-only closeout after the checked HEAD; the resulting docs commit is a new descendant and has not been separately CI-checked.
