@@ -44,3 +44,11 @@
 - CTRL-01 runtime design and Academy companion now include exact generated source facts and the unresolved gate-driver truth-table gate.
 - The gate-driver part number and schematic are not frozen, so TZA/TZB output truth-table validation remains TBD. Do not assume LOW means OFF.
 - Current exact-head CI will be checked once after final commits; starting SHA Push #1967 / PR #1968 were in progress and are not transferable to later SHAs.
+
+
+## Follow-up: CTRL-01 runtime and schematic reconciliation
+
+- Added a portable, callback-driven CTRL-01 runtime safety core plus strict-C99 host harness and Python runner. It remains target-independent and is not yet CI-verified on the final SHA.
+- Corrected actual root schematic labels to match SysConfig run #7: GPIO11/PZ52 Fault B; GPIO12/PZ51 Fault A; GPIO13/PZ50 latch clear. Added exact endpoint regression; KiCad exported netlist CI remains required.
+- Re-fetched run #7 generated files; blob IDs unchanged. No generated code edited.
+- Updated Chapter 07, runtime architecture, experiment #0008 and capture report. Gate-driver truth table and TZ route remain TBD. NO STACK / NO POWER.
