@@ -48,3 +48,12 @@ Only after the workflow succeeds and the artifact is inspected may generated `bo
 - eQEP encoder supply/interface, differential receiver and cable contract remain TBD.
 - PWM rate/deadtime/fault shutdown and gate-driver electrical interface remain TBD.
 - Reset supervisor remains conditional: TPS389033DSET only if +3V3_MCU all-inclusive range is guaranteed 3.267–3.333 V; current R1=4.7 kΩ and C10 DNP remain unchanged.
+
+
+## AEL SysConfig correction — 2026-12-03
+
+- TI SysConfig run #4 / `47029222418` on SHA `de112bc11ad29c53059aeb3b87c3803fc7949854` completed FAILED in AEL config generation. Official installer, C2000Ware metadata and TI official ePWM sample generation all succeeded. The AEL script then rejected `mcan1.mcan.$assign = "MCANA"`: the F28003x SysConfig module exposes valid instance options `Any` and `MCAN`, not `MCANA`. This is a source-evidenced module selection error; it is corrected to `MCAN` in commit `657ad4b0b437b847c29dbc28e7074b1700f8ca69`.
+- The Pinmux CSV parser preamble fix is in `c939d0241f49a557dc121fb993b37ab91b82f0a2`; run #4 was started before that fix and stopped at the MCAN instance assignment, so it did not validate the corrected parser. The official run #3 artifact independently confirms TI CSV format: one title preamble line, followed by 100 unique package rows.
+- SysConfig smoke run #5 / `47029490388` was queued on prior SHA `8c6292b97b3dea60991820d49292dda01a7b7017` at one-time inspection. That SHA still contained the invalid `MCANA` value; do not transfer its result to the corrected config. The config correction changes a path covered by the workflow trigger and should produce a new smoke run; inspect that run once, no polling.
+- Current branch HEAD before this documentation update: `657ad4b0b437b847c29dbc28e7074b1700f8ca69`. Exact-head CI for this SHA has not been inspected. No AEL-specific generated outputs have passed validation or been committed.
+- All prior engineering gates remain: four-grid production convergence values unchanged; TPS389033DSET conditional only, 3V3 ±1% proposed, R1=4.7 kΩ/C10 DNP unchanged; KiCad ERC 13/178, DRC 40 unconnected items and one C11 metadata-only mismatch, no fabrication-ready claim. GPIO10–13 remain AEL_ASSUMPTION. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
