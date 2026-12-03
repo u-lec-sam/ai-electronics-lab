@@ -83,3 +83,12 @@ GPIO10–13 are candidate pinmux GPIO selections only; board roles, isolator ele
 - Independent archive check: 100 unique numeric package rows, no selected `EQEP1_STROBE`; CI validator log: all 100 package pin names and 15 CTRL-01 selected mode/owner allocations passed. GPIO10–13 remain board-level `AEL_ASSUMPTION` despite the successful candidate GPIO mux generation.
 - Important integration boundary: the outputs remain in the immutable Actions artifact and are not yet repository files. Their hashes are recorded; do not claim source integration until exact bytes are committed and re-fetched.
 - A separate scaffold failure on prior exact SHA `0f3ec94161dc4690c1a9069c85c565526d29da34` was traced to a case mismatch in the test: the operator document was lowercased, but the delimiter used to stop section counting was not. The delimiter was corrected in `evals/test_repository_contract.py` commit `ffe116b94f46e6eccfc29cf9acb91a1598c395fa`; exactly-one-active-heading remains asserted. New exact-head CI was pending at the last inspection; see PROJECT_STATE.
+
+
+## 2026-12-03 follow-up — artifact byte verification and failed repository handoff
+
+- Re-downloaded run #7 artifact `15687131981`; archive SHA-256 verified as `97eece017ea517561684ab2fafab8b015cb87b589dcd2c5913749460220d7935`.
+- Recomputed exact file hashes: `board.c` 23,998 B / `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`; `board.h` 8,269 B / `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`; `pinmux.csv` 9,256 B / `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`. All match prior provenance.
+- A temporary artifact transfer workflow was tested and removed after no executable job was created; no generated files were committed. The repository tree remains the source of truth; do not infer integration from artifact existence.
+- Source review found the generated `board.c` has ePWM period 0 / STOP_FREEZE / NO_CHANGE, no Trip Zone API calls, MCAN FD/BRS enabled, external loopback enabled, default timing fields, and unbounded MCAN init waits. This is not runtime-approved firmware.
+- Prior run #7 CI validator log still reports 100 package names and 15 mode/owner assignments passed. This session reverified artifact/file hashes but did not rerun that validator locally because the connector did not provide a direct binary-to-Git transfer path. Next: use a supported binary Git upload mechanism, then run validator on the committed files and add explicit scaffold-safety tests.
