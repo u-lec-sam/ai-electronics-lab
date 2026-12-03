@@ -38,6 +38,7 @@ epwm3.epwm.epwm_bPin.$assign = "GPIO5";
 const eqep = scripting.addModule("/driverlib/eqep.js", {}, false);
 const eqep1 = eqep.addInstance();
 eqep1.$name = "aelEQEP1";
+eqep1.useCase = "NO STROBE"; // Explicitly require only A/B/INDEX; omit unused STROBE pin.
 eqep1.eqep.$assign = "EQEP1";
 eqep1.eqep.eqep_aPin.$assign = "GPIO6";
 eqep1.eqep.eqep_bPin.$assign = "GPIO7";
