@@ -47,3 +47,8 @@ TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev.C:
 - https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
 
 **Disposition:** datasheet facts verified; mux selection remains provisional. NO STACK / NO POWER.
+
+
+## 2026-12-03 package CSV allocation guard
+
+`scripts/validate_f280039c_100pz_pinmap.py` checks all 100 package rows for unique contiguous pin numbering and asserts each CTRL-01 package-pin assignment against the CSV: power/reference, XRSn/VREGENZ, JTAG, six PWM outputs, three eQEP1 inputs, MCAN TX/RX and five ADC channels. It also asserts GPIO10–13 notes retain `AEL_ASSUMPTION`. The script is part of the scaffold CI. This verifies allocation-to-CSV consistency only; it does not claim exact SysConfig output.
