@@ -163,3 +163,8 @@ A second stale mapping was found in scripts/validate_ael002_netlist.py: it expec
 - Important generated startup finding: `Board_init()` calls `MCAN_SYSCFG_init()`, which sets FD/BRS true, enables external loopback, and enters NORMAL after unbounded waits. A safe app-owned startup must bypass generated MCAN init and leave MCAN in SW_INIT until its bus contract is approved. No target adapter was written because independent physical gate-disable, exact 26.02 installed headers, gate-driver truth table, TZA/TZB action and final TZ route remain unresolved.
 - Strict-C99 host test and Python netlist/pinmux validator results are not claimed PASS. Push #2083 and PR #2084 are the only inspected CI results for the starting SHA; descendants require their own exact-head CI check.
 - NO STACK / NO POWER. No target build, flash, assembly, energization, motor drive or HIL.
+
+
+## Generated startup regression guard — 2026-12-03
+
+Added a host contract regression proving `Board_init()` calls `MCAN_SYSCFG_init()`, and the generated MCAN routine enables external loopback and enters NORMAL. This prevents future application startup code from treating `Board_init()` as a safe wrapper. The future app-owned startup sequence must deliberately bypass generated MCAN initialization and retain bounded waits / FD-BRS-loopback OFF.
