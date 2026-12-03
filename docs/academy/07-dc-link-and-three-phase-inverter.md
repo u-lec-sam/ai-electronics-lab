@@ -1731,3 +1731,24 @@ Trip Zone 함수는 단순히 호출하면 안전이 증명되는 함수가 아�
 MCAN도 마찬가지다. `MCAN_setOpMode()`는 `void`이며 상태 전환은 `MCAN_getOpMode()`로 제한시간 안에 확인해야 한다. `MCAN_lpbkModeEnable()`은 SW_INIT에서만 호출 가능하다. run #7 생성 `Board_init()`는 `MCAN_SYSCFG_init()`까지 호출하여 FD/BRS와 external loopback을 활성화하므로, 안전한 애플리케이션 초기화는 생성 MCAN 초기화를 그대로 호출하지 않는 구조가 필요하다.
 
 정확한 함수 원형과 버전 차이는 `firmware/design/F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md`에 기록했다. 아직 타깃 컴파일이나 하드웨어 어댑터 승인을 뜻하지 않는다.
+
+
+### 13.2 애플리케이션 시작 순서와 생성 MCAN 초기화의 분리 — CTRL-01/02/03 연결
+
+run #7 생성 `Board_init()`는 생성 `MCAN_SYSCFG_init()`까지 호출한다. 생성 MCAN 코드는 FD/BRS와 external loopback을 켜고 제한시간 없는 대기를 수행한 뒤 NORMAL 모드로 진입한다. 따라서 Board_init 호출 뒤 설정을 고치는 순서는 안전하지 않다. 애플리케이션은 생성 파일을 수정하지 않고 필요한 초기화 함수를 개별 호출하되 생성 MCAN 초기화 경로는 건너뛰어야 한다.
+
+| 단계 | CTRL 블록 | 요구 | 통과 증거 |
+|---|---|---|---|
+| S0 기본 차단 | CTRL-02 | MCU reset/미전원에서도 gate disable OFF 보장 | 드라이버 MPN truth table, 외부 pull, 절연 전원/리셋 검토 |
+| S1 차단 확인 | CTRL-01↔02 | 주변장치 초기화 전 독립 gate-disable assert/readback | 회로에서 OFF 상태 관찰 가능; 현재 미검증 |
+| S2 비-MCAN 초기화 | CTRL-01 | 생성 PinMux/SYNC/ePWM/eQEP/GPIO init 개별 호출 | clock/pinmux 의존성 확인; MCAN_SYSCFG_init 호출 금지 |
+| S3 PWM park | CTRL-01↔02 | ePWM1/2/3 OST 요청 및 flag 확인 | flag만으로 출력 전압 안전 주장 금지; TZA/TZB·TZ route는 MPN 이후 결정 |
+| S4 MCAN safe-park | CTRL-01 | FD=false, BRS=false, loopback 미사용, bounded wait, SW_INIT 유지 | 정확한 26.02 header compile 및 bus contract 필요 |
+| S5 진단 | CTRL-01↔03 | fault 입력, AFE validity, feedback freshness 확인 | 증거 부족 시 gate disable 유지 |
+| S6 READY_DISABLED | 전체 | clear/arm 분리, 자동 재기동 금지 | host policy test는 논리만 검증; 회로는 별도 검증 |
+
+MCAN nominal/data timing은 clock, transceiver, termination, topology, bit rate가 확정되기 전에는 설정하지 않는다. SW_INIT에서 정상 버스 진입을 보류한다. 타임아웃은 peripheral clock과 데이터시트 요구에서 도출하며 임의 숫자를 제품 사양으로 고정하지 않는다.
+
+CTRL-02 gate-driver MPN/truth table과 MCU 미전원 시 default-OFF 경로가 확인되기 전에는 LOW=OFF라고 가정하지 않는다. ePWM TZA/TZB 및 GPIO/XBAR TZ routing은 TBD다. CTRL-03 IA/IB/IC/VBUS/TEMP와 eQEP는 arm 전 유효성·최신성·단선/단락 진단 대상이며 ADC scaling과 안전 임계값은 센서·AFE 부품과 계산 근거 확정 전까지 TBD다.
+
+상세 startup sequence는 `firmware/design/F280039C_APP_OWNED_STARTUP_DESIGN.md`에 기록했다. **NO STACK / NO POWER.**
