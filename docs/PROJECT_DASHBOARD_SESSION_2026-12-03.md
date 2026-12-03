@@ -76,3 +76,8 @@ Corrected validator package pins to U1.50=Trip Clear, U1.51=Fault A, U1.52=Fault
 - Direct committed CSV comparison matched all 100 package pin-name sets and 15 peripheral mode/owner allocations. This is separate from running the Python CLI validator.
 - Reviewed ePWM and MCAN API signatures; documented source/version boundary. Generated Board_init() calls unsafe-for-product MCAN init defaults and must be bypassed by a future application-owned startup sequence.
 - Exact-head Push #2083 and PR #2084 were IN_PROGRESS at one lookup. No polling; no PASS claimed for host C or KiCad netlist tests. NO STACK / NO POWER.
+
+
+## Generated startup guard and closeout
+
+A new regression guards that `Board_init()` calls generated MCAN init (FD/BRS ON, external loopback ON, NORMAL mode), so a future safe app startup must bypass that path. DriverLib signature review records the 26.02 package vs 26.00 vendor-header provenance boundary. Exact 26.02 target compile remains outstanding.
