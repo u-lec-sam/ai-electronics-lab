@@ -1,3 +1,16 @@
+## Current dashboard — 2026-12-03 (last refreshed branch SHA `714dcf3829c26c9590640d6b5529af537aac6bfd`)
+
+| Track | Status | Current evidence / next action |
+|---|---|---|
+| Engineering Academy | **In progress** | Chapter 07 section 13.1 links PWM commands to independent hardware protection; regression contract added. Continue lesson/design trace. |
+| AEL-002 CTRL-01 | **Pinmux generation passed; source integration blocked** | Run #7 artifact hashes reverified. Generated files remain artifact-only; no false claim of repository integration. Obtain supported binary Git upload, then rerun validator. |
+| Generated firmware scaffold | **Review required; not runtime-approved** | ePWM stopped/default NO_CHANGE, no Trip Zone calls; MCAN FD/BRS + external loopback + default timing + unbounded waits. Separate safe integration layer required. |
+| KiCad control board | **Preliminary / not release-ready** | ERC 13 errors / 178 warnings; DRC 40 unconnected; C11 metadata-only mismatch; zero footprint geometry errors. |
+| Power-stage simulation | **Regression evidence retained** | 24 events/four timestep grids; accepted convergence limits retained. NO POWER. |
+| GitHub CI | **New SHA check required** | Start SHA `9fe70cab` Push/PR CI both succeeded (#1920/#1921). Subsequent engineering commits need exact-head verification. |
+
+PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER. Detailed evidence is in PROJECT_STATE, experiment 0008 and the CTRL-01 hardware docs.
+
 
 ## Current dashboard — 2026-12-03 (last verified branch SHA `0f82e2eff4ac0ed9c230899f7dadccf3a7271cc8`)
 
