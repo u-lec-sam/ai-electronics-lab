@@ -2482,3 +2482,17 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Exact branch SHA `b4a09844f4b1ba2176ee056e961859271d881bd9`: Push #1997 / run `47051738201` QUEUED; PR #1998 / run `47051744189` PENDING. This was a single exact-SHA lookup; no repeated polling.
 - PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
 - This entry precedes a final state-record commit, so its CI status must not be transferred to that later SHA.
+
+
+## CTRL-01 portable runtime safety implementation — 2026-12-03
+
+- Starting exact HEAD for this continuation: `0891c7a03d4144c613b9341ad9a1a664c348dec6`. One-time exact-head Push #2003 / run `47051904196` and PR #2004 / run `47051912233` both completed SUCCESS on this exact SHA. No repeated polling.
+- PR #3 and #4 refreshed: both Open / Draft / Unmerged. No merge action.
+- Added portable policy API/implementation:
+  - `projects/002-modular-servo-drive/firmware/include/ael_ctrl01_runtime_safety.h`
+  - `projects/002-modular-servo-drive/firmware/src/ael_ctrl01_runtime_safety.c`
+- Added C host harness `evals/ctrl01_runtime_safety_host_test.c` and Python CI wrapper `evals/test_ctrl01_runtime_safety_host.py` which compiles with `cc -std=c99 -Wall -Wextra -Werror -pedantic` and executes the harness.
+- Policy core uses injected hardware callbacks and does not include or modify generated `board.c/.h`. It enforces gate-disable before ePWM OST during init, explicit clear separate from arm, zero-PWM and valid-evidence checks before arm, gate-disable before disarm trip, FD/BRS/external-loopback OFF default profile, and a monotonic bounded-wait helper.
+- Fault reports assert gate-disable and OST before OR-latching fault bits. Critical-section callbacks are mandatory; arm validation and release are serialized under those hooks. The target must implement bounded interrupt-safe critical sections.
+- This code has been committed in several small commits; the latest code SHA must be refreshed below before any claim of CI validation. The new host test has not yet run on the descendant SHA at this entry.
+- Scope boundary: portable host policy only. No F280039C adapter, target compile, actual TZ route, TZA/TZB action, gate-driver truth table, physical default-OFF proof, firmware flashing, assembly, energization, motor drive or HIL. Generated SysConfig outputs remain byte-identical. **NO STACK / NO POWER.**
