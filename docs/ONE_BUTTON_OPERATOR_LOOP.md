@@ -29,7 +29,7 @@
 
 ### Hysteretic event convergence and exact-head CI verification — highest priority
 
-Code candidate: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837.
+Code candidate: 7d6349365d112d5a059f8349a4095be127e9d3ab.
 
 Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
 
@@ -39,14 +39,14 @@ Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the di
 - Only resistive-zero-event-probe executes the expensive convergence test. Generic scaffold and post-Qrr slices delegate it, preventing duplicate simulation runs. The dedicated job emits a heartbeat every 20 seconds.
 - Eight stale scaffold contract assertions were updated to current KiCad 9 footprint/pad syntax, python3 netlist comparator, stage-aware DRC validator, CI concurrency/timeouts and active operator-loop content.
 
-Last observed exact-head CI: Push #1732 / run 47000283793, SHA fd6c0b7202b5d9593d56b4ce0fe47f0569f66837, Pending. Matching PR CI was not returned in the last query. No pass is claimed.
+Last observed exact-head CI: Push #1738 / run 47000853288, SHA 7d6349365d112d5a059f8349a4095be127e9d3ab, Pending with an empty jobs list. Matching PR CI was not returned in the last query. No pass is claimed.
 
 Next action: inspect exact-head Push/PR jobs once; validate interpolated event timing, 24-event identities, MNA comparison and scaffold suite. Fix only evidence-backed failures. Then return to CTRL-01 power/reset/boot and pinned F280039C 100PZ SysConfig mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified.
 
 Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
 ## Canonical continuation prompt for both controls
 
-Continue AI Electronics Lab from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, PROJECT_STATE, dashboard, operating loop and exact-head Push/PR CI. Inspect each run once; if pending, report it and continue bounded independent work without repeated polling. Current code candidate parent SHA: fd6c0b7202b5d9593d56b4ce0fe47f0569f66837. Validate linearly interpolated hysteretic threshold events, identity-based event matching, 24 events, coarse/fine <15 µs and medium/fine <7 µs. Confirm only one CI job executes the expensive three-step event test and scaffold/post-Qrr delegate it. Verify all eight repaired scaffold contracts against current KiCad 9 and workflow implementation. Commit/re-fetch results and update PROJECT_STATE/dashboard/operator loop. Then resume AEL-002 CTRL-01 power/reset/boot and exact F280039C 100PZ SysConfig pin-mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
+Continue AI Electronics Lab from the latest GitHub state. Refresh main, PR #3/#4, active branch HEAD, PROJECT_STATE, dashboard, operating loop and exact-head Push/PR CI. Inspect each run once; if pending, report it and continue bounded independent work without repeated polling. Current code candidate parent SHA: 7d6349365d112d5a059f8349a4095be127e9d3ab. The final event-test reporting guard has been corrected; this new descendant needs its own exact-head CI. Validate linearly interpolated hysteretic threshold events, identity-based event matching, 24 events, coarse/fine <15 µs and medium/fine <7 µs. Confirm only one CI job executes the expensive three-step event test and scaffold/post-Qrr delegate it. Verify all eight repaired scaffold contracts against current KiCad 9 and workflow implementation. Commit/re-fetch results and update PROJECT_STATE/dashboard/operator loop. Then resume AEL-002 CTRL-01 power/reset/boot and exact F280039C 100PZ SysConfig pin-mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly, energization, motor drive or HIL.
 
 ## 2026-12-02 — exact-head CI #1294 closeout and corrective action
 

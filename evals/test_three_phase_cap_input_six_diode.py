@@ -267,10 +267,10 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             (event_sets[0],event_sets[1],15e-6,"coarse-to-medium"),
         ):
             detail, maximum, same_counts = compare_hysteretic_event_times(left,right)
+            delta_us = "None" if maximum is None else f"{maximum*1e6:.6g}"
             print(
                 f"RESISTIVE_ZERO_EVENT_MATCH {label}: counts_match={same_counts} "
-                f"max_delta_us={None if maximum is None else maximum*1e6:.6g} "
-                f"per_identity={detail}", flush=True,
+                f"max_delta_us={delta_us} per_identity={detail}", flush=True,
             )
             self.assertTrue(same_counts, f"{label}: event identity/count mismatch: {detail}")
             self.assertLess(maximum,limit,f"{label}: event timing delta exceeds tolerance")
