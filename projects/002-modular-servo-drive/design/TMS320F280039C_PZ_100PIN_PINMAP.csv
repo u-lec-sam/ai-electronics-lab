@@ -48,9 +48,9 @@ pin,signal,domain,notes
 47,"VDDIO",power_or_reference,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 48,"B5,GPIO20",analog_or_gpio,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 49,"B11,GPIO21",analog_or_gpio,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
-50,"GPIO13",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
-51,"GPIO12",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
-52,"GPIO11",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
+50,"GPIO13",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; SPRSP61C Rev C Table 5-1 verified package pin/mux options; AEL allocation remains AEL_ASSUMPTION; exact 100PZ SysConfig not generated
+51,"GPIO12",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; SPRSP61C Rev C Table 5-1 verified package pin/mux options; AEL allocation remains AEL_ASSUMPTION; exact 100PZ SysConfig not generated
+52,"GPIO11",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; SPRSP61C Rev C Table 5-1 verified package pin/mux options; AEL allocation remains AEL_ASSUMPTION; exact 100PZ SysConfig not generated
 53,"GPIO33",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 54,"GPIO16",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 55,"GPIO17",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
@@ -91,7 +91,7 @@ pin,signal,domain,notes
 90,"GPIO9",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 91,"GPIO61",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 92,"GPIO59",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
-93,"GPIO10",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
+93,"GPIO10",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; SPRSP61C Rev C Table 5-1 verified package pin/mux options; AEL allocation remains AEL_ASSUMPTION; exact 100PZ SysConfig not generated
 94,"GPIO34",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 95,"GPIO15",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
 96,"GPIO14",gpio_or_peripheral,datasheet SPRSP61C Rev C Figure 5-1; GPIO mux requires Table 5-1 review
