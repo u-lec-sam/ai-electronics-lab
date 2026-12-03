@@ -30,3 +30,9 @@ Capture production and MNA phase-current and DC-link state trajectories around t
 ## 2026-12-03 — refined four-grid candidate (not yet validated)
 
 The original three-grid test at 125/62.5/31.25 ns failed coarse/fine at 20.0641575 µs on SHA 03cbed37. No threshold or event count was relaxed. The candidate test now records 125/62.5/31.25/15.625 ns, requiring 24 events on all four. The acceptance comparisons use 62.5→15.625 ns (<15 µs) and 31.25→15.625 ns (<7 µs). The legacy 125→31.25 ns comparison remains printed as diagnostic output, not a pass claim. The MNA probe adds 15.625 ns and reports legacy/refined pairwise deltas. This is a candidate refinement, not a verified fix: no exact-head Push or PR run was returned for SHA 888f823e550205e011c88a2b2a3bceea3f08f09c. The 125 ns trajectory discrepancy remains open. The acceptance thresholds, event identity matching, 24-event requirement, KCL and diode complementarity constraints are unchanged.
+
+
+
+## Exact-head CI status — 2026-12-03
+
+Branch HEAD 88ed2715e0c3aac81e7ec6acb59d352419333c90: Push #1766 / 47008086511 Pending and PR #1767 / 47008089824 Pending. Each jobs endpoint was inspected once and returned an empty list. Do not poll repeatedly or claim success. The test implementation candidate is 888f823e550205e011c88a2b2a3bceea3f08f09c; the workflow results will apply only to the exact SHA shown by GitHub.
