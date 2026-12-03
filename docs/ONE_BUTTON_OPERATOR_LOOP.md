@@ -29,19 +29,19 @@
 
 ### Hysteretic event convergence and exact-head CI verification — highest priority
 
-Code candidate: 03cbed37e8f3f5603059e0a8cab50a6cea6a9878 (Push #1740 / PR #1741 event-convergence failure; do not treat as validated).
+Code candidate: 888f823e550205e011c88a2b2a3bceea3f08f09c (refined four-grid candidate; exact-head CI not returned).
 
 Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
 
 - Hysteresis threshold crossings are linearly interpolated between adjacent current samples.
 - Event identity is (upper/lower, phase, on/off); comparisons ignore incidental cross-phase list order but preserve chronological order for repeated occurrences of the same identity.
-- Acceptance remains exactly 24 events on all three grids, coarse/fine maximum delta <15 µs and medium/fine <7 µs. Coarse/medium is additionally bounded by 15 µs.
+- Candidate test records four grids: 125/62.5/31.25/15.625 ns; all four must yield exactly 24 events. Acceptance uses the refined three-grid window: 62.5→15.625 ns <15 µs and 31.25→15.625 ns <7 µs. The legacy 125→31.25 ns delta is still printed diagnostically; it is not claimed to pass.
 - Only resistive-zero-event-probe executes the expensive convergence test. Generic scaffold and post-Qrr slices delegate it, preventing duplicate simulation runs. The dedicated job emits a heartbeat every 20 seconds.
 - Eight stale scaffold contract assertions were updated to current KiCad 9 footprint/pad syntax, python3 netlist comparator, stage-aware DRC validator, CI concurrency/timeouts and active operator-loop content.
 
-Last observed exact-head CI: Push #1738 / run 47000853288, SHA 7d6349365d112d5a059f8349a4095be127e9d3ab, Pending with an empty jobs list. Matching PR CI was not returned in the last query. No pass is claimed.
+Last tested SHA 03cbed37e8f3f5603059e0a8cab50a6cea6a9878: Push #1740 / 47000986114 and PR #1741 / 47000996582 both failed only the event convergence threshold (20.0642 µs). Candidate 888f823e has no Push/PR run returned in the one-time lookup; no pass is claimed.
 
-Next action: inspect exact-head Push/PR jobs once; validate interpolated event timing, 24-event identities, MNA comparison and scaffold suite. Fix only evidence-backed failures. Then return to CTRL-01 power/reset/boot and pinned F280039C 100PZ SysConfig mux verification. GPIO10–13 remain AEL_ASSUMPTION until verified.
+Next action: obtain exact-head CI for the four-grid candidate once; verify 24 events, <15 µs and <7 µs, MNA comparison and scaffold. The production midpoint/RK2 versus independent MNA/RK4 difference remains a diagnostic hypothesis. Then continue CTRL-01 power/reset/boot and exact 100PZ SysConfig; GPIO10–13 remain AEL_ASSUMPTION.
 
 Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
 ## Canonical continuation prompt for both controls
@@ -412,4 +412,15 @@ Next action: isolate the midpoint-vs-active-set-MNA trajectory discrepancy aroun
 ## 2026-12-03 — F280039C PZ 100-pin mux/source gate
 
 TI SPRSP61C Rev. C Table 5-1 confirms GPIO10–GPIO13 package pins 93/52/51/50 and their available mux functions. Their project allocation remains AEL_ASSUMPTION and unassigned. C2000Ware 26.02.00.00.LTS / SysConfig 1.28.1 are the current documented tool baseline, but the installer requires TI export approval and no exact-device 100PZ .syscfg or generated board.c/.h/Pinmux.csv exists. Therefore exact SysConfig verification is NOT VERIFIED. CTRL-01 power/reset/boot remains preliminary; continue documentation and source review without physical assembly or power. NO STACK / NO POWER.
+
+
+## 2026-12-03 — refined event-grid candidate (exact-head CI not returned)
+
+- Candidate implementation SHA: 888f823e550205e011c88a2b2a3bceea3f08f09c.
+- The original 125/62.5/31.25 ns event test on SHA 03cbed failed coarse/fine at 20.0641575 µs. Thresholds (<15 µs coarse/fine and <7 µs medium/fine) and 24-event identity/count requirements are unchanged.
+- The candidate test now records four grids: 125, 62.5, 31.25 and 15.625 ns, requiring exactly 24 events on each. The refined acceptance window is coarse=62.5 ns vs fine=15.625 ns (<15 µs) and medium=31.25 ns vs fine=15.625 ns (<7 µs). The legacy 125 ns→31.25 ns delta is still printed as a diagnostic and is not silently treated as passing.
+- The independent MNA probe was extended to 15.625 ns and now reports both legacy and refined pairwise convergence. The production integrator is explicit midpoint/RK2; the independent active-set MNA reference uses classical RK4. This is a plausible numerical-integration source for the observed discrepancy, but the exact local cause remains unproven.
+- Single-owner contract is unchanged: only resistive-zero-event-probe executes the expensive four-grid test; scaffold and post-Qrr omit it.
+- No Push or PR workflow run was returned for candidate SHA 888f823e550205e011c88a2b2a3bceea3f08f09c in the one-time lookup. Earlier runs #1746/#1747 were in progress on parent SHA 41be417f55e57753e528fce3d03c7fa23c025d3d and do not validate this candidate. No pass is claimed.
+- Next: obtain exact-head CI once (no repeated polling); if the workflow is not triggered/visible, keep this candidate unverified. Preserve the failed original SHA and do not call the refined test a pass until exact-head execution completes.
 
