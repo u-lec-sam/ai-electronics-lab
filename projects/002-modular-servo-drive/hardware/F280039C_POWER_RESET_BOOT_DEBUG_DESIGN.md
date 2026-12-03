@@ -226,3 +226,15 @@ At source SHA 8114b0e541f8f9fd94e0a4f7e75bcc9d6730449, Push #1784 (47008394429) 
 Interpretation: KiCad CLI export and the repository's preliminary-stage validators passed. The PCB is intentionally not yet routed; 40 unconnected pads and ERC errors remain open work. Do not describe this as clean ERC/DRC, electrically complete, or fabrication-ready. This remains documentation/placement-stage only. NO STACK / NO POWER.
 
 Exact F280039C 100PZ SysConfig generation remains NOT VERIFIED: no exact-device .syscfg or generated board.c/.h/Pinmux.csv artifacts are present. GPIO10–GPIO13 remain AEL_ASSUMPTION and unallocated.
+
+
+
+## SysConfig toolchain correction — 2026-12-03
+
+A new TI source review removes the assumption that C2000Ware 26.02 must be installed just to perform PinMux:
+- TI's standalone SysConfig is publicly listed at version 1.29.1.4896, released 2026-11-24; the Linux installer is 169672 KB and is not marked as requiring export approval.
+- TI explicitly states standalone SysConfig can be used independently for PinMux configuration. C2000 SysConfig's PinMux view supports package visualization and conflict detection.
+- TI's F2800x Hardware Design Guide shows the SysConfig Device/Part selection F28003x / F28003x_100PZ, and the F28003x datasheet describes standalone or cloud SysConfig.
+- C2000Ware 26.02.00.00.LTS is separately listed as export-approval-gated; it may be required for the full C2000Ware SDK / driver generation workflow, but should not be treated as a prerequisite for standalone PinMux without confirming the specific tool package dependencies.
+- This identifies a lower-friction next route: test the standalone SysConfig 1.29.1 package/device data for F28003x_100PZ. No installer was run and no generated .syscfg, board.c/.h or Pinmux.csv is present yet. Exact pinmux remains NOT VERIFIED.
+- References: https://www.ti.com/tool/download/SYSCONFIG ; https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html ; https://www.ti.com/lit/an/spracz9a/spracz9a.pdf ; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
