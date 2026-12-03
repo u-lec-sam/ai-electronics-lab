@@ -98,3 +98,14 @@ A second stale mapping was found in scripts/validate_ael002_netlist.py: it expec
 ## Second reconciliation finding
 
 The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pin mapping. It was corrected from U1.50=Fault B / U1.52=Trip Clear to U1.50=Trip Clear / U1.52=Fault B, with U1.51=Fault A unchanged. Added exact regression assertions. Exact KiCad netlist CI is still pending; do not claim the corrected netlist passed before CI.
+
+
+## Continuation closeout — DriverLib signatures and exact pin-map cross-check
+
+- Refreshed requested starting SHA 9a8203a03d4144c613b9341ad9a1a664c348dec6; Push #2083 / run 47056644939 and PR #2084 / run 47056653124 were both IN_PROGRESS at the one-time check. No polling. PR #3/#4 remain Open/Draft/Unmerged.
+- Re-fetched generated run #7 files; blob identities unchanged. Direct data comparison confirmed 100 package pin-name sets and all 15 peripheral mode/owner allocations; this was not Python validator execution.
+- Strict package pin contract and schematic endpoints align U1.50 Trip Clear / U1.51 Fault A / U1.52 Fault B. Exported KiCad netlist validation remains pending exact-head CI.
+- Added DriverLib API signature review and Chapter 07 content. Confirmed MCAN fields fdMode/brsEnable in MCAN_InitParams, loopback API SW_INIT-only, MCAN_setOpMode void, and bounded readback requirement. ePWM OST/action/clear prototypes reviewed.
+- Generated Board_init() invokes MCAN_SYSCFG_init(), enabling FD/BRS/external loopback and entering NORMAL after unbounded waits. Future safe startup must bypass generated MCAN initialization. No target adapter written until independent gate-disable, exact 26.02 header compile, gate-driver truth table and TZ route are confirmed.
+- No CI PASS claimed for host C harness or Python validators; no failure observed at the single lookup. Descendant commits require their own exact-head CI lookup.
+- NO STACK / NO POWER.
