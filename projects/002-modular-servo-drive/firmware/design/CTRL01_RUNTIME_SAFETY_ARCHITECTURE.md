@@ -184,3 +184,10 @@ The callback layer now has an explicit traceability map to the existing CTRL-02 
 ## Netlist contract correction — 2026-12-03
 
 A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
+
+
+## 13. F280039C DriverLib signature and startup-order review — 2026-12-03
+
+See `F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md` for the exact API prototypes, header provenance and release-version boundary. The review confirms the ePWM trip API signatures and the MCAN initialization/mode/loopback APIs. It also finds that generated `Board_init()` calls `MCAN_SYSCFG_init()`; that routine enables FD/BRS, enables external loopback and enters NORMAL mode after unbounded waits. An application-owned safe startup must therefore bypass generated `MCAN_SYSCFG_init()` rather than call `Board_init()` and attempt to repair MCAN afterward.
+
+The exact 26.02.00.00.LTS header files are not yet checked into the repository; the public TI header cross-check source is the 26.00.00.00.STS main snapshot, with the current F28003x API Guide corroborating prototypes. Target compilation against the exact 26.02 package is still required. No target adapter was written because independent physical gate-disable, selected gate-driver truth table, TZA/TZB action and final TZ routing are unresolved. Keep the system unarmable; NO STACK / NO POWER.
