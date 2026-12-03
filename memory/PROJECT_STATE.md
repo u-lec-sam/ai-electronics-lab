@@ -2,11 +2,11 @@
 
 **Snapshot date:** 2026-12-03 (event-grid refinement candidate; exact-head CI not returned)
 **Default branch:** `main` — SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`
-**Candidate branch:** `agent/ael-002-48v-modular-servo-brief` (latest inspected CI head `2de330bd29f3b2b9de443a8be884f697793f150a`) — branch HEAD `88ed2715e0c3aac81e7ec6acb59d352419333c90`
+**Candidate branch:** `agent/ael-002-48v-modular-servo-brief` (last inspected HEAD `c6f821f869f1cf40208d167a199b134eae4c517d`) — branch HEAD `88ed2715e0c3aac81e7ec6acb59d352419333c90`
 **Latest implementation SHA:** `888f823e550205e011c88a2b2a3bceea3f08f09c` (event-grid refinement candidate; exact-head CI not returned; PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Latest inspected CI:** Push #1772 / `47008190361` Pending on SHA `2de330bd29f3b2b9de443a8be884f697793f150a`; first jobs query empty; no matching PR run returned. No pass claimed.
+**Latest inspected CI:** Push #1778 / `47008299432` Pending on SHA `c6f821f869f1cf40208d167a199b134eae4c517d`; first jobs query empty; no matching PR run returned. No pass claimed.
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2239,3 +2239,11 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Matching PR CI: no run returned for this SHA in the one-time lookup.
 - No repeated polling. The earlier #1766/#1767 results apply only to parent SHA 88ed2715e0c3aac81e7ec6acb59d352419333c90. No pass is claimed for the latest branch state.
 - Implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c. Four-grid event test and GPIO10–13 assumption preservation are committed; event convergence result remains unverified pending exact-head CI.
+
+## 2026-12-03 — last inspected code/documentation HEAD and CI boundary
+
+- Last inspected HEAD: c6f821f869f1cf40208d167a199b134eae4c517d.
+- Push #1778 / run 47008299432: Pending; jobs endpoint empty on first inspection.
+- Matching PR CI: no run returned for this SHA in the one-time lookup.
+- No repeated polling. No pass is claimed. The current event-test implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c; exact-head numerical result remains unverified.
+- This status record is a documentation-only closeout after the checked HEAD; the resulting docs commit is a new descendant and has not been separately CI-checked.
