@@ -244,7 +244,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             diode_drop_V=0.0, phase_angle_rad=-math.pi/6, cycles=1,
             initial_dc_voltage_V=lian["periodic_bus_boundary_V"], return_waveform=True,
         )
-        steps = (0.0625e-6, 0.03125e-6, 0.015625e-6)
+        steps = (0.125e-6, 0.0625e-6, 0.03125e-6, 0.015625e-6)
         event_sets = []
         for step in steps:
             print(f"RESISTIVE_ZERO_TEST_STAGE simulation-start dt_s={step:.9g}", flush=True)
@@ -260,11 +260,11 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
                 f"hysteretic_events={len(events)}", flush=True,
             )
             event_sets.append(events)
-        self.assertEqual([len(x) for x in event_sets], [24,24,24])
+        self.assertEqual([len(x) for x in event_sets], [24,24,24,24])
         for left,right,limit,label in (
-            (event_sets[0],event_sets[2],15e-6,"coarse-to-fine"),
-            (event_sets[1],event_sets[2],7e-6,"medium-to-fine"),
-            (event_sets[0],event_sets[1],15e-6,"coarse-to-medium"),
+            (event_sets[1],event_sets[3],15e-6,"coarse-to-fine"),
+            (event_sets[2],event_sets[3],7e-6,"medium-to-fine"),
+            (event_sets[0],event_sets[1],15e-6,"legacy-coarse-to-refined-coarse"),
         ):
             detail, maximum, same_counts = compare_hysteretic_event_times(left,right)
             delta_us = "None" if maximum is None else f"{maximum*1e6:.6g}"
@@ -274,6 +274,15 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             )
             self.assertTrue(same_counts, f"{label}: event identity/count mismatch: {detail}")
             self.assertLess(maximum,limit,f"{label}: event timing delta exceeds tolerance")
+        legacy_detail, legacy_maximum, legacy_counts = compare_hysteretic_event_times(
+            event_sets[0], event_sets[2]
+        )
+        legacy_delta_us = "None" if legacy_maximum is None else f"{legacy_maximum*1e6:.6g}"
+        print(
+            f"RESISTIVE_ZERO_EVENT_LEGACY_GRID coarse_125ns_to_fine_31p25ns: "
+            f"counts_match={legacy_counts} max_delta_us={legacy_delta_us} "
+            f"per_identity={legacy_detail}", flush=True,
+        )
 
     def test_resistive_load_transition_hysteresis_is_diagnostic_only(self):
         lian = solve_lian_2008_dcm()
