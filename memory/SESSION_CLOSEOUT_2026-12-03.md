@@ -49,3 +49,10 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 - Gate-driver TZA/TZB truth table cannot yet be validated because the exact gate-driver part and schematic interface are not selected. Keep output action and final TZ route TBD; no LOW=OFF assumption.
 - The latest exact-head CI check will be made once after all session commits. The starting SHA's Push #1967 and PR #1968 were both in progress at the one-time start check; their status must not be transferred to later SHAs.
 - PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Final exact-head status after session records
+
+- The prior live branch snapshot `2509af45ad2a0df21e73ea8a43983a14111e72b8` had Push #1991 / `47051610337` and PR #1992 / `47051616123` both IN_PROGRESS at the one-time check.
+- PROJECT_STATE and the main dashboard were updated afterward; therefore a new exact-head CI check is required on the resulting closeout SHA. No polling of earlier runs.
+- PR #3/#4 remain Open/Draft/Unmerged. No merge. **NO STACK / NO POWER.**
