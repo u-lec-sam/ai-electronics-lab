@@ -131,3 +131,35 @@ t_{shutdown}=t_{comparator}+t_{latch}+t_{driver}+t_{switch}
 **핀 배정 성공은 보호 회로 검증 성공이 아니다.** MCU가 PWM을 멈추는 것과 하드웨어가 독립적으로 게이트를 차단하는 것도 서로 다른 검증 항목이다. 실제 드라이버의 truth table과 회로가 확정되기 전까지 Trip Zone 출력 동작은 TBD로 남긴다.
 
 **안전 경계:** NO STACK / NO POWER.
+
+
+## 10. 소프트웨어 안전 정책을 실제 C 코드로 분리하기
+
+설계 문서만으로는 충분하지 않으므로, CTRL-01에는 생성 코드와 분리된 C 정책 계층을 추가했다.
+
+- 헤더: `firmware/include/ael_ctrl01_runtime_safety.h`
+- 구현: `firmware/src/ael_ctrl01_runtime_safety.c`
+- 호스트 시험: `evals/ctrl01_runtime_safety_host_test.c`
+
+핵심 아이디어는 **안전 판단**과 **칩 레지스터 조작**을 분리하는 것이다. 정책 모듈은 “게이트를 먼저 끄고, PWM trip을 유지하고, 진단이 통과해야 READY가 되며, 명시적 clear와 arm을 따로 요구한다”는 규칙만 담당한다. 실제 F280039C 레지스터/API 호출은 나중에 검증된 하드웨어 어댑터가 콜백으로 연결한다. 그래서 호스트 PC에서도 정책을 시험할 수 있고, 생성된 `board.c/.h`는 수정하지 않는다.
+
+### 상태 전이
+
+`BOOT_SAFE → INIT_CHECK → READY_DISABLED → (명시적 CLEAR) READY_DISABLED → (명시적 ARM) ARMED`
+
+어느 상태에서든 fault가 들어오면 `FAULT_LATCHED`로 이동한다. `READY_DISABLED`는 “정상 운전 중”이 아니라 “진단은 통과했지만 게이트는 꺼져 있고 PWM trip은 유지되는 상태”다.
+
+### 왜 CLEAR와 ARM을 나누는가?
+
+CLEAR는 고장 원인이 사라졌는지 확인하고 래치된 차단 상태를 해제하는 절차다. ARM은 실제 구동을 허용하는 별도 권한 전이다. 둘을 합치면 고장 복구 버튼 하나가 곧바로 모터 구동 허가가 되는 위험이 생긴다.
+
+- CLEAR 조건: 사용자의 명시적 확인, 외부 fault 비활성, 독립 하드웨어 래치 reset 확인, 진단 통과.
+- ARM 조건: READY_DISABLED, fault 없음, 외부 fault 비활성, 진단 통과, 최신 버스/피드백 증거 유효, PWM 명령 0.
+- CLEAR는 gate enable을 절대 해제하지 않는다.
+- DISARM은 gate disable을 먼저 요청한 다음 ePWM one-shot trip을 건다.
+
+### 호스트 시험이 증명하는 범위
+
+CI의 호스트 시험은 fake callback으로 상태 전이, set-dominant fault bit, CLEAR와 ARM 분리, MCAN FD/BRS/loopback 기본 OFF, bounded wait 성공·timeout을 검사한다. 이는 C 정책 코드의 논리 시험이지, 실제 MCU 핀의 전압이나 MOSFET 차단을 증명하지 않는다.
+
+특히 하드웨어 어댑터가 아직 없다. GPIO10의 실제 active level, 독립 latch의 회로, ePWM TZ 입력 라우팅, TZA/TZB 출력 상태는 선택된 게이트 드라이버의 truth table과 회로도 확인 전까지 TBD다. LOW가 OFF라고 가정하지 않는다. **NO STACK / NO POWER**.
