@@ -14,7 +14,7 @@ from evals.phase_current_events import hysteretic_conduction_events
 from evals.three_phase_cap_input_active_set_reference import simulate_active_set_reference
 from evals.three_phase_cap_input_six_diode import simulate_six_diode_cap_input
 
-steps = (0.50e-6, 0.25e-6, 0.125e-6, 0.0625e-6, 0.03125e-6)
+steps = (0.50e-6, 0.25e-6, 0.125e-6, 0.0625e-6, 0.03125e-6, 0.015625e-6)
 lian = solve_lian_2008_dcm()
 common = dict(
     line_voltage_V=lian["line_voltage_rms_V"],
