@@ -674,3 +674,12 @@ A stale expectation was also present in scripts/validate_ael002_netlist.py. The 
 Starting SHA `9a8203a9fdd6580221f18eafd351d24a5395f417` had Push #2083 / `47056644939` and PR #2084 / `47056653124` both IN_PROGRESS at one inspection. Do not poll. All generated run #7 blobs remain identical. Direct committed-data comparison passed 100 package-pin names and 15 allocations; Python validator/strict netlist execution and C host test are still unverified until exact-head CI completes.
 
 DriverLib signatures and semantics are recorded in `projects/002-modular-servo-drive/firmware/design/F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md`. A safe startup must not call generated `Board_init()` unchanged because it invokes generated MCAN init, which enables FD/BRS/external loopback and enters NORMAL after unbounded waits. Bypass that generated MCAN path in the future application-owned orchestrator. Do not implement TZA/TZB actions or final TZ routing until the exact gate-driver truth table is available. Exact 26.02 package header compile remains required. NO STACK / NO POWER.
+
+
+## Closeout procedure — current continuation
+
+1. Commit all state/dashboard/operator-loop/experiment/closeout records and re-fetch the branch SHA after each commit.
+2. Inspect Push and PR workflow runs for that final exact SHA once each. Do not poll. If pending/in-progress, report and stop; if failed, inspect only the evidenced failed job once.
+3. Confirm PR #3/#4 remain Open/Draft/Unmerged.
+4. Do not claim host C, Python pinmux, or KiCad netlist tests passed unless the exact-head CI actually reports success.
+5. Next engineering step: obtain/verify exact C2000Ware 26.02.00.00.LTS headers, then compile the application-owned startup/MCAN safe-park module. Bypass generated `MCAN_SYSCFG_init`; do not configure TZA/TZB or TZ routing until gate-driver truth table and hardware path are selected.
