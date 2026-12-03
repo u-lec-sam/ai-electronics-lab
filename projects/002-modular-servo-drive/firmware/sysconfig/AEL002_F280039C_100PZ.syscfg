@@ -48,7 +48,7 @@ eqep1.eqep.eqep_indexPin.$assign = "GPIO9";
 const mcan = scripting.addModule("/driverlib/mcan.js", {}, false);
 const mcan1 = mcan.addInstance();
 mcan1.$name = "aelMCAN";
-mcan1.mcan.$assign = "MCANA";
+mcan1.mcan.$assign = "MCAN";
 mcan1.mcan.mcan_txPin.$assign = "GPIO60";
 mcan1.mcan.mcan_rxPin.$assign = "GPIO61";
 
