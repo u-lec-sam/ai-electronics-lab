@@ -97,3 +97,32 @@ A direct binary artifact-to-Git blob transfer is not exposed by the available Gi
 The artifact itself was reviewed beyond the pinmux table. `board.c` has ePWM period 0, STOP_FREEZE and NO_CHANGE action-qualifier defaults; it has no Trip Zone setup calls. It sets MCAN FD/BRS true, uses generated nominal/data timing numbers, enables external loopback, and has unbounded waits around MCAN initialization. These are not approved product/firmware settings. Treat the file as generator output evidence only; before runtime integration, a separate reviewed layer must configure safe ePWM trip behavior, selected MCAN clock/rates/transceiver and bounded fault handling. GPIO10–13 remain board-level AEL_ASSUMPTION.
 
 The 100-pin / 15-allocation validator was not rerun in this session because the generated CSV could not be transferred into the repository/validator execution environment through the available binary file actions. Run #7 CI's prior validator log remains the authoritative 100/15 pass; the new archive/file hash checks were independently repeated locally. Next integration attempt must use a supported binary Git upload path or an authorized Actions workflow already installed on the default branch. No fabrication or runtime approval is implied.
+
+
+## Run #7 source files committed — 2026-12-03
+
+Artifact `15687131981` is no longer artifact-only. The exact AEL-generated outputs are committed at:
+
+- `projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c`
+- `projects/002-modular-servo-drive/firmware/sysconfig/generated/board.h`
+- `projects/002-modular-servo-drive/firmware/sysconfig/generated/pinmux.csv`
+
+Integration commit: `3965c12112aa4beaa6c77d59189c15f45bfe8de4`.
+
+| File | Bytes | SHA-256 | Git blob |
+|---|---:|---|---|
+| board.c | 23,998 | `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489` | `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5` |
+| board.h | 8,269 | `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02` | `ee5c5743f9d13f47b2c38303acd953e89f0fa819` |
+| pinmux.csv | 9,256 | `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e` | `6c6428813239417ac47904b306b0a98b82a30944` |
+
+All files were fetched back from the live branch. Git blob IDs match the Git object IDs computed from the original artifact files. A committed-path validator pass confirmed all 100 package pin names and all 15 CTRL-01 mode/owner assignments.
+
+### Runtime integration remains separate
+
+The generated `board.c` is immutable and is not release-ready runtime firmware:
+- ePWM period 0 / STOP_FREEZE; no Trip Zone setup calls.
+- MCAN FD=true, BRS=true, external loopback=true.
+- MCAN nominal timing 7/4/3/3 and data timing 3/4/3/3; no approved rate until the clock, transceiver and network are fixed.
+- Three unbounded MCAN waits.
+
+Use a separately reviewed runtime layer to force hardware-default-OFF gate disable, establish ePWM one-shot trips, maintain independent fault latch, disable FD/BRS/loopback by default, and bound every wait. The actual gate-driver TZA/TZB truth table remains TBD until the selected gate-driver part and schematic are frozen. **NO STACK / NO POWER.**
