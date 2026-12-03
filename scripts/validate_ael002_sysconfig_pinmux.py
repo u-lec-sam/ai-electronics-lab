@@ -50,6 +50,10 @@ def read_package(path: Path) -> dict[int, set[str]]:
 
 def read_generated(path: Path) -> dict[int, dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as stream:
+        # TI Pinmux.csv starts with a one-cell title line before its real header.
+        title = next(stream, "")
+        if not title.strip():
+            raise AssertionError("generated Pinmux CSV is empty")
         reader = csv.DictReader(stream)
         if not reader.fieldnames:
             raise AssertionError("generated Pinmux CSV has no header")
