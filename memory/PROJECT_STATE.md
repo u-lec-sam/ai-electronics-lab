@@ -2545,3 +2545,11 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - No target adapter written: independent physical gate-disable circuit, exact 26.02 header compile, gate-driver truth table, TZA/TZB action and final TZ route remain unresolved. Do not assume LOW=OFF.
 - Host C harness and Python validator are not claimed PASS. Starting SHA CI results cannot be transferred to descendant commits. A final exact-head CI check is still required once at closeout.
 - NO STACK / NO POWER; no target compile, flash, assembly, energization, motor drive or HIL.
+
+
+## Final source review delta — generated startup guard
+
+- Added a regression in `evals/test_ctrl01_runtime_safety_contract.py` proving immutable generated `Board_init()` calls `MCAN_SYSCFG_init()`, and that generated MCAN enters NORMAL with external loopback enabled. A safe startup orchestrator must bypass this generated MCAN path.
+- Corrected the starting SHA typo in the session closeout; canonical starting SHA is `9a8203a9fdd6580221f18eafd351d24a5395f417`.
+- DriverLib signature review is committed. It deliberately distinguishes TI's 26.02.00.00.LTS release-note component version from the 26.00.00.00.STS public GitHub header snapshot used to cross-check prototypes. Exact 26.02 target compile remains required.
+- Final branch HEAD will be checked for Push and PR CI once only after all closeout records are committed. No polling.
