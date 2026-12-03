@@ -186,3 +186,8 @@ A direct comparison exposed a stale CTRL-01 schematic assignment: the root schem
 GPIO10 / PZ93 remains `GATE_EN_MCU`. The CTRL-02 hierarchical signal names and logical isolator contracts are unchanged. The stale note and table in this report are corrected to match the run #7 pinmux allocation.
 
 This is a logical pin-to-net reconciliation only. GPIO10–13 remain `AEL_ASSUMPTION` as electrical safety interfaces; no active polarity, pull network, isolation rating, gate-driver truth table, TZ routing or safe-state behavior is approved. Exact-head KiCad netlist export and strict validator/ ERC/DRC CI must confirm the changed schematic. **NO STACK / NO POWER.**
+
+
+## Strict netlist validator correction — 2026-12-03
+
+The package-pin contract in scripts/validate_ael002_netlist.py was also stale: it had U1.50=Fault B and U1.52=Trip Clear, reversing GPIO13 and GPIO11. It is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU (GPIO13/PZ50), U1.51=GATE_FAULT_A_MCU (GPIO12/PZ51), and U1.52=GATE_FAULT_B_MCU (GPIO11/PZ52). The new regression checks these exact validator entries and the schematic global-label endpoints. The KiCad-exported netlist must still pass exact-head CI.
