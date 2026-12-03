@@ -1338,3 +1338,10 @@ The final event-test reporting guard formats a missing max-delta without raising
 - This is a one-time snapshot only; no repeated polling. These results do not apply to later commits.
 - After this dashboard update, refresh the live branch SHA and inspect exact-head CI once for the final closeout SHA.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## Terminal CI snapshot — 2026-12-03
+
+- Snapshot SHA `b4a09844f4b1ba2176ee056e961859271d881bd9`: Push #1997 / `47051738201` QUEUED; PR #1998 / `47051744189` PENDING.
+- This lookup was performed once only. No polling.
+- The dashboard update itself creates a descendant SHA; inspect CI once for the final closeout SHA.
