@@ -2553,3 +2553,12 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Corrected the starting SHA typo in the session closeout; canonical starting SHA is `9a8203a9fdd6580221f18eafd351d24a5395f417`.
 - DriverLib signature review is committed. It deliberately distinguishes TI's 26.02.00.00.LTS release-note component version from the 26.00.00.00.STS public GitHub header snapshot used to cross-check prototypes. Exact 26.02 target compile remains required.
 - Final branch HEAD will be checked for Push and PR CI once only after all closeout records are committed. No polling.
+
+
+## Final CI snapshot for this continuation — 2026-12-03
+
+- After all implementation/documentation commits, exact branch HEAD was `65840eec048bd0b1b8054dc6563fc437fb6b1554`.
+- Exact-head Push #2117 / run `47058037256` was QUEUED at the one-time lookup.
+- Exact-head PR-event lookup returned no workflow run for this SHA. PR #3 is Open/Draft/Unmerged and points at this SHA; PR #4 remains Open/Draft/Unmerged at its separate prior head. No merge was performed.
+- No polling. No CI PASS is claimed for the portable C host test, Python pinmux validator, strict KiCad netlist export, ERC or DRC on this SHA. The direct 100-pin/15-allocation comparison is a separate committed-data check.
+- The CI result belongs to SHA 65840eec...; this note and any subsequent documentation commits are descendants and do not inherit that run result.
