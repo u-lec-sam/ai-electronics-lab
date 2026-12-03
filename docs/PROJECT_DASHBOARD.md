@@ -1,10 +1,10 @@
 
-## Current dashboard — 2026-12-03
+## Current dashboard — 2026-12-03 (last verified branch SHA `0f82e2eff4ac0ed9c230899f7dadccf3a7271cc8`)
 
 | Track | Current status | Evidence / next action |
 |---|---|---|
 | Engineering Academy | **In progress** | Chapter 07 DC-link/VSI lesson updated with evidence provenance gates and direct PWR-01/02/03/04 trace. Continue remaining chapter cross-links and exercises. |
-| AEL-002 CTRL-01 | **SysConfig generation passed** | Run #7 `47038688318`: 100 package rows + 15 allocations passed. Generated outputs inspected, artifact-only; repository source integration remains. |
+| AEL-002 CTRL-01 | **SysConfig generation passed** | Run #7 `47038688318`: 100 package rows + 15 allocations passed. Generated outputs inspected, artifact-only; hashes and run #7 evidence recorded in experiment 0008; repository source integration remains. |
 | KiCad control board | **Preliminary / not release-ready** | ERC 13 errors / 178 warnings; DRC 40 unconnected; one C11 metadata-only mismatch; zero footprint geometry errors. |
 | Power-stage simulation | **Regression evidence retained** | 24 events across four timestep grids; requested convergence thresholds retained. No hardware energization. |
 | GitHub CI | **Pending at current SHA** | Push `47045625961` / PR `47045633557` both pending at `83ba84958d15a9cbf87204f003c5c2538f434bab`. Inspect once only. |
