@@ -64,3 +64,8 @@
 ## CTRL-02/03 callback ownership
 
 Runtime callbacks are traced to gate-enable isolation, dual fault-return channels, independent latch clear, current/bus/temperature AFE and eQEP feedback. Candidate component values and all unproven analog thresholds remain explicitly TBD.
+
+
+## Strict netlist contract follow-up
+
+Corrected validator package pins to U1.50=Trip Clear, U1.51=Fault A, U1.52=Fault B, matching GPIO13/12/11 and the actual run #7 generated pinmux. Regression added; exact KiCad netlist CI remains pending.
