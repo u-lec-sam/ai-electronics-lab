@@ -1396,3 +1396,11 @@ The portable runtime callbacks are now mapped to the existing schematic blocks: 
 ## Netlist contract correction — 2026-12-03
 
 A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
+
+
+## 2026-12-03 continuation — DriverLib and pin-map review
+
+- Requested SHA `9a8203a9fdd6580221f18eafd351d24a5395f417`: Push #2083 / `47056644939` and PR #2084 / `47056653124` both IN_PROGRESS at the single inspection. No polling. PR #3/#4 Open/Draft/Unmerged.
+- Generated run #7 blobs unchanged. Direct committed-data comparison: 100 package-pin names matched; 15 peripheral allocations matched. Python validator execution and KiCad netlist CI remain unverified.
+- Added a DriverLib signature review. ePWM/MCAN APIs and mode constraints are documented. Generated `Board_init()` invokes MCAN init with FD/BRS and external loopback enabled plus unbounded waits; safe startup must bypass that generated MCAN path.
+- No target adapter until independent physical gate-disable, exact 26.02 header compile, gate-driver truth table and TZ route are proven. TZA/TZB remain TBD. NO STACK / NO POWER.
