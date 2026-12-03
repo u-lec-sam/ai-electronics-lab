@@ -89,7 +89,7 @@ jobs:
           assert data["version"] == "26.02.00.00", data.get("version")
           assert "F28003x" in data["devices"], data["devices"]
           root = os.path.dirname(os.path.dirname(p))
-          for rel in ("driverlib/PeripheralComponents.js", "driverlib/epwm.js", "utilities/clb_tool/clb_syscfg/source/CLBToolComponents.js", "libraries/C2000WARELibraryComponents.js"):
+          for rel in ("driverlib/.meta/PeripheralComponents.js", "driverlib/.meta/epwm.js", "driverlib/.meta/eqep.js", "driverlib/.meta/can.js", "libraries/.meta/C2000WARELibraryComponents.js"):
               assert os.path.exists(os.path.join(root, rel)), rel
           print("C2000Ware SDK metadata:", data["version"], "F28003x components available")
           PY
@@ -97,17 +97,19 @@ jobs:
         run: |
           cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
           sdk="$RUNNER_TEMP/c2000ware"
-          sample="$sdk/driverlib/f28003x/examples/clb/clb_ex17_one_shot_pwm.syscfg"
+          sample="$sdk/driverlib/f28003x/examples/epwm/epwm_ex2_updown_aq.syscfg"
           out="$RUNNER_TEMP/sysconfig-generated"
           test -s "$sample"
           grep -F '@v2CliArgs' "$sample"
           mkdir -p "$out"
           node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$sample"
-          find "$out" -maxdepth 2 -type f -printf '%P\n'
+          find "$out" -maxdepth 2 -type f -printf '%P\\n'
           test -s "$out/board.c"
           test -s "$out/board.h"
-          test -s "$out/pinmux.csv"
-          grep -Ei 'GPIO0|EPWM1' "$out/pinmux.csv"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          grep -Ei 'GPIO0|EPWM1' "$pinmux_csv"
       - name: Upload exact-package SysConfig smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
