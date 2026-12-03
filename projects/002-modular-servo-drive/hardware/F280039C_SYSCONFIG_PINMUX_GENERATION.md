@@ -86,3 +86,14 @@ Only after the workflow succeeds and the artifact is inspected may generated `bo
 
 - Exact-head PR CI run `47044836293` on `0f3ec94161dc4690c1a9069c85c565526d29da34` failed only in `scaffold`; the other eight jobs succeeded.
 - The test lowercases the entire operator-loop document, then attempted to split on the mixed-case delimiter `## Canonical continuation prompt`. That split could never match the lowercased document, so the active-task count incorrectly included headings later in the file. Corrected the delimiter to `## canonical continuation prompt` in commit `ffe116b94f46e6eccfc29cf9acb91a1598c395fa`. The assertion still requires exactly one active task heading; no requirement was weakened.
+
+
+## Run #7 generated-code review and integration status — 2026-12-03
+
+Artifact `15687131981` was re-downloaded during this session. ZIP SHA-256: `97eece017ea517561684ab2fafab8b015cb87b589dcd2c5913749460220d7935`. The AEL-specific outputs match all prior byte-level records: `board.c` 23,998 bytes / `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`; `board.h` 8,269 bytes / `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`; `pinmux.csv` 9,256 bytes / `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`.
+
+A direct binary artifact-to-Git blob transfer is not exposed by the available GitHub file actions. A temporary Actions-based transfer was attempted and then fully removed: the first run `47047448580` completed failure with no jobs; a retry trigger produced no workflow run. Temporary workflow and trigger files were removed from both the feature branch and main. No temporary workflow remains. The three generated files are **still not committed**; do not mark integration complete.
+
+The artifact itself was reviewed beyond the pinmux table. `board.c` has ePWM period 0, STOP_FREEZE and NO_CHANGE action-qualifier defaults; it has no Trip Zone setup calls. It sets MCAN FD/BRS true, uses generated nominal/data timing numbers, enables external loopback, and has unbounded waits around MCAN initialization. These are not approved product/firmware settings. Treat the file as generator output evidence only; before runtime integration, a separate reviewed layer must configure safe ePWM trip behavior, selected MCAN clock/rates/transceiver and bounded fault handling. GPIO10–13 remain board-level AEL_ASSUMPTION.
+
+The 100-pin / 15-allocation validator was not rerun in this session because the generated CSV could not be transferred into the repository/validator execution environment through the available binary file actions. Run #7 CI's prior validator log remains the authoritative 100/15 pass; the new archive/file hash checks were independently repeated locally. Next integration attempt must use a supported binary Git upload path or an authorized Actions workflow already installed on the default branch. No fabrication or runtime approval is implied.
