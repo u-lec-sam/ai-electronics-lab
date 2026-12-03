@@ -213,3 +213,16 @@ The existing CTRL-01 schematic and this design basis remain preliminary. Source-
 - TI, SysConfig 1.28.1 Release Notes: https://software-dl.ti.com/ccs/esd/sysconfig/docs/release_notes.html
 - TI, C2000 Software Guide, SysConfig project outputs and package PinMux workflow: https://software-dl.ti.com/C2000/docs/software_guide/_static/pdf/C2000_Software_Guide.pdf
 
+
+
+
+## Exact-head CI and KiCad report interpretation — 2026-12-03
+
+At source SHA 8114b0e541f8f9fd94e0a4f7e75bcc9d6730449, Push #1784 (47008394429) and PR #1786 (47008398639) both completed successfully. The KiCad job artifact contains:
+- Exported hierarchical netlist from KiCad 9.0.8.
+- ERC: 191 messages total — 13 errors and 178 warnings.
+- DRC: 1 footprint-library mismatch warning (C11 local override), 40 unconnected pads, 0 footprint errors.
+
+Interpretation: KiCad CLI export and the repository's preliminary-stage validators passed. The PCB is intentionally not yet routed; 40 unconnected pads and ERC errors remain open work. Do not describe this as clean ERC/DRC, electrically complete, or fabrication-ready. This remains documentation/placement-stage only. NO STACK / NO POWER.
+
+Exact F280039C 100PZ SysConfig generation remains NOT VERIFIED: no exact-device .syscfg or generated board.c/.h/Pinmux.csv artifacts are present. GPIO10–GPIO13 remain AEL_ASSUMPTION and unallocated.
