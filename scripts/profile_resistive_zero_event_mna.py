@@ -73,6 +73,57 @@ def summarize_conduction(label, events):
     )
     return keys
 
+def nearest_waveform_sample(waveform, dt, time_s):
+    index = min(max(int(round(time_s / dt)), 0), len(waveform) - 1)
+    sample = waveform[index]
+    return {
+        "time_us": index * dt * 1e6,
+        "vdc_V": sample[0],
+        "phase_currents_A": sample[3],
+    }
+
+
+def report_upper_phase2_on_trajectory(dt, six_waveform, mna_waveform,
+                                      six_events, mna_events):
+    """Compare RK2 and independent RK4 samples around upper phase-2 turn-on."""
+    key = ("upper", 2, "on")
+    six_times = [event[0] for event in six_events if event[1:] == key]
+    mna_times = [event[0] for event in mna_events if event[1:] == key]
+    print(
+        f"UPPER_PHASE2_ON_TRAJECTORY dt={dt:.9g}: "
+        f"six_events_us={[round(x*1e6, 6) for x in six_times]}, "
+        f"mna_events_us={[round(x*1e6, 6) for x in mna_times]}",
+        flush=True,
+    )
+    for ordinal, (six_time, mna_time) in enumerate(zip(six_times, mna_times)):
+        print(
+            f"UPPER_PHASE2_ON_EVENT ordinal={ordinal}: "
+            f"rk2_minus_rk4_event_us={(six_time-mna_time)*1e6:.6f}",
+            flush=True,
+        )
+        for offset_us in (-5.0, -2.0, 0.0, 2.0, 5.0):
+            sample_time = six_time + offset_us * 1e-6
+            six = nearest_waveform_sample(six_waveform, dt, sample_time)
+            mna = nearest_waveform_sample(mna_waveform, dt, sample_time)
+            six_i = six["phase_currents_A"][2]
+            mna_i = mna["phase_currents_A"][2]
+            print(
+                f"UPPER_PHASE2_ON_SAMPLE ordinal={ordinal} offset_us={offset_us:+.1f}: "
+                f"sample_time_us={six['time_us']:.6f}, "
+                f"rk2_phase2_A={six_i:.12g}, rk4_phase2_A={mna_i:.12g}, "
+                f"delta_phase2_A={six_i-mna_i:.12g}, "
+                f"rk2_vdc_V={six['vdc_V']:.12g}, rk4_vdc_V={mna['vdc_V']:.12g}, "
+                f"delta_vdc_V={six['vdc_V']-mna['vdc_V']:.12g}",
+                flush=True,
+            )
+    if len(six_times) != len(mna_times):
+        print(
+            f"UPPER_PHASE2_ON_EVENT_COUNT_MISMATCH six={len(six_times)} "
+            f"mna={len(mna_times)}",
+            flush=True,
+        )
+
+
 def compare_event_times_by_key(left_events, right_events):
     left = {}
     right = {}
@@ -151,6 +202,9 @@ for dt in steps:
         f"ACTIVE_SET_MNA_HYSTERETIC dt={dt:.9g}", mna_conduction
     )
     conduction_by_dt[dt] = (six_conduction, mna_conduction)
+    report_upper_phase2_on_trajectory(
+        dt, six["waveform"], mna["waveform"], six_conduction, mna_conduction
+    )
     timing_detail, max_timing_delta_us = compare_event_times_by_key(
         six_conduction, mna_conduction
     )
