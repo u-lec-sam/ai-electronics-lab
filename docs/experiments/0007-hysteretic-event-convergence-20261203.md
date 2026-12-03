@@ -63,3 +63,23 @@ Last inspected HEAD c6f821f869f1cf40208d167a199b134eae4c517d: Push #1778 / 47008
 - Follow-up code commit `3f9486d3e8da7b285c803bb3249735fd02ec3e32` removes the extra legacy-grid acceptance gate. Follow-up MNA diagnostic commit `0a21809f8fb20b310a654bb778d2ede44702e433` adds local RK2/RK4 trajectory samples. These commits are descendants of the CI-tested source SHA and are **not yet CI-verified**.
 - PR #3 is Open/Draft/Unmerged, head `0a21809f8fb20b310a654bb778d2ede44702e433`; PR #4 is Open/Draft/Unmerged, head `f2c0ca7570818bd2298aad096bed03217123d9d1`. Do not merge either.
 - CTRL-01 power/reset/boot remains preliminary. Exact F280039C 100PZ SysConfig .syscfg and generated board.c/.h/Pinmux.csv are not present; SysConfig is NOT VERIFIED. GPIO10–13 remain AEL_ASSUMPTION and unallocated. NO STACK / NO POWER.
+
+
+
+## Latest follow-up — 2026-12-03
+
+- CI source SHA 8114b0e541f8f9fd94e0a4f7e75bcc9d6730449: Push #1784 and PR #1786 succeeded; all nine jobs succeeded. The four-grid event test, MNA compare, RK4 crosscheck, scaffold, single-owner arrangement, and KiCad validator job all passed at that SHA.
+- The current code follow-up removes the extra 125→62.5 ns assertion (only requested refined comparisons remain) and adds a local RK2/RK4 upper-phase-2 turn-on trajectory diagnostic. These changes are committed but not yet CI-validated.
+- Current exact branch HEAD at this checkpoint: 27f95cb677dc50d9f596856eeae57642ac83f24e. Push #1796 / run 47015053429 and PR #1797 / run 47015061081 are Pending; Push jobs are in progress, PR job list was empty on its first query. No repeated polling.
+- KiCad artifact for source SHA 8114b0e5: ERC 13 errors / 178 warnings; DRC 40 unconnected pads, one footprint mismatch warning, zero footprint errors. KiCad job success is preliminary-stage validator success only; PCB remains unrouted and not fabrication-ready.
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+## SysConfig toolchain correction — 2026-12-03
+
+A new TI source review removes the assumption that C2000Ware 26.02 must be installed just to perform PinMux:
+- TI's standalone SysConfig is publicly listed at version 1.29.1.4896, released 2026-11-24; the Linux installer is 169672 KB and is not marked as requiring export approval.
+- TI explicitly states standalone SysConfig can be used independently for PinMux configuration. C2000 SysConfig's PinMux view supports package visualization and conflict detection.
+- TI's F2800x Hardware Design Guide shows the SysConfig Device/Part selection F28003x / F28003x_100PZ, and the F28003x datasheet describes standalone or cloud SysConfig.
+- C2000Ware 26.02.00.00.LTS is separately listed as export-approval-gated; it may be required for the full C2000Ware SDK / driver generation workflow, but should not be treated as a prerequisite for standalone PinMux without confirming the specific tool package dependencies.
+- This identifies a lower-friction next route: test the standalone SysConfig 1.29.1 package/device data for F28003x_100PZ. No installer was run and no generated .syscfg, board.c/.h or Pinmux.csv is present yet. Exact pinmux remains NOT VERIFIED.
+- References: https://www.ti.com/tool/download/SYSCONFIG ; https://software-dl.ti.com/C2000/docs/software_guide/c2000_sysconfig.html ; https://www.ti.com/lit/an/spracz9a/spracz9a.pdf ; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
