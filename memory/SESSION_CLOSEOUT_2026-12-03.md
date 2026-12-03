@@ -93,3 +93,8 @@ Mapped runtime callbacks to U203 gate-enable, U201/U202 fault returns, GPIO13 la
 ## Netlist contract correction — 2026-12-03
 
 A second stale mapping was found in scripts/validate_ael002_netlist.py: it expected U1.50 (GPIO13) as Fault B and U1.52 (GPIO11) as latch-clear. This contradicted the actual run #7 allocation and corrected schematic. The validator is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=GATE_FAULT_B_MCU. A regression test asserts all three exact package-pin mappings and rejects the stale pair. Exact-head CI must still export the KiCad netlist and execute the validator; no netlist pass is claimed yet.
+
+
+## Second reconciliation finding
+
+The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pin mapping. It was corrected from U1.50=Fault B / U1.52=Trip Clear to U1.50=Trip Clear / U1.52=Fault B, with U1.51=Fault A unchanged. Added exact regression assertions. Exact KiCad netlist CI is still pending; do not claim the corrected netlist passed before CI.
