@@ -80,6 +80,15 @@ class Ctrl01RuntimeSafetyContractTests(unittest.TestCase):
         self.assertIn("all 100 package pin names match", result.stdout)
         self.assertIn("15 CTRL-01 allocations match selected mode and owner", result.stdout)
 
+
+    def test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux(self):
+        schematic = (ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch").read_text(encoding="utf-8")
+        self.assertIn('(global_label "GATE_FAULT_B_MCU" (shape input) (at 195.58 77.47 0)', schematic)
+        self.assertIn('(global_label "GATE_FAULT_A_MCU" (shape input) (at 195.58 74.93 0)', schematic)
+        self.assertIn('(global_label "TRIP_LATCH_CLEAR_MCU" (shape output) (at 180.34 59.69 90)', schematic)
+        self.assertNotIn('(global_label "TRIP_LATCH_CLEAR_MCU" (shape output) (at 195.58 77.47 0)', schematic)
+        self.assertNotIn('(global_label "GATE_FAULT_B_MCU" (shape input) (at 180.34 59.69 90)', schematic)
+
     def test_generated_board_code_hazards_remain_explicitly_guarded(self):
         board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
         self.assertIn("initParams_aelMCAN.fdMode            = true;", board)
