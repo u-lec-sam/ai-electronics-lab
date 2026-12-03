@@ -1345,3 +1345,19 @@ The final event-test reporting guard formats a missing max-delta without raising
 - Snapshot SHA `b4a09844f4b1ba2176ee056e961859271d881bd9`: Push #1997 / `47051738201` QUEUED; PR #1998 / `47051744189` PENDING.
 - This lookup was performed once only. No polling.
 - The dashboard update itself creates a descendant SHA; inspect CI once for the final closeout SHA.
+
+
+## CTRL-01 runtime safety code checkpoint — 2026-12-03
+
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Run #7 generated source | Immutable | board.c/.h/pinmux.csv SHA-256 contract remains enforced |
+| Portable safety policy | Implemented, CI pending | Separate header/source with injected hardware callbacks |
+| Boot / fault | Implemented in policy core | Gate-disable first, then ePWM OST; fault bits OR-latched |
+| Clear / arm | Implemented in policy core | Explicit separate transitions; clear never releases gate |
+| MCAN defaults | Implemented in policy core | FD/BRS/external loopback false |
+| MCAN waits | Generic helper implemented | Target generated wait sites still need application-owned bounded integration |
+| Host regression | Added, CI pending | Strict C99 compile and executable fake-hardware harness |
+| Target adapter / gate truth table | Blocked / TBD | Exact driver, polarity, TZ route and schematic unresolved |
+
+The first exact-head CI check for the parent SHA `0891c7a03d4144c613b9341ad9a1a664c348dec6` passed Push #2003 / `47051904196` and PR #2004 / `47051912233`. These results predate the runtime-safety code and **must not** be applied to its descendant commits. The new host test is awaiting exact-head CI. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
