@@ -98,6 +98,17 @@ class Ctrl01RuntimeSafetyContractTests(unittest.TestCase):
         self.assertNotIn('pins("U1", [50], "GATE_FAULT_B_MCU")', validator)
         self.assertNotIn('pins("U1", [52], "TRIP_LATCH_CLEAR_MCU")', validator)
 
+
+    def test_generated_board_init_invokes_mcan_path_that_safe_startup_must_bypass(self):
+        board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
+        start = board.index("void Board_init()")
+        end = board.index("void PinMux_init()", start)
+        board_init = board[start:end]
+        self.assertIn("MCAN_SYSCFG_init();", board_init)
+        self.assertIn("void MCAN_SYSCFG_init()", board)
+        self.assertIn("MCAN_setOpMode(aelMCAN_BASE, MCAN_OPERATION_MODE_NORMAL);", board)
+        self.assertIn("MCAN_LPBK_MODE_EXTERNAL, true", board)
+
     def test_generated_board_code_hazards_remain_explicitly_guarded(self):
         board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
         self.assertIn("initParams_aelMCAN.fdMode            = true;", board)
