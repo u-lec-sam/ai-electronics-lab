@@ -99,6 +99,15 @@ class Ctrl01RuntimeSafetyContractTests(unittest.TestCase):
         self.assertNotIn('pins("U1", [52], "TRIP_LATCH_CLEAR_MCU")', validator)
 
 
+    def test_pcb_u1_pad_nets_match_run7_gpio11_gpio13_schematic_contract(self):
+        pcb = (ROOT / "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb").read_text(encoding="utf-8")
+        self.assertRegex(pcb, r'\(pad "50"[^\n]*\(net 16 "TRIP_LATCH_CLEAR_MCU"\)')
+        self.assertRegex(pcb, r'\(pad "51"[^\n]*\(net 15 "GATE_FAULT_A_MCU"\)')
+        self.assertRegex(pcb, r'\(pad "52"[^\n]*\(net 14 "GATE_FAULT_B_MCU"\)')
+        self.assertNotRegex(pcb, r'\(pad "50"[^\n]*\(net 14 "GATE_FAULT_B_MCU"\)')
+        self.assertNotRegex(pcb, r'\(pad "52"[^\n]*\(net 16 "TRIP_LATCH_CLEAR_MCU"\)')
+
+
     def test_generated_board_init_invokes_mcan_path_that_safe_startup_must_bypass(self):
         board = (ROOT / "projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c").read_text(encoding="utf-8")
         start = board.index("void Board_init()")
