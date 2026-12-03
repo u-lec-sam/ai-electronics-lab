@@ -52,3 +52,10 @@
 - Corrected actual root schematic labels to match SysConfig run #7: GPIO11/PZ52 Fault B; GPIO12/PZ51 Fault A; GPIO13/PZ50 latch clear. Added exact endpoint regression; KiCad exported netlist CI remains required.
 - Re-fetched run #7 generated files; blob IDs unchanged. No generated code edited.
 - Updated Chapter 07, runtime architecture, experiment #0008 and capture report. Gate-driver truth table and TZ route remain TBD. NO STACK / NO POWER.
+
+
+## Final pre-closeout CI boundary
+
+- Predecessor SHA 0e3704b28cc22de62f4a43402978b42fa60a5a58: Push #2042 in progress and PR #2043 pending at the single inspection.
+- Newer callback-contract and state records follow that SHA. The final exact-head CI check must not reuse these predecessor results.
+- No CI pass is claimed for the new host harness or schematic pin-map regression yet.
