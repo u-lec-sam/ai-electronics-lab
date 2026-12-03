@@ -2445,3 +2445,23 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - The successful non-scaffold results include KiCad job success and the Qrr, RK4, Lian, MNA, resistive zero-event, and PWR model jobs. KiCad status remains governed by the detailed report: ERC 13 errors / 178 warnings, DRC 40 unconnected items, one C11 metadata-only mismatch, zero footprint geometry errors; not fabrication-ready.
 - Preserve the four-grid event results: 24 events at 125/62.5/31.25/15.625 ns; 62.5→15.625 ns 9.827270 µs <15 µs; 31.25→15.625 ns 3.312963 µs <7 µs; 125→31.25 ns 20.0642 µs diagnostic-only. RK2/RK4 pairing guard at `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`; MNA 15.625 ns max delta 1.793397 µs and upper phase-2 ON 1.419994 µs.
 - TPS389033DSET remains conditional only; proposed all-inclusive +3V3_MCU range 3.267–3.333 V; R1=4.7 kΩ and C10 DNP unchanged until rail/ripple/timing are proven. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Latest verified continuation — 2026-12-03 (run #7 source integration)
+
+- Starting live branch HEAD: `5ef9283bb6d1f515a4e0bdc7720024f76ca1a307`. At the one-time starting CI inspection, Push #1967 and PR #1968 were both IN_PROGRESS on that exact SHA; no repeated polling.
+- PR #3/#4 remain Open/Draft/Unmerged. No merge action.
+- TI SysConfig run #7 artifact `15687131981` is now **actually integrated** under `projects/002-modular-servo-drive/firmware/sysconfig/generated/` using Git Database Base64 blobs → tree → commit → expected-SHA ref update.
+- Integration commit: `3965c12112aa4beaa6c77d59189c15f45bfe8de4`, parent `5ef9283bb6d1f515a4e0bdc7720024f76ca1a307`.
+- Exact source identity:
+  - board.c 23,998 B; SHA-256 `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`; Git blob `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`.
+  - board.h 8,269 B; SHA-256 `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`; Git blob `ee5c5743f9d13f47b2c38303acd953e89f0fa819`.
+  - pinmux.csv 9,256 B; SHA-256 `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`; Git blob `6c6428813239417ac47904b306b0a98b82a30944`.
+- All three files were fetched back from the branch; blob IDs and Base64 payload lengths matched. Each Git blob ID matches the local Git object hash of the artifact source bytes.
+- Post-commit validation against the committed package CSV and committed Pinmux CSV: **PASS** — 100 unique package pins, 100 generated rows, every package pin name matches, and all 15 expected CTRL-01 mode/owner assignments match; no extra selected peripheral function outside the declared plan.
+- Added `evals/test_ctrl01_runtime_safety_contract.py` regression checks for exact file sizes/SHA-256, execution of `scripts/validate_ael002_sysconfig_pinmux.py` against committed paths, and generated-source hazard facts. The test is included in unittest discovery; exact-head CI must execute it.
+- Generated source remains immutable. Inspection confirms ePWM period 0 / STOP_FREEZE and no Trip Zone configuration API calls. MCAN generated defaults are FD=true, BRS=true, external loopback=true; timing constants nominal 7/4/3/3 and data 3/4/3/3; three unbounded waits.
+- Separate runtime safety architecture and Chapter 07 companion updated with these facts. Production runtime policy: hardware-default-OFF gate disable, ePWM one-shot trip, independent set-dominant fault latch, clear/arm separation, no automatic restart, MCAN FD/BRS/loopback OFF by default, and bounded waits.
+- **Gate-driver truth-table validation remains blocked/TBD**: no selected gate-driver part number or frozen interface schematic. Do not assume TZA/TZB LOW means OFF. Keep gate disabled and trip active; do not arm.
+- Latest recorded branch checkpoint at this entry: `066bb33ff634624e5189c860b300e07126f727b7`. Further session commits follow this note; always refresh live HEAD before using it.
+- Safety: PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER** — no physical assembly, energization, flashing, motor drive, or HIL.
