@@ -688,3 +688,8 @@ DriverLib signatures and semantics are recorded in `projects/002-modular-servo-d
 ## Last exact-head CI snapshot
 
 Exact SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`: Push #2117 / `47058037256` QUEUED; no exact-head PR-event workflow run was returned. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at its own head. Do not poll. Re-check only after new substantive commits or next session; never transfer this status to a descendant SHA.
+
+
+## Latest exact-head result
+
+SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / `47058149929` IN_PROGRESS; PR #2128 / `47058158636` PENDING at one lookup. Do not poll. PR #3/#4 remain Open/Draft/Unmerged. These statuses do not transfer to descendant metadata commits. The next session should refresh branch HEAD and inspect its exact-head workflows once, then proceed without waiting.
