@@ -2562,3 +2562,10 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Exact-head PR-event lookup returned no workflow run for this SHA. PR #3 is Open/Draft/Unmerged and points at this SHA; PR #4 remains Open/Draft/Unmerged at its separate prior head. No merge was performed.
 - No polling. No CI PASS is claimed for the portable C host test, Python pinmux validator, strict KiCad netlist export, ERC or DRC on this SHA. The direct 100-pin/15-allocation comparison is a separate committed-data check.
 - The CI result belongs to SHA 65840eec...; this note and any subsequent documentation commits are descendants and do not inherit that run result.
+
+
+## Latest final CI lookup — 2026-12-03
+
+- Exact branch SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / run `47058149929` IN_PROGRESS; PR #2128 / run `47058158636` PENDING at the one-time lookup. No polling.
+- PR #3 remains Open/Draft/Unmerged and points at SHA 3044fc10...; PR #4 remains Open/Draft/Unmerged at its own head. No merge.
+- This CI status applies only to SHA 3044fc10... . Subsequent state/dashboard/operator-loop metadata commits are documentation-only descendants and do not inherit these results. No host C, Python validator or KiCad netlist/ERC/DRC PASS is claimed.
