@@ -10,7 +10,7 @@ from evals.three_phase_cap_input_six_diode import (
     analyze_three_phase_harmonics,
 )
 from evals.lian_2008_resistive_load_reference import solve_lian_2008_dcm
-from evals.phase_current_events import hysteretic_conduction_events
+from evals.phase_current_events import compare_hysteretic_event_times, hysteretic_conduction_events
 from evals.test_chapter07_dc_link_inverter import (
     simulate_three_phase_rectifier_dc_equivalent,
     simulate_three_phase_rectifier_phase_resolved,
@@ -230,57 +230,50 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
 
 
     def test_resistive_load_current_zero_event_timing_converges(self):
-        # Raw sign changes around zero are numerical chatter; acceptance uses
-        # hysteretic upper/lower diode conduction transitions.
+        # Interpolate actual hysteresis threshold crossings; match near-simultaneous
+        # phase transitions by physical identity rather than incidental list order.
         print("RESISTIVE_ZERO_TEST_STAGE reference-start", flush=True)
-        reference_started = time.perf_counter()
+        t0 = time.perf_counter()
         lian = solve_lian_2008_dcm()
-        print(
-            f"RESISTIVE_ZERO_TEST_STAGE reference-done wall_s={time.perf_counter()-reference_started:.3f}",
-            flush=True,
-        )
+        print(f"RESISTIVE_ZERO_TEST_STAGE reference-done wall_s={time.perf_counter()-t0:.3f}", flush=True)
         common = dict(
-            line_voltage_V=lian["line_voltage_rms_V"],
-            frequency_Hz=lian["frequency_Hz"],
+            line_voltage_V=lian["line_voltage_rms_V"], frequency_Hz=lian["frequency_Hz"],
             phase_resistance_ohm=lian["phase_resistance_ohm"],
-            phase_inductance_H=lian["phase_inductance_H"],
-            capacitance_F=lian["capacitance_F"],
-            load_model="equivalent_resistive",
-            load_resistance_ohm=lian["load_resistance_ohm"],
-            diode_drop_V=0.0,
-            phase_angle_rad=-math.pi / 6.0,
-            cycles=1,
-            initial_dc_voltage_V=lian["periodic_bus_boundary_V"],
-            return_waveform=True,
+            phase_inductance_H=lian["phase_inductance_H"], capacitance_F=lian["capacitance_F"],
+            load_model="equivalent_resistive", load_resistance_ohm=lian["load_resistance_ohm"],
+            diode_drop_V=0.0, phase_angle_rad=-math.pi/6, cycles=1,
+            initial_dc_voltage_V=lian["periodic_bus_boundary_V"], return_waveform=True,
         )
         steps = (0.125e-6, 0.0625e-6, 0.03125e-6)
-        runs = []
+        event_sets = []
         for step in steps:
             print(f"RESISTIVE_ZERO_TEST_STAGE simulation-start dt_s={step:.9g}", flush=True)
-            stage_started = time.perf_counter()
+            started = time.perf_counter()
             run = simulate_six_diode_cap_input(**common, timestep_s=step)
             events = hysteretic_conduction_events(
-                run["waveform"], step, run["transition_on_A"],
-                run["transition_off_A"], start_time_s=0.0,
+                run["waveform"], step, run["transition_on_A"], run["transition_off_A"]
             )
             print(
                 f"RESISTIVE_ZERO_TEST_STAGE simulation-done dt_s={step:.9g} "
-                f"wall_s={time.perf_counter()-stage_started:.3f} "
+                f"wall_s={time.perf_counter()-started:.3f} "
                 f"raw_zero_crossings={len(run['phase_current_zero_events_s'])} "
-                f"hysteretic_events={len(events)}",
-                flush=True,
+                f"hysteretic_events={len(events)}", flush=True,
             )
-            runs.append((run, events))
-        events = [item[1] for item in runs]
-        self.assertEqual([len(item) for item in events], [24, 24, 24])
-        key_lists = [[(group, phase, action) for _, group, phase, action in item] for item in events]
-        self.assertEqual(key_lists[0], key_lists[1])
-        self.assertEqual(key_lists[1], key_lists[2])
-        for coarse, medium, fine in zip(events[0], events[1], events[2]):
-            self.assertEqual(coarse[1:], medium[1:])
-            self.assertEqual(medium[1:], fine[1:])
-            self.assertLess(abs(coarse[0] - fine[0]), 15.0e-6)
-            self.assertLess(abs(medium[0] - fine[0]), 7.0e-6)
+            event_sets.append(events)
+        self.assertEqual([len(x) for x in event_sets], [24,24,24])
+        for left,right,limit,label in (
+            (event_sets[0],event_sets[2],15e-6,"coarse-to-fine"),
+            (event_sets[1],event_sets[2],7e-6,"medium-to-fine"),
+            (event_sets[0],event_sets[1],15e-6,"coarse-to-medium"),
+        ):
+            detail, maximum, same_counts = compare_hysteretic_event_times(left,right)
+            print(
+                f"RESISTIVE_ZERO_EVENT_MATCH {label}: counts_match={same_counts} "
+                f"max_delta_us={None if maximum is None else maximum*1e6:.6g} "
+                f"per_identity={detail}", flush=True,
+            )
+            self.assertTrue(same_counts, f"{label}: event identity/count mismatch: {detail}")
+            self.assertLess(maximum,limit,f"{label}: event timing delta exceeds tolerance")
 
     def test_resistive_load_transition_hysteresis_is_diagnostic_only(self):
         lian = solve_lian_2008_dcm()

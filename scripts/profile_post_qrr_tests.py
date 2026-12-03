@@ -51,7 +51,8 @@ def main() -> int:
     qrr_name = "test_qrr_is_stress_only_and_does_not_change_electrical_waveforms"
     if qrr_name not in names:
         raise RuntimeError(f"Qrr anchor test not found: {qrr_name}")
-    selected = names[names.index(qrr_name) + 1 :]
+    selected = [name for name in names[names.index(qrr_name) + 1 :] if name != "test_resistive_load_current_zero_event_timing_converges"]
+    print("POST_QRR_NOTE event convergence is owned by resistive-zero-event-probe", flush=True)
     print(f"POST_QRR_SELECTED count={len(selected)} methods={selected}", flush=True)
     suite = unittest.TestSuite(SixDiodeCapacitorInputTests(name) for name in selected)
     runner = unittest.TextTestRunner(verbosity=2, resultclass=HeartbeatResult)
