@@ -1404,3 +1404,8 @@ A second stale mapping was found in scripts/validate_ael002_netlist.py: it expec
 - Generated run #7 blobs unchanged. Direct committed-data comparison: 100 package-pin names matched; 15 peripheral allocations matched. Python validator execution and KiCad netlist CI remain unverified.
 - Added a DriverLib signature review. ePWM/MCAN APIs and mode constraints are documented. Generated `Board_init()` invokes MCAN init with FD/BRS and external loopback enabled plus unbounded waits; safe startup must bypass that generated MCAN path.
 - No target adapter until independent physical gate-disable, exact 26.02 header compile, gate-driver truth table and TZ route are proven. TZA/TZB remain TBD. NO STACK / NO POWER.
+
+
+## Generated startup regression guard
+
+Added a contract test to guard that generated `Board_init()` invokes the MCAN SysConfig initializer. That initializer enables FD/BRS and external loopback and enters NORMAL, so a safe application-owned startup must bypass it. The exact 26.02 package header compile remains outstanding; public header signature cross-checks are recorded separately.
