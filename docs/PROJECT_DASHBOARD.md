@@ -1,3 +1,15 @@
+
+## Current verified checkpoint — 2026-12-03 (source SHA 8114b0e5)
+
+- Exact SHA `8114b0e541f8f9fd94e0a4f7e75bcc9d6730449` CI: Push #1784 / run `47008394429` SUCCESS; PR #1786 / run `47008398639` SUCCESS. All nine jobs succeeded in each workflow: resistive-zero-event-probe, qrr-runtime-probe, lian-regression, resistive-zero-event-mna-compare, rk4-crosscheck-probe, scaffold, post-qrr-test-slice, kicad, pwr-model-validation.
+- CI validated the four-grid test code present at source SHA: 125/62.5/31.25/15.625 ns, 24 hysteretic events each; event identity matching; requested 62.5→15.625 ns <15 µs and 31.25→15.625 ns <7 µs. The 125→31.25 ns result is emitted as diagnostic. Note: before the current follow-up edit, the test also treated 125→62.5 ns <15 µs as an extra assertion; this extra gate has now been removed to align exactly with the requested acceptance conditions.
+- MNA job and RK4 crosscheck succeeded at source SHA 8114b0e5. Production six-diode solver is explicit midpoint/RK2; independent active-set MNA reference uses classical RK4. MNA script now adds a focused upper-group phase-2 turn-on trajectory report (same-time phase current and DC-link samples at -5/-2/0/+2/+5 µs around the six-diode event). This diagnostic edit is new and has not yet been run in CI.
+- Scaffold job succeeded; expensive four-grid test remains solely owned by resistive-zero-event-probe. post-Qrr job succeeds without duplicating it.
+- KiCad job succeeded and artifact `kicad-validation-reports-8114b0e5.zip` was inspected. It contains the exported hierarchical netlist and ERC/DRC reports. However the board is still placement-only: DRC reports 40 unconnected pads, one footprint-library mismatch warning, zero footprint errors; ERC reports 13 errors and 178 warnings. The green KiCad job means the workflow validators passed their intended preliminary-stage contract, not that the PCB is electrically routed or release-ready.
+- Follow-up code commit `3f9486d3e8da7b285c803bb3249735fd02ec3e32` removes the extra legacy-grid acceptance gate. Follow-up MNA diagnostic commit `0a21809f8fb20b310a654bb778d2ede44702e433` adds local RK2/RK4 trajectory samples. These commits are descendants of the CI-tested source SHA and are **not yet CI-verified**.
+- PR #3 is Open/Draft/Unmerged, head `0a21809f8fb20b310a654bb778d2ede44702e433`; PR #4 is Open/Draft/Unmerged, head `f2c0ca7570818bd2298aad096bed03217123d9d1`. Do not merge either.
+- CTRL-01 power/reset/boot remains preliminary. Exact F280039C 100PZ SysConfig .syscfg and generated board.c/.h/Pinmux.csv are not present; SysConfig is NOT VERIFIED. GPIO10–13 remain AEL_ASSUMPTION and unallocated. NO STACK / NO POWER.
+
 # AI Electronics Lab — 프로젝트 현황판
 
 **갱신 기준:** 2026-12-03 (last inspected SHA c6f821f8; Push #1778 Pending; PR run not returned)
