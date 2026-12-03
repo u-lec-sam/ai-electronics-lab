@@ -192,3 +192,17 @@ GPIO11/13의 라벨을 MCU 심볼의 실제 핀 끝점에서 교환했다. 이�
 - PWM zero: 제어 명령이 0인지 확인하는 소프트웨어 조건이다. 독립 하드웨어 차단을 대신하지 않는다.
 
 현재 전류 션트 5 mΩ/2 W, ADC RC 100 Ω/1 nF, AFE composite는 모두 후보/가정 상태다. 실제 부품과 센서가 정해지기 전에는 ADC 스케일, 버스 안전 범위, 전류 제한, 온도 한계를 임의로 확정하지 않는다.
+
+
+## 13. DriverLib API와 생성 초기화 순서를 읽는 법
+
+회로도에서 핀을 찾는 것과 마찬가지로, 펌웨어 API도 함수 이름만 보고 호출하면 안 된다. 반환값이 있는지, 상태 전환이 비동기인지, 특정 모드에서만 호출할 수 있는지까지 확인해야 한다.
+
+- ePWM의 `EPWM_forceTripZoneEvent(base, EPWM_TZ_FORCE_EVENT_OST)`는 반환값이 없는 요청이다. 실제 상태는 Trip Zone flag readback으로 확인해야 한다.
+- `EPWM_setTripZoneAction()`은 TZA/TZB 출력 동작을 정한다. LOW/HIGH/HIGH_Z 중 무엇이 안전한지는 실제 게이트 드라이버 입력 truth table을 확인한 뒤에만 정한다.
+- `MCAN_setOpMode()`는 `void`이므로 호출이 끝났다고 모드 변경이 완료된 것이 아니다. `MCAN_getOpMode()`를 bounded deadline으로 확인해야 한다.
+- `MCAN_InitParams`에서 FD/BRS를 각각 끄고, SW_INIT 상태에서 loopback도 비활성화해야 한다. Loopback 함수는 SW_INIT에서만 호출할 수 있다.
+
+더 중요한 발견은 `Board_init()`가 MCAN을 포함한다는 점이다. run #7의 `Board_init()`는 마지막에 `MCAN_SYSCFG_init()`를 호출하고, 이 함수는 FD/BRS와 external loopback을 켠 다음 NORMAL 모드로 진입한다. 따라서 `Board_init()` 전체를 호출한 뒤 MCAN을 고치는 순서는 안전하지 않다. 애플리케이션 시작 절차는 독립 gate-disable이 물리적으로 확인된 뒤 필요한 생성 초기화 함수만 선택적으로 호출하고, 생성 MCAN 초기화는 우회하는 구조여야 한다.
+
+현재 TI 공개 API Guide와 vendor header에서 함수 원형을 확인했지만, run #7의 C2000Ware 26.02.00.00.LTS와 동일한 설치 헤더를 타깃 컴파일로 확인한 것은 아니다. 이 차이를 숨기지 않고 정확한 패키지 compile-only 검증을 남은 승인 단계로 기록한다.
