@@ -2525,3 +2525,10 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - R201 10 kΩ output pull-down, 5 mΩ / 2 W shunts and 100 Ω / 1 nF ADC filters remain assumptions/candidates, not selected values. No ADC scaling, bus-safe threshold, current limit, temperature limit or encoder standard invented.
 - Updated runtime architecture, Chapter 07 companion and CTRL-02/03 circuit design. This is requirements traceability, not completed independent latch/AFE validation.
 - Current exact-head CI still must be inspected once after the final state/dashboard/operator-loop updates. No repeated polling; no earlier SHA result may be transferred.
+
+
+## Strict package-pin netlist contract fix — 2026-12-03
+
+- A second stale mapping was found after the schematic correction: scripts/validate_ael002_netlist.py had U1.50=Fault B and U1.52=Trip Clear, the inverse of GPIO13 and GPIO11. Corrected it to U1.50=TRIP_LATCH_CLEAR_MCU (GPIO13/PZ50), U1.51=GATE_FAULT_A_MCU (GPIO12/PZ51), U1.52=GATE_FAULT_B_MCU (GPIO11/PZ52).
+- Added regression assertions for exact package-pin validator entries and the three actual schematic global-label endpoints. The corrected validator and schematic must be confirmed by KiCad-exported netlist CI; no pass is claimed.
+- This correction is source-backed by run #7 generated pinmux and the F280039C symbol's pin-name/number map. Generated board.c/.h/pinmux.csv remain unchanged.
