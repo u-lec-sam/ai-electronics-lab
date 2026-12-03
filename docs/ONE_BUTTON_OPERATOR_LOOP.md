@@ -683,3 +683,8 @@ DriverLib signatures and semantics are recorded in `projects/002-modular-servo-d
 3. Confirm PR #3/#4 remain Open/Draft/Unmerged.
 4. Do not claim host C, Python pinmux, or KiCad netlist tests passed unless the exact-head CI actually reports success.
 5. Next engineering step: obtain/verify exact C2000Ware 26.02.00.00.LTS headers, then compile the application-owned startup/MCAN safe-park module. Bypass generated `MCAN_SYSCFG_init`; do not configure TZA/TZB or TZ routing until gate-driver truth table and hardware path are selected.
+
+
+## Last exact-head CI snapshot
+
+Exact SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`: Push #2117 / `47058037256` QUEUED; no exact-head PR-event workflow run was returned. PR #3 Open/Draft/Unmerged at this SHA; PR #4 Open/Draft/Unmerged at its own head. Do not poll. Re-check only after new substantive commits or next session; never transfer this status to a descendant SHA.
