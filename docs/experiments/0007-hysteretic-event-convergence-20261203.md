@@ -36,3 +36,12 @@ The original three-grid test at 125/62.5/31.25 ns failed coarse/fine at 20.06415
 ## Exact-head CI status — 2026-12-03
 
 Branch HEAD 88ed2715e0c3aac81e7ec6acb59d352419333c90: Push #1766 / 47008086511 Pending and PR #1767 / 47008089824 Pending. Each jobs endpoint was inspected once and returned an empty list. Do not poll repeatedly or claim success. The test implementation candidate is 888f823e550205e011c88a2b2a3bceea3f08f09c; the workflow results will apply only to the exact SHA shown by GitHub.
+
+
+## 2026-12-03 — latest checked CI snapshot
+
+- Last inspected branch HEAD: 2de330bd29f3b2b9de443a8be884f697793f150a.
+- Push #1772 / run 47008190361: Pending; jobs endpoint empty on first inspection.
+- Matching PR CI: no run returned for this SHA in the one-time lookup.
+- No repeated polling. The earlier #1766/#1767 results apply only to parent SHA 88ed2715e0c3aac81e7ec6acb59d352419333c90. No pass is claimed for the latest branch state.
+- Implementation candidate remains 888f823e550205e011c88a2b2a3bceea3f08f09c. Four-grid event test and GPIO10–13 assumption preservation are committed; event convergence result remains unverified pending exact-head CI.
