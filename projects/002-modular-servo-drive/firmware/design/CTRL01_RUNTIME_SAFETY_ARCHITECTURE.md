@@ -163,3 +163,19 @@ Important integration gates remain:
 A source review compared the actual root KiCad MCU nets with the run #7 generated pinmux and the strict exported-netlist contract. It found a real stale schematic mapping: the schematic had GPIO11/PZ52 as latch-clear and GPIO13/PZ50 as Fault B, while run #7 and scripts/validate_ael002_netlist.py require GPIO11=Fault B and GPIO13=latch-clear. The root schematic global labels were swapped at the corresponding MCU pin endpoints; GPIO12/PZ51 Fault A and GPIO10/PZ93 gate-enable are unchanged.
 
 The regression test test_ctrl01_gpio11_gpio13_nets_match_run7_pinmux now guards the corrected S-expression label endpoints, and the strict KiCad-exported netlist validator independently expects U1.50=GATE_FAULT_B_MCU, U1.51=GATE_FAULT_A_MCU and U1.52=TRIP_LATCH_CLEAR_MCU. Exact-head KiCad netlist/ERC/DRC CI must still confirm the exported result. The GPIO roles remain electrical assumptions, not safety approval.
+
+
+## 12. Runtime callback ↔ CTRL-01/02/03 circuit traceability
+
+| Runtime callback | Circuit boundary | Required implementation / unresolved contract |
+|---|---|---|
+| assert_gate_disable | CTRL-01 GATE_EN_MCU → CTRL-02 U203 → GATE_EN_ISO; R201 candidate output-side pull-down | Gate-disable request must be asserted before init. GPIO polarity and driver EN truth table TBD; R201=10 kΩ remains an unvalidated candidate. External default-OFF must work with MCU unpowered/reset. |
+| force_all_epwm_ost | CTRL-01 ePWM1/2/3 A/B → selected ePWM TZ path | Force one-shot trip on all six outputs. TZ pin/mux, asynchronous path and TZA/TZB state TBD until exact gate driver is selected. |
+| external_faults_inactive | CTRL-02 U201/U202 isolated fault returns → GATE_FAULT_A/B_MCU on GPIO12/GPIO11 | Both fault returns must be inactive and electrically plausible. Active level, pull, wired-OR policy, isolation and response time TBD. |
+| external_latch_reset_confirmed | CTRL-02 independent set-dominant latch and TRIP_LATCH_CLEAR_MCU via U203 | Readback/acknowledgement must prove the independent latch is reset; a GPIO pulse alone is not proof. Latch topology and clear handshake TBD. |
+| diagnostics_pass | CTRL-01 reset/clock/JTAG + CTRL-03 AFE/reference/supply checks | Include clock/ADC reference checks, sensor open/short/plausibility, AFE rails and fault state. Exact limits are sensor/AFE dependent and remain TBD. |
+| arm_evidence_valid | CTRL-03 IA/IB/IC/VBUS/TEMP ADC paths plus CTRL-01 eQEP feedback | Require fresh, in-range bus/current/temperature evidence and plausible encoder feedback. All scale, range, bandwidth and freshness limits remain TBD until selected AFE/sensor and motor contracts exist. |
+| pwm_command_zero | CTRL-01 control command state | Confirm all phase commands are zero before gate enable; this is a software interlock, not a replacement for hardware trip. |
+| release_gate_enable | CTRL-01 GATE_EN_MCU → CTRL-02 U203 → GATE_EN_ISO | Release only after clear and explicit arm; output polarity and isolated-side threshold remain TBD. |
+
+The callback layer now has an explicit traceability map to the existing CTRL-02 isolator/latch blocks and CTRL-03 sensing blocks. This map is a design contract, not a claim that the schematic contains a completed independent fault latch or validated sensor chain. Do not add arbitrary voltage thresholds or ADC scale values to make the callback return true. The selected parts, schematics and data-sheet limits must establish them first.
