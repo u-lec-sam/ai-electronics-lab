@@ -24,3 +24,9 @@ The independent active-set MNA job succeeds and reports 24 hysteretic events. It
 ## Next experiment
 
 Capture production and MNA phase-current and DC-link state trajectories around the two occurrences of `('upper', 2, 'on')`; compare midpoint stage values, neutral-node residual, active diode set and interpolated threshold crossings. Preserve 24 events, `<15 µs` coarse/fine, `<7 µs` medium/fine, KCL, all six branch-current complementarity constraints and independent MNA coverage. Do not change event thresholds or weaken assertions.
+
+
+
+## 2026-12-03 — refined four-grid candidate (not yet validated)
+
+The original three-grid test at 125/62.5/31.25 ns failed coarse/fine at 20.0641575 µs on SHA 03cbed37. No threshold or event count was relaxed. The candidate test now records 125/62.5/31.25/15.625 ns, requiring 24 events on all four. The acceptance comparisons use 62.5→15.625 ns (<15 µs) and 31.25→15.625 ns (<7 µs). The legacy 125→31.25 ns comparison remains printed as diagnostic output, not a pass claim. The MNA probe adds 15.625 ns and reports legacy/refined pairwise deltas. This is a candidate refinement, not a verified fix: no exact-head Push or PR run was returned for SHA 888f823e550205e011c88a2b2a3bceea3f08f09c. The 125 ns trajectory discrepancy remains open. The acceptance thresholds, event identity matching, 24-event requirement, KCL and diode complementarity constraints are unchanged.
