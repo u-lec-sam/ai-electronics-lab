@@ -611,3 +611,23 @@ Use this exact prompt for both the in-chat Run action and Copy-for-new-chat acti
 - Preserve verified production event values: 24 events at 125/62.5/31.25/15.625 ns; 62.5→15.625 ns 9.827270 µs <15 µs; 31.25→15.625 ns 3.312963 µs <7 µs; legacy 125→31.25 ns 20.0642 µs diagnostic-only. RK2/RK4 pairing guard passed at `6ba6413f3d97c3fd13fe0da4abccd19d5dd329e2`; MNA 15.625 ns max delta 1.793397 µs and upper phase-2 ON 1.419994 µs.
 - TPS389033DSET remains conditional only on all-inclusive +3V3_MCU 3.267–3.333 V; R1=4.7 kΩ and C10 DNP remain unchanged. KiCad baseline remains ERC 13 errors / 178 warnings, DRC 40 unconnected items, one C11 metadata-only mismatch and zero footprint geometry errors. No fabrication-ready claim.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+## Canonical active task — 2026-12-03 (portable CTRL-01 safety core)
+
+**Active task:** Finish and verify the host-testable, application-owned CTRL-01 runtime safety module, then map its callbacks to a target adapter only where TI DriverLib and the selected gate-driver interface provide evidence.
+
+Current implementation:
+- `firmware/include/ael_ctrl01_runtime_safety.h`
+- `firmware/src/ael_ctrl01_runtime_safety.c`
+- `evals/ctrl01_runtime_safety_host_test.c`
+- `evals/test_ctrl01_runtime_safety_host.py`
+
+Acceptance:
+1. Exact-head Push and PR CI run once; do not poll.
+2. Host harness compiles under strict C99 and passes state/fault/clear/arm/MCAN/deadline tests.
+3. Generated `board.c/.h` remain byte-identical to run #7 hashes.
+4. The application adapter holds physical gate-disable before generated initialization, forces one-shot trip on ePWM1/2/3, and applies MCAN FD/BRS/loopback OFF with bounded wait handling. Adapter must not select TZA/TZB actions or TZ routing until exact driver truth table and schematic are established.
+5. Continue Chapter 07 education and CTRL-01/02/03 native design in parallel; no fabrication-ready claims.
+
+Never merge PR #3/#4. **NO STACK / NO POWER.**
