@@ -27,8 +27,10 @@ typedef enum {
 
 typedef struct {
     void *context;
+    /* enter/exit must preserve interrupt-mask state and be nest-safe. */
     void (*enter_critical)(void *context);
     void (*exit_critical)(void *context);
+    /* These two callbacks may be called from a fault ISR: bounded and ISR-safe. */
     bool (*assert_gate_disable)(void *context);
     bool (*force_all_epwm_ost)(void *context);
     bool (*clear_all_epwm_ost)(void *context);
