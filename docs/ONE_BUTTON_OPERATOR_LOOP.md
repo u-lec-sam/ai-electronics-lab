@@ -662,3 +662,8 @@ The last checked predecessor SHA was 0e3704b28cc22de62f4a43402978b42fa60a5a58 (P
 ## CTRL-02/03 traceability checkpoint — 2026-12-03
 
 The current active task now includes explicit callback ownership across CTRL-01/02/03. Keep U203 gate-enable, U201/U202 fault returns, GPIO13 latch-clear, and CTRL-03 AFE/eQEP arm evidence tied together. Do not select arbitrary ADC scaling or safe-bus/current/temperature thresholds. Existing candidate resistor/shunt/filter values remain assumptions pending component datasheets and calculations.
+
+
+## Strict pin-net contract correction — 2026-12-03
+
+A stale expectation was also present in scripts/validate_ael002_netlist.py. The correct U1 package mapping is pin 50 = Trip Clear (GPIO13/PZ50), pin 51 = Fault A (GPIO12/PZ51), pin 52 = Fault B (GPIO11/PZ52). The validator and regression test now match the corrected schematic and run #7 pinmux. Exact KiCad netlist CI remains the proof gate.
