@@ -1,6 +1,6 @@
 # AI Electronics Lab — 프로젝트 현황판
 
-**갱신 기준:** 2026-12-03 (exact-head Push #1740 / PR #1741 failure triage; SHA 03cbed37)
+**갱신 기준:** 2026-12-03 (event convergence triage + F280039C 100PZ source review; latest docs candidate 9d261c53)
 **목적:** 현재 브랜치·개발 진척·검증 근거·미해결 항목·다음 작업을 한눈에 확인한다.  
 **상태 표기:** 완료 = 산출물과 해당 기준의 증거 확인 / 진행 중 = 산출물 존재하나 범위 미완성 / 대기 = 선행 정보 필요 / 미검증 = 해당 SHA 결과를 확인하지 못함.
 
@@ -1061,3 +1061,11 @@ The final event-test reporting guard formats a missing max-delta without raising
 - KiCad success means CLI/netlist/ERC/placement-DRC workflow gate passed for this SHA; it is not manufacturing/routing/power validation. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
 
 **활성 다음 작업:** midpoint solver와 independent active-set MNA의 upper phase 2 ON 이벤트 주변 trajectory 차이를 진단하고, 이벤트 수/허용오차/KCL/다이오드 제약을 유지한 채 수렴 원인을 수정한다. 이후 CTRL-01 power/reset/boot 및 exact F280039C 100PZ SysConfig mux 확인. GPIO10–13은 검증 전까지 AEL_ASSUMPTION.
+
+## 2026-12-03 — CTRL-01 / F280039C 100PZ source review
+
+- TI SPRSP61C Rev. C Table 5-1 source confirms GPIO10/11/12/13 are PZ pins 93/52/51/50 and lists their alternate functions. GPIO10–13 allocation remains AEL_ASSUMPTION and unassigned pending exact SysConfig; do not treat datasheet availability as allocation approval.
+- C2000Ware 26.02.00.00.LTS is current listed release; SysConfig 1.28.1 supports device/part/package selection. Exact .syscfg and generated board.c/.h/Pinmux.csv were not generated because the 26.02 installer requires TI export approval and is not installed.
+- CTRL-01 power/reset/boot remains preliminary; external 3.3-V supply/sequence, capacitor derating, VREF mode, AGND/VSSA tie, reset supervisor, USER OTP recovery/security and JTAG connector contract remain open.
+- Safety: NO STACK / NO POWER.
+
