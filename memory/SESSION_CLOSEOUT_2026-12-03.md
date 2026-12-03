@@ -76,3 +76,10 @@ The supported binary object route has been identified (Base64 Git blob → tree 
 - Final exact-head CI will be inspected once after these session records. If queued/pending, stop polling and report it; if failed, inspect the exact failure once.
 - Remaining blockers: actual gate-driver MPN/truth table; final hardware default-OFF circuit; TZA/TZB state and TZ route; target adapter/API compile; MCAN bounded-wait integration; exact KiCad export/ERC/DRC. No target build, flash, assembly, energization, motor drive or HIL.
 - PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Exact-head closeout boundary after schematic correction
+
+- The corrected root schematic and endpoint regression are committed. The portable runtime core now has mandatory interrupt critical-section hooks, and header comments specify nest-safe hooks plus bounded ISR-safe gate-disable/OST callbacks.
+- Last inspected predecessor SHA 0e3704b28cc22de62f4a43402978b42fa60a5a58 had Push #2042 / 47055903627 IN_PROGRESS and PR #2043 / 47055907738 PENDING. This is not the final SHA; no polling.
+- State/dashboard/operator-loop callback-contract and closeout updates are being committed next. Inspect exact final-head Push/PR once, then stop polling.
