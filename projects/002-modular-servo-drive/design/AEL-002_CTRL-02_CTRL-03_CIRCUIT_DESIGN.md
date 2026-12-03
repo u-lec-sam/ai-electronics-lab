@@ -120,3 +120,16 @@
 ## 6. Unresolved gates
 
 Exact gate driver and power-board contract; isolated gate-side supply/reference; short-circuit withstand; shunt placement/thermal geometry; exact amplifier suffix/revision; motor overload waveform and current-loop bandwidth; variant-specific divider; isolation working voltage/overvoltage category/pollution degree/creepage/clearance; connector/cable/fault polarity.
+
+
+## Runtime policy ↔ CTRL-02/03 circuit ownership
+
+The portable CTRL-01 runtime callbacks are now mapped to the existing CTRL-02/03 schematic blocks:
+
+- Gate disable / release: CTRL-01 GATE_EN_MCU through CTRL-02 U203 to isolated GATE_EN_ISO; R201 output-side pull-down remains a 10-kΩ assumption only.
+- Fault inputs: CTRL-02 U201/U202 isolated fault returns to GPIO12/GPIO11 (Fault A/B).
+- Clear request: GPIO13 through U203 to the independent fault-latch clear path. A GPIO write is not confirmation that the external latch reset.
+- Arm evidence: CTRL-03 phase-current, bus-voltage and temperature AFE outputs plus CTRL-01 eQEP feedback. Require freshness, range and sensor plausibility; exact thresholds remain TBD.
+- Diagnostics: verify analog reference, AFE-side supply, sensor open/short behavior and fault returns before READY_DISABLED.
+
+The runtime core deliberately does not invent ADC scaling, bus thresholds, current limits, temperature limits or encoder standards. Existing 5-mΩ/2-W shunt, 100-Ω/1-nF ADC filter and composite AFE values remain assumptions/candidates pending selected-part datasheets and acquisition/thermal calculations.
