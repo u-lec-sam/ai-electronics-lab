@@ -652,3 +652,8 @@ Acceptance still outstanding:
 5. Continue Chapter 07 and CTRL-01/02/03 circuit capture in parallel.
 
 PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Final exact-head check rule — 2026-12-03
+
+The last checked predecessor SHA was 0e3704b28cc22de62f4a43402978b42fa60a5a58 (Push #2042 in progress; PR #2043 pending). Subsequent source/documentation commits are descendants. Refresh branch HEAD, inspect Push and PR workflows once each for that exact SHA, and do not poll. If pending, report it and continue next session without waiting.
