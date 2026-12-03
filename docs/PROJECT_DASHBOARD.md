@@ -1409,3 +1409,8 @@ A second stale mapping was found in scripts/validate_ael002_netlist.py: it expec
 ## Generated startup regression guard
 
 Added a contract test to guard that generated `Board_init()` invokes the MCAN SysConfig initializer. That initializer enables FD/BRS and external loopback and enters NORMAL, so a safe application-owned startup must bypass it. The exact 26.02 package header compile remains outstanding; public header signature cross-checks are recorded separately.
+
+
+## Final CI snapshot — 2026-12-03
+
+At exact SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`, Push #2117 / `47058037256` was QUEUED and the exact-head PR-event lookup returned no run. PR #3 remains Open/Draft/Unmerged at that SHA; PR #4 remains Open/Draft/Unmerged. No polling. Host C, Python validator and KiCad netlist/ERC/DRC results are not claimed PASS.
