@@ -39,6 +39,20 @@ GPIO_ASSUMPTIONS = {
     50: "GPIO13",
 }
 
+MUX_EXPECTED = {
+    79: "GPIO0 mux 1 = EPWM1_A",
+    78: "GPIO1 mux 1 = EPWM1_B",
+    77: "GPIO2 mux 1 = EPWM2_A",
+    76: "GPIO3 mux 1 = EPWM2_B",
+    75: "GPIO4 mux 1 = EPWM3_A",
+    89: "GPIO5 mux 1 = EPWM3_B",
+    97: "GPIO6 mux 6 = EQEP1_A",
+    84: "GPIO7 mux 5 = EQEP1_B",
+    90: "GPIO9 mux 5 = EQEP1_INDEX",
+    44: "GPIO60 mux 3 = MCAN_TX",
+    91: "GPIO61 mux 3 = MCAN_RX",
+}
+
 
 def main() -> None:
     with PINMAP.open(newline="", encoding="utf-8") as handle:
@@ -53,6 +67,12 @@ def main() -> None:
         actual = by_pin[pin]["signal"]
         assert actual == expected_signal, (
             f"PZ pin {pin}: expected {expected_signal!r}, got {actual!r}"
+        )
+
+    for pin, expected_mux in MUX_EXPECTED.items():
+        notes = by_pin[pin]["notes"]
+        assert expected_mux in notes, (
+            f"PZ pin {pin}: expected Table 5-6 allocation {expected_mux!r}, got {notes!r}"
         )
 
     for pin, channel_token in ADC_EXPECTED.items():
