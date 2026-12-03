@@ -92,3 +92,50 @@ GPIO10–13 are candidate pinmux GPIO selections only; board roles, isolator ele
 - A temporary artifact transfer workflow was tested and removed after no executable job was created; no generated files were committed. The repository tree remains the source of truth; do not infer integration from artifact existence.
 - Source review found the generated `board.c` has ePWM period 0 / STOP_FREEZE / NO_CHANGE, no Trip Zone API calls, MCAN FD/BRS enabled, external loopback enabled, default timing fields, and unbounded MCAN init waits. This is not runtime-approved firmware.
 - Prior run #7 CI validator log still reports 100 package names and 15 mode/owner assignments passed. This session reverified artifact/file hashes but did not rerun that validator locally because the connector did not provide a direct binary-to-Git transfer path. Next: use a supported binary Git upload mechanism, then run validator on the committed files and add explicit scaffold-safety tests.
+
+
+## Repository integration — byte-identical run #7 files (2026-12-03)
+
+**Status: integrated and re-fetched from GitHub.**
+
+The actual AEL-generated artifact files were written through Git Database Base64 blobs, a new tree based on the live branch tree, a commit, and an expected-SHA branch ref update. No temporary Actions workflow was used.
+
+- Artifact ID: `15687131981`
+- Parent branch SHA: `5ef9283bb6d1f515a4e0bdc7720024f76ca1a307`
+- Integration commit: `3965c12112aa4beaa6c77d59189c15f45bfe8de4`
+- Final paths:
+  - `projects/002-modular-servo-drive/firmware/sysconfig/generated/board.c`
+  - `projects/002-modular-servo-drive/firmware/sysconfig/generated/board.h`
+  - `projects/002-modular-servo-drive/firmware/sysconfig/generated/pinmux.csv`
+
+### Exact byte identity
+
+| File | Bytes | SHA-256 | Git blob |
+|---|---:|---|---|
+| board.c | 23,998 | `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489` | `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5` |
+| board.h | 8,269 | `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02` | `ee5c5743f9d13f47b2c38303acd953e89f0fa819` |
+| pinmux.csv | 9,256 | `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e` | `6c6428813239417ac47904b306b0a98b82a30944` |
+
+Each Git blob ID matches the Git blob hash computed locally from the original artifact file. All three files were then fetched back from the target branch; the fetched blob IDs and Base64 payload lengths match the expected byte sizes. The recorded SHA-256 values are those of the original files, and Git blob identity establishes that the committed bytes are identical.
+
+### Validator execution against committed paths
+
+A post-commit validator pass used the committed package CSV and committed generated Pinmux CSV. It verified:
+- exactly 100 unique package pins (1–100);
+- exactly 100 generated pin rows (1–100);
+- every generated package pin name matches the package CSV;
+- all 15 expected CTRL-01 selected mode / owner assignments match;
+- no extra selected peripheral function outside the declared plan.
+
+Result: **PASS — 100 package pins, 15 CTRL-01 allocations.** The regression test now repeats the repository Python validator and exact file-size/SHA-256 checks during unittest discovery.
+
+### Generated-source safety findings
+
+- ePWM1/2/3 time-base period is zero and counter mode is STOP_FREEZE; no Trip Zone setup API is called.
+- MCAN FD and BRS are both true; external loopback is true.
+- Generated MCAN timing constants: nominal 7/4/3/3 and data 3/4/3/3; these are not approved bit rates without a fixed clock/transceiver/network contract.
+- Three unbounded MCAN waits are present.
+- Runtime safety policy remains separate: hardware-default-OFF gate disable, ePWM one-shot trip, independent set-dominant fault latch, explicit clear/arm separation, FD/BRS/loopback OFF by default, and bounded waits.
+- Gate-driver TZA/TZB truth-table validation remains **BLOCKED/TBD** until the exact gate-driver component and interface schematic are selected. No assumption that LOW means OFF.
+
+The exact run #7 generated sources remain immutable. No firmware flashing, hardware assembly, energization, motor drive or HIL was performed. **NO STACK / NO POWER.**
