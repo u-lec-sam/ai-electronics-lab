@@ -52,3 +52,12 @@ TI, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev.C:
 ## 2026-12-03 package CSV allocation guard
 
 `scripts/validate_f280039c_100pz_pinmap.py` checks all 100 package rows for unique contiguous pin numbering and asserts each CTRL-01 package-pin assignment against the CSV: power/reference, XRSn/VREGENZ, JTAG, six PWM outputs, three eQEP1 inputs, MCAN TX/RX and five ADC channels. It also asserts GPIO10–13 notes retain `AEL_ASSUMPTION`. The script is part of the scaffold CI. This verifies allocation-to-CSV consistency only; it does not claim exact SysConfig output.
+
+
+## SysConfig Linux smoke attempt — 2026-12-03
+
+- The dedicated Linux workflow successfully discovered TI's official 1.29.1.4896 download link, downloaded the 173,744,941-byte installer, installed it unattended, located `dist/cli.js`, and printed the real CLI help. The public C2000Ware 26.02.00.00 metadata and official sample were also fetched.
+- Exact embedded target arguments were present in TI's sample: `--device TMS320F280039C --package 100PZ --context system`.
+- First generation attempt failed for a specific environment setup issue, not because the TI installer or package target was rejected: sparse checkout included only `.metadata` and `driverlib/f28003x`, omitting required SysConfig components such as `driverlib/PeripheralComponents.js`, `driverlib/epwm.js`, `utilities/clb_tool/.../CLBToolComponents.js`, and `libraries/C2000WARELibraryComponents.js`. CLI then reported `No such resource: /driverlib/clb.js`.
+- Corrected the workflow to sparse-checkout the required `.metadata`, `boards`, `driverlib`, `libraries`, `utilities`, and `kernel` trees and added explicit component-presence checks. The corrected workflow rerun is not yet inspected. No AEL .syscfg, board.c, board.h or pinmux.csv is claimed or committed.
+- This probe is still only an official example smoke test; a successful run must be followed by a project-specific configuration and machine comparison of every selected pin allocation against the 100PZ CSV before GPIO10–13 can leave AEL_ASSUMPTION.
