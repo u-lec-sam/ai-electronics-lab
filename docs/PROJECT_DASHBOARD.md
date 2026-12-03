@@ -1379,3 +1379,10 @@ The first exact-head CI check for the parent SHA `0891c7a03d4144c613b9341ad9a1a6
 The correction aligns GPIO11/PZ52 with Fault B, GPIO12/PZ51 with Fault A, and GPIO13/PZ50 with latch-clear. The root schematic's global-label endpoints and stale explanatory note were corrected. The strict netlist validator already checks U1 package pins 50/51/52. This is a pin-to-net correction only; all four GPIO10–13 board-level electrical roles remain AEL_ASSUMPTION.
 
 Parent SHA 0891c7a... had Push #2003 and PR #2004 SUCCESS. The later runtime and schematic commits are descendants; no prior CI status is transferable. Final exact-head Push/PR CI is checked once at closeout. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
+
+
+## Final pre-closeout boundary — 2026-12-03
+
+- Exact SHA `0e3704b28cc22de62f4a43402978b42fa60a5a58`: Push #2042 / `47055903627` IN_PROGRESS; PR #2043 / `47055907738` PENDING at the single check.
+- Later callback-contract and project-state updates created descendant commits; their exact-head CI must be checked once at closeout. No polling.
+- Host C compile/run and corrected KiCad netlist mapping remain unverified until the exact final SHA's CI results are available.
