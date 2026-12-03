@@ -77,7 +77,7 @@ class RepositoryContractTests(unittest.TestCase):
                 )
         self.assertIn("접근하지 않습니다", operator)
         self.assertIn("docs/language_policy.md", operator)
-        self.assertEqual(operator.count("### ael-001:"), 1)
+        self.assertEqual(operator.count("### ael-002 native kicad exact-head validation and ctrl-01 completion"), 1)
 
     def test_korean_first_language_policy_is_canonical(self):
         policy_path = ROOT / "docs/LANGUAGE_POLICY.md"
@@ -594,7 +594,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertEqual(board.count('(pad "'), 126)
         self.assertIn("NO COPPER / PLACEMENT CHECKPOINT ONLY", board)
         drc_gate = (ROOT / "scripts/validate_ael002_placement_drc.py").read_text(encoding="utf-8")
-        self.assertIn('cats-{"unconnected_items"}', drc_gate)
+        self.assertIn('"unconnected_items", "lib_footprint_mismatch"', drc_gate)
         self.assertIn("!=40", drc_gate)
         self.assertTrue((base / "fp-lib-table").is_file())
         self.assertTrue((base / "sym-lib-table").is_file())
@@ -641,7 +641,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn('"Footprint" "AEL_Passives:C_0805_2012Metric"', schematic)
         self.assertIn("TDK C2012X7R1A475K125AC", schematic)
         self.assertIn("MPN_STATUS", schematic)
-        self.assertIn("(pad 1 smd roundrect (at -0.925 0) (size 0.8 1.05)", vref_footprint.read_text(encoding="utf-8"))
+        self.assertIn('(pad "1" smd roundrect (at -0.925 0 0) (size 0.8 1.05)', vref_footprint.read_text(encoding="utf-8"))
     def test_ael002_symbol_pin_type_audit_is_ci_enforced(self):
         validator = ROOT / "scripts/validate_ael002_symbol_pin_types.py"
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
@@ -756,14 +756,14 @@ class RepositoryContractTests(unittest.TestCase):
         # KiCad's +90 degree footprint rotation maps local -Y to global -X.
         # Keep the reference field left of the C11 pads and U1 copper.
         self.assertIn('(property "Reference" "C11" (at 0 -3.0 0)', c11)
-        self.assertIn('(fp_text reference REF** (at 0 -3.0)', footprint_library)
+        self.assertIn('(property "Reference" "REF**" (at 0 -3.0 0)', footprint_library)
         c11_reference_global_x = 90.5 - 3.0
         self.assertLess(c11_reference_global_x + 1.5, u1_left)
         expected_3d_model = "C_0805_2012Metric.wrl"
         self.assertIn(expected_3d_model, c11)
         self.assertIn(expected_3d_model, footprint_library)
         self.assertNotIn("C_0603_1608Metric.wrl", c11)
-        self.assertIn('(fp_text value 4.7uF (at 0 1.65)', footprint_library)
+        self.assertIn('(property "Value" "4.7uF" (at 0 1.65 0)', footprint_library)
 
         # Provisional U1 courtyard is +/-8.3 mm around (100,100).
         # C11's 3.0 x 1.9 mm courtyard rotated 90 degrees has 0.95 mm
@@ -771,18 +771,21 @@ class RepositoryContractTests(unittest.TestCase):
         c11_right = 90.5 + 0.95
         self.assertLess(c11_right, u1_left)
 
-    def test_ci_preserves_running_jobs_and_isolates_lian_regression(self):
+    def test_ci_cancels_superseded_runs_and_isolates_lian_regression(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
             encoding="utf-8"
         )
-        self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
+        self.assertIn("github.event_name", workflow)
+        self.assertIn("github.event.pull_request.head.ref || github.ref", workflow)
         self.assertIn("lian-regression:", workflow)
         self.assertIn(
             "test_lian_matched_full_six_diode_waveforms_and_harmonics",
             workflow,
         )
         self.assertIn("timeout-minutes: 5", workflow)
-        self.assertIn("timeout-minutes: 30", workflow)
+        self.assertIn("timeout-minutes: 15", workflow)
+        self.assertIn("timeout-minutes: 20", workflow)
 
 
 if __name__ == "__main__":

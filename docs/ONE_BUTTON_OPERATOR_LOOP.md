@@ -29,6 +29,8 @@
 
 ### AEL-002 native KiCad exact-head validation and CTRL-01 completion — highest priority
 
+Do not assume 24 V, 48 V or another auxiliary input for AEL-002; preserve the distinct 3-phase 380 VAC / single-phase 220 VAC product input scope and leave unresolved auxiliary-source contracts TBD.
+
 **Latest CAD commit:** `858e603b81a28880d3372f14f601700e325ca2e3`. PR #3/#4 remain Open/Draft/Unmerged.
 
 **Verified native files:** root CTRL-01 (24 symbols, 52 wires/global labels, two hierarchical sheet references, TI 20-pin JTAG header); CTRL-02 (4 symbols, 38 wires/global labels); CTRL-03 (15 symbols, 56 wires/global labels).
