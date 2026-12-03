@@ -657,3 +657,8 @@ PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
 ## Final exact-head check rule — 2026-12-03
 
 The last checked predecessor SHA was 0e3704b28cc22de62f4a43402978b42fa60a5a58 (Push #2042 in progress; PR #2043 pending). Subsequent source/documentation commits are descendants. Refresh branch HEAD, inspect Push and PR workflows once each for that exact SHA, and do not poll. If pending, report it and continue next session without waiting.
+
+
+## CTRL-02/03 traceability checkpoint — 2026-12-03
+
+The current active task now includes explicit callback ownership across CTRL-01/02/03. Keep U203 gate-enable, U201/U202 fault returns, GPIO13 latch-clear, and CTRL-03 AFE/eQEP arm evidence tied together. Do not select arbitrary ADC scaling or safe-bus/current/temperature thresholds. Existing candidate resistor/shunt/filter values remain assumptions pending component datasheets and calculations.
