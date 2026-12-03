@@ -12,14 +12,14 @@
 | 기본 브랜치 | `main` |
 | 기본 브랜치 HEAD | `7262e002473f1cc39924d5c803ba9ee557f6b819` |
 | 활성 작업 브랜치 | `agent/ael-002-48v-modular-servo-brief` |
-| 현재 PR #3 HEAD | `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` (documentation closeout on event convergence / CI contract code; latest exact-head CI queued) |
+| 현재 PR #3 HEAD | `06132d1b688b11cec51af92dd14047bf6e422cef` (event/contract changes with docs closeout; exact-head CI queued) |
 | 마지막 성공 baseline SHA | `faadc7bf56a89706b4a635e0dcc28613d6c105e8` — Push CI #46606322278 Success (후속 Lian/이벤트 변경은 포함하지 않음) |
 | 현재 6다이오드/Lian 코드 후보 | `71e8be158f4ac432f2b0efda4b17956512bc795c` — Push run #1294 / 46777546941 Completed / Cancelled (Lian·KiCad success, scaffold cancelled) |
 | 활성 다음 작업 | exact-head Push #1732 / matching PR CI 확인 및 이벤트 수렴·scaffold 수정 결과 검증; 이후 CTRL-01 power/reset/boot 및 100PZ SysConfig gate 재개 |
 | PR #3 | [AEL-002 iX7 servo drive](https://github.com/u-lec-sam/ai-electronics-lab/pull/3) — Open / Draft / Unmerged |
 | PR #4 | [Session closeout / operating rules](https://github.com/u-lec-sam/ai-electronics-lab/pull/4) — Open / Draft / Unmerged |
-| exact-head Push CI | #1734 / `47000569031` — `e64ed24f`, Queued at last query |
-| exact-head PR CI | matching run not returned for `e64ed24f` at last query; no pass claimed |
+| exact-head Push CI | #1736 / `47000706613` — `06132d1b`, Pending at last query |
+| exact-head PR CI | #1737 / `47000714022` — `06132d1b`, Pending at last query; no pass claimed |
 | main 대비 | 재계산 필요 (현재 HEAD 기준 fresh compare 미실시) |
 | 안전 제한 | **NO STACK / NO POWER** — 실물 조립·전원 인가·모터 구동·HIL 금지 |
 
@@ -1034,3 +1034,6 @@ TI SPRSP61C Rev.C Figure 5-1 / §5.2 Table 5-1 confirms GPIO10–13 package pins
 
 
 Scaffold contract follow-up: corrected active-task heading, stage-aware DRC validator spacing (`!= 40`) and KiCad 9 python3 PCB-netlist command assertion. AEL-002 380/220 VAC input boundary and no-assumed-24/48 V auxiliary-source rule are explicit in the operator loop. Runtime verification is pending exact-head CI.
+
+
+Final contract re-read found one remaining stale assertion in evals/test_ael002_pcb_netlist_validator.py: expected python while the actual KiCad workflow uses python3. Corrected in the following commit; exact-head CI must rerun on that new SHA.

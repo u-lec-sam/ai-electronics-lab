@@ -66,7 +66,7 @@ class AEL002NetlistToPCBTests(unittest.TestCase):
     def test_ci_uses_exported_schematic_netlist_for_pcb_check(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn(
-            "python scripts/validate_ael002_pcb_netlist.py ael002-control-board.net "
+            "python3 scripts/validate_ael002_pcb_netlist.py ael002-control-board.net "
             "projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb",
             workflow,
         )

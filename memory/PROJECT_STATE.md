@@ -6,8 +6,8 @@
 **Latest implementation SHA:** `fd6c0b7202b5d9593d56b4ce0fe47f0569f66837`; documentation closeout parent `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` (PR #3 Open / Draft / Unmerged)
 **Latest verified CAD implementation SHA:** root XML netlist 192/192 at `81d8bbd88b8a1f1bc72ea9468dad4e922ee4092e`; PCB netlist 70/70 at `f75463ad1e722dded31d0dfcbd2ac3733ba9f5b1`; later label/library cleanups await exact-head rerun.
 **PR #4:** Open / Draft / Unmerged; head `f2c0ca7570818bd2298aad096bed03217123d9d1`
-**Latest exact-head Push CI observed:** #1734 / `47000569031`, Queued at documentation SHA `e64ed24f7d3a312b8f8dff7f957fcfa21182373d`; not a pass
-**Exact-head PR CI:** no matching run returned for SHA `e64ed24f7d3a312b8f8dff7f957fcfa21182373d` at last query; do not infer success
+**Latest exact-head Push/PR CI observed:** Push #1736 / `47000706613` and PR #1737 / `47000714022`, both Pending at SHA `06132d1b688b11cec51af92dd14047bf6e422cef`; not a pass
+**Exact-head PR CI:** #1737 / `47000714022`, Pending at SHA `06132d1b688b11cec51af92dd14047bf6e422cef`; not a pass
 **Earlier CAD generation:** `f6774d0279a1238c950739cceac3bf301c5cf653` had incorrect root wire directions; corrected in `908826770cb5829aef16bf7cbd04e024424b3ff7` and `a599db41f1e5810330cb06572d033d2ee81d00cd`.
 **Native CAD content:** root CTRL-01: 24 symbols, 52 wires/global labels, 2 hierarchical child sheets including TI 20-pin JTAG header and R3–R7. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. CTRL-02: 4 symbols, 38 wires/labels. CTRL-03: 15 symbols, 56 wires/labels. Changed CAD and capture report re-fetched.
 **Authoring-time connectivity audit:** root MCU signal pins 24/24, JTAG header pins 18/18, R3–R7 pins 10/10, hierarchy interface labels 10/10 CTRL-02 and 4/4 CTRL-03 matched. This is not a KiCad-exported netlist.
@@ -2177,3 +2177,8 @@ Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER; no physical assembly,
 ## 2026-12-03 — scaffold contract follow-up
 
 Re-read the changed contract suite after the first documentation commit and corrected three remaining stale assertions: active task heading now matches the hysteretic-event verification task; DRC validator comparison includes its actual whitespace (`!= 40`); KiCad PCB-netlist workflow assertion expects `python3`. The current operator loop also explicitly preserves the AEL-002 3-phase 380 VAC / single-phase 220 VAC input scope and does not assume 24/48 V auxiliary input. These changes are committed with the follow-up status update; runtime CI remains the acceptance gate.
+
+
+## 2026-12-03 — final stale command assertion found on re-read
+
+The final refetch of the contract suite exposed one assertion that had not been replaced: the PCB-netlist workflow test still expected `python` while the KiCad 9 workflow uses `python3`. Updated the assertion to the actual command. Push #1736 / PR #1737 on parent SHA 06132d1b688b11cec51af92dd14047bf6e422cef were queued at the last jobs query; this follow-up commit triggers new exact-head runs. Do not transfer their results to the new SHA.
