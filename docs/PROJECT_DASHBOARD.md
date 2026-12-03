@@ -1204,3 +1204,12 @@ The final event-test reporting guard formats a missing max-delta without raising
 - Exact 6ba KiCad baseline remains staged: 13 ERC errors / 178 warnings; 40 unconnected pads; one C11 local override warning; zero footprint geometry errors. C11 embedded-vs-library pad and outline geometry matched, so the warning remains documented rather than risking pad-net/UUID loss.
 - Conditional supervisor analysis: TPS389033DSET preferred only if the upstream 3.3-V rail can guarantee 3.267–3.333 V all-inclusive; no MPN selected, no schematic change, R1=4.7 kΩ and C10 DNP remain.
 - Safety and review boundaries unchanged: GPIO10–13 AEL_ASSUMPTION; PR #3/#4 Open/Draft/Unmerged; NO STACK / NO POWER.
+
+
+## Final SHA/CI boundary — 2026-12-03
+
+- The prior checked branch head was `8c55e57f80858894bfc9e751b0ec6a6faaf5cc45`. Its exact-head Push #1876 / run `47026117862` was PENDING with an empty jobs list at the one-time inspection; no PR CI run was returned. Do not transfer earlier #1821/#1822 successes to this head or to the documentation-only descendant created by this addendum. No repeated polling.
+- At that checked head PR #3 was Open/Draft/Unmerged and tracked `8c55e57f80858894bfc9e751b0ec6a6faaf5cc45`; PR #4 remained Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- The package CSV and validator now encode Table 5-6 mux facts for ePWM1–3, eQEP1 and MCAN, while GPIO10–13 stay AEL_ASSUMPTION. The Python validator has not yet been confirmed by exact-head CI.
+- SysConfig standalone installer/CLI installed on Ubuntu. Smoke run #1 failed because sparse checkout omitted C2000Ware modules; corrected run #2 was in progress at its single inspection. No AEL-generated .syscfg / board.c / board.h / Pinmux.csv exists yet.
+- This addendum is a documentation-only descendant. The next session must inspect its exact-head Push/PR CI once and must not transfer the pending #1876 result or any earlier SHA's success.
