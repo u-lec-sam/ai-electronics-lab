@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Validate the F280039C 100-PZ package CSV and every currently allocated MCU pin."""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PINMAP = ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+
+EXPECTED = {
+    2: "XRSn",
+    3: "VDDIO", 47: "VDDIO", 70: "VDDIO", 88: "VDDIO",
+    4: "VDD", 46: "VDD", 71: "VDD", 87: "VDD",
+    5: "VSS", 45: "VSS", 72: "VSS", 86: "VSS",
+    33: "VSSA", 34: "VDDA",
+    24: "VREFHI", 25: "VREFHI", 26: "VREFLO", 27: "VREFLO",
+    73: "VREGENZ",
+    79: "GPIO0", 78: "GPIO1", 77: "GPIO2", 76: "GPIO3",
+    75: "GPIO4", 89: "GPIO5", 97: "GPIO6", 84: "GPIO7",
+    90: "GPIO9", 44: "GPIO60", 91: "GPIO61",
+    60: "TCK", 62: "TMS", 63: "GPIO35/TDI", 61: "GPIO37/TDO",
+}
+
+# ADC channel identity is part of the signal string; package pin order is fixed by SPRSP61C.
+ADC_EXPECTED = {
+    23: "A0",   # ADCINA0
+    41: "B0",   # ADCINB0
+    20: "C0",   # ADCINC0
+    22: "A1",   # ADCINA1 / DC bus
+    17: "A2",   # ADCINA2 / temperature
+}
+
+GPIO_ASSUMPTIONS = {
+    93: "GPIO10",
+    52: "GPIO11",
+    51: "GPIO12",
+    50: "GPIO13",
+}
+
+
+def main() -> None:
+    with PINMAP.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert len(rows) == 100, f"expected 100 package rows, got {len(rows)}"
+    pins = [int(row["pin"]) for row in rows]
+    assert sorted(pins) == list(range(1, 101)), "package pins must be unique and cover 1..100"
+    by_pin = {int(row["pin"]): row for row in rows}
+
+    for pin, expected_signal in EXPECTED.items():
+        actual = by_pin[pin]["signal"]
+        assert actual == expected_signal, (
+            f"PZ pin {pin}: expected {expected_signal!r}, got {actual!r}"
+        )
+
+    for pin, channel_token in ADC_EXPECTED.items():
+        actual = by_pin[pin]["signal"]
+        assert channel_token in actual, (
+            f"PZ pin {pin}: expected ADC channel token {channel_token!r}, got {actual!r}"
+        )
+
+    for pin, gpio in GPIO_ASSUMPTIONS.items():
+        row = by_pin[pin]
+        assert row["signal"] == gpio, f"PZ pin {pin}: expected {gpio}"
+        assert "AEL_ASSUMPTION" in row["notes"], (
+            f"{gpio} allocation must remain AEL_ASSUMPTION until exact SysConfig generation"
+        )
+
+    print(
+        "PASS F280039C PZ package contract: 100 unique pins; "
+        f"{len(EXPECTED)} power/reset/debug/PWM/eQEP/MCAN assignments; "
+        f"{len(ADC_EXPECTED)} ADC assignments; GPIO10-13 remain assumptions"
+    )
+
+
+if __name__ == "__main__":
+    main()
