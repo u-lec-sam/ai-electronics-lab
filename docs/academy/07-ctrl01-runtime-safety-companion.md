@@ -1,0 +1,104 @@
+# Chapter 07 companion — CTRL-01 PWM and independent protection
+
+이 보충 강의는 Chapter 07의 DC 링크·3상 인버터 내용을 실제 AEL-002 CTRL-01 제어보드 및 펌웨어 경계와 연결한다.
+
+## 1. PWM은 명령이고, 차단은 안전 기능이다
+
+MCU가 만드는 PWM은 게이트 드라이버에 전달하는 “켜고 끄라는 명령”이다. 하지만 MCU가 멈추거나 센서가 고장 나거나 전력 스위치에 과전류가 흐를 때 MCU 소프트웨어만 기다려서는 안 된다.
+
+- 명령 경로: C2000 ePWM1/2/3 A/B → 게이트 드라이버 입력
+- 보호 경로: 전류 비교기/DESAT/드라이버 fault → 하드웨어 fault latch → 게이트 드라이버 disable
+- 감시 경로: fault latch 상태 → MCU GPIO 입력 → 원인 기록·재기동 승인 판단
+
+비유하면 PWM은 자동차의 가속 페달 명령이고, 독립 차단은 운전자가 반응하지 못해도 작동해야 하는 비상 브레이크다. 두 기능을 한 선이나 한 소프트웨어 루프에 의존시키면 안 된다.
+
+## 2. CTRL-01 후보 핀을 실제 설계에 연결하기
+
+| 기능 | C2000 후보 | 보드 역할 | 미확정 사항 |
+|---|---|---|---|
+| PWM U/V/W A/B | GPIO0–5 | 게이트 드라이버 명령 | polarity, deadtime, 주파수, 절연 |
+| GATE_EN_MCU | GPIO10 / PZ93 | enable 요청 | active level, 외부 pull, reset default |
+| GATE_FAULT_B_MCU | GPIO11 / PZ52 | fault return | 전압 레벨, polarity, wired-OR, 응답시간 |
+| GATE_FAULT_A_MCU | GPIO12 / PZ51 | fault return | 전압 레벨, polarity, wired-OR, 응답시간 |
+| TRIP_LATCH_CLEAR_MCU | GPIO13 / PZ50 | clear 요청 | 하드웨어 latch와 reset 조건 |
+
+이 표는 run #7의 pinmux 할당 후보를 설명한다. 핀 배정이 통과했다고 해서 전기적 인터페이스나 보호 회로까지 승인된 것은 아니다.
+
+## 3. ePWM Trip Zone이 필요한 이유
+
+ePWM Trip Zone은 PWM 주변장치 자체가 fault를 받아 출력 상태를 바꾸는 기능이다. MCU가 매 PWM 주기마다 fault를 확인하는 소프트웨어 방식보다 독립된 하드웨어 경로를 구성할 수 있다.
+
+TI F28003x DriverLib은 다음 API를 제공한다.
+
+- `EPWM_setTripZoneAction`: Trip 발생 시 A/B 출력 동작을 지정
+- `EPWM_enableTripZoneSignals`: 승인된 TZ 입력을 활성화
+- `EPWM_forceTripZoneEvent`: 초기화 중 one-shot trip 상태를 강제로 설정
+- `EPWM_clearTripZoneFlag`: 조건을 만족한 뒤 latched flag를 해제
+
+Trip 상태의 A/B 출력은 “LOW가 무조건 안전”이라고 가정하면 안 된다. 실제 게이트 드라이버 입력 truth table에서 LOW 또는 high-impedance가 스위치 OFF를 보장하는지 확인한 후 정해야 한다. TI의 SPRAD12A 예제는 TZA/TZB LOW와 OSHT1을 보여주지만, 이것은 AEL-002의 게이트 드라이버 극성을 승인하는 자료가 아니다.
+
+초기화의 기본 순서는 다음과 같다.
+
+1. 하드웨어 기본 상태로 게이트 enable을 OFF로 유지한다.
+2. ePWM1/2/3을 one-shot trip 상태로 고정한다.
+3. 클록·GPIO·ADC·fault 입력 진단을 수행한다.
+4. 모든 진단이 통과해도 상태는 `READY_DISABLED`로 둔다.
+5. 명시적 arm 요청이 들어오고 안전 조건이 모두 유효할 때만 별도 절차로 enable을 허용한다.
+6. fault가 한 번이라도 발생하면 `FAULT_LATCHED`로 가고 자동 재기동하지 않는다.
+
+## 4. MCAN 기본값은 제품 사양이 아니다
+
+run #7 생성 코드는 MCAN FD/BRS를 켜고 external loopback을 설정하며 기본 timing 숫자를 넣는다. 그러나 실제 CAN 속도는 MCAN 클록, 트랜시버, 배선 길이, 종단, 네트워크 노드와 sample point를 함께 알아야 결정할 수 있다.
+
+따라서 제품 기본 프로파일은 아래 원칙을 사용한다.
+
+- CAN FD/BRS는 승인된 통신 계약 전까지 OFF
+- external loopback은 제품 프로파일에서 OFF
+- timing 숫자는 클록과 목표 bit rate가 정해진 뒤 다시 계산
+- RAM 초기화와 모드 전환 대기는 반드시 deadline을 둔다.
+- timeout이면 오류를 반환하고 게이트 disable 및 ePWM trip을 유지한다.
+
+무한 `while` 대기는 통신 초기화가 멈췄을 때 시스템 전체가 영원히 기다리게 할 수 있다. 제한시간은 임의의 편의값으로 정하지 말고 주변장치 명세와 클록 허용오차를 근거로 정한다.
+
+## 5. 수식으로 보는 안전 상태
+
+PWM 주파수를 (f_{PWM}), 주기를 (T_{PWM})이라 하면
+
+\[
+T_{PWM}=\frac{1}{f_{PWM}}
+\]
+
+이다. 하지만 주파수만 정한다고 안전한 PWM이 되는 것은 아니다. 상보 출력 사이의 deadtime (t_d), 드라이버 전파지연 차이, 스위치 turn-off tail, 온도·전류 조건을 함께 검토해야 한다. 아직 전력 스위치와 드라이버가 확정되지 않았으므로 (f_{PWM})과 (t_d)는 TBD로 유지한다.
+
+하드웨어 차단의 목표는 MCU fault 처리 지연이 아니라 비교기/래치/드라이버 경로의 최악 응답시간이다.
+
+\[
+t_{shutdown}=t_{comparator}+t_{latch}+t_{driver}+t_{switch}
+\]
+
+각 항목은 선택 부품 데이터시트의 조건과 실제 회로 경로로 검증해야 한다. 수치를 모르면 임의의 숫자를 넣어 “보호 완료”라고 하지 않는다.
+
+## 6. 확인 문제
+
+1. MCU가 멈췄을 때도 게이트 드라이버를 끌 수 있어야 하는 이유는?
+2. GPIO11/12가 pinmux에 할당된 것만으로 과전류 차단이 증명되지 않는 이유는?
+3. Trip Zone을 초기화 때 강제로 걸어 두고, 진단이 끝나도 바로 해제하지 않는 이유는?
+4. MCAN FD/BRS와 external loopback을 기본 OFF로 두는 이유는?
+5. fault flag를 지우는 것과 모터 구동을 재개하는 것이 왜 서로 다른 동작이어야 하는가?
+
+### 정답 핵심
+
+1. MCU 클록 정지·ISR 지연·소프트웨어 결함과 무관한 차단 경로가 필요하다.
+2. 실제 전기 레벨, polarity, 외부 latch, TZ 입력 연결, 응답시간이 확인되지 않았다.
+3. 부팅 중 오동작을 막고, 안전 진단 실패 시 출력이 활성화되지 않게 하기 위해서다.
+4. 트랜시버·클록·배선·속도 계약이 없으며 loopback은 물리 버스 동작을 검증하지 못한다.
+5. clear는 고장 상태 해제 절차이고 arm은 별도의 명시적 운전 허가이므로 자동 재기동을 막아야 한다.
+
+## 7. AEL-002 설계 추적성
+
+- 회로: CTRL-01 MCU PWM 및 GPIO 후보 → CTRL-02 게이트 드라이버/Trip latch → CTRL-03 전류·전압 AFE
+- 펌웨어: generated board layer → runtime safety state machine → PWM modulation / fault manager
+- 검증: host fault-injection tests → exact toolchain compile-only → schematic/PCB/ERC/DRC review
+- 현재 단계: 문서 설계. 실제 연결, polarity, 임계값, 타이밍 및 보드 전원 조건은 승인되지 않았다.
+
+**안전 경계:** NO STACK / NO POWER. 이 강의는 조립·전원 인가·모터 구동을 허가하지 않는다.
