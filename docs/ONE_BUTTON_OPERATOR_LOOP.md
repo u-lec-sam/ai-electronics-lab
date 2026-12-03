@@ -631,3 +631,24 @@ Acceptance:
 5. Continue Chapter 07 education and CTRL-01/02/03 native design in parallel; no fabrication-ready claims.
 
 Never merge PR #3/#4. **NO STACK / NO POWER.**
+
+
+## Active task refresh — 2026-12-03
+
+**One active task:** validate the new CTRL-01 portable runtime-safety core and the corrected MCU pin-to-net mapping on the exact final SHA, then continue the hardware adapter only where source-backed.
+
+Completed in this turn:
+- Added the portable policy core and strict-C99 host harness.
+- Corrected the actual root KiCad schematic: GPIO11/PZ52=Fault B, GPIO12/PZ51=Fault A, GPIO13/PZ50=Trip-latch clear.
+- Added a schematic label regression; strict KiCad netlist contract already checks the corresponding package-pin nets.
+- Updated Chapter 07, runtime architecture, experiment #0008, capture report, project state and dashboard.
+- Re-fetched the three run #7 generated files; Git blob IDs remain identical to the recorded artifact.
+
+Acceptance still outstanding:
+1. Exact-head Push/PR CI once; no polling. Host C compile/run, Python unit tests, pinmux hash/validator and KiCad exported netlist/ERC/DRC must be read from that exact SHA.
+2. If a test fails, inspect only the failing job once and fix only the evidenced cause.
+3. Implement the target hardware adapter with the selected F280039C DriverLib only after checking API signatures and the real gate-driver truth table.
+4. Keep TZA/TZB output action and final TZ pin route TBD; no LOW=OFF assumption.
+5. Continue Chapter 07 and CTRL-01/02/03 circuit capture in parallel.
+
+PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER.**
