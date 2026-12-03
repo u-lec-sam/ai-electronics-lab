@@ -2200,3 +2200,13 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - PR #3 and #4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
 
 **Next:** diagnose midpoint vs independent active-set MNA trajectory around the worst identity `('upper', 2, 'on')` without changing thresholds, 24-event count, KCL or diode complementarity. Then resume CTRL-01 power/reset/boot and exact F280039C PZ SysConfig mux review; GPIO10–13 remain `AEL_ASSUMPTION` until a generated exact-device configuration or source-backed mux record verifies them.
+
+## 2026-12-03 — CTRL-01 / F280039C 100PZ source review
+
+- Updated hardware design basis with a TI SPRSP61C Rev. C Table 5-1 source review for GPIO10–GPIO13: package pins 93/52/51/50 respectively. Datasheet alternate functions include GPIO10 EPWM6_A mux1 / EQEP1_A mux5; GPIO11 EPWM6_B mux1 / EQEP1_B mux5; GPIO12 EPWM7_A mux1 / MCAN_RX mux3; GPIO13 EPWM7_B mux1 / MCAN_TX mux3 (plus other Table 5-1 functions).
+- Updated the 100-row package pin CSV notes for these four GPIOs. **Their AEL-002 allocation remains AEL_ASSUMPTION and unassigned**; source availability is not a design allocation.
+- TI current C2000Ware listing: 26.02.00.00.LTS (2026-09-30). Release notes list F28003x device support/DriverLib 26.02 and modern v2CliArgs/package selection. TI SysConfig 1.28.1 release notes support exact device/part/package selection for low-level PinMux. TI C2000 Software Guide describes generated board.c, board.h and Pinmux.csv.
+- C2000Ware 26.02 installer requires TI export approval and has not been installed here. No exact-device TMS320F280039C / 100PZ .syscfg or generated artifacts are present. SysConfig gate is **NOT VERIFIED**; do not claim a generated pinmux pass.
+- CTRL-01 design basis remains preliminary: external 3.3-V source/sequence, capacitor derating/MPNs, VREF mode, AGND/VSSA tie, reset supervisor, boot recovery/security and JTAG physical connector remain open. **NO STACK / NO POWER**.
+- Changed files: hardware/F280039C_POWER_RESET_BOOT_DEBUG_DESIGN.md and design/TMS320F280039C_PZ_100PIN_PINMAP.csv. Source review is documentation-level only; no hardware action.
+
