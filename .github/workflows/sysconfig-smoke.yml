@@ -76,11 +76,11 @@ jobs:
           cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
           test -n "$cli"
           node "$cli" --help | tee "$RUNNER_TEMP/sysconfig-cli-help.txt"
-      - name: Fetch public C2000Ware 26.02 metadata and official F28003x example
+      - name: Fetch public C2000Ware 26.02 metadata, components and official F28003x example
         run: |
           git clone --depth 1 --filter=blob:none https://github.com/TexasInstruments/c2000ware-core-sdk.git "$RUNNER_TEMP/c2000ware"
           git -C "$RUNNER_TEMP/c2000ware" sparse-checkout init --cone
-          git -C "$RUNNER_TEMP/c2000ware" sparse-checkout set .metadata driverlib/f28003x
+          git -C "$RUNNER_TEMP/c2000ware" sparse-checkout set .metadata boards driverlib libraries utilities kernel
           python3 - <<'PY'
           import json, os
           p = os.path.join(os.environ["RUNNER_TEMP"], "c2000ware", ".metadata", "sdk.json")
@@ -88,7 +88,10 @@ jobs:
               data = json.load(f)
           assert data["version"] == "26.02.00.00", data.get("version")
           assert "F28003x" in data["devices"], data["devices"]
-          print("C2000Ware SDK metadata:", data["version"], "F28003x supported")
+          root = os.path.dirname(os.path.dirname(p))
+          for rel in ("driverlib/PeripheralComponents.js", "driverlib/epwm.js", "utilities/clb_tool/clb_syscfg/source/CLBToolComponents.js", "libraries/C2000WARELibraryComponents.js"):
+              assert os.path.exists(os.path.join(root, rel)), rel
+          print("C2000Ware SDK metadata:", data["version"], "F28003x components available")
           PY
       - name: Generate official example for exact TMS320F280039C / 100PZ
         run: |
