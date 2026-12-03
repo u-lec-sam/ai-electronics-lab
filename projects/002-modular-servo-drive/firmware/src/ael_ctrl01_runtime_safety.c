@@ -127,20 +127,24 @@ bool AEL_Safety_RequestArm(AEL_Safety *safety, bool explicit_arm)
         return false;
     }
 
-    if (!safety->ops.external_faults_inactive(safety->ops.context) ||
+    critical_enter(safety);
+    if (safety->state != AEL_SAFETY_READY_DISABLED ||
+        safety->trip_active || safety->fault_bits != AEL_FAULT_NONE ||
+        !safety->ops.external_faults_inactive(safety->ops.context) ||
         !safety->ops.diagnostics_pass(safety->ops.context) ||
         !safety->ops.arm_evidence_valid(safety->ops.context) ||
         !safety->ops.pwm_command_zero(safety->ops.context)) {
+        critical_exit(safety);
         latch_fault(safety, AEL_FAULT_RUNTIME);
         return false;
     }
 
     if (!safety->ops.release_gate_enable(safety->ops.context)) {
+        critical_exit(safety);
         latch_fault(safety, AEL_FAULT_RUNTIME);
         return false;
     }
 
-    critical_enter(safety);
     safety->state = AEL_SAFETY_ARMED;
     critical_exit(safety);
     return true;
