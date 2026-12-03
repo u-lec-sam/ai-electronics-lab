@@ -59,13 +59,14 @@ A new TI source review removes the assumption that C2000Ware 26.02 must be insta
 
 ## 활성 다음 작업
 
-### Commit verified F280039C SysConfig outputs and repair the one-active-task contract
+### Integrate verified F280039C outputs and continue CTRL-01 / Chapter 07
 
-- Current branch HEAD at refresh: `8493c18f20b5afb08e2a541c029dc44a931a1425`; remote branch may advance, so re-fetch before writing.
-- TI SysConfig #7 / `47038688318` succeeded on config SHA `10778f5a7fe685c6bc84b482ae5ca0a9020f13c0`. Artifact `15687131981` was inspected; all 100 package pin names and all 15 CTRL-01 selected mode/owner assignments passed the CI validator. Commit only those exact generated `board.c`, `board.h`, and `pinmux.csv` files from artifact #7.
-- Repair `test_one_button_contract_has_single_active_next_task` based on the exact failing run #1902/#1903 evidence. Keep exactly one active task heading; do not relax or skip the contract.
-- Re-fetch the branch after each commit, update PROJECT_STATE/dashboard/experiment log/operator loop, then inspect exact-head Push and PR CI once. No repeated polling.
-- Preserve GPIO10–13 as `AEL_ASSUMPTION`; keep TPS389033DSET conditional, R1=4.7 kΩ/C10 DNP; preserve four-grid event results and KiCad limitations. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
+- Branch: `agent/ael-002-48v-modular-servo-brief`; re-fetch live HEAD before every write.
+- TI SysConfig run #7 / `47038688318` passed. Artifact `15687131981` has exact AEL-generated `board.c`, `board.h`, and `pinmux.csv`; SHA-256 values and the 100-row / 15-allocation validation are recorded in `F280039C_SYSCONFIG_PINMUX_GENERATION.md`. These files are not yet committed to the repository. Integrate exact artifact bytes; do not regenerate or hand-edit them.
+- Fixed the scaffold regression: `evals/test_repository_contract.py` now splits the already-lowercased operator text using lowercase `## canonical continuation prompt`; preserve the exactly-one-active-task assertion. Commit `ffe116b94f46e6eccfc29cf9acb91a1598c395fa`.
+- Academy and product engineering remain parallel: Chapter 07 now has evidence classes and explicit trace to PWR-01/02/03/04; continue turning its calculations into reviewed AEL-002 design inputs, keeping assumptions visibly labeled.
+- Current exact-head Push `47045625961` and PR `47045633557` are pending at SHA `83ba84958d15a9cbf87204f003c5c2538f434bab`; inspect once, no repeated polling. Update PROJECT_STATE, dashboard, experiment log and this operator loop after substantive work; re-fetch branch HEAD and report exact SHA/CI.
+- Preserve GPIO10–13 as `AEL_ASSUMPTION`, TPS389033DSET conditional, R1=4.7 kΩ/C10 DNP, current KiCad ERC/DRC limitations, PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER.**
 
 ## Canonical continuation prompt for both controls
 
