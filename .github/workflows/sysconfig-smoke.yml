@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - ".github/workflows/sysconfig-smoke.yml"
+      - "projects/002-modular-servo-drive/firmware/sysconfig/**"
+      - "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+      - "scripts/validate_ael002_sysconfig_pinmux.py"
   workflow_dispatch:
 
 permissions:
@@ -103,7 +106,7 @@ jobs:
           grep -F '@v2CliArgs' "$sample"
           mkdir -p "$out"
           node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$sample"
-          find "$out" -maxdepth 2 -type f -printf '%P\\n'
+          find "$out" -maxdepth 2 -type f -printf '%P\n'
           test -s "$out/board.c"
           test -s "$out/board.h"
           pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
