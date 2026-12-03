@@ -244,7 +244,7 @@ class SixDiodeCapacitorInputTests(unittest.TestCase):
             diode_drop_V=0.0, phase_angle_rad=-math.pi/6, cycles=1,
             initial_dc_voltage_V=lian["periodic_bus_boundary_V"], return_waveform=True,
         )
-        steps = (0.125e-6, 0.0625e-6, 0.03125e-6)
+        steps = (0.0625e-6, 0.03125e-6, 0.015625e-6)
         event_sets = []
         for step in steps:
             print(f"RESISTIVE_ZERO_TEST_STAGE simulation-start dt_s={step:.9g}", flush=True)
