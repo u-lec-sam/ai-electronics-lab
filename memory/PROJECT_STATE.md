@@ -54,3 +54,42 @@
 ## Confidence and limitations
 
 This snapshot is a dated summary, not a substitute for live repository reads. Refresh it from GitHub before relying on it. No schematic, PCB, firmware build, or hardware measurement is claimed.
+
+
+## 2026-11-30 — session persistence failure and corrective action
+
+- User identified a recurring process failure: workflow improvements and commitments were being discussed in chat without being consistently propagated into the repository's governing behavior rules and regression suite.
+- Root cause confirmed by inspection: the recursive-improvement protocol described a record step, but completion was not gated on verified GitHub persistence; repository contract tests checked document existence/wording, not session closeout behavior.
+- Corrective candidate branch: `agent/mandatory-session-closeout`.
+- Changes: mandatory closeout gate in `docs/RECURSIVE_IMPROVEMENT.md`; persistence rules in `docs/ENGINEERING_RULES.md`; closeout contract and active AEL-002 next task in `docs/ONE_BUTTON_OPERATOR_LOOP.md`; new `docs/SESSION_CLOSEOUT.md`; regression assertions in `evals/test_repository_contract.py`.
+- Candidate validation: pending GitHub Actions for the exact PR head at the time of this record. Do not claim tests passed until CI reports the result.
+- Verification status: source writes returned commit SHAs; full branch/PR content re-fetch and exact-head CI inspection remain required before calling this corrective action complete.
+- Safety: NO STACK / NO POWER remains unchanged.
+
+
+## 2026-11-30 — cross-chat continuation requirement
+
+- User reiterated that the next-task action button may not carry over into a new chat and requires a second button that copies a complete continuation prompt.
+- Canonical requirement: every substantive response includes both Run next task and Copy for new chat, with identical prompt content. The prompt must direct the new chat to refresh GitHub and resume from repository state rather than depend on hidden chat context.
+- Recorded in README, recursive-improvement protocol, session closeout, one-button operator loop, and regression tests. Do not report complete until exact PR-head CI and GitHub re-fetch verification pass.
+
+
+## 2026-12-02 — conversational feedback capture and wait-efficiency incident
+
+- User asked whether the preceding work had involved unnecessary waiting and how many minutes were spent. The available conversation did not provide reliable active-work telemetry; therefore active analysis/development duration is **unknown** and must not be inferred from elapsed time or a visible spinner.
+- The previous response cited a roughly 30-minute CI interval and a roughly 29-minute interval without new test output, plus a later 30-minute wait/cancellation. These are reported elapsed intervals from the preceding incident summary, not independently re-verified in this session; exact job/run provenance and timestamps remain to be refreshed from Actions before treating them as audited measurements.
+- User clarified the objective: do not force all work to be short; allow long work when technically necessary, but eliminate unnecessary idle waiting.
+- Durable requirement: every user turn, including ordinary questions and complaints, must be screened for project-relevant feedback and logged in the same session when it contains a reusable decision, correction, failure, or improvement. No explicit GitHub-write request is needed.
+- Process changes proposed on branch agent/mandatory-session-closeout: conversational feedback capture, explicit active-work vs necessary-wait vs avoidable-idle accounting, stalled-job diagnosis, reasonable polling, independent work during pending CI, and no arbitrary short cap on legitimate engineering analysis.
+- Regression coverage added/updated in evals/test_repository_contract.py to enforce these operating rules.
+- Exact candidate commit, re-fetch verification, and exact-HEAD CI are pending at the time of this state update; do not claim validated or merged until verified.
+- Safety: NO STACK / NO POWER. PR #3 remains unmerged.
+
+
+## 2026-12-02 — exact test failure and correction
+
+- Actions run 46822072323 on candidate SHA fb3807cf8f58c3f5cc686756b38aa115da9ff1ef: scaffold validation passed; 9 repository contract tests ran, with one failure in the new conversational-feedback test due to an assertion wording mismatch ('explicit write this to github' versus policy wording 'explicitly say write this to github').
+- KiCad job succeeded but KiCad install/ERC/DRC were skipped; no hardware/CAD validation is claimed.
+- Inspected the full job log and corrected the assertion. Correction commit: d7a3e2e67de360923a7fcd4bd0978ff2ab570eae.
+- All seven changed files were re-fetched and content markers verified at that commit. No exact-head CI run for the corrected SHA has yet been observed; prior failure is not attributed to the corrected SHA, and no pass is claimed.
+- Next action: obtain and inspect CI for the exact corrected branch/PR head. PR #3 remains unmerged; NO STACK / NO POWER.

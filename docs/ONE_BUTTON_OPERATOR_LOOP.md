@@ -12,6 +12,7 @@
 6. **No repeated setup.** Do not ask the user to paste repo URLs, file contents, shell commands, or test output when connected tools can retrieve them.
 7. **One blocker question at most.** If work is blocked by an essential unknown or a real-world action, ask only the single most important question. Otherwise continue with safe independent tasks.
 8. **Report briefly.** State what changed, what was verified, what remains unverified, and the next task. Avoid long plans unless requested.
+9. **Mandatory persistence closeout.** Before calling substantive work complete, follow [SESSION_CLOSEOUT.md](SESSION_CLOSEOUT.md): write durable outcomes to the right GitHub records, add regression coverage for repeatable failures, commit, re-fetch and verify the exact content, and inspect exact-HEAD CI. If any step is incomplete, say **INCOMPLETE / NOT PERSISTED** and name the blocker.
 
 ## Autonomy boundaries
 
@@ -23,35 +24,49 @@
 
 ## Active next task
 
-### AEL-001: verify MCU package pins and establish power-tree proposal
+### AEL-002: compare upstream auxiliary power source architectures
 
-**Why now:** the recursive memory and CI scaffold is in place. The active hardware project remains a preliminary brief; exact LQFP48 pin allocation and power design are prerequisites to trustworthy KiCad capture.
+**Why now:** Native KiCad netlist/pad-net mapping and symbol consistency were validated on the code-bearing PR #3 candidate. The control board still has no implemented external +3V3_MCU source, +5V_IF rail or isolated +5V_BUS rail. The next design dependency is the upstream auxiliary-power contract.
 
 **Scope:**
-- Retrieve current official STM32G0B1xE datasheet/reference manual and package pinout evidence.
-- Confirm STM32G0B1CET6 exact package and pin availability, power pins, decoupling requirements, reset/boot/debug pins, and candidate alternate functions.
-- Draft a source-linked pin-allocation table and a power-tree proposal with explicit assumptions and unresolved requirements.
-- Do not create fabrication claims or guess pins/footprints.
+- Compare externally regulated 3.3-V/5-V, separate 24-V/48-V DC auxiliary, isolated auxiliary from the main converter, and mains-derived isolated AC/DC options at a conceptual architecture level.
+- For each, document input range, isolation boundary, power/current, protection, startup/brownout, EMI/surge and thermal implications.
+- Preserve the verified internal VREG configuration: VREGENZ low generates +1V2_CORE from VDDIO; +1V2_CORE is not an external supply.
+- Do not select regulators, fuses, connectors, isolation components or ratings until the actual upstream source contract is known.
 
 **Acceptance criteria:**
-- Each assigned MCU signal maps to an exact datasheet pin and supported alternate function.
-- Power pins, grounds, decoupling, reset, boot, and SWD are accounted for from official documentation.
-- Conflicts and unverified details are clearly marked.
-- BOM and interface plan remain consistent.
-- Results are committed to GitHub and tested where applicable.
+- Each source option has explicit assumptions and unresolved requirements.
+- No 24-V, 48-V or mains-derived supply is treated as existing.
+- +3V3_MCU, +5V_IF, isolated +5V_BUS, GND/AGND and chassis domains are mapped without assuming ties.
+- Safety boundaries and NO STACK / NO POWER remain intact.
+- Exact-head CI and GitHub persistence closeout are checked before claiming completion.
 
-**Dependencies / blockers:** input voltage/current and board load budget are not yet specified. Use conservative explicitly marked provisional assumptions; do not finalize regulator selection or thermal claims without a budget.
+**Dependencies / blockers:** upstream control-board supply source/range and isolation relationship are product-level inputs. Ask one concise question only if this decision is the sole blocker to further safe work.
+
+## Cross-chat continuation: Run button + Copy button
+
+Every substantive ChatGPT response for this repository must present **both** controls together at the end:
+
+1. **Run next task** — a ChatGPT action button that submits the fixed continuation instruction below as a new turn in the current conversation.
+2. **Copy for new chat** — a copy button that copies the same complete continuation instruction to the clipboard, so the user can paste it into a newly opened chat where the old conversation's button is unavailable.
+
+The two controls are complementary, not alternatives. Never provide only the Run button. Do not claim the copy button transfers conversation state or executes work; it copies a prompt. The prompt must instruct the next chat to refresh GitHub, read operating rules and active state, resume the single active task, record verified results, and preserve safety boundaries.
+
+**Canonical continuation prompt (use identical text for both controls):**
+
+```text
+Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently AEL-002 upstream auxiliary power source architecture comparison for +3V3_MCU, optional +5V_IF and isolated +5V_BUS. Do not assume 24 V, 48 V or mains-derived auxiliary power; record missing requirements and preserve NO STACK / NO POWER. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+```
+
+New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
 
 
-## User-facing progress and latency reporting
+## Interaction feedback and latency discipline
 
-- Do not leave the user waiting silently during GitHub or other tool operations. When a repository lookup, CI run, file inspection, or multi-step operation is taking noticeable time, send a concise progress message in the conversation as soon as practical.
-- Work incrementally and report useful verified findings while continuing. Do not withhold all results until a long workflow finishes.
-- Explicitly identify the current stage (for example: repository/HEAD lookup, file review, implementation, validation, commit/PR) and distinguish a slow response from an actual tool/API failure.
-- If an operation is blocked, times out, is cancelled, or cannot be verified, say so promptly. Never imply that a cancelled or uncompleted operation succeeded.
-- Before claiming that an instruction or decision is persisted, verify the corresponding GitHub file/commit. Conversation text alone is not repository persistence.
-- Keep progress reports concise and factual; do not send repetitive status-only messages when there is no new information.
-
-## 2026-11-30 — communication reliability requirement
-
-The user explicitly requires prompt notification when GitHub lookups or other long-running work cause delay. This requirement is now part of the operator contract: communicate delays and the reason when known, share independently useful intermediate findings, and clearly report cancellation/failure/unverified status. Do not silently keep the user waiting.
+- Treat every user interaction as a possible source of durable project improvement, not only explicit implementation commands. Questions, complaints, corrections, approvals, and observations must be reviewed for reusable decisions, defects, operating constraints, or lessons. If any are found, record them in the appropriate GitHub source of truth during the same work session; do not defer them to a later task. If nothing durable is found, no log entry is required.
+- Distinguish elapsed wall-clock time from active analysis/development, external-tool/CI wait, and avoidable idle wait. Never estimate active work time from a spinner or total elapsed time; report it as unknown unless instrumented timestamps support it.
+- Waiting is justified while an operation is making observable progress or is a necessary dependency. Poll with a reasonable cadence and inspect job/step status or logs when available. If progress is stale, diagnose the specific job/step and API/tool state rather than repeatedly waiting without new evidence.
+- While a dependency is pending, continue independent safe work (documentation, source review, design analysis, test preparation, or another non-conflicting task). Do not duplicate or mutate work that depends on the pending result.
+- Do not impose an arbitrary short cap on legitimate engineering work. Long analysis and validation are acceptable when they produce evidence or are necessary; the objective is to eliminate unproductive waiting, not to minimize duration.
+- If a tool call is slow, pending, unavailable, or fails, report the stage and the last verified state promptly. Never imply that time spent waiting was productive work or that a pending check passed.
+- Before closeout, record known timestamps and durations with their source; label unavailable timing data explicitly. Capture avoidable wait incidents and corrective actions as experiments when they reveal a repeatable process defect.

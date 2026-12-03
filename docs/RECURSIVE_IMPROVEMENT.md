@@ -17,6 +17,21 @@ READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW →
 9. **RECORD:** append an experiment record: hypothesis, baseline, change, commit, exact tests, outcomes, regressions, decision, and follow-up.
 10. **META-REVIEW:** evaluate whether the loop itself was efficient and reliable. Improve retrieval, test coverage, tool choice, or reporting only when a specific failure or measurable opportunity supports it.
 
+## Mandatory session closeout gate
+
+A substantive task is **not complete** until the GitHub persistence closeout in [SESSION_CLOSEOUT.md](SESSION_CLOSEOUT.md) has been satisfied. This is a completion gate, not a suggestion or a conversational promise.
+
+Required sequence:
+1. Identify every durable outcome from the turn: decisions, user feedback, discovered defects, implementation changes, test results, failures, blockers, and next actions.
+2. Update the canonical source of truth: the relevant project/operating document, curated memory, experiment or incident record, and the single active next-task queue as applicable. Do not scatter duplicate notes; link related records.
+3. Add or update regression coverage when the failure is deterministic and can be tested. A documentation-only promise is insufficient when an executable contract can be added.
+4. Commit the changes to a traceable branch. For core operating rules, evaluators, memory policy, CI, or safety rules, use a feature branch and PR; do not silently bypass review by writing only to main.
+5. Re-fetch the changed GitHub files and commit/PR metadata. Verify the exact commit SHA, changed paths, and persisted content. A successful write response alone is not the final verification.
+6. Inspect applicable CI for that exact commit/PR head. Report pass, fail, pending, skipped, or unavailable accurately. Do not wait silently for long-running CI; report the delay and any already verified results.
+7. If any required step cannot be completed, explicitly mark the task **INCOMPLETE / NOT PERSISTED** and record the blocker and recovery action. Never close with an unqualified success claim.
+
+A response may be conversationally helpful before closeout, but it must not describe the task or improvement as finished until this gate is satisfied. The user's explicit request to remember or record something always triggers this gate.
+
 ## What may improve
 
 - Product requirements, schematics, PCB, firmware, BOM, and manufacturing artifacts
@@ -43,11 +58,12 @@ For every substantive response in this project:
 1. Read the live repository and choose the next safe, high-value task without asking the user to plan it.
 2. Execute all useful supported work in the current turn; do not merely describe a plan.
 3. Keep exactly one prioritized next task in `docs/ONE_BUTTON_OPERATOR_LOOP.md`, including scope, rationale, acceptance criteria, and blockers.
-4. End the response with one ChatGPT action button labeled **Run next task**. It must submit the fixed continuation instruction specified in that document.
+4. End the response with two controls together: a ChatGPT action button labeled **Run next task** and a clipboard button labeled **Copy for new chat**. Both must use the identical fixed continuation instruction specified in `docs/ONE_BUTTON_OPERATOR_LOOP.md`; the copy control is required because a new conversation cannot rely on the previous chat's action button.
 5. On button activation, refresh GitHub again before doing anything. Never assume chat memory is current.
 6. Do not ask the user to repeat repository URLs, paste files, run shell commands, or inspect CI when connected tools can do it.
 7. Ask only one essential blocker question when a physical action, missing requirement, or consequential safety/cost/security decision prevents progress.
 8. The button is user-triggered conversation continuation, not background execution or a persistent agent daemon. Never claim work happened between presses.
+9. Apply the mandatory session closeout gate before reporting substantive work as complete.
 
 ## Evaluation and anti-gaming rules
 
@@ -111,4 +127,21 @@ Store meaningful experiments under `docs/experiments/`:
 - [ ] Make a small, reversible, traceable change
 - [ ] Run old and new tests; inspect the diff
 - [ ] Record exact outcomes and update curated state
+- [ ] Re-fetch changed files and verify exact commit content
+- [ ] Inspect CI for the exact candidate commit/PR head and report its actual state
+- [ ] Mark any unfinished persistence/verification step INCOMPLETE, with blocker and recovery action
 - [ ] Meta-review the workflow itself for evidence-backed improvements
+
+
+## Conversational feedback is part of the improvement loop
+
+Every user turn—not only explicit continuation or implementation requests—must be screened for durable project information. Questions, complaints, corrections, preferences, and observations can expose process defects or reusable decisions. When a durable improvement is identified, update the governing protocol, curated state, and an incident/experiment record in the same session; add a deterministic regression test when feasible. Do not create noise for transient small talk or log content with no future value. Acknowledge-only chat is not an acceptable substitute for persistence.
+
+## Productive-time and wait-time discipline
+
+- Track active analysis/development, necessary external wait, and avoidable idle wait as separate categories whenever timestamps are available.
+- Never infer active work duration from wall-clock elapsed time or a UI spinner. If telemetry is absent, say active duration is unknown.
+- Continue independent safe work while CI or an external dependency is pending; wait only for results that are genuinely required by the next action.
+- Investigate stale CI at job/step/log level and report the last verified state. Use reasonable polling intervals; do not busy-poll or repeatedly wait without new evidence.
+- Long work is appropriate when it produces meaningful engineering evidence. Optimize idle time, not the duration of necessary analysis or validation.
+- Record timing evidence and any avoidable-wait incident in the session/experiment log.
