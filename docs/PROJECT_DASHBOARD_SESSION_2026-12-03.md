@@ -69,3 +69,10 @@ Runtime callbacks are traced to gate-enable isolation, dual fault-return channel
 ## Strict netlist contract follow-up
 
 Corrected validator package pins to U1.50=Trip Clear, U1.51=Fault A, U1.52=Fault B, matching GPIO13/12/11 and the actual run #7 generated pinmux. Regression added; exact KiCad netlist CI remains pending.
+
+
+## Follow-up — DriverLib and exact pin-map review
+
+- Direct committed CSV comparison matched all 100 package pin-name sets and 15 peripheral mode/owner allocations. This is separate from running the Python CLI validator.
+- Reviewed ePWM and MCAN API signatures; documented source/version boundary. Generated Board_init() calls unsafe-for-product MCAN init defaults and must be bypassed by a future application-owned startup sequence.
+- Exact-head Push #2083 and PR #2084 were IN_PROGRESS at one lookup. No polling; no PASS claimed for host C or KiCad netlist tests. NO STACK / NO POWER.
