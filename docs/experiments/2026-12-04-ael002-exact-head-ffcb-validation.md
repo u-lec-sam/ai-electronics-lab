@@ -77,3 +77,14 @@ No demonstrated failing regression exists on this exact head, so no source/test 
 - Run #7 hashes remain immutable: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - Commits: trace model 0cab7fdf5202553dec39fb147eb91a924aa40203; Academy/PWR documents e2acfa6e9a48a1c74a18b96b5edb7d8120c53f83; firmware/source/state 82c0be7d69af5448aad1eaab56888ba3a4ec89fa. Each branch update used expected-head protection and was re-fetched.
 - Next: inspect exact-head Push/PR for the current branch once each; no polling. If scaffold fails, fix only demonstrated test/runtime defects. Then extend device-specific datasheet curve interpolation and multi-pole Ztheta only when exact MPN and source data exist; reproduce C11 update-from-library only with disposable board/library copies. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Exact-head closeout after trace/thermal extension — 2026-12-04
+
+- Starting code checkpoint b44027fa55d86f12ccdbf7fdcc7c515f0f073cba has exact-head Push #2250 / run 47260936343 and PR #2251 / run 47260943827 IN_PROGRESS at one-time lookup. No polling and no test result claimed.
+- Branch state docs commit 739cc84bcfb0cf9b8cc6f224a218574d753f29e5 records that observation. Branch must be re-fetched before the next task; this experiment record is then committed as a follow-up documentation checkpoint.
+- The earlier #2242/#2243 pair failed only two Chapter 07 escaped-math readability subtests (161 tests, 2 failures) while all dedicated PWR/physical/KiCad jobs succeeded. New sections were rewritten to plain-text/Unicode formulas. The new trace/thermal tests await their own exact-head CI result.
+- Push and PR KiCad 9.0.8 artifact ZIPs both contain only the hierarchical netlist, ERC and DRC reports. DRC: one visible C11 lib_footprint_mismatch warning, 40 unrouted pads, zero other footprint errors/hard geometry errors. The interactive C11 update-from-library experiment remains NOT RUN because no board/library pair was present in the artifact and no GUI operation was performed.
+- Trace model provides PWR-01 boost switch/diode RMS and edge current; PWR-02 U/V/W upper/lower transistor/diode sign partition and 12 device branch metrics; one-pole N×N coupled thermal response. Six synthetic tests added. No exact device energy or thermal constants supplied.
+- Run #7 generated hashes re-fetched at b44027fa55d86f12ccdbf7fdcc7c515f0f073cba and unchanged: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
