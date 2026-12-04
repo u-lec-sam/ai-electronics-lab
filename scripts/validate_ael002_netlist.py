@@ -91,10 +91,10 @@ def main():
         },
         "U203": {
             1:"+3V3_MCU",2:"GND_MCU",3:"GATE_EN_MCU",
-            4:"TRIP_LATCH_CLEAR_MCU",5:"SPARE_FWD_MCU",
+            4:"TRIP_LATCH_CLEAR_MCU",5:"GND_MCU",
             6:"SPARE_FAULT_MCU",7:"GND_MCU",8:"GND_MCU",
             9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
-            11:"SPARE_FAULT_ISO",12:"SPARE_FWD_ISO",
+            11:"GND_GATE_ISO_TBD",12:"SPARE_FWD_ISO",
             13:"TRIP_LATCH_CLEAR_ISO",14:"GATE_EN_ISO",
             15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
         },
@@ -104,6 +104,14 @@ def main():
             pins(ref, [number], net)
     pins("R201", [1], "GATE_EN_ISO")
     pins("R201", [2], "GND_GATE_ISO_TBD")
+
+    # CTRL-03: four-terminal Kelvin shunts. Pins 1/2 carry phase current;
+    # pins 3/4 are the differential Kelvin sense taps.
+    for phase in ("U", "V", "W"):
+        pins(f"RSH_{phase}", [1], f"PHASE_{phase}_IN_TBD")
+        pins(f"RSH_{phase}", [2], f"PHASE_{phase}_OUT_TBD")
+        pins(f"RSH_{phase}", [3], f"SHUNT_{phase}_P")
+        pins(f"RSH_{phase}", [4], f"SHUNT_{phase}_N")
 
     # CTRL-03: AMC1300B DWV-8 -> OPA320 DBV-5 matched difference stages.
     for phase, shunt_p, shunt_n, prefix in (

@@ -76,12 +76,6 @@
 
 
 
-(wire (pts (xy 115.24 182.62) (xy 120.32 182.62)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000100"))
-(wire (pts (xy 84.76 182.62) (xy 79.68 182.62)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000102"))
-(wire (pts (xy 94.92 159.76) (xy 94.92 154.68)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000104"))
-(wire (pts (xy 94.92 190.24) (xy 94.92 195.32)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000106"))
-(wire (pts (xy 105.08 159.76) (xy 105.08 154.68)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000108"))
-(wire (pts (xy 105.08 190.24) (xy 105.08 195.32)) (stroke (width 0) (type default)) (uuid "e4002000-0000-4000-8000-000000000110"))
 
 
 
@@ -111,7 +105,6 @@
 
 
 
-(global_label "SPARE_FWD_ISO" (shape output) (at 120.32 177.54 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "e5002000-0000-4000-8000-000000000099"))
 
 
 
@@ -238,13 +231,13 @@
 (global_label "GND_MCU" (shape passive) (at 84.76 168.65 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000034"))
 (global_label "GATE_EN_MCU" (shape input) (at 84.76 171.19 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000035"))
 (global_label "TRIP_LATCH_CLEAR_MCU" (shape input) (at 84.76 173.73 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000036"))
-(global_label "SPARE_FWD_MCU" (shape input) (at 84.76 176.27 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000037"))
+(global_label "GND_MCU" (shape passive) (at 84.76 176.27 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000037"))
 (global_label "SPARE_FAULT_MCU" (shape output) (at 84.76 178.81 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000038"))
 (global_label "GND_MCU" (shape passive) (at 84.76 181.35 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000039"))
 (global_label "GND_MCU" (shape passive) (at 84.76 183.89 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000040"))
 (global_label "GND_GATE_ISO_TBD" (shape passive) (at 115.24 183.89 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000041"))
 (global_label "GND_GATE_ISO_TBD" (shape passive) (at 115.24 181.35 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000042"))
-(global_label "SPARE_FAULT_ISO" (shape input) (at 115.24 178.81 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000043"))
+(global_label "GND_GATE_ISO_TBD" (shape passive) (at 115.24 178.81 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000043"))
 (global_label "SPARE_FWD_ISO" (shape output) (at 115.24 176.27 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000044"))
 (global_label "TRIP_LATCH_CLEAR_ISO" (shape output) (at 115.24 173.73 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000045"))
 (global_label "GATE_EN_ISO" (shape output) (at 115.24 171.19 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "e5303000-0000-4000-8000-000000000046"))

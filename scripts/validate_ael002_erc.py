@@ -5,18 +5,19 @@ import sys
 from pathlib import Path
 
 ALLOWED = {
+    # CTRL-01 external temperature input has no selected sensor source.
     ("pin_not_driven", "U1", "17"),
-    ("power_pin_not_driven", "U201", "11"),
-    ("power_pin_not_driven", "U201", "10"),
-    ("power_pin_not_driven", "U201", "12"),
-    ("pin_not_driven", "U201", "7"),
-    ("pin_not_driven", "U202", "7"),
-    ("pin_not_driven", "U203", "3"),
-    ("pin_not_driven", "U203", "7"),
-    ("power_pin_not_driven", "U3U", "3"),
+    # CTRL-02 external gate-fault inputs and unimplemented isolated supplies.
+    ("pin_not_driven", "U201", "11"),
+    ("pin_not_driven", "U202", "11"),
+    ("power_pin_not_driven", "U201", "2"),
+    ("power_pin_not_driven", "U201", "9"),
+    ("power_pin_not_driven", "U201", "16"),
+    # CTRL-03 field-side supply/return and MCU-side analog return are not sourced.
+    ("power_pin_not_driven", "U3U", "1"),
     ("power_pin_not_driven", "U3U", "4"),
-    ("power_pin_not_driven", "U3U", "7"),
-    ("pin_not_driven", "U3VBUS", "1"),
+    ("power_pin_not_driven", "U3U", "5"),
+    # DC-link divider source remains intentionally TBD.
     ("pin_not_driven", "U3VBUS", "2"),
 }
 

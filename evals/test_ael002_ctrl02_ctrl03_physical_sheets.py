@@ -161,10 +161,10 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
             },
             "U203": {
                 1: "+3V3_MCU", 2: "GND_MCU", 3: "GATE_EN_MCU",
-                4: "TRIP_LATCH_CLEAR_MCU", 5: "SPARE_FWD_MCU",
+                4: "TRIP_LATCH_CLEAR_MCU", 5: "GND_MCU",
                 6: "SPARE_FAULT_MCU", 7: "GND_MCU", 8: "GND_MCU",
                 9: "GND_GATE_ISO_TBD", 10: "GND_GATE_ISO_TBD",
-                11: "SPARE_FAULT_ISO", 12: "SPARE_FWD_ISO",
+                11: "GND_GATE_ISO_TBD", 12: "SPARE_FWD_ISO",
                 13: "TRIP_LATCH_CLEAR_ISO", 14: "GATE_EN_ISO",
                 15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
             },
@@ -183,7 +183,26 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
             self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
             self.assertNotIn("GND_GATE_ISO_TBD", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
             self.assertNotIn("GND_MCU", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
+        # U203's two unused signal inputs are biased to their own local grounds.
+        spare = next(x for x in devices if '"U203"' in x)
+        cx, cy = at_of(spare)
+        self.assertIn("GND_MCU", self.labels[(round(cx - 15.24, 2), round(cy + 1.27, 2))])
+        self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 3.81, 2))])
         self.assertNotIn("AEL_CTRL:ISO_3F1R", self.source)
+
+    def test_ctrl02_item_uuids_are_unique_and_orphan_wires_are_removed(self) -> None:
+        uuids = re.findall(r'\\(uuid "([^"]+)"\\)', self.source)
+        self.assertEqual(len(uuids), len(set(uuids)), "duplicate UUIDs can corrupt annotation/export")
+        for stale in (
+            '(wire (pts (xy 115.24 182.62) (xy 120.32 182.62))',
+            '(wire (pts (xy 84.76 182.62) (xy 79.68 182.62))',
+            '(wire (pts (xy 94.92 159.76) (xy 94.92 154.68))',
+            '(wire (pts (xy 94.92 190.24) (xy 94.92 195.32))',
+            '(wire (pts (xy 105.08 159.76) (xy 105.08 154.68))',
+            '(wire (pts (xy 105.08 190.24) (xy 105.08 195.32))',
+        ):
+            self.assertNotIn(stale, self.source)
+
 
     def test_embedded_and_project_library_registration(self) -> None:
         self.assertIn('(symbol "AEL-002_CTRL02_CTRL03:ISO7741F_DW16"', self.source)
@@ -250,6 +269,18 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
             1: "VBUS_AMP_OUT", 2: "AGND", 3: "VBUS_PLUS_NODE",
             4: "VBUS_MINUS_NODE", 5: "+3V3_MCU",
         })
+
+    def test_four_terminal_shunt_pin_contract_is_in_strict_netlist_validator(self) -> None:
+        validator = (ROOT / "scripts/validate_ael002_netlist.py").read_text(encoding="utf-8")
+        for phase in ("U", "V", "W"):
+            expected = (
+                f'pins("RSH_{phase}", [1], "PHASE_{phase}_IN_TBD")',
+                f'pins("RSH_{phase}", [2], "PHASE_{phase}_OUT_TBD")',
+                f'pins("RSH_{phase}", [3], "SHUNT_{phase}_P")',
+                f'pins("RSH_{phase}", [4], "SHUNT_{phase}_N")',
+            )
+            for contract in expected:
+                self.assertIn(contract, validator)
 
     def test_all_four_matched_difference_networks_are_explicit(self) -> None:
         resistors = {
