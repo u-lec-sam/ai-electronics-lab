@@ -2865,3 +2865,16 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Final bridge test import was re-fetched and verified to contain a real newline, not a literal escaped sequence. Six changed code/doc files were re-fetched and confirmed at b481926.
 - Run #7 immutable hashes re-fetched at b481926: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - PR #3/#4 Open/Draft/Unmerged. C11 Update Footprint from Library remains not run: KiCad CLI/GUI unavailable in cloud container; original board unchanged. NO STACK / NO POWER; no local device, external contact, physical assembly, energization, motor drive, flashing or HIL.
+
+
+
+## Session checkpoint — 2026-12-04 — exact base a4cd6dee7013ef979845d9a1d9c1b7717c715dbd
+
+- The branch was verified at a4cd6dee7013ef979845d9a1d9c1b7717c715dbd before the code commit; code commit: a4cd6dee7013ef979845d9a1d9c1b7717c715dbd.
+- Parent/base CI inspected once: Push #2276 / run 47270220372 and exact-head PR workflow run 47270226258 both SUCCESS on c5b03ce4dcddd82522d0c054d053e4c88640c9a8. Scaffold: 179 tests, OK. The new changes in a4cd6dee have not yet received exact-head CI; do not transfer the prior pass.
+- Push and PR KiCad 9.0.8 jobs both exported and validated the AEL-002 root netlist. ERC had 10 documented open-interface/power errors and 131 warnings; DRC had 0 hard geometry/footprint errors, with 40 unrouted pads accepted at placement-only NO STACK / NO POWER stage. Reports artifact: Push artifact 15811445762 (SHA256 zip digest d4d193988446bc8c186524c298d7718a37b2e09ad47211e7c0266d9a8e079175).
+- Code commit a4cd6dee adds optional caller-binned histograms for all 12 PWR-02 transistor/diode branches, and exact segment integration of C3D16065A VT+IF·RT conduction loss for nonuniform timestamp traces. New tests are committed but not yet run on this SHA.
+- Chapter 07 now explains the segment integrals, model limits and the 12-branch histogram. C4D40120D remains fixed to its manufacturer 20-A VF test point until Figure 1 V-I digitization is completed.
+- Manufacturer curve sources are verified: C3M0025065D Rev.04 Figure 21 p.7; C3D16065A Rev.3 Figure 9 p.5; C3M0032120K1 Rev.2 Figure 21 p.7; C4D40120D Rev.10 Figure 9 p.5. Numeric single-pulse digitization, bounded Foster coefficients and fit residuals remain unfinished. Shared-heatsink mutual paths remain TBD.
+- Run #7 immutable generated-source hashes must remain board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944. The current branch tree is rechecked separately below.
+- PR #3/#4 remain Open/Draft/Unmerged. C11 Update Footprint from Library was not run because no disposable KiCad board/library pair and GUI/CLI workflow was available; original board is not modified. NO STACK / NO POWER; no local device access, external contact, energization, motor drive, flashing or HIL.
