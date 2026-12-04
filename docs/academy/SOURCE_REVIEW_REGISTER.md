@@ -1095,3 +1095,16 @@ The complete 100-entry TI SPRSP61C Rev.C package CSV was compared against the 10
 | AEL loss calculator | scripts/ael002_device_loss_thermal.py; synthetic MOSFET/IGBT and thermal unit tests | Arithmetic regression only; synthetic values are not device characteristics |
 
 Existing Chapter 14 source rows remain applicable; no vendor component selection is inferred from these generic references.
+
+
+## 2026-12-04 — current trace and coupled thermal model evidence boundary
+
+| Claim | Source / method | Limitation |
+|---|---|---|
+| PWR-01 boost switch/diode current RMS and edge current | scripts/ael002_switching_event_thermal.py; sampled inductor current plus gate trace | Ideal complementary partition; bridge diodes, reverse recovery, Coss and parasitic commutation excluded |
+| PWR-02 six transistor/six antiparallel-diode current separation | Same script; phase-current sign plus upper/lower gate state | Positive current convention is converter pole to AC terminal; reverse-channel and real deadtime behavior remain device-specific |
+| Per-device switching loss | Exact selected MPN datasheet Eon/Eoff/Qrr at matching V, I, Tj, gate resistance and test circuit | No AEL-002 semiconductor MPN selected; trace event current is not switching energy |
+| Shared heatsink transient | N×N Rtheta(i,j)/tau(i,j) reduced-order thermal matrix | One pole per transfer path only; datasheet multi-pole Ztheta, interface and heatsink airflow still required |
+| C11 footprint update-from-library experiment | KiCad 9.0.8 artifact contains netlist/ERC/DRC only; no board/library pair or interactive PCB editor session | Update-from-library action not yet reproduced on a disposable board copy; retain the visible warning |
+
+No vendor device data or thermal constants are fabricated. Generic gate-driver and switching-loss source rows remain method guidance only.

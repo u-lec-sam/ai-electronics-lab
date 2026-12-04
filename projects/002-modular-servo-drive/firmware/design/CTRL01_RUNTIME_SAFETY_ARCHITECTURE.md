@@ -205,3 +205,12 @@ The exact 26.02.00.00.LTS header files are not yet checked into the repository; 
 CTRL-02 contains three physical ISO7741F DW16 devices, but physical pin mapping and enable-low labels do not prove the external gate driver's safe state. CTRL-03 contains three AMC1300B phase-current channels, one AMC1311B bus-voltage channel and four OPA320 stages. Exact divider/gain, ADC range, acquisition timing, fault thresholds and calibration remain unresolved.
 
 Firmware remains fail-closed: hardware gate disable first, ePWM1/2/3 outputs held in one-shot trip, fault inputs inactive, independent latch state confirmed, sensor/reference diagnostics current, zero PWM request, then a separate explicit arm. Fault report is set-dominant; clear never arms. GPIO13 is not a hardware trip input. Exact TZ route and TZA/TZB safe action remain TBD until gate-driver truth table and physical default-OFF path are frozen.
+
+
+## 2026-12-04 — fail-closed trace and protection coordination requirements
+
+- The trace-analysis layer is offline/documentary. It must never arm PWM, clear OST, pulse GPIO13, or change GPIO10–12. Current-sign classification is a simulation/loss-analysis aid, not a protection path.
+- Runtime states remain SAFE_BOOT → GATE_DISABLED → PERIPHERAL_INIT → PWM_OST_CONFIRMED → DIAGNOSTICS → READY_DISABLED. A separate explicit arm authorization is required; any stale/invalid ADC, fault return, reset, timeout or watchdog event returns to FAULT_LATCHED with the independent hardware gate-disable asserted.
+- Fast hardware OCP/driver fault and ePWM OST are independent of CPU trace processing. Firmware records the event after shutdown; it does not decide whether a physical short-circuit is safe based on an averaged current histogram.
+- GPIO10 gate-enable, GPIO11/12 fault returns and GPIO13 latch-clear remain candidate signals only. Polarity, reset pulls, gate-driver MPN truth table, comparator threshold, blanking, fault propagation and validated Trip Zone routing remain TBD.
+- No TZA/TZB action, XBAR/TZ routing, gate-enable assertion or target build is authorized by the new current-analysis code. Run #7 generated files remain immutable.
