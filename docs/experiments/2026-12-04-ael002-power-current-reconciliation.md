@@ -1,3 +1,13 @@
+## Exact-head CI observation after power-model commit — 2026-12-04
+
+- Power-stage/documentation commit: `67788d6e5aa724044ddccb4465b8b8822556a9c2`; branch was re-fetched at this exact SHA after the atomic tree commit.
+- Push workflow #2216 / run `47250628097` for this SHA was **queued** at the one-time lookup. No polling.
+- No `pull_request` workflow run was returned for this SHA. No PR-CI pass is claimed.
+- Therefore the two requested Python tests (`evals/test_ael002_ctrl02_ctrl03_physical_sheets.py`, `evals/test_ael002_physical_symbol_pinmaps.py`) and KiCad 9.0.8 hierarchical netlist/ERC/DRC have **not yet been verified on this SHA**. The new switched-model regression is also queued in the same scaffold test discovery.
+- PR #3 and #4 rechecked: both Open / Draft / Unmerged. No merge.
+- Run #7 hashes remain board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Next: continue independent engineering while CI runs; inspect the resulting final SHA's Push/PR only once. Do not treat queued CI as test execution or KiCad validation.
+
 
 
 ## 2026-12-04 — source-document correction and switched-model expansion
