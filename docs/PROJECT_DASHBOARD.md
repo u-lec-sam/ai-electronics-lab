@@ -1679,3 +1679,16 @@ All new IC and differential-network footprints remain blank. 5mΩ/2W shunts and 
 - C11 DRC warning remains visible. Push/PR #2242/#2243 artifact archives contain only netlist/ERC/DRC reports; they do not contain the board/library pair needed for a disposable update-from-library reproduction. No GUI or KiCad update operation was performed; no warning waiver was changed.
 - Device MPN, Eon/Eoff/Qrr/Coss data, thermal transfer matrix, multi-pole Ztheta, bridge rectifier per-diode extraction, real deadtime/reverse-channel behavior, protection thresholds and C2000Ware 26.02 LTS compile remain open. No device rating or thermal pass invented.
 - NO STACK / NO POWER. No physical assembly, energization, motor drive, flash, HIL, local-device access or external contact.
+
+
+## Final exact-head observation — 2026-12-04 — ef559ac1323bdd866c1bf393061631ef9ee543c2
+
+- Latest verified branch HEAD before this state-only commit: ef559ac1323bdd866c1bf393061631ef9ee543c2.
+- Exact-head Push #2254 / run 47261169336: IN_PROGRESS at one-time inspection. Exact-head PR #2255 / run 47261179814: QUEUED at one-time inspection. No polling and no completion claim.
+- Prior code checkpoint b44027fa55d86f12ccdbf7fdcc7c515f0f073cba had Push #2250 / run 47260936343 and PR #2251 / run 47260943827 both IN_PROGRESS at one-time inspection. No polling.
+- PR #3 remains Open/Draft/Unmerged with head ef559ac1323bdd866c1bf393061631ef9ee543c2. PR #4 remains Open/Draft/Unmerged with head f2c0ca7570818bd2298aad096bed03217123d9d1.
+- Four changed implementation/documentation commits are 0cab7fdf5202553dec39fb147eb91a924aa40203, e2acfa6e9a48a1c74a18b96b5edb7d8120c53f83, 82c0be7d69af5448aad1eaab56888ba3a4ec89fa, and b44027fa55d86f12ccdbf7fdcc7c515f0f073cba; experiment closeout commit ef559ac1323bdd866c1bf393061631ef9ee543c2.
+- Chapter 07 escaped-math test defect on starting SHA b2b50e8 was corrected. The new PWR-01/PWR-02 switching-event and coupled thermal model tests are awaiting exact-head Actions evidence. Do not claim a pass until #2254/#2255 complete.
+- Run #7 generated blobs remain exactly unchanged: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- C11 library mismatch remains a visible warning; the two CI artifact archives contained no board/library pair, so the interactive disposable-copy update-from-library experiment remains not run.
+- Device MPN, Eon/Eoff/Qrr/Coss, sourced coupled multi-pole Ztheta, detailed diode recovery, exact gate-driver truth table and C2000Ware 26.02 LTS target compile remain open. NO STACK / NO POWER; no local device, physical work, flash, HIL or external contact.
