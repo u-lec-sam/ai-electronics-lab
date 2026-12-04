@@ -125,3 +125,71 @@ def simulate_coupled_transient_thermal(power_samples_W: list[list[float]], sampl
         "model":"one-pole pairwise coupled thermal response",
         "limitations":["Rtheta/tau are supplied inputs, not inferred properties",
             "one pole per transfer path is reduced order","multi-pole Ztheta, nonlinear interfaces and airflow require refinement"]}
+
+
+def simulate_coupled_transient_thermal_multipole(power_samples_W: list[list[float]],
+        sample_period_s: float, ambient_C: float, transfer_poles: list[list[list[dict]]]) -> dict:
+    """N×N source-to-junction thermal transfer with multiple Foster poles per path.
+
+    transfer_poles[i][j] is a nonempty list of {"r_theta_K_per_W", "tau_s"}
+    terms describing source-j power to observed junction-i temperature. The
+    parameters must come from a documented Ztheta fit / thermal network; no
+    default coefficients are supplied. Shared-heatsink cross-paths are included
+    only when their measured/fitted transfer terms are explicitly provided.
+    """
+    if not math.isfinite(sample_period_s) or sample_period_s <= 0:
+        raise ValueError("sample_period_s must be finite and positive")
+    if not math.isfinite(ambient_C):
+        raise ValueError("ambient_C must be finite")
+    if not power_samples_W:
+        raise ValueError("power samples must not be empty")
+    n = len(power_samples_W[0])
+    if n == 0 or any(len(row) != n for row in power_samples_W):
+        raise ValueError("power samples must be a nonempty rectangular matrix")
+    if len(transfer_poles) != n or any(len(row) != n for row in transfer_poles):
+        raise ValueError("transfer_poles must be an N×N source-to-junction matrix")
+    for row in power_samples_W:
+        for power in row:
+            _nn(float(power), "power")
+    state = []
+    for i in range(n):
+        state_row = []
+        for j in range(n):
+            poles = transfer_poles[i][j]
+            if not isinstance(poles, list) or not poles:
+                raise ValueError("every source-to-junction path needs at least one Foster pole")
+            parsed = []
+            for pole in poles:
+                resistance = float(pole["r_theta_K_per_W"])
+                tau = float(pole["tau_s"])
+                _nn(resistance, "r_theta_K_per_W")
+                if not math.isfinite(tau) or tau <= 0:
+                    raise ValueError("tau_s must be finite and positive")
+                parsed.append({"r": resistance, "tau": tau, "rise": 0.0})
+            state_row.append(parsed)
+        state.append(state_row)
+    temperatures = []
+    for powers in power_samples_W:
+        observed = [ambient_C] * n
+        for i in range(n):
+            rise = 0.0
+            for j in range(n):
+                for pole in state[i][j]:
+                    decay = math.exp(-sample_period_s / pole["tau"])
+                    pole["rise"] = decay * pole["rise"] + (1.0 - decay) * pole["r"] * float(powers[j])
+                    rise += pole["rise"]
+            observed[i] += rise
+        temperatures.append(observed)
+    return {
+        "junction_temperature_C": temperatures,
+        "peak_junction_temperature_C": [max(row[i] for row in temperatures) for i in range(n)],
+        "final_junction_temperature_C": temperatures[-1],
+        "device_count": n,
+        "model": "multi-pole N×N Foster source-to-junction transfer",
+        "limitations": [
+            "all Foster coefficients are caller-supplied; no device defaults",
+            "cross-coupling requires measured/fitted shared-heatsink transfer paths",
+            "linear thermal superposition assumes fixed material/contact conditions",
+            "temperature-dependent semiconductor loss must be iterated externally",
+        ],
+    }

@@ -3,7 +3,7 @@ import math
 import unittest
 from scripts.ael002_switching_event_thermal import (
     accumulate_boost_switch_trace, accumulate_three_phase_leg_currents,
-    simulate_coupled_transient_thermal,
+    simulate_coupled_transient_thermal, simulate_coupled_transient_thermal_multipole,
 )
 
 
@@ -63,6 +63,34 @@ class SwitchingEventThermalTests(unittest.TestCase):
             simulate_coupled_transient_thermal([[1]],1.0,25.0,[[1.0]],[[0.0]])
         with self.assertRaises(ValueError):
             simulate_coupled_transient_thermal([[1,2]],1.0,25.0,[[1.0]],[[1.0]])
+
+
+
+    def test_multi_pole_shared_heatsink_transfer(self):
+        poles = [
+            [
+                [{"r_theta_K_per_W": 0.2, "tau_s": 0.1},
+                 {"r_theta_K_per_W": 0.3, "tau_s": 1.0}],
+                [{"r_theta_K_per_W": 0.05, "tau_s": 0.2}],
+            ],
+            [
+                [{"r_theta_K_per_W": 0.04, "tau_s": 0.3}],
+                [{"r_theta_K_per_W": 0.25, "tau_s": 0.1},
+                 {"r_theta_K_per_W": 0.25, "tau_s": 0.8}],
+            ],
+        ]
+        result = simulate_coupled_transient_thermal_multipole(
+            [[10.0, 0.0], [10.0, 10.0], [0.0, 10.0]],
+            0.1, 25.0, poles)
+        self.assertEqual(result["device_count"], 2)
+        self.assertGreater(result["peak_junction_temperature_C"][0], 25.0)
+        self.assertGreater(result["peak_junction_temperature_C"][1], 25.0)
+        self.assertEqual(result["model"], "multi-pole N×N Foster source-to-junction transfer")
+
+    def test_multi_pole_thermal_rejects_missing_path(self):
+        with self.assertRaises(ValueError):
+            simulate_coupled_transient_thermal_multipole(
+                [[1.0]], 0.1, 25.0, [[[]]])
 
 
 if __name__=="__main__": unittest.main()
