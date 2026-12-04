@@ -1,0 +1,676 @@
+# 15장 — 모터 제어 전류 측정과 아날로그 신호 처리부
+
+> **핵심:** 필드 지향 제어(Field-Oriented Control, FOC)가 사용하는 전류값은 션트 저항(shunt)이나 센서 하나의 출력만으로 결정되지 않는다. 전류 경로와 센서 위치, 아날로그 증폭·필터, ADC 표본/유지(sample-and-hold), PWM 기준 시점, 보정·진단 및 하드웨어 보호 경로가 함께 만드는 측정 결과다.
+
+## 학습 목표
+
+1. 저측 단일·이중·3션트(low-side single/dual/three-shunt), 상 직렬(inline phase) 션트, DC 링크 션트의 관측 가능 구간과 장단점을 비교한다.
+2. 션트 저항의 저항값·부담 전압·전력·저항 온도계수(TCR)·공차·기생 인덕턴스와 켈빈 감지(Kelvin sense) 배선을 설계 입력으로 해석한다.
+3. 전류 감지 증폭기(current-sense amplifier), 차동·계측 증폭기, 절연 증폭기(isolated amplifier), 홀 효과(Hall-effect) 센서의 공통 모드·절연·대역폭·오차 한계를 비교한다.
+4. 이득(gain), 기준 전압·영점 오프셋(reference/offset), 에일리어싱 방지 필터(anti-alias filter), 잡음, ADC 획득 구간 정착(acquisition settling)과 킥백(kickback) 예산을 계산한다.
+5. PWM 스위칭 에지와 증폭기 회복 시간을 고려해 ADC 표본화 구간(aperture)을 배치하고 Chapter 10의 ePWM/ADC/ISR/DMA 타이밍과 연결한다.
+6. 오프셋·이득·극성·상 순서 보정(calibration), 타당성 검사(plausibility), 포화(saturation), 무효 표본(invalid sample), 비교기 기반 고속 과전류 보호(comparator fast OCP)를 검증한다.
+7. 측정 불확도와 고장 주입(fault injection)을 요구사항·시험 증거로 전환한다.
+
+## 1. 전류 측정 경로의 전체 구조
+
+전류는 도선의 단면을 통과하는 전하의 시간 변화율이다. FOC의 \(i_a,i_b,i_c\)는 단순히 ADC 숫자가 아니라, 정해진 방향과 시각에서 측정된 상전류다.
+
+\[
+I = \frac{dQ}{dt},\qquad V_{sh}=I R_{sh}
+\]
+
+측정 체인:
+
+\[
+I_{phase}\rightarrow R_{sh}\rightarrow
+\text{아날로그 신호 처리부}\rightarrow
+\text{에일리어싱 방지 필터 / ADC 구동부}\rightarrow
+\text{ADC 표본/유지}\rightarrow
+\text{보정}\rightarrow
+(i_a,i_b,i_c,valid,timestamp)
+\]
+
+별도 보호 경로는 가능한 한 CPU 소프트웨어의 ADC 처리와 독립적으로 설계한다.
+
+\[
+R_{sh}\rightarrow \text{고속 비교기}\rightarrow
+\text{하드웨어 트립 / 게이트 차단}
+\]
+
+ADC 기반 소프트웨어 OCP는 평균·필터·진단·기록에 유용하지만, 변환·인터럽트·태스크 지연을 기다리는 보호 경로로 오인하면 안 된다.
+
+## 2. 전류 측정 위치와 션트 구성
+
+### 2.1 저측 션트(low-side shunt)
+
+각 인버터 하단 스위치와 DC− 사이에 shunt를 둔다. 공통모드가 낮아 저전압 증폭기와 ADC로 연결하기 쉽다.
+
+- **3-shunt:** 각 하단 leg의 전류를 측정한다. 유효한 PWM 상태와 샘플 시점에 따라 각 상전류를 얻는다. 전류 재구성은 스위칭 상태·전류 방향·blanking·deadtime·최소 샘플 창에 의존한다.
+- **2-shunt:** 두 상을 직접 측정하고, 3선식 모터에서 \(i_a+i_b+i_c=0\) 가정이 성립할 때 세 번째를 \(i_c=-(i_a+i_b)\)로 재구성한다. 이 식은 3선식 모터에 중성선 전류 경로가 없고 두 전류를 같은 유효 시각에 표본화했다는 가정에 의존한다. 순차 ADC 표본의 시간차, 누설·공통 모드·센서 오프셋 때문에 실제 합은 정확히 0이 아닐 수 있다.
+- **1-shunt:** DC− 또는 DC-link return의 단일 shunt에서 스위칭 상태별 전류 구간을 읽어 상전류를 재구성한다. 활성벡터 구간이 너무 짧거나 modulation 영역/저속/과변조/zero-vector 비중에 따라 관측 창이 사라질 수 있다. 한 PWM 주기 안에서 서로 독립인 활성 벡터 구간의 전류 표본을 확보해야 하는 방식이 일반적이며, 활성 벡터 체류 시간이 너무 짧으면 관측 행렬의 조건이 나빠지거나 재구성이 불가능해진다. PWM 재배치·샘플링 시프트·전류 재구성 알고리즘이 필요하다.
+
+**장점:** 입력 공통모드가 낮고 비용·손실·배선이 단순할 수 있다.  
+**주의:** low-side shunt는 스위칭 중 모든 순간의 상전류를 연속 관측하지 못한다. 측정 가능한 구간은 PWM 상태와 전류 경로로 증명해야 한다. shunt가 GND 경로에 들어가면 analog ground와 power return의 전위차·접지 바운스가 제어 신호에 섞일 수 있다.
+
+### 2.2 상 직렬 션트(inline phase shunt)
+
+각 half-bridge 출력과 모터 사이 상 경로에 shunt를 직렬 삽입한다. 상전류를 직접 읽으므로 low-side처럼 특정 하단 스위치 on-window에만 의존하는 관측 제약을 줄인다.
+
+- 상전류의 연속 경로를 측정하기 쉽고, 고성능 FOC에 유리하다.
+- shunt 양단의 공통모드가 PWM으로 크게 움직인다. amplifier는 정적 common-mode 범위뿐 아니라 \(dV_{CM}/dt\), transient immunity, recovery, input absolute maximum을 만족해야 한다.
+- shunt·배선이 전력 경로에 직렬로 들어가므로 전력 손실, 발열, 기생 L, 스위칭 노이즈를 평가한다.
+- differential input trace는 shunt 양단에서 Kelvin으로 분기하고, 두 입력의 임피던스·필터를 대칭으로 유지한다.
+
+### 2.3 DC 링크 션트(DC-link shunt)
+
+DC 버스의 한쪽 경로에서 합성 DC 전류를 측정한다. 부품 수가 적지만 순간 DC-link current와 각 상전류는 같지 않다. 특정 스위칭 상태에서만 DC 링크 전류가 상전류의 부호 있는 조합을 나타낸다. 따라서 PWM 동기 표본화와 스위칭 상태별 전류 재구성이 필수이며, 유효한 독립 표본이 부족한 구간에서는 상전류를 관측할 수 없다고 표시해야 한다. 평균 버스전류·전력 감시와 순간 상전류 FOC 피드백을 구분한다.
+
+### 2.4 절연형 전류 측정(isolated current sensing)
+
+절연형 shunt amplifier/modulator, isolated ADC, Hall sensor 등은 고전위와 제어 MCU 사이의 galvanic isolation을 제공할 수 있다. 단, 부품의 isolation rating 하나만으로 시스템 절연이 완성되지 않는다. working voltage, transient voltage, creepage/clearance, pollution degree, altitude, package, PCB slot, isolation barrier supply, 인증 체계를 함께 검토해야 한다.
+
+### 측정 위치별 구성 비교
+
+| 측정 위치 | 직접 관측 경로 | 주요 장점 | 핵심 제약 |
+|---|---|---|---|
+| 저측 3션트 | 각 하단 스위치 전류 경로 | 낮은 공통 모드, 3채널 | PWM 유효 표본 창, 접지 바운스 |
+| 저측 2션트 | 두 하단 스위치 경로 | 채널·비용 감소 | 세 번째 상 재구성, 센서 불일치 |
+| 저측/DC− 1션트 | DC 귀환 경로 | 최소 션트 수 | 활성 벡터 구간, PWM 재구성 복잡 |
+| 상 직렬 3션트 | 각 상 도선 | 상전류 직접 측정 | 큰 PWM 공통 모드·dv/dt, 손실 |
+| DC 링크 션트 | 버스 전류 | 버스 전력·전류 감시 | 상전류와 같지 않음, 스위칭 상태 의존 |
+| 절연형 센서 | 절연 장벽을 건너 측정 | 공통 모드 분리 | 비용·지연·절연 설계·전원 |
+
+어떤 topology가 “최고”인지 일반화하지 않는다. 제어 대역폭, modulation 범위, 최대 전류, 전력 손실, ADC 채널 수, 절연 경계, 비용, 보드 배치, fault response를 요구사항으로 먼저 정한다.
+
+## 3. 션트 저항 설계와 켈빈 배선
+
+### 3.1 저항값과 부담 전압의 선택
+
+\[
+V_{sh,pk}=I_{pk}R_{sh},\qquad
+P_{sh,avg}=I_{rms}^{2}R_{sh}
+\]
+
+저항을 크게 하면 신호가 커져 ADC 분해능/잡음에 유리하지만, 전압 강하와 발열이 커진다. 작게 하면 손실은 줄지만 증폭기 오프셋·잡음, PCB 열기전력, EMI에 비해 유효 신호가 작아진다.\n\n**부담 전압(burden voltage):** 션트를 전류 경로에 삽입해 발생시키는 전압 강하다. 순간 부담 전압은 \(V_{burden}=I R_{sh}\), 저항 손실은 \(P=I_{rms}^{2}R_{sh}\)다. 이 전압 강하는 단순 측정 신호가 아니라 부하·인버터가 사용할 수 있는 전압 여유를 줄인다. 저측 션트는 부하의 기준 접지 전위를 움직일 수 있고, 상 직렬 션트는 모터 상전압 여유와 스위칭 경로에 영향을 준다. 저측 감지에서는 션트 우회 접지 경로로 흐르는 고장 전류가 감지되지 않을 수 있으므로, 모든 고장 전류가 션트를 통과한다는 가정을 회로 경로로 확인한다. 최대 전류에서 부담 전압, 연속 RMS에서 발열, 펄스 전류에서 에너지와 열 임피던스를 각각 검토한다.
+
+최소한 다음을 계산한다.
+
+- 최대 정상·과도 전류에서 shunt voltage와 amplifier input range
+- 연속 RMS 전류에서 평균 전력과 terminal temperature
+- PWM pulse peak/duration/repetition의 pulse-energy 및 overload curve
+- 션트 공차, TCR, 자체 발열, 납땜부·단자 열 전달
+- parasitic inductance와 전류 edge의 \(L\,di/dt\) 전압
+- 증폭기 입력 공통 모드 범위, 차동 입력 범위, 절대최대 정격, 클램프 전류
+
+정격 전력 숫자만 보고 선정하지 않는다. 제조사 derating curve, terminal temperature 조건, pulse-load curve, PCB copper 조건을 적용한다.
+
+### 3.2 저항 온도계수(TCR)와 온도 오차
+
+저항의 1차 온도 근사는 다음과 같다.
+
+\[
+R(T)=R_0[1+\alpha(T-T_0)]
+\]
+
+여기서 \(\alpha\)는 TCR(temperature coefficient of resistance, ppm/°C)이다. 저항 합금의 TCR과 단자/전극을 포함한 전체 저항의 TCR은 다를 수 있다. 실제 측정 정확도에는 shunt element만이 아니라 terminal, solder, copper, thermal gradient가 포함된다.
+
+### 3.3 켈빈 감지와 전류·전압 단자 분리
+
+전류가 흐르는 두 force terminal과 전압을 측정하는 두 sense terminal을 분리한다. sense trace는 shunt의 실제 저항 요소 양단에서 짧고 대칭적으로 뽑는다.
+
+- 고전류 copper trace의 전압 강하가 sense 값에 포함되지 않도록 한다.
+- sense pair를 differential로 라우팅하고, switching node와 gate-drive loop에서 떨어뜨린다.
+- 두 입력의 series R, differential C, common-mode C, via 수, 길이, 열환경을 가능한 한 대칭으로 한다.
+- Kelvin trace가 전류 경로를 우회하거나 다른 shunt 사이의 순환전류 경로가 되지 않게 한다.
+- 입력 RC는 amplifier의 input bias current, source impedance, stability와 함께 검토한다.
+
+2-terminal shunt에서 pad를 어디서 sense하느냐에 따라 copper/terminal 저항이 결과에 포함될 수 있다. 4-terminal 구조는 이를 줄이는 데 도움을 주지만, PCB footprint와 연결이 잘못되면 이점이 사라진다.
+
+### 3.4 기생 인덕턴스
+
+shunt와 연결부의 기생 인덕턴스는 스위칭 edge에서 다음 전압을 만든다.
+
+\[
+V_L=L_{par}\frac{di}{dt}
+\]
+
+따라서 실제 sense voltage는 \(IR\)만이 아니라 \(IR+L_{par}di/dt\) 성분을 포함할 수 있다. shunt body의 inductance뿐 아니라 terminal, copper loop, via, force/sense loop geometry를 본다.
+
+## 4. 아날로그 센서와 증폭기 종류
+
+### 4.1 전류 감지 증폭기(current-sense amplifier, CSA)
+
+정밀 내부 저항 네트워크로 shunt 양단의 작은 차동 전압을 증폭한다. low-side, high-side, inline phase 측정용 제품군이 있다.
+
+확인 항목: 입력 공통 모드 범위(input common-mode range), 차동 입력 범위, 절대최대 정격, 직류·교류 공통 모드 제거비(CMRR), PWM 과도 응답, 출력 전압 여유, 이득 오차·드리프트, 입력 오프셋·드리프트, 대역폭, 슬루율, 정착·회복 시간, 기준 입력 동작, 출력 부하·커패시턴스를 확인한다. 작은 신호의 지정 주파수에서 CMRR을 dB로 표현하면 입력 환산 공통 모드 오차는 대략 \(V_{CM,error}=V_{CM}/10^{CMRR_{dB}/20}\)로 볼 수 있다. 이 근사는 선형·소신호 조건에만 적용하며, PWM의 빠른 공통 모드 스텝에 대한 과도 내성(CMTI)이나 출력 회복 시간을 대신하지 않는다.
+
+데이터시트의 “PWM rejection” 표기는 모든 스위칭 에지에서 출력이 즉시 정확하다는 뜻이 아니다. 데이터시트의 공통 모드 스텝 크기·기울기·반복률·전원·부하 조건과 step response/recovery 파형을 확인하고, 에지 이후 무효·블랭킹 구간을 정의해야 한다. 예를 들어 TI INA240은 넓은 입력 공통 모드 범위와 PWM 제거 기능을 명시하지만, 해당 부품의 규격 조건과 시스템 회복 시간은 별도로 확인해야 한다.
+
+**제조사 수치 예시 — INA240 (부품별 명목·보증 조건):** TI의 INA240 데이터시트 SBOS662C Rev. C는 입력 공통 모드 범위 −4 V~80 V, DC CMRR 120 dB 최소/132 dB 대표, 50 kHz AC CMRR 93 dB, 입력 오프셋 ±25 µV 최대, 오프셋 드리프트 250 nV/°C 최대, 이득 오차 0.20% 최대, 이득 드리프트 2.5 ppm/°C 최대를 제시한다. 이득 선택지는 INA240A1/A2/A3/A4 각각 20/50/100/200 V/V다. 대역폭은 −3 dB 기준 400 kHz이며, 2% THD+N 기준은 100 kHz다. INA240A1 출력의 0.5% 최종값 정착 시간 표기 9.6 µs와 A4의 9.8 µs도 함께 확인한다. 이 수치는 데이터시트의 전원·온도·입력·출력 조건과 해당 부품에만 적용한다.
+
+**EVM 설명과 데이터시트 수치의 구분:** BOOSTXL-3PhGaNInv Evaluation Module User Guide (SLUUBP1A Rev. A)는 해당 EVM의 inline shunt/INA240 출력이 공통 모드 과도 이후 통상 약 2 µs 내 정착한다고 설명한다. 반면 INA240 데이터시트의 9.6 µs는 출력이 최종값의 0.5% 이내에 들어오는 별도 settling-time 정의다. 두 숫자는 시험 파형·측정 지점·허용 오차가 같다고 확인되지 않았으므로 서로 대체하거나 평균하지 않는다. AEL-002의 유효 표본 창은 정확한 회로·PWM 에지·부하·ADC 획득 조건으로 다시 계산해야 한다.
+
+### 4.2 차동 증폭기와 계측 증폭기
+
+일반 연산증폭기와 저항 네트워크로 차동 신호를 증폭할 수 있다. 하지만 저항비 mismatch는 CMRR을 악화시키며, 입력 공통모드 범위와 출력 headroom이 전원 레일에 제한된다. instrumentation amplifier는 고입력 임피던스와 정밀도를 제공할 수 있지만, 높은 PWM common-mode와 빠른 dv/dt에 적합한지는 별도 검증해야 한다.
+
+### 4.3 절연 증폭기와 절연 변조기
+
+shunt의 작은 전압을 절연 장벽 너머로 전달한다. 출력은 differential analog 또는 digital bitstream일 수 있다. 정확도·대역폭·지연·CMTI·절연 전압·양측 전원·fail-safe 상태·missing-supply detection을 확인한다. 절연형 디지털 modulator는 decimation filter의 group delay와 oversampling 설정까지 전류 루프의 지연 예산에 포함한다.
+
+### 4.4 홀 효과 전류 센서
+
+도체 전류가 만드는 자기장을 Hall element로 측정한다. 전기적 삽입 저항이 낮고 절연형 구조가 가능하며 DC/AC를 측정할 수 있다. 대신 offset, offset drift, sensitivity error, bandwidth, magnetic hysteresis, external field, conductor position, temperature, core saturation을 고려한다. 전류 경로의 내부 conductor 저항과 온도 상승도 확인한다.
+
+Hall 센서가 항상 shunt보다 부정확하다고 단정하지 않는다. 정확도는 특정 부품, 전류 범위, 온도, 대역폭, 설치 조건의 비교 문제다.
+
+### 센서·증폭기 방식 비교
+
+| 방식 | 공통 모드·절연 | 오차·대역폭의 핵심 | 설계 시 주의점 |
+|---|---|---|---|
+| 전류 감지 증폭기(CSA) | 부품별 저측·고측 입력 범위와 PWM 과도 내성이 다름 | 고정 이득, 입력 오프셋, CMRR, 대역폭·회복 시간이 데이터시트에 명시됨 | 정확한 부품의 입력 공통 모드·차동 범위·출력 swing·기준 핀 조건을 확인 |
+| 차동 증폭기 | 입력 공통 모드가 전원 레일과 저항망에 제한됨 | 저항비 불일치가 CMRR·이득 오차를 악화 | 저항 네트워크 공차·온도 추적성과 입력 보호를 함께 검토 |
+| 계측 증폭기 | 높은 입력 임피던스가 장점이나 PWM 공통 모드 범위는 부품별 | 오프셋·이득·CMRR·대역폭·정착 시간의 절충 | 빠른 공통 모드 스텝과 입력 보호·회복을 별도 검증 |
+| 절연 증폭기·변조기 | 절연 장벽으로 제어측과 전력측을 분리 | 오프셋·이득·CMTI·대역폭·전달 지연·디지털 필터 군지연 | 절연 등급과 시스템 동작 전압·연면/공간 거리를 구분 |
+| 홀 효과 센서 | 전류 도체와 신호측의 갈바닉 절연 가능 | 오프셋 드리프트·감도 오차·자기장 영향·대역폭·전파 지연 | 도체 위치·외부 자기장·포화·내부 도체 발열을 확인 |
+
+## 5. 증폭 이득·오프셋·ADC 입력 범위와 포화
+
+전류의 양의 방향을 션트의 `IN+`에서 `IN−`로 정의하고, 이때 \(V_{sh}=V_{IN+}-V_{IN-}=I R_{sh}\)라고 둔다. 실제 회로의 핀 연결과 전류 방향이 반대라면 이 부호를 인터페이스 계약과 보정 상수에 반영한다.\n\n단일 출력형 CSA의 일반 모델:
+
+\[
+V_{out}=V_{ref}+G(I R_{sh}+V_{os,in})+V_{os,out}
+\]
+
+- \(G\): amplifier gain (V/V)
+- \(V_{ref}\): zero-current output reference
+- \(V_{os,in}\): input-referred offset (V)
+- \(V_{os,out}\): output-referred offset (V)
+
+ADC 입력 범위 \([V_{min},V_{max}]\)에 대해 양·음 방향 peak current가 clipping되지 않는지 계산한다. 양방향 전류를 측정할 때 \(V_{ref}\)는 중간점 근처일 수 있지만, reference tolerance/noise/drive capability와 output swing margin을 포함한다.
+
+\[
+I=\frac{V_{out}-V_{zero}}{G R_{sh}}
+\]
+
+여기서 \(V_{zero}\)는 실제 보정한 무전류 출력이며, 명목 기준 전압과 같다고 가정하지 않는다. 입력 환산 오프셋은 대략 \(I_{os,in}=V_{os,in}/R_{sh}\), 출력 환산 오프셋은 \(I_{os,out}=V_{os,out}/(G R_{sh})\)로 전류 오차에 반영된다. 이득·션트 저항의 상대 오차는 전류 환산식의 분모에 들어가므로 부호와 상관관계를 포함한 오차 예산을 작성한다.
+
+**오차 예산의 1차 근사:** 오프셋이 작고 선형 동작 범위에 있을 때 상대 이득·션트 저항 오차와 출력 전압 오차를 분리한다. 전류 오차의 절대 상한은 1차 근사로 \(|\Delta I|\lesssim |\Delta V|/(G R_{sh})+|I|(|\Delta G|/G+|\Delta R_{sh}|/R_{sh})\)처럼 쓸 수 있다. 이 식은 상관·비선형·포화·온도 구간을 포함한 완전 보증식이 아니다. 기준 전압·ADC INL/잡음·필터 지연·공통 모드 과도 오차는 별도 항목으로 예산에 넣는다.\n\n### ADC 코드 계산 예시
+
+이상적인 N-bit unipolar ADC에서:
+
+\[
+LSB=\frac{V_{FS}}{2^N}
+\]
+
+전류 한 code의 크기는 \(LSB/(G R_{sh})\)다. 이는 quantization step이지 실제 측정 정확도가 아니다. noise, INL, reference error, amplifier offset, gain error, shunt TCR, layout pickup가 더해진다.
+
+## 6. 에일리어싱 방지 필터와 잡음
+
+PWM switching ripple과 edge artifact는 ADC sampling frequency보다 높은 주파수 성분을 포함한다. Nyquist 조건만으로 실제 아날로그 필터가 충분하다고 판단하지 않는다. 측정하려는 current-loop bandwidth, PWM frequency, sampling rate, switching sidebands, amplifier bandwidth, ADC aperture, noise budget을 함께 정한다.
+
+1차 RC low-pass의 차단 주파수:
+
+\[
+f_c=\frac{1}{2\pi RC}
+\]
+
+주파수 \(f\)에서 크기 응답과 위상:
+
+\[
+|H(j2\pi f)|=\frac{1}{\sqrt{1+(f/f_c)^2}},
+\qquad \angle H=-\tan^{-1}(f/f_c)
+\]
+
+낮은 \(f_c\)는 에일리어싱·잡음을 줄일 수 있지만 전류 루프의 위상 여유를 줄이고 응답을 늦춘다. 필터는 PWM 반송파를 완전히 제거하는 만능 도구가 아니다. 동기 표본화와 에지 블랭킹을 먼저 설계하고, 아날로그 필터는 표본화 대역으로 접혀 들어올 수 있는 잔여 고주파 성분을 충분히 감쇠하는 역할을 한다. PWM과 표본화가 동기화되어도 스위칭 리플·고조파가 항상 사라지는 것은 아니며, 반복성 있는 alias 성분이 제어 대역에 남을 수 있다.
+
+저항의 열잡음 전압밀도는 이상적인 저항 모델에서:
+
+\[
+e_n=\sqrt{4kTR}\quad[V/\sqrt{Hz}]
+\]
+
+실효 잡음은 대역폭과 필터의 noise bandwidth에 따라 달라진다. amplifier input voltage/current noise, reference noise, ADC noise, ground coupling도 함께 합산한다.
+
+## 7. ADC 획득 구간 정착과 킥백
+
+SAR ADC는 acquisition 구간에 내부 sample-and-hold capacitor를 입력에 연결해 충전한 뒤, 스위치를 열어 변환한다. 입력 source가 너무 높은 임피던스이거나 amplifier가 충분히 빠르게 회복하지 못하면 S/H capacitor가 목표 전압까지 정착하지 못한다.
+
+단순 1차 RC 모델에서 full-scale step을 0.5 LSB 이내로 정착시키려면:
+
+\[
+e^{-t_{acq}/\tau}\leq\frac{1}{2^{N+1}},
+\qquad
+t_{acq}\geq (N+1)\ln 2\,\tau
+\]
+
+여기서 \(\tau=R_{eq}C_{eq}\). 실제 ADC input model에는 sampling switch resistance, internal capacitor, pin capacitance, external R/C, amplifier output impedance/bandwidth, channel switching history가 포함된다. 1차 식은 시작점이며, 최종 값은 정확한 MCU datasheet/TRM와 SPICE/bench evidence로 확인한다.
+
+**Kickback:** S/H switch가 닫힐 때 내부 capacitor가 입력 노드와 charge를 주고받아 순간적인 전압 교란을 만든다. 외부 capacitor는 charge reservoir 역할을 할 수 있지만, amplifier stability와 RC settling을 악화시킬 수 있다. source R을 무조건 크게 하거나 C를 무조건 크게 하지 않는다.
+
+**채널 순서:** ADC가 이전 채널 전압을 기억하는 구조라면 큰 입력 step 뒤의 채널은 더 긴 settling을 요구할 수 있다. current phase 채널의 순서, SOC arbitration, acquisition window, simultaneous vs sequential sampling을 실제 MCU 문서와 함께 설계한다.
+
+## 8. PWM 동기 표본화와 Chapter 10 실시간 타이밍
+
+샘플링 시점은 “PWM 주기 중 아무 때나”가 아니다.
+
+1. ePWM time-base와 switching edge를 정의한다.
+2. 전류가 유효하게 관측되는 구간을 topology별로 계산한다.
+3. switching edge 직후의 ringing, common-mode transient, amplifier recovery, blanking을 피한다.
+4. 표본화 구간(aperture) 전체가 안정된 전류 창 안에 들어오는지 확인한다. SAR ADC는 획득 구간 끝에서 S/H 스위치를 열어 전압을 유지하므로, 그 시점을 장치별 capture 시각으로 기록한다. 실제 등가 표본 시각에는 아날로그 필터의 군지연과 증폭기 지연도 별도로 반영한다. 세 상을 순차 변환한다면 채널별 capture timestamp 차이가 전기각·전류 변화율에 만드는 오차를 계산하고, 동시 표본화 여부를 정확한 ADC 구조로 확인한다.
+5. ADC acquisition window와 conversion latency, result latch, interrupt/DMA, FOC 계산, PWM shadow-load deadline을 연결한다.
+6. 샘플 timestamp는 trigger 시각 또는 실제 aperture/capture 시각으로 일관되게 정의한다. Chapter 09의 sensor timestamp와 혼동하지 않는다.
+
+개념 타임라인:
+
+\`\`\`text
+PWM 스위칭 에지 |---- 스위칭 과도 구간 ----| 안정된 전류 관측 창
+전류 증폭기 출력 |~~~~ 링잉·회복 구간 ~~~~~~~|---- 정착 ----
+ADC 표본/유지    [ 대기 ]                       [ 획득 구간 ]
+ADC 포착 시점                                    ^
+ADC 변환 결과                                     | 변환 -> 결과 latch
+FOC 계산 갱신                                                     -> PWM shadow-load
+\`\`\`
+
+샘플 시점이 안정 창 밖이면 숫자가 정상 범위에 있어도 `valid=false`로 처리한다. 보수적인 직렬 시간 예산에서는 유효 전류 벡터의 체류 시간이 \(t_{active}\ge t_{blank}+t_{recovery}+t_{acq}+t_{guard}\)를 만족해야 한다. 각 항은 서로 겹치지 않게 정의해야 하며, 실제 파형에서 블랭킹과 증폭기 회복이 겹친다면 같은 시간을 중복 합산하지 말고 시간축으로 검증한다. 유효 창이 없는 PWM 상태에서는 전류 재구성, 변조 제한, 표본 위치 이동 또는 고장 정책을 명시한다. 이전 샘플을 표시 없이 재사용하지 않는다.
+
+## 9. 영점·이득 보정, 상간 정합과 불확도
+
+### 9.1 영점 오프셋 보정
+
+모터 전류가 0임을 독립적으로 보장하는 승인된 무전류 조건에서 각 채널의 offset을 여러 샘플 평균/통계로 추정한다. PWM switching noise와 ADC offset, amplifier offset, reference drift를 구분한다. 전류가 흐르는 상태에서 평균값을 offset으로 학습하면 실제 DC current를 지워버릴 수 있다.
+
+### 9.2 이득 보정
+
+정확도가 추적 가능한 외부 기준 전류/계측기와 안전한 시험 fixture를 이용해 2점 이상에서 slope/intercept를 추정한다. 단일점 보정은 offset과 gain을 분리하지 못한다. 실제 current range 전체에 대해 선형성·온도·방향을 확인한다.
+
+### 9.3 전류 극성과 상 순서
+
+각 상 전류의 양의 방향, shunt IN+/IN−, amplifier output slope, ADC channel, motor U/V/W, Clarke transform phase order를 하나의 interface contract로 고정한다. 부호 반전 하나는 FOC의 torque 방향/전류 feedback을 잘못 만들 수 있다. 실제 motor power test 전에는 저에너지/무전원 continuity/fixture 기반으로 방향을 확인한다.
+
+### 9.4 상간 측정 경로 정합
+
+세 채널의 gain·offset·filter delay·sample timestamp를 맞춘다. 위상별 amplifier/RC tolerance 차이는 \(i_a+i_b+i_c\) 잔차와 dq current ripple로 나타날 수 있다. 채널별 calibration constant와 validity를 보관하고, filter delay가 다르면 디지털 보상 또는 설계 변경을 검토한다.
+
+### 9.5 측정 불확도 예산
+
+독립 오차의 통계적 결합은 조건이 맞을 때 RSS(root-sum-square)로 근사할 수 있다.
+
+\[
+u_c=\sqrt{u_1^2+u_2^2+\cdots+u_n^2}
+\]
+
+최악값 보장은 부호/상관관계가 불명확할 때 절대값 합계를 사용한다. 공차를 RSS로 처리할 때는 독립·분포 가정이 실제로 성립하는지 설명한다. 제조사 maximum error를 임의로 1σ 표준편차로 바꾸지 않는다.
+
+## 10. 비교기 고속 과전류 보호와 진단 계층
+
+**고속 보호 경로(fast path):** 션트·센서 → 비교기(comparator) → 하드웨어 트립 경로(예: MCU CMPSS/X-BAR/ePWM Trip Zone 또는 외부 비교기 → 게이트 드라이버 차단). 이 경로가 비동기(asynchronous)인지, 디지털 필터·블랭킹이 있는지, 래치가 set-dominant인지, 트립 극성·리셋 조건·전파 지연·안전 출력 상태를 확인한다. 이 경로는 CPU의 ADC 변환·ISR 실행에 의존하지 않도록 설계하지만, ADC와 같은 션트·아날로그 경로를 공유한다면 센서 단선 등 공통 원인 고장은 별도로 다뤄야 한다.
+
+**진단 경로(slow/diagnostic path):** ADC 전류 표본 → 타당성·열·과부하 모델 → 소프트웨어 고장 래치 → 원격 측정·기록(telemetry/log). ADC 기반 OCP는 고속 하드웨어 차단 경로의 대체물이 아니다.
+
+기본 정책:
+- hardware trip은 PWM/gate output을 안전 상태로 강제한다.
+- trip source와 timestamp를 기록하고, 자동으로 출력이 다시 켜지지 않게 한다.
+- 명시적 fault acknowledgement와 supervised re-arm sequence가 필요하다.
+- comparator threshold에는 shunt tolerance, gain/offset, reference tolerance, propagation delay, filter delay, current overshoot를 포함한다.
+- comparator input에 RC filter를 추가하면 glitch immunity가 좋아질 수 있지만 trip delay가 늘어난다. 실제 worst-case response time을 측정/계산한다.
+- ADC saturation, amplifier clipping, missing sensor, stuck-at, phase sum residual, impossible slew, stale timestamp는 별도의 invalid/fault code로 처리한다.
+
+### F28003x 후보 플랫폼 적용 시 주의사항
+
+AEL-002에서 F280039C는 후보일 뿐 target 확정이 아니다. TI F28003x TRM Rev. C의 ADC SOC/ACQPS와 CMPSS, X-BAR, ePWM Trip Zone 구조는 후보 플랫폼의 설계 참고다. Rev. E silicon errata에는 ADC DMA stale result, fractional ADCCLK divider 성능 저하, CMPSS latch clear, ADC sampling과 AGPIO comparator glitch 관련 advisory가 포함된다. 실제 silicon revision, advisory applicability, workaround, SDK/driverlib version을 exact device 기준으로 확인하기 전에는 설정값이나 안전 성능을 확정하지 않는다.
+
+## 11. 가상 설계 계산 — 모든 수치는 교육용 예시
+
+아래 수치는 가상 계산이며 AEL-002의 션트·증폭 이득·전류 제한·ADC 설정이 아니다. `MODEL_DERIVED` 교육 예제이며 `MEASURED` 결과가 아니다.
+
+### 예제 A — 션트 부담 전압과 발열
+
+가정: \(R_{sh}=2.0\,m\Omega\), \(I_{pk}=20\,A\), \(I_{rms}=12\,A\).
+
+\[
+V_{sh,pk}=20\times0.002=0.040\,V=40\,mV
+\]
+\[
+P_{avg}=12^2\times0.002=0.288\,W
+\]
+
+20 A가 흐르는 순간의 저항 전력은 \(20^2\times0.002=0.8\,W\). 20 A pulse가 2 ms 지속되면 단순 저항 모델의 pulse energy는 \(0.8\times0.002=1.6\,mJ\). 실제 pulse 반복·열 임피던스·terminal 온도·derating을 확인해야 한다.
+
+### 예제 B — 증폭기 이득과 ADC 입력 여유
+
+가정: \(R_{sh}=2\,m\Omega\), \(G=20\,V/V\), \(V_{ref}=1.65\,V\), 전류 범위 ±20 A.
+
+입력 shunt drop은 ±40 mV. 증폭된 변화는 ±0.8 V이므로 출력은 이상적으로 0.85–2.45 V. 0–3.3 V ADC 범위 안에 있지만, amplifier output swing, transient overshoot, reference tolerance, ADC full-scale margin은 별도 확인한다.
+
+### 예제 C — ADC 전류 환산 최소 코드 간격
+
+12-bit, 3.3-V full scale의 이상적인 code step:
+
+\[
+LSB=3.3/4096=0.8057\,mV
+\]
+\[
+I_{LSB}=0.8057\,mV/(20\times2\,m\Omega)
+=20.14\,mA
+\]
+
+이는 quantization step이다. 실제 RMS noise/accuracy는 이 값보다 클 수 있다.
+
+### 예제 D — 션트 TCR과 저항 공차
+
+가정: shunt 초기 tolerance ±1%, total TCR ±75 ppm/°C, 온도 변화 80°C.
+
+\[
+\Delta R/R=75\times10^{-6}\times80=0.006=0.6\%
+\]
+
+shunt 저항 오차의 단순 worst-case 합은 ±1.6%다. 독립·확률 모델을 가정한 RSS는 \(\sqrt{1.0^2+0.6^2}=1.166\%\). 실제 보증은 제조사 정의와 온도/terminal 조건에 맞춰 worst-case를 우선 사용한다.
+
+### 예제 E — ADC 획득 구간 정착 시간
+
+가정: 단순화한 \(R_{eq}=1.0\,k\Omega\), \(C_{eq}=12.5\,pF\), 12-bit ADC, full-scale step, 0.5 LSB 오차 목표.
+
+\[
+\tau=RC=12.5\,ns
+\]
+\[
+t_{acq}\geq(12+1)\ln2\times12.5\,ns
+=112.6\,ns
+\]
+
+이 값은 단순 1차 모델의 교육용 결과다. 실제 F28003x ADC 입력 모델과 datasheet minimum S+H time, amplifier output impedance, external RC, channel switching을 사용해야 한다.
+
+### 예제 F — 에일리어싱 방지 RC 필터
+
+가정: \(R=1.0\,k\Omega\), 목표 \(f_c=100\,kHz\).
+
+\[
+C=\frac{1}{2\pi R f_c}=1.592\,nF
+\]
+
+표준값 1.6 nF를 사용하면 실제 cutoff는 약 99.5 kHz. 이 필터의 저주파 group delay는 약 \(1/(2\pi f_c)=1.59\,\mu s\) 규모이므로 current-loop phase budget과 함께 판단한다.
+
+### 예제 G — 비교기 과전류 임계값
+
+가정: \(R_{sh}=2\,m\Omega\), comparator 입력 기준 \(V_{th}=30\,mV\), gain=1의 shunt 직접 감지.
+
+\[
+I_{trip}=V_{th}/R_{sh}=0.030/0.002=15\,A
+\]
+
+이 식은 비교기가 션트 전압을 직접 감지하고 이득이 1이며 기준 전압 극성이 정의된 단순 예제다. 비교기가 증폭기 출력을 감지한다면 해당 극성에 맞춰 \(I_{trip}=(V_{th}-V_{zero})/(G R_{sh})\)로 환산한다. 션트 공차·TCR, 비교기 오프셋, 기준 전압 공차, 필터, 전파 지연과 전류 상승분을 포함하면 실제 트립 전류는 달라진다. 예제 임계값은 AEL-002 설정이 아니다.
+
+### 예제 H — 측정 불확도
+
+가정한 독립 표준불확도 성분: shunt 0.6%, gain 0.2%, ADC/reference 0.15%, calibration 0.3%.
+
+\[
+u_c=\sqrt{0.6^2+0.2^2+0.15^2+0.3^2}=0.715\%
+\]
+
+이 RSS는 각 값이 같은 신뢰수준의 표준불확도이고 서로 독립이라는 가정에서만 의미가 있다. maximum tolerance를 그대로 RSS로 넣은 결과를 보증 정확도로 표현하지 않는다.
+
+## 12. 풀이를 포함한 연습문제
+
+### 문제 1 — 션트 저항 후보 비교
+20 A 피크 전류에서 션트 부담 전압을 최대 50 mV로 제한하려 한다. 가능한 최대 저항은?
+
+**풀이:** \(R_{max}=V/I=0.050/20=2.5\,m\Omega\). 이는 부담 전압 제약만 만족하는 저항 상한이다. 열·pulse·noise·offset·TCR을 검토해야 최종값을 고를 수 있다.
+
+### 문제 2 — 연속 손실 전력
+문제 1의 2.5 mΩ 후보에 10 A RMS가 흐른다. 평균 shunt power는?
+
+**풀이:** \(P=I^2R=10^2\times0.0025=0.25\,W\). 이론적인 션트 저항 소모 전력이다. 부품 정격 전력은 주변 온도·단자 온도·PCB 열 조건에 따라 감액(derating)한다.
+
+### 문제 3 — 증폭기 출력 전압
+\(R=2.5\,m\Omega\), \(G=20\), \(V_{ref}=1.65\,V\), \(I=-12\,A\)일 때 이상 출력은?
+
+**풀이:** shunt 전압은 \(-12\times0.0025=-30\,mV\). 증폭 변화량은 \(-0.6\,V\). 출력은 \(1.65-0.6=1.05\,V\).
+
+### 문제 4 — ADC 코드의 전류 환산값
+3.3 V, 12-bit ADC, gain 20, shunt 2.5 mΩ의 ideal current LSB는?
+
+**풀이:** \(LSB=3.3/4096=0.8057\,mV\). 감도 \(G R=20\times0.0025=0.05\,V/A\). \(I_{LSB}=0.0008057/0.05=0.01611\,A=16.1\,mA\).
+
+### 문제 5 — 켈빈 감지 오차
+2 mΩ 션트에서 전류 단자 경로의 구리 저항 0.2 mΩ가 측정값에 잘못 포함되면 상대 오차는?
+
+**풀이:** 측정 저항은 2.2 mΩ. 오차는 \(0.2/2.0=10\%\). 4선식 켈빈 감지는 전류 단자 경로의 추가 저항이 전압 측정에 포함되는 것을 줄인다.
+
+### 문제 6 — RC 필터 차단 주파수
+R=820 Ω, C=2.2 nF인 1차 RC 필터의 차단 주파수는?
+
+**풀이:** \(f_c=1/(2\pi\times820\times2.2nF)=88.2\,kHz\) (근사). 실제 부품 공차와 증폭기·ADC 입력 임피던스를 포함해 다시 계산한다.
+
+### 문제 7 — ADC 정착 시간
+12-bit, 0.5 LSB 기준, \(R_{eq}=600\,\Omega\), \(C_{eq}=20\,pF\)의 1차 정착 최소 시간은?
+
+**풀이:** \(\tau=600\times20pF=12ns\). \(t\geq13\ln2\times12ns=108.2ns\). 실제 ADC 획득 시간은 MCU의 최소 요구 시간과 아날로그 구동 회로의 정착 조건 중 더 엄격한 조건을 만족해야 한다.
+
+### 문제 8 — 2션트 전류 재구성
+측정값 \(i_a=4.2A\), \(i_b=-1.7A\)이고 3선식 가정이 성립한다면 \(i_c\)는?
+
+**풀이:** \(i_c=-(4.2-1.7)=-2.5A\). 센서 오차가 있다면 세 상 합 잔차가 0이 아니므로 진단 허용오차와 calibration이 필요하다.
+
+### 문제 9 — TCR에 따른 저항 변화
+50 ppm/°C shunt가 100°C 상승했다. 저항 변화율은?
+
+**풀이:** \(50\times10^{-6}\times100=0.005=0.5\%\). 저항이 증가하면 고정 gain 보정에서 측정 current scale error가 반대 방향으로 나타난다(전압/전류 변환식의 분모가 커짐).
+
+### 문제 10 — 비교기 보호 경로 지연 예산
+가상 OCP chain: comparator 150 ns, logic route 30 ns, driver disable 250 ns. 총 경로 지연은?
+
+**풀이:** 합계 \(150+30+250=430ns\). 여기에 shunt/amp propagation, input filter, gate discharge, device turn-off, current overshoot 및 계측 불확도를 포함해야 한다. 이 계산만으로 안전 차단 성능을 주장할 수 없다.
+
+## 13. 고장 주입과 검증 서식
+
+실물 인버터에 전력을 인가하지 않고도 호스트 시험(host test), 회로 시뮬레이션, ADC 데이터 재생(replay), 비교기 논리 모델로 많은 결함을 검증할 수 있다. CS-02 등의 fixture 기반 전류 sweep, CS-07의 실제 파형 상관 측정, 실제 trip time, CMTI, EMI, 열, 단락 시험은 별도 승인·fixture·계측·안전 계획 없이는 수행하거나 검증했다고 주장하지 않는다.
+
+| ID | 고장 주입 조건 | 기대 반응 | 증거·검증 자료 |
+|---|---|---|---|
+| CS-01 | ADC 입력 단선·센서 분리 | 센서 무효 처리, PWM 억제 정책 실행 | ADC 코드, 상태, 고장 기록 |
+| CS-02 | 션트 감지 극성 반전 | 기동 타당성 검사 실패, 극성 불일치 진단 | 부호가 정의된 가상 전류 sweep fixture |
+| CS-03 | 오프셋 계단 변화·온도 드리프트 | 오프셋 감시 임계 초과, 보정 무효화 | 무전류 기준 기록·온도 모델 |
+| CS-04 | 한 상 이득 불일치 | 상전류 합 잔차·보정 불일치 진단 | 3채널 가상 sweep |
+| CS-05 | ADC 전원 레일 포화 | 표본 무효, 오래된 표본 대체 금지 | 원시 코드와 포화 플래그 |
+| CS-06 | 증폭기 출력 high/low 고정 | 범위·변화율 타당성 고장 | 재생 파형 |
+| CS-07 | PWM 에지 과도 성분 주입 | 표본 블랭킹·회복 정책 적용 | 시뮬레이션 파형과 ADC timestamp 정합 |
+| CS-08 | 저측 유효 표본 창 밖에서 표본 발생 | 표본 무효·재구성 실패 | PWM 상태와 표본 marker |
+| CS-09 | ADC SOC 충돌·결과 지연 | deadline·순번 오류 검출 | SOC 플래그, 결과 순번 |
+| CS-10 | 상 채널 교환 | 상 순서 진단 | 가상 fixture 채널 매핑 |
+| CS-11 | 비교기 임계값 초과 | CPU 처리보다 하드웨어 트립 우선 | 비교기·트립 timestamp 모델 |
+| CS-12 | 임계값 부근 비교기 채터링 | 히스테리시스·래치 정책 적용 | 임계값 ramp 재생 |
+| CS-13 | 고장 활성 중 비교기 래치 해제 시도 | 트립 상태 유지 | 상태 전이 기록 |
+| CS-14 | 오래된 DMA·ADC 결과 | 순번·timestamp 불일치로 데이터 무효화 | DMA·ADC trace |
+| CS-15 | 상전류 합 불일치 | 센서·상 순서 진단 | \(i_a+i_b+i_c\) 잔차 |
+| CS-16 | 절연 센서 전원 상실 | fail-safe 무효 상태 | 전원 고장·출력 상태 모델 |
+
+### 요구사항·시험 기록 서식
+
+| 항목 | 필수 기록 내용 |
+|---|---|
+| 요구사항 ID | 고유 식별자, 측정 가능한 합격 기준 |
+| 측정 구성·정확한 부품 | 제조사, 정확한 주문 코드, 보드 리비전 |
+| 전류 범위 | 연속 RMS, 피크, 펄스 지속 시간·반복률 |
+| 션트 | 저항, 공차, TCR, 전력·과부하 곡선, 인덕턴스 |
+| 증폭기·센서 | 공통 모드 범위, CMTI·과도 응답, 이득, 오프셋, 대역폭, 지연 |
+| 아날로그 필터 | R/C, 차단 주파수, 공차, 잡음 대역폭, 위상 지연 |
+| ADC | MCU·리비전, 채널·핀, 분해능, 기준 전압, 입력 모델·획득 시간 |
+| PWM 타이밍 | 반송파, 스위칭 에지, 유효 표본 창, 블랭킹, 트리거 출처 |
+| 보정 | 영점, 이득, 극성, 상 순서, 온도 및 보정 이력·추적성 |
+| 과전류 보호 | 임계값 범위, 히스테리시스, 필터, 전파 경로, 래치·리셋·재무장 |
+| 불확도 | 오차 기여 항목, 상관관계 가정, 최악값과 RSS |
+| 시험 증거 | 방법, fixture, 계측기, 교정 상태, 원시 데이터, 합격·불합격 |
+| 적용 등급 | 일반 이론 / 후보 부품 / 정확한 타깃 / 실측 하드웨어 |
+
+## 14. AEL-002 적용 범위와 미확인 사항
+
+프로젝트 문서에는 TI BOOSTXL-3PHGANINV 평가 모듈(EVM)의 **특정 구현 예시**가 기록되어 있다. TI SLUUBP1A Rev. A (2018-04)는 세 개의 inline phase shunt, 각 5 mΩ, INA240 gain 20 V/V, 1.65 V midpoint, 3.3 V reference, TLV3201 hardware OCP 12 A/1 A hysteresis 예시를 설명한다. 이 값은 해당 EVM 회로의 문서값이며 AEL-002의 확정 설계나 실제 샘플 측정값이 아니다. TI guide의 inline shunt output recovery 설명은 약 2 µs라는 해당 EVM 설명 조건에 묶여 있으며 다른 amplifier/PCB에 일반화하지 않는다.
+
+AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3상 션트 전류 측정을 기술한다. TI BOOSTXL-3PHGANINV는 3개의 상 직렬 션트와 INA240을 사용하는 별도 EVM이며, AEL-002가 같은 회로·부품·레이아웃을 채택했다는 의미가 아니다. 실제 AEL-002 회로도·BOM·보드 리비전은 승인되지 않았으므로 다음 항목은 계속 **TBD / NOT MEASURED**다.
+
+- 실제 션트 위치·저항값·공차·TCR·펄스 정격·켈빈 감지 footprint
+- 증폭기·절연 센서·홀 센서의 정확한 부품 번호, 이득, 기준 전압, 대역폭, CMTI·회복 시간
+- MCU와 실리콘 리비전, ADC 핀·채널 경로, 기준 전압, 획득 시간, SOC 중재
+- 아날로그 필터, 잡음·위상 지연, PWM 주파수, 유효 표본 창
+- 연속·피크·펄스 전류 제한과 하드웨어 OCP 임계값·히스테리시스
+- 보정 절차·상수, 상전류 극성·상 순서, 불확도 합격 기준
+- 비교기→트립→게이트 차단 전파 시간과 래치 리셋·재무장 동작
+
+### 다음 장과의 연계
+
+- Chapter 08: 상전류 → Clarke/Park 변환 → \(i_d/i_q\) 전류 제어기.
+- Chapter 09: timestamp·유효성 정보와 회전자 각도 예측의 시간 정합.
+- Chapter 10: ePWM 트리거, ADC 표본화 구간·결과 latch, ISR/DMA 소유권, 최악 실행 시간(WCET).
+- Chapter 11: 타입이 지정된 전류 표본, 단위·범위·상태, 포화 산술, 고장 래치.
+- Chapter 13: 요구사항 추적성, 고장 주입, 증거 등급.
+- Chapter 14: gate-driver disable path와 hardware safe state.
+
+## 15. 학습·설계 검토 완료 기준
+
+- shunt topology별 관측 조건과 blind window를 설명할 수 있다.
+- shunt voltage/power/TCR/tolerance/pulse 조건을 계산할 수 있다.
+- amplifier common-mode, CMTI, bandwidth, offset, recovery를 데이터시트 조건으로 비교할 수 있다.
+- ADC S+H settling과 anti-alias filter를 계산하고 정확한 MCU 자료로 확인할 수 있다.
+- PWM edge 이후 유효 sample window와 timestamp를 정의할 수 있다.
+- offset/gain/polarity/phase calibration 및 uncertainty budget을 작성할 수 있다.
+- fast hardware OCP와 ADC/software diagnostic을 분리하고 fault latch/re-arm을 설명할 수 있다.
+- AEL-002 미확인 hardware settings를 TBD로 유지한다.
+
+**안전 상태:** 실제 보드·샘플 revision, jumper/pin/ground, current path, hardware inhibit, approved current-limited procedure가 검증되기 전까지 **NO STACK / NO POWER**. 이 강의와 GitHub CI는 실물 전기·열·EMI·fault response 시험을 대신하지 않는다.
+
+## 참고 자료와 공식 문서
+
+아래 제조사 문서의 공식 제목·문서 번호·개정·확인 위치·적용 한계는 [출처 교차검증 기록부](SOURCE_REVIEW_REGISTER.md)에 주장별로 기록한다. 링크는 문서의 원문 위치로 연결한다.
+
+- Texas Instruments, [BOOSTXL-3PhGaNInv Evaluation Module User Guide (SLUUBP1A Rev. A, 2018-04)](https://www.ti.com/lit/ug/sluubp1a/sluubp1a.pdf), pp. 2–4.
+- Texas Instruments, [BOOSTXL-3PhGaNInv Schematic (SLURAY0A Rev. A)](https://www.ti.com/lit/df/sluray0a/sluray0a.pdf), phase current-sense circuit and SENS007 Rev. A sheets.
+- Texas Instruments, [INA240 —4-V to 80-V, Bidirectional, Ultra-Precise Current Sense Amplifier With Enhanced PWM Rejection (SBOS662C Rev. C, revised 2021-12)](https://www.ti.com/lit/ds/symlink/ina240.pdf), §§6–9.
+- Texas Instruments, [AMC1302 Precision, ±50-mV Input, Reinforced Isolated Amplifier datasheet (SBAS812D Rev. D)](https://www.ti.com/lit/ds/symlink/amc1302.pdf), §§6–8.
+- Texas Instruments, [TMCS1100 1% High-Precision, Basic Isolation Hall-Effect Current Sensor With ±600V Working Voltage datasheet (SBOS820C Rev. C, revised 2025-06)](https://www.ti.com/lit/ds/symlink/tmcs1100.pdf), §§6–9.
+- Texas Instruments, [TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (SPRUIW9C Rev. C)](https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf), ADC §§16.3–16.8 and CMPSS/X-BAR/ePWM chapters.
+- Texas Instruments, [TMS320F28003x Real-Time Microcontrollers datasheet (SPRSP61C Rev. C)](https://www.ti.com/lit/ds/symlink/tms320f280034.pdf), §6.13, Tables 6-18/6-19.
+- Texas Instruments, [TMS320F28003x Real-Time MCUs Silicon Errata (SPRZ496E Rev. E, revised 2026-08)](https://www.ti.com/lit/er/sprz496e/sprz496e.pdf), Table 1-2 and ADC/CMPSS advisories.
+- Texas Instruments, [ADC Input Circuit Evaluation for C2000 MCUs (using TINA-TI simulation tool), SPRACT6A Rev. A](https://www.ti.com/lit/an/spract6a/spract6a.pdf), revised 2023-03.
+- Texas Instruments, [Low-Side Sensing (SBOA165)](https://www.ti.com/document-viewer/lit/html/sboa165), current-sensing amplifier comparison.
+- Texas Instruments, [Understanding and Using SAR ADC SPICE Micromodel (SBAA531, 2021-11)](https://www.ti.com/lit/ab/sbaa531/sbaa531.pdf), §2.1 sample-and-hold model. 이 자료는 범용 SAR ADC SPICE micromodel 설명이며 F28003x의 정확한 입력 파라미터를 대신하지 않는다.
+- Texas Instruments, [An Engineer's Guide to Isolated Signal Chain Solutions (SLYY234)](https://www.ti.com/lit/eb/slyy234/slyy234.pdf), current-sensing and isolation sections.
+- Texas Instruments, [Optimal Layout Practices for Low-Ohmic Current Sense Resistors in Parallel (SDAA115)](https://www.ti.com/lit/an/sdaa115/sdaa115.pdf), Kelvin and parallel-shunt layout examples.
+- Bourns, [CSS2H-2512 series datasheet](https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf), resistance, TCR, tolerance, inductance and power tables.
+- Analog Devices, [Measurement Techniques for Industrial Motion Control](https://www.analog.com/en/resources/technical-articles/measurement-techniques-for-industrial-motion-control.html), sensing locations and PWM-synchronized DC-link reconstruction.
+- IEC, [IEC 61800-5-1:2022](https://webstore.iec.ch/en/publication/62103), corrected version 2025-12; [IEC 61800-5-2:2016+AMD1:2026 CSV](https://webstore.iec.ch/en/publication/117563). Public catalogue/scope only; no clause-level normative compliance review.
+
+
+---
+
+## 15.1 AEL-002 CTRL-03 실제 회로 연결 — 센서에서 C2000 ADC까지
+
+이 절은 현재 네이티브 CTRL-03 회로의 부품 핀과 신호 흐름을 Chapter 15의 측정 원리에 연결한다. 회로도에 부품 심벌이 존재한다는 사실은 전원·센서·전력 경로가 완성되었다는 뜻이 아니다. 아직 확정되지 않은 전류 측정 위치와 절연 전원은 계속 TBD로 둔다.
+
+### 15.1.1 실제 저전압 출력 경로
+
+| 단계 | 부품 / 핀 | 신호·기능 | 설계 상태 |
+|---|---|---|---|
+| 전류 변환 | 5 mΩ shunt 후보 | 상전류를 차동 전압으로 변환 | 후보 가정, 정격 미승인 |
+| 절연 측정 | U3U/U3V/U3W AMC1300B pins 2/3 | INP/INN 차동 입력 | shunt 배치와 Kelvin 계약 TBD |
+| 절연 측정 | AMC1300B pins 1/4 | VDD1/GND1, shunt 측 전원·리턴 | floating supply/reference TBD |
+| MCU 측 리턴 | AMC1300B pin 5 | GND2 | MCU AGND/VSSA에 계층 연결 |
+| MCU 측 전원 | AMC1300B pin 8 | VDD2 | +3V3_MCU |
+| 차동 출력 | AMC1300B pins 6/7 | OUTN/OUTP | OPA320 차동 입력으로 전달 |
+| 단일 종단 변환 | U4U/U4V/U4W OPA320 pins 1–5 | 차동-단일 종단 및 bias | 저항비/바이어스는 설계 가정 |
+| MCU 입력 | F280039C ADC | 상전류 표본 | ADC mux, acquisition 및 scaling 검증 필요 |
+
+AMC1300B의 절연 장벽을 기준으로 GND1과 GND2는 서로 다른 전기 도메인이다. CTRL-03의 AMC1300B/AMC1311B GND2를 CTRL-01의 AGND/VSSA와 연결한 것은 MCU측 리턴을 통합한 것이지, field-side GND1을 연결한 것이 아니다. AGND와 digital GND의 단일점 결합 위치·임피던스는 아직 승인되지 않았다.
+
+### 15.1.2 두 전원 도메인을 분리해서 생각하기
+
+중학생 수준으로 비유하면, 절연 증폭기는 서로 다른 두 방을 연결하는 창문과 같다. 창문으로 측정 신호는 전달하지만, 두 방의 바닥(접지)을 뚫어 연결하지는 않는다.
+
+- **Field side:** shunt가 놓인 전류 경로의 전위와 함께 움직일 수 있다. VDD1/GND1 공급원은 shunt 위치와 상전류 토폴로지가 결정된 뒤 설계한다.
+- **MCU side:** AMC의 OUTP/OUTN을 OPA320과 ADC로 처리한다. VDD2/GND2는 MCU측 아날로그 전원·리턴 계약을 따른다.
+- **절연 장벽:** working voltage, transient, CMTI, creepage/clearance, package, PCB 구조를 함께 검증한다. 부품의 절연 시험 전압만으로 완성품 안전성을 주장하지 않는다.
+
+### 15.1.3 실제 숫자로 션트 후보의 한계 확인
+
+현재 회로에 기록된 5 mΩ / 2 W는 승인된 정격이 아니라 계산을 시작하기 위한 가정이다.
+
+\[
+P=I_{RMS}^{2}R,\qquad I_{RMS,max}=\sqrt{P/R}
+\]
+
+\[
+I_{RMS,max}=\sqrt{2/0.005}=20\ A
+\]
+
+즉, 이상적인 2 W 조건만 보더라도 5 mΩ shunt의 연속 RMS 전류는 20 A에 해당한다. 온도 상승, PCB 구리, 단자, 주변 온도, 제조사 derating을 반영하면 허용 전류는 더 낮아질 수 있다.
+
+50 A peak 사인파를 예로 들면:
+
+\[
+I_{RMS}=I_{peak}/\sqrt{2}=35.36\ A
+\]
+
+\[
+P_{avg}=35.36^{2}\times0.005=6.25\ W
+\]
+
+순간 peak에서의 저항 손실은 \(50^2\times0.005=12.5\ W\)다. 따라서 “5 mΩ / 2 W”와 “50 A peak 사인파 연속 운전”을 동시에 만족한다고 주장할 수 없다. 실제 모터 전류 파형, 듀티, overload duration, shunt pulse curve와 열 경로를 확보하기 전까지 shunt MPN은 확정하지 않는다.
+
+### 15.1.4 OPA320 차동-단일 종단 회로의 이상식
+
+현재 회로는 OUTP/OUTN의 차이를 ADC가 읽을 수 있는 단일 종단 신호로 바꾸는 4저항 차동 증폭기 후보를 사용한다. 저항비가 일치한다는 이상 조건에서:
+
+\[
+V_{ADC}=V_{BIAS}+\frac{R_{FB}}{R_{INN}}(V_{OUTP}-V_{OUTN})
+\]
+
+기록된 10 kΩ / 6.98 kΩ 조합의 명목 비율은:
+
+\[
+G_D=6.98/10=0.698
+\]
+
+이 비율은 부품 정격이나 보증 이득이 아니다. 저항 공차·온도 추적성, OPA320 입력 common-mode와 output swing, 바이어스 source impedance, ADC acquisition time, 입력 보호, 잡음·대역폭을 함께 검증해야 한다. 특히 차동 저항비 불일치는 공통 모드 신호를 ADC 오차로 바꿀 수 있다.
+
+### 15.1.5 DC-link 측정과 상전류 측정을 혼동하지 않기
+
+U3VBUS AMC1311B는 DC-link 분압기와 절연 측정 경로를 위한 후보이다. pin 2 IN은 고임피던스 입력이므로 DC-link 전압을 직접 연결하는 핀이 아니다. 외부 분압기·직렬 저항·과도 보호·전압 정격·고장 개방 시 동작을 설계해야 한다.
+
+\[
+V_{IN}=V_{BUS}\frac{R_{BOTTOM}}{R_{TOP}+R_{BOTTOM}}
+\]
+
+예를 들어 650 V 버스에서 AMC1311B 입력을 1.8 V로 맞추려면 이상적인 비율은 \(1.8/650=0.002769\)다. 이 비율만으로 저항값이나 직렬 저항 개수를 확정할 수 없다. 저항별 working voltage, pulse/surge rating, 전력, tolerance, temperature coefficient, creepage/clearance, 입력 보호를 따로 계산한다. 이 650 V는 설계 비교용 가정이지 실제 제품 사양 확인 결과가 아니다.
+
+### 15.1.6 표본화 계약과 진단
+
+ADC 숫자에 valid=true를 붙이려면 다음 조건을 모두 확인해야 한다.
+
+1. PWM 스위칭 상태에서 실제 shunt 전류가 관측 가능한 구간인지 확인한다.
+2. amplifier common-mode transient 이후 유효 정착 시간이 지났는지 확인한다.
+3. ADC acquisition 구간에 source impedance와 RC settling이 허용 오차 안에 들어오는지 확인한다.
+4. 세 상 표본의 timestamp 차이가 FOC 계산 허용 범위 안인지 확인한다.
+5. gain/offset/polarity/phase-order 보정값의 provenance와 CRC를 확인한다.
+6. rail saturation, stale sample, open/short, implausible phase sum을 별도 진단한다.
+7. 소프트웨어 ADC 진단과 독립된 hardware trip 경로를 별도 설계·검증한다.
+
+3선식 모터의 이상적인 관계는 \(i_a+i_b+i_c=0\)이다. 그러나 서로 다른 시각에 표본화하거나 센서 오차·공통모드 과도·누설 경로가 존재하면 측정 합은 0에서 벗어난다. 이 편차는 무조건 센서 고장으로 판정하지 말고 시간 정렬, offset, PWM 상태, 실제 중성선/누설 경로를 구분해서 진단한다.
+
+### 15.1.7 CTRL-03 회로와 검증 연결표
+
+| 검증 ID | 확인 내용 | 필요한 증거 |
+|---|---|---|
+| AFE-01 | shunt 위치와 모든 전류 귀환 경로 | 전력 회로도 및 전류 경로 분석 |
+| AFE-02 | shunt RMS/peak/pulse/thermal rating | 정확한 shunt datasheet와 열 계산 |
+| AFE-03 | Kelvin sense 대칭과 기생 인덕턴스 | PCB 배치 검토 및 parasitic model |
+| AFE-04 | AMC1300B VDD1/GND1 공급원 | exact MPN, isolated supply 및 기준점 계약 |
+| AFE-05 | AMC1300B CMTI/settling | datasheet 조건과 PWM transient model |
+| AFE-06 | OPA320 resistor ratio/common-mode/output swing | 저항 network 오차 예산과 amplifier datasheet |
+| AFE-07 | ADC input range/acquisition | F280039C datasheet와 ADC timing calculation |
+| AFE-08 | DC-link divider | resistor string, transient, power, fault-open analysis |
+| AFE-09 | sample timestamp/validity | firmware host regression과 deterministic timing analysis |
+| AFE-10 | hardware OCP | comparator/driver trip path 및 propagation budget |
+
+**현재 판정:** 이 장은 설계·모델·문서 검토만 허용한다. PCB stack-up, copper routing, 물리 조립, 전원 인가, 모터 구동과 실제 고장 주입 시험은 승인되지 않았다. **NO STACK / NO POWER**.

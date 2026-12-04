@@ -1,114 +1,184 @@
-# Recursive Improvement Protocol (RIP)
+# 반복 개선 운영 프로토콜 (Recursive Improvement Protocol, RIP)
 
-**Purpose:** build a bounded, evidence-driven recursive-improvement system by improving both engineering outputs and the agent scaffold that produces them. The repository versions memory, procedures, tools, tests, and workflows. It does not modify the hosted ChatGPT model weights.
+**목적:** 제품 설계 산출물과 그 산출물을 만드는 에이전트 작업 체계를 함께 개선하되, 변경을 제한하고 증거로 평가한다. GitHub는 기억·절차·도구·테스트·워크플로의 버전을 보존한다. 이 방식은 호스팅된 ChatGPT 모델 가중치를 수정하거나 재학습하지 않는다.
 
-## Operating loop
+## 1. 반복 개선 사이클
 
-READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW → INTEGRATE → RECORD → META-REVIEW
+`READ → BASELINE → DIAGNOSE → PROPOSE → IMPLEMENT → TEST → REVIEW → INTEGRATE → RECORD → META-REVIEW`
 
-1. **READ:** refresh GitHub at the start of each substantive lab session. Read canonical operating docs, curated memory, active-project files, relevant decisions/episodes/evals, recent commits, and latest CI evidence.
-2. **BASELINE:** state what is known and verified. Separate facts, assumptions, unknowns, failures, and skipped checks.
-3. **DIAGNOSE:** identify a concrete limitation or repeated failure. Link it to an issue, test, log, source, or design artifact where possible.
-4. **PROPOSE:** define a small, reversible change, expected measurable benefit, acceptance criteria, and possible regressions.
-5. **IMPLEMENT:** make the candidate on a feature branch for changes to core procedures, memory policy, tools, CI, evaluators, or safety rules. Keep product changes similarly traceable.
-6. **TEST:** run deterministic checks, relevant domain checks, and existing regression tests. Preserve the baseline and use held-out cases when feasible.
-7. **REVIEW:** inspect the actual diff and evidence. Check that the change did not weaken tests, hide errors, change labels, exploit evaluator gaps, expose secrets, or reduce safety.
-8. **INTEGRATE:** merge only when acceptance criteria are met. If evidence is incomplete or checks fail, do not claim success; preserve the candidate and report the blocker.
-9. **RECORD:** append an experiment record: hypothesis, baseline, change, commit, exact tests, outcomes, regressions, decision, and follow-up.
-10. **META-REVIEW:** evaluate whether the loop itself was efficient and reliable. Improve retrieval, test coverage, tool choice, or reporting only when a specific failure or measurable opportunity supports it.
+1. **읽기(READ):** 실질적인 연구소 작업을 시작할 때 GitHub 최신 상태를 확인한다. 공통 운영 문서, 검토된 기억, 활성 프로젝트 파일, 관련 결정·실험·평가, 최근 커밋과 최신 CI 근거를 읽는다.
+2. **기준선(BASELINE):** 확인된 사실과 검증 상태를 기록한다. 사실·가정·미확인·실패·건너뛴 검사를 구분한다.
+3. **진단(DIAGNOSE):** 근거가 있는 구체적인 한계나 반복 실패를 찾는다. 가능한 경우 이슈·테스트·로그·출처·설계 산출물과 연결한다.
+4. **제안(PROPOSE):** 작고 되돌릴 수 있는 변경, 기대하는 측정 가능한 이점, 합격 기준과 회귀 가능성을 정의한다.
+5. **구현(IMPLEMENT):** 핵심 절차·기억 정책·도구·CI·평가·안전 규칙 변경은 기능 브랜치에서 수행한다. 제품 변경도 같은 수준으로 추적 가능하게 한다.
+6. **시험(TEST):** 결정론적 검사, 관련 도메인 검사, 기존 회귀 테스트를 실행한다. 기준선을 보존하고 가능한 경우 별도 보류 사례(held-out cases)를 사용한다.
+7. **검토(REVIEW):** 실제 diff와 증거를 검토한다. 테스트 약화, 오류 은폐, 라벨 변경, 평가기 허점 악용, 비밀 노출, 숨은 회귀가 없는지 확인한다.
+8. **통합(INTEGRATE):** 합격 기준을 충족할 때만 통합한다. 증거가 불완전하거나 검사가 실패하면 성공이라고 주장하지 않고 차단 요인을 기록한다.
+9. **기록(RECORD):** 가설, 기준선, 변경, 커밋, 정확한 시험, 결과, 회귀, 결정과 후속 작업을 실험 기록에 추가한다.
+10. **메타 검토(META-REVIEW):** 개선 사이클 자체의 효율과 신뢰성을 평가한다. 구체적인 실패나 측정 가능한 기회가 있을 때 검색·시험 범위·도구 선택·보고를 개선한다.
 
-## What may improve
+## 2. 개선 가능한 대상
 
-- Product requirements, schematics, PCB, firmware, BOM, and manufacturing artifacts
-- Agent role definitions, planning and review procedures
-- Repository retrieval and memory indexing
-- Reusable prompts, templates, checklists, and platform profiles
-- Deterministic validation scripts, CI workflows, and tool orchestration
-- Test fixtures, regression cases, task benchmarks, and evaluation coverage
-- Experiment selection and candidate comparison methods
+- 제품 요구사항, 회로도, PCB, 펌웨어, BOM 및 제조 산출물
+- 에이전트 역할, 계획·실행·검토 절차
+- 저장소 검색 및 기억 색인
+- 재사용 프롬프트, 템플릿, 체크리스트 및 플랫폼 프로파일
+- 결정론적 검증 스크립트, CI 워크플로 및 도구 연결
+- 테스트 fixture, 회귀 사례, 작업 벤치마크 및 평가 범위
+- 실험 선택과 후보 비교 방법
 
-## Memory model
+## 3. 기억 구조
 
-- **Working:** current conversation and active task state; temporary.
-- **Episodic:** append-only session and experiment logs, including failures.
-- **Semantic:** curated engineering facts, architecture, and verified decisions.
-- **Procedural:** reusable checklists, prompts, scripts, and skills.
-- **Evaluation:** regression tests, expected outcomes, coverage, and known evaluator limitations.
+- **작업 기억(Working):** 현재 대화와 활성 작업 상태. 임시 정보.
+- **일화 기억(Episodic):** 실패를 포함하는 추가 전용 세션·실험 기록.
+- **의미 기억(Semantic):** 근거로 확인된 공학 사실·아키텍처·결정.
+- **절차 기억(Procedural):** 재사용 가능한 체크리스트·프롬프트·스크립트·기술.
+- **평가 기억(Evaluation):** 회귀 테스트·기대 결과·커버리지·평가기 한계.
 
-Do not indiscriminately dump complete histories into every prompt. Retrieve the smallest relevant evidence set. Attach sources, revisions, and commit references to durable claims.
+모든 과거 기록을 매번 프롬프트에 복사하지 않는다. 관련성이 높은 최소 증거를 검색하고 영속 주장에는 출처·개정·커밋을 연결한다.
 
-## One-button interaction contract
+## 4. 원버튼 상호작용 계약
 
-For every substantive response in this project:
-1. Read the live repository and choose the next safe, high-value task without asking the user to plan it.
-2. Execute all useful supported work in the current turn; do not merely describe a plan.
-3. Keep exactly one prioritized next task in `docs/ONE_BUTTON_OPERATOR_LOOP.md`, including scope, rationale, acceptance criteria, and blockers.
-4. End the response with one ChatGPT action button labeled **Run next task**. It must submit the fixed continuation instruction specified in that document.
-5. On button activation, refresh GitHub again before doing anything. Never assume chat memory is current.
-6. Do not ask the user to repeat repository URLs, paste files, run shell commands, or inspect CI when connected tools can do it.
-7. Ask only one essential blocker question when a physical action, missing requirement, or consequential safety/cost/security decision prevents progress.
-8. The button is user-triggered conversation continuation, not background execution or a persistent agent daemon. Never claim work happened between presses.
+이 프로젝트의 실질적인 응답마다:
 
-## Evaluation and anti-gaming rules
+1. 사용자에게 계획을 맡기지 말고 저장소를 읽어 안전하고 가치가 높은 다음 작업을 선정한다.
+2. 현재 차례에서 지원되는 유용한 작업을 실제로 수행한다. 계획만 제시하고 끝내지 않는다.
+3. `docs/ONE_BUTTON_OPERATOR_LOOP.md`에 우선순위가 가장 높은 다음 작업 하나를 범위·이유·완료 기준·차단 요인과 함께 유지한다.
+4. 응답 마지막에 **Run next task**와 **Copy for new chat** 버튼을 함께 제공한다. 개선이 실제로 필요할 때는 이 두 버튼 바로 아래에 개선 이유·효과·영향 범위를 `개선 필요:`, `개선 효과:`, `영향 범위:`로 명확히 쓰고, 그 아래에 **개선하기** 버튼을 추가한다. 개선하기는 표시된 범위만 현재 대화에 제출한다. 개선 사항이 없으면 이 안내와 버튼을 생략한다. 두 이어가기 버튼은 동일한 canonical continuation prompt를 사용한다. 첫 버튼은 현재 대화에 후속 작업을 제출하고, 두 번째는 새 대화에서 사용할 동일한 지시문을 복사한다.
+5. 버튼이 눌리면 다른 작업보다 먼저 GitHub 최신 상태를 다시 확인한다. 대화 기억이 최신이라고 가정하지 않는다.
+6. 연결된 도구로 가능한 저장소 URL·파일·명령·CI를 사용자에게 반복해서 요청하지 않는다.
+7. 물리적 작업, 필수 요구사항 누락, 중대한 안전·비용·보안 결정으로 진행이 막힐 때만 필수 질문 하나를 한다.
+8. 버튼은 사용자가 누르는 대화 이어가기 동작이지 백그라운드 실행이나 상시 에이전트 데몬이 아니다. 버튼 사이에 작업했다고 주장하지 않는다.
+10. **영속 기록은 완료 관문이다.** 사용자 지시·정정·결정·반복 실패·검증 결과·차단 요인·다음 작업 중 후속 세션에 필요한 내용은 적절한 GitHub source of truth에 기록한다. 기록 후 파일을 다시 읽어 내용과 blob/commit SHA를 확인한다. 도구 응답이나 채팅 메시지만으로 저장 완료를 주장하지 않는다. 반복 가능하고 기계적으로 검출 가능한 실패에는 기존 테스트를 약화하지 않는 회귀 테스트를 추가한다. 정확한 후보 HEAD의 CI를 확인하지 못하면 완료가 아니라 미검증/차단 상태로 보고한다. KiCad PCB pad-net 검증은 CI에서 방금 native schematic에서 export한 netlist와 native PCB를 직접 비교해야 하며, 고정 기대값만으로 두 파일의 일치를 주장하지 않는다.
 
-- A change is an improvement only against a stated baseline and acceptance criteria.
-- Do not delete or weaken a failing test merely to improve a score.
-- Do not change evaluation criteria after observing a candidate result without a separate rationale and review.
-- Keep regression tests when adding new tests; preserve known failures as cases.
-- Report skipped checks as skipped, never passed.
-- Use more than one evidence type for important changes: automated tests, static analysis, independent review, datasheet checks, simulation, and prototype measurements as appropriate.
-- A green CI badge does not prove electrical correctness, manufacturability, or physical safety.
-- Preserve rejected candidates and explain why they were rejected.
+**통합 상태:** 상세 체크리스트는 `docs/SESSION_CLOSEOUT.md`에서 관리하며 현재 PR #4에서 검토 중이다. PR #4가 병합되기 전에도 위 영속 기록·재조회·정확한 HEAD 확인 규칙을 적용한다.
 
-## What must not be self-approved
 
-- Removing or weakening a failing test to make a score improve
-- Changing safety rules or evaluation criteria solely to pass a candidate
-- Marking unverified hardware or firmware as verified
-- Overwriting historical experiment results
-- Committing credentials, private data, or unlicensed vendor material
-- Making consequential electrical, safety, thermal, or manufacturing decisions without appropriate review
 
-## User-effort and access policy
+### 개선 가시성 및 개선 버튼 계약
 
-- Minimize repetitive user questions. Perform supported research, repository reads/writes, documentation, code generation, and deterministic tests directly.
-- The user does not need to operate a local development environment for the default workflow.
-- Do not access the user's local device, filesystem, or accounts outside the explicitly connected tools.
-- Ask only for missing requirements, physical measurements/actions, or consequential decisions that cannot be safely inferred or executed.
-- User approval does not override platform permissions, tool limitations, legal obligations, or engineering safety.
-- Never claim that an action was completed unless the tool or test result confirms it.
+- 개선이 필요할 때는 이어가기 버튼 바로 아래에 `개선 필요:`, `개선 효과:`, `영향 범위:`를 각각 표시하고, 그 다음에 `개선하기` 버튼을 제공한다.
+- 개선 사항이 없으면 위 세 문구와 개선하기 버튼을 생략한다.
+- 정상 이어가기 동작은 `Run next task`와 `Copy for new chat`으로 유지한다. 두 버튼은 동일한 canonical continuation prompt를 사용한다.
+- 개선하기 동작은 바로 위에 표시한 개선 범위만 현재 대화에 제출한다.
 
-## Autonomy levels
+## 5. 평가기 조작 방지 규칙
 
-- **L0 — Manual:** user directs every change.
-- **L1 — Assisted iteration:** ChatGPT reads, diagnoses, proposes, tests, and records supported changes.
-- **L2 — Gated evolution:** candidate branches and CI are used; consequential merges are gated by review.
-- **L3 — Bounded automation:** pre-approved low-risk changes may be merged automatically under fixed tests and rollback controls.
-- **L4 — Open-ended self-modification:** the agent changes its own code and improvement mechanism with broad autonomy.
+- 개선 여부는 명시된 기준선과 합격 기준에 비추어 판단한다.
+- 점수를 높이려고 실패 테스트를 삭제하거나 약화하지 않는다.
+- 후보 결과를 본 뒤 평가 기준을 바꾸려면 별도 근거와 검토가 필요하다.
+- 신규 테스트를 추가해도 기존 회귀 사례를 보존한다.
+- 건너뛴 검사는 통과로 보고하지 않는다.
+- 중요한 변경은 자동 테스트 외에도 정적 분석·독립 검토·데이터시트 확인·시뮬레이션·시제품 측정 등 적절한 복수 증거를 사용한다.
+- CI 녹색 상태는 전기적 정확성·제조 가능성·물리적 안전을 증명하지 않는다.
+- 기각한 후보와 기각 이유도 보존한다.
 
-Current target: L2 for the repository workflow. L3 requires proven rollback, evaluator robustness, least-privilege permissions, and a bounded change allowlist. L4 is not claimed or enabled. This ChatGPT + GitHub workflow is not an always-on autonomous process and does not self-train the foundation model.
+## 6. 자기 승인할 수 없는 변경
 
-## Experiment record template
+- 점수 향상을 위한 실패 테스트 제거·약화
+- 후보 통과만을 목적으로 한 안전 규칙·평가 기준 변경
+- 검증되지 않은 하드웨어·펌웨어를 검증 완료로 표시
+- 과거 실험 결과 덮어쓰기
+- 자격 증명·비공개 데이터·라이선스 없는 제조사 자료 커밋
+- 적절한 검토 없이 중대한 전기·안전·열·제조 결정
 
-Store meaningful experiments under `docs/experiments/`:
-- Date, branch, baseline commit, and candidate commit
-- Problem and evidence
-- Baseline and hypothesis
-- Proposed change and expected measurable benefit
-- Tests and exact results
-- Regression/side-effect review
-- Decision: accepted, rejected, or needs more evidence
-- Next experiment
+## 7. 사용자 노력과 접근 정책
 
-## Per-session checklist
+- 반복 확인을 최소화한다. 지원되는 조사·저장소 읽기/쓰기·문서화·코드 생성·결정론적 시험은 직접 수행한다.
+- 기본 작업 흐름에서 사용자가 로컬 개발 환경을 조작할 필요가 없도록 한다.
+- 연결 도구 범위를 벗어난 사용자의 로컬 장치·파일시스템·계정에 접근하지 않는다.
+- 추론하거나 대신 실행할 수 없는 요구사항·실측·물리 작업·중대한 결정을 위해서만 질문한다.
+- 사용자 승인이 플랫폼 권한·도구 한계·법적 의무·공학 안전을 무효화하지 않는다.
+- 도구나 시험 결과가 확인하지 않은 작업을 완료했다고 주장하지 않는다.
 
-- [ ] Refresh repository identity, default branch, and latest commit
-- [ ] Read canonical operating documents and curated memory
-- [ ] Read relevant active-project files and historical evidence
-- [ ] Inspect latest applicable CI evidence
-- [ ] State facts, assumptions, unknowns, failures, and skipped checks
-- [ ] Define measurable acceptance criteria before changing the system
-- [ ] Make a small, reversible, traceable change
-- [ ] Run old and new tests; inspect the diff
-- [ ] Record exact outcomes and update curated state
-- [ ] Meta-review the workflow itself for evidence-backed improvements
+## 8. 자율성 수준
+
+- **L0 — 수동:** 사용자가 모든 변경을 지시한다.
+- **L1 — 보조 반복:** ChatGPT가 지원되는 읽기·진단·제안·시험·기록을 수행한다.
+- **L2 — 검토 관문이 있는 진화:** 후보 브랜치와 CI를 사용하고 중요한 통합은 검토를 거친다.
+- **L3 — 제한된 자동화:** 사전 승인된 저위험 변경을 고정 테스트와 롤백 제어 아래 자동 통합할 수 있다.
+- **L4 — 개방형 자기 수정:** 에이전트가 광범위한 자율성으로 자신의 코드와 개선 메커니즘을 변경한다.
+
+현재 목표는 저장소 작업 흐름의 L2다. L3는 롤백·평가기 견고성·최소 권한·허용 변경 목록을 입증한 뒤에만 검토한다. L4는 활성화되거나 달성했다고 주장하지 않는다. 이 ChatGPT + GitHub 흐름은 상시 자율 프로세스가 아니며 기반 모델을 스스로 학습시키지 않는다.
+
+## 9. 실험 기록 템플릿
+
+의미 있는 실험은 `docs/experiments/`에 저장한다.
+
+- 날짜, 브랜치, 기준선 커밋 및 후보 커밋
+- 문제와 근거
+- 기준선과 가설
+- 변경 사항과 기대하는 측정 가능 이점
+- 시험과 정확한 결과
+- 회귀·부작용 검토
+- 결정: 채택·기각·추가 증거 필요
+- 다음 실험
+
+## 10. 세션별 체크리스트
+
+- [ ] 저장소 식별 정보, 기본 브랜치와 최신 커밋 확인
+- [ ] 공통 운영 문서와 검토된 기억 읽기
+- [ ] 관련 프로젝트 파일과 과거 근거 읽기
+- [ ] 최신 적용 가능 CI 근거 확인
+- [ ] 사실·가정·미확인·실패·건너뛴 검사 구분
+- [ ] 변경 전에 측정 가능한 합격 기준 정의
+- [ ] 작고 되돌릴 수 있으며 추적 가능한 변경 수행
+- [ ] 기존·신규 테스트 실행 및 diff 검토
+- [ ] 정확한 결과 기록과 현재 상태 갱신
+- [ ] 변경된 GitHub 파일을 다시 읽고 commit SHA / branch HEAD를 대조
+- [ ] 정확한 후보 HEAD의 Push/PR CI를 확인하고 미확인·건너뜀을 명시
+- [ ] 반복 가능한 절차 실패에 회귀 테스트 추가
+- [ ] 근거를 바탕으로 작업 흐름 자체를 메타 검토
+
+- When the user has already specified a reference product family, preserve it as a standing requirement and research its official documentation before asking them to restate it. For AEL-002, the confirmed reference is LS Mecapion iX7 series; keep the user's 3-phase 380 VAC / single-phase 220 VAC target distinct from ratings of individual iX7 variants.
+
+
+## 사용자용 문서 가독성 및 운영 확인 개선 — 2026-11-30
+
+- GitHub는 단순 저장소가 아니라 사용자가 스마트폰에서 직접 읽고 현재 상태를 파악하는 기본 문서 포털이다. 모든 설명은 한국어 우선, 짧은 문단, 적절한 제목·목록·최소 열 표로 작성한다.
+- 수식은 일반 텍스트/Unicode를 기본으로 한다. 핵심 수식마다 읽기, 기호 정의, 단위, 적용 조건, 원문 의미 동등성, 설계 사용 예를 제공한다. LaTeX 소스만 제시하지 않는다.
+- 각 주요 이론·법칙·수학 도구·부품 특성에는 왜 배워야 하는지, 실제 설계에서 어디에 쓰는지, 어떻게 확인하는지, 한계가 무엇인지 설명한다.
+- 상시 확인(기본 브랜치/작업 HEAD/PR #3/exact-head CI/공통 운영 문서/안전 경계/최근 미완료 기록)과 상황별 확인(교육·수식·회로·PCB·펌웨어·부품·CI·출처 조사)을 분리해 [운영 확인 매트릭스](OPERATING_CHECK_MATRIX.md)에 기록했다.
+- 세부 작성 기준은 [GitHub 문서 가독성 표준](GITHUB_DOCUMENTATION_STANDARD.md)을 따른다. 변경한 파일은 GitHub에서 다시 읽고 검증 수준을 분리해 기록한다.
+
+
+## Independent numerical evidence gate — Chapter 07
+- A second integrator applied to the same RHS is an integration-method cross-check, not an independent circuit-model implementation.
+- For switched diode networks, add a separately formulated active-set/MNA or event-driven reference. Document state constraints, KCL, diode complementarity, load model and parameter equality.
+- Compare aligned dynamic waveforms as well as scalar metrics; report the exact timestep grid and tolerances. A coarse-step failure must be recorded and corrected by refinement, not hidden by widening tolerances.
+- Keep independent numerical agreement separate from external PLECS/analytical validation and hardware measurement. If load models differ (constant power versus equivalent resistor), do not claim direct waveform agreement.
+- Do not infer continuous DC-choke current or overlap-angle results from capacitor-input pulse-current models.
+
+
+## GitHub Actions exact-SHA verification fallback
+
+GitHub Actions verification must distinguish workflow event type and exact commit SHA.
+
+1. Read GET /repos/{owner}/{repo}/commits/{sha}/check-runs for the exact candidate SHA. Each check run exposes head_sha, job name, state, conclusion and details_url; use the exact head_sha and the run ID in that URL.
+2. Fetch GET /repos/{owner}/{repo}/actions/runs/{run_id} and verify head_sha, event, status and conclusion. A push event is Push CI; pull_request is PR CI. A check run associated with a PR can still belong to a push event, so inspect the workflow run itself.
+3. Fetch /actions/runs/{run_id}/jobs and inspect every job/step. A completed KiCad job does not make the whole workflow successful while scaffold/tests are running or failed.
+4. fetch_commit_workflow_runs is PR-triggered-only in the current connector. An empty result from that wrapper does not prove that no Push run exists. The generic GitHub fetch action can retrieve known workflow-run IDs discovered through exact-SHA check-runs, but a dedicated Actions run-list/dispatch action is not exposed.
+5. Read /commits/{sha}/status separately. Zero combined status contexts do not imply that GitHub Actions check-runs are absent.
+6. If no exact-SHA check-run can be found, record the corresponding Push or PR CI as unverified. Never copy a success from a parent, previous, or different event SHA.
+
+
+
+## 2026-12-04 — CI failure triage feedback loop
+
+When an exact-head workflow is failed, do not stop at the overall conclusion. Fetch the run's jobs, then each failed job's step summary and decoded log once. Classify which jobs succeeded and which failed; do not treat an overall failure as evidence that every test failed.
+
+For KiCad failures, inspect the exported hierarchical netlist before editing the schematic. Compare each unexpected node against the embedded symbol's physical pin count/direction and the strict validator's expected contract. If the validator lists a component reference but omits legitimate package pins, repair the contract and add a regression test; never silence the unexpected-pin check.
+
+For ERC, extract exact error class, reference, pin, and coordinate. Remove demonstrated orphan geometry/duplicate UUIDs. Only retain unresolved errors when their exact pins and external dependencies are documented. Do not blanket-allow generic wire errors or floating unused digital inputs. Reconcile allowlist and open-item register from the actual report, not historical pin numbers. Source-coordinate tests and CI netlist/ERC are separate evidence levels.
+
+For each exact SHA/event, inspect Push and pull_request once; if a run exists, inspect its jobs/logs once. Do not poll. After a correction, commit, re-fetch the branch head, then inspect only the new exact SHA. Never transfer test success from an earlier SHA.
+
+
+## 무료 운영 원칙 — 2026-12-04
+
+- 기본 비용 정책은 **NO-CHARGE**다. 사용자의 명시적인 사전 승인 없이 유료 API, 유료 플랜/구독, 크레딧 구매, 유료 SaaS, 결제 수단 등록, 유료 업그레이드 또는 자동 갱신이 가능한 무료 체험을 시작하지 않는다.
+- GitHub 저장소와 Actions는 현재 계정의 무료 사용량·보관·동시성 한도 안에서 우선 사용한다. 한도 초과가 예상되거나 확인되면 유료 전환 대신 작업 분할, 실행 빈도/중복 최적화, 캐시 및 무료 대안을 검토하고 필요 시 작업을 보류한다.
+- 공식 데이터시트, 공개 표준 요약, 무료 문서, 오픈소스 도구와 무료 실행 환경을 우선한다. 라이선스·사용량·제한 조건을 확인하지 못한 서비스는 무료라고 가정하지 않는다.
+- 비용이 발생할 수 있는 외부 서비스 연결, 플랜 변경, 결제·크레딧 사용, 유료 리소스 생성은 사용자의 별도 명시 승인 전에는 수행하지 않는다. 기존 무료 계정의 정상 범위를 넘어서는 권한·과금 설정도 변경하지 않는다.
+- 무료 환경에서 검증이 불가능하거나 한도에 걸린 경우 정확한 제한과 미완료 검증을 기록한다. 유료 전환을 완료 조건이나 기본 해결책으로 제시하지 않는다.
+- 이 정책은 설계·강의·CI·자동화·조사·도구 선택 전체에 적용하며, 안전·보안·라이선스 정책과 함께 준수한다.

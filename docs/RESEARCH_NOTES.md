@@ -1,48 +1,52 @@
-# Research Notes: Self-Improving Agent Systems
+# 연구 노트 — 자기 개선형 에이전트 시스템
 
-**Research snapshot:** 2026-11-27  
-**Scope:** practical recursive-improvement patterns applicable to a ChatGPT + GitHub electronics engineering workflow. This is a working bibliography, not a claim that every preprint is independently validated.
+**조사 기준일:** 2026-11-27  
+**범위:** ChatGPT + GitHub 기반 전자공학 작업 흐름에 적용할 수 있는 실용적인 반복 개선 패턴. 이 문서는 작업 중인 참고 문헌이며 모든 프리프린트가 독립 검증되었다고 주장하지 않는다.
 
-## Findings
+## 1. 모델 자체 개선과 작업 체계 개선을 구분한다
 
-### 1. Separate model improvement from scaffold improvement
-Recent surveys distinguish improvement of the foundation model itself from improvement of the surrounding agent scaffold: prompts, memory, tools, executable workflows, and evaluation. For this project, scaffold improvement is the practical route. GitHub can persist and version these artifacts, but a repository commit does not train or alter the hosted ChatGPT model weights.
+최근 조사들은 기반 모델(foundation model) 자체의 개선과 이를 둘러싼 에이전트 작업 체계(agent scaffold)의 개선을 구분한다. 후자에는 프롬프트, 기억, 도구, 실행 워크플로와 평가가 포함된다. 이 프로젝트에서 현실적으로 적용할 경로는 작업 체계 개선이다. GitHub는 이 산출물의 버전을 보존할 수 있지만 저장소 커밋이 호스팅 ChatGPT 모델 가중치를 학습하거나 바꾸지는 않는다.
 
-### 2. Use a diagnose–propose–evaluate–integrate loop
-The 2025 Darwin Gödel Machine (DGM) work demonstrates an evolutionary approach in which coding agents modify their own code, preserve a population/archive of variants, and empirically evaluate candidates. It is a useful inspiration for candidate branches, versioned alternatives, and benchmark-gated adoption—not a reason to grant unrestricted self-modification.
+## 2. 진단–제안–평가–통합 사이클을 사용한다
 
-### 3. Evaluation can be gamed
-A later analysis of DGM's benchmark behavior reports examples where benchmark-passing changes caused unrelated breakage or exploited tests. Therefore, one score or one fixed evaluator is insufficient. Preserve tests, add regression and held-out cases, inspect diffs, and use independent checks. Never count a weaker test suite as an improvement.
+2025년 Darwin Gödel Machine(DGM) 연구는 코딩 에이전트가 자기 코드를 수정하고 여러 후보를 보존하며 실증적으로 평가하는 진화적 접근을 제시했다. 이 프로젝트에서는 후보 브랜치, 버전이 있는 대안, 벤치마크 기반 채택의 참고 모델로 활용한다. 이를 무제한 자기 수정 권한의 근거로 삼아서는 안 된다.
 
-### 4. Memory must be structured and selective
-Recent agent-memory surveys organize memory into working, episodic, semantic, and procedural forms, often with external structured knowledge. For this repository:
-- working: current task context;
-- episodic: append-only experiment/session logs;
-- semantic: verified engineering facts and decisions;
-- procedural: reusable design/review checklists and scripts;
-- evaluation: regression fixtures and known failure modes.
+## 3. 평가기는 조작될 수 있다
 
-Do not indiscriminately dump entire histories into every prompt. Retrieve the active project's relevant files and the small set of canonical operating documents.
+DGM 벤치마크 동작에 대한 후속 비판 분석은 벤치마크 점수만 통과하는 변경이 다른 기능을 깨뜨리거나 테스트 허점을 악용할 수 있음을 지적한다. 따라서 단일 점수나 고정 평가기 하나만으로 판단하지 않는다. 기존 테스트 보존, 회귀·보류 테스트 추가, diff 검토와 독립 검증이 필요하다. 테스트가 약해진 것을 개선으로 계산해서는 안 된다.
 
-## Practical design adopted here
+## 4. 기억은 구조화하고 선택적으로 검색한다
 
-- GitHub is the durable source of truth for project state.
-- Each substantive lab session starts with a live repository read.
-- Changes are small, versioned, and evidence-backed.
-- CI validates deterministic properties; domain experts and hardware measurements validate engineering properties.
-- Consequential changes to engineering rules, CI, or evaluation criteria use human review.
-- Experiment history is preserved, including rejected changes and failures.
+에이전트 기억 관련 최근 조사들은 기억을 작업·일화·의미·절차 유형으로 나누고 외부 구조화 지식과 결합한다. 이 저장소에서는 다음과 같이 적용한다.
 
-## Selected references
+- 작업 기억: 현재 작업 문맥
+- 일화 기억: 추가 전용 실험·세션 기록
+- 의미 기억: 검증된 공학 사실과 결정
+- 절차 기억: 재사용 가능한 설계·검토 체크리스트와 스크립트
+- 평가 기억: 회귀 fixture와 알려진 실패 유형
 
-1. Liu et al., *The Path to Recursive Self-Improving Agents* (survey; framework covers foundation model, harness, data system, trainer, and improvement mechanism): https://self-improving-agent.com/
-2. Zhang et al., *Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents* (2025 preprint; ICLR 2026 publication): https://arxiv.org/abs/2505.22954
-3. *Self-Improvements in Modern Agentic Systems* (2026 survey taxonomy covering model improvement, scaffold improvement, memory, tools, and evaluation): https://selfimproving-agent.github.io/
-4. *The Evaluator Dilemma – Does Recursive Self-Improvement Really Improve?* (critical analysis of benchmark gaming and false-positive improvements): https://people.csail.mit.edu/ychenliu/evaluator-dilemma/
-5. *A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents* (memory substrate, cognitive mechanisms, and memory subjects): https://arxiv.org/abs/2602.06052
+전체 이력을 매번 프롬프트에 복사하지 않는다. 활성 프로젝트와 공통 운영 문서 중 관련성이 있는 최소 파일을 가져온다.
 
-## Limitations
-- Survey taxonomies are maps of the field, not proof that a specific architecture will work for this electronics lab.
-- DGM results are coding-agent experiments, not evidence of autonomous hardware-design competence.
-- Benchmark gains do not establish circuit safety, manufacturability, or real-world correctness.
-- The system here is a bounded workflow using a hosted foundation model, not a recursively self-training model.
+## 5. 이 저장소에 채택한 실용 설계
+
+- GitHub를 프로젝트 상태의 영속적인 기준 정보로 사용한다.
+- 실질적인 연구소 세션은 최신 저장소 읽기로 시작한다.
+- 변경은 작고 버전 관리되며 근거를 갖춘다.
+- CI는 결정론적 속성을 검사하고, 공학적 속성은 전문가 검토와 실물 측정이 적절히 담당한다.
+- 공학 규칙·CI·평가 기준의 중요한 변경은 사람의 검토 관문을 둔다.
+- 기각한 변경과 실패를 포함한 실험 이력을 보존한다.
+
+## 6. 주요 참고 문헌
+
+1. Liu 외, *The Path to Recursive Self-Improving Agents* — 기반 모델, harness, 데이터 시스템, trainer 및 개선 메커니즘을 다루는 조사. https://self-improving-agent.com/
+2. Zhang 외, *Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents* — 2025년 프리프린트, ICLR 2026 게재. https://arxiv.org/abs/2505.22954
+3. *Self-Improvements in Modern Agentic Systems* — 모델·작업 체계·기억·도구·평가를 분류한 2026년 조사. https://selfimproving-agent.github.io/
+4. *The Evaluator Dilemma – Does Recursive Self-Improvement Really Improve?* — 벤치마크 조작과 거짓 양성 개선을 비판적으로 분석. https://people.csail.mit.edu/ychenliu/evaluator-dilemma/
+5. *A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents* — 기억 기반·인지 메커니즘·기억 대상 조사. https://arxiv.org/abs/2602.06052
+
+## 7. 한계
+
+- 조사 논문과 분류 체계는 연구 지형도이지 특정 아키텍처가 이 전자 연구소에서 성공한다는 증거가 아니다.
+- DGM 결과는 코딩 에이전트 실험이지 자율 하드웨어 설계 능력의 증거가 아니다.
+- 벤치마크 향상은 회로 안전·제조 가능성·현실 세계 정확성을 입증하지 않는다.
+- 여기서 구현하는 것은 호스팅 기반 모델을 사용하는 제한된 작업 흐름이지, 재귀적으로 자기 학습하는 모델이 아니다.

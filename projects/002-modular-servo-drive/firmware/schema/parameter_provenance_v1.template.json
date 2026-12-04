@@ -1,0 +1,134 @@
+{
+  "manifest_version": 1,
+  "payload_schema_version": 1,
+  "payload_sha256": null,
+  "valid_mask": 0,
+  "parameters": [
+    {
+      "name": "pole_pairs",
+      "valid_bit": 0,
+      "unit": "pair",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "encoder_counts_per_rev",
+      "valid_bit": 1,
+      "unit": "decoded count / mechanical revolution",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "rs_uohm",
+      "valid_bit": 2,
+      "unit": "micro-ohm / phase",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "ld_nh",
+      "valid_bit": 3,
+      "unit": "nH",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "lq_nh",
+      "valid_bit": 4,
+      "unit": "nH",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "psi_f_nwb",
+      "valid_bit": 5,
+      "unit": "nWb",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "kt_nnm_per_apeak",
+      "valid_bit": 6,
+      "unit": "nN.m / A_peak",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "j_nkg_m2",
+      "valid_bit": 7,
+      "unit": "nkg.m^2",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "b_nnms_per_rad",
+      "valid_bit": 8,
+      "unit": "nN.m.s / rad",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "tc_unm",
+      "valid_bit": 9,
+      "unit": "micro-N.m",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "tl_unm",
+      "valid_bit": 10,
+      "unit": "micro-N.m",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "phase_current_peak_ma",
+      "valid_bit": 11,
+      "unit": "mA_peak",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "speed_limit_rpm",
+      "valid_bit": 12,
+      "unit": "mechanical rpm",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    },
+    {
+      "name": "reference_winding_temp_mc",
+      "valid_bit": 13,
+      "unit": "milli-degC",
+      "status": "UNPOPULATED",
+      "value_scaled": null,
+      "evidence_grade": null,
+      "evidence": null
+    }
+  ]
+}
