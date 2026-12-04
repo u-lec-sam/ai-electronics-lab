@@ -7,16 +7,15 @@ from pathlib import Path
 ALLOWED = {
     # CTRL-01 external temperature input has no selected sensor source.
     ("pin_not_driven", "U1", "17"),
-    # CTRL-02 external gate-fault inputs and unimplemented isolated supplies.
+    # CTRL-02 external gate-fault inputs and field-side isolated supply/return.
+    # MCU-side GND1 pins are tied to the existing MCU GND source.
     ("pin_not_driven", "U201", "11"),
     ("pin_not_driven", "U202", "11"),
-    ("power_pin_not_driven", "U201", "2"),
     ("power_pin_not_driven", "U201", "9"),
     ("power_pin_not_driven", "U201", "16"),
-    # CTRL-03 field-side supply/return and MCU-side analog return are not sourced.
+    # CTRL-03 field-side supply/return are not sourced; MCU-side AGND joins the root VSSA return.
     ("power_pin_not_driven", "U3U", "1"),
     ("power_pin_not_driven", "U3U", "4"),
-    ("power_pin_not_driven", "U3U", "5"),
     # DC-link divider source remains intentionally TBD.
     ("pin_not_driven", "U3VBUS", "2"),
 }
