@@ -1082,3 +1082,16 @@ Matched ratios 6.98k/10k=0.698 give ideal VOUT=VREF+0.698×(OUTP−OUTN). With a
 ## 2026-12-04 — CTRL-01 100-PZ symbol/package/netlist cross-check
 
 The complete 100-entry TI SPRSP61C Rev.C package CSV was compared against the 100 physical pin names in the KiCad `TMS320F280039C_PZ_1_1` symbol block; all 100 names and package pin numbers matched in this review. `scripts/validate_f280039c_100pz_pinmap.py` now enforces this comparison, and `scripts/validate_ael002_netlist.py` requires every U1 package pin 1..100 to be represented in the exported hierarchical netlist before checking allocated pin-to-net contracts. CI for the validator additions remains pending/queued on their exact SHAs; do not claim execution until confirmed.
+
+
+## 2026-12-04 — AEL-002 device-loss model and protection evidence boundary
+
+| Claim | Source / method | Limitation |
+|---|---|---|
+| MOSFET gate charge, Miller plateau and gate-drive loss | TI SLUA618A Rev. A (2017-03, revised 2018-10), Fundamentals of MOSFET and IGBT Gate Driver Circuits | General design method; exact Qg and operating point require selected MPN datasheet |
+| Gate-driver protection | Infineon Gate Driver Requirements for MOSFETs, IGBTs, SiC MOSFETs and GaN HEMTs | Vendor family guidance; not selected AEL driver or gate truth table |
+| MOSFET/IGBT conduction and switching energy | Exact selected device datasheet RDS(on)(Tj), VCE(sat)(I,Tj), Eon/Eoff, Qrr/Erec, Qg and SOA | No exact AEL switch MPN selected; no numeric loss or thermal sign-off |
+| Single-device thermal path | Datasheet RthetaJC/Ztheta(t), interface RthetaCS and heatsink/ambient boundary | Shared heatsink requires coupled thermal model; steady state does not qualify transient overload |
+| AEL loss calculator | scripts/ael002_device_loss_thermal.py; synthetic MOSFET/IGBT and thermal unit tests | Arithmetic regression only; synthetic values are not device characteristics |
+
+Existing Chapter 14 source rows remain applicable; no vendor component selection is inferred from these generic references.

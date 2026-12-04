@@ -1,3 +1,14 @@
+## Session continuation — 2026-12-04 — device loss model and C11 diagnosis
+
+- Starting exact HEAD: f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3. Push #2236 run 47256198537 and PR #2237 run 47256206070 each inspected once; both succeeded. Both job sets and KiCad artifact ZIPs inspected.
+- Scaffold: 156/156 passed. KiCad 9.0.8: strict 260 pin-to-net assignments / 59 components, U1 pins 1..100 complete; 70 schematic-to-PCB assignments / 14 footprints; raw XML 318 node assignments / 143 nets. ERC 141 messages (10 errors, 131 warnings); DRC one C11 library mismatch warning and 40 unconnected pads.
+- C11 board instance and local library land-pattern geometry match (pads ±0.925 mm, 0.8×1.05 mm; fab/courtyard/silk/3D match). Remaining difference appears in saved instance vs library metadata/serialization. Warning retained; no geometry edit. Run controlled disposable-copy KiCad update/diff before any change.
+- Added scripts/ael002_device_loss_thermal.py and five synthetic-only unit tests for MOSFET/IGBT conduction, switching, gate loss and single-device thermal path. No real device MPN selected; energy data must be source-backed and interpolated to operating conditions.
+- Extended PWR-01/PWR-02 loss worksheets and protection matrix, Chapter 07 Korean-first worked examples, CTRL-01/02/03 firmware signal mapping and source review register. Experiment 0011 appended to the exact-head experiment log.
+- Next: exact-head CI for new host tests; derive per-device current/event histograms from PWR-01 boost switch/diode states and PWR-02 upper/lower transistor/diode current sign; add actual MPN data only after official datasheet extraction; controlled C11 update-footprint experiment on a disposable copy; expand shared-heatsink transient thermal model.
+- Run #7 hashes protected. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**; no local access or external contact.
+
+
 ## Exact-head validation checkpoint — 2026-12-04 — `ffcb42524d8d1f516e66a567938eabdf3cbdfe0f`
 
 - Branch `agent/ael-002-48v-modular-servo-brief`; tree `74bbd0f14b8758fadacde569867f7aca6a4311ef`. Push #2234 / run `47253248546` and PR #2235 / run `47253256037` both completed successfully on this exact SHA; each event inspected once, no polling.

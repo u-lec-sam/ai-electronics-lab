@@ -90,3 +90,24 @@ Future sweeps: 342/380/418 VAC, 50/60 Hz, L/R tolerance, DC bus 600–700 V, cur
 ## 7. Open engineering gates
 
 Exact switch, gate-driver supply/isolation, DESAT/OCP, short-circuit withstand, reactor saturation/loss, EMI/LCL damping, common-mode current, DC capacitor ripple/life, busbar, precharge/discharge, contactors, fuse coordination, phase-loss, grounding, creepage/clearance and standards remain unresolved. 1200 V is a class assumption, not approved component selection.
+
+
+## 9. Six-switch AFE loss and protection coordination contract — 2026-12-04
+
+The shared per-device calculator is scripts/ael002_device_loss_thermal.py. Its inputs are per-switch RMS current, average absolute current, temperature-corrected MOSFET RDS(on) or waveform-weighted IGBT VCE(sat), and Eon/Eoff/Erec/Qg at the exact operating point. Calculate all six bridge positions individually. A single average phase current multiplied by six is invalid because current sign, upper/lower conduction interval and switching event current differ.
+
+Required accounting: transistor conduction by current sign and PWM state; antiparallel diode conduction and recovery/capacitive commutation energy without Erec double counting; Eon/Eoff at actual bus voltage/event current/Tj/gate conditions; gate-charge loss per device; reactor copper/core loss; DC-link ESR spectrum; shared-heatsink and transient thermal coupling.
+
+### Protection coordination matrix
+
+| Fault class | Independent primary path | MCU observation/action | Release condition |
+|---|---|---|---|
+| Phase short / severe OCP | Device DESAT or fast comparator → hardware latch → gate inhibit | GPIO11/12 fault return; FAULT_LATCHED; request ePWM OST | Source inactive and independent latch reset confirmed; separate manual arm |
+| Cycle current limit | Hardware comparator/CMPSS candidate → trip fabric | Capture ADC/current diagnostic and fault code | No automatic retry until approved retry policy |
+| DC-link OVP/UVP | Independent threshold monitor and gate inhibit; discharge path separate | CTRL-03 isolated bus channel; reject stale/out-of-range sample | Bus inside approved window and divider/reference diagnostics valid |
+| Grid phase loss/sequence/PLL unlock | Input monitor plus control inhibit | Latch grid fault; zero current reference and gate inhibit | Stable qualified grid and explicit re-arm |
+| Overtemperature | Device/heatsink sensor and independent thermal switch as required | Latched thermal fault; preserve peak/last temperature | Cooling/recovery condition and explicit acknowledgement |
+| MCU reset/watchdog/brownout | Hardware default-OFF path independent of MCU | BOOT_SAFE; OST before peripheral initialization | Full diagnostics, external latch healthy, separate arm |
+| DC-link residual energy | Rated discharge path plus independent voltage indication | Never infer safe state from elapsed time | Verified voltage below separately approved safe threshold |
+
+Trip thresholds, propagation limits, blanking/deglitch times, SOA margins, fuse coordination, discharge energy and reset timing remain TBD until exact device, comparator, gate-driver and protection-network data are selected. This matrix is an architecture contract, not a functional-safety or grid-code claim.

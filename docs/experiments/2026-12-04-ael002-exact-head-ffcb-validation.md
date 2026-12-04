@@ -40,3 +40,16 @@ No demonstrated failing regression exists on this exact head, so no source/test 
 4. Expand Chapter 07 with worked loss, thermal path and hardware-trip protection examples linked to PWR-01/PWR-02.
 
 **PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.**
+
+
+# Experiment 0011 — device-loss arithmetic, C11 footprint comparison and CI #2236/#2237
+
+- Parent HEAD: 2dd4f159c702d0211c69611a807c28e9a4fb9a74; device-loss core commit: f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3.
+- Push #2236 / run 47256198537 and PR #2237 / run 47256206070 completed successfully; each inspected once, no polling. Both KiCad artifact ZIPs downloaded and inspected.
+- Scaffold 156 tests passed on Push and PR. Physical tests: CTRL-01 100/100 pin names; CTRL-02 three ISO7741F DW16 / 48 package pins; CTRL-03 four matched difference networks, Field/MCU ground split, Kelvin 4-terminal contract and all physical device pin nets; four symbol pinmaps. PWR-01/PWR-02 40→80 refinement passed. Lian, MNA, RK4 and Qrr jobs passed.
+- KiCad 9.0.8: strict validator 260 scoped pin-to-net assignments / 59 components; U1 pins 1..100 all present. PCB check 70 schematic assignments / 14 footprints match; no copper. Raw XML 318 node assignments / 143 nets. ERC 141 messages (10 errors, 131 warnings; 24 dangling external labels, 103 off-grid). DRC one C11 library mismatch warning, 40 unconnected pads, zero other footprint errors.
+- C11 geometry compare: pad positions ±0.925 mm, size 0.8×1.05 mm, layers, fab outline, courtyard, silk and 3D model path match library. Metadata/path/reference/UUID serialization differs; no land-pattern geometry mismatch demonstrated. Repository C11 placement/courtyard test passed and CI records documented pad geometry waiver. Keep warning visible; do not change footprint until a disposable-copy KiCad update/diff explains the metadata mismatch.
+- New module scripts/ael002_device_loss_thermal.py computes per-device MOSFET/IGBT conduction, switching and gate losses plus single-device steady-state thermal path. Five synthetic-only tests cover equations and invalid inputs. Actual MPN, operating-point datasheet curves and per-device current/event histograms remain unselected/unimplemented.
+- Added PWR-01/02 loss worksheets, protection coordination matrix, Chapter 07 synthetic worked example, firmware GPIO10–13 signal contract, source review record and session state.
+- Run #7 blobs re-fetched at f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- Next: integrate per-device current/event histograms; use exact MPN datasheet curves; develop coupled transient heatsink network; disposable C11 update-footprint reproduction; exact C2000Ware 26.02 LTS header/toolchain approval and target compile remain gates. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.

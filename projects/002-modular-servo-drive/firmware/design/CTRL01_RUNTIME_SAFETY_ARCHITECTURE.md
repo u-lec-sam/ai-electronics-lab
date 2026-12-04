@@ -191,3 +191,17 @@ A second stale mapping was found in scripts/validate_ael002_netlist.py: it expec
 See `F280039C_DRIVERLIB_API_SIGNATURE_REVIEW.md` for the exact API prototypes, header provenance and release-version boundary. The review confirms the ePWM trip API signatures and the MCAN initialization/mode/loopback APIs. It also finds that generated `Board_init()` calls `MCAN_SYSCFG_init()`; that routine enables FD/BRS, enables external loopback and enters NORMAL mode after unbounded waits. An application-owned safe startup must therefore bypass generated `MCAN_SYSCFG_init()` rather than call `Board_init()` and attempt to repair MCAN afterward.
 
 The exact 26.02.00.00.LTS header files are not yet checked into the repository; the public TI header cross-check source is the 26.00.00.00.STS main snapshot, with the current F28003x API Guide corroborating prototypes. Target compilation against the exact 26.02 package is still required. No target adapter was written because independent physical gate-disable, selected gate-driver truth table, TZA/TZB action and final TZ routing are unresolved. Keep the system unarmable; NO STACK / NO POWER.
+
+
+## 14. Protection signal contract against native CTRL-01/02/03 mapping — 2026-12-04
+
+| MCU signal | F280039C PZ100 | Native net | Intended role | Evidence boundary |
+|---|---:|---|---|---|
+| GPIO10 | PZ93 | GATE_EN_MCU | Gate-enable request through CTRL-02 U203 | AEL_ASSUMPTION; polarity/default-OFF circuit not approved |
+| GPIO11 | PZ52 | GATE_FAULT_B_MCU | Isolated fault return B | AEL_ASSUMPTION; active level/pull/response TBD |
+| GPIO12 | PZ51 | GATE_FAULT_A_MCU | Isolated fault return A | AEL_ASSUMPTION; active level/pull/response TBD |
+| GPIO13 | PZ50 | TRIP_LATCH_CLEAR_MCU | Explicit latch-clear request | AEL_ASSUMPTION; must never auto-pulse |
+
+CTRL-02 contains three physical ISO7741F DW16 devices, but physical pin mapping and enable-low labels do not prove the external gate driver's safe state. CTRL-03 contains three AMC1300B phase-current channels, one AMC1311B bus-voltage channel and four OPA320 stages. Exact divider/gain, ADC range, acquisition timing, fault thresholds and calibration remain unresolved.
+
+Firmware remains fail-closed: hardware gate disable first, ePWM1/2/3 outputs held in one-shot trip, fault inputs inactive, independent latch state confirmed, sensor/reference diagnostics current, zero PWM request, then a separate explicit arm. Fault report is set-dominant; clear never arms. GPIO13 is not a hardware trip input. Exact TZ route and TZA/TZB safe action remain TBD until gate-driver truth table and physical default-OFF path are frozen.

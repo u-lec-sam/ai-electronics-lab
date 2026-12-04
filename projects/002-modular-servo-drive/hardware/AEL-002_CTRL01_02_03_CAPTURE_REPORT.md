@@ -393,3 +393,15 @@ All calculations retain explicit assumption/provenance status. No shunt rating, 
 - Added `validate_f280039c_100pz_pinmap.py` enforcement for all 100 symbol pin names and added full U1 pin-number coverage 1..100 to the strict hierarchical netlist validator. New regression: `evals/test_ael002_ctrl01_symbol_pinmap.py`.
 - Existing KiCad 9.0.8 artifact at SHA `7ba85f4...` contained all 100 U1 package pin nodes; the new stricter validator is awaiting exact-new-SHA CI.
 - Physical footprint remains provisional pending TI package land-pattern verification. No board routing/stackup or power execution.
+
+
+## 2026-12-04 — C11 DRC mismatch and exact-head pin-map confirmation
+
+- Push #2236 run 47256198537 and PR #2237 run 47256206070 completed successfully on requested head 2dd4f159c702d0211c69611a807c28e9a4fb9a74; both job logs and both KiCad artifact ZIPs were inspected.
+- KiCad 9.0.8 strict validator: 260 full-hierarchy pin-to-net contract assignments / 59 components; U1 package pins 1..100 all present. Schematic-to-PCB: 70 assignments / 14 footprints match; no copper.
+- Exported XML contains 318 node pin assignments across 143 nets and 59 components. This broader raw count is not the validator's narrower 260 assignment contract.
+- DRC: one lib_footprint_mismatch warning for C11 and 40 unconnected pads; 0 other footprint errors. Direct comparison of the C11 instance against AEL_Passives.pretty/C_0805_2012Metric.kicad_mod found matching pad numbers, centers (±0.925 mm), pad size (0.8 × 1.05 mm), pad layers, F.Fab body (2.0 × 1.25 mm), F.CrtYd (3.0 × 1.9 mm), F.SilkS marks and 3D model path. Remaining differences include library root version/generator metadata and instance path/reference/UUID serialization; no land-pattern geometry mismatch was demonstrated. Repository contract test test_ael002_c11_0805_placement_and_reference_clear_u1_courtyard passes and KiCad job records a one-warning C11 pad-geometry review waiver. Keep warning visible; do not silently suppress or replace footprint. Next: reproduce update-footprint-from-library on a disposable copy and diff normalized S-expressions before deciding whether library refresh is appropriate.
+- ERC remains 141 messages (10 documented errors, 131 warnings; 24 dangling external labels, 103 off-grid warnings). DRC 40 unconnected pads are expected placement-only/no-stack state.
+- Run #7 generated blobs re-fetched at head f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3 and match: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- CTRL-01/02/03 physical mapping: U1 100-PZ pins 1..100; CTRL-02 three ISO7741F DW16 instances / 48 package pins; CTRL-03 AMC1300B/AMC1311B/OPA320 52 physical package pins. GPIO10–13 remain AEL_ASSUMPTION safety interfaces, not approved electrical polarity or trip route.
+- **NO STACK / NO POWER.**

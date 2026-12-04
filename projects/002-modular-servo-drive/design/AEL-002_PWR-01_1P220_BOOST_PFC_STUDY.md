@@ -99,3 +99,36 @@ For ideal CCM boost: ΔI_L,pp≈V_in·D/(L·f_sw). Near V_in≈V_DC/2: ΔI_L,pp�
 ## 7. Open engineering gates
 
 Bridge surge/inrush, fuse coordination, surge/EMI, PFC switch/diode SOA, inductor core/saturation, capacitor ripple/lifetime, current sensor range, isolated gate driver, independent OVP, discharge/precharge, creepage/clearance, environment and standards remain TBD. No final MPN or connector pinout is approved.
+
+
+## 9. Device-specific loss and thermal model contract — 2026-12-04
+
+The companion calculation module scripts/ael002_device_loss_thermal.py provides a per-device loss calculator. It accepts manufacturer-derived operating-point inputs rather than embedding an assumed switch part number.
+
+For a MOSFET: \(P_{cond}=I_{D,rms}^{2}R_{DS(on)}(T_j)\). For an IGBT: \(P_{cond}=V_{CE(sat),avg}(T_j,I)I_{C,avg|\,|}\), with voltage weighted over the current waveform. For either technology:
+\[
+P_{sw}=f_{sw}(E_{on}+E_{off}+E_{rec}),\qquad P_{gate}=Q_gV_{drive}f_{sw}
+\]
+Energies must be interpolated to actual bus voltage, event current, junction temperature and gate resistance/voltage. No automatic curve scaling is attempted. If Eon/Eoff already includes diode recovery, set separate Erec to zero. Eoss/Coss and reverse-recovery energy must be counted once only.
+
+### PWR-01 per-device worksheet
+
+| Element | Required waveform/curve input | Loss term |
+|---|---|---|
+| Bridge rectifier | Two conducting diode VF(Tj,I), rectified line-current waveform | Sum of each diode's \(\int v_F(i,T)i\,dt/T\) |
+| Boost switch | Switch-state current RMS, RDS(on)(Tj) or VCE(sat), Eon/Eoff at operating point, Qg | Conduction + switching + gate |
+| Boost diode | Off-state inductor current waveform, VF, Qrr/Erec or SiC capacitive energy | Conduction + one commutation term |
+| Boost inductor | DC/AC winding resistance, ripple spectrum, Bpk and core-loss curves | Copper + proximity/skin + core |
+| DC-link capacitor | 100/120-Hz and switching-harmonic current spectrum, ESR(f,T) | \(\sum I_{k,rms}^{2}ESR(f_k,T)\) |
+
+The current switched model does not yet export per-device switch/diode RMS and event-current histograms. That extraction is the next model step; no switch loss is inferred from line-current RMS alone.
+
+### PWR-02 per-device worksheet
+
+The AFE has six active switch positions and six antiparallel diode paths. Split transistor and diode conduction by switch state and current sign, then integrate RMS/average current over a complete grid cycle. Use each device's RDS(on)(Tj) or VCE(sat)(I,Tj), Eon/Eoff at its commutation current and gate charge. Add reactor copper/core and DC-link ESR losses separately. Do not multiply one phase loss by six: upper/lower duty, current polarity and commutation energy are not uniform.
+
+### Thermal estimate and limits
+
+The code's first-order series path is \(T_j=T_a+P_{loss}(R_{\theta JC}+R_{\theta CS}+R_{\theta SA})\). It is a single-device steady-state estimate. A common heatsink requires summing all device heat sources and a coupled thermal impedance/resistance matrix; transient overload requires Ztheta(t) or a validated Foster/Cauer network. No AEL thermal pass is claimed.
+
+Unit tests use synthetic numbers to verify arithmetic only. They are not candidate semiconductor data and must not be promoted to a BOM or SIMULATED design result.
