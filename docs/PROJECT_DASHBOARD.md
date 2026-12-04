@@ -1874,3 +1874,23 @@ Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 w
 - CI workflow now has exactly one C11 pcbnew diagnostic step and one diagnostic artifact path. The earlier KiCad 9.0.8 API error was missing \`FOOTPRINT.GetStackupMode()\`; the corrected script guards unsupported getters and still reports exact C11 property differences only after successful execution.
 - C11 property mismatch remains unidentified. Do not change original board/library, do not suppress warning, and do not call the diagnostic successful before inspecting the artifact and source-hash report.
 - Preserve verified e4c0bdaa baseline: 184/184 scaffold, free-first policy, KiCad 9.0.8 jobs passed, ERC 8/130, C11 disposable refresh 1→1, original PCB/library unchanged. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
+
+
+## 2026-12-04 — current engineering and CI status
+
+| Area | Latest evidence | Status |
+|---|---|---|
+| Branch / code | Code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` | <badge>CI pending</badge> |
+| Push #2375 / run `47296133083` | KiCad 9.0.8 and all model/switching/MNA jobs succeeded; scaffold 188 tests, 5 Chapter 07 equation-format subtest failures | Repaired; new run pending |
+| Push #2380 / run `47298530159` | Nine jobs queued at one-time inspection | Pending; no polling |
+| PR CI | No exact-head `pull_request` run returned for the new SHA | Not available at lookup |
+| C11 KiCad diagnostic | `FootprintNeedsUpdate=true`; disposable refresh mismatch 1→1; source hashes unchanged | Exact cause still unresolved |
+| ERC / DRC | ERC 8 errors / 130 warnings; DRC one C11 mismatch + 40 placement-stage unconnected pads | Not sign-off |
+| Academy Chapter 07 | Plain-text regenerative energy equations and a new formula regression test committed | Awaiting new CI |
+| PWR-02 model | Four capacitor headroom/regeneration tests authored; prior exact run's 188-test suite did not report them as failures | Awaiting new CI |
+
+### Immediate engineering work
+- C11 reporter diagnostic now requests full KiCad parity messages through `WX_STRING_REPORTER` when exposed by the installed SWIG API. Only temporary copies are loaded; original PCB/library must remain byte-identical.
+- Root CTRL-01 schematic references native CTRL-02 PWM/Trip and CTRL-03 current/voltage AFE child sheets. Keep pin-to-net contracts strict and connector/MPN assumptions explicitly provisional.
+- Eight ERC source contracts remain intentionally open. No guessed field supply, gate fault driver, temperature sensor, HV divider or AGND/GND tie.
+- PR #3/#4 remain Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
