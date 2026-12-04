@@ -26,3 +26,11 @@
 - Run #7 immutable hashes remain board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - Next: verify this closeout commit, inspect exact-head Push/PR once, inspect test logs/artifact, and continue curve digitization.
 - Safety: PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER. No local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
+
+
+
+## Follow-up closeout — 2026-12-04
+
+- Documentation closeout commit after the implementation commit: `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`.
+- One-time exact-head workflow lookup for `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`: Push run `47273173486` was pending; no exact-head PR workflow run was returned. No polling was performed. This is not a pass/fail result.
+- The preceding implementation commit is `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`; its newly added tests are awaiting an exact-head completed run. Parent SHA `c5b03ce4dcddd82522d0c054d053e4c88640c9a8` passed Push #2276 / 47270220372 and PR workflow / 47270226258, 179/179 scaffold tests; do not transfer that result to later commits.

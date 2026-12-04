@@ -1744,3 +1744,11 @@ All new IC and differential-network footprints remain blank. 5mΩ/2W shunts and 
 - Manufacturer curve sources are verified: C3M0025065D Rev.04 Figure 21 p.7; C3D16065A Rev.3 Figure 9 p.5; C3M0032120K1 Rev.2 Figure 21 p.7; C4D40120D Rev.10 Figure 9 p.5. Numeric single-pulse digitization, bounded Foster coefficients and fit residuals remain unfinished. Shared-heatsink mutual paths remain TBD.
 - Run #7 immutable generated-source hashes must remain board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944. The current branch tree is rechecked separately below.
 - PR #3/#4 remain Open/Draft/Unmerged. C11 Update Footprint from Library was not run because no disposable KiCad board/library pair and GUI/CLI workflow was available; original board is not modified. NO STACK / NO POWER; no local device access, external contact, energization, motor drive, flashing or HIL.
+
+
+
+## Follow-up closeout — 2026-12-04
+
+- Documentation closeout commit after the implementation commit: `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`.
+- One-time exact-head workflow lookup for `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`: Push run `47273173486` was pending; no exact-head PR workflow run was returned. No polling was performed. This is not a pass/fail result.
+- The preceding implementation commit is `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`; its newly added tests are awaiting an exact-head completed run. Parent SHA `c5b03ce4dcddd82522d0c054d053e4c88640c9a8` passed Push #2276 / 47270220372 and PR workflow / 47270226258, 179/179 scaffold tests; do not transfer that result to later commits.

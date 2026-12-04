@@ -1139,3 +1139,11 @@ The four-diode current classifier uses explicit line-voltage and line-current po
 | C4D40120D | Wolfspeed Rev.10 (2026-08), https://assets.wolfspeed.com/uploads/2023/12/Wolfspeed_C4D40120D_data_sheet.pdf | Figure 9, printed p.5 | Latest manufacturer revision verified; single-pulse curve digitization/Foster fit open |
 
 No Foster coefficients or residuals are published until traceable numeric curve points have been extracted from the log-log graphics. Long-time RθJC is not a multi-pole fit. Shared-heatsink mutual transfer paths remain TBD until separately sourced or measured.
+
+
+
+## Follow-up closeout — 2026-12-04
+
+- Documentation closeout commit after the implementation commit: `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`.
+- One-time exact-head workflow lookup for `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`: Push run `47273173486` was pending; no exact-head PR workflow run was returned. No polling was performed. This is not a pass/fail result.
+- The preceding implementation commit is `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`; its newly added tests are awaiting an exact-head completed run. Parent SHA `c5b03ce4dcddd82522d0c054d053e4c88640c9a8` passed Push #2276 / 47270220372 and PR workflow / 47270226258, 179/179 scaffold tests; do not transfer that result to later commits.
