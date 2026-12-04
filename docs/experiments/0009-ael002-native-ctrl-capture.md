@@ -82,3 +82,13 @@
 - Exact part review confirms current CTRL-02/03 child sheets are logical abstractions, not physical pinouts. ISO7741FDWR is DW-16 (current 3F/1R symbol has 12 pins and omits EN1/EN2); AMC1300BDWV DWV-8, OPA320AIDBVR DBV-5 and AMC1311BDWV DWV-8 (current AFE composite is 7 logical pins). Do not assign physical footprints until exact symbols, pin numbers and enable/shutdown states are mapped.
 - Shunt, RC and pull-down values remain AEL_ASSUMPTION; no approved current/thermal or ADC settling design. Isolation working voltage, creepage/clearance and environmental requirements remain TBD. Keep HV bus negative isolated from MCU AGND.
 - NO STACK / NO POWER; no physical assembly, power application, motor drive or HIL.
+
+## 2026-12-04 — package pin symbol tranche
+
+- Added hardware/kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym with four package-mapped symbols: ISO7741F DW-16, AMC1300B DWV-8, OPA320 DBV-5 and AMC1311B DWV-8.
+- Re-fetched library blob: 1a0e9eadd248a976fec9f68b7926181434fca00a. Pin counts verified from committed source: 16 / 8 / 5 / 8, with sequential physical pin numbers. Added evals/test_ael002_physical_symbol_pinmaps.py; the test asserts exact number/name mappings and enable/shutdown electrical input types. Python test has not yet run in CI for the final branch SHA.
+- Existing child-sheet symbols remain logical and unconnected to this new library. No physical symbol placement, netlist export or KiCad ERC/DRC result is claimed for this tranche. Footprints remain blank.
+- Analytical correction: 5 mΩ reaches ±250 mV at ±50 A, but a 2 W resistor at 5 mΩ is only 20 A RMS at 2 W before derating. A 50 A-peak sine dissipates 6.25 W average. Do not treat the AFE full-scale input as a shunt thermal rating.
+- AMC1300B output differential magnitude is nominally ±2.05 V at full-scale (gain 8.2); conceptual 0.70 attenuation + 1.65 V bias gives 0.215–3.085 V only for an illustrative 0–3.3 V ADC. AMC1311B divider ratios for 1.8 V input are 0.004737 (assumed 380 V) and 0.002769 (assumed 650 V). All remain MODEL_DERIVED / AEL_ASSUMPTION.
+- Official TI sources: ISO774x Rev.K SLLSEP4K; AMC1300 Rev.D SBAS895D; OPA320 Rev.F SBOS513F; AMC1311 Rev.C SBAS786C. URLs are listed in the CTRL-02/03 circuit design contract.
+- TI C2000Ware 26.02.00.00.LTS remains unavailable without export approval; no exact headers or target compile. Generated MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT pending bus contract. No TZ actions/routes. **NO STACK / NO POWER**.
