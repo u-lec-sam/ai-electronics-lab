@@ -785,3 +785,12 @@ TI C2000Ware 26.02.00.00.LTS exact headers remain export-approval gated. No targ
 - Run #7 immutable generated outputs remain the exact blobs previously re-fetched: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - CTRL-02 EN1/EN2 remain LOW to their respective grounds, without claiming gate-driver safety. CTRL-03 10k/6.98k networks, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider assumptions remain provisional. No footprints until package land patterns and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter before exact header hashes and compile-only validation. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table/default-OFF proof. **NO STACK / NO POWER**.
+
+
+## 2026-12-04 — next exact-head continuation
+
+Start by refreshing the active branch and PR #3/#4; keep both Open/Draft/Unmerged. Inspect Push and pull_request CI once each for the current HEAD. Do not poll or transfer results from older SHAs.
+
+Latest verified code correction before this docs checkpoint: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a`; UUID-test regex correction: `0bdf6f11585713db1ce70e735141fa67535058dd`. The earlier SHA `7e136ecbdff949d5fbf4f58440f5a82bd5935c1e` had scaffold success (both requested Python tests passed) but KiCad failure. Read its logs: strict validator missed RSH_U/V/W four-terminal pin maps; ERC found six dangling wires, duplicate UUIDs, two floating unused U203 inputs, and stale open-pin allowlist. These have been corrected in source and require exact-new-head CI verification.
+
+Continue Chapter 07 / source review and CTRL-02/03 validation in parallel. Preserve TI C2000Ware 26.02 LTS export gate, SW_INIT/MCAN restrictions, no TZ routing, no footprints before land-pattern/isolation review, provisional analog values, and immutable run #7 hashes. PR #3/#4 never merge. **NO STACK / NO POWER**.

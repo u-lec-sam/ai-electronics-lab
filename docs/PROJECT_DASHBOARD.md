@@ -1533,3 +1533,12 @@ All new IC and differential-network footprints remain blank. 5mΩ/2W shunts and 
 - Run #7 immutable generated outputs remain the exact blobs previously re-fetched: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - CTRL-02 EN1/EN2 remain LOW to their respective grounds, without claiming gate-driver safety. CTRL-03 10k/6.98k networks, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider assumptions remain provisional. No footprints until package land patterns and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter before exact header hashes and compile-only validation. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table/default-OFF proof. **NO STACK / NO POWER**.
+
+
+## 2026-12-04 exact-head CI diagnosis and correction
+
+- Exact SHA `7e136ecbdff949d5fbf4f58440f5a82bd5935c1e`: Push `47242525090` cancelled; PR `47243032836` failed. Scaffold job succeeded, including both requested physical-symbol and physical-sheet tests. KiCad job failed.
+- Root cause 1: strict netlist validator omitted all four pins for RSH_U/V/W, despite the 4-terminal Kelvin shunt symbols being present. Added 12 phase-current/Kelvin pin expectations.
+- Root cause 2: six orphan CTRL-02 wires and one orphan global label were present; source audit found two duplicate UUID values. Removed disconnected geometry. Tied unused U203 INC.5 and IND.11 to their own grounds per TI SSZT546. Corrected staged ERC allowlist to exact remaining external inputs and unresolved power pins.
+- Remaining warnings at failed SHA: 109 off-grid endpoints, 26 dangling external global labels and four same-local/global-label warnings. 40 unrouted pads remain placement-stage only.
+- Fix commits: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a`, `0bdf6f11585713db1ce70e735141fa67535058dd`. Exact-head CI for newer commits has not yet been confirmed. **NO STACK / NO POWER**.
