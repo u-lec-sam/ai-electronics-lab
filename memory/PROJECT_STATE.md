@@ -2630,3 +2630,11 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - One-time exact-head Push/PR lookup for code test SHA ee7fc48402d79cf2a4640ae8d4b92516f5d05f37 returned no runs. No polling; do not transfer older CI outcomes to descendants. Final docs SHA still requires one exact-head lookup.
 - TI C2000Ware 26.02.00.00.LTS exact headers remain unavailable because official download requires export approval. No epwm.h/mcan.h hashes, target adapter or compile-only target result. No substitution with 26.00 STS.
 - Firmware/safety constraints unchanged: bypass generated Board_init() / MCAN_SYSCFG_init(); FD/BRS/loopback OFF; bounded waits; remain SW_INIT until bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table and verified hardware default-OFF. Preserve run #7 blobs: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5, board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819, pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944. **NO STACK / NO POWER**.
+
+## Final checkpoint before session closeout — 2026-12-04
+
+- Refreshed branch HEAD before this checkpoint: b2a5f5f57bd521435dd83b2a6b63c74b40e9e144. PR #3 was Open/Draft on this branch; PR #4 was Open/Draft on agent/mandatory-session-closeout at f2c0ca7570818bd2298aad096bed03217123d9d1. Neither was merged.
+- One-time exact-head Push and pull_request run lookups for b2a5f5f57bd521435dd83b2a6b63c74b40e9e144 both returned no runs. No polling. Therefore the new Python sheet regression, KiCad hierarchical netlist export, ERC and DRC are not claimed as executed.
+- Final source-level authoring audit re-fetched current CTRL-02/03 sheets and confirmed balanced S-expressions, 3 ISO7741F instances / 48 pin refs / 48 coordinate labels, 3 AMC1300B + 4 OPA320 + 1 AMC1311B instances, 16 differential-network resistors, and 52/52 labelled physical AFE IC pins.
+- Run #7 immutable generated blobs remain unchanged: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- Exact C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no epwm.h/mcan.h hashes, target adapter or compile-only target result. Firmware safe-park rules and NO STACK / NO POWER remain unchanged.
