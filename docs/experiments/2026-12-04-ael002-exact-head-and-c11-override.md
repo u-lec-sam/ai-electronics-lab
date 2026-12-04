@@ -42,3 +42,26 @@ The 10 ERC errors map to these physical pins and nets in the exported netlist:
 | CTRL-03 | U3VBUS / 2 | VBUS_DIVIDER_HV_P_TBD | pin_not_driven | Actual bus divider input network and high-voltage sensing boundary |
 
 These findings are not all the same problem: some are genuinely undefined external signal sources, while others are power-input pins whose rail source is intentionally still TBD. Resolve each by tracing the datasheet pin role, net, source circuit and power-domain boundary. Do not suppress ERC globally, change physical pin electrical types to force a pass, or add arbitrary PWR_FLAGs. Where a source is intentionally not yet designed, keep the interface explicitly TBD and document the remaining ERC status.
+
+
+## 2026-12-04 — return-domain ERC triage and exact-head CI failure
+
+### Exact failure cause
+Push run `47290012755` and PR run `47290021574` both failed only the scaffold job. All eight other jobs, including KiCad 9.0.8, PWR model, Qrr, post-Qrr, RK4, Lian, resistive event and active-set MNA passed. Scaffold ran 183 tests; `test_free_first_no_charge_policy_is_explicit` passed. The sole failing subtest was `test_ael002_product_design_artifact_contract`: root README no longer contained the exact invariant phrase `네이티브 KiCad`. Restored the required wording; no test was weakened.
+
+### Pin-level source review
+- ISO7741F DW-16 pin 11 is IND, the reverse-direction **input** (field/gate side to MCU side); pins 1/2/8 are VCC1/GND1; pins 9/15/16 are GND2/GND2/VCC2. TI Rev.K Figure 4-2/Table 4-1. Thus U201/U202 IND requires a real gate-driver fault output; not invented.
+- AMC1300B DWV-8 pin 1 VDD1 and pin 4 GND1 are floating/high-side supply/return; pin 5 GND2 is the low-side MCU analog return; pin 8 VDD2 is low-side 3.3 V. TI Rev.D Figure 6-1/Table 6-1.
+- AMC1311B DWV-8 pin 2 IN is the high-impedance bus-divider input; pin 1 VDD1 and pin 4 GND1 are high-side supply/return. TI Rev.C Figure 6-1/Table 6-1.
+- U1 pin17 is ADC input A2/B6/C9 with no selected sensor/conditioning source.
+- The exact exported netlist showed the root local AGND net was separate from the child global AGND; the MCU-side AMC GND2 pins were consequently floating from VSSA/AGND. The MCU-side ISO7741F GND1 net GND_MCU was also separate from the root MCU GND source.
+
+### Implemented schematic correction (awaiting new exact-head KiCad run)
+- CTRL-02: changed the ten MCU-side GND_MCU global labels to GND, joining ISO7741F GND1/EN1 return to the existing MCU GND source. The isolated GND2 remains separate as GND_GATE_ISO_TBD.
+- CTRL-01 root: converted six local AGND labels to global AGND, joining child AFE GND2 to MCU VSSA/VREFLO and C11 analog return. AGND remains distinct from digital GND; no AGND-GND short was introduced.
+- Removed the now-obsolete ERC exception for U201 pin2 and U3U pin5. The expected remaining open-source ERC errors are eight: U1/17, U201/9, U201/11, U201/16, U202/11, U3U/1, U3U/4 and U3VBUS/2.
+- Added regression assertions for hierarchical MCU GND/AGND continuity and updated netlist pin contracts.
+- CI failure on prior SHA is fixed in README wording; exact-head re-run is required. No ERC pass claimed yet.
+
+### C11 controlled-copy experiment
+KiCad CLI and pcbnew are unavailable in the current chat container. The original PCB and library remain untouched. The actual disposable-copy Update Footprint from Library + DRC comparison has **not** been executed; the prior static geometry comparison is not sufficient to clear the mismatch. Continue only in the KiCad 9.0.8 runner using a temporary copy of both board and footprint library, capture before/after DRC and byte-level original-file hashes.
