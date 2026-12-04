@@ -229,3 +229,32 @@ Datasheet provenance:
 - AMC1311x Rev. C SBAS786C, §6: https://www.ti.com/lit/ds/symlink/amc1311.pdf
 
 All calculations retain explicit assumption/provenance status. No shunt rating, ADC range, divider resistor, isolation rating, enable polarity or physical footprint is approved. Keep MCU AGND separate from field-side GND1. **NO STACK / NO POWER**.
+
+## 2026-12-04 — CTRL-02/03 physical child-sheet migration
+
+### Native CAD changes
+
+- CTRL-02 replaced the three 12-pin logical 3F/1R symbols with three ISO7741F DW-16 physical symbols. U201–U203 now expose all 48 package pins and direct pin-coordinate global labels.
+- EN1 (pin 7) is tied to MCU-side GND; EN2 (pin 10) is tied to field-side GND. Both domains are commanded disabled/high-impedance. This is not a gate-driver safety proof; external bias and the selected driver's truth table remain required.
+- CTRL-03 replaced four logical composites with three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 symbols. This includes an OPA320 stage for the AMC1311B differential output before the single-ended MCU ADC placeholder.
+- Each of four channels (phase U/V/W and VBUS) now has a four-resistor difference network: 10 kΩ / 6.98 kΩ / 10 kΩ / 6.98 kΩ. These are AEL_ASSUMPTION values, ratio 0.698; ADC_BIAS_1V65_TBD has no source circuit yet.
+- AMC1311B SHTDN pin 3 is tied LOW to field-side GND1 to keep measurement enabled. The HV divider remains TBD; no field-side ground is tied to MCU AGND.
+- New physical library registration is present in hardware/sym-lib-table and in the CI global KiCad symbol table. KiCad symbol SVG export step includes the library.
+- Footprints remain blank for all new physical ICs and the 16 added difference-network resistors. Existing 5 mΩ / 2 W shunts and 100 Ω / 1 nF ADC RC parts remain unapproved assumptions.
+
+### Source-level verification
+
+- S-expression/string-balance audit: CTRL-02, CTRL-03 and physical symbol library all balanced.
+- Coordinate audit: CTRL-02 48/48 package pins have a named net label; CTRL-03 3×8 AMC1300B + 1×8 AMC1311B + 4×5 OPA320 = 52/52 physical pins have named net labels. The 16 added resistor instances have both terminals labelled.
+- Added evals/test_ael002_ctrl02_ctrl03_physical_sheets.py to assert all package pin coordinates/net names, enable defaults, field/MCU ground separation, four matched resistor networks, no old logical composite and root ADC net names.
+- Updated scripts/validate_ael002_netlist.py to assert the full physical package pin-to-net map and all added component references after the hierarchical KiCad netlist export.
+- Updated .github/workflows/ci.yml to register and export the new symbol library in the KiCad CLI container.
+- **No actual KiCad CLI export, hierarchical netlist, ERC/DRC, Python test execution or exact-head CI success is claimed.** Exact-head run lookup for the code test commit returned no Push or PR runs; do not transfer results from the previous SHA.
+
+### Outstanding design gates
+
+- Verify exact TI land patterns and isolation geometry before any footprint assignment.
+- Obtain exact C2000Ware 26.02.00.00.LTS headers through authorized access; no epwm.h/mcan.h hashes or target compile.
+- Keep generated Board_init/MCAN_SYSCFG_init bypass, FD/BRS/loopback OFF, bounded waits and SW_INIT pending bus contract.
+- No TZA/TZB or TZ route until exact gate-driver MPN/truth table and hardware default-OFF proof.
+- **NO STACK / NO POWER**; no assembly, energization, motor drive, flashing or HIL.
