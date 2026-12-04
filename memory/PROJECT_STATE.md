@@ -1,3 +1,15 @@
+## Exact-head validation checkpoint — 2026-12-04 — `ffcb42524d8d1f516e66a567938eabdf3cbdfe0f`
+
+- Branch `agent/ael-002-48v-modular-servo-brief`; tree `74bbd0f14b8758fadacde569867f7aca6a4311ef`. Push #2234 / run `47253248546` and PR #2235 / run `47253256037` both completed successfully on this exact SHA; each event inspected once, no polling.
+- Scaffold: 156 tests passed. CTRL-03 physical-sheet checks passed (four matched differential networks, separate Field/MCU grounds, four-terminal shunt contract, physical device/every-pin nets, root ADC hierarchy). CTRL-01 TI SPRSP61C Rev.C symbol/CSV passed 100/100. Four physical symbol pinmaps passed: AMC1300B DWV8, AMC1311B DWV8, ISO7741F DW16, OPA320 DBV5. CTRL-02 verified three ISO7741 instances with all 16 pin nets and separate disabled enable/power domains.
+- PWR-01/PWR-02 40→80 samples/switching-period convergence passed. PWR-01 relative limits: inductor peak 2%, RMS 0.5%, bus min/max 0.1%; PWR-02 phase RMS 1.5%, peak 1%. Numerical ideal-model evidence only.
+- KiCad CLI 9.0.8: 260 full-hierarchy pin-to-net assignments across 59 components; U1 pins 1..100 complete. Schematic-to-native-PCB cross-check: 70 assignments across 14 footprints match; no copper routing.
+- Both Push and PR artifact ZIPs inspected: exported netlist, ERC and DRC reports. ERC 141 messages (10 documented errors, 131 warnings); 24 dangling external labels and 103 off-grid warnings remain. DRC one C11 `AEL_Passives/C_0805_2012Metric` local-override warning and 40 unconnected pads; no hard geometry/clearance/silkscreen errors. Keep the C11 discrepancy visible pending footprint-library geometry review; 40 unrouted pads are expected at this NO STACK checkpoint.
+- Run #7 blobs match exactly: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- No demonstrated failing test; no code/test weakening or change. Firmware remains host-policy validated only; exact C2000Ware 26.02.00.00.LTS package/header approval and target compile remain gates. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**; no local access, external contact, assembly, routing, energization, motor drive, flashing or HIL.
+- Next: inspect C11 library-vs-instance geometry; extend switching loss/thermal models only with exact MPN/source data; maintain CTRL-01/02/03 pin and firmware traceability; continue Chapter 07 worked examples.
+
+
 
 ## Final checkpoint for current code tree — 2026-12-04
 

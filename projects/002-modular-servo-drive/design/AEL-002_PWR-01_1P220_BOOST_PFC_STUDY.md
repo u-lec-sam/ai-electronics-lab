@@ -1,3 +1,14 @@
+## Exact-head validation checkpoint — 2026-12-04 — `ffcb42524d8d1f516e66a567938eabdf3cbdfe0f`
+
+- Push #2234 / run `47253248546` and PR #2235 / run `47253256037`: both exact-SHA runs completed successfully; each inspected once, no polling.
+- Scaffold 156/156 passed. CTRL-03 physical-sheet tests passed for four matched differential networks, Field/MCU ground separation, four-terminal Kelvin shunt contract, physical device/every-pin nets and root ADC hierarchy. CTRL-01 symbol-to-TI SPRSP61C Rev.C CSV: 100/100 package pins matched. Four physical pinmap tests passed (AMC1300B DWV8, AMC1311B DWV8, ISO7741F DW16, OPA320 DBV5). CTRL-02 three ISO7741 instances: all 16 pin nets each, enable/power domains separate and disabled.
+- PWR-01/PWR-02 switched-model 40→80 samples/switching-period convergence passed. Limits: PWR-01 inductor peak 2%, RMS 0.5%, bus min/max 0.1%; PWR-02 phase RMS 1.5%, peak 1%.
+- KiCad 9.0.8 strict netlist: 260 pin-to-net assignments / 59 components, U1 pins 1..100 complete. Schematic-to-PCB check: 70 assignments / 14 footprints match. No copper routing.
+- Artifact reports: ERC 141 messages (10 documented errors, 131 warnings; 24 dangling external labels, 103 off-grid warnings); DRC one C11 local-override footprint mismatch warning and 40 unconnected pads; no hard geometry/clearance/silkscreen errors. C11 requires explicit library-vs-instance geometry review; do not silently suppress. Forty unrouted pads are expected at this placement-only stage.
+- Run #7 hashes preserved and re-fetched: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- No failing test was demonstrated. Firmware target compilation remains blocked on exact C2000Ware 26.02.00.00.LTS headers/package approval; no target build or hardware claim. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
 
 ## Latest continuation — CTRL-01 package-pin audit and exact-head CI — 2026-12-04
 
