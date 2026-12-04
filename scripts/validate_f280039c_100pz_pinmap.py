@@ -95,7 +95,7 @@ def validate_symbol_pin_names(by_pin: dict[int, dict[str, str]]) -> None:
     source = SYMBOL.read_text(encoding="utf-8")
     block = symbol_block(source, "TMS320F280039C_PZ_1_1")
     entries = re.findall(
-        r'\(pin [^\\n]*\(name "([^"]+)"[^\\n]*\(number "(\\d+)"',
+        r'\(pin [^\n]*\(name "([^"]+)"[^\n]*\(number "(\d+)"',
         block,
     )
     assert len(entries) == 100, f"expected 100 symbol pins, got {len(entries)}"
