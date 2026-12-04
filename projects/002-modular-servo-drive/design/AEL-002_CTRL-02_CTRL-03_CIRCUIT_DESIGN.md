@@ -133,3 +133,115 @@ The portable CTRL-01 runtime callbacks are now mapped to the existing CTRL-02/03
 - Diagnostics: verify analog reference, AFE-side supply, sensor open/short behavior and fault returns before READY_DISABLED.
 
 The runtime core deliberately does not invent ADC scaling, bus thresholds, current limits, temperature limits or encoder standards. Existing 5-mΩ/2-W shunt, 100-Ω/1-nF ADC filter and composite AFE values remain assumptions/candidates pending selected-part datasheets and acquisition/thermal calculations.
+
+
+## 4. Physical package pin mapping — datasheet cross-check, 2026-12-04
+
+This section replaces the earlier logical-only pin placeholders as the source of truth for symbol pin numbers. It does **not** authorize a footprint, BOM, routing, power-up or gate-driver interface. All pin numbers below are top-view package pin numbers from the cited TI datasheets.
+
+### 4.1 ISO7741F, DW 16-pin — CTRL-02
+
+Exact candidate orderable: ISO7741FDWR. Package class: DW, 16-pin wide-body SOIC. The ISO7741 channel arrangement is 3 forward channels (side 1 → side 2) plus 1 reverse channel (side 2 → side 1).
+
+| Pin | Name | Electrical role | Direction / domain |
+|---:|---|---|---|
+| 1 | VCC1 | Supply | MCU-side |
+| 2, 8 | GND1 | Ground | MCU-side |
+| 3 | INA | Input A | MCU → field |
+| 4 | INB | Input B | MCU → field |
+| 5 | INC | Input C | MCU → field |
+| 6 | OUTD | Output D | Field → MCU |
+| 7 | EN1 | Output enable 1 | Controls side-1 output (OUTD) |
+| 9, 15 | GND2 | Ground | Field-side |
+| 10 | EN2 | Output enable 2 | Controls side-2 outputs (OUTA/B/C) |
+| 11 | IND | Input D | Field → MCU |
+| 12 | OUTC | Output C | MCU → field |
+| 13 | OUTB | Output B | MCU → field |
+| 14 | OUTA | Output A | MCU → field |
+| 16 | VCC2 | Supply | Field-side |
+
+The signal pin mapping is A: 3→14, B: 4→13, C: 5→12, D: 11→6. EN1=7 and EN2=10 were absent from the previous 12-pin logical symbol; that symbol is not package-compatible and must not receive a footprint.
+
+**Enable semantics:** TI states the side's output pins are enabled when its EN input is HIGH or OPEN, and become high-impedance when EN is LOW. Therefore the safe design candidate is to provide a defined LOW bias for both EN1 and EN2 on their own ground domains, and to require an explicit, hardware-qualified enable path before either can go HIGH. This is not yet a verified safe state: the external gate-driver input truth table and its own bias network must establish that isolator high-impedance cannot cause switching. Do not infer LOW=OFF or Hi-Z=OFF. The exact ISO7741F fail-safe output behavior and power sequencing must also be checked in the selected suffix/revision datasheet before sign-off.
+
+For the current three-device allocation:
+- U201 and U202: six PWM commands on forward channels A/B/C; one independent fault return on reverse channel D per device.
+- U203: GATE_EN and TRIP_LATCH_CLEAR on two forward channels; one forward spare; reverse channel reserved.
+- EN1/EN2 and supply pins are explicit on all three symbols. No channel is silently repurposed as a safety latch or hardware inhibit.
+
+### 4.2 AMC1300B, DWV 8-pin — CTRL-03 phase current
+
+| Pin | Name | Electrical role |
+|---:|---|---|
+| 1 | VDD1 | Isolated field-side supply |
+| 2 | INP | Differential shunt input, noninverting |
+| 3 | INN | Differential shunt input, inverting |
+| 4 | GND1 | Field-side analog ground |
+| 5 | GND2 | MCU-side analog ground |
+| 6 | OUTN | Differential output, inverting |
+| 7 | OUTP | Differential output, noninverting |
+| 8 | VDD2 | MCU-side supply |
+
+AMC1300B is the B-grade device; do not silently substitute AMC1300 (non-B), because supply and accuracy specifications differ. The AMC1300 family has a ±250 mV differential input range and nominal fixed gain 8.2. The exact input common-mode/current path requirement must be honored: TI requires either INP or INN to have a DC current path to GND1. Shunt placement (low-side, inline or other) and field-side reference remain TBD; this interface cannot be connected to an arbitrary phase node.
+
+### 4.3 OPA320, DBV 5-pin — differential-to-single-ended stage
+
+| Pin | Name | Electrical role |
+|---:|---|---|
+| 1 | OUT | Output to ADC conditioning |
+| 2 | V− | Lowest supply |
+| 3 | +IN | Noninverting input |
+| 4 | −IN | Inverting input |
+| 5 | V+ | Highest supply |
+
+OPA320 is a single-channel RRIO amplifier, not a differential amplifier by itself. The schematic must show a four-resistor matched-ratio difference stage (or another explicitly justified topology) that converts AMC1300B OUTP/OUTN into a single-ended ADC signal with a defined midscale bias. A 7-pin AMC1300B+OPA320 composite symbol is not a physical device and must be split into two exact symbols plus the resistor network.
+
+### 4.4 AMC1311B, DWV 8-pin — CTRL-03 DC-link voltage
+
+| Pin | Name | Electrical role |
+|---:|---|---|
+| 1 | VDD1 | High-side / bus-side supply |
+| 2 | IN | High-impedance analog input |
+| 3 | SHTDN | Shutdown input, active HIGH; internal pull-up, 100 kΩ typical |
+| 4 | GND1 | High-side analog ground |
+| 5 | GND2 | MCU-side analog ground |
+| 6 | OUTN | Inverting output |
+| 7 | OUTP | Noninverting output |
+| 8 | VDD2 | MCU-side supply |
+
+SHTDN must not be treated as an unspecified NC: its internal pull-up means an open pin requests shutdown. If measurement is required, its LOW/enable policy must be explicit and referenced to GND1; controlled enable and default-shutdown are preferred until the isolated supply and diagnostic policy are defined. The 2-V input range is not the DC-link voltage range; an external divider and protection network are mandatory.
+
+### 4.5 Provenance-tagged first-order calculations
+
+The following are analytical checks, not approved ratings or component values. They retain the current 5 mΩ shunt and 380/650 V DC-link examples only as `AEL_ASSUMPTION`.
+
+**Current shunt and AMC1300B input:**
+- `V_SHUNT = I × R_SHUNT`.
+- With `R_SHUNT = 5 mΩ`, the AMC1300B ±250 mV input limit corresponds to `I_PEAK = 0.250 / 0.005 = 50 A` (MODEL_DERIVED from the assumed shunt and datasheet input range).
+- At 50 A instantaneous current, `P = I²R = 12.5 W`. For a 50 A-peak sine, `I_RMS = 35.36 A` and average shunt loss is `I_RMS²R = 6.25 W`.
+- A nominal 2 W shunt at 5 mΩ corresponds to only `I_RMS = sqrt(2/0.005) = 20 A` at 2 W dissipation, before temperature, PCB copper, pulse-energy and derating corrections. Therefore “5 mΩ / 2 W” is not consistent with continuous 50 A-peak sinusoidal operation. Pulse overload capability requires the selected shunt's pulse curve and thermal model; no overload claim is made.
+
+**AMC1300B output and ADC conditioner:**
+- Nominal differential output magnitude at full ±250 mV input is `8.2 × 0.250 = ±2.05 V` (MODEL_DERIVED; confirm output common-mode/headroom and exact device grade).
+- For an illustrative 3.3 V ADC only, choose a conceptual midscale bias `V_BIAS = 1.65 V` and differential attenuation `k = 0.70`: `V_ADC = 1.65 V + 0.70 × V_DIFF`, yielding approximately 0.215…3.085 V for ±2.05 V differential input. This is an illustrative headroom exercise, not a selected resistor ratio or confirmed F280039C ADC range. Actual resistor matching, amplifier input/output headroom, noise, bandwidth, source impedance, ADC acquisition and protection must be calculated together.
+
+**AMC1311B divider starting equation:**
+- `V_IN = V_BUS × R_BOTTOM / (R_TOP + R_BOTTOM)`.
+- For a MODEL_DERIVED 90%-of-full-scale target of 1.8 V into a 2.0 V input at assumed 380 V and 650 V buses, the divider ratios are respectively `1.8/380 = 0.004737` and `1.8/650 = 0.002769`.
+- These are different input-variant design points, not a common released divider. Resistor count/series voltage rating, working voltage, power, tolerance, surge/transient protection, input impedance, fault-open behavior, creepage/clearance and calibration remain to be solved. The 380 V and 650 V values remain product-baseline assumptions, not confirmed LS ratings.
+
+### 4.6 Mandatory symbol and capture acceptance checks
+
+1. Replace the CTRL-02 12-pin logical isolator with a 16-pin ISO7741F symbol including EN1/EN2 and exact pin numbers 1–16. Preserve three-forward/one-reverse signal direction.
+2. Split each CTRL-03 composite into exact AMC1300B 8-pin, OPA320 5-pin and AMC1311B 8-pin symbols; show all supplies, grounds, shutdown and analog pins.
+3. Keep MCU AGND/GND2 separate from field-side GND1. Never bridge the isolation barrier with a net label or accidental global ground.
+4. Keep footprints blank until the exact orderable suffix, package drawing/land pattern and board isolation geometry are independently checked.
+5. Add strict netlist tests for every physical symbol pin and intentional NC. A successful hierarchy-label audit is not a substitute for exported pin-to-net validation.
+6. Leave gate-driver output bias, EN1/EN2 resistor values, shunt rating, ADC RC values and bus-divider resistor values as TBD/AEL_ASSUMPTION until the missing electrical contracts are supplied.
+
+### Datasheet sources
+
+- TI, ISO774x datasheet Rev. K, SLLSEP4K, §4 Figures 4-2 and Table 4-1: https://www.ti.com/lit/ds/symlink/iso7741.pdf
+- TI, AMC1300 datasheet Rev. D, SBAS895D, §6 Figure 6-1 and Table 6-1: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- TI, OPA320 datasheet Rev. F, SBOS513F, §5 Figure 5-1 and Table 5-1: https://www.ti.com/lit/ds/symlink/opa320.pdf
+- TI, AMC1311x datasheet Rev. C, SBAS786C, §6 Figure 6-1 and Table 6-1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
