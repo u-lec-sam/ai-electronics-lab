@@ -994,3 +994,8 @@ Continue AI Electronics Lab from the latest verified branch HEAD. Refresh branch
 
 ### Next
 Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Trace the ten exact ERC undriven input/power-pin findings; do not blanket-add power flags or suppress rules. Continue C11 only with KiCad 9.0.8 disposable-copy update/DRC comparison. Do not modify unrelated circuit data.
+
+
+## Canonical next-task prompt — post-verification documentation update
+
+Continue AI Electronics Lab from the exact latest branch HEAD; refresh the branch, PR #3/#4 and exact-head Push/PR CI once each, without polling. Last verified implementation SHA `d45b85c61e2f4c1a7ab5e5fccdcf02ba7c93c172`: Push #2294 / run 47287910471 and PR #2295 / run 47287917977 passed; both scaffold jobs passed 183/183 including `test_free_first_no_charge_policy_is_explicit`; all nine jobs passed. The following documentation-only commits correct stale CTRL-02/03 capture status, add Chapter 07 event-convergence teaching, and record the C11 static geometry comparison; their exact-head CI must be checked before claiming them validated. Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Resolve ERC findings by exact pin tracing, not blanket waivers. C11 KiCad Update Footprint/DRC comparison remains pending because KiCad CLI is unavailable in the current execution environment; no original board/library changes. Keep PR #3/#4 Open/Draft/Unmerged, NO-CHARGE, NO STACK / NO POWER, no local-device access, no external contact. Re-fetch all changed files and record exact SHA and CI.
