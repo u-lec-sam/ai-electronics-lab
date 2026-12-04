@@ -1,0 +1,308 @@
+"""Strict package-pin/net-label and isolation-domain checks for CTRL-02/03."""
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HW = ROOT / "projects/002-modular-servo-drive/hardware"
+CTRL02 = HW / "CTRL-02_PWM_TRIP.kicad_sch"
+CTRL03 = HW / "CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch"
+ROOT_SCH = HW / "AEL-002_CONTROL_BOARD.kicad_sch"
+SYMBOL_TABLE = HW / "sym-lib-table"
+
+def block_at(source: str, start: int) -> str:
+    depth = 0
+    quoted = False
+    escaped = False
+    for index in range(start, len(source)):
+        char = source[index]
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return source[start:index + 1]
+    raise AssertionError("unterminated KiCad S-expression")
+
+def blocks(source: str, marker: str) -> list[str]:
+    found = []
+    offset = 0
+    while True:
+        start = source.find(marker, offset)
+        if start < 0:
+            return found
+        item = block_at(source, start)
+        found.append(item)
+        offset = start + len(item)
+
+def labels_by_coordinate(source: str) -> dict[tuple[float, float], set[str]]:
+    result: dict[tuple[float, float], set[str]] = {}
+    pattern = re.compile(
+        r'\(global_label "([^"]+)"[\s\S]*?\(at ([\d.]+) ([\d.]+) ([\d.]+)\)'
+    )
+    for name, x, y, _rotation in pattern.findall(source):
+        key = (round(float(x), 2), round(float(y), 2))
+        result.setdefault(key, set()).add(name)
+    return result
+
+def instance_blocks(source: str, lib_id: str) -> list[str]:
+    return [
+        item for item in blocks(source, "(symbol (lib_id")
+        if f'(lib_id "{lib_id}")' in item
+    ]
+
+def ref_of(instance: str) -> str:
+    match = re.search(r'\(property "Reference" "([^"]+)"', instance)
+    if not match:
+        raise AssertionError("symbol instance has no Reference")
+    return match.group(1)
+
+def at_of(instance: str) -> tuple[float, float]:
+    match = re.search(r'\(at ([\d.]+) ([\d.]+) [\d.]+\)', instance)
+    if not match:
+        raise AssertionError("symbol instance has no coordinate")
+    return float(match.group(1)), float(match.group(2))
+
+def pin_numbers(instance: str) -> set[int]:
+    return {int(value) for value in re.findall(r'\(pin "(\d+)"', instance)}
+
+def assert_balanced(test: unittest.TestCase, source: str) -> None:
+    depth = 0
+    quoted = False
+    escaped = False
+    for char in source:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            test.assertGreaterEqual(depth, 0)
+    test.assertEqual(depth, 0)
+    test.assertFalse(quoted)
+
+def expect_pin_labels(
+    test: unittest.TestCase,
+    labels: dict[tuple[float, float], set[str]],
+    center: tuple[float, float],
+    coordinates: dict[int, tuple[float, float]],
+    expected: dict[int, str],
+) -> None:
+    cx, cy = center
+    test.assertEqual(set(coordinates), set(expected))
+    for pin, net in expected.items():
+        dx, dy = coordinates[pin]
+        point = (round(cx + dx, 2), round(cy - dy, 2))
+        test.assertIn(net, labels.get(point, set()), f"pin {pin} at {point} should be {net}")
+
+ISO_PINS = {
+    1: (-15.24, 8.89), 2: (-15.24, 6.35), 3: (-15.24, 3.81),
+    4: (-15.24, 1.27), 5: (-15.24, -1.27), 6: (-15.24, -3.81),
+    7: (-15.24, -6.35), 8: (-15.24, -8.89), 9: (15.24, -8.89),
+    10: (15.24, -6.35), 11: (15.24, -3.81), 12: (15.24, -1.27),
+    13: (15.24, 1.27), 14: (15.24, 3.81), 15: (15.24, 6.35),
+    16: (15.24, 8.89),
+}
+AMC_PINS = {
+    1: (-15.24, 3.81), 2: (-15.24, 1.27), 3: (-15.24, -1.27),
+    4: (-15.24, -3.81), 5: (15.24, -3.81), 6: (15.24, -1.27),
+    7: (15.24, 1.27), 8: (15.24, 3.81),
+}
+OPA_PINS = {
+    1: (15.24, 1.27), 2: (0, -15.24), 3: (-15.24, -1.27),
+    4: (-15.24, 3.81), 5: (0, 15.24),
+}
+
+class Ctrl02PhysicalSheetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.source = CTRL02.read_text(encoding="utf-8")
+        cls.labels = labels_by_coordinate(cls.source)
+
+    def test_three_iso7741_instances_have_all_16_pin_nets(self) -> None:
+        devices = {ref_of(x): x for x in instance_blocks(
+            self.source, "AEL-002_CTRL02_CTRL03:ISO7741F_DW16"
+        )}
+        self.assertEqual(set(devices), {"U201", "U202", "U203"})
+        expected = {
+            "U201": {
+                1: "+3V3_MCU", 2: "GND_MCU", 3: "PWM_UH_MCU",
+                4: "PWM_UL_MCU", 5: "PWM_VH_MCU", 6: "GATE_FAULT_A_MCU",
+                7: "GND_MCU", 8: "GND_MCU", 9: "GND_GATE_ISO_TBD",
+                10: "GND_GATE_ISO_TBD", 11: "GATE_FAULT_A_ISO",
+                12: "PWM_VH_ISO", 13: "PWM_UL_ISO", 14: "PWM_UH_ISO",
+                15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
+            },
+            "U202": {
+                1: "+3V3_MCU", 2: "GND_MCU", 3: "PWM_VL_MCU",
+                4: "PWM_WH_MCU", 5: "PWM_WL_MCU", 6: "GATE_FAULT_B_MCU",
+                7: "GND_MCU", 8: "GND_MCU", 9: "GND_GATE_ISO_TBD",
+                10: "GND_GATE_ISO_TBD", 11: "GATE_FAULT_B_ISO",
+                12: "PWM_WL_ISO", 13: "PWM_WH_ISO", 14: "PWM_VL_ISO",
+                15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
+            },
+            "U203": {
+                1: "+3V3_MCU", 2: "GND_MCU", 3: "GATE_EN_MCU",
+                4: "TRIP_LATCH_CLEAR_MCU", 5: "SPARE_FWD_MCU",
+                6: "SPARE_FAULT_MCU", 7: "GND_MCU", 8: "GND_MCU",
+                9: "GND_GATE_ISO_TBD", 10: "GND_GATE_ISO_TBD",
+                11: "SPARE_FAULT_ISO", 12: "SPARE_FWD_ISO",
+                13: "TRIP_LATCH_CLEAR_ISO", 14: "GATE_EN_ISO",
+                15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
+            },
+        }
+        for ref, instance in devices.items():
+            self.assertEqual(pin_numbers(instance), set(range(1, 17)), ref)
+            self.assertIn('(property "Footprint" ""', instance, ref)
+            expect_pin_labels(self, self.labels, at_of(instance), ISO_PINS, expected[ref])
+
+    def test_enable_and_power_domains_are_separate_and_disabled(self) -> None:
+        devices = instance_blocks(self.source, "AEL-002_CTRL02_CTRL03:ISO7741F_DW16")
+        for instance in devices:
+            cx, cy = at_of(instance)
+            # EN1 pin 7 and EN2 pin 10 are both tied LOW to their own local grounds.
+            self.assertIn("GND_MCU", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
+            self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
+            self.assertNotIn("GND_GATE_ISO_TBD", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
+            self.assertNotIn("GND_MCU", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
+        self.assertNotIn("AEL_CTRL:ISO_3F1R", self.source)
+
+    def test_embedded_and_project_library_registration(self) -> None:
+        self.assertIn('(symbol "AEL-002_CTRL02_CTRL03:ISO7741F_DW16"', self.source)
+        table = SYMBOL_TABLE.read_text(encoding="utf-8")
+        self.assertIn('name "AEL-002_CTRL02_CTRL03"', table)
+        self.assertIn('kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym', table)
+        assert_balanced(self, self.source)
+
+class Ctrl03PhysicalSheetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.source = CTRL03.read_text(encoding="utf-8")
+        cls.labels = labels_by_coordinate(cls.source)
+
+    def test_physical_device_counts_and_every_pin_net(self) -> None:
+        amcs = {ref_of(x): x for x in instance_blocks(
+            self.source, "AEL-002_CTRL02_CTRL03:AMC1300B_DWV8"
+        )}
+        opas = {ref_of(x): x for x in instance_blocks(
+            self.source, "AEL-002_CTRL02_CTRL03:OPA320_DBV5"
+        )}
+        bus = {ref_of(x): x for x in instance_blocks(
+            self.source, "AEL-002_CTRL02_CTRL03:AMC1311B_DWV8"
+        )}
+        self.assertEqual(set(amcs), {"U3U", "U3V", "U3W"})
+        self.assertEqual(set(opas), {"U4U", "U4V", "U4W", "U4VBUS"})
+        self.assertEqual(set(bus), {"U3VBUS"})
+        channels = {
+            "U": ("SHUNT_U_P", "SHUNT_U_N", "IA"),
+            "V": ("SHUNT_V_P", "SHUNT_V_N", "IB"),
+            "W": ("SHUNT_W_P", "SHUNT_W_N", "IC"),
+        }
+        for phase, (shp, shn, prefix) in channels.items():
+            amc = amcs["U3" + phase]
+            self.assertEqual(pin_numbers(amc), set(range(1, 9)))
+            self.assertIn('(property "Footprint" ""', amc)
+            expected_amc = {
+                1: "+3V3_FIELD_AFE_TBD", 2: shp, 3: shn,
+                4: "GND_FIELD_AFE_TBD", 5: "AGND",
+                6: prefix + "_ON", 7: prefix + "_OP", 8: "+3V3_MCU",
+            }
+            expect_pin_labels(self, self.labels, at_of(amc), AMC_PINS, expected_amc)
+            opa = opas["U4" + phase]
+            self.assertEqual(pin_numbers(opa), set(range(1, 6)))
+            self.assertIn('(property "Footprint" ""', opa)
+            expected_opa = {
+                1: prefix + "_AMP_OUT", 2: "AGND",
+                3: prefix + "_PLUS_NODE", 4: prefix + "_MINUS_NODE",
+                5: "+3V3_MCU",
+            }
+            cx, cy = at_of(opa)
+            expect_pin_labels(self, self.labels, (cx, cy), OPA_PINS, expected_opa)
+
+        bus_amc = bus["U3VBUS"]
+        self.assertEqual(pin_numbers(bus_amc), set(range(1, 9)))
+        expected_bus = {
+            1: "+3V3_FIELD_AFE_TBD", 2: "VBUS_DIVIDER_HV_P_TBD",
+            3: "GND_FIELD_AFE_TBD", 4: "GND_FIELD_AFE_TBD",
+            5: "AGND", 6: "VBUS_ON", 7: "VBUS_OP", 8: "+3V3_MCU",
+        }
+        expect_pin_labels(self, self.labels, at_of(bus_amc), AMC_PINS, expected_bus)
+        bx, by = at_of(bus_amc)
+        self.assertIn(
+            "VBUS_DIVIDER_HV_N_TBD",
+            self.labels[(round(bx - 15.24, 2), round(by + 3.81, 2))],
+        )
+        bus_opa = opas["U4VBUS"]
+        expect_pin_labels(self, self.labels, at_of(bus_opa), OPA_PINS, {
+            1: "VBUS_AMP_OUT", 2: "AGND", 3: "VBUS_PLUS_NODE",
+            4: "VBUS_MINUS_NODE", 5: "+3V3_MCU",
+        })
+
+    def test_all_four_matched_difference_networks_are_explicit(self) -> None:
+        resistors = {
+            ref_of(x): x for x in instance_blocks(self.source, "AEL_AFE:R")
+            if re.search(r'"R3(?:1[1-4]|2[1-4]|3[1-4]|4[1-4])"', x)
+        }
+        self.assertEqual(len(resistors), 16)
+        for phase, prefix, first in [
+            ("U", "IA", 311), ("V", "IB", 321),
+            ("W", "IC", 331), ("VBUS", "VBUS", 341),
+        ]:
+            expected = [
+                (f"R{first}", "10k", prefix + "_OP", prefix + "_PLUS_NODE"),
+                (f"R{first+1}", "6.98k", "ADC_BIAS_1V65_TBD", prefix + "_PLUS_NODE"),
+                (f"R{first+2}", "10k", prefix + "_ON", prefix + "_MINUS_NODE"),
+                (f"R{first+3}", "6.98k", prefix + "_AMP_OUT", prefix + "_MINUS_NODE"),
+            ]
+            for ref, value, left_net, right_net in expected:
+                instance = resistors[ref]
+                self.assertIn(value, instance, ref)
+                x, y = at_of(instance)
+                self.assertIn(left_net, self.labels[(round(x - 7.62, 2), round(y, 2))], ref)
+                self.assertIn(right_net, self.labels[(round(x + 7.62, 2), round(y, 2))], ref)
+                self.assertIn('(property "Footprint" ""', instance, ref)
+        self.assertNotIn("AEL_AFE:ISO_AFE", self.source)
+
+    def test_field_and_mcu_ground_domains_do_not_collapse(self) -> None:
+        # The isolator/AFE field ground is distinct from MCU-side analog ground.
+        for ref in ("U3U", "U3V", "U3W", "U3VBUS"):
+            lib = "AMC1311B_DWV8" if ref == "U3VBUS" else "AMC1300B_DWV8"
+            instance = next(x for x in instance_blocks(
+                self.source, "AEL-002_CTRL02_CTRL03:" + lib
+            ) if ref_of(x) == ref)
+            x, y = at_of(instance)
+            field_ground = (round(x - 15.24, 2), round(y + 3.81, 2))
+            mcu_ground = (round(x + 15.24, 2), round(y + 3.81, 2))
+            self.assertIn("GND_FIELD_AFE_TBD", self.labels[field_ground])
+            self.assertIn("AGND", self.labels[mcu_ground])
+            self.assertNotIn("AGND", self.labels[field_ground])
+            self.assertNotIn("GND_FIELD_AFE_TBD", self.labels[mcu_ground])
+        assert_balanced(self, self.source)
+
+    def test_root_hierarchy_adc_nets_are_preserved(self) -> None:
+        root = ROOT_SCH.read_text(encoding="utf-8")
+        for net in ("IA_SENSE_ADC_MCU", "IB_SENSE_ADC_MCU",
+                    "IC_SENSE_ADC_MCU", "VBUS_SENSE_ADC_MCU"):
+            self.assertIn(f'"{net}"', root)
+        self.assertIn("NO STACK / NO POWER", self.source)
+
+if __name__ == "__main__":
+    unittest.main()
