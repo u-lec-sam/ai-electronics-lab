@@ -1777,3 +1777,15 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - Change is documentation/protocol/test only; no product design, CAD, firmware, or existing artifacts are modified. Exact-head CI is required before calling the new contract test validated.
 - Base HEAD: `b8e8f4995a8475dee39eb6f70ff0a208e25fe821`. This record is being committed and then re-fetched at its resulting exact SHA.
 - PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER. No local-device access or external contact.
+
+
+## 무료 운영 원칙 — 2026-12-04
+
+- 기본 비용 정책은 **NO-CHARGE**다. 사용자의 명시적인 사전 승인 없이 유료 API, 유료 플랜/구독, 크레딧 구매, 유료 SaaS, 결제 수단 등록, 유료 업그레이드 또는 자동 갱신이 가능한 무료 체험을 시작하지 않는다.
+- GitHub 저장소와 Actions는 현재 계정의 무료 사용량·보관·동시성 한도 안에서 우선 사용한다. 한도 초과가 예상되거나 확인되면 유료 전환 대신 작업 분할, 실행 빈도/중복 최적화, 캐시 및 무료 대안을 검토하고 필요 시 작업을 보류한다.
+- 공식 데이터시트, 공개 표준 요약, 무료 문서, 오픈소스 도구와 무료 실행 환경을 우선한다. 라이선스·사용량·제한 조건을 확인하지 못한 서비스는 무료라고 가정하지 않는다.
+- 비용이 발생할 수 있는 외부 서비스 연결, 플랜 변경, 결제·크레딧 사용, 유료 리소스 생성은 사용자의 별도 명시 승인 전에는 수행하지 않는다. 기존 무료 계정의 정상 범위를 넘어서는 권한·과금 설정도 변경하지 않는다.
+- 무료 환경에서 검증이 불가능하거나 한도에 걸린 경우 정확한 제한과 미완료 검증을 기록한다. 유료 전환을 완료 조건이나 기본 해결책으로 제시하지 않는다.
+- 이 정책은 설계·강의·CI·자동화·조사·도구 선택 전체에 적용하며, 안전·보안·라이선스 정책과 함께 준수한다.
+
+- 기준 HEAD `0470aba108303ab05e49e8d469d4a5688af72075`에서 운영 정책을 반영함. 이번 정책 문서 변경의 exact-head CI는 새 커밋 생성 후 별도로 확인한다.
