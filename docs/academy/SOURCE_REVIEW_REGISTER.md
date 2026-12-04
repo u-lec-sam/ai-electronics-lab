@@ -1108,3 +1108,16 @@ Existing Chapter 14 source rows remain applicable; no vendor component selection
 | C11 footprint update-from-library experiment | KiCad 9.0.8 artifact contains netlist/ERC/DRC only; no board/library pair or interactive PCB editor session | Update-from-library action not yet reproduced on a disposable board copy; retain the visible warning |
 
 No vendor device data or thermal constants are fabricated. Generic gate-driver and switching-loss source rows remain method guidance only.
+
+
+## 2026-12-04 — exact MPN datasheet source review
+
+| MPN / source | Manufacturer evidence | Used data and conditions | Evidence class / limits |
+|---|---|---|---|
+| Wolfspeed C3M0025065D, Rev.04 (2024-09) | [Official datasheet](https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_C3M0025065D_data_sheet.pdf), pp.2–3 Tables; p.7 Fig.21; p.8 Fig.25; p.9 Fig.27 test circuit | 650 V, RDS(on) typ 25 mΩ @25°C and 33 mΩ @175°C, ID=33.5 A/VGS=15 V; Eon/Eoff=392/238 µJ @400 V/33.5 A/175°C/Rg=2.5 Ω/VGS=-4/+15 V/FWD=C3D16065A; Qg=108 nC; RθJC=0.46 K/W | Tabulated typical values plus 25°C graph-digitized Eon/Eoff estimate ±10%; reference only |
+| Wolfspeed C3D16065A, Rev.3 (2024-10) | [Official datasheet](https://assets.wolfspeed.com/uploads/2023/05/Wolfspeed_C3D16065A_data_sheet.pdf), p.2 Table, p.5 Fig.9 and diode model | VF=1.5 V typ @16 A/25°C, 2.0 V @16 A/175°C; RθJC=1.0 K/W; VT=0.94−0.001·Tj, RT=0.027+0.00028·Tj, 25–175°C; majority-carrier/no Qrr | Exact MPN model; current and Tj limits retained |
+| Wolfspeed C3M0032120K1, Rev.2 (2024-10) | [Official datasheet](https://assets.wolfspeed.com/uploads/2024/06/Wolfspeed_C3M0032120K1_data_sheet.pdf), pp.2–3 Tables; p.7 Fig.21; p.8 Fig.26 | 1200 V, RDS(on) typ 32 mΩ @25°C and 55 mΩ @175°C, ID=38.9 A/VGS=15 V; Eon/Eoff=387/91 µJ @800 V/38.9 A/175°C/Rg=2.5 Ω/VGS=-4/+15 V/FWD=C4D40120D; Qg=113 nC; RθJC=0.44 K/W | Tabulated typical values plus 25°C graph-digitized Eon/Eoff estimate ±10%; reference only |
+| Wolfspeed C4D40120D, Rev.9 (2024-09) | [Official datasheet](https://assets.wolfspeed.com/uploads/2023/12/Wolfspeed_C4D40120D_data_sheet.pdf), p.2 Table; p.5 Fig.9 | VF=1.5 V typ @20 A/25°C, 2.2 V @20 A/175°C; RθJC=0.29 K/W per device, 0.57 K/W per leg; zero reverse recovery current | Exact MPN table values; VF current interpolation not provided in current code |
+| Four candidate MPN thermal curves | C3M0025065D Fig.21; C3D16065A Fig.9; C3M0032120K1 Fig.21; C4D40120D Fig.9 | Manufacturer ZθJC curve graphics, not tabulated Foster coefficients | Multi-pole simulator added; digitization/fitting and shared-heatsink mutual transfer coefficients remain open. No thermal pass claim. |
+
+`scripts/ael002_datasheet_reference.py` uses bounded linear interpolation and refuses unsupported current extrapolation. Chart-read 25°C switching points are explicitly approximate; tabulated values marked typical are not guaranteed maxima.

@@ -124,3 +124,12 @@ PWR-02 loss allocation is specified per phase leg and per semiconductor path. Fo
 The six transistor and six diode traces each need their own RMS, average absolute, peak and conduction fraction. Gate-edge event currents are collected separately for transistor turn-on/off; no event energy is invented. Both gates ON is an invalid shoot-through sample. This ideal partition is a first-order trace classifier, not a validated IGBT/MOSFET reverse-channel or deadtime model.
 
 A shared heatsink is treated as a coupled thermal system. The model input is an N×N transfer resistance matrix Rtheta(i,j) and time-constant matrix tau(i,j), where source j power contributes to observed junction i. The current code uses one exponential pole per transfer path; exact datasheet Ztheta(t), interface and heatsink measurements are still required. No thermal pass is claimed.
+
+
+## 2026-12-04 — device-specific AFE switching and diode reference data
+
+The first manufacturer test-point reference is C3M0032120K1 with C4D40120D external SiC Schottky diode (not a BOM decision). The 800 V / 38.9 A / 175°C / 2.5 Ω gate-resistor test point gives Eon=387 µJ and Eoff=91 µJ. Figure 26 identifies the external diode. C4D40120D has typical VF=1.5 V at 20 A/25°C and 2.2 V at 20 A/175°C, RθJC=0.29 K/W per device and 0.57 K/W per leg, with no reverse-recovery current. C3M0032120K1 has RDS(on) typical 32 mΩ at 25°C and 55 mΩ at 175°C at the 38.9 A test current, Qg=113 nC and RθJC=0.44 K/W.
+
+The intrinsic MOSFET body-diode Qrr values (894 nC at 7460 A/µs and 680 nC at 1780 A/µs, Tj=175°C) describe a different commutation path. Do not add them to the external C4D40120D switching-energy data. Six transistor and six diode current histograms remain the necessary waveform inputs; the reference test point does not prove actual drive current capacity.
+
+The candidate 1200 V part's voltage margin, current rating at actual case temperature, parallel count, switching overshoot, short-circuit withstand, gate-driver compatibility, package cooling and protection coordination remain unapproved/TBD.

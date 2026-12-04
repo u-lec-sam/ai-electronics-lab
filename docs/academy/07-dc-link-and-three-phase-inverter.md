@@ -1862,3 +1862,26 @@ CTRL-02 gate-driver MPN/truth table과 MCU 미전원 시 default-OFF 경로가 �
 - CTRL-02 EN1/EN2 remain LOW in their respective domains; this is not gate-driver safety proof. U201/U202 fault polarity and gate-driver MPN remain unresolved. CTRL-03 10k/6.98k, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider values remain provisional. No footprints until package land-pattern and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN, truth table and hardware default-OFF proof.
 - Safety boundary remains **NO STACK / NO POWER**: no physical assembly, energization, motor drive, flashing, HIL or external contact. Continue documentary power design, KiCad capture, firmware, simulations and education.
+
+
+## 0.9 제조사 MPN 데이터로 손실 계산하기 — 실제 부품과 예제의 차이
+
+아래 부품은 **학습·계산 모듈의 참조 부품**이지 AEL-002 최종 BOM이 아니다.
+
+### PWR-01 참조 계산점
+
+Wolfspeed C3M0025065D 데이터시트는 400 V, 33.5 A, Tj=175°C, RG=2.5 Ω, VGS=-4/+15 V 조건에서 외부 C3D16065A 다이오드를 사용한 Eon=392 µJ, Eoff=238 µJ를 제공한다. 같은 시험점에서 RDS(on)은 175°C에서 33 mΩ typical, Qg=108 nC, RθJC=0.46 K/W다. C3D16065A의 Vf 모델은 제조사가 제공한 VT+IF·RT 형태다.
+
+20 kHz를 계산 예시로만 두고, 33.5 A가 RMS 전류라고 가정하면 Tj=175°C에서 Pcond=37.034 W, Psw=12.600 W, Pgate=0.041 W다. 합계는 소자당 약 49.675 W다. 실제 부스트 인덕터 전류는 리플·듀티·전류 파형을 가지므로 이 상수 전류 가정을 실제 손실로 사용하면 안 된다.
+
+### PWR-02 참조 계산점
+
+Wolfspeed C3M0032120K1은 800 V, 38.9 A, Tj=175°C, RG=2.5 Ω, VGS=-4/+15 V 조건에서 C4D40120D 외부 다이오드를 사용한 Eon=387 µJ, Eoff=91 µJ를 제공한다. RDS(on)=55 mΩ typical, Qg=113 nC, RθJC=0.44 K/W다. 20 kHz 및 RMS=38.9 A의 교육용 상수전류 가정에서 Pcond=83.227 W, Psw=9.560 W, Pgate=0.043 W, 합계 약 92.829 W다.
+
+- 스위칭 에너지는 데이터시트 VDS, ID, Tj, RG, gate swing, freewheel diode가 일치하는 점만 사용한다.
+- 175°C 값은 typical이며 25°C 그래프 판독치는 ±10% 읽기 불확도를 가진 근사값이다.
+- 데이터가 없는 전류·전압·게이트저항으로 외삽하지 않는다.
+- 외부 SiC Schottky 시험의 Eon/Eoff에 별도 Qrr/Erec를 중복 가산하지 않는다.
+- 소자 손실은 각 소자의 RMS/평균 절대전류/edge current trace에 연결해야 한다. 위 예제의 RMS=스위칭 시험전류 가정은 실제 PWM 파형이 아니다.
+
+코드: `scripts/ael002_datasheet_reference.py`, 테스트: `evals/test_ael002_datasheet_reference.py`.

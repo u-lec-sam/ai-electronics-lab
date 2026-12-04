@@ -140,3 +140,32 @@ Unit tests use synthetic numbers to verify arithmetic only. They are not candida
 - PWR-02 six AFE legs are separated by phase-current sign and upper/lower gate state into six transistor and six antiparallel-diode current traces. Current sign convention is positive from converter pole toward AC terminal. Both gates ON is rejected; both OFF is a deadtime state. The model is ideal and must be refined for device-specific reverse-channel behavior.
 - Feed each device's extracted RMS/average/peak and event-current histogram into the loss worksheet only after exact MPN datasheet curves at the relevant Tj, VDS/VCE, current and gate conditions are available. No MPN is selected.
 - Shared heatsink analysis uses a source-to-junction thermal transfer matrix, not independent per-device RthetaSA values. The one-pole model is a reduced-order starting point; manufacturer Ztheta curves and validated heatsink/interface data are still required.
+
+
+## 2026-12-04 — manufacturer MPN reference pair and switching loss interpolation
+
+These are **datasheet reference devices for calculation development only**, not approved AEL-002 BOM selections.
+
+### PWR-01: Wolfspeed C3M0025065D + C3D16065A
+
+- C3M0025065D: 650 V, TO-247-3; typical RDS(on)=25 mΩ at 25°C and 33 mΩ at 175°C, VGS=15 V, ID=33.5 A; Qg=108 nC; RθJC=0.46 K/W.
+- External-diode switching test: VDS=400 V, ID=33.5 A, Tj=175°C, RG(ext)=2.5 Ω, VGS=-4/+15 V, L=59 µH, FWD=C3D16065A. Tabulated typical Eon=392 µJ and Eoff=238 µJ. Figure 25 chart-read 25°C point ≈440/200 µJ (±10% reading uncertainty, not a manufacturer tolerance).
+- C3D16065A: 650 V SiC Schottky; at IF=16 A, typical VF=1.5 V at 25°C and 2.0 V at 175°C (max 1.8/2.4 V); RθJC=1.0 K/W; majority-carrier/no Qrr. Its p.5 model is VF(Tj,IF)=VT(Tj)+IF·RT(Tj), VT=0.94−0.001·Tj and RT=0.027+0.00028·Tj, valid 25–175°C.
+- Do not add a separate Qrr/Erec term to the external C3D16065A switching test. The MOSFET intrinsic body-diode Qrr is a different deadtime/body-diode case.
+
+### PWR-02: Wolfspeed C3M0032120K1 + C4D40120D
+
+- C3M0032120K1: 1200 V, TO-247-4L; typical RDS(on)=32 mΩ at 25°C and 55 mΩ at 175°C, VGS=15 V, ID=38.9 A; Qg=113 nC; RθJC=0.44 K/W.
+- External-diode switching test: VDS=800 V, ID=38.9 A, Tj=175°C, RG(ext)=2.5 Ω, VGS=-4/+15 V, L=99 µH, FWD=C4D40120D. Tabulated typical Eon=387 µJ and Eoff=91 µJ. Figure 26 chart-read 25°C point ≈450/80 µJ (±10% reading uncertainty).
+- C4D40120D: 1200 V dual SiC Schottky, 40 A product class; at IF=20 A, typical VF=1.5 V at 25°C and 2.2 V at 175°C (max 1.8/3.0 V); RθJC=0.29 K/W per device / 0.57 K/W per leg; zero reverse-recovery current.
+- C3M0032120K1 intrinsic body-diode Qrr (894 nC at 7460 A/µs, 680 nC at 1780 A/µs, Tj=175°C) is a separate commutation path; do not add it to the external C4D40120D switching-energy data.
+
+### Bounded interpolation implementation
+
+`scripts/ael002_datasheet_reference.py` contains exact MPN test-point metadata, bounded piecewise-linear interpolation versus Tj, the C3D16065A manufacturer VT/RT diode model, and refusal of unsupported current extrapolation. It returns Eon/Eoff separately and deliberately adds no Erec when the external-diode switching test already captures commutation.
+
+At 20 kHz, using the datasheet test current also as an illustrative constant RMS current:
+- C3M0025065D at 100°C: RDS(on)≈29 mΩ, Eon≈416 µJ, Eoff≈219 µJ; Pcond≈32.545 W, Psw≈12.700 W, Pgate≈0.041 W, total≈45.286 W.
+- C3M0032120K1 at 100°C: RDS(on)≈43.5 mΩ, Eon≈418.5 µJ, Eoff≈85.5 µJ; Pcond≈65.825 W, Psw≈10.080 W, Pgate≈0.043 W, total≈75.948 W.
+
+These are **datasheet test-point arithmetic examples**, not actual AEL-002 load predictions. Constant RMS current equal to switching test current is not a real PWM waveform. RDS(on) interpolation is a two-endpoint typical-value approximation. The code refuses a current different from the exact datasheet test point; no power rating, device selection or thermal pass is implied.
