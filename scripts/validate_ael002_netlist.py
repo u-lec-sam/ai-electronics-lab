@@ -106,20 +106,12 @@ def main():
     pins("R201", [2], "GND_GATE_ISO_TBD")
 
     # CTRL-03: four-terminal Kelvin shunts. Pins 1/2 carry phase current;
-    # pins 3/4 are the differential Kelvin sense taps. Keep each physical
-    # reference explicit so source-contract tests and reviewers can audit it.
-    pins("RSH_U", [1], "PHASE_U_IN_TBD")
-    pins("RSH_U", [2], "PHASE_U_OUT_TBD")
-    pins("RSH_U", [3], "SHUNT_U_P")
-    pins("RSH_U", [4], "SHUNT_U_N")
-    pins("RSH_V", [1], "PHASE_V_IN_TBD")
-    pins("RSH_V", [2], "PHASE_V_OUT_TBD")
-    pins("RSH_V", [3], "SHUNT_V_P")
-    pins("RSH_V", [4], "SHUNT_V_N")
-    pins("RSH_W", [1], "PHASE_W_IN_TBD")
-    pins("RSH_W", [2], "PHASE_W_OUT_TBD")
-    pins("RSH_W", [3], "SHUNT_W_P")
-    pins("RSH_W", [4], "SHUNT_W_N")
+    # pins 3/4 are the differential Kelvin sense taps.
+    for phase in ("U", "V", "W"):
+        pins(f"RSH_{phase}", [1], f"PHASE_{phase}_IN_TBD")
+        pins(f"RSH_{phase}", [2], f"PHASE_{phase}_OUT_TBD")
+        pins(f"RSH_{phase}", [3], f"SHUNT_{phase}_P")
+        pins(f"RSH_{phase}", [4], f"SHUNT_{phase}_N")
 
     # CTRL-03: AMC1300B DWV-8 -> OPA320 DBV-5 matched difference stages.
     for phase, shunt_p, shunt_n, prefix in (
