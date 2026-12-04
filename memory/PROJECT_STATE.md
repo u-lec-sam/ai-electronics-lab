@@ -2954,3 +2954,17 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - PR #3: Open/Draft/Unmerged, head `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`. PR #4: Open/Draft/Unmerged, head `f2c0ca7570818bd2298aad096bed03217123d9d1`. Neither merged.
 - Safety/operations unchanged: NO-CHARGE; **NO STACK / NO POWER**; no local-device access or external contact. No physical assembly, energization, motor drive, flashing or HIL.
 - Next: continue AEL-002 native CTRL-01/02/03 development and Korean-first Academy in parallel; preserve C11 warning pending a controlled disposable-copy library comparison and do not alter unrelated circuit data. Exact MPN/loss/thermal data remain source-gated.
+
+## Exact-head verification and engineering continuation — 2026-12-04 — `d45b85c61e2f4c1a7ab5e5fccdcf02ba7c93c172`
+
+- Active branch `agent/ael-002-48v-modular-servo-brief`, exact HEAD `d45b85c61e2f4c1a7ab5e5fccdcf02ba7c93c172`.
+- Push #2294 / run `47287910471` and PR #2295 / run `47287917977`: both SUCCESS on this exact SHA; each run inspected once, no polling or reruns.
+- Both scaffold jobs: **183/183 passed**; `test_free_first_no_charge_policy_is_explicit` explicitly passed.
+- All nine jobs passed on each run: scaffold, KiCad 9.0.8, PWR-01/PWR-02, Qrr runtime, post-Qrr test slice, RK4, Lian, resistive-zero-event and independent active-set MNA.
+- KiCad artifacts: 3 hierarchical sheets, 59 components, 143 nets. ERC: 141 messages = **10 errors + 131 warnings**. DRC: **one C11 lib_footprint_mismatch warning**, 40 unconnected pads at placement-only checkpoint, 0 footprint errors. CI success is not ERC-clean or fabrication-ready.
+- C11 static comparison: embedded instance and library footprint have matching pad centres (±0.925 mm), pad size (0.8 × 1.05 mm), fab/courtyard/silkscreen geometry and 3D model path. Warning remains. KiCad CLI is unavailable here, so actual Update Footprint from Library and disposable-copy before/after DRC were not performed. No original board/library data changed.
+- PR #3: Open/Draft/Unmerged, head `d45b85c61e2f4c1a7ab5e5fccdcf02ba7c93c172`. PR #4: Open/Draft/Unmerged, head `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- NO-CHARGE; **NO STACK / NO POWER**; no local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
+
+### Next
+Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Trace the ten exact ERC undriven input/power-pin findings; do not blanket-add power flags or suppress rules. Continue C11 only with KiCad 9.0.8 disposable-copy update/DRC comparison. Do not modify unrelated circuit data.
