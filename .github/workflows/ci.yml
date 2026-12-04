@@ -250,6 +250,10 @@ jobs:
         if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
         run: python3 scripts/diagnose_c11_pcbnew.py
 
+      - name: Diagnose C11 with pcbnew FootprintNeedsUpdate on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/diagnose_c11_pcbnew.py
+
       - name: Upload KiCad ERC/DRC reports
         if: always() && hashFiles('ael002-control-board.net', '*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
         uses: actions/upload-artifact@v4
@@ -262,5 +266,6 @@ jobs:
             projects/**/*-drc.rpt
             ael002-control-board.net
             C11_DISPOSABLE_COPY_COMPARISON.md
+            C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md
             C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md
           if-no-files-found: warn
