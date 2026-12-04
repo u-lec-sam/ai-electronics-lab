@@ -345,7 +345,7 @@ class ReturnDomainContractTests(unittest.TestCase):
         self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
         # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
         # while AGND remains distinct from the unresolved AGND-to-GND tie.
-        self.assertNotRegex(root, r'\\(label "AGND"')
+        self.assertNotRegex(root, r'\(label "AGND"')
         self.assertEqual(root.count('(global_label "AGND"'), 6)
         self.assertIn('(global_label "AGND" (shape passive)', root)
 
@@ -359,7 +359,7 @@ class ReturnDomainContractTests(unittest.TestCase):
         self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
         # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
         # while AGND remains distinct from the unresolved AGND-to-GND tie.
-        self.assertNotRegex(root, r'\\(label "AGND"')
+        self.assertNotRegex(root, r'\(label "AGND"')
         self.assertEqual(root.count('(global_label "AGND"'), 6)
         self.assertIn('(global_label "AGND" (shape passive)', root)
 
