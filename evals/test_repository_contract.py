@@ -815,10 +815,6 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("timeout-minutes: 15", workflow)
         self.assertIn("timeout-minutes: 20", workflow)
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_free_first_no_charge_policy_is_explicit(self):
         required_files = (
             "docs/ENGINEERING_RULES.md",
@@ -831,3 +827,6 @@ if __name__ == "__main__":
                 self.assertTrue("no-charge" in text or "과금 금지" in text)
                 self.assertTrue("명시" in text and "승인" in text)
                 self.assertTrue("무료" in text)
+
+if __name__ == "__main__":
+    unittest.main()

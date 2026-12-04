@@ -1789,3 +1789,13 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - 이 정책은 설계·강의·CI·자동화·조사·도구 선택 전체에 적용하며, 안전·보안·라이선스 정책과 함께 준수한다.
 
 - 기준 HEAD `0470aba108303ab05e49e8d469d4a5688af72075`에서 운영 정책을 반영함. 이번 정책 문서 변경의 exact-head CI는 새 커밋 생성 후 별도로 확인한다.
+
+
+## Exact-head CI failure diagnosis and correction — 2026-12-04
+
+- Base HEAD: `e88d482738bd11fee3c36f421b3986366a8f2905`. Push #2288 / run `47281392438` and PR #2289 / run `47281399260` were each inspected once; both failed in scaffold only. KiCad job and PWR-01/PWR-02 model validation passed on both events.
+- Exact failed assertions: Chapter 07 plain-text equation test found raw LaTeX display delimiters `\\[` and `\\]` in the newly added diode-loss subsection; recursive-improvement contract lacked the exact subsection heading required by its user-visible improvement regression test.
+- Corrected Chapter 07 equations to readable Unicode/plain text with units and symbol definitions, without changing the model equations. Added the matching improvement-contract subsection to the protocol.
+- Found an additional coverage defect during review: the free-first no-charge regression method had been appended below `if __name__ == "__main__"` and therefore was not discovered by unittest. Moved it inside the test class before the runner guard.
+- The correction preserves all assertions and existing engineering coverage. Exact-head CI for the correction commit remains pending/unverified until inspected.
+- PR #3/#4 remain Open/Draft/Unmerged. Free-first NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact.
