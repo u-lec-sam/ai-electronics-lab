@@ -76,23 +76,23 @@ def main():
     # CTRL-02: ISO7741F DW-16 package pins and both output enables held LOW.
     ctrl02 = {
         "U201": {
-            1:"+3V3_MCU",2:"GND_MCU",3:"PWM_UH_MCU",4:"PWM_UL_MCU",
-            5:"PWM_VH_MCU",6:"GATE_FAULT_A_MCU",7:"GND_MCU",8:"GND_MCU",
+            1:"+3V3_MCU",2:"GND",3:"PWM_UH_MCU",4:"PWM_UL_MCU",
+            5:"PWM_VH_MCU",6:"GATE_FAULT_A_MCU",7:"GND",8:"GND",
             9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
             11:"GATE_FAULT_A_ISO",12:"PWM_VH_ISO",13:"PWM_UL_ISO",
             14:"PWM_UH_ISO",15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
         },
         "U202": {
-            1:"+3V3_MCU",2:"GND_MCU",3:"PWM_VL_MCU",4:"PWM_WH_MCU",
-            5:"PWM_WL_MCU",6:"GATE_FAULT_B_MCU",7:"GND_MCU",8:"GND_MCU",
+            1:"+3V3_MCU",2:"GND",3:"PWM_VL_MCU",4:"PWM_WH_MCU",
+            5:"PWM_WL_MCU",6:"GATE_FAULT_B_MCU",7:"GND",8:"GND",
             9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
             11:"GATE_FAULT_B_ISO",12:"PWM_WL_ISO",13:"PWM_WH_ISO",
             14:"PWM_VL_ISO",15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
         },
         "U203": {
-            1:"+3V3_MCU",2:"GND_MCU",3:"GATE_EN_MCU",
-            4:"TRIP_LATCH_CLEAR_MCU",5:"GND_MCU",
-            6:"SPARE_FAULT_MCU",7:"GND_MCU",8:"GND_MCU",
+            1:"+3V3_MCU",2:"GND",3:"GATE_EN_MCU",
+            4:"TRIP_LATCH_CLEAR_MCU",5:"GND",
+            6:"SPARE_FAULT_MCU",7:"GND",8:"GND",
             9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
             11:"GND_GATE_ISO_TBD",12:"SPARE_FWD_ISO",
             13:"TRIP_LATCH_CLEAR_ISO",14:"GATE_EN_ISO",
