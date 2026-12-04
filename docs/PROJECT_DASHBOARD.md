@@ -1,3 +1,13 @@
+## Final session checkpoint — 2026-12-04 — exact head 3f7c6a6a805797e70d5b6c84111f587f502acb2e
+
+- Device-loss calculation core commit: f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3. Documentation/state commit: 3f7c6a6a805797e70d5b6c84111f587f502acb2e.
+- New loss/thermal host tests executed in the cloud Python environment: 5/5 passed. This local compute check supplements but does not replace exact-head GitHub Actions.
+- Exact-head Push #2240 / run 47258623190 was pending; PR #2241 / run 47258628890 was queued at last inspection. No polling. Both runs target 3f7c6a6a805797e70d5b6c84111f587f502acb2e.
+- All ten documentation blobs and both new code/test blobs were re-fetched at 3f7c6a6a805797e70d5b6c84111f587f502acb2e and verified present. Run #7 board.c/board.h/pinmux.csv blob hashes still match exactly.
+- C11 mismatch remains a visible single warning with matching land-pattern geometry; no unverified footprint mutation. Device-specific loss API is ready for exact MPN data; per-device PWM event-current extraction and coupled thermal model remain incomplete.
+- PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**. No local-device access or external contact.
+
+
 ## Session continuation — 2026-12-04 — device loss model and C11 diagnosis
 
 - Starting exact HEAD: f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3. Push #2236 run 47256198537 and PR #2237 run 47256206070 each inspected once; both succeeded. Both job sets and KiCad artifact ZIPs inspected.

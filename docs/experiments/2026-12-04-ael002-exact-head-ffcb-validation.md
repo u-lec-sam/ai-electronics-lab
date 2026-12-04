@@ -53,3 +53,13 @@ No demonstrated failing regression exists on this exact head, so no source/test 
 - Added PWR-01/02 loss worksheets, protection coordination matrix, Chapter 07 synthetic worked example, firmware GPIO10–13 signal contract, source review record and session state.
 - Run #7 blobs re-fetched at f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - Next: integrate per-device current/event histograms; use exact MPN datasheet curves; develop coupled transient heatsink network; disposable C11 update-footprint reproduction; exact C2000Ware 26.02 LTS header/toolchain approval and target compile remain gates. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## Final session checkpoint — 2026-12-04 — exact head 3f7c6a6a805797e70d5b6c84111f587f502acb2e
+
+- Device-loss calculation core commit: f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3. Documentation/state commit: 3f7c6a6a805797e70d5b6c84111f587f502acb2e.
+- New loss/thermal host tests executed in the cloud Python environment: 5/5 passed. This local compute check supplements but does not replace exact-head GitHub Actions.
+- Exact-head Push #2240 / run 47258623190 was pending; PR #2241 / run 47258628890 was queued at last inspection. No polling. Both runs target 3f7c6a6a805797e70d5b6c84111f587f502acb2e.
+- All ten documentation blobs and both new code/test blobs were re-fetched at 3f7c6a6a805797e70d5b6c84111f587f502acb2e and verified present. Run #7 board.c/board.h/pinmux.csv blob hashes still match exactly.
+- C11 mismatch remains a visible single warning with matching land-pattern geometry; no unverified footprint mutation. Device-specific loss API is ready for exact MPN data; per-device PWM event-current extraction and coupled thermal model remain incomplete.
+- PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**. No local-device access or external contact.
