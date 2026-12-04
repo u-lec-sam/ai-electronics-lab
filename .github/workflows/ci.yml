@@ -242,6 +242,10 @@ jobs:
           done
           exit "$failed"
 
+      - name: Controlled C11 library refresh comparison on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/experiment_c11_disposable_copy.py
+
       - name: Upload KiCad ERC/DRC reports
         if: always() && hashFiles('ael002-control-board.net', '*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
         uses: actions/upload-artifact@v4
@@ -253,4 +257,5 @@ jobs:
             projects/**/*-erc.rpt
             projects/**/*-drc.rpt
             ael002-control-board.net
+            C11_DISPOSABLE_COPY_COMPARISON.md
           if-no-files-found: warn
