@@ -37,6 +37,9 @@ def item_signature(item):
     for key,method in (("start_iu","GetStart"),("end_iu","GetEnd"),("center_iu","GetCenter"),("arc_mid_iu","GetArcMid")):
         value=safe_call(item,method); out[key]=vec(value) if hasattr(value,"x") else value
     return out
+def iter_call(obj,name):
+    value=safe_call(obj,name)
+    return [] if isinstance(value,dict) else list(value)
 def compare_board(board_path,library_dir):
     import pcbnew
     board=pcbnew.LoadBoard(str(board_path))
@@ -51,10 +54,10 @@ def compare_board(board_path,library_dir):
       "board_fpid":str(placed.GetFPIDAsString()),"library_fpid":str(library.GetFPIDAsString()),
       "footprint_needs_update_drc_mode":bool(placed.FootprintNeedsUpdate(library,1)),
       "footprint_attributes":{"board":enum_value(placed.GetAttributes()),"library":enum_value(library.GetAttributes())},
-      "stackup_mode":{"board":enum_value(placed.GetStackupMode()),"library":enum_value(library.GetStackupMode())},
+      "stackup_mode":{"board":safe_call(placed,"GetStackupMode"),"library":safe_call(library,"GetStackupMode")},
       "footprint_layer_set_hex":{"board":safe_call(placed.GetLayerSet(),"FmtHex"),"library":safe_call(library.GetLayerSet(),"FmtHex")},
       "allow_solder_mask_bridges":{"board":safe_call(placed,"AllowSolderMaskBridges"),"library":safe_call(library,"AllowSolderMaskBridges")}}
-    bp={str(p.GetNumber()):p for p in placed.Pads()}; lp={str(p.GetNumber()):p for p in library.Pads()}
+    bp={str(p.GetNumber()):p for p in iter_call(placed,"Pads")}; lp={str(p.GetNumber()):p for p in iter_call(library,"Pads")}
     result["pad_numbers"]={"board":sorted(bp),"library":sorted(lp)}; result["pad_differences"]={}
     for number in sorted(set(bp)|set(lp)):
         if number not in bp or number not in lp:
@@ -62,9 +65,9 @@ def compare_board(board_path,library_dir):
         left,right=pad_signature(bp[number]),pad_signature(lp[number])
         diff={k:{"board":left.get(k),"library":right.get(k)} for k in sorted(set(left)|set(right)) if left.get(k)!=right.get(k)}
         if diff: result["pad_differences"][number]=diff
-    bg=[item_signature(x) for x in placed.GraphicalItems()]; lg=[item_signature(x) for x in library.GraphicalItems()]
+    bg=[item_signature(x) for x in iter_call(placed,"GraphicalItems")]; lg=[item_signature(x) for x in iter_call(library,"GraphicalItems")]
     result["graphics"]={"board_count":len(bg),"library_count":len(lg),"board_signatures":bg,"library_signatures":lg}
-    bz=[item_signature(x) for x in placed.Zones()]; lz=[item_signature(x) for x in library.Zones()]
+    bz=[item_signature(x) for x in iter_call(placed,"Zones")]; lz=[item_signature(x) for x in iter_call(library,"Zones")]
     result["zones"]={"board_count":len(bz),"library_count":len(lz),"board_signatures":bz,"library_signatures":lz}
     return result
 def main():
