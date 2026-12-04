@@ -2943,3 +2943,14 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - Narrow correction: add explicit Korean wording that GitHub Actions must remain within free quota and no paid API/subscription/credit/auto-renewing trial is allowed without separate explicit approval. Preserve all test assertions and all circuit/model files unchanged.
 - PR #3 and #4 were rechecked: both Open, Draft, Unmerged. NO STACK / NO POWER. No local-device access or external contact.
 - The correction commit's exact-head Push/PR CI must be inspected once each before claiming validation; no polling.
+
+
+## Exact-head CI closeout — 2026-12-04 — `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`
+
+- Active branch `agent/ael-002-48v-modular-servo-brief` was refreshed at exact HEAD `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`; Push #2292 / run `47287076124` and PR #2293 / run `47287086431` both completed successfully on this exact SHA. Each run was inspected once; no polling or reruns.
+- Scaffold logs on both runs: **183 tests passed** (`Ran 183 tests`, `OK`). `test_free_first_no_charge_policy_is_explicit` explicitly logged `ok` in both runs. No test was skipped, weakened, or altered for this result.
+- KiCad 9.0.8 jobs on both runs passed custom symbol/footprint library checks, AEL-002 hierarchical netlist export/verification, root schematic ERC policy, and placement-stage DRC policy. DRC log: zero footprint errors and no hard geometry/clearance/silkscreen errors; 40 unrouted pads are explicitly expected at the NO STACK placement checkpoint. One C11 local footprint-library override warning remains documented; not silently waived. Artifacts: Push `15817553387` (10,993 bytes), PR `15817379176` (10,993 bytes), both retained.
+- All model/regression jobs succeeded on both runs: PWR-01/PWR-02 validation, Qrr runtime probe, RK4 cross-check, post-Qrr six-diode test slice, Lian regression, resistive-zero-event probe, and independent active-set MNA comparison. No demonstrated failure; no source/circuit fix required.
+- PR #3: Open/Draft/Unmerged, head `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`. PR #4: Open/Draft/Unmerged, head `f2c0ca7570818bd2298aad096bed03217123d9d1`. Neither merged.
+- Safety/operations unchanged: NO-CHARGE; **NO STACK / NO POWER**; no local-device access or external contact. No physical assembly, energization, motor drive, flashing or HIL.
+- Next: continue AEL-002 native CTRL-01/02/03 development and Korean-first Academy in parallel; preserve C11 warning pending a controlled disposable-copy library comparison and do not alter unrelated circuit data. Exact MPN/loss/thermal data remain source-gated.

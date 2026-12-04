@@ -1809,3 +1809,12 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - Narrow correction: add explicit Korean wording that GitHub Actions must remain within free quota and no paid API/subscription/credit/auto-renewing trial is allowed without separate explicit approval. Preserve all test assertions and all circuit/model files unchanged.
 - PR #3 and #4 were rechecked: both Open, Draft, Unmerged. NO STACK / NO POWER. No local-device access or external contact.
 - The correction commit's exact-head Push/PR CI must be inspected once each before claiming validation; no polling.
+
+
+## Latest CI checkpoint — 2026-12-04
+
+- Exact branch HEAD `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`; Push #2292 / `47287076124` and PR #2293 / `47287086431` both **SUCCESS**.
+- Scaffold: **183/183 passed** on each run, including `test_free_first_no_charge_policy_is_explicit`.
+- KiCad 9.0.8 hierarchical netlist/ERC/placement DRC jobs passed on both runs. DRC: 0 footprint errors; no hard geometry/clearance/silkscreen errors; 40 expected unrouted pads; one documented C11 local footprint-library override warning remains open.
+- PWR-01/PWR-02, Qrr, RK4, six-diode, Lian, resistive-zero-event and MNA regression jobs all passed on both runs.
+- PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact. No circuit data changed in this closeout.

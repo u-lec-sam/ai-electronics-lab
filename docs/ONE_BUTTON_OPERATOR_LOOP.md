@@ -969,3 +969,14 @@ Continue AI Electronics Lab from the exact refreshed latest branch HEAD. Inspect
 ## 무료 운영 및 버튼 실행 기준
 
 - 이 운영 루프는 **무료 사용량 범위**에서만 실행한다. 유료 API·구독·크레딧·유료 업그레이드·자동 갱신 체험은 별도 명시 승인 없이는 사용하지 않는다.
+
+
+## Latest exact-head verification — 2026-12-04
+
+- Verified HEAD: `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`; Push #2292 (`47287076124`) and PR #2293 (`47287086431`) both passed.
+- Scaffold: 183/183 passed, including the free-first NO-CHARGE contract test. KiCad 9.0.8 hierarchical netlist/ERC/DRC and every model/regression job passed. DRC retains the documented C11 local override warning and 40 expected unrouted pads; no hard geometry/clearance/silkscreen errors.
+- PR #3/#4 stay Open/Draft/Unmerged. NO-CHARGE. NO STACK / NO POWER. No local-device access or external contact.
+
+## Canonical next-task prompt
+
+Continue AI Electronics Lab from the latest verified branch HEAD. Refresh branch, PR #3/#4 and exact-head Push/PR CI once each; do not poll. Latest verified SHA `b17b706d2bb8a72f1c1e6af534b1faee3d9b5a90`: Push #2292 / run 47287076124 and PR #2293 / run 47287086431 both passed; scaffold 183/183 including test_free_first_no_charge_policy_is_explicit; KiCad 9.0.8 and all model/regression jobs passed. Continue actual AEL-002 CTRL-01/02/03 native KiCad design and Korean-first Engineering Academy in parallel. Preserve the C11 local override warning pending a controlled disposable-copy comparison; do not modify unrelated circuit data. Keep PR #3/#4 Open/Draft/Unmerged, NO-CHARGE, NO STACK / NO POWER, no local-device access, no external contact. Record exact SHA and re-fetch every changed file.
