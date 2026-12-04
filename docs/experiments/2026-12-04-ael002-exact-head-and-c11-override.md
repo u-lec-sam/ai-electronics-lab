@@ -142,3 +142,15 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - Added the same MODEL_DERIVED envelope and open gates to the PWR-02 study; updated SOURCE_REVIEW_REGISTER with exact TI revisions and pin facts for the eight unresolved ERC contracts.
 - New tests have not yet been executed by CI. The existing verified baseline remains e4c0bdaa: scaffold 184/184 including free-first policy, KiCad 9.0.8, ERC 8/130, C11 disposable refresh 1→1 and original source files unchanged.
 - No brake chopper, resistor, gate driver, field-side supply, shunt or HV divider was selected. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact.
+
+
+## 2026-12-04 — latest verified repository state and pending exact-head CI
+
+- Current branch HEAD before this closeout: \`3b30262d605e4299ec03a9890dad98f43ecb080b\`.
+- Exact-head Push #2373 / run \`47295986450\` and PR #2374 / run \`47295994995\` were each returned as pending in a one-time lookup. No polling and no test result is claimed.
+- Changed-file re-fetch at this SHA confirmed: native root schematic blob \`e5e20988baa8b3299ce3f2c768c663b5d2c270a5\`; Chapter 07 blob \`581f968046a1049c49c3afefac9de0d6e5bbabb5\`; PWR-02 design blob \`fe4592a0488472e317b834c8c9a1342b012a52ed\`; source register blob \`505ee378b72e4409581a58325acf37acf2e056e3\`; PWR-02 model blob \`575ff5f080826f7071aaa3f67c786c53a5852820\`; model tests blob \`60f5b63925c9ca89d5c5b505fadc5c87c1cd4353\); C11 diagnostic blob \`08733c07e9d16f488b0e187738d3e226d679a123\`; CI workflow blob \`b0ca6202a195332802cee5aaa363ee2f2c8033ee\`.
+- Native schematic source-level checks: parenthesis balance 0, 414 UUIDs, no duplicate UUIDs, pin-17 clarification note present. This is not a KiCad CLI/ERC pass.
+- New PWR-02 regression tests: four cases authored for capacitor headroom, zero regeneration, invalid bus window and negative regeneration. Not yet CI-verified. The test module's \`unittest.main()\` entry point was moved to the end so direct execution also discovers the new class.
+- CI workflow now has exactly one C11 pcbnew diagnostic step and one diagnostic artifact path. The earlier KiCad 9.0.8 API error was missing \`FOOTPRINT.GetStackupMode()\`; the corrected script guards unsupported getters and still reports exact C11 property differences only after successful execution.
+- C11 property mismatch remains unidentified. Do not change original board/library, do not suppress warning, and do not call the diagnostic successful before inspecting the artifact and source-hash report.
+- Preserve verified e4c0bdaa baseline: 184/184 scaffold, free-first policy, KiCad 9.0.8 jobs passed, ERC 8/130, C11 disposable refresh 1→1, original PCB/library unchanged. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
