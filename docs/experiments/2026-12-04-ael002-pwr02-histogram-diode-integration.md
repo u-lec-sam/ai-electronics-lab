@@ -34,3 +34,17 @@
 - Documentation closeout commit after the implementation commit: `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`.
 - One-time exact-head workflow lookup for `4bac5476bfcdd8075b07124cfab2fae4646ca7bc`: Push run `47273173486` was pending; no exact-head PR workflow run was returned. No polling was performed. This is not a pass/fail result.
 - The preceding implementation commit is `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`; its newly added tests are awaiting an exact-head completed run. Parent SHA `c5b03ce4dcddd82522d0c054d053e4c88640c9a8` passed Push #2276 / 47270220372 and PR workflow / 47270226258, 179/179 scaffold tests; do not transfer that result to later commits.
+
+
+
+## KiCad artifact inspection correction — 2026-12-04
+
+The downloaded Push and PR KiCad report ZIPs were inspected directly:
+- Push artifact 15811445762, 10,993 bytes, SHA-256 `d4d193988446bc8c186524c298d7718a37b2e09ad47211e7c0266d9a8e079175`.
+- PR artifact 15810808328, 10,993 bytes, SHA-256 `35a53d356c3fa325766c0f6009bc8e8947aba163e55cf8e267718aa7b9718e61`.
+- Each ZIP contains the exported `ael002-control-board.net`, ERC report and DRC report. Netlist identifies Eeschema 9.0.8, 3 sheets, 59 components and 143 nets. Both netlists have the same design structure.
+- Both ERC reports: 141 messages = 10 errors + 131 warnings.
+- Both DRC reports: 1 warning-level `lib_footprint_mismatch` for C11 footprint `C_0805_2012Metric` versus `AEL_Passives` (Local override; warning); 40 unconnected pads at placement-only checkpoint; 0 footprint errors. This is not a clean DRC pass. The prior shorthand “0 hard geometry/footprint errors” must not hide this one warning.
+- No Update Footprint from Library action was performed. Do not modify the original board; reproduce only on disposable copies with KiCad CLI/GUI if available.
+
+Current branch before this documentation correction was `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`. The preceding code commit remains `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`. No exact-head workflow runs were returned for `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`; the prior closeout Push run `47273173486` on parent `4bac5476bfcdd8075b07124cfab2fae4646ca7bc` was pending at its one-time inspection. No polling.
