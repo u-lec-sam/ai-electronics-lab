@@ -55,7 +55,7 @@ def compare_board(board_path,library_dir):
       "footprint_needs_update_drc_mode":bool(placed.FootprintNeedsUpdate(library,1)),
       "footprint_attributes":{"board":enum_value(placed.GetAttributes()),"library":enum_value(library.GetAttributes())},
       "stackup_mode":{"board":safe_call(placed,"GetStackupMode"),"library":safe_call(library,"GetStackupMode")},
-      "footprint_layer_set_hex":{"board":safe_call(placed.GetLayerSet(),"FmtHex"),"library":safe_call(library.GetLayerSet(),"FmtHex")},
+      "footprint_layer_set_hex":{"board":safe_call(safe_call(placed,"GetLayerSet"),"FmtHex"),"library":safe_call(safe_call(library,"GetLayerSet"),"FmtHex")},
       "allow_solder_mask_bridges":{"board":safe_call(placed,"AllowSolderMaskBridges"),"library":safe_call(library,"AllowSolderMaskBridges")}}
     bp={str(p.GetNumber()):p for p in iter_call(placed,"Pads")}; lp={str(p.GetNumber()):p for p in iter_call(library,"Pads")}
     result["pad_numbers"]={"board":sorted(bp),"library":sorted(lp)}; result["pad_differences"]={}
