@@ -2968,3 +2968,7 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 
 ### Next
 Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Trace the ten exact ERC undriven input/power-pin findings; do not blanket-add power flags or suppress rules. Continue C11 only with KiCad 9.0.8 disposable-copy update/DRC comparison. Do not modify unrelated circuit data.
+
+## 2026-12-04 return-domain correction and C11 disposable-copy result
+
+Exact implementation SHA `e4c0bdaa37544d2040e5df37592600cab8e00ecb`: Push #2323 / run 47293160155 and PR #2324 / run 47293167730. Both scaffold jobs SUCCESS, 184/184 including `test_free_first_no_charge_policy_is_explicit`. Both KiCad 9.0.8 jobs SUCCESS; ERC reduced from 10 errors/131 warnings to 8 errors/130 warnings by connecting CTRL-02 MCU-side GND1 to MCU GND and CTRL-03 low-side GND2 to MCU AGND/VSSA. DRC retains one C11 library mismatch and 40 placement-stage unconnected pads. C11 disposable-copy refresh comparison: mismatch 1 before / 1 after; inconclusive, originals byte-identical. Six other model/regression jobs completed successfully; independent MNA comparison was still in progress at last inspection. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact. Next: add pcbnew FootprintNeedsUpdate diagnostic to disposable-copy script; no source-board modifications.
