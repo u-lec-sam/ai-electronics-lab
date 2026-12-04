@@ -418,7 +418,7 @@ C11 candidate limitation: TDK lists C2012X7R1A475K125AC as Commercial Grade and 
 
 ## 2026-12-02 — current design tranche
 
-- [CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE design contract](design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md) — native hierarchical sheet capture remains pending.
+- [CTRL-02 PWM/Trip and CTRL-03 Current/Voltage AFE design contract](design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md) — native hierarchical physical-package sheets are captured and included in the 3-sheet netlist. Ten ERC undriven-input/power-pin errors and 131 warnings remain for pin-level review; no blanket waivers. Footprints/BOM and isolation approvals remain open.
 - [PWR-01 1P220 bridge + boost PFC study](design/AEL-002_PWR-01_1P220_BOOST_PFC_STUDY.md) and [ideal model](../../scripts/simulate_pwr01_boost_pfc.py).
 - [PWR-02 3P380 AFE study](design/AEL-002_PWR-02_3P380_AFE_STUDY.md) and [averaged dq/RK4 model](../../scripts/simulate_pwr02_afe_averaged.py).
 - Academy mapping: [00–07](../../docs/academy/AEL-002_TRACEABILITY_CH00_07.md), [08–19](../../docs/academy/AEL-002_TRACEABILITY_CH08_19.md).
