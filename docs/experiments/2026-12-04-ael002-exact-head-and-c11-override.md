@@ -69,3 +69,17 @@ KiCad CLI and pcbnew are unavailable in the current chat container. The original
 
 ## C11 disposable-copy comparison automation
 Added `scripts/experiment_c11_disposable_copy.py` and a KiCad 9.0.8 workflow step. The script copies the board, local footprint library and footprint table to a temporary directory, refreshes only the temporary C11 footprint from the library definition while preserving board identity, position, pad numbers, UUIDs and net assignments, then runs KiCad DRC before/after. It hashes the tracked board/library before and after and fails if either original changes. The comparison report is emitted as a CI artifact. This is a controlled copy-only S-expression library refresh experiment, not a modification of the authoritative board. Exact result awaits CI on the new commit.
+
+## Exact-head implementation validation — 2026-12-04 — `e4c0bdaa37544d2040e5df37592600cab8e00ecb`
+
+- Push #2323 / run `47293160155`; PR #2324 / run `47293167730`.
+- Both scaffold jobs completed SUCCESS with **184/184 test cases** (the prior 183-test baseline plus the new return-domain regression); `test_free_first_no_charge_policy_is_explicit` passed in both.
+- Both KiCad 9.0.8 jobs completed SUCCESS. Exported ERC: **8 errors / 130 warnings** (previously 10/131). The two cleared findings are U201 pin 2 on MCU GND and U3U pin 5 on MCU AGND/VSSA.
+- KiCad DRC remains at one C11 `lib_footprint_mismatch` warning and 40 placement-stage unconnected pads.
+- Both runs' other completed jobs: Qrr runtime, post-Qrr test slice, resistive-zero-event probe, Lian regression, PWR model validation and RK4 cross-check all SUCCESS. The independent resistive-zero-event MNA comparison was still IN_PROGRESS at the last one-time status inspection; no result is claimed.
+- C11 disposable-copy experiment ran on KiCad 9.0.8. DRC mismatch count before/after library refresh: **1 → 1**. Result is WARNING REMAINS / INCONCLUSIVE; this does not justify changing the original PCB or library. Reported original SHA-256 values: board `9ef2c58a6bb356802c481c120e1302d03d833090d27c61a3a7db789956e6fda5`, library `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27`. Both source files remained unchanged.
+- C11 report artifact: `C11_DISPOSABLE_COPY_COMPARISON.md` from both KiCad jobs.
+- PR #3/#4 remain Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access, external contact, assembly, energization, motor drive, flashing or HIL.
+
+### Next
+Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the disposable refresh. Add a KiCad pcbnew `FOOTPRINT.FootprintNeedsUpdate` diagnostic on the temporary copy to identify the exact differing property; keep the original board/library byte-identical. Do not remove the DRC warning by suppression. Continue tracing the eight genuine source-contract ERC errors and continue Academy content in parallel.
