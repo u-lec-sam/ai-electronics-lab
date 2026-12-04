@@ -918,3 +918,21 @@ Continue Chapter 07 / source review and CTRL-02/03 validation in parallel. Prese
 ## Canonical next task
 
 Continue AI Electronics Lab from exact latest branch HEAD <NEW_HEAD>. Inspect exact-head Push and PR CI once each; do not poll. If completed, inspect scaffold logs for Chapter 07 plain-text equation contract and the new PWR-01/PWR-02 switching-event/thermal tests, plus KiCad 9.0.8 artifacts. Continue exact MPN datasheet loss interpolation, event histograms and Qrr/Coss; refine PWR-01 bridge/boost diode RMS and PWR-02 six-transistor/six-antiparallel-diode RMS; replace one-pole thermal paths with sourced multi-pole Ztheta models; reproduce C11 update-from-library on a disposable board copy only when board and library files are available; maintain CTRL-01/02/03 pin-to-net and C2000 fail-closed traceability; continue Chapter 07 Korean-first worked examples. Do not infer component ratings or thermal parameters. Re-fetch actual HEAD before and after every commit and verify changed files and Run #7 hashes. Update PROJECT_STATE, dashboard, operator loop, experiment log and source review register. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER. No local-device access or external contact.
+
+
+## Current branch closeout — 2026-12-04 — exact code/document checkpoint b44027f
+
+- Latest branch HEAD at this checkpoint: b44027fa55d86f12ccdbf7fdcc7c515f0f073cba.
+- Exact-head Push #2250 / run 47260936343 and PR #2251 / run 47260943827 were each observed once as IN_PROGRESS. No polling; no test result is claimed for this SHA.
+- PR #3: Open / Draft / Unmerged, head b44027fa55d86f12ccdbf7fdcc7c515f0f073cba. PR #4: Open / Draft / Unmerged, head f2c0ca7570818bd2298aad096bed03217123d9d1. Neither merged.
+- Four commits since starting SHA b2b50e824ab01689de791590dc65539fc16b7542: trace model 0cab7fdf5202553dec39fb147eb91a924aa40203; Academy/PWR docs e2acfa6e9a48a1c74a18b96b5edb7d8120c53f83; firmware/source/state 82c0be7d69af5448aad1eaab56888ba3a4ec89fa; dashboard/operator/experiment  b44027fa55d86f12ccdbf7fdcc7c515f0f073cba.
+- All eleven changed source/document files were re-fetched at the final SHA and confirmed present. Run #7 generated blobs were re-fetched and match exactly: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- Chapter 07 plain-text equation correction is committed; no escaped math delimiter remains in §§0.5–0.8. New switching trace/thermal code and six synthetic tests are committed. Exact-head execution is pending in Push #2250 and PR #2251; do not claim these tests passed until those exact SHA jobs finish.
+- C11 DRC warning remains visible. Push/PR #2242/#2243 artifact archives contain only netlist/ERC/DRC reports; they do not contain the board/library pair needed for a disposable update-from-library reproduction. No GUI or KiCad update operation was performed; no warning waiver was changed.
+- Device MPN, Eon/Eoff/Qrr/Coss data, thermal transfer matrix, multi-pole Ztheta, bridge rectifier per-diode extraction, real deadtime/reverse-channel behavior, protection thresholds and C2000Ware 26.02 LTS compile remain open. No device rating or thermal pass invented.
+- NO STACK / NO POWER. No physical assembly, energization, motor drive, flash, HIL, local-device access or external contact.
+
+
+## Canonical next task
+
+Continue AI Electronics Lab from the refreshed latest branch HEAD. Inspect the exact-head Push and PR runs once each; do not poll. If completed, inspect the new switching-event/thermal tests and KiCad 9.0.8 artifacts. Fix only demonstrated failures. Continue exact MPN datasheet loss curves, PWR-01 boost/bridge diode current histograms, PWR-02 six transistor/six antiparallel-diode trace separation, coupled multi-pole Ztheta, disposable C11 update-from-library reproduction when both board and library copies are available, CTRL-01/02/03 pin-to-net and fail-closed firmware traceability, and Chapter 07 Korean-first lessons. Preserve Run #7 blobs. Re-fetch branch HEAD before and after every commit; verify all changed files. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER. No local-device access or external contact.
