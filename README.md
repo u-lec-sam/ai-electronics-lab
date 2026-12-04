@@ -86,7 +86,7 @@
 ### AEL-002 — iX7 스타일 모듈형 산업용 서보 드라이브
 - 제품 입력 요구: **3상 380 VAC 및 단상 220 VAC**. 입력별 전력 모듈과 공통 DC 링크/인버터/제어 플랫폼을 우선 검토합니다.
 - 24–48 VDC BOOSTXL은 저전압 FOC·센싱·펌웨어 평가 플랫폼일 뿐 제품 AC 입력이 아닙니다.
-- 현재 산출물에는 CTRL-01 MCU 전원·리셋·디커플링/JTAG와 CTRL-02 PWM/Trip, CTRL-03 Current/Voltage AFE의 **3개 계층형 물리 패키지 회로 시트**가 포함됩니다. 최신 KiCad 9.0.8 산출물은 3개 시트·59개 부품·143개 net입니다. 다만 ERC 원본 보고서에는 오류 10개/경고 131개가 남아 있고, PCB는 배치 전용으로 40개 미배선 패드가 있습니다. C11 라이브러리 불일치 경고 1개도 미해결입니다. PWR-01/02는 문서·모델 기반 설계 단계이며 제작 승인이 아닙니다.
+- 현재 산출물에는 CTRL-01 MCU 전원·리셋·디커플링/JTAG와 CTRL-02 PWM/Trip, CTRL-03 Current/Voltage AFE의 **네이티브 KiCad 3개 계층형 물리 패키지 회로 시트**가 포함됩니다. 최신 KiCad 9.0.8 산출물은 3개 시트·59개 부품·143개 net입니다. 다만 ERC 원본 보고서에는 오류 10개/경고 131개가 남아 있고, PCB는 배치 전용으로 40개 미배선 패드가 있습니다. C11 라이브러리 불일치 경고 1개도 미해결입니다. PWR-01/02는 문서·모델 기반 설계 단계이며 제작 승인이 아닙니다.
 - 설계 문서: [시스템·AC 입력 전력단 아키텍처](projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md), [저전압 제어 보드 예비 설계](projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md), [입력 모듈 경계 ADR](projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md).
 - 기존 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·호스트 테스트가 있습니다. 이것은 하드웨어 설계 완료를 뜻하지 않습니다.
 - EVB 분석: [BOOSTXL 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 회로 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
