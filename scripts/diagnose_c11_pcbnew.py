@@ -134,15 +134,38 @@ def compare_board(board_path: Path, library_dir: Path):
     if library is None:
         raise RuntimeError(f"pcbnew.FootprintLoad failed: {library_dir}")
 
+    reporter_available = callable(getattr(pcbnew, "WX_STRING_REPORTER", None))
+    reporter_messages = None
+    reporter_api_error = None
+    if reporter_available:
+        try:
+            reporter = pcbnew.WX_STRING_REPORTER()
+            needs_update = bool(
+                placed.FootprintNeedsUpdate(
+                    library, DRC_COMPARE_FLAG, reporter
+                )
+            )
+            reporter_messages = str(reporter.GetMessages())
+        except Exception as exc:
+            reporter_api_error = f"{type(exc).__name__}: {exc}"
+            needs_update = bool(
+                placed.FootprintNeedsUpdate(library, DRC_COMPARE_FLAG)
+            )
+    else:
+        needs_update = bool(
+            placed.FootprintNeedsUpdate(library, DRC_COMPARE_FLAG)
+        )
+
     result = {
         "pcbnew_version": str(pcbnew.GetBuildVersion()),
         "board_reference": str(placed.GetReference()),
         "board_value": str(placed.GetValue()),
         "board_fpid": str(placed.GetFPIDAsString()),
         "library_fpid": str(library.GetFPIDAsString()),
-        "footprint_needs_update_drc_mode": bool(
-            placed.FootprintNeedsUpdate(library, DRC_COMPARE_FLAG)
-        ),
+        "footprint_needs_update_drc_mode": needs_update,
+        "footprint_needs_update_reporter_available": reporter_available,
+        "footprint_needs_update_reporter_messages": reporter_messages,
+        "footprint_needs_update_reporter_api_error": reporter_api_error,
         "compare_flag": DRC_COMPARE_FLAG,
         "footprint_properties": {
             "board": capture_methods(placed, FOOTPRINT_METHODS),
@@ -248,7 +271,7 @@ def main():
             diagnosis["source_library_sha256_before"] = originals[str(LIB_FILE)]
             diagnosis["comparison_scope"] = (
                 "pcbnew read-only comparison on temporary copies; "
-                "FootprintNeedsUpdate called with DRC compare flag 0x01"
+                "FootprintNeedsUpdate called with DRC compare flag 0x01 and WX_STRING_REPORTER when exposed"
             )
     finally:
         after = {str(path): sha256(path) for path in (BOARD, LIB_FILE)}
@@ -275,10 +298,11 @@ def main():
         json.dumps(diagnosis, indent=2, sort_keys=True, default=str),
         "",
         "A true FootprintNeedsUpdate result means a mismatch remains. "
-        "Property and item getter differences are reported explicitly. "
-        "If the API reports a mismatch but exposed getter differences are "
-        "empty, the remaining cause is not identified by this report; do "
-        "not treat an empty getter diff as proof of parity.",
+        "When WX_STRING_REPORTER is exposed, the KiCad parity checker is "
+        "asked to report every exact differing property/item. The reporter "
+        "API is optional because KiCad SWIG exports vary by version. Raw "
+        "getter snapshots are supplementary and may use different coordinate "
+        "frames; do not treat an empty raw getter diff as proof of parity.",
         "",
     ]
     REPORT.write_text("\n".join(report), encoding="utf-8")
