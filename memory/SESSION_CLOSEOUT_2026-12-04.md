@@ -51,3 +51,11 @@ TI's official C2000Ware page still lists 26.02.00.00.LTS (Sep 30, 2026), but all
 - Exact-head Push/PR lookup at code SHA ee7fc48402d79cf2a4640ae8d4b92516f5d05f37 returned no runs. No polling. Final docs SHA must be checked once after closeout.
 - Run #7 immutable blobs remain board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5, board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819, pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - Firmware/toolchain and safety gates unchanged: exact C2000Ware 26.02 LTS headers export-approval gated; no target adapter; generated MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT; no TZ routes. **NO STACK / NO POWER**.
+
+## Final branch/CI checkpoint — 2026-12-04
+
+- Before this closeout update, branch HEAD was b2a5f5f57bd521435dd83b2a6b63c74b40e9e144. One-time exact-head Push and pull_request lookups both returned no workflow runs; no polling.
+- PR #3 remained Open/Draft on the active branch; PR #4 remained Open/Draft on agent/mandatory-session-closeout. Neither merged.
+- CTRL-02/03 physical child sheets, pin-to-label regression, strict netlist validator and CI symbol-library registration are committed. Source-level balance and coordinate audits passed; Python regression, KiCad CLI netlist export, ERC/DRC and exact-head CI are not claimed as run.
+- Final run #7 blob IDs re-fetched unchanged: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- Exact C2000Ware 26.02.00.00.LTS headers remain unavailable pending TI export approval. No target adapter or compile-only target result. **NO STACK / NO POWER**.
