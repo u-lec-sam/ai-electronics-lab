@@ -22,3 +22,23 @@ Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Trace
 - Medium-to-fine maximum event-time delta: 3.313 µs.
 - At the finest step, six-diode and independent active-set MNA models each report 24 events; maximum event-time delta 1.793 µs.
 - These are simulated/model-derived results, not hardware measurements.
+
+
+## ERC error pin-to-net triage (10 findings)
+
+The 10 ERC errors map to these physical pins and nets in the exported netlist:
+
+| Sheet | Reference / pin | Net | ERC category | Required design evidence |
+|---|---|---|---|---|
+| Root CTRL-01 | U1 / 17 | TEMP_SENSE_ADC_MCU | pin_not_driven | Actual temperature-sensor/thermistor output and conditioning source; do not assume a driver |
+| CTRL-02 | U201 / 2 | GND_MCU | power_pin_not_driven | MCU-side return source/domain declaration |
+| CTRL-02 | U201 / 16 | +3V3_GATE_ISO_TBD | power_pin_not_driven | Isolated gate-side supply source, voltage and isolation contract |
+| CTRL-02 | U201 / 11 | GATE_FAULT_A_ISO | pin_not_driven | Reverse-channel field-side fault output source and polarity |
+| CTRL-02 | U201 / 9 | GND_GATE_ISO_TBD | power_pin_not_driven | Gate-side isolated return/source domain |
+| CTRL-02 | U202 / 11 | GATE_FAULT_B_ISO | pin_not_driven | Second field-side fault output source and polarity |
+| CTRL-03 | U3U / 1 | +3V3_FIELD_AFE_TBD | power_pin_not_driven | Field-side isolated AFE supply source |
+| CTRL-03 | U3U / 4 | GND_FIELD_AFE_TBD | power_pin_not_driven | Field-side AFE return/source domain |
+| CTRL-03 | U3U / 5 | AGND | power_pin_not_driven | MCU-side analog return domain and its source declaration |
+| CTRL-03 | U3VBUS / 2 | VBUS_DIVIDER_HV_P_TBD | pin_not_driven | Actual bus divider input network and high-voltage sensing boundary |
+
+These findings are not all the same problem: some are genuinely undefined external signal sources, while others are power-input pins whose rail source is intentionally still TBD. Resolve each by tracing the datasheet pin role, net, source circuit and power-domain boundary. Do not suppress ERC globally, change physical pin electrical types to force a pass, or add arbitrary PWR_FLAGs. Where a source is intentionally not yet designed, keep the interface explicitly TBD and document the remaining ERC status.
