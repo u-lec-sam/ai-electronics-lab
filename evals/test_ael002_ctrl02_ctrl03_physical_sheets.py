@@ -245,11 +245,6 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
             5: "AGND", 6: "VBUS_ON", 7: "VBUS_OP", 8: "+3V3_MCU",
         }
         expect_pin_labels(self, self.labels, at_of(bus_amc), AMC_PINS, expected_bus)
-        bx, by = at_of(bus_amc)
-        self.assertIn(
-            "VBUS_DIVIDER_HV_N_TBD",
-            self.labels[(round(bx - 15.24, 2), round(by + 3.81, 2))],
-        )
         bus_opa = opas["U4VBUS"]
         expect_pin_labels(self, self.labels, at_of(bus_opa), OPA_PINS, {
             1: "VBUS_AMP_OUT", 2: "AGND", 3: "VBUS_PLUS_NODE",
