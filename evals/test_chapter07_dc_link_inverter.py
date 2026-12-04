@@ -611,5 +611,14 @@ class Chapter07DcLinkInverterContractTests(unittest.TestCase):
         self.assertIn("TBD", self.chapter)
 
 
+    def test_regenerative_energy_headroom_equations_are_plain_text(self):
+        section = self.chapter.split("## 07.1 회생 에너지:", 1)[1]
+        self.assertIn("E_C = 0.5 × C × V_DC²", section)
+        self.assertIn("ΔE_C = 0.5 × C × (V_MAX² − V_INITIAL²)", section)
+        self.assertIn("E_REGEN = P × t = 500 J", section)
+        self.assertIn("432.5 J", section)
+        self.assertIn("700 V는 계산 예시용 sweep 가정", section)
+
+
 if __name__ == "__main__":
     unittest.main()
