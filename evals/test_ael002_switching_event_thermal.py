@@ -3,7 +3,8 @@ import math
 import unittest
 from scripts.ael002_switching_event_thermal import (
     accumulate_boost_switch_trace, accumulate_three_phase_leg_currents,
-    simulate_coupled_transient_thermal, simulate_coupled_transient_thermal_multipole,\n    accumulate_single_phase_bridge_diode_trace,
+    simulate_coupled_transient_thermal, simulate_coupled_transient_thermal_multipole,
+    accumulate_single_phase_bridge_diode_trace,
 )
 
 
