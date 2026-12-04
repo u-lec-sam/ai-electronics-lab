@@ -85,3 +85,13 @@ TI's official C2000Ware page still lists 26.02.00.00.LTS (Sep 30, 2026), but all
 - Run #7 immutable generated outputs remain the exact blobs previously re-fetched: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - CTRL-02 EN1/EN2 remain LOW to their respective grounds, without claiming gate-driver safety. CTRL-03 10k/6.98k networks, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider assumptions remain provisional. No footprints until package land patterns and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter before exact header hashes and compile-only validation. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table/default-OFF proof. **NO STACK / NO POWER**.
+
+
+## 2026-12-04 — exact-head KiCad CI triage and correction
+
+- At SHA `7e136ecbdff949d5fbf4f58440f5a82bd5935c1e`, Push run `47242525090` was cancelled and PR run `47243032836` failed. Scaffold job `144738257559` passed; both requested physical-symbol and physical-sheet Python tests passed. KiCad job `144738257397` failed.
+- Strict netlist failure: RSH_U/V/W four-terminal Kelvin shunt pins 1–4 were absent from expected contract. Added all 12 phase-current/Kelvin P/N pin assignments.
+- ERC: 18 errors / 151 warnings. Removed six disconnected CTRL-02 wire fragments and one duplicate-UUID orphan label; source audit found two duplicate UUID values. Tied U203 unused INC.5 and IND.11 inputs to their own ground domains per TI SSZT546. Updated staged ERC allowlist and open-item register to exact remaining external inputs and unresolved power pins.
+- Fix commits: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a`, `0bdf6f11585713db1ce70e735141fa67535058dd`. The UUID uniqueness regression test's regex was corrected in the second commit. No later-SHA test/netlist/ERC/CI pass is claimed.
+- Remaining warnings at the failed SHA: 109 off-grid endpoints, 26 dangling external global labels, four same-local/global-label warnings. 40 PCB pads remain unrouted at the placement-only checkpoint.
+- Run #7 immutable blobs unchanged: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`. **NO STACK / NO POWER**.
