@@ -1,3 +1,13 @@
+## Latest exact-head checkpoint — 2026-12-04
+
+- Latest engineering/docs commit: `67788d6e5aa724044ddccb4465b8b8822556a9c2`; exact-head Push #2216 / run `47250628097` was queued at one-time lookup; PR CI lookup returned no run.
+- Latest state/CI closeout commit: `df0d708fcedbb26e9bd3e5b3d640f196bab51325`; Push #2218 / run `47250698874` was pending at one-time exact-head lookup; PR-triggered run list was empty. No polling. The Python tests and KiCad 9.0.8 job are not yet confirmed executed/completed for this SHA.
+- PR #3/#4 each rechecked after the closeout commit: Open / Draft / Unmerged.
+- The two requested tests remain in CI discovery: `evals/test_ael002_ctrl02_ctrl03_physical_sheets.py` and `evals/test_ael002_physical_symbol_pinmaps.py`; the new switched-model regression is also discovered. KiCad 9.0.8 must export the hierarchical root netlist, run strict pin-to-net validators and ERC/DRC; do not claim success until run/artifact evidence is inspected.
+- Current branch HEAD was re-fetched as `df0d708fcedbb26e9bd3e5b3d640f196bab51325`.
+- Run #7 generated blob IDs preserved exactly: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- **NO STACK / NO POWER**. No local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
+
 ## Exact-head CI observation after power-model commit — 2026-12-04
 
 - Power-stage/documentation commit: `67788d6e5aa724044ddccb4465b8b8822556a9c2`; branch was re-fetched at this exact SHA after the atomic tree commit.
