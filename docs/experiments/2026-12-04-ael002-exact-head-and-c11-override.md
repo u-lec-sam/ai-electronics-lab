@@ -109,3 +109,25 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - CTRL-02 MCU-side GND1 to MCU GND and CTRL-03 low-side GND2 to MCU AGND/VSSA remain the verified correction from `e4c0bdaa37544d2040e5df37592600cab8e00ecb`; 8 genuine ERC source-contract findings remain unresolved.
 - No AGND-to-digital-GND short, field-side supply PWR_FLAG, guessed fault driver, or arbitrary HV divider was added.
 - PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access, no external contact, no assembly or motor drive.
+
+
+## 2026-12-04 — pcbnew API correction and 8-pin source-contract audit
+
+### Exact-head execution
+- Exact SHA \`ab1670a6e02f2adc1f8ab53efcc1ece851b16434\`: Push #2363 / run 47294550892 and PR #2364 / run 47294558731 were inspected once each.
+- Both KiCad jobs failed only at the newly added diagnostic: KiCad 9.0.8 \`FOOTPRINT\` has no \`GetStackupMode()\` method. The previous KiCad CLI netlist export, ERC, DRC and C11 disposable refresh steps completed successfully before that failure.
+- Push/PR KiCad logs both show C11 mismatch 1 before / 1 after. DRC still reports 1 library mismatch warning and 40 expected unconnected pads at the placement-only checkpoint.
+- The diagnostic script was corrected to treat unavailable getters as unavailable rather than calling them directly. It now reports footprint-level clearance/zone/stackup-related getters, pad overrides/geometry getters, graphics and zone getter signatures, and source SHA-256 before/after. It only loads temporary copies.
+- The duplicate diagnostic step and duplicate artifact path in the workflow were removed. No C11 property diagnosis is claimed until the next exact-head artifact is inspected.
+
+### Eight ERC source contracts reviewed against current TI revisions
+- F28003x SPRSP61C Rev. C: PZ pin 17 is external A2/B6/C9 ADC; the internal MCU temperature sensor is a separate internal C12 path (§6.13.4). Thus pin 17 does not itself represent the die sensor or a board power-stage sensor.
+- ISO774x SLLSEP4K Rev. K: ISO7741F pin 11 IND is reverse-channel input; pin 6 OUTD is reverse output. U201/U202 pin 11 needs a real gate-driver fault output, not an arbitrary pull-up/flag.
+- AMC1300 SBAS895D Rev. D: high-side VDD1 can operate at 3.3 V or 5 V; the TI typical application derives it from a floating gate-driver supply (§9.2.2). The topology is not transferable until actual driver/shunt phase-reference contracts exist.
+- AMC1311x SBAS786C Rev. C: pin 2 is the high-impedance 2-V input and the intended source is a resistive divider (§9.2.1); the actual bus envelope and resistor string remain TBD.
+- Updated CTRL-02/03 circuit design doc with exact pin meaning, source revisions and the boundary between datasheet facts and unresolved system choices. No electrical connection or PWR_FLAG was added.
+
+### Current validation and safety
+- Preserve e4c0bdaa baseline: scaffold 184/184 including free-first no-charge policy, KiCad 9.0.8 jobs succeeded, ERC 8 errors / 130 warnings, C11 disposable refresh 1→1 with originals unchanged.
+- The ab1670a6 new KiCad diagnostic failure is a demonstrated API mismatch, not a circuit design failure. The corrected diagnostic awaits exact-head CI.
+- NO-CHARGE; NO STACK / NO POWER; no local-device access; no external contact; PR #3/#4 Open/Draft/Unmerged.

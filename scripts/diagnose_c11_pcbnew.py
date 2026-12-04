@@ -1,88 +1,291 @@
 #!/usr/bin/env python3
 """Read-only KiCad 9.0.8 pcbnew diagnosis of C11 on disposable board/library copies."""
 from __future__ import annotations
-import hashlib, json, shutil, subprocess, tempfile
-from pathlib import Path
-HW=Path("projects/002-modular-servo-drive/hardware")
-BOARD=HW/"AEL-002_CONTROL_BOARD.kicad_pcb"
-LIB_DIR=HW/"AEL_Passives.pretty"
-LIB_FILE=LIB_DIR/"C_0805_2012Metric.kicad_mod"
-REPORT=Path("C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md")
 
-def sha256(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-def vec(value): return [int(value.x),int(value.y)]
-def enum_value(value):
-    try: return int(value)
-    except (TypeError,ValueError): return str(value)
-def safe_call(obj,name,*args):
-    fn=getattr(obj,name,None)
-    if fn is None: return {"unavailable":name}
-    try: return fn(*args)
-    except Exception as exc: return {"error":f"{name}: {type(exc).__name__}: {exc}"}
-def pad_signature(pad):
-    out={}
-    for key,method in (("number","GetNumber"),("pad_to_die_length_iu","GetPadToDieLength"),("attribute","GetAttribute"),("property","GetProperty"),("shape","GetShape"),("drill_shape","GetDrillShape"),("remove_unconnected","GetRemoveUnconnected"),("keep_top_bottom","GetKeepTopBottom")):
-        value=safe_call(pad,method); out[key]=enum_value(value) if not isinstance(value,dict) else value
-    for key,method in (("relative_position_iu","GetFPRelativePosition"),("size_iu","GetSize"),("delta_iu","GetDelta"),("drill_size_iu","GetDrillSize")):
-        value=safe_call(pad,method); out[key]=vec(value) if hasattr(value,"x") else value
-    angle=safe_call(pad,"GetFPRelativeOrientation")
-    out["relative_orientation"]=float(angle.AsDegrees()) if hasattr(angle,"AsDegrees") else str(angle)
-    layers=safe_call(pad,"GetLayerSet")
-    out["layer_set_hex"]=safe_call(layers,"FmtHex") if not isinstance(layers,dict) else layers
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+HW = Path("projects/002-modular-servo-drive/hardware")
+BOARD = HW / "AEL-002_CONTROL_BOARD.kicad_pcb"
+LIB_DIR = HW / "AEL_Passives.pretty"
+LIB_FILE = LIB_DIR / "C_0805_2012Metric.kicad_mod"
+REPORT = Path("C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md")
+DRC_COMPARE_FLAG = 0x01
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def safe_call(obj, name, *args):
+    if obj is None:
+        return {"unavailable": name}
+    fn = getattr(obj, name, None)
+    if fn is None:
+        return {"unavailable": name}
+    try:
+        return fn(*args)
+    except Exception as exc:
+        return {"error": f"{name}: {type(exc).__name__}: {exc}"}
+
+
+def serializable(value):
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    if hasattr(value, "AsDegrees"):
+        try:
+            return float(value.AsDegrees())
+        except Exception:
+            pass
+    if hasattr(value, "x") and hasattr(value, "y"):
+        try:
+            return [int(value.x), int(value.y)]
+        except Exception:
+            pass
+    if isinstance(value, (list, tuple)):
+        return [serializable(x) for x in value]
+    try:
+        return str(value)
+    except Exception:
+        return repr(value)
+
+
+def capture_methods(obj, methods):
+    return {name: serializable(safe_call(obj, name)) for name in methods}
+
+
+def iter_call(obj, name):
+    value = safe_call(obj, name)
+    return [] if isinstance(value, dict) else list(value)
+
+
+def differences(left, right):
+    return {
+        key: {"board": left.get(key), "library": right.get(key)}
+        for key in sorted(set(left) | set(right))
+        if left.get(key) != right.get(key)
+    }
+
+
+def indexed_differences(left, right):
+    out = {}
+    for index in range(max(len(left), len(right))):
+        a = left[index] if index < len(left) else None
+        b = right[index] if index < len(right) else None
+        if a != b:
+            out[str(index)] = {"board": a, "library": b}
     return out
-def item_signature(item):
-    out={"class":str(safe_call(item,"GetClass"))}
-    for key,method in (("layer","GetLayer"),("shape","GetShape"),("width_iu","GetWidth"),("text","GetText")):
-        value=safe_call(item,method); out[key]=enum_value(value) if not isinstance(value,dict) else value
-    for key,method in (("start_iu","GetStart"),("end_iu","GetEnd"),("center_iu","GetCenter"),("arc_mid_iu","GetArcMid")):
-        value=safe_call(item,method); out[key]=vec(value) if hasattr(value,"x") else value
-    return out
-def iter_call(obj,name):
-    value=safe_call(obj,name)
-    return [] if isinstance(value,dict) else list(value)
-def compare_board(board_path,library_dir):
+
+
+FOOTPRINT_METHODS = (
+    "GetAttributes", "GetLocalClearance", "GetLocalSolderMaskMargin",
+    "GetLocalSolderPasteMargin", "GetLocalSolderPasteMarginRatio",
+    "GetLocalZoneConnection", "GetNetTiePadGroups", "GetOrientation",
+    "IsFlipped", "GetStackupLayers", "GetStackupMode",
+    "AllowSolderMaskBridges", "AllowMissingCourtyard",
+    "GetFileFormatVersionAtLoad", "GetDescription", "GetKeywords",
+)
+
+PAD_METHODS = (
+    "GetNumber", "GetPadToDieLength", "GetFPRelativePosition",
+    "GetAttribute", "GetProperty", "GetShape", "GetDrillShape",
+    "GetDrillSize", "GetSize", "GetDelta", "GetFPRelativeOrientation",
+    "GetRemoveUnconnected", "GetKeepTopBottom", "GetOffset",
+    "GetChamferPositions", "GetChamferRectRatio",
+    "GetRoundRectRadiusRatio", "GetCustomShapeInZoneOpt",
+    "GetThermalSpokeAngle", "GetZoneConnectionOverrides",
+    "GetClearanceOverrides", "GetSolderMaskExpansion",
+    "GetSolderPasteMargin", "GetLocalClearance",
+    "GetLocalSolderMaskMargin", "GetLocalSolderPasteMargin",
+    "GetLocalSolderPasteMarginRatio", "GetLayerSet", "GetPrimitives",
+)
+
+GRAPHIC_METHODS = (
+    "GetClass", "GetLayer", "GetShape", "GetWidth", "GetText",
+    "GetStart", "GetEnd", "GetCenter", "GetArcMid",
+    "GetBezierC1", "GetBezierC2", "GetRadius", "GetPolyPoints",
+    "GetTextAngle", "GetTextSize", "GetTextThickness",
+    "GetItalic", "GetBold", "GetHorizJustify", "GetVertJustify",
+    "GetKeepUpright", "GetKnockout", "GetMirrored",
+)
+
+ZONE_METHODS = (
+    "GetClass", "GetLayerSet", "GetNetCode", "GetLocalClearance",
+    "GetThermalReliefGap", "GetThermalReliefSpokeWidth",
+    "GetPadConnection", "GetPriority", "GetIsRuleArea",
+)
+
+
+def compare_board(board_path: Path, library_dir: Path):
     import pcbnew
-    board=pcbnew.LoadBoard(str(board_path))
-    if board is None: raise RuntimeError(f"pcbnew.LoadBoard failed: {board_path}")
-    placed=next((fp for fp in board.GetFootprints() if str(fp.GetReference())=="C11"),None)
-    if placed is None: raise RuntimeError("C11 was not found by pcbnew in the disposable board")
-    library=pcbnew.FootprintLoad(str(library_dir),"C_0805_2012Metric")
-    if library is None: raise RuntimeError(f"pcbnew.FootprintLoad failed: {library_dir}")
-    # KiCad DRC provider passes BOARD_ITEM::COMPARE_FLAGS::DRC (0x01).
-    result={
-      "pcbnew_version":str(pcbnew.GetBuildVersion()),"board_reference":str(placed.GetReference()),"board_value":str(placed.GetValue()),
-      "board_fpid":str(placed.GetFPIDAsString()),"library_fpid":str(library.GetFPIDAsString()),
-      "footprint_needs_update_drc_mode":bool(placed.FootprintNeedsUpdate(library,1)),
-      "footprint_attributes":{"board":enum_value(placed.GetAttributes()),"library":enum_value(library.GetAttributes())},
-      "stackup_mode":{"board":safe_call(placed,"GetStackupMode"),"library":safe_call(library,"GetStackupMode")},
-      "footprint_layer_set_hex":{"board":safe_call(safe_call(placed,"GetLayerSet"),"FmtHex"),"library":safe_call(safe_call(library,"GetLayerSet"),"FmtHex")},
-      "allow_solder_mask_bridges":{"board":safe_call(placed,"AllowSolderMaskBridges"),"library":safe_call(library,"AllowSolderMaskBridges")}}
-    bp={str(p.GetNumber()):p for p in iter_call(placed,"Pads")}; lp={str(p.GetNumber()):p for p in iter_call(library,"Pads")}
-    result["pad_numbers"]={"board":sorted(bp),"library":sorted(lp)}; result["pad_differences"]={}
-    for number in sorted(set(bp)|set(lp)):
-        if number not in bp or number not in lp:
-            result["pad_differences"][number]={"board_present":number in bp,"library_present":number in lp}; continue
-        left,right=pad_signature(bp[number]),pad_signature(lp[number])
-        diff={k:{"board":left.get(k),"library":right.get(k)} for k in sorted(set(left)|set(right)) if left.get(k)!=right.get(k)}
-        if diff: result["pad_differences"][number]=diff
-    bg=[item_signature(x) for x in iter_call(placed,"GraphicalItems")]; lg=[item_signature(x) for x in iter_call(library,"GraphicalItems")]
-    result["graphics"]={"board_count":len(bg),"library_count":len(lg),"board_signatures":bg,"library_signatures":lg}
-    bz=[item_signature(x) for x in iter_call(placed,"Zones")]; lz=[item_signature(x) for x in iter_call(library,"Zones")]
-    result["zones"]={"board_count":len(bz),"library_count":len(lz),"board_signatures":bz,"library_signatures":lz}
+
+    board = pcbnew.LoadBoard(str(board_path))
+    if board is None:
+        raise RuntimeError(f"pcbnew.LoadBoard failed: {board_path}")
+    placed = next((fp for fp in board.GetFootprints()
+                   if str(fp.GetReference()) == "C11"), None)
+    if placed is None:
+        raise RuntimeError("C11 was not found on the disposable board")
+    library = pcbnew.FootprintLoad(str(library_dir), "C_0805_2012Metric")
+    if library is None:
+        raise RuntimeError(f"pcbnew.FootprintLoad failed: {library_dir}")
+
+    result = {
+        "pcbnew_version": str(pcbnew.GetBuildVersion()),
+        "board_reference": str(placed.GetReference()),
+        "board_value": str(placed.GetValue()),
+        "board_fpid": str(placed.GetFPIDAsString()),
+        "library_fpid": str(library.GetFPIDAsString()),
+        "footprint_needs_update_drc_mode": bool(
+            placed.FootprintNeedsUpdate(library, DRC_COMPARE_FLAG)
+        ),
+        "compare_flag": DRC_COMPARE_FLAG,
+        "footprint_properties": {
+            "board": capture_methods(placed, FOOTPRINT_METHODS),
+            "library": capture_methods(library, FOOTPRINT_METHODS),
+        },
+    }
+    result["footprint_property_differences"] = differences(
+        result["footprint_properties"]["board"],
+        result["footprint_properties"]["library"],
+    )
+
+    board_pads = {
+        str(p.GetNumber()): p for p in iter_call(placed, "Pads")
+    }
+    library_pads = {
+        str(p.GetNumber()): p for p in iter_call(library, "Pads")
+    }
+    result["pad_numbers"] = {
+        "board": sorted(board_pads), "library": sorted(library_pads)
+    }
+    result["pad_differences"] = {}
+    for number in sorted(set(board_pads) | set(library_pads)):
+        if number not in board_pads or number not in library_pads:
+            result["pad_differences"][number] = {
+                "board_present": number in board_pads,
+                "library_present": number in library_pads,
+            }
+            continue
+        left = capture_methods(board_pads[number], PAD_METHODS)
+        right = capture_methods(library_pads[number], PAD_METHODS)
+        diff = differences(left, right)
+        if diff:
+            result["pad_differences"][number] = diff
+
+    board_graphics = [
+        capture_methods(x, GRAPHIC_METHODS)
+        for x in iter_call(placed, "GraphicalItems")
+    ]
+    library_graphics = [
+        capture_methods(x, GRAPHIC_METHODS)
+        for x in iter_call(library, "GraphicalItems")
+    ]
+    result["graphics"] = {
+        "board_count": len(board_graphics),
+        "library_count": len(library_graphics),
+        "differences_by_index": indexed_differences(
+            board_graphics, library_graphics
+        ),
+        "board_signatures": board_graphics,
+        "library_signatures": library_graphics,
+    }
+
+    board_zones = [
+        capture_methods(x, ZONE_METHODS)
+        for x in iter_call(placed, "Zones")
+    ]
+    library_zones = [
+        capture_methods(x, ZONE_METHODS)
+        for x in iter_call(library, "Zones")
+    ]
+    result["zones"] = {
+        "board_count": len(board_zones),
+        "library_count": len(library_zones),
+        "differences_by_index": indexed_differences(
+            board_zones, library_zones
+        ),
+        "board_signatures": board_zones,
+        "library_signatures": library_zones,
+    }
+    result["getter_coverage"] = {
+        "footprint": result["footprint_properties"],
+        "pad_getters": list(PAD_METHODS),
+        "graphic_getters": list(GRAPHIC_METHODS),
+        "zone_getters": list(ZONE_METHODS),
+    }
     return result
+
+
 def main():
-    version=subprocess.check_output(["kicad-cli","version"],text=True).strip()
-    if version!="9.0.8": raise RuntimeError(f"expected KiCad 9.0.8, got {version}")
-    originals={str(p):sha256(p) for p in (BOARD,LIB_FILE)}
-    with tempfile.TemporaryDirectory(prefix="ael-c11-pcbnew-readonly-") as temp:
-        root=Path(temp); board_copy=root/BOARD.name; library_copy=root/LIB_DIR.name
-        shutil.copy2(BOARD,board_copy); shutil.copytree(LIB_DIR,library_copy); shutil.copy2(HW/"fp-lib-table",root/"fp-lib-table")
-        diagnosis=compare_board(board_copy,library_copy)
-        diagnosis["kicad_cli_version"]=version; diagnosis["source_board_sha256"]=originals[str(BOARD)]; diagnosis["source_library_sha256"]=originals[str(LIB_FILE)]
-        diagnosis["comparison_scope"]="pcbnew read-only comparison on temporary copies; FootprintNeedsUpdate called with DRC compare flag 0x01"
-        report=["# C11 pcbnew FootprintNeedsUpdate diagnosis","","All KiCad objects were loaded from temporary copies. No source file was opened for writing.","","JSON diagnostic follows:",json.dumps(diagnosis,indent=2,sort_keys=True,default=str),"","False means pcbnew reports parity in DRC mode. True means a mismatch remains. Getter-level differences identify exposed property groups. An empty getter diff does not prove parity; the remaining comparison may be in geometry or a KiCad internal property not exposed by this diagnostic.",""]
-        REPORT.write_text("\n".join(report),encoding="utf-8"); print("\n".join(report))
-    changed=[str(p) for p in (BOARD,LIB_FILE) if sha256(p)!=originals[str(p)]]
-    if changed: raise RuntimeError("original source files changed unexpectedly: "+", ".join(changed))
-    print("Original PCB and footprint library SHA-256 unchanged."); return 0
-if __name__=="__main__": raise SystemExit(main())
+    version = subprocess.check_output(
+        ["kicad-cli", "version"], text=True
+    ).strip()
+    if version != "9.0.8":
+        raise RuntimeError(f"expected KiCad 9.0.8, got {version}")
+
+    originals = {
+        str(path): sha256(path) for path in (BOARD, LIB_FILE)
+    }
+    diagnosis = None
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="ael-c11-pcbnew-readonly-"
+        ) as temp:
+            root = Path(temp)
+            board_copy = root / BOARD.name
+            library_copy = root / LIB_DIR.name
+            shutil.copy2(BOARD, board_copy)
+            shutil.copytree(LIB_DIR, library_copy)
+            shutil.copy2(HW / "fp-lib-table", root / "fp-lib-table")
+            diagnosis = compare_board(board_copy, library_copy)
+            diagnosis["kicad_cli_version"] = version
+            diagnosis["source_board_sha256_before"] = originals[str(BOARD)]
+            diagnosis["source_library_sha256_before"] = originals[str(LIB_FILE)]
+            diagnosis["comparison_scope"] = (
+                "pcbnew read-only comparison on temporary copies; "
+                "FootprintNeedsUpdate called with DRC compare flag 0x01"
+            )
+    finally:
+        after = {str(path): sha256(path) for path in (BOARD, LIB_FILE)}
+        changed = [
+            str(path) for path in (BOARD, LIB_FILE)
+            if after[str(path)] != originals[str(path)]
+        ]
+        if changed:
+            raise RuntimeError(
+                "original source files changed unexpectedly: "
+                + ", ".join(changed)
+            )
+
+    diagnosis["source_board_sha256_after"] = after[str(BOARD)]
+    diagnosis["source_library_sha256_after"] = after[str(LIB_FILE)]
+    diagnosis["original_source_hashes_unchanged"] = True
+    report = [
+        "# C11 pcbnew FootprintNeedsUpdate diagnosis",
+        "",
+        "All KiCad objects were loaded from temporary copies. "
+        "No source file was opened for writing.",
+        "",
+        "JSON diagnostic follows:",
+        json.dumps(diagnosis, indent=2, sort_keys=True, default=str),
+        "",
+        "A true FootprintNeedsUpdate result means a mismatch remains. "
+        "Property and item getter differences are reported explicitly. "
+        "If the API reports a mismatch but exposed getter differences are "
+        "empty, the remaining cause is not identified by this report; do "
+        "not treat an empty getter diff as proof of parity.",
+        "",
+    ]
+    REPORT.write_text("\n".join(report), encoding="utf-8")
+    print("\n".join(report))
+    print("Original PCB and footprint library SHA-256 unchanged.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

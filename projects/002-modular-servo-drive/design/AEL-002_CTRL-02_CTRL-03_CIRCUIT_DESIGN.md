@@ -328,3 +328,35 @@ ISO7741F Rev.K Figure 4-2/Table 4-1은 pin 11 IND가 reverse-direction input임�
 - TI AMC1311x datasheet Rev. C, SBAS786C, §6 Figure 6-1/Table 6-1 and §9.2.1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
 
 **검증 관문:** source-level net labels and Python contracts are authored. Do not claim the two ERC errors cleared until KiCad 9.0.8 exact-head export confirms it. **NO STACK / NO POWER**.
+
+
+## 5.2 8개 ERC 소스 계약 재검토 — TI 원문 Rev. C/K/D 기준
+
+이 절은 ERC를 줄이기 위해 net을 임의로 연결하지 않고, 각 미해결 핀의 실제 의미와 아직 빠진 시스템 계약을 분리한다.
+
+| ERC 대상 | TI 원문에서 확인한 사실 | 설계 결론 |
+|---|---|---|
+| U1 pin 17 / TEMP_SENSE_ADC_MCU | F28003x SPRSP61C Rev. C Table 6-10에서 PZ-100 pin 17은 A2/B6/C9 다중 ADC 입력이다. 내부 온도 센서는 별도 내부 경로 C12로 연결되며 §6.13.4에서 junction temperature 측정용으로 설명된다. | pin 17은 외부 아날로그 입력으로만 취급한다. 보드/모터 온도 센서가 아직 없으므로 외부 센서 입력은 미구현 상태. MCU 내부 온도 센서 C12를 power-stage 온도 센서로 오인하지 않는다. |
+| U201 pin 16 / +3V3_GATE_ISO_TBD | ISO7741F Rev. K Figure 4-2/Table 4-1의 pin 16은 VCC2, pin 9/15는 GND2다. 각 측은 별도 전원·리턴 도메인이다. | 3.3 V는 부품 동작 전압 범위에 들어가는 후보일 뿐, gate-side 전원 공급원/절연 방식/리턴 기준은 선택되지 않았다. |
+| U201 pin 9 / GND_GATE_ISO_TBD | ISO7741F pin 9는 GND2이며 VCC2의 기준 리턴이다. | 실제 gate-side supply의 return contract가 정해질 때까지 미연결 유지. |
+| U201 pin 11 / GATE_FAULT_A_ISO | ISO7741F pin 11 IND는 reverse-channel input이며 pin 6 OUTD가 MCU-side output이다. ISO7741F 자체는 logic isolator이지 gate-driver fault source가 아니다. | 정확한 gate-driver MPN, FLT/FAULT output type, polarity, pull-up domain, fault-latch/recovery behavior가 정해지지 않아 source 미선정. |
+| U202 pin 11 / GATE_FAULT_B_ISO | U201과 동일한 reverse-channel input 구조. | Gate-driver B의 실제 fault output 계약이 없으므로 미연결 유지. |
+| U3U pin 1 / +3V3_FIELD_AFE_TBD | AMC1300B Rev. D §1/§9.2.2는 high-side VDD1에 3.3 V 또는 5 V를 사용하는 구성을 제시하고, high-side supply를 floating gate-driver supply에서 얻는 예시를 보여준다. | 3.3 V라는 전압 가정은 datasheet-supported지만, 실제 phase-shunt common-mode에 따라 움직이는 isolated/floating source가 설계되지 않았다. rail label만으로 source를 해결하지 않는다. |
+| U3U pin 4 / GND_FIELD_AFE_TBD | AMC1300B Rev. D Table 6-1에서 pin 4는 high-side GND1, pin 5는 low-side GND2다. INP/INN 중 하나는 GND1으로 DC current path를 가져야 한다(§9.2.2/layout guidance). | shunt 위치, Kelvin sense, phase reference, input bias path 및 floating return을 함께 설계해야 한다. GND1을 MCU AGND/GND에 연결하지 않는다. |
+| U3VBUS pin 2 / VBUS_DIVIDER_HV_P_TBD | AMC1311B Rev. C Table 6-1에서 pin 2는 analog input, §1은 2-V high-impedance input, §9.2.1은 high-impedance resistive divider application을 제시한다. | divider topology와 resistance values, string voltage/pulse ratings, power, tolerance, transient protection, fault-open behavior, bus maximum은 아직 결정되지 않았다. 입력에 DC link를 직접 연결하지 않는다. |
+
+### 중요하게 구분할 사항
+
+- **MCU die temperature와 power-stage temperature는 다른 물리량이다.** F280039C 내부 Temp Sensor(C12)는 MCU junction temperature 측정 경로다. pin 17의 A2/B6/C9는 별도 외부 ADC input이다. 어느 쪽도 모터 권선/IGBT/MOSFET/히트싱크 온도를 자동으로 측정하지 않는다.
+- **ISO7741F는 절연 데이터 경로이지 절연 전원 공급기가 아니다.** VCC1/GND1과 VCC2/GND2 각각의 supply를 실제로 공급해야 하며, gate-driver output fault source도 외부에서 제공해야 한다.
+- **AMC1300B의 3.3-V high-side 동작은 field-side supply source를 자동 제공하지 않는다.** TI typical application이 floating gate-driver supply를 활용할 수 있음을 보여주지만, 현재 gate driver, phase topology, shunt reference와 supply implementation이 미확정이므로 그대로 복사해 연결하지 않는다.
+- **AMC1311B의 2-V input은 분압기 설계 완료를 뜻하지 않는다.** 실제 bus operating envelope와 fault/transient requirements 없이 저항 개수·값·정격을 확정하지 않는다.
+
+### 원문 자료 / 검증 범위
+
+1. TI TMS320F28003x datasheet SPRSP61C Rev. C, Table 6-10 (PZ pin 17), §6.13.4 (internal Temp Sensor C12): https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+2. TI ISO774x datasheet SLLSEP4K Rev. K, Figure 4-2/Table 4-1: https://www.ti.com/lit/ds/symlink/iso7741.pdf
+3. TI AMC1300 datasheet SBAS895D Rev. D, Table 6-1, §9.2.2: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+4. TI AMC1311x datasheet SBAS786C Rev. C, Table 6-1, §9.2.1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+
+**판정:** 8개 ERC 항목 모두 실제 외부 source / supply / reference contract가 없는 상태다. 이 재검토로 전기적 연결을 임의 추가하지 않는다. NO STACK / NO POWER.

@@ -1846,3 +1846,12 @@ Added `scripts/diagnose_c11_pcbnew.py` and a CI step to call KiCad 9.0.8 `FOOTPR
 Expanded Korean-first Chapter 15 section 15.1 with actual CTRL-03 package pin map, isolation domains, OPA320 differential stage, shunt thermal calculation, DC-link divider equation and AFE verification matrix. All uncertain values remain assumptions/TBD.
 
 Preserve verified e4c0bdaa results: both scaffold 184/184; free-first policy passed; both KiCad 9.0.8 passed; ERC 8 errors / 130 warnings; C11 disposable DRC 1→1; originals unchanged. Eight genuine ERC source contracts remain unresolved. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
+
+
+## 2026-12-04 — C11 pcbnew API correction / TI source audit
+
+Exact ab1670a6 Push #2363 (47294550892) and PR #2364 (47294558731) inspected once each. KiCad netlist/ERC/DRC and C11 disposable refresh passed, but new pcbnew diagnostic failed because FOOTPRINT.GetStackupMode is not present in KiCad 9.0.8. Corrected diagnostic to use guarded getters and expanded footprint/pad/graphics/zone property signatures. Removed duplicate diagnostic workflow step and duplicate artifact path. Await next exact-head CI; no property cause claimed yet.
+
+Reviewed all 8 remaining ERC pins against TI primary datasheets. F28003x pin 17 A2/B6/C9 is external ADC; internal junction temperature sensor is separate C12. ISO7741F IND pin 11 is reverse input and requires external gate-driver fault source. AMC1300B VDD1 is 3.3/5-V high-side supply but needs an actual floating source; GND1 remains separate from GND2. AMC1311B pin 2 is a 2-V high-impedance input intended for an external divider; bus divider remains TBD. No arbitrary power flags, fault pulls, HV divider or AGND/GND tie added.
+
+Preserve e4c0bdaa verified scaffold 184/184, free-first policy, KiCad 9.0.8, ERC 8/130, C11 refresh 1→1, originals unchanged. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
