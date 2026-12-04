@@ -65,3 +65,7 @@ Push run `47290012755` and PR run `47290021574` both failed only the scaffold jo
 
 ### C11 controlled-copy experiment
 KiCad CLI and pcbnew are unavailable in the current chat container. The original PCB and library remain untouched. The actual disposable-copy Update Footprint from Library + DRC comparison has **not** been executed; the prior static geometry comparison is not sufficient to clear the mismatch. Continue only in the KiCad 9.0.8 runner using a temporary copy of both board and footprint library, capture before/after DRC and byte-level original-file hashes.
+
+
+## C11 disposable-copy comparison automation
+Added `scripts/experiment_c11_disposable_copy.py` and a KiCad 9.0.8 workflow step. The script copies the board, local footprint library and footprint table to a temporary directory, refreshes only the temporary C11 footprint from the library definition while preserving board identity, position, pad numbers, UUIDs and net assignments, then runs KiCad DRC before/after. It hashes the tracked board/library before and after and fails if either original changes. The comparison report is emitted as a CI artifact. This is a controlled copy-only S-expression library refresh experiment, not a modification of the authoritative board. Exact result awaits CI on the new commit.
