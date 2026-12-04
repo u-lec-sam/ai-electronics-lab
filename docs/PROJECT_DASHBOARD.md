@@ -1485,3 +1485,18 @@ TI's official C2000Ware 26.02.00.00.LTS installers require export approval. Do n
 | Run #7 provenance | board.c/.h/pinmux.csv exact blob IDs re-fetched and unchanged | Preserve immutable source objects |
 
 The child sheets are still logical-only and no footprints are assigned. The symbol library and test are committed but have not yet passed exact-head CI. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+## Engineering checkpoint — 2026-12-04 physical child-sheet migration
+
+| Track | Implemented state | Validation / remaining gate |
+|---|---|---|
+| CTRL-02 | 3× ISO7741F DW-16; all 48 package pins labelled; EN1/EN2 tied to their own grounds | Coordinate audit 48/48; external gate-driver bias/truth table not proven; no footprint |
+| CTRL-03 | 3× AMC1300B, 4× OPA320, 1× AMC1311B; all 52 IC pins labelled | Coordinate audit 52/52; four 10k/6.98k diff networks are assumptions; bias source/ADC timing TBD |
+| Netlist validation | scripts/validate_ael002_netlist.py now expects physical pin maps and 16 additional resistor components | KiCad export and strict validator not yet observed on this SHA |
+| Regression | New evals/test_ael002_ctrl02_ctrl03_physical_sheets.py checks all package pin coordinates, labels, EN states, ground domains and resistor ratios | Test is committed; no exact-head run returned at code SHA ee7fc484... |
+| KiCad CI | New symbol library registered in global table and SVG export step | Final exact-head Push/PR lookup required; no polling |
+| Firmware | No target adapter; exact C2000Ware 26.02 LTS headers remain export-approval gated | Do not use 26.00 STS substitute |
+| Safety | Generated MCAN init bypass; FD/BRS/loopback OFF; bounded waits; SW_INIT pending bus contract | No TZA/TZB or TZ route before gate-driver MPN/truth table/default-OFF evidence |
+| Provenance | Run #7 board.c/.h/pinmux.csv blobs unchanged | Preserve immutable generated outputs |
+
+All new IC and differential-network footprints remain blank. 5mΩ/2W shunts and 100Ω/1nF ADC RC values remain AEL_ASSUMPTION. No divider, current range, isolation or fabrication release. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
