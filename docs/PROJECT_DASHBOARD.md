@@ -1880,7 +1880,7 @@ Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 w
 
 | Area | Latest evidence | Status |
 |---|---|---|
-| Branch / code | Code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` | <badge>CI pending</badge> |
+| Branch / code | Code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` | Pending |
 | Push #2375 / run `47296133083` | KiCad 9.0.8 and all model/switching/MNA jobs succeeded; scaffold 188 tests, 5 Chapter 07 equation-format subtest failures | Repaired; new run pending |
 | Push #2380 / run `47298530159` | Nine jobs queued at one-time inspection | Pending; no polling |
 | PR CI | No exact-head `pull_request` run returned for the new SHA | Not available at lookup |
