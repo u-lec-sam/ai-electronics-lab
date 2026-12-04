@@ -2972,3 +2972,13 @@ Continue native CTRL-01/02/03 design and Korean-first Academy in parallel. Trace
 ## 2026-12-04 return-domain correction and C11 disposable-copy result
 
 Exact implementation SHA `e4c0bdaa37544d2040e5df37592600cab8e00ecb`: Push #2323 / run 47293160155 and PR #2324 / run 47293167730. Both scaffold jobs SUCCESS, 184/184 including `test_free_first_no_charge_policy_is_explicit`. Both KiCad 9.0.8 jobs SUCCESS; ERC reduced from 10 errors/131 warnings to 8 errors/130 warnings by connecting CTRL-02 MCU-side GND1 to MCU GND and CTRL-03 low-side GND2 to MCU AGND/VSSA. DRC retains one C11 library mismatch and 40 placement-stage unconnected pads. C11 disposable-copy refresh comparison: mismatch 1 before / 1 after; inconclusive, originals byte-identical. Six other model/regression jobs completed successfully; independent MNA comparison was still in progress at last inspection. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact. Next: add pcbnew FootprintNeedsUpdate diagnostic to disposable-copy script; no source-board modifications.
+
+## 2026-12-04 — C11 pcbnew diagnostic and Chapter 15 update
+
+Starting SHA `a7d6e9ebafa47834a85d1c70957c48a5d5e6f8a3`: Push #2345 / run 47293673094 and PR #2346 / run 47293681267 inspected once each. Both were in progress at inspection; KiCad 9.0.8 jobs succeeded. PWR model, Lian, RK4 and Qrr jobs had succeeded; scaffold, post-Qrr, resistive-zero-event and MNA jobs remained in progress. No polling.
+
+Added `scripts/diagnose_c11_pcbnew.py` and a CI step to call KiCad 9.0.8 `FOOTPRINT.FootprintNeedsUpdate(library_fp, 0x01)` on disposable copies only. It reports footprint attributes, layer/stackup, pad and graphic/zone signatures, hashes original PCB/library before and after, and emits `C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md`. Exact diagnosis awaits CI artifact; do not infer a property mismatch before inspecting it. Original board/library remain read-only.
+
+Expanded Korean-first Chapter 15 section 15.1 with actual CTRL-03 package pin map, isolation domains, OPA320 differential stage, shunt thermal calculation, DC-link divider equation and AFE verification matrix. All uncertain values remain assumptions/TBD.
+
+Preserve verified e4c0bdaa results: both scaffold 184/184; free-first policy passed; both KiCad 9.0.8 passed; ERC 8 errors / 130 warnings; C11 disposable DRC 1→1; originals unchanged. Eight genuine ERC source contracts remain unresolved. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
