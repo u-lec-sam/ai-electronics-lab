@@ -181,12 +181,23 @@ def main():
         "R301","R302","R303","R304","C301","C302","C303","C304",
     }
     actual = {}
+    all_nodes = set()
     for net in root.findall("./nets/net"):
         net_name = net.attrib["name"].lstrip("/")
-        if net_name.startswith("unconnected-"):
-            continue
         for node in net.findall("node"):
-            actual[(node.attrib["ref"], node.attrib["pin"])] = net_name
+            key = (node.attrib["ref"], node.attrib["pin"])
+            all_nodes.add(key)
+            if net_name.startswith("unconnected-"):
+                continue
+            actual[key] = net_name
+
+    u1_package_pins = {pin for ref, pin in all_nodes if ref == "U1"}
+    expected_u1_package_pins = {str(number) for number in range(1, 101)}
+    if u1_package_pins != expected_u1_package_pins:
+        missing_u1 = sorted(expected_u1_package_pins - u1_package_pins, key=int)
+        extra_u1 = sorted(u1_package_pins - expected_u1_package_pins, key=int)
+        print(f"ERROR U1 physical package pin coverage; missing={missing_u1}, extra={extra_u1}")
+        return 1
 
     errors = [(key, want, actual.get(key)) for key, want in expected.items()
               if actual.get(key) != want]
@@ -207,7 +218,7 @@ def main():
         print("ERROR component reference mismatch; missing:", ", ".join(missing),
               "extra:", ", ".join(extra))
         return 1
-    print(f"PASS: {len(expected)} full-hierarchy pin-to-net assignments verified across {len(refs)} components")
+    print(f"PASS: {len(expected)} full-hierarchy pin-to-net assignments verified across {len(refs)} components; U1 physical package pins 1..100 are all present")
     return 0
 
 if __name__ == "__main__":

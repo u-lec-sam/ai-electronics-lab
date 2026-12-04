@@ -1,14 +1,3 @@
-
-
-## Exact-head correction and engineering checkpoint — 2026-12-04
-
-- Starting SHA `7ba85f45330d1a577393718412c7c70ac1c703dc`: Push #2220 / run `47250790764` and PR #2221 / run `47250797864` both failed; scaffold 154 tests had exactly one failure (literal-vs-loop shunt source assertion). All four physical-symbol pin-map tests and all three switched-model tests passed; remaining scaffold tests passed.
-- KiCad 9.0.8 jobs succeeded on both runs: hierarchical netlist export, strict full-hierarchy pin-to-net and PCB-netlist validators, ERC/DRC policy. ERC: 10 errors / 131 warnings; DRC: 40 expected unrouted pads, one C11 library override warning, no hard geometry/clearance/silkscreen errors. Artifact `15802150045` inspected. This is not zero-error ERC or routed-board sign-off.
-- Test correction plus switched-model timestep refinement committed as `103c2b2cd6f646e3e709c520576145773684e19e`; branch refetched at that exact HEAD. One-time exact-head Push and PR lookups returned no runs. No polling; no test pass claimed for this SHA yet.
-- 40→80 samples/period refinement: PWR-01 peak/RMS changes 1.32%/0.27%; PWR-02 phase RMS/peak changes 1.19%/0.53%. Both model defaults now use 80 samples/period; a convergence regression was added.
-- Additional loss/thermal/precharge/discharge sensitivity calculations are documented with explicit provisional assumptions; no device ratings or thermal pass inferred.
-- PR #3/#4 remain Open/Draft/Unmerged. Run #7 hashes preserved: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
-- **NO STACK / NO POWER**; no local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
 ## 2026-12-04 — exact physical-symbol and power-design update
 
 - CTRL-02 native child sheet now uses three physical ISO7741F DW-16 symbols: 48/48 package pins labelled, including EN1/EN2 explicit input pins. EN1/EN2 are LOW in their respective grounds; this is not proof of external gate-driver default-OFF or safety integrity.

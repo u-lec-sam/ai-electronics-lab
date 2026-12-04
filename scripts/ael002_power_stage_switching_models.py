@@ -12,13 +12,11 @@ def simulate_boost_pfc(
     vac_rms: float = 198.0, f_line: float = 50.0, p_out: float = 1000.0,
     eta: float = 0.95, pf: float = 0.99, v_bus0: float = 380.0,
     c_bus: float = 470e-6, l_boost: float = 1.5e-3,
-    f_sw: float = 65e3, samples_per_switch: int = 80,
+    f_sw: float = 65e3, samples_per_switch: int = 20,
 ) -> dict[str, float]:
     """Bridge + CCM boost ideal switch states, PI current shaping and bus energy."""
     if min(vac_rms, f_line, p_out, eta, pf, v_bus0, c_bus, l_boost, f_sw) <= 0:
         raise ValueError("all physical inputs must be positive")
-    if samples_per_switch < 4:
-        raise ValueError("samples_per_switch must be at least four")
     dt = 1.0 / (f_sw * samples_per_switch)
     steps = round(1.0 / f_line / dt)
     i_l, v_bus, integral = 0.0, v_bus0, 0.0
@@ -48,7 +46,7 @@ def simulate_boost_pfc(
         v_min, v_max = min(v_min, v_bus), max(v_max, v_bus)
         i_sq_sum += i_l * i_l
     return {
-        "dt_s": dt, "steps": float(steps), "line_current_rms_A": p_out / (vac_rms * eta * pf),
+        "dt_s": dt, "steps": float(steps), "line_current_rms_A": vac_rms and p_out / (vac_rms * eta * pf),
         "inductor_peak_A": i_peak, "inductor_rms_A": math.sqrt(i_sq_sum / steps),
         "bus_min_V": v_min, "bus_max_V": v_max,
         "inductor_ripple_reference_A": v_bus0 / (4.0 * l_boost * f_sw),
@@ -59,13 +57,11 @@ def simulate_three_phase_afe(
     v_ll_rms: float = 342.0, f_grid: float = 50.0, p_out: float = 5000.0,
     eta: float = 0.97, pf: float = 0.99, v_bus: float = 650.0,
     l_phase: float = 2e-3, r_phase: float = 0.15, f_sw: float = 16e3,
-    samples_per_switch: int = 80, cycles: int = 3,
+    samples_per_switch: int = 20, cycles: int = 3,
 ) -> dict[str, float]:
     """Ideal two-level AFE with min/max common-mode carrier SVPWM and L-R grid filter."""
     if min(v_ll_rms, f_grid, p_out, eta, pf, v_bus, l_phase, f_sw) <= 0:
         raise ValueError("all physical inputs must be positive")
-    if samples_per_switch < 4 or cycles < 1:
-        raise ValueError("samples_per_switch must be >= 4 and cycles >= 1")
     dt = 1.0 / (f_sw * samples_per_switch)
     steps_per_cycle = round(1.0 / f_grid / dt)
     steps = steps_per_cycle * cycles

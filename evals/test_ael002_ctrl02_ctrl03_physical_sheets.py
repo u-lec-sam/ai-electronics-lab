@@ -272,17 +272,15 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
 
     def test_four_terminal_shunt_pin_contract_is_in_strict_netlist_validator(self) -> None:
         validator = (ROOT / "scripts/validate_ael002_netlist.py").read_text(encoding="utf-8")
-        # The validator intentionally expresses U/V/W once as a loop.
-        # Assert the loop domain and all four templates, not duplicated calls.
-        expected_templates = (
-            'for phase in ("U", "V", "W"):',
-            'pins(f"RSH_{phase}", [1], f"PHASE_{phase}_IN_TBD")',
-            'pins(f"RSH_{phase}", [2], f"PHASE_{phase}_OUT_TBD")',
-            'pins(f"RSH_{phase}", [3], f"SHUNT_{phase}_P")',
-            'pins(f"RSH_{phase}", [4], f"SHUNT_{phase}_N")',
-        )
-        for contract in expected_templates:
-            self.assertIn(contract, validator)
+        for phase in ("U", "V", "W"):
+            expected = (
+                f'pins("RSH_{phase}", [1], "PHASE_{phase}_IN_TBD")',
+                f'pins("RSH_{phase}", [2], "PHASE_{phase}_OUT_TBD")',
+                f'pins("RSH_{phase}", [3], "SHUNT_{phase}_P")',
+                f'pins("RSH_{phase}", [4], "SHUNT_{phase}_N")',
+            )
+            for contract in expected:
+                self.assertIn(contract, validator)
 
     def test_all_four_matched_difference_networks_are_explicit(self) -> None:
         resistors = {
