@@ -1,3 +1,13 @@
+
+## Latest continuation — CTRL-01 package-pin audit and exact-head CI — 2026-12-04
+
+- Branch re-fetched after each commit. Latest code commit `9b8dea3eb89418056e7d1d47cb3081b143e0e34f`; previous code commit `307361b59631534fb13a5c4e2d70e37cced789be`; power/thermal docs commit `caf499dc4848c205d2d7e87642abf708c8877b61`; test/model correction commit `103c2b2cd6f646e3e709c520576145773684e19e`.
+- Exact-head CI observations (each SHA/event queried once; no polling): `103c2b2...` Push/PR returned no runs; `caf499d...` Push #2224 / run `47252466381` pending and PR run list empty; `307361b...` Push #2226 / `47252718862` and PR #2227 / `47252725096` in progress; `9b8dea3...` Push #2228 / `47252784731` pending and PR run list empty. Do not claim these new code changes passed until their own exact-SHA evidence is inspected; no polling.
+- The initial `7ba85f4...` CI pair #2220/#2221 both failed only one scaffold test (154 tests, one source-contract mismatch) while the KiCad 9.0.8 job succeeded. All four CTRL-02/03 physical-symbol pin tests and all three initial switched-model tests passed. The four-terminal shunt netlist pin contracts themselves were confirmed correct in the exported netlist.
+- Added CTRL-01 audit: all 100 pin names in `TMS320F280039C_PZ.kicad_sym` were independently compared against the 100-row SPRSP61C Rev.C package CSV and matched; a CI validator now enforces all 100 unique physical symbol pins match the CSV. The strict KiCad netlist validator now also requires U1 package pins 1..100 to all appear in the hierarchical netlist, including explicit unconnected pins.
+- Switched PWR-01/PWR-02 models default to 80 samples per switching period; 40→80 timestep refinement regression added. Component loss/thermal, DC-link precharge/discharge and independent protection sensitivity calculations are in PWR-01/02 and Chapter 07, all explicitly provisional.
+- PR #3/#4 remain Open/Draft/Unmerged. Run #7 immutable blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- **NO STACK / NO POWER**; no local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
 ## 8. Reconciled input current, switching-state model and first-pass stress envelope
 
 The study's efficiency/PF pair is an optimistic comparison case and is kept separate from the product-baseline sensitivity pair. Use I_line=P_out/(V_AC·η·PF): at 220 V, η=.95, PF=.99 gives 4.833 A RMS; at 198 V gives 5.370 A RMS. Baseline η=.93/PF=.98 gives 4.99 A at 220 V and 5.54 A at 198 V. The old 4.84/5.38 figures are rounded inconsistently; use 4.83/5.37.

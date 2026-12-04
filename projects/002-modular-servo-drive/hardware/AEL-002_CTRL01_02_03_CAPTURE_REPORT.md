@@ -1,3 +1,13 @@
+
+## Latest continuation — CTRL-01 package-pin audit and exact-head CI — 2026-12-04
+
+- Branch re-fetched after each commit. Latest code commit `9b8dea3eb89418056e7d1d47cb3081b143e0e34f`; previous code commit `307361b59631534fb13a5c4e2d70e37cced789be`; power/thermal docs commit `caf499dc4848c205d2d7e87642abf708c8877b61`; test/model correction commit `103c2b2cd6f646e3e709c520576145773684e19e`.
+- Exact-head CI observations (each SHA/event queried once; no polling): `103c2b2...` Push/PR returned no runs; `caf499d...` Push #2224 / run `47252466381` pending and PR run list empty; `307361b...` Push #2226 / `47252718862` and PR #2227 / `47252725096` in progress; `9b8dea3...` Push #2228 / `47252784731` pending and PR run list empty. Do not claim these new code changes passed until their own exact-SHA evidence is inspected; no polling.
+- The initial `7ba85f4...` CI pair #2220/#2221 both failed only one scaffold test (154 tests, one source-contract mismatch) while the KiCad 9.0.8 job succeeded. All four CTRL-02/03 physical-symbol pin tests and all three initial switched-model tests passed. The four-terminal shunt netlist pin contracts themselves were confirmed correct in the exported netlist.
+- Added CTRL-01 audit: all 100 pin names in `TMS320F280039C_PZ.kicad_sym` were independently compared against the 100-row SPRSP61C Rev.C package CSV and matched; a CI validator now enforces all 100 unique physical symbol pins match the CSV. The strict KiCad netlist validator now also requires U1 package pins 1..100 to all appear in the hierarchical netlist, including explicit unconnected pins.
+- Switched PWR-01/PWR-02 models default to 80 samples per switching period; 40→80 timestep refinement regression added. Component loss/thermal, DC-link precharge/discharge and independent protection sensitivity calculations are in PWR-01/02 and Chapter 07, all explicitly provisional.
+- PR #3/#4 remain Open/Draft/Unmerged. Run #7 immutable blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- **NO STACK / NO POWER**; no local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
 ## 2026-12-04 — exact physical-symbol and power-design update
 
 - CTRL-02 native child sheet now uses three physical ISO7741F DW-16 symbols: 48/48 package pins labelled, including EN1/EN2 explicit input pins. EN1/EN2 are LOW in their respective grounds; this is not proof of external gate-driver default-OFF or safety integrity.
@@ -348,3 +358,11 @@ All calculations retain explicit assumption/provenance status. No shunt rating, 
 - CTRL-02 EN1/EN2 remain LOW in their respective domains; this is not gate-driver safety proof. U201/U202 fault polarity and gate-driver MPN remain unresolved. CTRL-03 10k/6.98k, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider values remain provisional. No footprints until package land-pattern and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN, truth table and hardware default-OFF proof.
 - Safety boundary remains **NO STACK / NO POWER**: no physical assembly, energization, motor drive, flashing, HIL or external contact. Continue documentary power design, KiCad capture, firmware, simulations and education.
+
+
+## CTRL-01 package pin audit — 2026-12-04
+
+- Compared all 100 KiCad F280039C PZ symbol pin names with the 100-row SPRSP61C Rev.C package CSV; 100/100 matched, no missing/duplicate package pin numbers.
+- Added `validate_f280039c_100pz_pinmap.py` enforcement for all 100 symbol pin names and added full U1 pin-number coverage 1..100 to the strict hierarchical netlist validator. New regression: `evals/test_ael002_ctrl01_symbol_pinmap.py`.
+- Existing KiCad 9.0.8 artifact at SHA `7ba85f4...` contained all 100 U1 package pin nodes; the new stricter validator is awaiting exact-new-SHA CI.
+- Physical footprint remains provisional pending TI package land-pattern verification. No board routing/stackup or power execution.
