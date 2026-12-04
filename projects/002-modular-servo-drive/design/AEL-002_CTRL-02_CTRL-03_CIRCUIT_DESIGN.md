@@ -245,3 +245,53 @@ The following are analytical checks, not approved ratings or component values. T
 - TI, AMC1300 datasheet Rev. D, SBAS895D, §6 Figure 6-1 and Table 6-1: https://www.ti.com/lit/ds/symlink/amc1300.pdf
 - TI, OPA320 datasheet Rev. F, SBOS513F, §5 Figure 5-1 and Table 5-1: https://www.ti.com/lit/ds/symlink/opa320.pdf
 - TI, AMC1311x datasheet Rev. C, SBAS786C, §6 Figure 6-1 and Table 6-1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+
+## 2026-12-04 — physical child-sheet migration tranche
+
+### CTRL-02 — ISO7741FDWR DW-16 package capture
+
+The native child sheet now replaces U201–U203's former 12-pin logical blocks with the AEL-002_CTRL02_CTRL03:ISO7741F_DW16 package symbol. All 16 physical pins on each instance have explicit global-net labels at the package pin coordinates.
+
+- Pins 1/2/8/7: MCU-side VCC1/GND1 and EN1 held LOW.
+- Pins 9/10/15/16: field-side GND2 and VCC2; EN2 held LOW.
+- Pins 3/4/5 map to the three MCU-to-field inputs INA/INB/INC.
+- Pins 12/13/14 map to the three field-side outputs OUTC/OUTB/OUTA.
+- Pins 11/6 map the reverse IND/OUTD fault return.
+- U201 = PWM_UH/PWM_UL/PWM_VH + fault A; U202 = PWM_VL/PWM_WH/PWM_WL + fault B; U203 = gate enable/trip-clear/spare + spare fault.
+
+EN1 pin 7 is tied to GND_MCU; EN2 pin 10 is tied to GND_GATE_ISO_TBD. This explicitly commands both output domains disabled/high-impedance. It does not prove a safe gate-driver state: external gate-driver input bias, polarity and default-off behavior still require the exact driver MPN and truth table. R201 remains a 10-kΩ assumption and is not accepted as a safety proof.
+
+### CTRL-03 — physical isolated amplifier and ADC-conditioning chain
+
+The four former logical AFE blocks are now represented by:
+- U3U/U3V/U3W: three AMC1300B DWV-8 package symbols.
+- U4U/U4V/U4W: three OPA320 DBV-5 package symbols.
+- U3VBUS: one AMC1311B DWV-8 package symbol.
+- U4VBUS: one OPA320 DBV-5 package symbol, because AMC1311B also presents a differential output while the C2000 ADC interface is presently represented as single-ended.
+
+All physical package pins are explicitly labelled. AMC1300B field-side pins use +3V3_FIELD_AFE_TBD / GND_FIELD_AFE_TBD; MCU-side pins use +3V3_MCU / AGND. AMC1311B SHTDN pin 3 is tied LOW to field-side GND1 for normal measurement operation; this is not a fault shutdown control. AMC1311B pin 4 is the field-side return for the TBD divider.
+
+Each OPA320 uses a four-resistor difference-amplifier topology:
+- RINP = 10 kΩ from OUTP to the non-inverting node.
+- RREF = 6.98 kΩ from ADC_BIAS_1V65_TBD to the non-inverting node.
+- RINN = 10 kΩ from OUTN to the inverting node.
+- RFB = 6.98 kΩ from OPA output to the inverting node.
+
+For matched ratios, the idealized transfer is:
+
+V_OUT = V_REF + (R_FB / R_INN) × (V_OUTP − V_OUTN)
+
+The nominal ratio is 0.698. All 16 resistors are marked AEL_ASSUMPTION and have blank footprints. ADC_BIAS_1V65_TBD is a named interface only; no reference generator or buffer has been designed. The ideal transfer does not account for resistor mismatch, amplifier input bias/offset, output swing, noise, stability, load or ADC acquisition settling.
+
+The existing 100-Ω / 1-nF ADC RC placeholders remain unchanged and unapproved. The 5-mΩ / 2-W shunt remains an unapproved placeholder; at 5 mΩ, 2 W corresponds to 20 A RMS before derating, not a 50-A-peak continuous thermal rating.
+
+### Validation boundary
+
+- KiCad source S-expression balance: passed authoring-time check for CTRL-02, CTRL-03 and the new physical symbol library.
+- Coordinate/pin-label audit: CTRL-02 48/48 isolator pins; CTRL-03 24/24 AMC1300B pins + 4/4 AMC1311B pins + 20/20 OPA320 pins. Every placed resistor network pin is also labelled by its named net.
+- Added evals/test_ael002_ctrl02_ctrl03_physical_sheets.py for package-pin coordinate, net-name, enable, ground-domain, difference-network and hierarchy contracts.
+- Updated scripts/validate_ael002_netlist.py to check the full physical pin-to-net assignments and 16 added resistors after KiCad hierarchical netlist export.
+- Updated .github/workflows/ci.yml so the KiCad CLI global symbol table and SVG export include the new physical symbol library.
+- These are source-level authoring checks only. No KiCad CLI export, ERC/DRC, Python test run or exact-head CI pass is claimed until a run for the final SHA is observed.
+
+No footprints, BOM release, isolation approval or fabrication readiness. **NO STACK / NO POWER**.
