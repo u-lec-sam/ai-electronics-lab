@@ -964,3 +964,8 @@ Continue AI Electronics Lab from the refreshed latest branch HEAD. Inspect the e
 ## Next operator prompt
 
 Continue AI Electronics Lab from the exact refreshed latest branch HEAD. Inspect exact-head Push and PR workflow runs once each; do not poll. If completed, inspect the new Chapter 07 equation readability and repository-contract test results. Continue AEL-002 native CTRL-01/02/03 KiCad circuit implementation and Korean-first Engineering Academy development in parallel. Preserve sourced component data and unresolved interface contracts; do not silently convert assumptions to verified facts. Keep free-first NO-CHARGE, PR #3/#4 Open/Draft/Unmerged, NO STACK / NO POWER. No local-device access or external contact.
+
+
+## 무료 운영 및 버튼 실행 기준
+
+- 이 운영 루프는 **무료 사용량 범위**에서만 실행한다. 유료 API·구독·크레딧·유료 업그레이드·자동 갱신 체험은 별도 명시 승인 없이는 사용하지 않는다.

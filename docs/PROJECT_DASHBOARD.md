@@ -1799,3 +1799,13 @@ Current branch before this documentation correction was `4bab0a1417db2ca7ad18ace
 - Found an additional coverage defect during review: the free-first no-charge regression method had been appended below `if __name__ == "__main__"` and therefore was not discovered by unittest. Moved it inside the test class before the runner guard.
 - The correction preserves all assertions and existing engineering coverage. Exact-head CI for the correction commit remains pending/unverified until inspected.
 - PR #3/#4 remain Open/Draft/Unmerged. Free-first NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact.
+
+
+## Exact-head CI result and narrow fix — 2026-12-04
+
+- Inspected Push run `47283021905` and PR run `47283027484` once each at base SHA `15eb9dfce2340e9aea274ce6e1b14628b2c7a0f3`; both completed with only the `scaffold` job failing. All other jobs passed, including KiCad 9.0.8 schematic/netlist/ERC, PWR-01/PWR-02, Qrr, six-diode, Lian, RK4 and resistive-zero-event/MNA regression jobs.
+- Both scaffold logs report the same single subtest failure in `RepositoryContractTests.test_free_first_no_charge_policy_is_explicit`: `docs/ONE_BUTTON_OPERATOR_LOOP.md` contained the `NO-CHARGE` and explicit-approval wording but did not contain the literal Korean word `무료`. The test suite ran 183 tests and reported exactly one failure in each run.
+- The free-first test method is correctly indented inside `RepositoryContractTests`; the exact CI log proves unittest discovered and executed it (the failing subtest names that method and file). No test was skipped or weakened.
+- Narrow correction: add explicit Korean wording that GitHub Actions must remain within free quota and no paid API/subscription/credit/auto-renewing trial is allowed without separate explicit approval. Preserve all test assertions and all circuit/model files unchanged.
+- PR #3 and #4 were rechecked: both Open, Draft, Unmerged. NO STACK / NO POWER. No local-device access or external contact.
+- The correction commit's exact-head Push/PR CI must be inspected once each before claiming validation; no polling.
