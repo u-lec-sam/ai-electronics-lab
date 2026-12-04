@@ -203,3 +203,29 @@ The package-pin contract in scripts/validate_ael002_netlist.py was also stale: i
 - CTRL-03 conditional candidates are AMC1300BDWV DWV-8, OPA320AIDBVR DBV-5, AMC1311BDWV DWV-8. Existing composite AFE symbols are not physical symbols; no footprint assignment. The 5 mΩ/2 W shunt, 100 Ω series resistor, 1 nF filter and 10 kΩ gate-enable pull-down remain AEL_ASSUMPTION, not approved values.
 - Still TBD: actual phase peak/overload/fault current and shunt pulse/thermal rating; AMC1300 differential input range and output conditioning; OPA320 resistor-ratio/noise/settling; C2000 ADC acquisition time; AMC1311 divider, bus envelope and SHTDN state; isolated-side supplies; system working voltage, surge category, pollution degree, altitude, creepage/clearance and required certification.
 - Preserve field-side/MCU-side isolation boundaries. HV bus negative must not be tied to MCU AGND. No physical assembly, energization, motor drive or HIL. **NO STACK / NO POWER**.
+
+## 2026-12-04 — physical package symbols and first-order AFE calculations
+
+A reusable native KiCad symbol library has been added at hardware/kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym:
+- ISO7741F_DW16: 16 pins, including EN1=7 and EN2=10, with three forward and one reverse channel pin numbers from TI ISO774x Rev. K.
+- AMC1300B_DWV8: exact 8-pin pin map.
+- OPA320_DBV5: exact 5-pin pin map.
+- AMC1311B_DWV8: exact 8-pin pin map, including SHTDN=3.
+- Regression contract: evals/test_ael002_physical_symbol_pinmaps.py asserts all four exact pin maps and the ISO enable / AMC1311 shutdown input types. The test is committed but has not yet been observed passing on an exact-head CI run.
+
+The existing CTRL-02/03 child sheets are intentionally not yet migrated: they still contain logical composite symbols and no footprints. The new library is a source-mapped symbol tranche, not a completed connected schematic. Next CAD step is to replace the logical blocks with these physical symbols, add explicit EN1/EN2 and SHTDN networks, draw the OPA320 difference-amplifier resistor network, then export the hierarchical netlist and compare every pin. Keep footprints blank until exact land patterns and isolation geometry are reviewed.
+
+First-order calculation correction:
+- A 5 mΩ shunt reaches the AMC1300B ±250 mV input limit at 50 A instantaneous current.
+- At 50 A instantaneous, shunt dissipation is 12.5 W. For a 50 A-peak sine, average dissipation is 6.25 W.
+- A nominal 2 W / 5 mΩ shunt corresponds to only 20 A RMS at 2 W before temperature, PCB copper, pulse-energy and derating corrections. Therefore 5 mΩ / 2 W is not a continuous 50 A-peak sinusoidal rating.
+- AMC1300B nominal gain 8.2 gives ±2.05 V differential output at ±250 mV input. A conceptual 0.70 differential attenuation around 1.65 V yields about 0.215–3.085 V only under an illustrative 0–3.3 V ADC assumption; it is not a selected resistor network or confirmed ADC range.
+- For AMC1311B's 2 V input, a 1.8 V design target yields divider ratios 0.004737 at the assumed 380 V bus and 0.002769 at the assumed 650 V bus. These are separate provisional variant calculations, not released resistor values.
+
+Datasheet provenance:
+- ISO774x Rev. K SLLSEP4K, §4 Figures 4-2 / Table 4-1: https://www.ti.com/lit/ds/symlink/iso7741.pdf
+- AMC1300 Rev. D SBAS895D, §6 Figure 6-1 / Table 6-1: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- OPA320 Rev. F SBOS513F, §5: https://www.ti.com/lit/ds/symlink/opa320.pdf
+- AMC1311x Rev. C SBAS786C, §6: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+
+All calculations retain explicit assumption/provenance status. No shunt rating, ADC range, divider resistor, isolation rating, enable polarity or physical footprint is approved. Keep MCU AGND separate from field-side GND1. **NO STACK / NO POWER**.
