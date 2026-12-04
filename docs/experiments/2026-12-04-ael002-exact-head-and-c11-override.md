@@ -154,3 +154,28 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - CI workflow now has exactly one C11 pcbnew diagnostic step and one diagnostic artifact path. The earlier KiCad 9.0.8 API error was missing \`FOOTPRINT.GetStackupMode()\`; the corrected script guards unsupported getters and still reports exact C11 property differences only after successful execution.
 - C11 property mismatch remains unidentified. Do not change original board/library, do not suppress warning, and do not call the diagnostic successful before inspecting the artifact and source-hash report.
 - Preserve verified e4c0bdaa baseline: 184/184 scaffold, free-first policy, KiCad 9.0.8 jobs passed, ERC 8/130, C11 disposable refresh 1→1, original PCB/library unchanged. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
+
+
+## 2026-12-04 — exact-head Push artifact diagnosis and targeted repair
+
+### Exact run inspection
+- Starting branch SHA: `edaa2b4d573422747feccfe0f0cb96f0b7e5`; Push #2375 / run `47296133083` was inspected once. No polling.
+- KiCad 9.0.8 completed successfully and produced `C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md`. The PWR-01/PWR-02 model validation, Qrr runtime, post-Qrr slice, Lian regression, RK4 cross-check, resistive zero-event probe and independent MNA comparison jobs all succeeded.
+- Scaffold ran 188 tests in 86.052 s and failed five subtests, all from `test_equations_are_plain_text_and_reading_cards_are_present`: the new Chapter 07.1 content contained `\\(`, `\\)`, `\\[`, `\\]` and `\\frac` tokens. This is a documentation-format regression, not a circuit or model failure.
+- The four new PWR-02 regression cases were in the executed test suite and were not among the reported failures. The overall suite still failed because of the five Chapter 07 formatting subtests; the new exact-head CI is required to confirm the repair.
+- ERC artifact: 8 errors / 130 warnings. DRC artifact: one C11 `lib_footprint_mismatch` and 40 placement-stage unconnected pads. No DRC mismatch was suppressed.
+- C11 disposable-copy refresh remained 1 before / 1 after. `FootprintNeedsUpdate` returned true on disposable board/library copies. Raw snapshots show board footprint orientation 90° vs library 0°, pad relative orientation -90° vs 0° on pads 1/2, and format-at-load 0 vs 20241229. Graphic coordinates are in different frames. These raw differences do not by themselves identify the causal library mismatch.
+- Source hashes were identical before/after diagnosis: PCB `9ef2c58a6bb356802c481c120e1302d03d833090d27c61a3a7db789956e6fda5`; library `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27`. No original PCB or footprint library was written.
+- Exact-head PR workflow lookup for the same SHA returned no run. PR #3 and #4 remain Open/Draft/Unmerged.
+
+### Targeted repairs committed
+- Chapter 07.1 formulas were converted to the repository's plain-text equation convention. The 650→700 V headroom and 5 kW × 100 ms worked example remain unchanged.
+- Added a focused regression test for the two capacitor-energy equations, 500 J input and 432.5 J excess.
+- Enhanced `scripts/diagnose_c11_pcbnew.py` to use `WX_STRING_REPORTER` when KiCad exposes it, so `FootprintNeedsUpdate` can emit all exact parity-check differences instead of stopping at the first difference. If the SWIG reporter is unavailable, the script records that and retains the read-only fallback. The call remains on disposable copies only.
+- Commits: Chapter 07 `467624c9245073c7d9227638c510733804bb1267`; regression test `31407bda9e07fba9b2266076f97294a259df08b4`; C11 reporter diagnostic `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c`.
+- The new exact-head Push #2380 / run `47298530159` was pending at one-time inspection; all nine jobs were queued. Exact-head PR workflow lookup returned no run. No polling.
+
+### Engineering continuation
+- The root KiCad sheet references native child sheets `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`. Existing strict contracts cover CTRL-01 MCU/JTAG/power pins, CTRL-02 isolator pins and default-low enable, and CTRL-03 four-terminal Kelvin shunts, AMC1300B/AMC1311B/OPA320 pins and matched resistor networks.
+- Eight genuine ERC source contracts remain unresolved: external temperature input, two gate-side isolator supply/return pins, two gate-fault source pins, AFE floating supply/return, and the VBUS divider input. Do not guess any topology or MPN.
+- Preserve NO-CHARGE, NO STACK / NO POWER, no physical assembly, no energization, no motor drive, no flashing, no HIL, no local-device access and no external contact.
