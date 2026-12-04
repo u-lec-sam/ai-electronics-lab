@@ -1470,3 +1470,18 @@ TI's official C2000Ware 26.02.00.00.LTS installers require export approval. Do n
 - CTRL-02: ISO7741FDWR is a 16-pin DW candidate; present 12-pin 3F/1R logical symbol is not package compatible and omits EN1/EN2. Replace with exact package symbol and verify enable default state before footprint.
 - CTRL-03: AMC1300BDWV (8-pin), OPA320AIDBVR (5-pin), AMC1311BDWV (8-pin) remain conditional candidates; present composite symbols are logical blocks, not physical package pinouts. Shunt and RC values remain AEL_ASSUMPTION.
 - No footprints/BOM release. No HV return to MCU AGND. Working-voltage, creepage/clearance, transient and safety standard requirements remain TBD. **NO STACK / NO POWER**.
+
+## Current engineering checkpoint — 2026-12-04 physical-symbol tranche
+
+| Track | Verified state | Next gate |
+|---|---|---|
+| Repository baseline | Starting SHA f56fedb3...; Push run 47236774553 SUCCESS, PR run 47236785894 IN_PROGRESS at one lookup | No polling; inspect final descendant SHA once after closeout |
+| CTRL-02 native CAD | New KiCad library symbol ISO7741F DW-16 has 16 physical pins including EN1/EN2 | Migrate existing logical child-sheet devices, wire EN1/EN2 and prove default-safe behavior |
+| CTRL-03 native CAD | New exact symbols AMC1300B DWV-8, OPA320 DBV-5, AMC1311B DWV-8 | Split logical composites, add explicit difference network and SHTDN |
+| Pin-map regression | New Python contract asserts exact pin maps and input types | Await exact-head CI |
+| AFE calculations | 5 mΩ / 2 W inconsistency identified; 50 A-peak sine is 6.25 W average. Bus divider examples computed with provenance | Select shunt thermal/pulse class and bus envelope before values/footprints |
+| CTRL-01 firmware | Portable strict-C99 host harness passed on earlier validated code SHA; no target adapter | Exact C2000Ware 26.02 LTS headers are export-approval gated; do not substitute 26.00 STS |
+| Safety | Generated MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT pending bus contract | No TZA/TZB or TZ routing before gate-driver truth table/default-OFF evidence |
+| Run #7 provenance | board.c/.h/pinmux.csv exact blob IDs re-fetched and unchanged | Preserve immutable source objects |
+
+The child sheets are still logical-only and no footprints are assigned. The symbol library and test are committed but have not yet passed exact-head CI. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
