@@ -144,25 +144,25 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
         self.assertEqual(set(devices), {"U201", "U202", "U203"})
         expected = {
             "U201": {
-                1: "+3V3_MCU", 2: "GND_MCU", 3: "PWM_UH_MCU",
+                1: "+3V3_MCU", 2: "GND", 3: "PWM_UH_MCU",
                 4: "PWM_UL_MCU", 5: "PWM_VH_MCU", 6: "GATE_FAULT_A_MCU",
-                7: "GND_MCU", 8: "GND_MCU", 9: "GND_GATE_ISO_TBD",
+                7: "GND", 8: "GND", 9: "GND_GATE_ISO_TBD",
                 10: "GND_GATE_ISO_TBD", 11: "GATE_FAULT_A_ISO",
                 12: "PWM_VH_ISO", 13: "PWM_UL_ISO", 14: "PWM_UH_ISO",
                 15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
             },
             "U202": {
-                1: "+3V3_MCU", 2: "GND_MCU", 3: "PWM_VL_MCU",
+                1: "+3V3_MCU", 2: "GND", 3: "PWM_VL_MCU",
                 4: "PWM_WH_MCU", 5: "PWM_WL_MCU", 6: "GATE_FAULT_B_MCU",
-                7: "GND_MCU", 8: "GND_MCU", 9: "GND_GATE_ISO_TBD",
+                7: "GND", 8: "GND", 9: "GND_GATE_ISO_TBD",
                 10: "GND_GATE_ISO_TBD", 11: "GATE_FAULT_B_ISO",
                 12: "PWM_WL_ISO", 13: "PWM_WH_ISO", 14: "PWM_VL_ISO",
                 15: "GND_GATE_ISO_TBD", 16: "+3V3_GATE_ISO_TBD",
             },
             "U203": {
-                1: "+3V3_MCU", 2: "GND_MCU", 3: "GATE_EN_MCU",
-                4: "TRIP_LATCH_CLEAR_MCU", 5: "GND_MCU",
-                6: "SPARE_FAULT_MCU", 7: "GND_MCU", 8: "GND_MCU",
+                1: "+3V3_MCU", 2: "GND", 3: "GATE_EN_MCU",
+                4: "TRIP_LATCH_CLEAR_MCU", 5: "GND",
+                6: "SPARE_FAULT_MCU", 7: "GND", 8: "GND",
                 9: "GND_GATE_ISO_TBD", 10: "GND_GATE_ISO_TBD",
                 11: "GND_GATE_ISO_TBD", 12: "SPARE_FWD_ISO",
                 13: "TRIP_LATCH_CLEAR_ISO", 14: "GATE_EN_ISO",
@@ -179,14 +179,14 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
         for instance in devices:
             cx, cy = at_of(instance)
             # EN1 pin 7 and EN2 pin 10 are both tied LOW to their own local grounds.
-            self.assertIn("GND_MCU", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
+            self.assertIn("GND", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
             self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
             self.assertNotIn("GND_GATE_ISO_TBD", self.labels[(round(cx - 15.24, 2), round(cy + 6.35, 2))])
-            self.assertNotIn("GND_MCU", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
+            self.assertNotIn("GND", self.labels[(round(cx + 15.24, 2), round(cy + 6.35, 2))])
         # U203's two unused signal inputs are biased to their own local grounds.
         spare = next(x for x in devices if '"U203"' in x)
         cx, cy = at_of(spare)
-        self.assertIn("GND_MCU", self.labels[(round(cx - 15.24, 2), round(cy + 1.27, 2))])
+        self.assertIn("GND", self.labels[(round(cx - 15.24, 2), round(cy + 1.27, 2))])
         self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 3.81, 2))])
         self.assertNotIn("AEL_CTRL:ISO_3F1R", self.source)
 
@@ -334,3 +334,17 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReturnDomainContractTests(unittest.TestCase):
+    def test_mcu_ground_and_analog_ground_are_shared_across_hierarchy(self) -> None:
+        root = ROOT_SCH.read_text(encoding="utf-8")
+        ctrl02 = CTRL02.read_text(encoding="utf-8")
+        # The isolator input side is the same MCU ground as U1/JTAG.
+        self.assertNotIn("GND_MCU", ctrl02)
+        self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
+        # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
+        # while AGND remains distinct from the unresolved AGND-to-GND tie.
+        self.assertNotRegex(root, r'\\(label "AGND"')
+        self.assertEqual(root.count('(global_label "AGND"'), 6)
+        self.assertIn('(global_label "AGND" (shape passive)', root)
