@@ -83,3 +83,29 @@ Added `scripts/experiment_c11_disposable_copy.py` and a KiCad 9.0.8 workflow ste
 
 ### Next
 Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the disposable refresh. Add a KiCad pcbnew `FOOTPRINT.FootprintNeedsUpdate` diagnostic on the temporary copy to identify the exact differing property; keep the original board/library byte-identical. Do not remove the DRC warning by suppression. Continue tracing the eight genuine source-contract ERC errors and continue Academy content in parallel.
+
+
+## 2026-12-04 — pcbnew FootprintNeedsUpdate diagnostic and Chapter 15 AFE traceability
+
+### Exact-head CI inspection
+- Starting exact SHA: `a7d6e9ebafa47834a85d1c70957c48a5d5e6f8a3`.
+- Push run `47293673094` (#2345) and PR run `47293681267` (#2346) were each inspected once. Both were in progress at the one-time inspection; no polling was performed.
+- KiCad job completed SUCCESS in both runs. Other completed jobs at inspection: PWR model, Lian regression, RK4 cross-check, Qrr runtime. Scaffold, post-Qrr slice, resistive-zero-event probe and independent MNA comparison were still in progress.
+- KiCad artifacts: Push `15821795918`; PR `15820957014`. Existing C11 disposable-copy refresh still reported one library mismatch before and after.
+
+### C11 diagnostic added — no source board/library writes
+- Added `scripts/diagnose_c11_pcbnew.py`; it copies the PCB, local footprint library and fp-lib-table into a temporary directory, loads those copies through KiCad 9.0.8 `pcbnew`, and calls `FOOTPRINT.FootprintNeedsUpdate(library_fp, 0x01)`. The 0x01 flag is KiCad's DRC comparison mode, matching the DRC library-parity provider.
+- The report compares footprint attributes, stackup/layer sets, pad numbers and pad geometry/attributes, drawing signatures and zone signatures. It writes `C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md` as an artifact.
+- Original PCB and library SHA-256 hashes are checked after the diagnostic; the script fails if either changes. It does not save the loaded board or library.
+- The script and workflow step are authored but not yet executed on their exact commit. Do not claim a C11 property diagnosis until the artifact is inspected.
+- KiCad's pcbnew Python binding documents `FootprintNeedsUpdate(self, aLibFP, aCompareFlags=0, aReporter=None)`; the DRC provider uses compare flag DRC=0x01. Source: https://docs.kicad.org/doxygen-python-9.0/classpcbnew_1_1FOOTPRINT.html and https://fossies.org/linux/kicad/pcbnew/drc/drc_test_provider_library_parity.cpp
+
+### Korean-first Engineering Academy
+- Expanded Chapter 15 with section 15.1 mapping the actual CTRL-03 AMC1300B/AMC1311B pins and OPA320 differential-to-single-ended stage to the F280039C ADC.
+- Added domain explanation, shunt 5 mΩ/2 W arithmetic (20 A RMS ideal limit; 50 A peak sine implies 6.25 W average), divider ratio example, sample-validity contract and AFE-01…AFE-10 verification matrix.
+- All shunt, divider, bias, field-side supply and current-sensing topology assumptions remain explicitly unapproved/TBD. This is documentation/model work only.
+
+### Safety and open design gates
+- CTRL-02 MCU-side GND1 to MCU GND and CTRL-03 low-side GND2 to MCU AGND/VSSA remain the verified correction from `e4c0bdaa37544d2040e5df37592600cab8e00ecb`; 8 genuine ERC source-contract findings remain unresolved.
+- No AGND-to-digital-GND short, field-side supply PWR_FLAG, guessed fault driver, or arbitrary HV divider was added.
+- PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access, no external contact, no assembly or motor drive.
