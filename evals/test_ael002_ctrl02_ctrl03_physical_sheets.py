@@ -335,6 +335,23 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+if __name__ == "__main__":
+    unittest.main()
+
+
+class ReturnDomainContractTests(unittest.TestCase):
+    def test_mcu_ground_and_analog_ground_are_shared_across_hierarchy(self) -> None:
+        root = ROOT_SCH.read_text(encoding="utf-8")
+        ctrl02 = CTRL02.read_text(encoding="utf-8")
+        # The isolator input side is the same MCU ground as U1/JTAG.
+        self.assertNotIn("GND_MCU", ctrl02)
+        self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
+        # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
+        # while AGND remains distinct from the unresolved AGND-to-GND tie.
+        self.assertNotRegex(root, r'\\(label "AGND"')
+        self.assertEqual(root.count('(global_label "AGND"'), 6)
+        self.assertIn('(global_label "AGND" (shape passive)', root)
+
 
 class ReturnDomainContractTests(unittest.TestCase):
     def test_mcu_ground_and_analog_ground_are_shared_across_hierarchy(self) -> None:
