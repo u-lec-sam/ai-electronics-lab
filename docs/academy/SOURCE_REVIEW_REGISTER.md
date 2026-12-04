@@ -1,3 +1,16 @@
+## 2026-12-04 — AEL-002 1P220 boost PFC / 3P380 AFE current and switching-model review
+
+| Claim group | Primary source | Cross-check | AEL applicability / limitation |
+|---|---|---|---|
+| Single-phase CCM boost-PFC topology, inductor ripple, peak current and hold-up capacitor sizing | TI SLUA896, *Power Factor Correction Design for On-Board Chargers in Electric Vehicles*, June 2018, §§4–5, https://www.ti.com/lit/an/slua896/slua896.pdf | TI TIDUBK8B, *1-kW, Compact, 97.5% Efficiency, Digital PFC for AC/DC PSUs With eMeter Reference Design*, §§4.2.5–4.2.7, https://www.ti.com/lit/ug/tidubk8b/tidubk8b.pdf; TI TIDUET4A, 1-kW PFC design guide, https://www.ti.com/lit/ug/tiduet4a/tiduet4a.pdf | These provide equations and examples for CCM boost PFC, but their line range, power, topology, parts and thermal environment differ. AEL values are MODEL_DERIVED from AEL_ASSUMPTION inputs, not selected ratings. |
+| PFC DC-link twice-line ripple and capacitor RMS current | TI SSZTB75, *Predicting Output-capacitor Ripple in a CCM Boost PFC Circuit*, June 2016, https://www.ti.com/document-viewer/lit/html/SSZTB75 | TI SLUA896 §4; TIDUBK8B §4.2.4 | Low-frequency 2f ripple and switching-frequency ripple both contribute to capacitor RMS current; the simple 2f expression alone is not a complete capacitor rating. |
+| Three-phase bidirectional AFE topology and dq control | TI TIDA-01606 product/reference design, https://www.ti.com/tool/TIDA-01606 | TI C2000 motor-control reference material and the PWR-02 averaged dq plant equations | TIDA-01606 is an 11-kW three-level T-type SiC design with its own 800-V DC conditions and 90-kHz switching. It supports AFE/dq architecture only; it is not a direct 5-kW 2-level 650-V design template. |
+| 2-level AFE current ripple, device stress and thermal estimates | First-principles phase-leg switching equations; compare TI TIDA-01606 topology/control material | PWR-02 averaged dq equations and newly added AEL switched carrier model | The 2.54-App envelope is deliberately a conservative first-pass ripple estimate, not a guaranteed worst-case bound for every SVPWM sector. Device losses need exact datasheet Eon/Eoff/Erec, RDS(on)/VCE(sat), thermal impedance and switching-node parasitics. |
+| Input current reconciliation | AEL2-PB-001 Rev.A baseline factors and PWR-01/02 study assumptions | Independent algebraic recomputation using single- and three-phase power equations | MODEL_DERIVED only; PF/η assumptions must remain visible and are not measured product performance. |
+
+**Review constraints:** no source above establishes AEL-002 component selection, compliance, fuse/cable ratings, short-circuit withstand, thermal design, creepage/clearance or product certification. Do not transfer reference-design part numbers or measured performance to AEL-002. Access date 2026-12-04; reviewer: project engineering agent; source revision recorded by this commit.
+
+
 # 엔지니어링 아카데미 — 출처 교차검증 기록부
 
 ## 목적

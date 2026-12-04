@@ -1,3 +1,22 @@
+# Session continuation — 2026-12-04 — power-stage reconciliation and native control capture
+
+- Starting branch: `agent/ael-002-48v-modular-servo-brief`; exact starting HEAD `26cb89cb200e05a803065ff4099e263ba7d4cecf` re-fetched from GitHub. Branch tree and current project documents were inspected before editing.
+- Exact-head Push and pull_request workflow-run queries were each issued once for `26cb89cb200e05a803065ff4099e263ba7d4cecf`; the connector response was not available in a readable run summary during this turn. No polling and no inherited CI result. PR #3 and #4 were each refreshed: both Open / Draft / Unmerged.
+- Corrected the source calculations rather than treating the experiment memo as the sole source: PWR-01, PWR-02, Chapter 07 and the source review register now share explicit baseline-versus-optimistic assumptions.
+- Current input-current reconciliation (MODEL_DERIVED): 1P 1 kW, 220 V, η=.93 PF=.98 → 4.99 Arms; 198 V → 5.54 Arms. PWR-01 comparison η=.95 PF=.99 → 4.83 Arms at 220 V and 5.37 Arms at 198 V. 3P 5 kW, 380 V L-L, η=.94 PF=.95 → 8.51 Arms; 342 V → 9.45 Arms. PWR-02 comparison η=.97 PF=.99 → 7.91 Arms at 380 V and 8.79 Arms at 342 V.
+- Detailed first-pass switching-model design added for bridge-boost PFC and 2-level 3-phase AFE. These are idealized switched-network models for topology/control stress discovery, not device-level parasitic/EMI/thermal sign-off.
+- PWR-01 assumptions remain 380 V bus, 470 µF, 1.5 mH, 65 kHz. Calculated 50-Hz bus ripple 17.82 Vpp; low-frequency capacitor ripple component 1.86 Arms; low-line 198 V line current 5.37 Arms, sinusoidal peak 7.59 A; first-pass inductor peak including half ripple ≈8.08 A.
+- PWR-02 assumptions remain 650 V bus, 2 mF, 2 mH/phase, 0.15 Ω/phase, 16 kHz. At 342 V L-L, 8.79 Arms and 12.43 A sinusoidal peak; conservative first-pass PWM ripple envelope 2.54 App gives ≈14.97 A peak estimate. At 418 V L-L, ideal SVPWM line-line ceiling 459.6 V and grid utilization ≈91.0%; voltage reserve is limited and must be tested with filter drop/deadtime/unbalance/transients.
+- CTRL-01/02/03 native KiCad package-pin state remains: CTRL-02 ISO7741F DW-16 48/48 pins; CTRL-03 AMC1300B/OPA320/AMC1311B physical symbols 52/52 IC pins plus resistor network; CTRL-01 F280039C PZ mapping remains tied to SPRSP61C Rev.C audit and run #7 provenance. No footprints are approved without package land-pattern/isolation review.
+- Run #7 immutable blob hashes preserved: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Firmware remains host-first. Exact TI C2000Ware 26.02.00.00.LTS headers are still export-approval gated; do not substitute 26.00 STS. Preserve generated Board_init/MCAN_SYSCFG_init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT, and no TZA/TZB routing without exact gate-driver truth table/default-OFF proof.
+- New deterministic switched-model tests are included alongside the two requested physical-symbol regression suites. The pushed commit is intended to trigger scaffold tests and KiCad 9.0.8 hierarchical netlist/ERC/DRC. Do not claim execution until exact-new-SHA CI reports it.
+- Physical boundary: **NO STACK / NO POWER**. No local-device access, assembly, energization, motor drive, flashing, HIL or external contact.
+
+## Active next task
+Inspect exact-new-HEAD Push and PR CI once each; inspect logs/artifacts only if completed. If workflows are absent/pending, do not poll: continue source-backed component loss/thermal envelope, independent model comparison, Chapter 07 worked examples and CTRL-01/02/03 netlist checks. Record exact status and next action. Never merge PR #3/#4.
+
+
 
 ## Latest verified session — 2026-12-03 (branch refresh SHA `61615979f227d3e29cb605a5e738ec5ea7f26905`)
 

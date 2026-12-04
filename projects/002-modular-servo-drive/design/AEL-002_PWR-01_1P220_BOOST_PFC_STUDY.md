@@ -1,3 +1,29 @@
+## 8. Reconciled input current, switching-state model and first-pass stress envelope
+
+The study's efficiency/PF pair is an optimistic comparison case and is kept separate from the product-baseline sensitivity pair. Use I_line=P_out/(V_AC·η·PF): at 220 V, η=.95, PF=.99 gives 4.833 A RMS; at 198 V gives 5.370 A RMS. Baseline η=.93/PF=.98 gives 4.99 A at 220 V and 5.54 A at 198 V. The old 4.84/5.38 figures are rounded inconsistently; use 4.83/5.37.
+
+For sinusoidal current, I_pk=√2·I_rms: at 198 V, I_pk≈7.594 A. For the illustrative L=1.5 mH, fs=65 kHz, Vbus=380 V CCM boost model, ΔI_L,pp(θ)=v_rect(θ)[1−v_rect(θ)/Vbus]/(L·fs). Its maximum occurs at v_rect=Vbus/2 and is Vbus/(4Lfs)=0.974 A. A conservative first-pass low-line crest estimate is I_L,pk≈7.594+0.974/2=8.081 A. This is an operating-point envelope, not a selected inductor saturation or switch current rating. Check L tolerance and bias roll-off, line-current distortion, startup, overload and transient current separately.
+
+For Cbus=470 µF and Vbus=380 V, ΔVbus,pp≈P/(2πf_line Cbus Vbus): 17.82 Vpp at 50 Hz and 14.85 Vpp at 60 Hz. The low-frequency 2f capacitor current component is approximately I_C,2f,rms=P/(√2·Vbus)=1.861 A. Switching ripple, ESR, harmonic current and temperature add stress; a capacitor cannot be selected from capacitance alone. Stored energy is ½CV²=33.9 J.
+
+### Switched boost model and limitations
+
+The new carrier-based model uses the rectified sinusoidal source, a 65-kHz PWM carrier, the boost inductor's two switching states (switch ON: vL=vrect; switch OFF: vL=vrect−Vbus), a DC-link capacitor energy state, and a PI-shaped sinusoidal current reference. It reports line current, inductor ripple/peak and bus extrema. It is a first-pass ideal switch model: diode recovery, MOSFET output capacitance, deadtime, parasitic inductance, bridge commutation, EMI filter and thermal networks are excluded. Compare the switching model against the averaged equations and timestep refinement before treating a result as SIMULATED evidence.
+
+### Component loss/thermal worksheet
+
+- Bridge conduction: two diode drops in the conducting path; P_bridge≈2·V_F(Tj,I)·I_rectified,avg. Add reverse recovery/surge and temperature-dependent VF.
+- Boost switch: P_cond≈I_Q,rms²·R_DS(on)(Tj) for MOSFET; P_sw≈½·V_DS·I_D·(t_r+t_f)·fs plus Coss/gate-drive loss. Use datasheet curves and double-pulse data only after exact part selection.
+- Boost diode: P_cond≈V_F·I_D,avg; add Q_rr·V_R·fs for a silicon ultrafast diode. SiC Schottky reduces Qrr but still has capacitive commutation loss.
+- Inductor: P_Cu≈I_L,rms²·R_DC(T)+AC winding loss; core loss from material-specific Steinmetz data at actual ΔB/fs/temperature. Check saturation at peak current and worst-case temperature.
+- Capacitor: P_ESR≈I_C,rms²·ESR(f,T); life requires manufacturer ripple-current and core-temperature model.
+- Thermal closure: Tj≈Ta+P_loss·Rθ,JA for a simple steady-state estimate; use the actual multi-node transient thermal impedance Zθ(t), interface and heatsink. No thermal result is claimed without exact part/package data.
+
+### Protection and coordination worksheet
+
+Independent input fuse/breaker and surge/EMI coordination; inrush/precharge limiting; cycle-by-cycle inductor overcurrent; independent DC-bus OVP; gate-driver UVLO and hardware inhibit; brownout/line-loss; thermal trip; controlled bus discharge and residual-voltage indication; fault latch and manual re-arm; safe behavior on MCU reset/watchdog are required design items. Thresholds, timing, energy and fault-clearing coordination remain TBD pending product envelope and selected devices. Do not equate firmware shutdown with independent protection.
+
+
 # AEL-002 PWR-01 — 1P220 Bridge + Boost PFC Design Study
 
 **Document:** AEL2-PWR-01 Rev.A0 · **Status:** calculation/model study only  
@@ -30,7 +56,7 @@ Control partitions: PFC current loop (rectified-line feed-forward + inductor-cur
 
 I_AC,rms = P_out / (V_AC,rms × η × PF).
 
-At 220 VAC, 1 kW, η=0.95, PF=0.99: I_AC,rms = 1000/(220×0.95×0.99) = 4.84 A. At 198 VAC: 5.38 A. At 242 VAC: 4.40 A. These are idealized input current estimates, not fuse/connector/bridge ratings.
+At 220 VAC, 1 kW, η=0.95, PF=0.99: I_AC,rms = 1000/(220×0.95×0.99) = 4.83 A. At 198 VAC: 5.37 A. At 242 VAC: 4.40 A. These are idealized input current estimates, not fuse/connector/bridge ratings.
 
 Ideal bridge crest: 198 VAC → 280.0 V; 220 VAC → 311.1 V; 242 VAC → 342.2 V. Ideal boost duty at line crest, D=1−V_in,crest/V_DC: 0.263, 0.181 and 0.100 respectively. Crest-point duty is not a full-cycle controller design; near line zero crossings, current shaping, minimum on/off time and conduction-mode transitions dominate.
 

@@ -1,3 +1,13 @@
+## 2026-12-04 current continuation checkpoint
+
+- Starting exact HEAD: `26cb89cb200e05a803065ff4099e263ba7d4cecf`; active branch `agent/ael-002-48v-modular-servo-brief`.
+- PWR-01/PWR-02 source docs, Chapter 07, dashboard, PROJECT_STATE, source register, experiment log and capture report have been updated together for the input-current reconciliation and detailed power-stage model assumptions.
+- New model regression plus the two requested physical symbol tests are intended to run in scaffold; KiCad 9.0.8 hierarchical netlist/ERC/DRC must be confirmed from the exact new SHA.
+- First inspect exact-head Push and PR once; no polling. Do not inherit CI from another SHA.
+- Continue power-stage switching-model refinement, thermal/loss calculations, physical pin-to-net mapping and Chapter 07. Keep run #7 hashes immutable. PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+
 
 ## Latest follow-up — 2026-12-03
 
@@ -59,7 +69,7 @@ A new TI source review removes the assumption that C2000Ware 26.02 must be insta
 
 ## 활성 다음 작업
 
-### Exact-head CI closeout and CTRL-01 runtime implementation
+### Exact-head CI closeout, switched power models and CTRL-01/02/03 validation
 
 - Run #7 artifact `15687131981` is now integrated byte-for-byte at `projects/002-modular-servo-drive/firmware/sysconfig/generated/{board.c,board.h,pinmux.csv}`; integration commit `3965c12112aa4beaa6c77d59189c15f45bfe8de4`.
 - File SHA-256: board.c `4f8efc03a7c6e10c8cbc7625943037f6ca3e658908d54fdfc5c7514588248489`; board.h `55557afaf6fb5ffa2b3f6bc3b08eb8f0822f38df4d042281ffb4cc21b87b5e02`; pinmux.csv `cae8512c4bd6ef9c2467136f7611f5f65d6f8569d47cc8fba2dfc7ad9102f12e`. Git blob IDs match the local source Git object IDs; all three were fetched back from GitHub.

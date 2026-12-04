@@ -1,3 +1,14 @@
+## 2026-12-04 — exact physical-symbol and power-design update
+
+- CTRL-02 native child sheet now uses three physical ISO7741F DW-16 symbols: 48/48 package pins labelled, including EN1/EN2 explicit input pins. EN1/EN2 are LOW in their respective grounds; this is not proof of external gate-driver default-OFF or safety integrity.
+- CTRL-03 uses three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 physical symbols: 52/52 IC package pins labelled. Differential resistor network values remain provisional; ADC_BIAS_1V65_TBD still has no source circuit. Shunt, 100R/1nF and HV divider remain assumptions.
+- CTRL-01 F280039C PZ100 map retains TI SPRSP61C Rev.C physical pin identifiers and audited GPIO/ePWM/eQEP/MCAN/ADC/JTAG allocations. GPIO10–13 are still AEL_ASSUMPTION board-level safety allocations pending generated exact target validation.
+- New strict package pin-map tests: `evals/test_ael002_physical_symbol_pinmaps.py`; physical child-sheet regression: `evals/test_ael002_ctrl02_ctrl03_physical_sheets.py`. Both must pass on exact current SHA.
+- Footprints remain blank for devices without verified package land patterns; no isolation geometry, creepage/clearance or board copper release is claimed. No stack/route/power activity.
+- Run #7 blob IDs remain unchanged: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- New power-stage model work is documentary/simulation-only. NO STACK / NO POWER.
+
+
 # AEL-002 CTRL-01/02/03 native KiCad capture — tranche 1
 
 **Baseline:** `f4442226d1e1262b294e1202a9ecaa85a15d99c8`  

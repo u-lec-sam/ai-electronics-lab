@@ -1,3 +1,30 @@
+## 8. Reconciled input current, switched AFE model and first-pass stress envelope
+
+Use I_line=P_out/(√3·V_LL·η·PF). At 5 kW, η=.97, PF=.99: 7.911 A RMS at 380 V L-L, 8.790 A at 342 V (−10%), and 7.192 A at 418 V (+10%). The baseline pair η=.94/PF=.95 gives 8.51 A at 380 V and 9.45 A at 342 V. Do not mix these assumption sets. The earlier high-line voltage reserve check remains separate from current stress.
+
+For unity-displacement sinusoidal current, phase peak at 342 V is √2·8.790≈12.431 A. With L=2 mH and fs=16 kHz, a conservative initial PWM ripple envelope ΔIpp≈Vdc/(8Lfs)=2.539 A is used only as a design sensitivity; sector-dependent SVPWM ripple must be obtained from the exact switching sequence and grid angle. First-pass peak envelope≈12.431+1.270=13.701 A under this formula. A more conservative leg-state bound Vdc/(4Lfs)=5.078 App would give 14.970 A; use the latter for preliminary device/reactor peak stress until switching simulation proves a tighter bound. Neither is a semiconductor pulse rating.
+
+At 650 V, ideal linear SVPWM line-line RMS ceiling is Vdc/√2=459.62 V. A 418-V high-line grid uses 90.94% of this ideal limit, leaving only 41.6 V line-line RMS ideal margin before filter voltage, deadtime, grid unbalance, PLL error, transient current-control voltage and modulation saturation. The AFE must demonstrate stable current control at 418 V and minimum DC bus, not just nominal 380 V. The phase-peak converter limit Vdc/√3=375.28 V; 418-V grid phase peak is 341.30 V.
+
+The per-phase reactor copper loss for R=0.15 Ω is I²R: 9.38 W/phase at 7.91 A and 11.60 W/phase at 8.79 A, before AC winding/core loss. For Cbus=2 mF, Vdc=650 V, stored energy is 422.5 J. A 5-kW uncompensated power mismatch lasting 1 ms changes the ideal bus voltage by approximately ΔV≈ΔP·Δt/(C·V)=3.85 V; use exact energy equation for large excursions.
+
+### Switched 2-level AFE model and limitations
+
+The carrier model creates three 120° grid voltages and current references, computes the dq-equivalent feed-forward plus PI current-control voltage, applies min/max common-mode injection (carrier-based SVPWM), compares three duty commands with a triangular carrier, converts the three switch states to phase-neutral converter voltages, and integrates each L-R phase current. It is an ideal two-level bridge with averaged DC source: no semiconductor deadtime/drop, DC-link ripple, PLL, ADC delay/quantization, gate-driver propagation, common-mode parasitics, grid impedance or regeneration energy path. It is suitable for topology and modulation-envelope regression, not THD/grid-code certification or device SOA proof.
+
+### Semiconductor, filter and thermal worksheet
+
+- Each switch blocks approximately Vdc plus switching overshoot; 650 V is not the maximum bus. The 1200-V class is only a baseline class assumption. Check worst-case bus OVP, grid surge, stray inductance, clamp, repetitive peak and derating against exact device datasheet.
+- Switch conduction: MOSFET Pcond≈I_rms²·RDS(on)(Tj) with topology-dependent duty/current distribution; IGBT Pcond from VCE(sat)(Ic,Tj). Switching Psw≈fs·(Eon+Eoff+Erec) at actual Vdc/current/gate resistance/Tj. Add gate-drive and output-capacitance losses.
+- Reactor copper: Pcu=3·I_phase,rms²·R_phase(T); core loss from vendor material curves and actual ripple flux. Check saturation, gap, winding skin/proximity and acoustic vibration.
+- DC capacitor: calculate RMS ripple from instantaneous i_C=i_rectifier−i_inverter; P_ESR=Σ I_rms,k²·ESR(f_k,T). 2-mF energy alone does not establish ripple-current life.
+- Heatsink closure: sum per-device conduction/switching loss, rectifier/inductor/capacitor loss, thermal coupling and airflow; calculate Tj with transient Zθ and worst ambient. No exact semiconductor MPN means no valid thermal sign-off.
+
+### Protection and grid-fault worksheet
+
+Independent hardware phase overcurrent/short-circuit and gate inhibit; desaturation/short-circuit protection with device-specific soft turn-off; DC-link OVP/UVP; phase loss and sequence; grid over/undervoltage and frequency; PLL unlock; current-vector saturation; reactor thermal trip; DC-link precharge/discharge; regenerative power direction and grid-loss response; fault latch/manual re-arm. AFE bidirectionality does not itself prove anti-islanding, grid-code, safe regeneration or functional-safety compliance. All thresholds and response times remain TBD.
+
+
 # AEL-002 PWR-02 — 3P380 Active Front End Design Study
 
 **Document:** AEL2-PWR-02 Rev.A0 · **Status:** averaged-model/calculation study only  

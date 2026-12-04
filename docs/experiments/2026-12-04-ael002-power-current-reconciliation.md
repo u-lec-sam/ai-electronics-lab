@@ -1,3 +1,25 @@
+
+
+## 2026-12-04 — source-document correction and switched-model expansion
+
+The current branch was refreshed at `26cb89cb200e05a803065ff4099e263ba7d4cecf`. The input-current values are now reconciled in the source design docs and Chapter 07, not only in this experiment memo.
+
+| Case | Nominal | −10% input |
+|---|---:|---:|
+| 1P baseline η=.93 PF=.98, 1 kW | 4.99 A @220 V | 5.54 A @198 V |
+| 1P PWR η=.95 PF=.99, 1 kW | 4.83 A @220 V | 5.37 A @198 V |
+| 3P baseline η=.94 PF=.95, 5 kW | 8.51 A @380 V L-L | 9.45 A @342 V |
+| 3P PWR η=.97 PF=.99, 5 kW | 7.91 A @380 V L-L | 8.79 A @342 V |
+
+The PWR-01 source doc now includes low-line inductor peak, CCM ripple, 2f bus ripple, capacitor ripple-current component, switching-state equations, component loss/thermal worksheet and independent protection checklist. PWR-02 now includes low/high-line current, modulation reserve, conservative PWM ripple envelope, reactor copper loss, bus energy/transient calculation, switched SVPWM model and component/protection worksheet. Chapter 07 now teaches the same assumptions and links to these design artifacts.
+
+A new carrier-based Python switched model is added for the bridge-boost PFC and 2-level 3-phase AFE. Its ideal-switch scope excludes parasitics, device recovery, deadtime, detailed DC-link ripple/PLL/ADC delay and thermal networks. It is not PLECS, hardware, THD certification or device SOA proof. The new model regression complements the two physical CTRL-02/03 pin-map tests.
+
+Source cross-check: TI SLUA896, TIDUBK8B, TIDUET4A and SSZTB75 support the CCM boost-PFC equations, current stress and 2f capacitor ripple method; TI TIDA-01606 supports AFE/dq architecture but is an 11-kW three-level T-type reference design, not an AEL-002 5-kW 2-level design. See SOURCE_REVIEW_REGISTER.
+
+No exact-head CI or KiCad run is claimed until the post-commit Push/PR runs are fetched for the resulting SHA. Run #7 blobs unchanged: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+
+
 # AEL-002 power input-current reconciliation — 2026-12-04
 
 ## Purpose

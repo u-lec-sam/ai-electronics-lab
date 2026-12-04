@@ -1,3 +1,18 @@
+## Current dashboard — 2026-12-04 — starting HEAD `26cb89cb200e05a803065ff4099e263ba7d4cecf`
+
+| Track | Current status | Evidence / next action |
+|---|---|---|
+| Power input-current reconciliation | **Source documents corrected** | Baseline and PWR optimistic η/PF cases reconciled in PWR-01, PWR-02 and Chapter 07. |
+| PWR-01 1P220 boost PFC | **Detailed first-pass model added** | 380 V bus, 470 µF, 1.5 mH, 65 kHz assumptions; 2f-line ripple, CCM switch/diode/inductor stress, capacitor ripple, losses and protection gates documented. |
+| PWR-02 3P380 AFE | **Detailed first-pass model added** | 650 V bus, 2 mF, 2 mH/phase, 0.15 Ω, 16 kHz assumptions; dq and switched SVPWM model, current stress, voltage reserve, reactor loss and protection gates documented. |
+| Native CTRL-01/02/03 KiCad | **Physical pin maps retained; preliminary** | ISO7741F DW-16 48/48; AMC1300B/OPA320/AMC1311B 52/52; F280039C 100PZ mapping remains source-audited. Footprints/isolation geometry remain gated. |
+| Firmware | **Host-first; target build gated** | Preserve run #7 blobs; C2000Ware 26.02 LTS export gate; MCAN safe defaults and no TZ route until exact proof. |
+| Engineering Academy Chapter 07 | **Updated with current reconciled values** | Lesson now links calculations, switched models and protection/loss checks to PWR-01/02 and CTRL tracks. |
+| CI | **Exact-new-HEAD evidence required** | Starting SHA Push/PR were each queried once but no readable summary retained; new commit must trigger exact-head validation. |
+
+PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
 ## Current dashboard — 2026-12-03 (last refreshed branch SHA `714dcf3829c26c9590640d6b5529af537aac6bfd`)
 
 | Track | Status | Current evidence / next action |
