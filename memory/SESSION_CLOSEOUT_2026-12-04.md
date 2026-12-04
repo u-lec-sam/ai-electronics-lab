@@ -42,3 +42,12 @@ TI's official C2000Ware page still lists 26.02.00.00.LTS (Sep 30, 2026), but all
 - Next: migrate the actual child sheets to physical symbols and explicit enable/shutdown/analog networks; add strict pin-to-net and isolation-domain tests; verify exact-head Push/PR once, no polling.
 - Firmware policy unchanged: bypass generated Board_init() / MCAN_SYSCFG_init(); FD/BRS/loopback OFF; bounded waits; SW_INIT until bus contract. No TZA/TZB or TZ routing until exact gate-driver MPN/truth table and hardware default-OFF proof.
 - **NO STACK / NO POWER**. No assembly, energization, motor drive, flash or HIL.
+
+## Additional continuation — physical CTRL-02/03 child-sheet migration
+
+- CTRL-02: three ISO7741F DW-16 symbols replace the former 12-pin logical abstractions. All 48 package pins have coordinate-matched global net labels. EN1=GND_MCU and EN2=GND_GATE_ISO_TBD; both output domains are commanded disabled/high-impedance, but external gate-driver default-OFF is unproven.
+- CTRL-03: three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 replace four logical composites. All 52 IC pins have coordinate-matched net labels. Four differential amplifier networks each use 10k/6.98k/10k/6.98k assumption values. ADC_BIAS_1V65_TBD has no source circuit. AMC1311B SHTDN pin 3 is held LOW to field-side GND1 for normal measurement.
+- Updated the full-hierarchy netlist validator and KiCad CI global symbol table/SVG export. Added strict Python sheet-coordinate and isolation-domain regression. Authoring-time S-expression and coordinate audits passed; no Python test execution, KiCad CLI netlist, ERC/DRC or exact-head CI pass is claimed.
+- Exact-head Push/PR lookup at code SHA ee7fc48402d79cf2a4640ae8d4b92516f5d05f37 returned no runs. No polling. Final docs SHA must be checked once after closeout.
+- Run #7 immutable blobs remain board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5, board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819, pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
+- Firmware/toolchain and safety gates unchanged: exact C2000Ware 26.02 LTS headers export-approval gated; no target adapter; generated MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT; no TZ routes. **NO STACK / NO POWER**.
