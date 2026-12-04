@@ -1,7 +1,7 @@
 # AEL-002 CTRL-02 / CTRL-03 회로 설계 기준 및 검증 계약
 
 **문서 ID:** AEL2-CTRL-IF-002/003 Rev.A0  
-**상태:** 상세 회로 설계 입력 / KiCad native capture 대기  
+**상태:** 네이티브 계층형 KiCad 캡처 완료 / 전원·신호 공급원 및 ERC 잔여 항목 검토 중  
 **기준:** AEL2-PB-001 Rev.A  
 **안전:** **NO STACK / NO POWER** — 실물 조립·통전·모터 구동·HIL 금지. 문서·CAD·계산·SIL만 수행한다.
 
@@ -295,3 +295,36 @@ The existing 100-Ω / 1-nF ADC RC placeholders remain unchanged and unapproved. 
 - These are source-level authoring checks only. No KiCad CLI export, ERC/DRC, Python test run or exact-head CI pass is claimed until a run for the final SHA is observed.
 
 No footprints, BOM release, isolation approval or fabrication readiness. **NO STACK / NO POWER**.
+
+
+## 5.1 계층 간 리턴 경로 수정 및 ERC 원인 분류 — 2026-12-04
+
+이번 수정은 물리적 MCU 리턴과 아날로그 리턴을 올바른 계층 네트에 연결한다. ERC를 억제하지 않고 실제 회로의 기준점을 연결한다.
+
+1. **CTRL-02 U201/U202/U203 pin 2, 8 (GND1):** ISO7741F의 MCU측 GND1은 MCU 로직 기준 GND다. 이전 `GND_MCU` global label은 root sheet의 `GND`와 별도 네트였으므로, 10개 라벨을 `GND`로 통일했다. MCU 3.3-V domain과 같은 리턴으로 연결되며, 기존 root GND PWR_FLAG/return declaration을 공유한다. 이 변경은 gate-side GND2를 MCU GND에 연결하지 않는다.
+2. **CTRL-03 U3U/U3V/U3W/U3VBUS pin 5 (GND2):** AMC1300B/AMC1311B의 GND2는 절연 증폭기 출력측(저전압 MCU측) 아날로그 리턴이다. Root sheet의 MCU VSSA/VREFLO 및 C11 AGND local labels 6개를 global AGND labels로 바꾸어 child-sheet `AGND`와 연결했다. **AGND와 digital GND의 단일점 결합은 여전히 미정**이며 이번 변경에서 서로 단락하지 않았다.
+3. 이 두 연결을 통해 이전 ERC 오류 중 `U201 pin 2`의 `power_pin_not_driven`과 `U3U pin 5`의 `power_pin_not_driven`은 실제 기존 return reference에 연결되어 해결 대상에서 제외된다. 새 exact-head KiCad ERC가 두 오류가 사라졌는지 확인해야 한다.
+
+### 남아 있는 8개 ERC 오류 — 현재는 의도적으로 미연결
+
+| Ref / pin | Physical pin role | Net | 실제 공급원/계약 상태 |
+|---|---|---|---|
+| U1 / 17 | F280039C ADC input A2/B6/C9 | TEMP_SENSE_ADC_MCU | 센서/온도 입력 conditioning 회로 미선정 |
+| U201 / 16 | ISO7741F VCC2 | +3V3_GATE_ISO_TBD | gate-side isolated supply source 미설계 |
+| U201 / 9 | ISO7741F GND2 | GND_GATE_ISO_TBD | gate-side isolated return 미설계 |
+| U201 / 11 | ISO7741F IND (reverse-channel input) | GATE_FAULT_A_ISO | gate-driver A fault output/polarity 계약 미선정 |
+| U202 / 11 | ISO7741F IND (reverse-channel input) | GATE_FAULT_B_ISO | gate-driver B fault output/polarity 계약 미선정 |
+| U3U / 1 | AMC1300B VDD1 | +3V3_FIELD_AFE_TBD | 각 phase shunt의 floating high-side supply 미설계 |
+| U3U / 4 | AMC1300B GND1 | GND_FIELD_AFE_TBD | 각 phase shunt의 high-side Kelvin reference/return 미설계 |
+| U3VBUS / 2 | AMC1311B IN | VBUS_DIVIDER_HV_P_TBD | 고전압 분압기/저항 스트링/전압 한계 검증 전, 입력 소스 미구현 |
+
+ISO7741F Rev.K Figure 4-2/Table 4-1은 pin 11 IND가 reverse-direction input임을 명시한다. 따라서 U201/U202 pin 11에 출력 구동원이 없는 것은 ERC 오탐이 아니라 gate-driver fault output 계약이 아직 없다는 뜻이다. AMC1300B Rev.D Figure 6-1/Table 6-1은 pins 1/4가 high-side VDD1/GND1, pin 5가 low-side GND2임을 명시한다. AMC1311B Rev.C Figure 6-1/Table 6-1은 pin 2가 고임피던스 입력 IN이고 pins 1/4가 VDD1/GND1임을 명시한다.
+
+**금지된 해결법:** field-side supply/ground에 임의 PWR_FLAG 추가, fault inputs에 임의 pull-up/driver 추가, HV divider 값/저항 스트링 임의 확정, AGND-GND 단락, ERC 예외 확대. 실제 source topology와 부품이 승인되기 전까지 TBD로 유지한다.
+
+### 근거 자료
+- TI ISO774x datasheet Rev. K, SLLSEP4K, §4 Figure 4-2/Table 4-1: https://www.ti.com/lit/ds/symlink/iso7741.pdf
+- TI AMC1300 datasheet Rev. D, SBAS895D, §6 Figure 6-1/Table 6-1 and §9.2.2: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- TI AMC1311x datasheet Rev. C, SBAS786C, §6 Figure 6-1/Table 6-1 and §9.2.1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+
+**검증 관문:** source-level net labels and Python contracts are authored. Do not claim the two ERC errors cleared until KiCad 9.0.8 exact-head export confirms it. **NO STACK / NO POWER**.
