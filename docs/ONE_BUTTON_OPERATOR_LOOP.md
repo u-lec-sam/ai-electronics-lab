@@ -749,3 +749,13 @@ Next: refresh latest branch HEAD and PR #3/#4. Inspect exact-head Push and PR CI
 Design state: CTRL-02 has 3× ISO7741F DW-16 with 48/48 labelled pins, EN1/EN2 held LOW in their own grounds. CTRL-03 has 3× AMC1300B DWV-8, 4× OPA320 DBV-5 and 1× AMC1311B DWV-8; 52/52 IC pins labelled and four 10k/6.98k/10k/6.98k difference networks. These resistor values and ADC_BIAS_1V65_TBD remain assumptions; no bias source is designed. Footprints blank. No gate-driver default-OFF proof, divider approval, ADC timing validation or isolation approval.
 
 TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated. Do not substitute 26.00 STS. No target adapter until exact epwm.h/mcan.h are obtained, hashed and compile-only checked. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; SW_INIT pending bus contract. No TZA/TZB/TZ route without exact gate-driver MPN/truth table and hardware default-OFF proof. Continue Chapter 07. PR #3/#4 Open/Draft/Unmerged; never merge. **NO STACK / NO POWER**.
+
+## Final continuation payload — 2026-12-04
+
+The previous docs checkpoint SHA b2a5f5f57bd521435dd83b2a6b63c74b40e9e144 had no Push or pull_request workflow runs returned at one-time exact-head lookup. Do not poll or transfer older SHA results. Refresh the latest branch and inspect exact-head Push/PR once each.
+
+Immediate next task: run evals/test_ael002_ctrl02_ctrl03_physical_sheets.py and evals/test_ael002_physical_symbol_pinmaps.py, then run the KiCad 9.0.8 workflow's hierarchical schematic netlist export and scripts/validate_ael002_netlist.py. Review ERC policy output. If no workflow run is triggered, report the blocker and do not claim test success. Fix only demonstrated issues. Preserve run #7 generated blob IDs.
+
+Current CAD: CTRL-02 3× ISO7741F DW-16, 48/48 package pins labelled, EN1/EN2 held LOW to their own grounds; external gate-driver default-OFF is unproven. CTRL-03 3× AMC1300B DWV-8, 4× OPA320 DBV-5, 1× AMC1311B DWV-8, 52/52 physical IC pins labelled, 16 differential-network resistors at 10k/6.98k/10k/6.98k assumptions. ADC_BIAS_1V65_TBD has no source circuit. All new footprints blank; shunt, RC and divider assumptions unresolved.
+
+TI C2000Ware 26.02.00.00.LTS exact headers remain export-approval gated. No target adapter until epwm.h/mcan.h are obtained, hashed and compile-only validated. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table and hardware default-OFF evidence. PR #3/#4 Open/Draft/Unmerged; never merge. **NO STACK / NO POWER**.
