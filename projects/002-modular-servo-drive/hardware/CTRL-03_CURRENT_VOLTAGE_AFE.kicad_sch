@@ -640,7 +640,7 @@
 (global_label "VBUS_ON" (shape output) (at 150.24 221.27 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000069"))
 (global_label "VBUS_OP" (shape output) (at 150.24 218.73 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000070"))
 (global_label "+3V3_MCU" (shape passive) (at 150.24 216.19 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000071"))
-(global_label "VBUS_DIVIDER_HV_N_TBD" (shape passive) (at 119.76 223.81 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000072"))
+
 (global_label "VBUS_AMP_OUT" (shape output) (at 205.24 220.00 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000073"))
 (global_label "AGND" (shape passive) (at 190.00 236.51 270) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000074"))
 (global_label "VBUS_PLUS_NODE" (shape input) (at 174.76 222.54 180) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid "ea103000-0000-4000-8000-000000000075"))
