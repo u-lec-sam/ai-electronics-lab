@@ -1785,3 +1785,14 @@ CTRL-02 gate-driver MPN/truth table과 MCU 미전원 시 default-OFF 경로가 �
 - CTRL-02 EN1/EN2 remain LOW in their respective domains; this is not gate-driver safety proof. U201/U202 fault polarity and gate-driver MPN remain unresolved. CTRL-03 10k/6.98k, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider values remain provisional. No footprints until package land-pattern and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN, truth table and hardware default-OFF proof.
 - Safety boundary remains **NO STACK / NO POWER**: no physical assembly, energization, motor drive, flashing, HIL or external contact. Continue documentary power design, KiCad capture, firmware, simulations and education.
+
+
+## 0.5 손실·열·DC 링크 에너지 계산 예제
+
+다음은 부품 선택이 아니라 계산 절차를 익히기 위한 AEL_ASSUMPTION 예제다.
+
+- PWR-01 저전압 198 VAC, 1 kW 조건에서 (I_{line}=5.370 A_{rms}). 이상적 duty 가중으로 MOSFET 도통 RMS 약 3.286 A, 부스트 다이오드 RMS 약 4.247 A다. hot (R_{DS(on)}=80 mΩ) 가정 시 MOSFET 도통손실은 약 0.86 W. (V_F=1.5 V) 가정의 부스트 다이오드 평균 도통손실은 약 4.20 W다. 브리지 두 다이오드 각각 1.0 V 가정이면 약 9.67 W다.
+- PWR-02 저전압 342 V L-L, 5 kW 조건에서 (I_{phase}=8.790 A_{rms}). 0.15 Ω/phase 리액터의 3상 동손은 약 34.77 W다. MOSFET 50 mΩ 가정의 6개 스위치 도통손실 근사는 11.58 W, IGBT (V_{CE(sat)}=1.7 V) 가정 근사는 40.3 W다. 둘은 대안 소자군 계산이지 동시에 더하는 값이 아니다.
+- 650 V / 2 mF DC 링크 저장에너지는 422.5 J다. 예시 10 kΩ 방전저항은 초기 42.25 W, 시정수 20 s, 60 V까지 약 47.7 s다. 방전저항의 펄스 에너지와 전압 정격, 잔류전압 검출은 별도 검증해야 한다.
+
+열 설계는 (T_j=T_a+P_{loss}R_{	heta,total})로 시작하되 최종 검증에는 (Z_θ(t)), 방열판 공유, 절연패드, 접촉열저항, airflow와 과도 펄스가 필요하다. 정확한 MPN과 데이터시트가 없으면 손실·온도 결과는 MODEL_DERIVED sensitivity일 뿐 합격 판정이 아니다. 독립 하드웨어 과전류/과전압/결상/과온 차단과 프리차지·방전 인터록을 MCU 펌웨어 보호와 분리한다.

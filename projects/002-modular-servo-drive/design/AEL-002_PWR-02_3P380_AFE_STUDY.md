@@ -79,3 +79,36 @@ Future sweeps: 342/380/418 VAC, 50/60 Hz, L/R tolerance, DC bus 600–700 V, cur
 ## 7. Open engineering gates
 
 Exact switch, gate-driver supply/isolation, DESAT/OCP, short-circuit withstand, reactor saturation/loss, EMI/LCL damping, common-mode current, DC capacitor ripple/life, busbar, precharge/discharge, contactors, fuse coordination, phase-loss, grounding, creepage/clearance and standards remain unresolved. 1200 V is a class assumption, not approved component selection.
+
+
+## 2026-12-04 — loss, thermal, precharge and discharge sensitivity worksheet
+
+All values below are explicitly **AEL_ASSUMPTION / MODEL_DERIVED sensitivity examples**, not selected component ratings. They make the loss and thermal design equations numerically actionable while exact MPNs remain TBD.
+
+### PWR-01 1P220 boost-PFC loss sensitivity
+
+At 198 VAC, 1 kW, η=.95 and PF=.99, the line current is 5.370 Arms. With ideal sinusoidal current and the illustrative boost duty (D=1-|v_{rect}|/380), numerical line-cycle weighting gives switch conduction RMS ≈3.286 A and boost-diode RMS ≈4.247 A. An illustrative hot MOSFET (R_{DS(on)}=80 mΩ) gives (P_{Q,cond}=I_{Q,rms}^2R≈0.86 W). A boost diode assumed (V_F=1.5 V) gives (P_D≈V_F·I_{D,avg}=4.20 W). A bridge with two conducting diode drops each assumed 1.0 V gives (P_{bridge}≈2V_F·I_{rect,avg}=9.67 W).
+
+Switching loss remains a datasheet parameter: (P_{sw}=f_s(E_{on}+E_{off}+E_{rr})). At 65 kHz, 50/100/150 µJ per complete switching cycle corresponds to 3.25/6.50/9.75 W. Do not assume these energies without a candidate device's voltage/current/gate-resistance/temperature curves. If hot inductor DCR is provisionally 80 mΩ, (P_{L,Cu}=5.388^2·0.08≈2.32 W). If the 100-Hz capacitor ESR is provisionally 80 mΩ, the 1.861-Arms 2f component alone dissipates ≈0.28 W; switching/harmonic ripple adds.
+
+The above partial subtotal is roughly 17.2 W before switching loss, core loss, AC winding loss, EMI filter, snubber, auxiliary supply and temperature coupling. This is not a converter efficiency prediction.
+
+### PWR-02 3P380 AFE loss sensitivity
+
+At 342 V L-L, 5 kW, η=.97 and PF=.99, phase current is 8.790 Arms. The 2-mH / 0.15-Ω-per-phase reactor assumption yields (P_{L,Cu}=3I^2R≈34.77 W), excluding AC copper/core loss. For a sinusoidal phase current, a first-order two-level leg split gives each switch RMS ≈(I_{phase,rms}/√2=6.22 A). An illustrative hot MOSFET (R_{DS(on)}=50 mΩ) then gives six-device conduction subtotal ≈11.58 W. An illustrative IGBT (V_{CE(sat)}=1.7 V) and half-wave average current (√2I/π≈3.95 A) gives six-device conduction subtotal ≈40.3 W. These are alternative device-family sensitivities, not simultaneously added.
+
+At 16 kHz, aggregate six-device switching loss is (P_{sw,total}=6f_sE_{sw,device}). Per-device per-period (E_{sw}=100/250/500 µJ) gives 9.6/24/48 W. Actual Eon/Eoff/Erec depend on voltage, current, gate resistance, junction temperature and commutation layout; datasheet curves and double-pulse characterization are required. Capacitor ripple loss remains (ΣI_{C,k,rms}^2 ESR(f_k,T)), pending an actual instantaneous DC-link current waveform and capacitor data.
+
+### Thermal closure and protection sizing
+
+For an illustrative 50°C ambient and 125°C target junction temperature, a total device-to-ambient thermal resistance of 3/1.5/1 K/W permits only 25/50/75 W per thermal path. Use the actual (Z_{θJC}(t)), case/interface/sink resistance, shared heatsink coupling and airflow; steady-state (R_{θJA}) alone cannot validate repetitive overload or short-circuit pulses. Thermal shutdown thresholds require sensor error, thermal lag and safe shutdown margin.
+
+PFC protection design must independently cover input fuse/surge/EMI coordination, bridge surge, cycle-by-cycle inductor/switch overcurrent, DC-bus OVP/UVP, brownout, boost diode/switch fault, precharge/inrush, thermal trip, MCU reset/watchdog gate inhibit, fault latch and discharge/residual-voltage indication. Thresholds and timing remain TBD until semiconductor SOA, magnetics saturation, fuse I²t and bus energy are reconciled.
+
+AFE protection adds independent phase-current/short-circuit detection, device-specific desaturation/soft turn-off, phase loss/sequence, grid OV/UV/frequency and PLL-unlock, modulation saturation, DC-bus OVP/UVP, reactor thermal trip, regenerative overvoltage and grid-loss response. AFE bidirectionality is not proof of anti-islanding or grid-code compliance.
+
+### DC-link energy, precharge and discharge examples
+
+PWR-01's 470 µF at 380 V stores 33.93 J. A purely illustrative 100-kΩ discharge path starts at 1.44 W, has τ=47 s and takes about 86.8 s to decay from 380 V to 60 V; it must dissipate about 33.09 J over that interval. PWR-02's 2 mF at 650 V stores 422.5 J. A purely illustrative 10-kΩ path starts at 42.25 W, has τ=20 s and takes about 47.7 s to decay from 650 V to 60 V; it dissipates about 418.9 J. Resistor pulse-energy, working-voltage, series-string voltage sharing, open-circuit failure detection and safe residual-voltage measurement must be verified. These examples are not safe-to-touch claims or final resistor selections.
+
+A 2-mF/650-V link also requires a precharge strategy sized from actual source topology and initial bus voltage. Charging from zero stores 422.5 J; a resistor's initial power and pulse energy are therefore substantial. Contactors/relays, bypass timing, weld detection, precharge timeout and discharge interlock remain design items; do not select a resistor or relay based only on the RC time constant.

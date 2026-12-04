@@ -1046,3 +1046,8 @@ Matched ratios 6.98k/10k=0.698 give ideal VOUT=VREF+0.698×(OUTP−OUTN). With a
 - CTRL-02 EN1/EN2 remain LOW in their respective domains; this is not gate-driver safety proof. U201/U202 fault polarity and gate-driver MPN remain unresolved. CTRL-03 10k/6.98k, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider values remain provisional. No footprints until package land-pattern and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN, truth table and hardware default-OFF proof.
 - Safety boundary remains **NO STACK / NO POWER**: no physical assembly, energization, motor drive, flashing, HIL or external contact. Continue documentary power design, KiCad capture, firmware, simulations and education.
+
+
+## 2026-12-04 — illustrative loss and DC-link thermal-energy sensitivity
+
+TI reference designs establish topology and analysis methods, not AEL component ratings. The PWR study now includes explicit, labeled AEL_ASSUMPTION sensitivity examples: PWR-01 bridge/boost diode/MOSFET conduction, switching-energy sweep, inductor DCR and capacitor ESR loss; PWR-02 3-phase reactor copper loss, alternative MOSFET/IGBT conduction estimates and switching-energy sweep; generic thermal-resistance budget; and 470-µF/380-V plus 2-mF/650-V discharge-energy examples. Exact MPN curves, thermal impedance, capacitor ESR spectrum and magnetics core-loss data remain necessary before component selection or thermal sign-off.
