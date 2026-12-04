@@ -226,3 +226,59 @@ CTRL-01이 PWM과 fault 신호를 만든다고 해서 게이트 드라이버 입
 전류 센싱은 shunt 전압 → 절연 증폭기 → 차동 출력 변환 → MCU ADC 순서다. 버스 전압은 고전압 분압기 → 절연 증폭기 → ADC 입력 순서다. 각 단계의 gain, offset, common-mode, ADC acquisition/settling, 필터 대역폭과 과전압 보호를 함께 검증해야 한다. 5 mΩ/2 W shunt, 100 Ω series resistor, 1 nF capacitor와 10 kΩ pull-down은 현재 교육·설계용 AEL_ASSUMPTION이며 승인된 부품값이 아니다.
 
 **설계 경계:** 실제 버스 전압 범위, 피크·고장 전류, 절연 working voltage, creepage/clearance와 외부 전원 도메인이 확인되기 전까지 footprint와 BOM을 확정하지 않는다. HV bus negative와 MCU AGND를 임의로 연결하지 않는다. **NO STACK / NO POWER.**
+
+## 14. 부품 패키지 핀과 회로 블록을 구분하기
+
+회로도에 “절연기 3개” 또는 “전류 AFE 3개”라고 적는 것만으로는 실제 부품을 연결할 수 없다. 패키지 핀 번호, 신호 방향, 전원 도메인, enable/shutdown 동작을 각각 확인해야 한다.
+
+- ISO7741F는 16핀 DW 패키지다. 3개 채널은 MCU 쪽에서 field 쪽으로 전달하고, 1개 채널은 반대 방향이다. EN1(7번)은 side-1 출력(OUTD), EN2(10번)은 side-2 출력(OUTA/B/C)을 각각 제어한다. EN이 LOW면 해당 side 출력은 high-impedance이고 HIGH 또는 OPEN이면 활성화된다.
+- AMC1300B는 8핀 DWV이며, INP/INN 차동 입력과 OUTP/OUTN 차동 출력이 있다. OPA320은 별도의 5핀 DBV 연산증폭기다. 두 부품을 하나의 7핀 심볼로 표현하면 실제 패키지 핀 번호와 전원 핀이 사라진다.
+- AMC1311B는 8핀 DWV이고 SHTDN(3번)은 HIGH가 shutdown이다. 내부 pull-up이 있으므로 이 핀을 단순히 미연결로 두는 것은 “항상 측정” 상태가 아니다.
+
+절연기 EN을 LOW로 만들어 출력이 high-impedance가 되더라도 게이트 드라이버가 자동으로 안전해지는 것은 아니다. 실제 드라이버 입력의 외부 bias와 truth table을 함께 확인해야 한다. 마찬가지로 전류 절연증폭기의 GND1은 field-side 기준이며 MCU AGND와 임의로 연결하지 않는다.
+
+## 15. 션트 저항의 전류와 발열을 함께 계산하기
+
+전류는 션트 양단 전압으로 읽는다.
+
+[
+V_{SHUNT}=I R_{SHUNT}
+]
+
+5 mΩ 션트와 AMC1300B의 ±250 mV 입력 한계를 사용하면:
+
+[
+I_{PEAK}=rac{0.250}{0.005}=50 mathrm{A}
+]
+
+하지만 이것은 증폭기 입력 한계에서 계산한 순간 전류이지, 션트가 그 전류를 계속 견딘다는 뜻은 아니다. 저항 발열은 다음과 같다.
+
+[
+P=I_{RMS}^{2}R
+]
+
+5 mΩ에서 2 W를 소모하는 RMS 전류는:
+
+[
+I_{RMS}=sqrt{rac{2}{0.005}}=20 mathrm{A}
+]
+
+50 A peak 사인파라면 RMS는 약 35.36 A이고 평균 션트 손실은 6.25 W다. 따라서 “50 A 입력 범위”와 “2 W 션트 정격”은 별개의 제한이다. 실제 선택에는 펄스 에너지, 열저항, 구리 패턴, 주변 온도, 냉각과 overload duty가 필요하다.
+
+근거 상태: ±250 mV와 nominal gain 8.2는 TI AMC1300B 데이터시트 기준, 5 mΩ와 2 W는 아직 AEL_ASSUMPTION이다. 계산 결과는 MODEL_DERIVED이며 MEASURED가 아니다.
+
+## 16. 버스 전압 분압기와 ADC 범위
+
+절연 전압 증폭기 입력에 들어가는 전압은 버스 전압보다 작아야 한다.
+
+[
+V_{IN}=V_{BUS}rac{R_{BOTTOM}}{R_{TOP}+R_{BOTTOM}}
+]
+
+AMC1311B의 입력 범위는 2 V이므로, 예시로 full-scale의 90%인 1.8 V를 목표로 잡으면:
+- 가정한 380 V bus: 분압비 1.8/380=0.004737
+- 가정한 650 V bus: 분압비 1.8/650=0.002769
+
+두 버스 가정은 서로 다른 제품 입력 변형에 대한 계산 예다. 실제 divider는 저항 하나의 값만 정하면 끝나지 않는다. 직렬 저항의 전압 정격, 전력, surge, 공차, 온도계수, 단선 시 동작, 보호소자와 PCB 연면거리·공간거리를 함께 확인해야 한다.
+
+**설계 추적성:** CTRL-03의 션트/AMC1300B/OPA320은 전류 측정 경로, AMC1311B/분압기는 DC-link 측정 경로다. CTRL-01 ADC 핀과 연결하기 전에 각 AFE의 공급 전압, 출력 common-mode, ADC acquisition time, 입력 범위와 필터 settling을 검증한다. 이 장은 부품을 통전하거나 보드 조립을 허가하지 않는다. **NO STACK / NO POWER**.
