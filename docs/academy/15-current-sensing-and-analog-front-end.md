@@ -561,3 +561,116 @@ AEL-002 프로젝트 README는 초기 통합 검토를 위한 선호 구조로 3
 - Bourns, [CSS2H-2512 series datasheet](https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf), resistance, TCR, tolerance, inductance and power tables.
 - Analog Devices, [Measurement Techniques for Industrial Motion Control](https://www.analog.com/en/resources/technical-articles/measurement-techniques-for-industrial-motion-control.html), sensing locations and PWM-synchronized DC-link reconstruction.
 - IEC, [IEC 61800-5-1:2022](https://webstore.iec.ch/en/publication/62103), corrected version 2025-12; [IEC 61800-5-2:2016+AMD1:2026 CSV](https://webstore.iec.ch/en/publication/117563). Public catalogue/scope only; no clause-level normative compliance review.
+
+
+---
+
+## 15.1 AEL-002 CTRL-03 실제 회로 연결 — 센서에서 C2000 ADC까지
+
+이 절은 현재 네이티브 CTRL-03 회로의 부품 핀과 신호 흐름을 Chapter 15의 측정 원리에 연결한다. 회로도에 부품 심벌이 존재한다는 사실은 전원·센서·전력 경로가 완성되었다는 뜻이 아니다. 아직 확정되지 않은 전류 측정 위치와 절연 전원은 계속 TBD로 둔다.
+
+### 15.1.1 실제 저전압 출력 경로
+
+| 단계 | 부품 / 핀 | 신호·기능 | 설계 상태 |
+|---|---|---|---|
+| 전류 변환 | 5 mΩ shunt 후보 | 상전류를 차동 전압으로 변환 | 후보 가정, 정격 미승인 |
+| 절연 측정 | U3U/U3V/U3W AMC1300B pins 2/3 | INP/INN 차동 입력 | shunt 배치와 Kelvin 계약 TBD |
+| 절연 측정 | AMC1300B pins 1/4 | VDD1/GND1, shunt 측 전원·리턴 | floating supply/reference TBD |
+| MCU 측 리턴 | AMC1300B pin 5 | GND2 | MCU AGND/VSSA에 계층 연결 |
+| MCU 측 전원 | AMC1300B pin 8 | VDD2 | +3V3_MCU |
+| 차동 출력 | AMC1300B pins 6/7 | OUTN/OUTP | OPA320 차동 입력으로 전달 |
+| 단일 종단 변환 | U4U/U4V/U4W OPA320 pins 1–5 | 차동-단일 종단 및 bias | 저항비/바이어스는 설계 가정 |
+| MCU 입력 | F280039C ADC | 상전류 표본 | ADC mux, acquisition 및 scaling 검증 필요 |
+
+AMC1300B의 절연 장벽을 기준으로 GND1과 GND2는 서로 다른 전기 도메인이다. CTRL-03의 AMC1300B/AMC1311B GND2를 CTRL-01의 AGND/VSSA와 연결한 것은 MCU측 리턴을 통합한 것이지, field-side GND1을 연결한 것이 아니다. AGND와 digital GND의 단일점 결합 위치·임피던스는 아직 승인되지 않았다.
+
+### 15.1.2 두 전원 도메인을 분리해서 생각하기
+
+중학생 수준으로 비유하면, 절연 증폭기는 서로 다른 두 방을 연결하는 창문과 같다. 창문으로 측정 신호는 전달하지만, 두 방의 바닥(접지)을 뚫어 연결하지는 않는다.
+
+- **Field side:** shunt가 놓인 전류 경로의 전위와 함께 움직일 수 있다. VDD1/GND1 공급원은 shunt 위치와 상전류 토폴로지가 결정된 뒤 설계한다.
+- **MCU side:** AMC의 OUTP/OUTN을 OPA320과 ADC로 처리한다. VDD2/GND2는 MCU측 아날로그 전원·리턴 계약을 따른다.
+- **절연 장벽:** working voltage, transient, CMTI, creepage/clearance, package, PCB 구조를 함께 검증한다. 부품의 절연 시험 전압만으로 완성품 안전성을 주장하지 않는다.
+
+### 15.1.3 실제 숫자로 션트 후보의 한계 확인
+
+현재 회로에 기록된 5 mΩ / 2 W는 승인된 정격이 아니라 계산을 시작하기 위한 가정이다.
+
+\[
+P=I_{RMS}^{2}R,\qquad I_{RMS,max}=\sqrt{P/R}
+\]
+
+\[
+I_{RMS,max}=\sqrt{2/0.005}=20\ A
+\]
+
+즉, 이상적인 2 W 조건만 보더라도 5 mΩ shunt의 연속 RMS 전류는 20 A에 해당한다. 온도 상승, PCB 구리, 단자, 주변 온도, 제조사 derating을 반영하면 허용 전류는 더 낮아질 수 있다.
+
+50 A peak 사인파를 예로 들면:
+
+\[
+I_{RMS}=I_{peak}/\sqrt{2}=35.36\ A
+\]
+
+\[
+P_{avg}=35.36^{2}\times0.005=6.25\ W
+\]
+
+순간 peak에서의 저항 손실은 \(50^2\times0.005=12.5\ W\)다. 따라서 “5 mΩ / 2 W”와 “50 A peak 사인파 연속 운전”을 동시에 만족한다고 주장할 수 없다. 실제 모터 전류 파형, 듀티, overload duration, shunt pulse curve와 열 경로를 확보하기 전까지 shunt MPN은 확정하지 않는다.
+
+### 15.1.4 OPA320 차동-단일 종단 회로의 이상식
+
+현재 회로는 OUTP/OUTN의 차이를 ADC가 읽을 수 있는 단일 종단 신호로 바꾸는 4저항 차동 증폭기 후보를 사용한다. 저항비가 일치한다는 이상 조건에서:
+
+\[
+V_{ADC}=V_{BIAS}+\frac{R_{FB}}{R_{INN}}(V_{OUTP}-V_{OUTN})
+\]
+
+기록된 10 kΩ / 6.98 kΩ 조합의 명목 비율은:
+
+\[
+G_D=6.98/10=0.698
+\]
+
+이 비율은 부품 정격이나 보증 이득이 아니다. 저항 공차·온도 추적성, OPA320 입력 common-mode와 output swing, 바이어스 source impedance, ADC acquisition time, 입력 보호, 잡음·대역폭을 함께 검증해야 한다. 특히 차동 저항비 불일치는 공통 모드 신호를 ADC 오차로 바꿀 수 있다.
+
+### 15.1.5 DC-link 측정과 상전류 측정을 혼동하지 않기
+
+U3VBUS AMC1311B는 DC-link 분압기와 절연 측정 경로를 위한 후보이다. pin 2 IN은 고임피던스 입력이므로 DC-link 전압을 직접 연결하는 핀이 아니다. 외부 분압기·직렬 저항·과도 보호·전압 정격·고장 개방 시 동작을 설계해야 한다.
+
+\[
+V_{IN}=V_{BUS}\frac{R_{BOTTOM}}{R_{TOP}+R_{BOTTOM}}
+\]
+
+예를 들어 650 V 버스에서 AMC1311B 입력을 1.8 V로 맞추려면 이상적인 비율은 \(1.8/650=0.002769\)다. 이 비율만으로 저항값이나 직렬 저항 개수를 확정할 수 없다. 저항별 working voltage, pulse/surge rating, 전력, tolerance, temperature coefficient, creepage/clearance, 입력 보호를 따로 계산한다. 이 650 V는 설계 비교용 가정이지 실제 제품 사양 확인 결과가 아니다.
+
+### 15.1.6 표본화 계약과 진단
+
+ADC 숫자에 valid=true를 붙이려면 다음 조건을 모두 확인해야 한다.
+
+1. PWM 스위칭 상태에서 실제 shunt 전류가 관측 가능한 구간인지 확인한다.
+2. amplifier common-mode transient 이후 유효 정착 시간이 지났는지 확인한다.
+3. ADC acquisition 구간에 source impedance와 RC settling이 허용 오차 안에 들어오는지 확인한다.
+4. 세 상 표본의 timestamp 차이가 FOC 계산 허용 범위 안인지 확인한다.
+5. gain/offset/polarity/phase-order 보정값의 provenance와 CRC를 확인한다.
+6. rail saturation, stale sample, open/short, implausible phase sum을 별도 진단한다.
+7. 소프트웨어 ADC 진단과 독립된 hardware trip 경로를 별도 설계·검증한다.
+
+3선식 모터의 이상적인 관계는 \(i_a+i_b+i_c=0\)이다. 그러나 서로 다른 시각에 표본화하거나 센서 오차·공통모드 과도·누설 경로가 존재하면 측정 합은 0에서 벗어난다. 이 편차는 무조건 센서 고장으로 판정하지 말고 시간 정렬, offset, PWM 상태, 실제 중성선/누설 경로를 구분해서 진단한다.
+
+### 15.1.7 CTRL-03 회로와 검증 연결표
+
+| 검증 ID | 확인 내용 | 필요한 증거 |
+|---|---|---|
+| AFE-01 | shunt 위치와 모든 전류 귀환 경로 | 전력 회로도 및 전류 경로 분석 |
+| AFE-02 | shunt RMS/peak/pulse/thermal rating | 정확한 shunt datasheet와 열 계산 |
+| AFE-03 | Kelvin sense 대칭과 기생 인덕턴스 | PCB 배치 검토 및 parasitic model |
+| AFE-04 | AMC1300B VDD1/GND1 공급원 | exact MPN, isolated supply 및 기준점 계약 |
+| AFE-05 | AMC1300B CMTI/settling | datasheet 조건과 PWM transient model |
+| AFE-06 | OPA320 resistor ratio/common-mode/output swing | 저항 network 오차 예산과 amplifier datasheet |
+| AFE-07 | ADC input range/acquisition | F280039C datasheet와 ADC timing calculation |
+| AFE-08 | DC-link divider | resistor string, transient, power, fault-open analysis |
+| AFE-09 | sample timestamp/validity | firmware host regression과 deterministic timing analysis |
+| AFE-10 | hardware OCP | comparator/driver trip path 및 propagation budget |
+
+**현재 판정:** 이 장은 설계·모델·문서 검토만 허용한다. PCB stack-up, copper routing, 물리 조립, 전원 인가, 모터 구동과 실제 고장 주입 시험은 승인되지 않았다. **NO STACK / NO POWER**.
