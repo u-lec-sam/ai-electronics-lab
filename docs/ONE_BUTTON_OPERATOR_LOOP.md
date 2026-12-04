@@ -1,4 +1,10 @@
 
+## Recovery checkpoint — code-tree consistency repair
+
+- The latest tree audit at `92e901f6935de75849a865d41b7843d03c45c44c` found that earlier commits created from a stale base tree had not retained some code changes described in the state notes. Those changes are being re-applied on top of the actual latest branch tree in this commit. Treat earlier narrative mentions as planned/attempted until the current exact-head CI verifies the re-applied files.
+- Re-applied together: CTRL-03 shunt test now matches the validator's U/V/W f-string loop; PWR-01/PWR-02 switched-model defaults use 80 samples/period and enforce 40→80 convergence; CTRL-01 100-PZ symbol pin names are checked against the CSV; strict netlist validator checks all U1 pins 1..100 are present; a dedicated CTRL-01 symbol pin-map test is added.
+- Latest code CI before this repair: `307361b...` Push #2226 / `47252718862` and PR #2227 / `47252725096` were in_progress at one-time lookup; `9b8dea3...` Push #2228 / `47252784731` pending, PR list empty. No polling. New repair SHA must have its own exact-head checks.
+
 ## Latest continuation — CTRL-01 package-pin audit and exact-head CI — 2026-12-04
 
 - Branch re-fetched after each commit. Latest code commit `9b8dea3eb89418056e7d1d47cb3081b143e0e34f`; previous code commit `307361b59631534fb13a5c4e2d70e37cced789be`; power/thermal docs commit `caf499dc4848c205d2d7e87642abf708c8877b61`; test/model correction commit `103c2b2cd6f646e3e709c520576145773684e19e`.

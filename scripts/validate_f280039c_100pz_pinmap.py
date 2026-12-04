@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PINMAP = ROOT / "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+SYMBOL = ROOT / "projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym"
 
 EXPECTED = {
     2: "XRSn",
@@ -61,6 +63,53 @@ MUX_EXPECTED = {
 }
 
 
+
+def symbol_block(source: str, name: str) -> str:
+    marker = f'(symbol "{name}"'
+    start = source.find(marker)
+    assert start >= 0, f"missing KiCad symbol block {name}"
+    depth = 0
+    quoted = False
+    escaped = False
+    for index in range(start, len(source)):
+        char = source[index]
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return source[start:index + 1]
+    raise AssertionError(f"unterminated KiCad symbol block {name}")
+
+
+def validate_symbol_pin_names(by_pin: dict[int, dict[str, str]]) -> None:
+    source = SYMBOL.read_text(encoding="utf-8")
+    block = symbol_block(source, "TMS320F280039C_PZ_1_1")
+    entries = re.findall(
+        r'\(pin [^\n]*\(name "([^"]+)"[^\n]*\(number "(\d+)"',
+        block,
+    )
+    assert len(entries) == 100, f"expected 100 symbol pins, got {len(entries)}"
+    symbol_pins = {int(number): name for name, number in entries}
+    assert len(symbol_pins) == 100, "symbol package pin numbers must be unique"
+    assert sorted(symbol_pins) == list(range(1, 101)), "symbol package pins must cover 1..100"
+    mismatches = [
+        (pin, by_pin[pin]["signal"], symbol_pins[pin])
+        for pin in range(1, 101)
+        if by_pin[pin]["signal"] != symbol_pins[pin]
+    ]
+    assert not mismatches, f"symbol pin names differ from datasheet CSV: {mismatches}"
+
+
 def main() -> None:
     with PINMAP.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -69,6 +118,7 @@ def main() -> None:
     pins = [int(row["pin"]) for row in rows]
     assert sorted(pins) == list(range(1, 101)), "package pins must be unique and cover 1..100"
     by_pin = {int(row["pin"]): row for row in rows}
+    validate_symbol_pin_names(by_pin)
 
     for pin, expected_signal in EXPECTED.items():
         actual = by_pin[pin]["signal"]
@@ -105,7 +155,8 @@ def main() -> None:
     print(
         "PASS F280039C PZ package contract: 100 unique pins; "
         f"{len(EXPECTED)} power/reset/debug/PWM/eQEP/MCAN assignments; "
-        f"{len(ADC_EXPECTED)} ADC assignments; GPIO10-13 remain assumptions"
+        f"{len(ADC_EXPECTED)} ADC assignments; GPIO10-13 remain assumptions; "
+        "100 symbol pin names match the package CSV"
     )
 
 
