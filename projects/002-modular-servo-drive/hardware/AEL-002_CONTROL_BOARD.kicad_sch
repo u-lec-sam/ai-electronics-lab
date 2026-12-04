@@ -756,4 +756,7 @@
 (text "JTAG: TI SPRSP61C Rev.C Figure 6-26. 20-pin emulation header; target distance <6 in. TDI/TDO 10k pull-ups; PD 100R series; EMU0/1 4.7k header pull-ups; TCK looped to RTCK; RESET open-drain to XRSn; TDIS and EMU2/3/4 grounded. EMU0/1 are not MCU signals on F28003x. Connector/footprint TBD; schematic-only symbols not yet placed on PCB." (at 165 289 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "fa002000-0000-4000-8000-000000000001"))
 (sheet_instances (path "/" (page "1"))) (embedded_fonts no)
 (global_label "JTAG_TMS_MCU" (shape input) (at 255.27 179.07 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2002000-0000-4000-8000-000000001104"))
+
+(text "U1 PZ pin 17 / TEMP_SENSE_ADC_MCU = external ADC input A2/B6/C9 (TI SPRSP61C Rev.C Table 6-10)." (at 20 193 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "e6002000-0000-4000-8000-000000000002"))
+(text "Internal MCU junction sensor is separate channel C12 (§6.13.4); external board/power-stage sensor and conditioning remain TBD. NO STACK / NO POWER." (at 20 197 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "e6002000-0000-4000-8000-000000000003"))
 )

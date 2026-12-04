@@ -1161,3 +1161,15 @@ The downloaded Push and PR KiCad report ZIPs were inspected directly:
 - No Update Footprint from Library action was performed. Do not modify the original board; reproduce only on disposable copies with KiCad CLI/GUI if available.
 
 Current branch before this documentation correction was `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`. The preceding code commit remains `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`. No exact-head workflow runs were returned for `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`; the prior closeout Push run `47273173486` on parent `4bac5476bfcdd8075b07124cfab2fae4646ca7bc` was pending at its one-time inspection. No polling.
+
+
+## 2026-12-04 — TI source review for the eight remaining CTRL-01/02/03 ERC contracts
+
+| Source / revision | Exact manufacturer evidence | Applied finding | Limit / open contract |
+|---|---|---|---|
+| TI TMS320F28003x SPRSP61C Rev. C, Table 6-10 and §6.13.4 | PZ pin 17 is external A2/B6/C9 ADC input; internal MCU junction-temperature sensor is a separate internal C12 path | TEMP_SENSE_ADC_MCU is external ADC sensor input, not the internal die sensor | External board/power-stage sensor and conditioning MPN not selected |
+| TI ISO774x SLLSEP4K Rev. K, Figure 4-2/Table 4-1 | ISO7741F pin 11 IND is reverse-channel input; pin 6 OUTD is reverse-channel output; pin 16 VCC2 and pins 9/15 GND2 define opposite supply domain | U201/U202 IND require an external gate-driver fault output; isolator is not the fault source | Gate-driver MPN, fault output type/polarity, pull-up domain and latch behavior TBD |
+| TI AMC1300 SBAS895D Rev. D, Table 6-1 and §9.2.2 | VDD1/GND1 are high-side supply/return; 3.3-V or 5-V high-side supply supported; TI example derives VDD1 from floating gate-driver supply | +3V3_FIELD_AFE_TBD is a voltage candidate, not a supplied rail; GND1 remains separate from GND2 | Phase-shunt floating source, Kelvin reference and phase topology TBD |
+| TI AMC1311x SBAS786C Rev. C, Table 6-1 and §9.2.1 | Pin 2 is a 2-V high-impedance analog input intended for a resistive divider | VBUS_DIVIDER_HV_P_TBD requires a designed divider, not direct DC-link connection | Bus operating/fault envelope, resistor string voltage/pulse/power ratings and protection TBD |
+
+All source links are manufacturer primary datasheets. No datasheet alone selects the missing board-level topology or justifies a PWR_FLAG. See the CTRL-02/03 circuit design document for the pin-by-pin source-contract table.

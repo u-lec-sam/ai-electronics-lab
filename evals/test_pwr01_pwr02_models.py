@@ -20,3 +20,31 @@ class PWR02Tests(unittest.TestCase):
         self.assertLess(abs(p["id_error_A"]),0.05)
         self.assertLess(p["iq_abs_A"],0.05)
 if __name__=="__main__": unittest.main()
+
+
+class PWR02RegenerativeEnergyTests(unittest.TestCase):
+    def test_capacitor_headroom_and_excess_energy(self):
+        from scripts.simulate_pwr02_afe_averaged import regenerative_energy_balance
+        r = regenerative_energy_balance(5000.0, 0.1, 2e-3, 650.0, 700.0)
+        self.assertAlmostEqual(r["regenerative_energy_J"], 500.0, places=9)
+        self.assertAlmostEqual(r["capacitor_headroom_J"], 67.5, places=9)
+        self.assertAlmostEqual(r["capacitor_absorbed_J"], 67.5, places=9)
+        self.assertAlmostEqual(r["energy_excess_beyond_voltage_window_J"], 432.5, places=9)
+        self.assertGreater(r["unmanaged_cap_only_voltage_V"], 700.0)
+        self.assertIn("ideal capacitor only", r["model_scope"])
+
+    def test_zero_regeneration_has_no_energy_excess(self):
+        from scripts.simulate_pwr02_afe_averaged import regenerative_energy_balance
+        r = regenerative_energy_balance(0.0, 0.1, 2e-3, 650.0, 700.0)
+        self.assertEqual(r["regenerative_energy_J"], 0.0)
+        self.assertEqual(r["energy_excess_beyond_voltage_window_J"], 0.0)
+
+    def test_invalid_bus_window_is_rejected(self):
+        from scripts.simulate_pwr02_afe_averaged import regenerative_energy_balance
+        with self.assertRaises(ValueError):
+            regenerative_energy_balance(5000.0, 0.1, 2e-3, 700.0, 650.0)
+
+    def test_negative_regeneration_is_rejected(self):
+        from scripts.simulate_pwr02_afe_averaged import regenerative_energy_balance
+        with self.assertRaises(ValueError):
+            regenerative_energy_balance(-1.0, 0.1, 2e-3, 650.0, 700.0)

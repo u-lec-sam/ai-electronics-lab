@@ -133,3 +133,12 @@ The first manufacturer test-point reference is C3M0032120K1 with C4D40120D exter
 The intrinsic MOSFET body-diode Qrr values (894 nC at 7460 A/µs and 680 nC at 1780 A/µs, Tj=175°C) describe a different commutation path. Do not add them to the external C4D40120D switching-energy data. Six transistor and six diode current histograms remain the necessary waveform inputs; the reference test point does not prove actual drive current capacity.
 
 The candidate 1200 V part's voltage margin, current rating at actual case temperature, parallel count, switching overshoot, short-circuit withstand, gate-driver compatibility, package cooling and protection coordination remain unapproved/TBD.
+
+
+## 10. Regenerative-energy headroom — MODEL_DERIVED envelope, not a component rating
+
+The usable energy between an initial bus voltage and a selected upper comparison voltage is \(\Delta E_C=\frac12 C(V_{MAX}^2-V_{INITIAL}^2)\). For the study assumption C=2 mF, VINITIAL=650 V and a 700 V comparison ceiling, stored energy changes from 422.5 J to 490 J; capacitor headroom is 67.5 J. A hypothetical 5 kW regenerative input lasting 100 ms contributes 500 J, leaving 432.5 J beyond this capacitor-only headroom if no energy is returned to the grid, consumed by loads or dissipated elsewhere.
+
+The 700 V ceiling and 5 kW / 100 ms event are sensitivity assumptions, not approved OVP or motor/load requirements. The averaged dq model still has no DC-link dynamic state or regenerative current controller. This is an energy-balance bound only.
+
+Required follow-up: derive mechanical energy from actual inertia/speed profile; define repeated braking duty; verify AFE grid-return operation and behavior on grid loss; or size a brake chopper/resistor from pulse energy, average power and thermal impedance. Coordinate independent OVP, gate inhibit, discharge and residual-voltage verification. No chopper, resistor, contactor, threshold or energy sink is selected. **NO STACK / NO POWER**.

@@ -39,6 +39,45 @@ def simulate():
     return {**p,"final_id_A":y[0],"final_iq_A":y[1],
             "id_error_A":p["id_reference_peak_A"]-y[0],"iq_abs_A":abs(y[1])}
 
+def dc_link_energy_j(capacitance_f, voltage_v):
+    """Stored capacitor energy in joules; ideal capacitor only."""
+    if not math.isfinite(capacitance_f) or capacitance_f <= 0:
+        raise ValueError("capacitance must be finite and positive")
+    if not math.isfinite(voltage_v) or voltage_v < 0:
+        raise ValueError("voltage must be finite and non-negative")
+    return 0.5 * capacitance_f * voltage_v ** 2
+
+
+def dc_link_energy_headroom_j(capacitance_f, initial_voltage_v, max_voltage_v):
+    """Usable ideal capacitor energy between two non-negative bus voltages."""
+    if not math.isfinite(initial_voltage_v) or not math.isfinite(max_voltage_v):
+        raise ValueError("bus voltages must be finite")
+    if max_voltage_v < initial_voltage_v:
+        raise ValueError("maximum voltage must not be below initial voltage")
+    return (dc_link_energy_j(capacitance_f, max_voltage_v)
+            - dc_link_energy_j(capacitance_f, initial_voltage_v))
+
+
+def regenerative_energy_balance(regen_power_w, duration_s, capacitance_f,
+                                initial_voltage_v, max_voltage_v):
+    """Capacitor-only upper-bound balance; no grid return/load/sink."""
+    if any(not math.isfinite(x) or x < 0 for x in (regen_power_w, duration_s)):
+        raise ValueError("regenerative power and duration must be finite and non-negative")
+    headroom = dc_link_energy_headroom_j(capacitance_f, initial_voltage_v, max_voltage_v)
+    incoming = regen_power_w * duration_s
+    cap_absorbed = min(incoming, headroom)
+    excess = max(0.0, incoming - headroom)
+    final_voltage = math.sqrt(initial_voltage_v ** 2 + 2.0 * incoming / capacitance_f)
+    return {
+        "regenerative_energy_J": incoming,
+        "capacitor_headroom_J": headroom,
+        "capacitor_absorbed_J": cap_absorbed,
+        "energy_excess_beyond_voltage_window_J": excess,
+        "unmanaged_cap_only_voltage_V": final_voltage,
+        "model_scope": "ideal capacitor only; excludes AFE grid return, load, brake chopper and losses",
+    }
+
+
 def main():
     print("AEL-002 PWR-02 AVERAGED MODEL ONLY — NO POWER")
     p=simulate()
