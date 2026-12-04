@@ -131,3 +131,14 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - Preserve e4c0bdaa baseline: scaffold 184/184 including free-first no-charge policy, KiCad 9.0.8 jobs succeeded, ERC 8 errors / 130 warnings, C11 disposable refresh 1→1 with originals unchanged.
 - The ab1670a6 new KiCad diagnostic failure is a demonstrated API mismatch, not a circuit design failure. The corrected diagnostic awaits exact-head CI.
 - NO-CHARGE; NO STACK / NO POWER; no local-device access; no external contact; PR #3/#4 Open/Draft/Unmerged.
+
+
+## 2026-12-04 — regenerative-energy model and native schematic clarification
+
+- Starting exact HEAD \`cc51ae62f1ddd9daea64b6cf24d8f9b4a355c739\`: Push #2369 / run 47295423745 was pending and no PR run was returned. At the next exact HEAD \`d0b5d89ca947a0458ea91bde18c0b73769922a24\`, Push #2371 / run 47295863818 and PR #2372 / run 47295871166 were both pending at one-time lookup; no polling.
+- Added native root schematic notes for U1 PZ pin 17: external ADC A2/B6/C9, distinct from internal MCU junction temperature channel C12. Source S-expression balance and UUID uniqueness were checked after the edit; no electrical net changed.
+- Added Korean Academy Chapter 07 section 07.1 on regenerative energy and DC-link capacitor headroom.
+- Added PWR-02 ideal capacitor energy/headroom/balance functions and four tests. Example: 2 mF, 650→700 V gives 67.5 J headroom; 5 kW × 100 ms gives 500 J input and 432.5 J excess under the capacitor-only bound. Grid return, load, brake chopper and losses are deliberately excluded.
+- Added the same MODEL_DERIVED envelope and open gates to the PWR-02 study; updated SOURCE_REVIEW_REGISTER with exact TI revisions and pin facts for the eight unresolved ERC contracts.
+- New tests have not yet been executed by CI. The existing verified baseline remains e4c0bdaa: scaffold 184/184 including free-first policy, KiCad 9.0.8, ERC 8/130, C11 disposable refresh 1→1 and original source files unchanged.
+- No brake chopper, resistor, gate driver, field-side supply, shunt or HV divider was selected. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local-device access or external contact.

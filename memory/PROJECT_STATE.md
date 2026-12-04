@@ -2991,3 +2991,10 @@ Exact ab1670a6 Push #2363 (47294550892) and PR #2364 (47294558731) inspected onc
 Reviewed all 8 remaining ERC pins against TI primary datasheets. F28003x pin 17 A2/B6/C9 is external ADC; internal junction temperature sensor is separate C12. ISO7741F IND pin 11 is reverse input and requires external gate-driver fault source. AMC1300B VDD1 is 3.3/5-V high-side supply but needs an actual floating source; GND1 remains separate from GND2. AMC1311B pin 2 is a 2-V high-impedance input intended for an external divider; bus divider remains TBD. No arbitrary power flags, fault pulls, HV divider or AGND/GND tie added.
 
 Preserve e4c0bdaa verified scaffold 184/184, free-first policy, KiCad 9.0.8, ERC 8/130, C11 refresh 1→1, originals unchanged. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
+
+
+## 2026-12-04 — regenerative energy and external temperature input
+
+Added native schematic notes identifying U1 PZ pin17 as external ADC A2/B6/C9, distinct from internal die-temperature channel C12. Added Chapter 07 regenerative energy section, PWR-02 capacitor-only energy headroom functions and four regression tests, PWR-02 study analysis, and primary TI source review entries for all eight unresolved ERC source contracts. Example envelope: 2 mF, 650→700 V = 67.5 J headroom; 5 kW for 100 ms = 500 J, 432.5 J beyond the assumed capacitor window. This is not a DC-link dynamic model and excludes grid return/load/brake chopper/losses.
+
+Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 were pending at one-time lookup; no polling. New tests and schematic require these exact-head runs. Preserve e4c0bdaa verified 184/184/free-first/KiCad/ERC 8/130/C11 1→1 baseline. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access/external contact.

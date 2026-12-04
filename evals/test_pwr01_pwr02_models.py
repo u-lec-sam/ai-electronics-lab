@@ -19,7 +19,6 @@ class PWR02Tests(unittest.TestCase):
         p=afe_sim()
         self.assertLess(abs(p["id_error_A"]),0.05)
         self.assertLess(p["iq_abs_A"],0.05)
-if __name__=="__main__": unittest.main()
 
 
 class PWR02RegenerativeEnergyTests(unittest.TestCase):
@@ -48,3 +47,6 @@ class PWR02RegenerativeEnergyTests(unittest.TestCase):
         from scripts.simulate_pwr02_afe_averaged import regenerative_energy_balance
         with self.assertRaises(ValueError):
             regenerative_energy_balance(-1.0, 0.1, 2e-3, 650.0, 700.0)
+
+if __name__ == "__main__":
+    unittest.main()
