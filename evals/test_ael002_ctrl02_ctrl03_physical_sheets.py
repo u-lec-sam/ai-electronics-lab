@@ -191,7 +191,7 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
         self.assertNotIn("AEL_CTRL:ISO_3F1R", self.source)
 
     def test_ctrl02_item_uuids_are_unique_and_orphan_wires_are_removed(self) -> None:
-        uuids = re.findall(r'\\(uuid "([^"]+)"\\)', self.source)
+        uuids = re.findall(r'\(uuid "([^"]+)"\)', self.source)
         self.assertEqual(len(uuids), len(set(uuids)), "duplicate UUIDs can corrupt annotation/export")
         for stale in (
             '(wire (pts (xy 115.24 182.62) (xy 120.32 182.62))',
