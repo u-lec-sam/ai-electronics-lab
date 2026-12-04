@@ -679,6 +679,27 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Do not assume 24 V, 48 V", operator)
         self.assertNotIn("separate 24-V or 48-V DC auxiliary source", operator)
 
+    def test_operator_loop_exposes_conditional_improvement_notice_and_action(self):
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        )
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        )
+        for required in (
+            "개선 가시성 및 개선 버튼 계약",
+            "개선 필요:",
+            "개선 효과:",
+            "영향 범위:",
+            "개선하기",
+            "개선 사항이 없으면",
+            "Run next task",
+            "Copy for new chat",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, operator)
+                self.assertIn(required, protocol)
+
     def test_ael002_auxiliary_power_architecture_is_source_neutral(self):
         design = (
             ROOT

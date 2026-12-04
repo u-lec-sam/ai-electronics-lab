@@ -1766,3 +1766,14 @@ The downloaded Push and PR KiCad report ZIPs were inspected directly:
 - No Update Footprint from Library action was performed. Do not modify the original board; reproduce only on disposable copies with KiCad CLI/GUI if available.
 
 Current branch before this documentation correction was `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`. The preceding code commit remains `a4cd6dee7013ef979845d9a1d9c1b7717c715dbd`. No exact-head workflow runs were returned for `4bab0a1417db2ca7ad18aceadcfc966a93a93a53`; the prior closeout Push run `47273173486` on parent `4bac5476bfcdd8075b07124cfab2fae4646ca7bc` was pending at its one-time inspection. No polling.
+
+
+## 2026-12-04 — user-facing improvement affordance
+
+- User requested that improvement needs be made unmistakable below the normal continuation buttons, with a dedicated improvement button.
+- Updated the operator loop and recursive-improvement contract: response order is work summary, Run next task / Copy for new chat, then (only when a concrete improvement is warranted) a three-part notice — `개선 필요:`, `개선 효과:`, `영향 범위:` — followed by **개선하기**.
+- The improvement action is scoped to the displayed issue and starts in the current conversation; it is not represented as a background agent. Omit the notice/button when no real improvement opportunity is identified. Destructive, physical, security-sensitive or material-cost actions still require explicit review.
+- Added a repository contract test to keep the user-visible improvement notice and action requirement from regressing.
+- Change is documentation/protocol/test only; no product design, CAD, firmware, or existing artifacts are modified. Exact-head CI is required before calling the new contract test validated.
+- Base HEAD: `b8e8f4995a8475dee39eb6f70ff0a208e25fe821`. This record is being committed and then re-fetched at its resulting exact SHA.
+- PR #3/#4 remain Open/Draft/Unmerged. NO STACK / NO POWER. No local-device access or external contact.
