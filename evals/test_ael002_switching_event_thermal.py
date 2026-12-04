@@ -3,7 +3,7 @@ import math
 import unittest
 from scripts.ael002_switching_event_thermal import (
     accumulate_boost_switch_trace, accumulate_three_phase_leg_currents,
-    simulate_coupled_transient_thermal, simulate_coupled_transient_thermal_multipole,
+    simulate_coupled_transient_thermal, simulate_coupled_transient_thermal_multipole,\n    accumulate_single_phase_bridge_diode_trace,
 )
 
 
@@ -18,6 +18,26 @@ class SwitchingEventThermalTests(unittest.TestCase):
         self.assertAlmostEqual(r["boost_diode"]["rms_A"],math.sqrt(13/4))
         self.assertEqual([e["transition"] for e in r["switching_events"]],["turn_on","turn_off"])
         self.assertEqual([e["event_current_A"] for e in r["switching_events"]],[4.0,3.0])
+
+
+    def test_pwr01_single_phase_bridge_diode_current_histograms(self):
+        samples = [
+            {"line_voltage_V": 100.0, "line_current_A": 2.0},
+            {"line_voltage_V": -100.0, "line_current_A": -4.0},
+            {"line_voltage_V": 100.0, "line_current_A": 6.0},
+            {"line_voltage_V": -100.0, "line_current_A": -8.0},
+        ]
+        r = accumulate_single_phase_bridge_diode_trace(samples, [0, 4, 8, 10])
+        branches = r["diode_branches"]
+        self.assertAlmostEqual(branches["D_A_POS"]["rms_A"], math.sqrt(10.0))
+        self.assertAlmostEqual(branches["D_A_NEG"]["rms_A"], math.sqrt(20.0))
+        self.assertEqual(r["current_histograms"]["D_A_POS"]["counts"], [2, 1, 1])
+        self.assertEqual(r["current_histograms"]["D_A_NEG"]["counts"], [2, 1, 1])
+
+    def test_pwr01_bridge_rejects_nonpassive_current_sign(self):
+        with self.assertRaises(ValueError):
+            accumulate_single_phase_bridge_diode_trace(
+                [{"line_voltage_V": 100.0, "line_current_A": -1.0}], [0, 2])
 
     def test_pwr02_six_transistor_six_diode_sign_partition(self):
         s=[

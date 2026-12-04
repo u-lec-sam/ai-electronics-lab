@@ -17,7 +17,7 @@ def _metrics(values: list[float]) -> dict[str, float]:
             "conduction_fraction": sum(x != 0 for x in values)/len(values)}
 
 
-def accumulate_boost_switch_trace(samples: list[dict], sample_period_s: float) -> dict:
+def accumulate_boost_switch_trace(samples: list[dict], sample_period_s: float, histogram_edges_A: list[float] | None = None) -> dict:
     """PWR-01 ideal boost switch/diode partition and gate-edge current extraction."""
     if not math.isfinite(sample_period_s) or sample_period_s <= 0:
         raise ValueError("sample_period_s must be finite and positive")
@@ -37,12 +37,88 @@ def accumulate_boost_switch_trace(samples: list[dict], sample_period_s: float) -
                 "device": "BOOST_SW", "transition": "turn_on" if gate else "turn_off",
                 "event_current_A": current, "source": "trace edge; energy lookup not performed"})
         previous = gate
-    return {"sample_count": len(samples), "window_s": len(samples)*sample_period_s,
+    result = {"sample_count": len(samples), "window_s": len(samples)*sample_period_s,
             "boost_switch": _metrics(sw), "boost_diode": _metrics(diode),
             "switching_events": events,
             "limitations": ["ideal current partition only", "bridge diodes excluded",
                 "Qrr, Coss, deadtime and parasitic commutation excluded"]}
+    if histogram_edges_A is not None:
+        result["current_histograms"] = {
+            "boost_switch": _current_histogram(sw, histogram_edges_A),
+            "boost_diode": _current_histogram(diode, histogram_edges_A)}
+    return result
 
+
+
+
+def _current_histogram(values_A: list[float], edges_A: list[float]) -> dict:
+    if len(edges_A) < 2 or any(not math.isfinite(float(x)) or float(x) < 0 for x in edges_A):
+        raise ValueError("histogram edges must contain at least two finite nonnegative values")
+    edges = [float(x) for x in edges_A]
+    if any(edges[i] >= edges[i+1] for i in range(len(edges)-1)):
+        raise ValueError("histogram edges must be strictly increasing")
+    counts = [0] * (len(edges)-1)
+    underflow = overflow = 0
+    for value in values_A:
+        current = abs(float(value))
+        if current < edges[0]:
+            underflow += 1
+        elif current > edges[-1]:
+            overflow += 1
+        else:
+            placed = False
+            for i in range(len(edges)-1):
+                if edges[i] <= current < edges[i+1] or (i == len(edges)-2 and current == edges[i+1]):
+                    counts[i] += 1
+                    placed = True
+                    break
+            if not placed:
+                overflow += 1
+    return {"edges_A": edges, "counts": counts, "underflow_count": underflow,
+            "overflow_count": overflow, "sample_count": len(values_A)}
+
+
+def accumulate_single_phase_bridge_diode_trace(samples: list[dict],
+        histogram_edges_A: list[float]) -> dict:
+    """Ideal single-phase full-bridge diode allocation.
+
+    line_voltage_V is V(A)-V(B); line_current_A is positive from AC terminal A
+    into the bridge. For a passive diode bridge, nonzero current must have the
+    same sign as line voltage. D_A_POS and D_B_NEG conduct for positive polarity;
+    D_B_POS and D_A_NEG conduct for negative polarity.
+    """
+    if not samples:
+        raise ValueError("samples must not be empty")
+    names = ("D_A_POS", "D_B_NEG", "D_B_POS", "D_A_NEG")
+    branches = {name: [] for name in names}
+    for sample in samples:
+        voltage = float(sample["line_voltage_V"])
+        current = float(sample["line_current_A"])
+        if not math.isfinite(voltage) or not math.isfinite(current):
+            raise ValueError("line voltage and current must be finite")
+        if current != 0.0 and (voltage == 0.0 or voltage * current <= 0.0):
+            raise ValueError("passive bridge current sign must follow line-voltage polarity")
+        values = {name: 0.0 for name in names}
+        if current > 0:
+            values["D_A_POS"] = current
+            values["D_B_NEG"] = current
+        elif current < 0:
+            values["D_B_POS"] = -current
+            values["D_A_NEG"] = -current
+        for name in names:
+            branches[name].append(values[name])
+    return {
+        "sample_count": len(samples),
+        "diode_branches": {name: _metrics(values) for name, values in branches.items()},
+        "current_histograms": {name: _current_histogram(values, histogram_edges_A)
+                               for name, values in branches.items()},
+        "polarity_convention": "Vline=V(A)-V(B); Iline positive A into bridge",
+        "limitations": [
+            "ideal bridge conduction allocation; commutation overlap and line-inductor dynamics excluded",
+            "no reverse recovery for external SiC Schottky is assumed only if exact diode datasheet confirms it",
+            "not a thermal or device-rating validation",
+        ],
+    }
 
 def accumulate_three_phase_leg_currents(samples: list[dict], sample_period_s: float) -> dict:
     """PWR-02 six transistor/six diode separation; positive current is pole-to-AC."""
