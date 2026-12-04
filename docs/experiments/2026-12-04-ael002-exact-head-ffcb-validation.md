@@ -126,3 +126,11 @@ No demonstrated failing regression exists on this exact head, so no source/test 
 - New bounded datasheet reference tests and multi-pole thermal tests are committed but await exact-head CI. Do not claim their pass until #2264/#2265 complete.
 - Run #7 hashes re-fetched at 9ce9b6f and unchanged: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - PR #3 and #4 remain Open/Draft/Unmerged. C11 Update Footprint from Library remains not run: KiCad CLI/GUI unavailable in the cloud container; no original board changed. NO STACK / NO POWER.
+
+
+## PWR-01 bridge diode trace extension — 2026-12-04
+
+- Added `accumulate_single_phase_bridge_diode_trace`: four branch currents D_A_POS, D_B_NEG, D_B_POS, D_A_NEG are selected by V(A)-V(B) polarity and signed line current. Nonzero current opposite to passive bridge polarity is rejected.
+- Added explicit-edge current histogram helper with underflow/overflow counts; boost switch/diode extractor optionally emits histograms with caller-supplied edges.
+- Added two tests: expected four-diode branch RMS and histogram counts; invalid bridge-current polarity rejection. These tests are committed but not yet executed by exact-head GitHub Actions.
+- Limits: ideal bridge allocation only; no line-inductor/source impedance, commutation overlap, reverse recovery, surge or MPN-specific bridge Vf/Zθ. Do not reuse the C3D16065A boost reference as an assumed bridge device.

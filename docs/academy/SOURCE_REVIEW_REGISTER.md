@@ -1121,3 +1121,8 @@ No vendor device data or thermal constants are fabricated. Generic gate-driver a
 | Four candidate MPN thermal curves | C3M0025065D Fig.21; C3D16065A Fig.9; C3M0032120K1 Fig.21; C4D40120D Fig.9 | Manufacturer ZθJC curve graphics, not tabulated Foster coefficients | Multi-pole simulator added; digitization/fitting and shared-heatsink mutual transfer coefficients remain open. No thermal pass claim. |
 
 `scripts/ael002_datasheet_reference.py` uses bounded linear interpolation and refuses unsupported current extrapolation. Chart-read 25°C switching points are explicitly approximate; tabulated values marked typical are not guaranteed maxima.
+
+
+## 2026-12-04 — PWR-01 bridge trace evidence boundary
+
+The four-diode current classifier uses explicit line-voltage and line-current polarity, returns per-diode RMS/average/peak/conduction fraction and caller-binned current histograms, and rejects non-passive sign combinations. This is an ideal topology-level partition only. It does not establish the rectifier MPN, input surge margin, commutation overlap or thermal adequacy. C3D16065A's datasheet diode model is specific to that exact boost-reference MPN; it must not be transferred to an unselected bridge diode.

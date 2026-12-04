@@ -1885,3 +1885,16 @@ Wolfspeed C3M0032120K1은 800 V, 38.9 A, Tj=175°C, RG=2.5 Ω, VGS=-4/+15 V 조�
 - 소자 손실은 각 소자의 RMS/평균 절대전류/edge current trace에 연결해야 한다. 위 예제의 RMS=스위칭 시험전류 가정은 실제 PWM 파형이 아니다.
 
 코드: `scripts/ael002_datasheet_reference.py`, 테스트: `evals/test_ael002_datasheet_reference.py`.
+
+
+## 0.10 단상 브리지 정류기 4개 다이오드의 전류를 따로 보기
+
+단상 브리지에는 다이오드가 네 개 있다. 입력 단자 A의 전압에서 B의 전압을 뺀 값을 Vline=V(A)−V(B), 입력전류가 A에서 브리지로 들어가는 방향을 양(+)으로 정의한다.
+
+- Vline>0이고 Iline>0이면 A측 양극 다이오드 D_A_POS와 B측 음극 다이오드 D_B_NEG가 전류를 전달한다.
+- Vline<0이고 Iline<0이면 B측 양극 다이오드 D_B_POS와 A측 음극 다이오드 D_A_NEG가 전류를 전달한다.
+- 수동 다이오드 브리지의 방향과 반대인 비영(非零) 전류 입력은 trace 오류로 거부한다.
+
+`accumulate_single_phase_bridge_diode_trace`는 다이오드별 RMS, 평균 절대전류, 피크, 도통 비율 및 사용자가 지정한 bin 경계의 전류 histogram을 반환한다. 0 A 샘플도 첫 bin에 포함하고, 범위를 벗어난 샘플은 underflow/overflow로 따로 센다. boost 스위치/다이오드 추출기에도 명시적 bin 경계를 전달하면 histogram을 얻는다.
+
+이 분류는 이상적인 전류 경로 분리다. 입력 리액터, 소스 임피던스, 영점 부근 commutation overlap, reverse recovery, surge와 실제 브리지 MPN은 별도 모델이 필요하다. C3D16065A는 boost용 참조 다이오드일 뿐이며 브리지 다이오드로 자동 채택하지 않는다.

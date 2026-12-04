@@ -169,3 +169,15 @@ At 20 kHz, using the datasheet test current also as an illustrative constant RMS
 - C3M0032120K1 at 100°C: RDS(on)≈43.5 mΩ, Eon≈418.5 µJ, Eoff≈85.5 µJ; Pcond≈65.825 W, Psw≈10.080 W, Pgate≈0.043 W, total≈75.948 W.
 
 These are **datasheet test-point arithmetic examples**, not actual AEL-002 load predictions. Constant RMS current equal to switching test current is not a real PWM waveform. RDS(on) interpolation is a two-endpoint typical-value approximation. The code refuses a current different from the exact datasheet test point; no power rating, device selection or thermal pass is implied.
+
+
+## 2026-12-04 — single-phase input bridge diode trace and histogram
+
+`accumulate_single_phase_bridge_diode_trace` now separates the four ideal full-bridge paths using Vline=V(A)−V(B) and Iline positive from AC terminal A into the bridge:
+- Vline>0, Iline>0: D_A_POS and D_B_NEG conduct.
+- Vline<0, Iline<0: D_B_POS and D_A_NEG conduct.
+- A nonzero line current with the opposite polarity is rejected as inconsistent with a passive diode bridge.
+- Each diode returns RMS, average absolute current, peak, conduction fraction and an explicit-bin current histogram. Bin edges are caller-supplied; underflow/overflow counts are visible.
+- The boost-switch/boost-diode extractor can also return histograms when explicit current-bin edges are supplied.
+
+This is an ideal conduction allocation. It does not model bridge commutation overlap, source impedance, reverse recovery, input filter interaction or surge current. Exact bridge rectifier MPN selection and its own Vf/Zθ data remain TBD; do not automatically assign the C3D16065A boost reference diode to the bridge.
