@@ -1894,3 +1894,8 @@ Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 w
 - Root CTRL-01 schematic references native CTRL-02 PWM/Trip and CTRL-03 current/voltage AFE child sheets. Keep pin-to-net contracts strict and connector/MPN assumptions explicitly provisional.
 - Eight ERC source contracts remain intentionally open. No guessed field supply, gate fault driver, temperature sensor, HV divider or AGND/GND tie.
 - PR #3/#4 remain Open/Draft/Unmerged. NO-CHARGE; NO STACK / NO POWER; no local access or external contact.
+
+
+## Final exact-head lookup — 2026-12-04
+
+Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `47298868578` and PR #2391 / run `47298875812` are pending at one-time lookup; no polling. Functional code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` contains the Chapter 07 format fix, new equation regression and reporter-enabled C11 diagnostic. Previous run #2375 had 188 scaffold tests / 5 Chapter 07 format failures; KiCad 9.0.8 and model/switching/MNA jobs succeeded. ERC remains 8/130; DRC remains one C11 mismatch + 40 unconnected pads. PR #3/#4 Open/Draft/Unmerged. Status-only documentation commit uses `[skip ci]`.

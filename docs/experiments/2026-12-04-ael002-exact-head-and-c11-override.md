@@ -179,3 +179,12 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - The root KiCad sheet references native child sheets `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`. Existing strict contracts cover CTRL-01 MCU/JTAG/power pins, CTRL-02 isolator pins and default-low enable, and CTRL-03 four-terminal Kelvin shunts, AMC1300B/AMC1311B/OPA320 pins and matched resistor networks.
 - Eight genuine ERC source contracts remain unresolved: external temperature input, two gate-side isolator supply/return pins, two gate-fault source pins, AFE floating supply/return, and the VBUS divider input. Do not guess any topology or MPN.
 - Preserve NO-CHARGE, NO STACK / NO POWER, no physical assembly, no energization, no motor drive, no flashing, no HIL, no local-device access and no external contact.
+
+
+## 2026-12-04 — final exact-head CI lookup after documentation closeout
+
+- Documentation parent SHA: `6cf221e37c09ea66449449a22482da2fdc030607`.
+- Exact-head Push #2390 / run `47298868578` and PR #2391 / run `47298875812` were each returned as pending in one-time lookups. No polling. The functional code checkpoint remains `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c`; its Push #2380 / run `47298530159` was also pending at the prior one-time lookup.
+- Re-fetched Chapter 07, its regression test and the C11 diagnostic after the code commit: blobs `3acafdabc5763545b88a1a2c55fe56f3238a8774`, `27ced0148f8869db97034366f757d5d88062a9d3`, and `9a0128e8a8f7ae574e6e46e58a88693ac5d4f778`. Re-fetched the experiment log, PROJECT_STATE, dashboard and operator loop after documentation updates.
+- PR #3 remains Open/Draft/Unmerged at parent SHA `6cf221e37c09ea66449449a22482da2fdc030607`; PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
+- This final status-only documentation commit uses `[skip ci]`; it changes no circuit, firmware, model or test implementation. The pending CI results above remain tied to the exact parent SHA, not to this documentation commit.

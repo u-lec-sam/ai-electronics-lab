@@ -3021,3 +3021,8 @@ Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 w
 - New Push #2380 / run `47298530159` was pending at one-time inspection with nine jobs queued. Exact-head PR workflow lookup returned no run. No polling. PR #3: Open/Draft/Unmerged at `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c`; PR #4: Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
 - Root schematic includes native CTRL-02 and CTRL-03 child-sheet references. Eight genuine ERC source contracts remain unresolved; use exact MPN/source circuit evidence before connecting them. The previously recorded “ten” count is superseded by the current eight-error ERC artifact.
 - Continue CTRL-01/02/03 native schematic work and Korean-first Academy in parallel. NO-CHARGE; **NO STACK / NO POWER**; no physical assembly, energization, motor drive, flashing, HIL, local-device access or external contact.
+
+
+## Final exact-head lookup — 2026-12-04
+
+Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `47298868578` and PR #2391 / run `47298875812` were both pending at one-time lookup; no polling. Functional code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` has the Chapter 07 plain-text correction, focused regression test and reporter-enabled C11 disposable diagnostic. The previous exact-head Push #2375 / run `47296133083` had 188 scaffold tests with only five Chapter 07 format subtest failures; KiCad 9.0.8 and all model/switching/MNA jobs succeeded. The new CI must verify the repairs. Final status-only documentation commit is `[skip ci]`; no implementation changed.
