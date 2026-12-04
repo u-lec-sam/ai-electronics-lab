@@ -160,6 +160,7 @@ jobs:
             (lib (name "AEL_DEBUG") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_DEBUG.kicad_sym") (options "") (descr "AEL JTAG/debug connector symbols"))
             (lib (name "AEL_CTRL") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_CTRL.kicad_sym") (options "") (descr "AEL control-interface symbols"))
             (lib (name "AEL_AFE") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_AFE.kicad_sym") (options "") (descr "AEL analog-front-end symbols"))
+            (lib (name "AEL-002_CTRL02_CTRL03") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym") (options "") (descr "AEL-002 physical CTRL-02/03 package symbols"))
           )
           EOF
       - name: Verify custom symbol library files and table
@@ -168,11 +169,11 @@ jobs:
           echo "HOME=$HOME XDG_CONFIG_HOME=$XDG_CONFIG_HOME"
           cat "$HOME/.config/kicad/9.0/sym-lib-table"
           dir="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/hardware"
-          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym; do
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym; do
             test -s "$dir/$lib"
           done
           mkdir -p /tmp/kicad-symbol-svg
-          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym; do
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym; do
             kicad-cli sym export svg --output /tmp/kicad-symbol-svg "$dir/$lib"
           done
           find /tmp/kicad-symbol-svg -maxdepth 1 -type f -printf '%f\n'
