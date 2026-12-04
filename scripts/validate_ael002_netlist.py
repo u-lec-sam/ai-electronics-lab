@@ -73,23 +73,31 @@ def main():
                      ("R7","JTAG_EMU1")):
         pins(ref, [1], "+3V3_MCU"); pins(ref, [2], net)
 
-    # CTRL-02 logical 3F/1R isolation-channel allocation and default-off path.
+    # CTRL-02: ISO7741F DW-16 package pins and both output enables held LOW.
     ctrl02 = {
-        "U201": {1:"PWM_UH_MCU",2:"PWM_UL_MCU",3:"PWM_VH_MCU",
-                 4:"PWM_UH_ISO",5:"PWM_UL_ISO",6:"PWM_VH_ISO",
-                 7:"GATE_FAULT_A_ISO",8:"GATE_FAULT_A_MCU",
-                 9:"+3V3_MCU",10:"GND_MCU",
-                 11:"+3V3_GATE_ISO_TBD",12:"GND_GATE_ISO_TBD"},
-        "U202": {1:"PWM_VL_MCU",2:"PWM_WH_MCU",3:"PWM_WL_MCU",
-                 4:"PWM_VL_ISO",5:"PWM_WH_ISO",6:"PWM_WL_ISO",
-                 7:"GATE_FAULT_B_ISO",8:"GATE_FAULT_B_MCU",
-                 9:"+3V3_MCU",10:"GND_MCU",
-                 11:"+3V3_GATE_ISO_TBD",12:"GND_GATE_ISO_TBD"},
-        "U203": {1:"GATE_EN_MCU",2:"TRIP_LATCH_CLEAR_MCU",3:"SPARE_FWD_MCU",
-                 4:"GATE_EN_ISO",5:"TRIP_LATCH_CLEAR_ISO",6:"SPARE_FWD_ISO",
-                 7:"SPARE_FAULT_ISO",8:"SPARE_FAULT_MCU",
-                 9:"+3V3_MCU",10:"GND_MCU",
-                 11:"+3V3_GATE_ISO_TBD",12:"GND_GATE_ISO_TBD"},
+        "U201": {
+            1:"+3V3_MCU",2:"GND_MCU",3:"PWM_UH_MCU",4:"PWM_UL_MCU",
+            5:"PWM_VH_MCU",6:"GATE_FAULT_A_MCU",7:"GND_MCU",8:"GND_MCU",
+            9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
+            11:"GATE_FAULT_A_ISO",12:"PWM_VH_ISO",13:"PWM_UL_ISO",
+            14:"PWM_UH_ISO",15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
+        },
+        "U202": {
+            1:"+3V3_MCU",2:"GND_MCU",3:"PWM_VL_MCU",4:"PWM_WH_MCU",
+            5:"PWM_WL_MCU",6:"GATE_FAULT_B_MCU",7:"GND_MCU",8:"GND_MCU",
+            9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
+            11:"GATE_FAULT_B_ISO",12:"PWM_WL_ISO",13:"PWM_WH_ISO",
+            14:"PWM_VL_ISO",15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
+        },
+        "U203": {
+            1:"+3V3_MCU",2:"GND_MCU",3:"GATE_EN_MCU",
+            4:"TRIP_LATCH_CLEAR_MCU",5:"SPARE_FWD_MCU",
+            6:"SPARE_FAULT_MCU",7:"GND_MCU",8:"GND_MCU",
+            9:"GND_GATE_ISO_TBD",10:"GND_GATE_ISO_TBD",
+            11:"SPARE_FAULT_ISO",12:"SPARE_FWD_ISO",
+            13:"TRIP_LATCH_CLEAR_ISO",14:"GATE_EN_ISO",
+            15:"GND_GATE_ISO_TBD",16:"+3V3_GATE_ISO_TBD",
+        },
     }
     for ref, mapping in ctrl02.items():
         for number, net in mapping.items():
@@ -97,29 +105,53 @@ def main():
     pins("R201", [1], "GATE_EN_ISO")
     pins("R201", [2], "GND_GATE_ISO_TBD")
 
-    # CTRL-03 Kelvin shunts and logical isolated AFE blocks.
-    for phase, in_net, out_net, p_net, n_net in (
-        ("U","PHASE_U_IN_TBD","PHASE_U_OUT_TBD","SHUNT_U_P","SHUNT_U_N"),
-        ("V","PHASE_V_IN_TBD","PHASE_V_OUT_TBD","SHUNT_V_P","SHUNT_V_N"),
-        ("W","PHASE_W_IN_TBD","PHASE_W_OUT_TBD","SHUNT_W_P","SHUNT_W_N"),
+    # CTRL-03: AMC1300B DWV-8 -> OPA320 DBV-5 matched difference stages.
+    for phase, shunt_p, shunt_n, prefix in (
+        ("U","SHUNT_U_P","SHUNT_U_N","IA"),
+        ("V","SHUNT_V_P","SHUNT_V_N","IB"),
+        ("W","SHUNT_W_P","SHUNT_W_N","IC"),
     ):
-        ref = f"RSH_{phase}"
-        pins(ref, [1], in_net); pins(ref, [2], out_net)
-        pins(ref, [3], p_net); pins(ref, [4], n_net)
+        pins("U3"+phase, [1], "+3V3_FIELD_AFE_TBD")
+        pins("U3"+phase, [2], shunt_p)
+        pins("U3"+phase, [3], shunt_n)
+        pins("U3"+phase, [4], "GND_FIELD_AFE_TBD")
+        pins("U3"+phase, [5], "AGND")
+        pins("U3"+phase, [6], prefix+"_ON")
+        pins("U3"+phase, [7], prefix+"_OP")
+        pins("U3"+phase, [8], "+3V3_MCU")
+        pins("U4"+phase, [1], prefix+"_AMP_OUT")
+        pins("U4"+phase, [2], "AGND")
+        pins("U4"+phase, [3], prefix+"_PLUS_NODE")
+        pins("U4"+phase, [4], prefix+"_MINUS_NODE")
+        pins("U4"+phase, [5], "+3V3_MCU")
 
-    for ref, p_net, n_net, out_net in (
-        ("U3U","SHUNT_U_P","SHUNT_U_N","IA_AMP_OUT"),
-        ("U3V","SHUNT_V_P","SHUNT_V_N","IB_AMP_OUT"),
-        ("U3W","SHUNT_W_P","SHUNT_W_N","IC_AMP_OUT"),
-        ("U3VBUS","VBUS_DIVIDER_HV_P_TBD","VBUS_DIVIDER_HV_N_TBD","VBUS_AMP_OUT"),
-    ):
-        pins(ref, [1], p_net); pins(ref, [2], n_net)
-        pins(ref, [3], "+3V3_FIELD_AFE_TBD")
-        pins(ref, [4], "GND_FIELD_AFE_TBD")
-        pins(ref, [5], out_net)
-        pins(ref, [6], "+3V3_MCU")
-        pins(ref, [7], "AGND")
+    # AMC1311B pin 3 SHTDN is LOW at field-side GND1; differential outputs
+    # are converted by the fourth OPA320 stage before the MCU ADC RC network.
+    pins("U3VBUS", [1], "+3V3_FIELD_AFE_TBD")
+    pins("U3VBUS", [2], "VBUS_DIVIDER_HV_P_TBD")
+    pins("U3VBUS", [3,4], "GND_FIELD_AFE_TBD")
+    pins("U3VBUS", [5], "AGND")
+    pins("U3VBUS", [6], "VBUS_ON")
+    pins("U3VBUS", [7], "VBUS_OP")
+    pins("U3VBUS", [8], "+3V3_MCU")
+    pins("U4VBUS", [1], "VBUS_AMP_OUT")
+    pins("U4VBUS", [2], "AGND")
+    pins("U4VBUS", [3], "VBUS_PLUS_NODE")
+    pins("U4VBUS", [4], "VBUS_MINUS_NODE")
+    pins("U4VBUS", [5], "+3V3_MCU")
 
+    # Matched difference-amplifier resistor network. Values remain assumptions.
+    for first, prefix in ((311,"IA"),(321,"IB"),(331,"IC"),(341,"VBUS")):
+        for ref, left_net, right_net in (
+            (f"R{first}", prefix+"_OP", prefix+"_PLUS_NODE"),
+            (f"R{first+1}", "ADC_BIAS_1V65_TBD", prefix+"_PLUS_NODE"),
+            (f"R{first+2}", prefix+"_ON", prefix+"_MINUS_NODE"),
+            (f"R{first+3}", prefix+"_AMP_OUT", prefix+"_MINUS_NODE"),
+        ):
+            pins(ref, [1], left_net)
+            pins(ref, [2], right_net)
+
+    # Series damping and ADC shunt-capacitor placeholders.
     for ref, out_net, adc_net in (
         ("R301","IA_AMP_OUT","IA_SENSE_ADC_MCU"),
         ("R302","IB_AMP_OUT","IB_SENSE_ADC_MCU"),
@@ -136,7 +168,8 @@ def main():
     expected_refs = {
         "U1", *[f"C{i}" for i in range(1,12)], *[f"R{i}" for i in range(1,8)], "J201",
         "U201","U202","U203","R201","RSH_U","RSH_V","RSH_W",
-        "U3U","U3V","U3W","U3VBUS",
+        "U3U","U3V","U3W","U3VBUS","U4U","U4V","U4W","U4VBUS",
+        *[f"R{i}" for i in (311,312,313,314,321,322,323,324,331,332,333,334,341,342,343,344)],
         "R301","R302","R303","R304","C301","C302","C303","C304",
     }
     actual = {}
