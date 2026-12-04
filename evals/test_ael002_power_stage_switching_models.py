@@ -24,11 +24,35 @@ class AEL002PowerSwitchingModelTests(unittest.TestCase):
         self.assertLess(result["phase_current_peak_A"], 25.0)
         self.assertGreater(result["svm_line_line_rms_limit_V"], 342.0)
 
+    def test_timestep_refinement_is_convergent_for_both_power_stages(self):
+        pfc_40 = simulate_boost_pfc(samples_per_switch=40)
+        pfc_80 = simulate_boost_pfc(samples_per_switch=80)
+        for key, tolerance in (
+            ("inductor_peak_A", 0.02),
+            ("inductor_rms_A", 0.005),
+            ("bus_min_V", 0.001),
+            ("bus_max_V", 0.001),
+        ):
+            relative = abs(pfc_80[key] - pfc_40[key]) / max(abs(pfc_80[key]), 1e-12)
+            self.assertLess(relative, tolerance, f"PWR-01 {key} refinement={relative:.4%}")
+        afe_40 = simulate_three_phase_afe(samples_per_switch=40)
+        afe_80 = simulate_three_phase_afe(samples_per_switch=80)
+        for key, tolerance in (
+            ("phase_current_rms_A_last_cycle", 0.015),
+            ("phase_current_peak_A", 0.01),
+        ):
+            relative = abs(afe_80[key] - afe_40[key]) / max(abs(afe_80[key]), 1e-12)
+            self.assertLess(relative, tolerance, f"PWR-02 {key} refinement={relative:.4%}")
+
     def test_invalid_model_inputs_are_rejected(self):
         with self.assertRaises(ValueError):
             simulate_boost_pfc(vac_rms=0)
         with self.assertRaises(ValueError):
             simulate_three_phase_afe(v_bus=0)
+        with self.assertRaises(ValueError):
+            simulate_boost_pfc(samples_per_switch=0)
+        with self.assertRaises(ValueError):
+            simulate_three_phase_afe(cycles=0)
 
 
 if __name__ == "__main__":
