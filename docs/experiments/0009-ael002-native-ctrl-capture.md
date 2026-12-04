@@ -92,3 +92,14 @@
 - AMC1300B output differential magnitude is nominally ±2.05 V at full-scale (gain 8.2); conceptual 0.70 attenuation + 1.65 V bias gives 0.215–3.085 V only for an illustrative 0–3.3 V ADC. AMC1311B divider ratios for 1.8 V input are 0.004737 (assumed 380 V) and 0.002769 (assumed 650 V). All remain MODEL_DERIVED / AEL_ASSUMPTION.
 - Official TI sources: ISO774x Rev.K SLLSEP4K; AMC1300 Rev.D SBAS895D; OPA320 Rev.F SBOS513F; AMC1311 Rev.C SBAS786C. URLs are listed in the CTRL-02/03 circuit design contract.
 - TI C2000Ware 26.02.00.00.LTS remains unavailable without export approval; no exact headers or target compile. Generated MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT pending bus contract. No TZ actions/routes. **NO STACK / NO POWER**.
+
+## 2026-12-04 — physical CTRL-02/03 child-sheet migration
+
+- Replaced CTRL-02 U201–U203 with ISO7741F DW-16 package symbols. All 16 pin numbers per device have coordinate-matched net labels (48/48). EN1 pin 7 is tied to GND_MCU; EN2 pin 10 to GND_GATE_ISO_TBD. Both output domains are commanded disabled/high-impedance; external gate-driver input bias and exact truth table remain a release gate.
+- Replaced CTRL-03 logical AFE blocks with 3× AMC1300B DWV-8, 4× OPA320 DBV-5 and 1× AMC1311B DWV-8. Every physical pin is labelled (52/52); field-side GND1 and MCU-side GND2/AGND remain separate. AMC1311B SHTDN pin 3 is tied LOW to field-side GND1 for measurement enable.
+- Added four explicit difference-amplifier networks, each 10 kΩ / 6.98 kΩ / 10 kΩ / 6.98 kΩ. Ratio 0.698. ADC_BIAS_1V65_TBD is only a net label; no reference source has been designed. All 16 resistor footprints remain blank and values are AEL_ASSUMPTION.
+- Existing 5 mΩ / 2 W shunts and 100 Ω / 1 nF ADC RC placeholders remain assumptions. No current rating, thermal rating, ADC acquisition or bus-divider design is released.
+- Registered AEL-002_CTRL02_CTRL03 in project sym-lib-table and KiCad CI global symbol table; added its SVG export check.
+- Added evals/test_ael002_ctrl02_ctrl03_physical_sheets.py; updated scripts/validate_ael002_netlist.py for the physical pin maps and expanded component set. The exact-head run lookup at code SHA ee7fc48402d79cf2a4640ae8d4b92516f5d05f37 returned no Push/PR runs; no Python test, KiCad netlist, ERC/DRC or CI pass is claimed.
+- Authoring-time source audit confirms balanced S-expressions and coordinate labels for all 48 CTRL-02 pins and 52 CTRL-03 IC pins; resistor terminals are labelled. This is not exported netlist validation.
+- TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no target adapter. Generated init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT; no TZ routing. **NO STACK / NO POWER**.
