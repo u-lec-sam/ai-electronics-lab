@@ -191,3 +191,15 @@ This is a logical pin-to-net reconciliation only. GPIO10–13 remain `AEL_ASSUMP
 ## Strict netlist validator correction — 2026-12-03
 
 The package-pin contract in scripts/validate_ael002_netlist.py was also stale: it had U1.50=Fault B and U1.52=Trip Clear, reversing GPIO13 and GPIO11. It is now corrected to U1.50=TRIP_LATCH_CLEAR_MCU (GPIO13/PZ50), U1.51=GATE_FAULT_A_MCU (GPIO12/PZ51), and U1.52=GATE_FAULT_B_MCU (GPIO11/PZ52). The new regression checks these exact validator entries and the schematic global-label endpoints. The KiCad-exported netlist must still pass exact-head CI.
+
+
+
+ 
+## 2026-12-04 — exact-head validation and physical-package gate
+
+- Exact branch SHA `6d866ac990fdc41ee54a9ab7723207d7507f8d84` inherited the verified code/CAD state from Push #2153 / PR #2154 on parent SHA `3dd2f3415956c5873e74368aedc081ed52cebb35`: 192 schematic pin-to-net assignments / 39 components PASS; 70 schematic-to-PCB assignments / 14 footprints PASS; strict C99 CTRL-01 host harness PASS; Python run #7 pinmux validator PASS (100 pins / 15 allocations); 138 scaffold tests PASS.
+- Run #7 generated source blobs remain immutable. The child sheets are logical functional capture only; no package-level physical mapping is implied.
+- CTRL-02 exact candidate ISO7741FDWR is DW-16. Existing 12-pin 3F/1R logical symbol omits EN1/EN2 and must not receive a DW-16 footprint. Three-channel direction allocation remains 3F/1R per device; enable pins and fail-safe states must be explicitly mapped and verified.
+- CTRL-03 conditional candidates are AMC1300BDWV DWV-8, OPA320AIDBVR DBV-5, AMC1311BDWV DWV-8. Existing composite AFE symbols are not physical symbols; no footprint assignment. The 5 mΩ/2 W shunt, 100 Ω series resistor, 1 nF filter and 10 kΩ gate-enable pull-down remain AEL_ASSUMPTION, not approved values.
+- Still TBD: actual phase peak/overload/fault current and shunt pulse/thermal rating; AMC1300 differential input range and output conditioning; OPA320 resistor-ratio/noise/settling; C2000 ADC acquisition time; AMC1311 divider, bus envelope and SHTDN state; isolated-side supplies; system working voltage, surge category, pollution degree, altitude, creepage/clearance and required certification.
+- Preserve field-side/MCU-side isolation boundaries. HV bus negative must not be tied to MCU AGND. No physical assembly, energization, motor drive or HIL. **NO STACK / NO POWER**.

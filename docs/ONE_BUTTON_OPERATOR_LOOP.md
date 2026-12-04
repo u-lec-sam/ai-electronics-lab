@@ -725,3 +725,9 @@ The previous exact SHA 3e7fa3ec1c5d failed only at schematic-to-PCB pad-net cros
 ### Canonical next task
 
 Continue from the refreshed branch HEAD. First re-fetch branch, PR #3/#4 and state docs. Obtain exact TI C2000Ware 26.02.00.00.LTS F28003x headers only through an authorized download; if export approval is unavailable, record the blocker and continue source-independent CTRL-01/02/03 design and Chapter 07 traceability. Once exact headers are available, hash epwm.h/mcan.h and compile-only validate the application-owned MCAN safe-park/ePWM API adapter; do not call generated Board_init/MCAN_SYSCFG_init, keep FD/BRS/loopback OFF, use bounded waits, and retain SW_INIT pending bus contract. Never configure TZA/TZB or TZ routing without exact gate-driver MPN/truth table and verified hardware default-OFF circuit. Preserve run #7 generated files. Continue Chapter 07 and native CTRL-01/02/03 capture. Update state/dashboard/operator loop/experiment/closeout, re-fetch HEAD after every commit, inspect exact-head Push/PR once each, no polling, never merge PR #3/#4. **NO STACK / NO POWER**.
+
+
+
+## CTRL-02 / CTRL-03 active CAD gate — 2026-12-04
+
+Continue from the latest branch SHA. Preserve the logical child-sheet captures, but do not assign footprints or release BOM from abstractions. Convert ISO7741FDWR to a real 16-pin DW symbol including EN1/EN2 and exact pin mapping. Convert AMC1300BDWV, OPA320AIDBVR and AMC1311BDWV into exact 8/5/8-pin package symbols with datasheet pin maps before footprints. Verify gate-enable default-low path, isolator supply domains, current shunt range/thermal pulse rating, differential-to-single-ended ADC network, AMC1311 shutdown state and HV divider only after product envelope and isolation requirements are supported. Keep HV bus negative separate from MCU AGND. Update Chapter 07 traceability. **NO STACK / NO POWER**.

@@ -1462,3 +1462,11 @@ Generated run #7 files remain immutable. PR #3/#4 Open/Draft/Unmerged. NO STACK 
 Run #7 Git blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 
 TI's official C2000Ware 26.02.00.00.LTS installers require export approval. Do not substitute the public 26.00.00.00.STS snapshot; no target adapter compile is claimed. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+
+## CTRL-02 / CTRL-03 package review — 2026-12-04
+
+- CTRL-02: ISO7741FDWR is a 16-pin DW candidate; present 12-pin 3F/1R logical symbol is not package compatible and omits EN1/EN2. Replace with exact package symbol and verify enable default state before footprint.
+- CTRL-03: AMC1300BDWV (8-pin), OPA320AIDBVR (5-pin), AMC1311BDWV (8-pin) remain conditional candidates; present composite symbols are logical blocks, not physical package pinouts. Shunt and RC values remain AEL_ASSUMPTION.
+- No footprints/BOM release. No HV return to MCU AGND. Working-voltage, creepage/clearance, transient and safety standard requirements remain TBD. **NO STACK / NO POWER**.

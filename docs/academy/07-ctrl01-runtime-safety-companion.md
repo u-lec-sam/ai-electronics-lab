@@ -206,3 +206,23 @@ GPIO11/13의 라벨을 MCU 심볼의 실제 핀 끝점에서 교환했다. 이�
 더 중요한 발견은 `Board_init()`가 MCAN을 포함한다는 점이다. run #7의 `Board_init()`는 마지막에 `MCAN_SYSCFG_init()`를 호출하고, 이 함수는 FD/BRS와 external loopback을 켠 다음 NORMAL 모드로 진입한다. 따라서 `Board_init()` 전체를 호출한 뒤 MCAN을 고치는 순서는 안전하지 않다. 애플리케이션 시작 절차는 독립 gate-disable이 물리적으로 확인된 뒤 필요한 생성 초기화 함수만 선택적으로 호출하고, 생성 MCAN 초기화는 우회하는 구조여야 한다.
 
 현재 TI 공개 API Guide와 vendor header에서 함수 원형을 확인했지만, run #7의 C2000Ware 26.02.00.00.LTS와 동일한 설치 헤더를 타깃 컴파일로 확인한 것은 아니다. 이 차이를 숨기지 않고 정확한 패키지 compile-only 검증을 남은 승인 단계로 기록한다.
+
+
+
+ 
+## 11. CTRL-02/CTRL-03와 실제 부품 패키지의 차이
+
+CTRL-01이 PWM과 fault 신호를 만든다고 해서 게이트 드라이버 입력까지 연결된 것은 아니다. 중간의 절연기(디지털 isolator)와 전류·전압 AFE(analog front end)는 실제 부품의 패키지 핀과 전원 도메인을 기준으로 다시 그려야 한다.
+
+| 블록 | 조건부 부품 후보 | 실제 패키지 | 현재 회로도 상태 |
+|---|---|---|---|
+| CTRL-02 디지털 절연 | ISO7741FDWR | DW, 16핀 | 12핀 3F/1R 논리 심볼; EN1/EN2 누락 |
+| CTRL-03 전류 절연 | AMC1300BDWV | DWV, 8핀 | OPA320과 합친 7핀 논리 심볼 |
+| CTRL-03 ADC 변환 | OPA320AIDBVR | DBV, 5핀 | 물리 저항망/패키지 핀 미구현 |
+| CTRL-03 버스 전압 절연 | AMC1311BDWV | DWV, 8핀 | SHTDN 및 OUTP/OUTN 미분리 논리 심볼 |
+
+따라서 논리 심볼의 핀 번호를 제조사 패키지 번호로 해석하면 안 된다. 예를 들어 ISO7741FDWR 후보는 16핀인데 현재 논리 심볼은 12핀이다. EN1/EN2가 빠져 있으므로, 이를 그대로 footprint에 연결하면 안 된다. 먼저 데이터시트의 실제 핀 번호로 심볼을 다시 만들고, EN 핀이 전원 상승·MCU 리셋·절연측 전원 상실 중 어떤 상태가 되는지 확인해야 한다.
+
+전류 센싱은 shunt 전압 → 절연 증폭기 → 차동 출력 변환 → MCU ADC 순서다. 버스 전압은 고전압 분압기 → 절연 증폭기 → ADC 입력 순서다. 각 단계의 gain, offset, common-mode, ADC acquisition/settling, 필터 대역폭과 과전압 보호를 함께 검증해야 한다. 5 mΩ/2 W shunt, 100 Ω series resistor, 1 nF capacitor와 10 kΩ pull-down은 현재 교육·설계용 AEL_ASSUMPTION이며 승인된 부품값이 아니다.
+
+**설계 경계:** 실제 버스 전압 범위, 피크·고장 전류, 절연 working voltage, creepage/clearance와 외부 전원 도메인이 확인되기 전까지 footprint와 BOM을 확정하지 않는다. HV bus negative와 MCU AGND를 임의로 연결하지 않는다. **NO STACK / NO POWER.**

@@ -71,3 +71,14 @@
 
 - Latest inspected branch HEAD `b3b1186d049c2c572bcc5d6e14dac8cb161fdb22`; latest CAD implementation `858e603b81a28880d3372f14f601700e325ca2e3`.
 - Exact-head Push #1660 / 46858449130 and PR #1661 / 46858461818 Pending with no jobs returned. Netlist/ERC/DRC not verified.
+
+
+
+ 
+## 2026-12-04 — package-level review and validation closeout
+
+- Exact-head validation is now available on the descendant of the CAD tranche: parent SHA `3dd2f3415956c5873e74368aedc081ed52cebb35`, Push #2153 / `47063069178` SUCCESS and PR #2154 / `47063075513` SUCCESS. Netlist: 192 schematic assignments / 39 components; PCB: 70 matching assignments / 14 footprints; staged ERC/DRC policies passed.
+- CTRL-01 strict C99 host harness and Python run #7 pinmux validator passed in scaffold; full scaffold suite ran 138 tests. Run #7 generated files remain immutable.
+- Exact part review confirms current CTRL-02/03 child sheets are logical abstractions, not physical pinouts. ISO7741FDWR is DW-16 (current 3F/1R symbol has 12 pins and omits EN1/EN2); AMC1300BDWV DWV-8, OPA320AIDBVR DBV-5 and AMC1311BDWV DWV-8 (current AFE composite is 7 logical pins). Do not assign physical footprints until exact symbols, pin numbers and enable/shutdown states are mapped.
+- Shunt, RC and pull-down values remain AEL_ASSUMPTION; no approved current/thermal or ADC settling design. Isolation working voltage, creepage/clearance and environmental requirements remain TBD. Keep HV bus negative isolated from MCU AGND.
+- NO STACK / NO POWER; no physical assembly, power application, motor drive or HIL.

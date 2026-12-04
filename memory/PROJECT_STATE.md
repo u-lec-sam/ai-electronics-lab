@@ -2594,3 +2594,12 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Exact C2000Ware 26.02.00.00.LTS headers remain unavailable: TI's official download listing marks all platform installers, including Linux, as requiring export approval. Public 26.00.00.00.STS headers and online API docs are not an acceptable substitute. No target adapter or compile claim.
 - Continue app-owned startup with generated `Board_init()` / `MCAN_SYSCFG_init()` bypass; FD/BRS/loopback OFF; bounded waits; retain SW_INIT until bus contract approval. TZA/TZB and TZ routing remain TBD pending exact gate-driver MPN/truth table and verified hardware default-OFF path.
 - Chapter 07 companion and CTRL-01/02/03 architecture remain active; no physical work. **NO STACK / NO POWER**.
+
+
+
+## CTRL-02/CTRL-03 physical-package design gate — 2026-12-04
+
+- Reviewed native child sheets and exact-orderable datasheet/package review. CTRL-02's ISO7741FDWR candidate is a 16-pin DW package; current 12-pin 3F/1R logical symbol omits EN1/EN2 and is not package-pin compatible. Do not assign footprint until replaced by an exact 16-pin symbol and enable pins are explicitly defaulted to verified safe states.
+- CTRL-03 candidates: AMC1300BDWV (8-pin DWV), OPA320AIDBVR (5-pin DBV), AMC1311BDWV (8-pin DWV). Existing 7-pin composite AFE symbols are functional abstractions, not package pinouts. No footprint, BOM release, divider or shunt approval.
+- 5 mΩ / 2 W shunts, 100 Ω ADC series resistors, 1 nF filters and 10 kΩ gate-enable pull-downs remain AEL_ASSUMPTION. Current, pulse/thermal limits, ADC acquisition, divider ratio, gate-driver polarity and isolation working-voltage/creepage requirements remain unresolved.
+- Keep field-side and MCU-side supply/ground domains separate; do not connect HV bus negative to MCU AGND. No physical part or footprint release. **NO STACK / NO POWER**.
