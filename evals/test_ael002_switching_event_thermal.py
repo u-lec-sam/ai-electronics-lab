@@ -54,6 +54,24 @@ class SwitchingEventThermalTests(unittest.TestCase):
         self.assertAlmostEqual(b["W_lower_diode"]["rms_A"],math.sqrt(1/3))
         self.assertEqual(len(b),12)
 
+    def test_pwr02_six_transistor_six_diode_histograms(self):
+        samples = [
+            {"phase_currents_A":[4,-5,0],"upper_gates":[True,False,False],"lower_gates":[False,True,True]},
+            {"phase_currents_A":[-2,3,-4],"upper_gates":[True,False,False],"lower_gates":[False,True,True]},
+            {"phase_currents_A":[3,-2,1],"upper_gates":[False,False,False],"lower_gates":[False,True,False]},
+        ]
+        result = accumulate_three_phase_leg_currents(samples, 2e-6, [0, 2, 4, 6])
+        histograms = result["current_histograms"]
+        self.assertEqual(len(histograms), 12)
+        self.assertEqual(set(histograms), set(result["device_branches"]))
+        self.assertEqual(histograms["U_upper_transistor"]["counts"], [2, 0, 1])
+        self.assertEqual(histograms["U_upper_transistor"]["sample_count"], 3)
+        self.assertEqual(sum(histograms["W_lower_diode"]["counts"])
+                         + histograms["W_lower_diode"]["underflow_count"]
+                         + histograms["W_lower_diode"]["overflow_count"], 3)
+        with self.assertRaises(ValueError):
+            accumulate_three_phase_leg_currents(samples, 2e-6, [0, 4, 2])
+
     def test_gate_edges_are_currents_not_invented_energy(self):
         s=[
           {"phase_currents_A":[4,-5,0],"upper_gates":[False]*3,"lower_gates":[False]*3},

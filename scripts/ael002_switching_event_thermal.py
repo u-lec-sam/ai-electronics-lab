@@ -120,7 +120,7 @@ def accumulate_single_phase_bridge_diode_trace(samples: list[dict],
         ],
     }
 
-def accumulate_three_phase_leg_currents(samples: list[dict], sample_period_s: float) -> dict:
+def accumulate_three_phase_leg_currents(samples: list[dict], sample_period_s: float, histogram_edges_A: list[float] | None = None) -> dict:
     """PWR-02 six transistor/six diode separation; positive current is pole-to-AC."""
     if not math.isfinite(sample_period_s) or sample_period_s <= 0:
         raise ValueError("sample_period_s must be finite and positive")
@@ -158,12 +158,18 @@ def accumulate_three_phase_leg_currents(samples: list[dict], sample_period_s: fl
                         "phase":p,"device":"lower_transistor","transition":"turn_on" if lg else "turn_off",
                         "event_current_A":abs(current),"source":"trace edge; energy lookup not performed"})
         previous=(list(upper),list(lower))
-    return {"sample_count":len(samples),"window_s":len(samples)*sample_period_s,
+    result = {"sample_count":len(samples),"window_s":len(samples)*sample_period_s,
         "phase_current_rms_A":{p:_metrics(v)["rms_A"] for p,v in phase_values.items()},
         "device_branches":{n:_metrics(v) for n,v in branches.items()},
         "switching_events":events,
         "limitations":["ideal gate/sign partition; reverse-channel and actual deadtime are device-specific",
             "event current is not Eon/Eoff/Erec/Qrr","driver delay, diode recovery, Coss and parasitics excluded"]}
+    if histogram_edges_A is not None:
+        result["current_histograms"] = {
+            name: _current_histogram(values, histogram_edges_A)
+            for name, values in branches.items()
+        }
+    return result
 
 
 def simulate_coupled_transient_thermal(power_samples_W: list[list[float]], sample_period_s: float,

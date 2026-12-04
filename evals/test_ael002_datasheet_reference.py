@@ -1,9 +1,10 @@
 """Manufacturer reference-curve interpolation and provenance boundary tests."""
+import math
 import unittest
 from scripts.ael002_datasheet_reference import (
     interpolate_bounded, calculate_reference_switch_loss,
     c3d16065a_forward_model, c3d16065a_trace_conduction_loss,
-    c4d40120d_forward_voltage_reference,
+    c4d40120d_forward_voltage_reference, c3d16065a_trace_conduction_loss_at_times,
 )
 
 
@@ -49,6 +50,19 @@ class DatasheetReferenceTests(unittest.TestCase):
         r = c3d16065a_trace_conduction_loss([0, 8, 16], 25)
         expected = (0 + (0.915*8 + 0.034*64) + (0.915*16 + 0.034*256)) / 3
         self.assertAlmostEqual(r["average_conduction_W"], expected)
+
+    def test_c3d16065a_trace_integrates_nonuniform_timestamps_exactly(self):
+        r = c3d16065a_trace_conduction_loss_at_times(
+            [0.0, 1.0, 3.0], [0.0, 2.0, 4.0], 25.0)
+        self.assertAlmostEqual(r["average_current_A"], 7.0 / 3.0)
+        self.assertAlmostEqual(r["rms_current_A"], math.sqrt(20.0 / 3.0))
+        self.assertAlmostEqual(r["conduction_energy_J"], 7.085)
+        self.assertAlmostEqual(r["average_conduction_W"], 7.085 / 3.0)
+        self.assertAlmostEqual(r["conduction_fraction"], 1.0)
+        with self.assertRaises(ValueError):
+            c3d16065a_trace_conduction_loss_at_times([0.0, 0.0], [1.0, 2.0], 25.0)
+        with self.assertRaises(ValueError):
+            c3d16065a_trace_conduction_loss_at_times([0.0, 1.0], [1.0, -1.0], 25.0)
 
     def test_c4d40120d_only_interpolates_its_20a_test_current(self):
         self.assertAlmostEqual(c4d40120d_forward_voltage_reference(100, 20), 1.85)

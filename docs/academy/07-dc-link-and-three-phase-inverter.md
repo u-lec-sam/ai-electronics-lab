@@ -1898,3 +1898,33 @@ Wolfspeed C3M0032120K1은 800 V, 38.9 A, Tj=175°C, RG=2.5 Ω, VGS=-4/+15 V 조�
 `accumulate_single_phase_bridge_diode_trace`는 다이오드별 RMS, 평균 절대전류, 피크, 도통 비율 및 사용자가 지정한 bin 경계의 전류 histogram을 반환한다. 0 A 샘플도 첫 bin에 포함하고, 범위를 벗어난 샘플은 underflow/overflow로 따로 센다. boost 스위치/다이오드 추출기에도 명시적 bin 경계를 전달하면 histogram을 얻는다.
 
 이 분류는 이상적인 전류 경로 분리다. 입력 리액터, 소스 임피던스, 영점 부근 commutation overlap, reverse recovery, surge와 실제 브리지 MPN은 별도 모델이 필요하다. C3D16065A는 boost용 참조 다이오드일 뿐이며 브리지 다이오드로 자동 채택하지 않는다.
+
+
+
+## 0.11 전류 히스토그램과 시간가중 다이오드 손실 적분
+
+비균일 timestamp trace는 샘플 개수가 아니라 각 구간의 실제 시간 길이로 평균을 계산해야 한다. C3D16065A Rev.3 p.5의 제조사 모델은
+
+\[
+V_F(t)=V_T(T_j)+I_F(t)R_T(T_j),\quad
+V_T=0.94-0.001T_j,\quad R_T=0.027+0.00028T_j
+\]
+
+이므로
+
+\[
+p(t)=V_T I_F(t)+R_T I_F^2(t)
+\]
+
+이다. 인접 샘플 사이 전류를 선형 보간하면 각 구간의 적분은
+
+\[
+\int I_Fdt=\Delta t(I_0+I_1)/2,\quad
+\int I_F^2dt=\Delta t(I_0^2+I_0I_1+I_1^2)/3
+\]
+
+로 정확히 계산된다. 이 구현은 비균일 시간 간격을 지원하고, Tj=25..175°C와 비음수 순방향 전류만 허용한다. 도통 손실만 계산하며 스위칭·회복·열 네트워크는 포함하지 않는다.
+
+C4D40120D Rev.10 (2026-08)은 p.2에서 20 A의 VF test point와 p.5 Figure 9의 ZθJC를 제공한다. 20 A 한 점으로 임의 전류의 V-I 곡선을 추정하지 않는다. Figure 1 digitization 전까지는 다른 전류로 확장하지 않는다.
+
+PWR-02는 U/V/W 각 상의 upper/lower transistor/diode 네 경로, 총 12개 경로의 current histogram을 동일한 caller-supplied bin 경계로 계산한다. 이 기능은 ideal gate/sign 분류이며 실제 reverse-channel·deadtime·commutation 동작 검증은 아니다.

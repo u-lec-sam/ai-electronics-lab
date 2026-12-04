@@ -171,3 +171,44 @@ def c4d40120d_forward_voltage_reference(tj_C: float, forward_current_A: float) -
     if not math.isclose(forward_current_A, 20.0, rel_tol=0, abs_tol=1e-9):
         raise ValueError("C4D40120D tabulated VF supports only its 20 A test point")
     return interpolate_bounded([25.0, 175.0], [1.5, 2.2], tj_C)
+
+
+
+def c3d16065a_trace_conduction_loss_at_times(time_s: list[float],
+        currents_A: list[float], tj_C: float) -> dict[str, float]:
+    """Time-integrate the exact C3D16065A VT+IF*RT model on a nonuniform trace.
+
+    Current is linearly interpolated between adjacent timestamped samples.
+    The integral of I and I² is evaluated analytically on each segment; this is
+    not a sample-count average. Tj must remain within the datasheet's 25..175 C
+    model range. The result covers only diode forward conduction.
+    """
+    if len(time_s) != len(currents_A) or len(time_s) < 2:
+        raise ValueError("time and current arrays must have equal length >= 2")
+    model = c3d16065a_forward_model(tj_C, 0.0)
+    integral_i = integral_i2 = conducting_time = peak = 0.0
+    for index, (time, current) in enumerate(zip(time_s, currents_A)):
+        if not math.isfinite(time) or not math.isfinite(current) or current < 0:
+            raise ValueError("timestamps must be finite and currents finite/nonnegative")
+        peak = max(peak, current)
+        if index == 0:
+            continue
+        previous_time, previous_current = time_s[index-1], currents_A[index-1]
+        dt = time - previous_time
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError("timestamps must be strictly increasing")
+        integral_i += dt * (previous_current + current) / 2.0
+        integral_i2 += dt * (previous_current**2 + previous_current*current + current**2) / 3.0
+        if previous_current > 0 or current > 0:
+            conducting_time += dt
+    duration = time_s[-1] - time_s[0]
+    energy = model["vt_V"] * integral_i + model["rt_ohm"] * integral_i2
+    return {
+        "conduction_energy_J": energy, "average_conduction_W": energy / duration,
+        "average_current_A": integral_i / duration,
+        "rms_current_A": math.sqrt(integral_i2 / duration),
+        "peak_current_A": peak, "conduction_fraction": conducting_time / duration,
+        "window_s": duration, "junction_temperature_C": tj_C,
+        "datasheet_model": "C3D16065A Rev.3, p.5, VT+IF*RT; piecewise-linear I(t)",
+        "integration": "exact segment integral for piecewise-linear current",
+    }

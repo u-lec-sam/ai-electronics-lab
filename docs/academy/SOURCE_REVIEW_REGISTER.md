@@ -1126,3 +1126,16 @@ No vendor device data or thermal constants are fabricated. Generic gate-driver a
 ## 2026-12-04 — PWR-01 bridge trace evidence boundary
 
 The four-diode current classifier uses explicit line-voltage and line-current polarity, returns per-diode RMS/average/peak/conduction fraction and caller-binned current histograms, and rejects non-passive sign combinations. This is an ideal topology-level partition only. It does not establish the rectifier MPN, input surge margin, commutation overlap or thermal adequacy. C3D16065A's datasheet diode model is specific to that exact boost-reference MPN; it must not be transferred to an unselected bridge diode.
+
+
+
+## 2026-12-04 — manufacturer ZθJC source audit
+
+| Exact MPN | Manufacturer datasheet | ZθJC curve | Status |
+|---|---|---|---|
+| C3M0025065D | Wolfspeed Rev.04 (2024-09), https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_C3M0025065D_data_sheet.pdf | Figure 21, printed p.7 | Source verified; single-pulse curve digitization/Foster fit open |
+| C3D16065A | Wolfspeed Rev.3 (2024-10), https://assets.wolfspeed.com/uploads/2023/05/Wolfspeed_C3D16065A_data_sheet.pdf | Figure 9, printed p.5 | Source verified; single-pulse curve digitization/Foster fit open |
+| C3M0032120K1 | Wolfspeed Rev.2 (2024-10), https://assets.wolfspeed.com/uploads/2024/06/Wolfspeed_C3M0032120K1_data_sheet.pdf | Figure 21, printed p.7 | Exact MPN/revision confirmed; single-pulse curve digitization/Foster fit open |
+| C4D40120D | Wolfspeed Rev.10 (2026-08), https://assets.wolfspeed.com/uploads/2023/12/Wolfspeed_C4D40120D_data_sheet.pdf | Figure 9, printed p.5 | Latest manufacturer revision verified; single-pulse curve digitization/Foster fit open |
+
+No Foster coefficients or residuals are published until traceable numeric curve points have been extracted from the log-log graphics. Long-time RθJC is not a multi-pole fit. Shared-heatsink mutual transfer paths remain TBD until separately sourced or measured.
