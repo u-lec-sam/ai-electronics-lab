@@ -132,3 +132,11 @@ The AFE has six active switch positions and six antiparallel diode paths. Split 
 The code's first-order series path is \(T_j=T_a+P_{loss}(R_{\theta JC}+R_{\theta CS}+R_{\theta SA})\). It is a single-device steady-state estimate. A common heatsink requires summing all device heat sources and a coupled thermal impedance/resistance matrix; transient overload requires Ztheta(t) or a validated Foster/Cauer network. No AEL thermal pass is claimed.
 
 Unit tests use synthetic numbers to verify arithmetic only. They are not candidate semiconductor data and must not be promoted to a BOM or SIMULATED design result.
+
+
+## 2026-12-04 — per-device current trace contract and next validation
+
+- PWR-01 boost switch/diode current is extracted from the inductor-current trace and complementary switch state. Report per-device RMS, average absolute, peak and conduction fraction. Capture turn-on/off event current from gate edges; do not infer Eon/Eoff from current alone. Bridge rectifier diodes, Qrr, Coss and parasitic commutation remain separate.
+- PWR-02 six AFE legs are separated by phase-current sign and upper/lower gate state into six transistor and six antiparallel-diode current traces. Current sign convention is positive from converter pole toward AC terminal. Both gates ON is rejected; both OFF is a deadtime state. The model is ideal and must be refined for device-specific reverse-channel behavior.
+- Feed each device's extracted RMS/average/peak and event-current histogram into the loss worksheet only after exact MPN datasheet curves at the relevant Tj, VDS/VCE, current and gate conditions are available. No MPN is selected.
+- Shared heatsink analysis uses a source-to-junction thermal transfer matrix, not independent per-device RthetaSA values. The one-pole model is a reduced-order starting point; manufacturer Ztheta curves and validated heatsink/interface data are still required.

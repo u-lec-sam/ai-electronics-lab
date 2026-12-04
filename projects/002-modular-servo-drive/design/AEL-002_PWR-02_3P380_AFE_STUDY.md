@@ -111,3 +111,16 @@ Required accounting: transistor conduction by current sign and PWM state; antipa
 | DC-link residual energy | Rated discharge path plus independent voltage indication | Never infer safe state from elapsed time | Verified voltage below separately approved safe threshold |
 
 Trip thresholds, propagation limits, blanking/deglitch times, SOA margins, fuse coordination, discharge energy and reset timing remain TBD until exact device, comparator, gate-driver and protection-network data are selected. This matrix is an architecture contract, not a functional-safety or grid-code claim.
+
+
+## 2026-12-04 — six-switch / six-diode loss allocation
+
+PWR-02 loss allocation is specified per phase leg and per semiconductor path. For phase current positive from converter pole to AC terminal:
+- upper transistor: positive current while upper gate is ON;
+- upper antiparallel diode: negative current while upper path is clamped and lower transistor is not ON;
+- lower transistor: negative current while lower gate is ON;
+- lower antiparallel diode: positive current while lower path is clamped and upper transistor is not ON.
+
+The six transistor and six diode traces each need their own RMS, average absolute, peak and conduction fraction. Gate-edge event currents are collected separately for transistor turn-on/off; no event energy is invented. Both gates ON is an invalid shoot-through sample. This ideal partition is a first-order trace classifier, not a validated IGBT/MOSFET reverse-channel or deadtime model.
+
+A shared heatsink is treated as a coupled thermal system. The model input is an N×N transfer resistance matrix Rtheta(i,j) and time-constant matrix tau(i,j), where source j power contributes to observed junction i. The current code uses one exponential pole per transfer path; exact datasheet Ztheta(t), interface and heatsink measurements are still required. No thermal pass is claimed.
