@@ -313,3 +313,10 @@ AMC1300B의 1~4번 핀은 field-side 공급/입력/접지 영역이고, 5~8번 �
 ISO7741F도 EN1(7번)과 EN2(10번)이 서로 다른 출력 도메인을 제어한다. 이번 회로에서 두 핀을 각 도메인의 GND에 묶어 출력을 high-impedance로 두었지만, high-impedance 출력이 게이트 드라이버를 자동으로 OFF 시킨다고 결론 내리면 안 된다. 실제 입력 bias와 드라이버 truth table이 확인되어야 한다.
 
 **추적성:** 물리 핀 번호 → 네트 라벨 → 계층 netlist → MCU ADC/PWM 계약 순으로 검증한다. 좌표 기반 Python 테스트는 KiCad가 실제 생성한 netlist/ERC 결과를 대체하지 않는다. 이 장은 조립·통전·모터 구동을 허가하지 않는다. **NO STACK / NO POWER**.
+
+
+## 19. 차동 증폭기 계산을 실제 ADC 숫자로 읽기
+
+저항비가 맞는 이상적인 경우 RFB/RINN=6.98k/10k=0.698이다. VREF=1.65 V, OUTP−OUTN=+0.50 V라고 가정하면 차동 성분은 0.349 V이고 VOUT=1.999 V다. 차동 입력이 −0.50 V이면 VOUT=1.301 V다. 기준 전압은 차동 신호를 ADC 입력 중간 부근으로 옮기지만, ADC_BIAS_1V65_TBD는 네트 이름일 뿐 실제 기준전압 회로가 아니다.
+
+RREF/RINP와 RFB/RINN의 비율이 다르면 공통모드 신호가 출력에 섞인다. 저항 공차·온도계수·매칭이 확인되지 않았으므로 CMRR 숫자는 제시할 수 없다. 실제 검증 순서는 OPA320 입력/출력 한계 → 네 저항 비율 오차 → 기준전압 source impedance/startup → ADC acquisition settling → KiCad export netlist 핀 연결 순이다. 10k/6.98k, 1.65 V, 3.3 V ADC는 모두 AEL_ASSUMPTION/MODEL_DERIVED 예시이며 승인값이나 실측이 아니다. **NO STACK / NO POWER**.

@@ -20,3 +20,17 @@
 3. Planned sheet IDs do not imply native sheets exist.
 4. Worked-example values are AEL_ASSUMPTION or derived unless manufacturer-backed.
 5. NO STACK / NO POWER remains mandatory.
+
+
+## Chapter 07 companion — CTRL-02/03 상세 추적성
+
+| Chapter 07 companion section | 회로/패키지 연결 | 펌웨어·검증 연결 | 핵심 변수와 근거 |
+|---|---|---|---|
+| §14 physical package pins | CTRL-02 ISO7741F DW-16; CTRL-03 AMC1300B/AMC1311B DWV-8 + OPA320 DBV-5 | physical symbol pin-map test, physical sheet coordinate test, hierarchical netlist validator | pin number, channel direction, EN1/EN2, SHTDN, field/MCU grounds |
+| §15 shunt and heating | CTRL-03 shunt → AMC1300B → OPA320 | current scale/thermal review | ±250 mV/gain 8.2 are TI facts; 5 mΩ/2 W are AEL_ASSUMPTION |
+| §16 bus divider | CTRL-03 divider → AMC1311B → OPA320 → CTRL-01 ADC | VBUS scale/provenance and ADC range checks | 1.8 V target and 380/650 V buses are assumptions/model examples |
+| §17 differential conversion | Four OPA320 stages, each 10k/6.98k/10k/6.98k | netlist pin map, resistor-ratio and ADC settling analysis | ratio 0.698; ADC_BIAS_1V65_TBD has no source circuit |
+| §18 isolation boundary | ISO7741F EN1/EN2; AMC1300B GND1/GND2; AMC1311B SHTDN | safe-state and isolation-domain review | EN LOW/high-Z is not proof of gate-driver safe-off |
+| §19 worked ADC example | CTRL-03 resistor network → CTRL-01 ADC | source-coordinate tests + exported netlist + future settling tests | assumed VREF 1.65 V, differential ±0.50 V, ideal outputs 1.999/1.301 V |
+
+These rows extend the Chapter 07 product-architecture mapping; they do not imply complete ADC reference, divider, isolation, footprint or PCB design. See SOURCE_REVIEW_REGISTER.md for exact datasheet revisions and claim limits. **NO STACK / NO POWER**.

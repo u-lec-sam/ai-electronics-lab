@@ -992,3 +992,17 @@ The official family table differentiates iX700M 400-V, iX7M 200-V and iX7NH 100/
 - LS official product family table and three manual attachment pages checked separately. PDF body download endpoints failed with "잘못된 접근입니다"; body-level specs remain unverified.
 - Native hierarchical CTRL-02/03 KiCad sheet capture remains NOT COMPLETE. Chat runtime has no kicad-cli; CI runner does. No sheet files were added without native validation.
 - NO STACK / NO POWER. PR #3/#4 Open/Draft/Unmerged.
+
+
+## 2026-12-04 — CTRL-02/03 physical package and analog-chain source traceability
+
+| Source | Exact locator | Claim used | Limitation |
+|---|---|---|---|
+| TI ISO774x, SLLSEP4K Rev. K, https://www.ti.com/lit/ds/symlink/iso7741.pdf | §4 Figure 4-2 and Table 4-1 | DW-16 pin map, EN1 pin 7 / EN2 pin 10, output-side enable behavior | High-Z does not prove downstream gate-driver OFF; external bias, driver MPN/truth table and hardware default-OFF remain open. |
+| TI AMC1300, SBAS895D Rev. D, https://www.ti.com/lit/ds/symlink/amc1300.pdf | §6 Figure 6-1 and Table 6-1 | DWV-8 pin map, differential input/output, isolation domains, nominal gain 8.2 and ±250 mV input range | 5 mΩ and 2 W shunt are assumptions, not TI ratings or a validated current rating. |
+| TI OPA320, SBOS513F Rev. F, https://www.ti.com/lit/ds/symlink/opa320.pdf | §5 | DBV-5 pin map and amplifier electrical specifications | Does not validate the selected resistor network, CMRR, output swing under actual load, stability or ADC settling. |
+| TI AMC1311x, SBAS786C Rev. C, https://www.ti.com/lit/ds/symlink/amc1311.pdf | §6 | DWV-8 pin map, differential output, 2 V input range and active-HIGH SHTDN pin 3 | Divider and bus envelope remain TBD; SHTDN LOW to GND1 is normal measurement enable, not fault shutdown. |
+
+### Derived example and provenance
+
+Matched ratios 6.98k/10k=0.698 give ideal VOUT=VREF+0.698×(OUTP−OUTN). With assumed VREF=1.65 V and differential input ±0.50 V, outputs are 1.999 V and 1.301 V. With AMC1300B nominal gain 8.2 at ±250 mV, the differential output magnitude is nominally 2.05 V; combined with the assumed 0.698 stage and 1.65 V bias, the ideal example is approximately 0.219–3.081 V. These are MODEL_DERIVED examples, not MEASURED values or a verified 3.3 V ADC interface. Do not infer CMRR without resistor tolerance/TCR data. Footprints remain blocked pending manufacturer land-pattern and system isolation geometry review. **NO STACK / NO POWER**.
