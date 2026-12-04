@@ -1,4 +1,14 @@
 
+## Final checkpoint for current code tree — 2026-12-04
+
+- Current exact branch HEAD: `eb64f9ace04972e508a3f7ca912857597ddecaee`; current branch tree `a4b2d15b4549b8665339023fc97fdf50b70313f9`. Branch was re-fetched after the repair commit.
+- Code-tree consistency repair is now present in this HEAD: shunt source test asserts the U/V/W loop templates; PWR-01/PWR-02 switched models default to 80 samples/period and include 40→80 convergence tests; CTRL-01 symbol validator compares all 100 package pin names with the TI SPRSP61C Rev.C CSV; strict KiCad netlist validator requires U1 pins 1..100 in the hierarchy; dedicated CTRL-01 pin-map regression added.
+- Exact-head CI for `eb64f9ace04972e508a3f7ca912857597ddecaee`: Push #2232 / run `47253127969` pending; PR #2233 / run `47253134249` pending. Each queried once. No polling. No test or KiCad pass claimed for this SHA until jobs finish and logs/artifacts are inspected.
+- Prior exact SHA `7ba85f4...`: KiCad 9.0.8 hierarchical netlist and strict validators succeeded, ERC/DRC policy accepted; scaffold had 154 tests with one source-contract failure. Four physical-symbol pin tests and three original switching tests passed. The test fix and convergence regression on current code still await exact-head CI.
+- Loss/thermal/precharge/discharge sensitivities and Chapter 07 worked examples are recorded in PWR-01/PWR-02, Chapter 07, and SOURCE_REVIEW_REGISTER. They remain AEL_ASSUMPTION/MODEL_DERIVED, not part selections or sign-off.
+- PR #3/#4 remain Open/Draft/Unmerged. Run #7 immutable blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- **NO STACK / NO POWER**. No local-device access, external contact, physical assembly, energization, motor drive, flashing or HIL.
+
 ## Latest continuation — CTRL-01 package-pin audit and exact-head CI — 2026-12-04
 
 - Branch re-fetched after each commit. Latest code commit `9b8dea3eb89418056e7d1d47cb3081b143e0e34f`; previous code commit `307361b59631534fb13a5c4e2d70e37cced789be`; power/thermal docs commit `caf499dc4848c205d2d7e87642abf708c8877b61`; test/model correction commit `103c2b2cd6f646e3e709c520576145773684e19e`.
