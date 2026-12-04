@@ -2664,3 +2664,13 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Run #7 immutable generated outputs remain the exact blobs previously re-fetched: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - CTRL-02 EN1/EN2 remain LOW to their respective grounds, without claiming gate-driver safety. CTRL-03 10k/6.98k networks, ADC_BIAS_1V65_TBD, shunts, 100R/1nF RC and divider assumptions remain provisional. No footprints until package land patterns and isolation geometry are verified.
 - TI C2000Ware 26.02.00.00.LTS headers remain export-approval gated; no 26.00 STS substitution or target adapter before exact header hashes and compile-only validation. Bypass generated Board_init/MCAN_SYSCFG_init; FD/BRS/loopback OFF; bounded waits; remain SW_INIT pending bus contract. No TZA/TZB or TZ routing without exact gate-driver MPN/truth table/default-OFF proof. **NO STACK / NO POWER**.
+
+
+## 2026-12-04 — exact-head CI triage and engineering correction
+
+- Exact SHA `7e136ecbdff949d5fbf4f58440f5a82bd5935c1e`: Push run `47242525090` cancelled; PR run `47243032836` failed. Scaffold job `144738257559` succeeded; both requested tests passed individually. KiCad job `144738257397` failed at strict netlist/ERC.
+- Strict netlist failure: validator listed RSH_U/V/W components but omitted their four pin contracts. Added phase-current pins 1/2 and Kelvin P/N pins 3/4 for each shunt.
+- ERC failure: six orphan wires, two duplicate UUID values, unused U203 inputs, and stale allowlist pins. Removed six disconnected wires and the orphan label; tied U203 INC.5/IND.11 to their own domain grounds per TI SSZT546; corrected the allowlist to the ten exact remaining external/power pins.
+- Remaining warnings at the failed SHA: 109 off-grid endpoints, 26 dangling external global labels and four same-local/global-label warnings. They remain tracked and are not represented as clean ERC.
+- Fix commits: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a`, `0bdf6f11585713db1ce70e735141fa67535058dd`. Follow-up documentation and Chapter 07 source traceability are in progress. New SHA validation is not yet confirmed.
+- Run #7 immutable blobs remain unchanged. **NO STACK / NO POWER**.

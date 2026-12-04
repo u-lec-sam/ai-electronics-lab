@@ -152,3 +152,14 @@ GitHub Actions verification must distinguish workflow event type and exact commi
 5. Read /commits/{sha}/status separately. Zero combined status contexts do not imply that GitHub Actions check-runs are absent.
 6. If no exact-SHA check-run can be found, record the corresponding Push or PR CI as unverified. Never copy a success from a parent, previous, or different event SHA.
 
+
+
+## 2026-12-04 — CI failure triage feedback loop
+
+When an exact-head workflow is failed, do not stop at the overall conclusion. Fetch the run's jobs, then each failed job's step summary and decoded log once. Classify which jobs succeeded and which failed; do not treat an overall failure as evidence that every test failed.
+
+For KiCad failures, inspect the exported hierarchical netlist before editing the schematic. Compare each unexpected node against the embedded symbol's physical pin count/direction and the strict validator's expected contract. If the validator lists a component reference but omits legitimate package pins, repair the contract and add a regression test; never silence the unexpected-pin check.
+
+For ERC, extract exact error class, reference, pin, and coordinate. Remove demonstrated orphan geometry/duplicate UUIDs. Only retain unresolved errors when their exact pins and external dependencies are documented. Do not blanket-allow generic wire errors or floating unused digital inputs. Reconcile allowlist and open-item register from the actual report, not historical pin numbers. Source-coordinate tests and CI netlist/ERC are separate evidence levels.
+
+For each exact SHA/event, inspect Push and pull_request once; if a run exists, inspect its jobs/logs once. Do not poll. After a correction, commit, re-fetch the branch head, then inspect only the new exact SHA. Never transfer test success from an earlier SHA.
