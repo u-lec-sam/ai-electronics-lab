@@ -2580,3 +2580,17 @@ The interpolated event test now formats an absent timing delta safely as the lit
 - Added application-owned startup design: bypass generated Board_init/MCAN init; keep FD/BRS/loopback disabled, bounded waits and SW_INIT; retain ePWM OST; no TZA/TZB or TZ route selection.
 - Exact C2000Ware 26.02.00.00.LTS headers were not obtained: TI marks its Linux installer as requiring export approval. Public 26.00.00.00.STS headers are not a substitute. No target adapter or compile claim.
 - Chapter 07 now connects startup phases to CTRL-01/02/03. NO STACK / NO POWER.
+
+
+
+## 2026-12-04 — corrected PCB mapping and exact-head CI confirmation
+
+- Live branch HEAD before this closeout: `3dd2f3415956c5873e74368aedc081ed52cebb35`; PR #3 head matched it. Exact-head Push #2153 / run `47063069178` and PR #2154 / run `47063075513` both completed SUCCESS. Each was inspected once; no polling.
+- The previously failing PCB cross-check is now confirmed passing: exported schematic validator `192` pin-to-net assignments / `39` components; PCB cross-check `70` exported schematic assignments match native PCB pad nets across `14` footprints. The only demonstrated failure was the U1.50/U1.52 net swap; corrected mapping: U1.50=`TRIP_LATCH_CLEAR_MCU`, U1.51=`GATE_FAULT_A_MCU`, U1.52=`GATE_FAULT_B_MCU`. Strict validators and regression assertions remain enabled.
+- Exact-head scaffold log: portable CTRL-01 host harness passed using `cc -std=c99 -Wall -Wextra -Werror -pedantic`; Python run #7 pinmux validator was invoked by `test_run7_generated_sources_are_immutable_and_pinmux_validates` and passed; all 100 package pin names and 15 mode/owner allocations matched. Full scaffold suite: 138 tests passed.
+- Exact-head KiCad job: netlist export + both strict validators PASS; ERC policy PASS with 13 documented open-interface/power errors and 178 warnings; placement DRC policy PASS with 40 unrouted pads, one documented C11 library-override warning and zero hard geometry/clearance/silkscreen errors. This is placement-only, not fabrication readiness.
+- Immutable run #7 Git blobs unchanged: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- PR #3 Open/Draft/Unmerged at `3dd2f3415956c5873e74368aedc081ed52cebb35`; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`. No merge.
+- Exact C2000Ware 26.02.00.00.LTS headers remain unavailable: TI's official download listing marks all platform installers, including Linux, as requiring export approval. Public 26.00.00.00.STS headers and online API docs are not an acceptable substitute. No target adapter or compile claim.
+- Continue app-owned startup with generated `Board_init()` / `MCAN_SYSCFG_init()` bypass; FD/BRS/loopback OFF; bounded waits; retain SW_INIT until bus contract approval. TZA/TZB and TZ routing remain TBD pending exact gate-driver MPN/truth table and verified hardware default-OFF path.
+- Chapter 07 companion and CTRL-01/02/03 architecture remain active; no physical work. **NO STACK / NO POWER**.

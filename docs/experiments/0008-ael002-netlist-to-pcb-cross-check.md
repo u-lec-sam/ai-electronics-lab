@@ -51,3 +51,13 @@ Adopt the netlist-to-PCB comparison as the required CI evidence gate. First retr
 - The placement validator was not weakened: it still rejects every category except expected `unconnected_items`, requires zero geometric violations, exactly 40 unconnected pads and zero footprint errors. The 40 unconnected pads are expected at this no-copper checkpoint and are not to be hidden.
 - Updated C11 library metadata, PCB placement, baseline audit and added a regression test for the courtyard clearance and library metadata. The regression test and DRC correction have not yet been executed by exact-head CI. Current corrective PCB blob: `2a7b1a715331a927f60dc381a4a621ce8e3e5845`.
 - **NO STACK / NO POWER.** No physical assembly, copper routing, energization, motor drive, HIL or hardware tests.
+
+
+
+## 2026-12-04 — strict PCB cross-check root cause and verified correction
+
+- At starting SHA `3e7fa3ec1c5d9fdfb0df3395760622156b1bc98e`, Push #2135 and PR #2136 both failed because only U1.50/U1.52 PCB pad nets were swapped relative to the schematic. The schematic-side strict validator already passed 192 assignments across 39 components.
+- Corrected the native PCB pad mapping and added regression assertions for U1.50/U1.51/U1.52. No validator threshold, expected-unrouted-pad allowance or ERC/DRC policy was relaxed.
+- At exact branch SHA `3dd2f3415956c5873e74368aedc081ed52cebb35`, Push #2153 / run `47063069178` and PR #2154 / run `47063075513` both passed. KiCad log confirms: 192 full-hierarchy schematic pin-to-net assignments across 39 components; 70 exported schematic pin-to-net assignments match PCB pad nets across 14 footprints.
+- ERC staged policy passed with 13 documented open-interface/power errors and 178 warnings. DRC staged placement policy passed with 40 unrouted pads, one documented C11 library-override warning, and zero hard geometry/clearance/silkscreen errors. This is not a routed or fabrication-ready PCB.
+- Host regression explicitly checks pads 50/51/52; generated run #7 files remain immutable. **NO STACK / NO POWER**.

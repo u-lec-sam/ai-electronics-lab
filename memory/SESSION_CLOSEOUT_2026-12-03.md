@@ -143,3 +143,16 @@ The strict netlist validator itself contained the stale GPIO11/GPIO13 package-pi
 - Immutable run #7 blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - App-owned startup design committed; generated Board_init/MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT retained. TZA/TZB and TZ route TBD.
 - Exact C2000Ware 26.02.00.00.LTS headers not obtained because TI installer requires export approval. Public 26.00.00.00.STS is not a substitute. No target adapter/compile claim. Chapter 07 updated. NO STACK / NO POWER.
+
+
+
+## 2026-12-04 final closeout — exact corrected HEAD
+
+- Branch `agent/ael-002-48v-modular-servo-brief` exact HEAD at verification: `3dd2f3415956c5873e74368aedc081ed52cebb35`. Push #2153 / run `47063069178` SUCCESS; PR #2154 / run `47063075513` SUCCESS. One lookup each, no polling.
+- Strict KiCad netlist export and schematic validator PASS: 192 assignments / 39 components. PCB cross-check PASS: 70 assignments / 14 footprints; corrected U1.50/U1.52 pad swap, no relaxation.
+- Strict C99 CTRL-01 host harness PASS (`cc -std=c99 -Wall -Wextra -Werror -pedantic`); Python pinmux validator PASS (100 package pins, 15 mode/owner allocations); scaffold full suite 138 tests PASS.
+- ERC staged policy PASS (13 documented errors / 178 warnings). DRC placement policy PASS (40 unrouted pads, one documented C11 library override warning, zero hard geometry errors). Not fabrication-ready.
+- Run #7 immutable blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Exact C2000Ware 26.02.00.00.LTS headers not obtained: TI installer requires export approval. Public 26.00.00.00.STS headers are not equivalent. No target adapter compile claim. Generated MCAN init remains bypassed; FD/BRS/loopback OFF, bounded waits, SW_INIT retained. No TZ action/route selected.
+- PR #3 Open/Draft/Unmerged at prior verified head; PR #4 Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`. No merge.
+- Chapter 07 and CTRL-01/02/03 work continues as documentation/native design only. **NO STACK / NO POWER**.

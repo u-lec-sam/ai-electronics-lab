@@ -183,3 +183,12 @@ At SHA `65840eec048bd0b1b8054dc6563fc437fb6b1554`, Push #2117 / run `47058037256
 - Immutable run #7 blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
 - App-owned startup design committed; generated Board_init/MCAN init bypass, FD/BRS/loopback OFF, bounded waits, SW_INIT retained. TZA/TZB and TZ route TBD.
 - Exact C2000Ware 26.02.00.00.LTS headers not obtained because TI installer requires export approval. Public 26.00.00.00.STS is not a substitute. No target adapter/compile claim. Chapter 07 updated. NO STACK / NO POWER.
+
+
+
+## 2026-12-04 — exact-head validator execution confirmation
+
+- At exact branch SHA `3dd2f3415956c5873e74368aedc081ed52cebb35`, Push #2153 / `47063069178` and PR #2154 / `47063075513` both succeeded.
+- The scaffold test `test_run7_generated_sources_are_immutable_and_pinmux_validates` executed `scripts/validate_ael002_sysconfig_pinmux.py` as a subprocess against the committed run #7 files. Result: PASS; all 100 package pin names match and all 15 CTRL-01 selected mode/owner allocations match.
+- The same test verifies the three generated files by exact byte length and SHA-256. Git blob IDs re-fetched from GitHub remain board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`, board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`, pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- No generated file edits. **NO STACK / NO POWER**.

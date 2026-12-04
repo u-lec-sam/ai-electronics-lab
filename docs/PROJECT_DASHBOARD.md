@@ -1443,3 +1443,22 @@ At SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`, Push #2127 / `47058149929` wa
 | Chapter 07 | Startup, fail-closed MCAN safe-park and traceability expanded | Continue connector/protection evidence mapping |
 
 Generated run #7 files remain immutable. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+
+## 2026-12-04 — corrected PCB mapping verified at exact HEAD
+
+| Track | Exact-head evidence at `3dd2f3415956c5873e74368aedc081ed52cebb35` | State / next gate |
+|---|---|---|
+| Push / PR CI | Push #2153 `47063069178` SUCCESS; PR #2154 `47063075513` SUCCESS | Both exact SHA; no polling |
+| KiCad schematic netlist | 192 pin-to-net assignments / 39 components PASS | Strict validator retained |
+| KiCad PCB mapping | 70 assignments match across 14 footprints PASS | U1.50 Trip Clear / U1.51 Fault A / U1.52 Fault B |
+| ERC | 13 documented errors / 178 warnings accepted by staged policy | Open interface/power items remain |
+| DRC | 40 unrouted pads; one C11 library-override warning; zero hard geometry errors | Placement-only; not fabrication ready |
+| CTRL-01 host | Strict C99 host harness PASS; 138 scaffold tests PASS | Exact 26.02 target compile still blocked |
+| Pinmux | Python validator PASS; 100 package pins + 15 allocations | Run #7 generated files immutable |
+| Academy / CTRL-02/03 | Chapter 07 companion and safety traceability committed | Continue detailed interface/circuit capture |
+
+Run #7 Git blobs: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+
+TI's official C2000Ware 26.02.00.00.LTS installers require export approval. Do not substitute the public 26.00.00.00.STS snapshot; no target adapter compile is claimed. PR #3/#4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**.

@@ -709,3 +709,19 @@ SHA `3044fc10f499a7426859662a6e92bf6b97f2205d`: Push #2127 / `47058149929` IN_PR
 ## Next active task after exact-head PCB diagnosis — 2026-12-03
 
 The previous exact SHA 3e7fa3ec1c5d failed only at schematic-to-PCB pad-net cross-check. Strict schematic validation passed 192 assignments/39 components; PCB U1.50 and U1.52 were swapped. The PCB and regression test now correct/guard those pad nets. Next: inspect new branch SHA and exact-head Push/PR CI once each, do not poll, and confirm PCB cross-check passes. Then continue exact C2000Ware 26.02.00.00.LTS header acquisition/compile-only validation and CTRL-01/02/03 design. Do not implement target adapter until exact headers and hardware default-OFF/gate-driver truth table are verified. PR #3/#4 Open/Draft/Unmerged. NO STACK / NO POWER.
+
+
+
+## Latest exact-head closeout — 2026-12-04
+
+- Live PR #3 branch HEAD before this documentation closeout: `3dd2f3415956c5873e74368aedc081ed52cebb35`. Push #2153 / run `47063069178` SUCCESS and PR #2154 / run `47063075513` SUCCESS, both exact-head. No polling.
+- KiCad export + strict checks passed: 192 schematic pin-to-net assignments / 39 components; 70 exported schematic assignments matched PCB pads across 14 footprints. U1.50 Trip Clear, U1.51 Fault A, U1.52 Fault B.
+- CTRL-01 portable host harness passed under strict C99 flags; the run #7 pinmux test invoked the Python validator and passed 100 package pins + 15 allocations. Scaffold suite: 138 tests.
+- ERC policy: 13 documented errors / 178 warnings. DRC placement policy: 40 expected unrouted pads, one documented C11 library override warning, zero hard geometry errors. Not fabrication-ready.
+- Run #7 blobs unchanged: board.c `3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5`; board.h `ee5c5743f9d13f47b2c38303acd953e89f0fa819`; pinmux.csv `6c6428813239417ac47904b306b0a98b82a30944`.
+- Exact C2000Ware 26.02.00.00.LTS headers remain gated by TI export approval. No target adapter until exact headers/compiler and hardware default-OFF evidence exist. Generated MCAN init remains bypassed; FD/BRS/loopback OFF; bounded waits; SW_INIT retained. No TZA/TZB or TZ route selection.
+- PR #3/#4 Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+### Canonical next task
+
+Continue from the refreshed branch HEAD. First re-fetch branch, PR #3/#4 and state docs. Obtain exact TI C2000Ware 26.02.00.00.LTS F28003x headers only through an authorized download; if export approval is unavailable, record the blocker and continue source-independent CTRL-01/02/03 design and Chapter 07 traceability. Once exact headers are available, hash epwm.h/mcan.h and compile-only validate the application-owned MCAN safe-park/ePWM API adapter; do not call generated Board_init/MCAN_SYSCFG_init, keep FD/BRS/loopback OFF, use bounded waits, and retain SW_INIT pending bus contract. Never configure TZA/TZB or TZ routing without exact gate-driver MPN/truth table and verified hardware default-OFF circuit. Preserve run #7 generated files. Continue Chapter 07 and native CTRL-01/02/03 capture. Update state/dashboard/operator loop/experiment/closeout, re-fetch HEAD after every commit, inspect exact-head Push/PR once each, no polling, never merge PR #3/#4. **NO STACK / NO POWER**.
