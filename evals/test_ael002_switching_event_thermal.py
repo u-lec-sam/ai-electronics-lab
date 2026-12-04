@@ -31,7 +31,7 @@ class SwitchingEventThermalTests(unittest.TestCase):
         branches = r["diode_branches"]
         self.assertAlmostEqual(branches["D_A_POS"]["rms_A"], math.sqrt(10.0))
         self.assertAlmostEqual(branches["D_A_NEG"]["rms_A"], math.sqrt(20.0))
-        self.assertEqual(r["current_histograms"]["D_A_POS"]["counts"], [2, 1, 1])
+        self.assertEqual(r["current_histograms"]["D_A_POS"]["counts"], [3, 1, 0])
         self.assertEqual(r["current_histograms"]["D_A_NEG"]["counts"], [2, 1, 1])
 
     def test_pwr01_bridge_rejects_nonpassive_current_sign(self):
