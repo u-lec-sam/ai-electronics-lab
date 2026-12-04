@@ -1,0 +1,44 @@
+# Session closeout — 2026-12-04
+
+## Starting state and exact-head CI
+
+- Branch: agent/ael-002-48v-modular-servo-brief
+- Starting SHA: f56fedb3c9236fa58f0ccbf985d33d62cf034505
+- One-time exact SHA CI lookup: Push run 47236774553 SUCCESS; PR run 47236785894 IN_PROGRESS. No polling. This result applies only to the starting SHA.
+- PR #3 and #4 remain Open/Draft/Unmerged. No merge.
+
+## Work committed
+
+1. c4019aa38bd1f2704ac657569f1a4c38efcc9a87 — added datasheet-mapped pin-number tables, EN/SHTDN semantics and provenance-tagged shunt/AFE/divider calculations to AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md.
+2. 99a7cc444e7c4cc53c8575455558cc4c172a10ad — added native KiCad symbol library hardware/kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym containing ISO7741F DW-16, AMC1300B DWV-8, OPA320 DBV-5 and AMC1311B DWV-8.
+3. df2dce51bb55570c63e6eee6120d9206526e9aea — added exact physical pin-map regression evals/test_ael002_physical_symbol_pinmaps.py.
+4. bdf36928301e9610c25f846b0b057f97b76cd3fb — corrected the S-expression scanner's escaped-quote handling in the regression.
+
+Each committed file was re-fetched after its commit. Latest verified blobs: symbol library 1a0e9eadd248a976fec9f68b7926181434fca00a; pin-map test c34497eb2bc115f2e4d5e1875681df74cf90fa25.
+
+## Design findings
+
+- ISO7741F has 16 physical pins. EN1=7 and EN2=10 independently control side-1 and side-2 outputs; LOW makes the respective outputs high-impedance, HIGH or OPEN enables them. External gate-driver bias must still prove a non-switching state; Hi-Z is not assumed safe.
+- AMC1300B DWV-8, OPA320 DBV-5 and AMC1311B DWV-8 physical pin maps are captured. AMC1311B SHTDN=3 is active HIGH with internal pull-up; an open pin requests shutdown.
+- Corrected shunt thermal interpretation: 5 mΩ / 2 W corresponds to 20 A RMS at 2 W before derating; 50 A-peak sine dissipates 6.25 W average. ±250 mV input range gives ±50 A only as an amplifier input-range calculation, not a shunt rating.
+- AMC1300B gain 8.2 yields nominal ±2.05 V differential output at full input. A conceptual 0.70 scale around 1.65 V gives 0.215–3.085 V under an illustrative 3.3 V ADC assumption only.
+- AMC1311B 1.8 V input target gives divider ratios 0.004737 at assumed 380 V and 0.002769 at assumed 650 V. All remain model-derived examples, not released values.
+
+## Run #7 immutable generated outputs
+
+Re-fetched from the branch after symbol/test commits; exact Git blob IDs unchanged:
+- firmware/sysconfig/generated/board.c: 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5
+- firmware/sysconfig/generated/board.h: ee5c5743f9d13f47b2c38303acd953e89f0fa819
+- firmware/sysconfig/generated/pinmux.csv: 6c6428813239417ac47904b306b0a98b82a30944
+
+## Toolchain blocker
+
+TI's official C2000Ware page still lists 26.02.00.00.LTS (Sep 30, 2026), but all platform installers, including Linux, are marked as requiring export approval. Exact epwm.h and mcan.h were not obtained; no header hashes, target adapter or compile-only target result is claimed. Public 26.00.00.00.STS is not a substitute.
+
+## Verification boundary and next work
+
+- Source-level pin counts were checked: ISO7741F 16, AMC1300B 8, OPA320 5, AMC1311B 8. New Python regression is committed but not yet validated by exact-head CI.
+- Existing child sheets still use logical composite symbols; no physical pin-to-net schematic migration, KiCad export/ERC/DRC, footprint or BOM release is claimed.
+- Next: migrate the actual child sheets to physical symbols and explicit enable/shutdown/analog networks; add strict pin-to-net and isolation-domain tests; verify exact-head Push/PR once, no polling.
+- Firmware policy unchanged: bypass generated Board_init() / MCAN_SYSCFG_init(); FD/BRS/loopback OFF; bounded waits; SW_INIT until bus contract. No TZA/TZB or TZ routing until exact gate-driver MPN/truth table and hardware default-OFF proof.
+- **NO STACK / NO POWER**. No assembly, energization, motor drive, flash or HIL.
