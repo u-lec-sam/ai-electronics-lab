@@ -34,3 +34,6 @@
 | §19 worked ADC example | CTRL-03 resistor network → CTRL-01 ADC | source-coordinate tests + exported netlist + future settling tests | assumed VREF 1.65 V, differential ±0.50 V, ideal outputs 1.999/1.301 V |
 
 These rows extend the Chapter 07 product-architecture mapping; they do not imply complete ADC reference, divider, isolation, footprint or PCB design. See SOURCE_REVIEW_REGISTER.md for exact datasheet revisions and claim limits. **NO STACK / NO POWER**.
+
+
+| §20 unused isolator inputs | CTRL-02 U203 INC pin 5 / IND pin 11 | physical-sheet coordinate test; strict hierarchical netlist pin contract; staged ERC | ISO7741F unused inputs tied to their own grounds; source: TI SSZT546 | input bias is distinct from EN1/EN2 output disable and does not prove gate-driver safe-off |

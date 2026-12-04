@@ -320,3 +320,14 @@ ISO7741F도 EN1(7번)과 EN2(10번)이 서로 다른 출력 도메인을 제어�
 저항비가 맞는 이상적인 경우 RFB/RINN=6.98k/10k=0.698이다. VREF=1.65 V, OUTP−OUTN=+0.50 V라고 가정하면 차동 성분은 0.349 V이고 VOUT=1.999 V다. 차동 입력이 −0.50 V이면 VOUT=1.301 V다. 기준 전압은 차동 신호를 ADC 입력 중간 부근으로 옮기지만, ADC_BIAS_1V65_TBD는 네트 이름일 뿐 실제 기준전압 회로가 아니다.
 
 RREF/RINP와 RFB/RINN의 비율이 다르면 공통모드 신호가 출력에 섞인다. 저항 공차·온도계수·매칭이 확인되지 않았으므로 CMRR 숫자는 제시할 수 없다. 실제 검증 순서는 OPA320 입력/출력 한계 → 네 저항 비율 오차 → 기준전압 source impedance/startup → ADC acquisition settling → KiCad export netlist 핀 연결 순이다. 10k/6.98k, 1.65 V, 3.3 V ADC는 모두 AEL_ASSUMPTION/MODEL_DERIVED 예시이며 승인값이나 실측이 아니다. **NO STACK / NO POWER**.
+
+
+## 20. 사용하지 않는 절연기 입력도 떠 있게 두지 않는다
+
+ISO7741F의 출력 enable(EN1/EN2)을 LOW로 두면 각 출력 도메인은 high-impedance가 된다. 하지만 이것은 입력 핀을 방치해도 된다는 뜻이 아니다. 미사용 디지털 입력은 잡음과 EMC 내성에 영향을 받을 수 있으므로 해당 채널의 default logic state에 고정해야 한다.
+
+TI 기술 문서 SSZT546의 “Can You Leave Unused Channel Pins on a Digital Isolator Floating?” 절은 미사용 입력을 floating으로 두지 말고 해당 장치의 기본 논리 상태로 묶도록 권고한다. F suffix 장치의 예로 ISO7721FDWR 입력을 GND에 연결하는 방법을 든다. 이를 ISO7741F 후보의 미사용 채널에 적용해 U203 INC(pin 5)는 MCU-side GND_MCU, IND(pin 11)는 isolated-side GND_GATE_ISO_TBD에 연결했다. 이는 미사용 입력 바이어스 처리이며, gate-driver 안전 상태 증명이나 최종 EMC 검증은 아니다.
+
+반면 U201/U202의 IND(pin 11)는 실제 gate-fault 입력 후보이므로 외부 gate-driver fault source와 MPN/polarity 계약이 정해질 때까지 미연결 상태를 명시적으로 추적한다. U203의 출력 핀은 기존 spare net에 남겨 두되, EN1/EN2 LOW 상태가 gate-driver OFF를 보장한다고 해석하지 않는다.
+
+**검증:** physical-sheet 테스트는 U203 pin 5/11의 각 도메인 ground 라벨을 확인하고, strict netlist validator는 세 Kelvin shunt의 4개 핀을 포함한 실제 pin-to-net 계약을 검사한다. KiCad 9.0.8 exact-head rerun이 끝나기 전에는 ERC/netlist 수정 통과를 주장하지 않는다. **NO STACK / NO POWER**.
