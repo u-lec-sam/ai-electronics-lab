@@ -1050,3 +1050,19 @@ Before continuing, re-fetch the latest branch HEAD, PR #3/#4, PROJECT_STATE, das
 C11 artifact from run #2375: `FootprintNeedsUpdate=true`, disposable refresh 1→1, original PCB/library SHA-256 unchanged. New diagnostic uses `WX_STRING_REPORTER` when available to capture exact parity reasons. Inspect the new artifact only after KiCad completes; use disposable copies only; never edit source PCB/library or suppress DRC. ERC 8/130; DRC one C11 mismatch + 40 placement-stage unconnected pads. Eight source contracts remain unresolved.
 
 Continue native CTRL-01/02/03 schematic and Korean-first Academy in parallel. PR #3/#4 Open/Draft/Unmerged. NO-CHARGE, NO STACK / NO POWER, no physical assembly/energization/motor drive/flashing/HIL, no local-device access or external contact. This status-only documentation commit is marked `[skip ci]`; the next implementation change must trigger and record its own exact-SHA CI.
+
+
+## Active next task — 2026-12-06 — resolve C11 footprint parity without source mutation
+
+**Why now:** the Chapter 07 plain-text regression repair and the 189-test scaffold suite passed on exact code parent `6cf221e37c09ea66449449a22482da2fdc030607`; exact Push/PR CI runs `47298868578` / `47298875812` succeeded. KiCad 9.0.8 still reports one C11 library mismatch after disposable refresh.
+
+**Scope:**
+- Work only on temporary copies of `AEL-002_CONTROL_BOARD.kicad_pcb` and `AEL_Passives.pretty/C_0805_2012Metric.kicad_mod`.
+- Normalize the board C11 90° placement transform before comparing local pad coordinates/orientations and graphic geometry against the library definition.
+- Report footprint-level metadata separately from geometric properties; do not mistake placement rotation or load-format metadata for a true land-pattern mismatch.
+- Preserve and verify original PCB SHA-256 `9ef2c58a6bb356802c481c120e1302d03d833090d27c61a3a7db789956e6fda5` and library SHA-256 `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27`.
+- Keep the DRC warning visible until a repeatable disposable-copy experiment proves the exact cause and the exact-head KiCad job confirms the result.
+
+**Acceptance:** exact per-property/per-pad normalized comparison, before/after source hashes unchanged, no guessed geometry edits, one C11 warning either resolved by evidence-based source correction or retained with a precise documented cause. Continue to preserve 40 expected unrouted pads and 8 ERC source-contract errors / 130 warnings as separate preliminary-stage issues.
+
+**Safety:** NO-CHARGE; NO STACK / NO POWER. No local device, assembly, energization, motor drive, flashing, HIL or external contact.
