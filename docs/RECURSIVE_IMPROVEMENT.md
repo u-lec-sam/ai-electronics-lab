@@ -182,3 +182,8 @@ For each exact SHA/event, inspect Push and pull_request once; if a run exists, i
 - 비용이 발생할 수 있는 외부 서비스 연결, 플랜 변경, 결제·크레딧 사용, 유료 리소스 생성은 사용자의 별도 명시 승인 전에는 수행하지 않는다. 기존 무료 계정의 정상 범위를 넘어서는 권한·과금 설정도 변경하지 않는다.
 - 무료 환경에서 검증이 불가능하거나 한도에 걸린 경우 정확한 제한과 미완료 검증을 기록한다. 유료 전환을 완료 조건이나 기본 해결책으로 제시하지 않는다.
 - 이 정책은 설계·강의·CI·자동화·조사·도구 선택 전체에 적용하며, 안전·보안·라이선스 정책과 함께 준수한다.
+
+
+## 2026-12-07 — CAD experiment and regression-fixture failure separation
+
+When a CI run contains both a domain-validation job and a scaffold regression failure, inspect them independently. A successful KiCad artifact can prove a disposable CAD experiment even when the overall workflow fails; it does not make the full exact-head CI green. Conversely, a fixture/parser unit-test failure does not invalidate a separately completed KiCad artifact. Fix the smallest demonstrated fixture defect, then rerun the full exact-head suite. For a CAD mutation, use the passing disposable experiment as the evidence gate, make only the approved property-level change, and add a regression that reads the tracked native CAD file and asserts all required preserved properties. Re-fetch the exact tracked file and inspect commit diff before claiming the change is limited.
