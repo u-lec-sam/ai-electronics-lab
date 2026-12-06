@@ -47,8 +47,15 @@ class C11PadOrientationNormalizationTests(unittest.TestCase):
             self.assertEqual(child(pad, "size")[1:], ["0.8", "1.05"])
             self.assertEqual(child(pad, "layers")[1:], ['"F.Cu"', '"F.Mask"', '"F.Paste"'])
             self.assertEqual(child(pad, "roundrect_rratio")[1], "0.25")
+            self.assertIsNone(child(pad, "drill"))
             self.assertEqual(child(pad, "net")[1:], expected[number]["net"])
             self.assertEqual(value(child(pad, "uuid")[1]), expected[number]["uuid"])
+        library_path = board_path.parent / "AEL_Passives.pretty" / "C_0805_2012Metric.kicad_mod"
+        library = parse_sexpr(library_path.read_text(encoding="utf-8"))
+        parity = normalize_c11_pad_angles(board, library)
+        self.assertTrue(parity["pad_local_geometry_equal"])
+        self.assertTrue(parity["graphic_geometry_equal"])
+        self.assertEqual(parity["graphic_count_board"], 11)
 
     def test_zero_degree_instance_keeps_library_pad_angle(self):
         board=parse_sexpr('(kicad_pcb (footprint "AEL_Passives:C_0805_2012Metric" '
