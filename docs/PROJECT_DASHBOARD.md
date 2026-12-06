@@ -1899,3 +1899,20 @@ Exact-head d0b5d89 Push #2371 / run 47295863818 and PR #2372 / run 47295871166 w
 ## Final exact-head lookup — 2026-12-04
 
 Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `47298868578` and PR #2391 / run `47298875812` are pending at one-time lookup; no polling. Functional code checkpoint `8ca8e0fba8549eaa1a8a2e955eedb1683d2d450c` contains the Chapter 07 format fix, new equation regression and reporter-enabled C11 diagnostic. Previous run #2375 had 188 scaffold tests / 5 Chapter 07 format failures; KiCad 9.0.8 and model/switching/MNA jobs succeeded. ERC remains 8/130; DRC remains one C11 mismatch + 40 unconnected pads. PR #3/#4 Open/Draft/Unmerged. Status-only documentation commit uses `[skip ci]`.
+
+
+## 2026-12-06 — latest verified checkpoint
+
+| Item | Verified result |
+|---|---|
+| Default branch | `main` HEAD `3d9c08d701631d4adb2892d56fb4308d08659c0b` |
+| PR #3 | Open / Draft / Unmerged; HEAD `7da335f5232b68c2953a2fb0c2c4f1d971cba8a6` |
+| PR #4 | Open / Draft / Unmerged; HEAD `f2c0ca7570818bd2298aad096bed03217123d9d1` |
+| Tested code parent | `6cf221e37c09ea66449449a22482da2fdc030607`; Push `47298868578` and PR `47298875812` success |
+| Scaffold | 189 tests passed; C syntax, parameter schema/store and payload codec passed |
+| KiCad | 9.0.8 netlist/ERC/DRC jobs completed; artifact inspected |
+| ERC / DRC | 8 errors / 130 warnings; one C11 library mismatch, 40 expected unrouted pads, 0 footprint errors |
+| C11 | `FootprintNeedsUpdate=true`; disposable refresh 1→1; original PCB/library hashes unchanged; exact cause unresolved |
+| Academy | Chapter 07 plain-text equation repair and focused regression passed in 189-test suite |
+
+Next task: normalize C11's 90° placed-instance transform on disposable copies and compare local pad/graphic geometry. Do not alter original PCB/library or suppress the warning. PR #3 remains unmerged. **NO-CHARGE; NO STACK / NO POWER**.
