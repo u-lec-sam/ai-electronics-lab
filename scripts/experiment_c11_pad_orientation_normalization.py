@@ -46,6 +46,8 @@ def strip_identity(x):
     return [strip_identity(v) for v in x if not(isinstance(v,list) and head(v) in {"uuid","tstamp","net"})]
 def normalized_pad_signature(pad,fp_angle):
     out=copy.deepcopy(pad); set_angle(out,angle_at(out)-fp_angle); return strip_identity(out)
+def pad_geometry_without_angle(pad):
+    out=copy.deepcopy(pad); set_angle(out,0.0); return strip_identity(out)
 def geometry_signature(x): return strip_identity(x)
 
 def find_c11(board):
@@ -67,8 +69,8 @@ def normalize_c11_pad_angles(board_tree,library_tree):
     changes={}
     for number in sorted(bp):
         current,lib=angle_at(bp[number]),angle_at(lp[number])
-        if normalized_pad_signature(bp[number],rotation)!=geometry_signature(lp[number]):
-            raise RuntimeError(f"pad {number}: local geometry differs")
+        if pad_geometry_without_angle(bp[number])!=pad_geometry_without_angle(lp[number]):
+            raise RuntimeError(f"pad {number}: local geometry other than orientation differs")
         expected=(lib+rotation)%360.0
         changes[number]={"board_angle_before_deg":current,"library_local_angle_deg":lib,
           "footprint_rotation_deg":rotation,"expected_board_angle_deg":expected,
