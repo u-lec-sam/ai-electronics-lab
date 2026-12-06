@@ -1916,3 +1916,21 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 | Academy | Chapter 07 plain-text equation repair and focused regression passed in 189-test suite |
 
 Next task: normalize C11's 90° placed-instance transform on disposable copies and compare local pad/graphic geometry. Do not alter original PCB/library or suppress the warning. PR #3 remains unmerged. **NO-CHARGE; NO STACK / NO POWER**.
+
+
+
+## 2026-12-06 — exact active candidate checkpoint
+
+| Item | State |
+|---|---|
+| main | `3d9c08d701631d4adb2892d56fb4308d08659c0b` |
+| PR #3 | Open/Draft/Unmerged; candidate `8aef438cdbfb03100814afd1510f06b69fdc6f3a` |
+| PR #3 CI | Push `47625751719` and PR `47625756412` pending at one-time inspection; no jobs returned yet |
+| PR #4 | Open/Draft/Unmerged; `f2c0ca7570818bd2298aad096bed03217123d9d1` |
+| PR #4 CI | Push `46822204450` and PR `46822207811` success; 9 repository contract tests passed |
+| C11 root cause | PCB pad 1/2 relative orientation -90°; library 0°; board parent rotation 90° |
+| Candidate | Disposable-only +90° pad-angle experiment, 4 regression tests, CI report artifact added |
+| Validation | Pending; do not modify tracked PCB until DRC and pcbnew candidate checks pass |
+| ERC/DRC baseline | ERC 8 errors / 130 warnings; DRC one C11 mismatch, 40 expected unrouted pads, 0 footprint errors |
+
+Original PCB/library SHA-256 remain recorded in `memory/PROJECT_STATE.md`. PR #4 contains `docs/SESSION_CLOSEOUT.md`; it is not yet on main or PR #3. No merge. **NO-CHARGE; NO STACK / NO POWER**.
