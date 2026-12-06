@@ -59,7 +59,7 @@ def find_c11(board):
     return found[0]
 def pad_map(fp):
     pads={value(p[1]):p for p in children(fp,"pad")}
-    if len(pads)!=len(children(fp,"pad)): raise RuntimeError("duplicate C11 pad numbers")
+    if len(pads)!=len(children(fp,"pad")): raise RuntimeError("duplicate C11 pad numbers")
     return pads
 
 def normalize_c11_pad_angles(board_tree,library_tree):
