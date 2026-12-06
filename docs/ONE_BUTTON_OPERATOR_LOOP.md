@@ -1066,3 +1066,12 @@ Continue native CTRL-01/02/03 schematic and Korean-first Academy in parallel. PR
 **Acceptance:** exact per-property/per-pad normalized comparison, before/after source hashes unchanged, no guessed geometry edits, one C11 warning either resolved by evidence-based source correction or retained with a precise documented cause. Continue to preserve 40 expected unrouted pads and 8 ERC source-contract errors / 130 warnings as separate preliminary-stage issues.
 
 **Safety:** NO-CHARGE; NO STACK / NO POWER. No local device, assembly, energization, motor drive, flashing, HIL or external contact.
+
+
+## Canonical continuation prompt — C11 parity task (2026-12-06)
+
+The following prompt supersedes older active-task wording above. The **Run next task** and **Copy for new chat** controls must use this exact same text:
+
+```text
+Continue AI Electronics Lab autonomously from the latest GitHub state. Refresh the default branch, PR #3 and PR #4, exact-head Push/PR CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, dashboard, and active project sources. Continue the active task: resolve the AEL-002 C11 footprint library-parity warning using disposable copies only. Normalize the board instance's 90-degree placement transform before comparing local pad positions/orientations, shapes, dimensions, layers and graphics against the library. Do not edit the original PCB or footprint library, do not suppress the DRC warning, and verify both original SHA-256 hashes remain unchanged. Keep ERC 8 errors / 130 warnings and 40 expected unrouted pads explicitly separate; do not guess unresolved CTRL-02/CTRL-03 source contracts. Record verified results and user feedback in GitHub, add regression coverage for repeatable defects, commit on the traceable PR #3 branch, re-fetch changed files and commit metadata, and inspect exact-HEAD CI once per event without idle polling. Report delays and blockers promptly. Do not access my local device or contact anyone. NO-CHARGE; NO STACK / NO POWER: no physical assembly, energization, motor drive, flashing, HIL, or hardware testing.
+```
