@@ -1934,3 +1934,23 @@ Next task: normalize C11's 90° placed-instance transform on disposable copies a
 | ERC/DRC baseline | ERC 8 errors / 130 warnings; DRC one C11 mismatch, 40 expected unrouted pads, 0 footprint errors |
 
 Original PCB/library SHA-256 remain recorded in `memory/PROJECT_STATE.md`. PR #4 contains `docs/SESSION_CLOSEOUT.md`; it is not yet on main or PR #3. No merge. **NO-CHARGE; NO STACK / NO POWER**.
+
+
+## 2026-12-06 — latest C11/Academy checkpoint
+
+| Item | State |
+|---|---|
+| main | `3d9c08d701631d4adb2892d56fb4308d08659c0b` |
+| PR #3 | Open / Draft / Unmerged; branch `agent/ael-002-48v-modular-servo-brief`; 1,515 ahead / 2 behind main at compare snapshot |
+| PR #4 | Open / Draft / Unmerged; branch `agent/mandatory-session-closeout`; HEAD `f2c0ca7570818bd2298aad096bed03217123d9d1`; 27 ahead / 3 behind main |
+| C11 candidate failure | Push `47625751719` and PR `47625756412` failed: missing quote SyntaxError in normalization script; 190 tests ran with one import error |
+| Syntax repair | `f39f63fb93049f4f899d39b2ee77eba09064ce81`; only the demonstrated one-line typo corrected |
+| Latest Academy/code commit | `1b9b937331192db1daf3eace645411e4a979af2f` |
+| Exact-head CI | Push `47636599762` and PR `47636603932` pending at one-time inspection |
+| C11 | Do not edit tracked PCB; orientation experiment did not execute and report is absent |
+| DRC | 1 C11 library mismatch; 40 unconnected pads; 0 footprint errors |
+| ERC | 8 errors / 130 warnings — separate from DRC |
+| Academy | Chapter 13 §8 adds KiCad local/world coordinate-frame lesson; official source rows registered |
+| PR #4 closeout | `docs/SESSION_CLOSEOUT.md` exists on PR #4 branch; not on PR #3 or main |
+
+Next task: inspect exact-head CI once on the next continuation; if pending, continue safe source-backed Academy and AEL-002 work without modifying the C11 PCB. **NO-CHARGE; NO STACK / NO POWER**.
