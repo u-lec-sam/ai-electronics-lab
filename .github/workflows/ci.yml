@@ -266,4 +266,5 @@ jobs:
             ael002-control-board.net
             C11_DISPOSABLE_COPY_COMPARISON.md
             C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md
+            C11_PAD_ORIENTATION_NORMALIZATION.md
           if-no-files-found: warn
