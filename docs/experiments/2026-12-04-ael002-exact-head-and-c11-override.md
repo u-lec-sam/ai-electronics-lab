@@ -188,3 +188,14 @@ Investigate why the KiCad 9.0.8 library-parity check still reports C11 after the
 - Re-fetched Chapter 07, its regression test and the C11 diagnostic after the code commit: blobs `3acafdabc5763545b88a1a2c55fe56f3238a8774`, `27ced0148f8869db97034366f757d5d88062a9d3`, and `9a0128e8a8f7ae574e6e46e58a88693ac5d4f778`. Re-fetched the experiment log, PROJECT_STATE, dashboard and operator loop after documentation updates.
 - PR #3 remains Open/Draft/Unmerged at parent SHA `6cf221e37c09ea66449449a22482da2fdc030607`; PR #4 remains Open/Draft/Unmerged at `f2c0ca7570818bd2298aad096bed03217123d9d1`.
 - This final status-only documentation commit uses `[skip ci]`; it changes no circuit, firmware, model or test implementation. The pending CI results above remain tied to the exact parent SHA, not to this documentation commit.
+
+
+## 2026-12-06 — artifact inspection and exact-parent CI verification
+
+- Inspected exact C11 KiCad artifact `15823027016` from Push run `47298868578` (code parent SHA `6cf221e37c09ea66449449a22482da2fdc030607`); artifact ZIP SHA-256: `60fbb52618d2b018e06d23a18b32d9085140f1f0521778383be274694effead1`.
+- `FootprintNeedsUpdate(DRC=0x01)` is still true; disposable refresh mismatch remains 1→1. Reporter API was not exposed by the installed KiCad 9.0.8 SWIG binding, so exact parity reporter messages are unavailable. Raw getter deltas: board/library footprint orientation 90°/0°, load format 0/20241229, pad 1/2 relative orientation -90°/0°. Because the board instance is rotated 90°, these values are not sufficient to establish a real geometry defect; compare in a normalized local coordinate frame.
+- Source PCB SHA-256 before/after: `9ef2c58a6bb356802c481c120e1302d03d833090d27c61a3a7db789956e6fda5`; library SHA-256 before/after: `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27`. Both unchanged. No source mutation.
+- DRC: one C11 library mismatch, 40 unconnected pads expected for placement-only/no-copper stage, zero footprint errors. ERC: 8 errors / 130 warnings. Keep all 8 source-contract errors visible; no guessed connections.
+- Scaffold exact-parent CI: 189 tests passed in 81.635 s. Exact Push `47298868578` and PR `47298875812` both succeeded on the same code SHA. KiCad and all model/switching/independent-MNA jobs succeeded.
+- The earlier `edaa2b4d...` run `47296133083` failed five subtests from the same Chapter 07 equation-format test; later plain-text repair plus focused regression passed in the 189-test exact-parent run. The PR #3 tip `7da335f...` is status-only `[skip ci]` documentation over that tested parent; it has no separate CI run.
+- Next experiment: compare C11 board/library copies after mathematically normalizing the placed footprint's 90° transform; report per-pad local positions, local orientations, shapes, dimensions, layer sets and graphics. Keep original PCB/library immutable and retain DRC mismatch until evidence proves parity.
