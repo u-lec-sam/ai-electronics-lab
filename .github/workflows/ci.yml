@@ -249,6 +249,9 @@ jobs:
       - name: Diagnose C11 with pcbnew FootprintNeedsUpdate on disposable copies
         if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
         run: python3 scripts/diagnose_c11_pcbnew.py
+      - name: Verify C11 pad orientation normalization on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/experiment_c11_pad_orientation_normalization.py
 
       - name: Upload KiCad ERC/DRC reports
         if: always() && hashFiles('ael002-control-board.net', '*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
