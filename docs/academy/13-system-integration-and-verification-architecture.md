@@ -651,3 +651,50 @@ sensor measurement timestamp \(t_m=1000\ \mu s\), ADC aperture \(t_s=1020\ \mu s
 **현재 판정:** 13장은 통합 요구사항, 타이밍/인터페이스 계약, 고장 추적, V&V 증거 계층, 출처 교차검증, 릴리스 게이트를 정의한다. 실제 AEL-002 타깃 빌드, SIL/HIL, 하드웨어 타이밍 측정, 안전 인증 또는 물리 검증을 수행했다는 증거는 아니다.
 
 **안전 상태: NO STACK / NO POWER.**
+
+
+## 8. KiCad footprint 좌표계와 회전 — 배치 각도와 패드 로컬 각도
+
+### 8.1 두 개의 각도를 구분한다
+
+PCB 풋프린트에는 서로 다른 좌표계가 있다.
+
+- **풋프린트 좌표계(local/library frame):** 라이브러리에서 패드·실크·외곽선의 위치와 방향을 정의하는 기준이다.
+- **보드 좌표계(board/world frame):** PCB 위에 배치된 풋프린트의 위치와 회전을 반영한 기준이다.
+
+풋프린트의 회전각을 \(\theta_f\), 보드 좌표계에서 본 패드 절대 회전각을 \(\theta_b\), 풋프린트 기준 패드 회전각을 \(\theta_l\)이라고 두면, 일반적인 회전 관계는 다음과 같다.
+
+\[
+\theta_l=\operatorname{wrap}_{360}(\theta_b-\theta_f)
+\]
+\[
+\theta_b=\operatorname{wrap}_{360}(\theta_l+\theta_f)
+\]
+
+여기서 \(\operatorname{wrap}_{360}\)은 각도를 0° 이상 360° 미만으로 정규화한다. 핵심은 풋프린트가 90° 회전했다고 해서 라이브러리 기준 패드 방향까지 90° 회전한 것으로 해석하면 안 된다는 점이다. 라이브러리 기준 방향을 유지하려면 보드 좌표계의 패드 각도에도 풋프린트 회전이 반영되어야 한다.
+
+### 8.2 C11에서 관찰된 숫자
+
+이번 AEL-002 KiCad 9.0.8 진단에서 C11 풋프린트 회전은 90°였다. 보드 파일의 두 패드 각도는 0°로 저장되어 있었고, pcbnew가 반환한 풋프린트 기준 상대 각도는 두 패드 모두 -90°였다. 라이브러리 패드 상대 각도는 0°였다.
+
+따라서 라이브러리 기준 패드 각도 0°를 유지하면서 풋프린트 회전 90°를 적용하는 좌표 변환의 목표 보드 각도는 90°다. 이것은 **검증할 가설**이지, 현재 추적 PCB에 이미 적용한 수정이 아니다. 먼저 독립된 disposable copy에서 DRC와 pcbnew parity가 모두 개선되는지 확인해야 한다.
+
+### 8.3 KiCad 소스가 설명하는 동작
+
+KiCad의 `PAD::SetOrientation` 구현은 부모 풋프린트가 있으면 전달받은 절대 각도에서 부모 풋프린트 회전을 빼서 라이브러리 기준 방향을 저장한다. 반대로 `SetFPRelativeOrientation`은 상대각을 저장하고 부모 회전을 더해 pad stack 방향을 설정한다. `GetFPRelativeOrientation`은 저장된 라이브러리 기준 각도를 반환한다. 라이브러리 parity DRC는 보드 패드와 라이브러리 패드의 `GetFPRelativeOrientation()`을 비교한다.
+
+KiCad 자체 회귀 테스트도 라이브러리 풋프린트를 복제해 90° 회전·뒤집기·reference/value/net/override를 적용한 배치 인스턴스가 원본 라이브러리와 동일한 footprint digest를 가져야 하고, 패드 크기를 변경하면 parity가 달라져야 함을 검사한다.
+
+### 8.4 검증 순서와 금지 사항
+
+1. 원본 PCB와 라이브러리의 SHA-256을 먼저 기록한다.
+2. PCB, footprint library, fp-lib-table을 각각 독립 disposable copy로 복제한다.
+3. 패드 번호·net·UUID·로컬 위치·크기·형상·drill·layer set 및 모든 footprint graphics를 baseline과 비교한다.
+4. 패드 각도만 좌표계 변환 가설에 따라 변경한 candidate copy에서 DRC mismatch와 pcbnew `FootprintNeedsUpdate`를 모두 재검사한다.
+5. unrouted-pad 수가 그대로인지, 원본 SHA-256이 그대로인지 확인한다.
+6. 모든 조건을 만족한 뒤에만 tracked board 변경을 별도 검토하고 source-level regression을 추가한다.
+
+DRC의 mismatch가 사라졌다는 사실만으로 패드 위치·크기·net·UUID·그래픽 보존을 증명하지 않는다. 반대로 시각적으로 같은 모양이라는 사실만으로 library parity를 증명하지도 않는다. **ERC 오류/경고, DRC footprint mismatch, unconnected pads는 서로 다른 검사 결과로 따로 기록한다.**
+
+**현재 C11 실험 판정:** 신규 정규화 스크립트가 구문 오류로 실행되지 않아 결과가 없다. C11 mismatch 1건과 unrouted pads 40개는 그대로 유지한다. 추적 PCB는 변경하지 않았다.
+
