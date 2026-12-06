@@ -677,7 +677,7 @@ PCB 풋프린트에는 서로 다른 좌표계가 있다.
 
 이번 AEL-002 KiCad 9.0.8 진단에서 C11 풋프린트 회전은 90°였다. 보드 파일의 두 패드 각도는 0°로 저장되어 있었고, pcbnew가 반환한 풋프린트 기준 상대 각도는 두 패드 모두 -90°였다. 라이브러리 패드 상대 각도는 0°였다.
 
-따라서 라이브러리 기준 패드 각도 0°를 유지하면서 풋프린트 회전 90°를 적용하는 좌표 변환의 목표 보드 각도는 90°다. 이것은 **검증할 가설**이지, 현재 추적 PCB에 이미 적용한 수정이 아니다. 먼저 독립된 disposable copy에서 DRC와 pcbnew parity가 모두 개선되는지 확인해야 한다.
+따라서 라이브러리 기준 패드 각도 0°를 유지하면서 풋프린트 회전 90°를 적용하는 좌표 변환의 목표 보드 각도는 90°다. 이 좌표 변환은 KiCad 9.0.8 disposable-copy 실험에서 검증됐다. DRC mismatch 1→0, pcbnew `FootprintNeedsUpdate` true→false, 패드 로컬 기하 동일, 풋프린트 그래픽 11개 동일, unrouted pads 40→40, 원본 PCB/라이브러리 SHA-256 불변이 확인됐다. 그 증거에 따라 추적 PCB의 C11 패드 1·2에만 보드 직렬화 각도 +90°를 적용했다. 변경 후 전체 exact-head KiCad 검증은 별도 CI 대기 상태다.
 
 ### 8.3 KiCad 소스가 설명하는 동작
 
@@ -692,9 +692,9 @@ KiCad 자체 회귀 테스트도 라이브러리 풋프린트를 복제해 90° 
 3. 패드 번호·net·UUID·로컬 위치·크기·형상·drill·layer set 및 모든 footprint graphics를 baseline과 비교한다.
 4. 패드 각도만 좌표계 변환 가설에 따라 변경한 candidate copy에서 DRC mismatch와 pcbnew `FootprintNeedsUpdate`를 모두 재검사한다.
 5. unrouted-pad 수가 그대로인지, 원본 SHA-256이 그대로인지 확인한다.
-6. 모든 조건을 만족한 뒤에만 tracked board 변경을 별도 검토하고 source-level regression을 추가한다.
+6. 모든 조건을 만족한 경우에만 tracked board에서 해당 pad angle만 변환하고, pad 번호/net/UUID/위치/크기/형상/drill/layer와 footprint의 나머지 데이터를 고정값으로 검사하는 source-level regression을 추가한다.
 
 DRC의 mismatch가 사라졌다는 사실만으로 패드 위치·크기·net·UUID·그래픽 보존을 증명하지 않는다. 반대로 시각적으로 같은 모양이라는 사실만으로 library parity를 증명하지도 않는다. **ERC 오류/경고, DRC footprint mismatch, unconnected pads는 서로 다른 검사 결과로 따로 기록한다.**
 
-**현재 C11 실험 판정:** 신규 정규화 스크립트가 구문 오류로 실행되지 않아 결과가 없다. C11 mismatch 1건과 unrouted pads 40개는 그대로 유지한다. 추적 PCB는 변경하지 않았다.
+**현재 C11 실험 판정:** disposable-copy 정규화 실험은 다섯 수용 조건을 모두 통과했다. 추적 PCB의 C11 패드 1·2 각도만 0°→90°로 수정했고, 별도 회귀 테스트가 패드 속성과 풋프린트 메타데이터 보존을 검사한다. 변경 후 exact-head KiCad CI는 아직 대기/미검증이다. 기존 baseline artifact의 DRC 1 mismatch / 40 unrouted pads와 ERC 8 errors / 130 warnings는 서로 다른 검사 결과다.
 
