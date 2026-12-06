@@ -3063,3 +3063,14 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Exact corrected-head Push run `47636315897` was queued and PR run `47636319709` was in progress at the one-time query. Do not poll these same events; inspect their final state only on a later user-requested continuation if available.
 - Next: wait for no background result; on next continuation inspect the corrected SHA's runs once. If completed, inspect the normalization artifact and accept only if mismatch 1→0, pcbnew parity true→false, pad local geometry/all graphics equal, unrouted count unchanged, and original hashes unchanged. Only then consider tracked C11 +90° serialized-angle update plus a board-source regression assertion. Otherwise retain the board unchanged and diagnose the demonstrated failure.
 - PR #3 and #4 remain Open/Draft/Unmerged. **NO STACK / NO POWER**; no physical assembly, copper routing, energization, motor drive, flashing, HIL, local-device access, or external contact.
+
+
+## 2026-12-06 — Academy CAD coordinate-frame lesson and exact CI checkpoint
+
+- Added Korean-first Chapter 13 §8, “KiCad footprint 좌표계와 회전”, with the transform between footprint-local and board-world pad angles, the C11 observed values, a safe disposable-copy verification sequence, and separate ERC/DRC/unconnected-pad reporting. Registered three official KiCad source-code references in `docs/academy/SOURCE_REVIEW_REGISTER.md`.
+- Source review: KiCad `PAD::SetOrientation` subtracts the parent footprint angle; `SetFPRelativeOrientation` adds it to padstack orientation; library parity DRC compares `GetFPRelativeOrientation()`. KiCad's own placed-copy digest test demonstrates a 90°-rotated instance should retain library parity when geometry is preserved. These source facts explain the coordinate-frame hypothesis but do not prove the AEL C11 correction.
+- Re-fetched Academy Chapter 13 blob `dcaf21add65e0b657424bcfab896d7d6d4959af3` and source register blob `ac53dce0bd845d64c44e3af620298d5281ab7b34` at commit `1b9b937331192db1daf3eace645411e4a979af2f`.
+- Exact-head Push run `47636599762` and PR run `47636603932` for that SHA were both pending at one-time inspection. No polling; no pass claimed.
+- Main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3 branch is 1,515 commits ahead / 2 behind main at the compare snapshot; PR #4 branch is 27 ahead / 3 behind. PR #3 and #4 remain Open/Draft/Unmerged. Do not merge or silently rebase.
+- The previous C11 experiment CI failure and one-line syntax repair are documented in the 2026-12-06 experiment record. Tracked PCB remains unchanged. Keep DRC 1 mismatch / 40 unconnected pads / 0 footprint errors separate from ERC 8 errors / 130 warnings.
+- Next: inspect the latest exact-head CI only when available on the next continuation; if pending, continue independent source-backed Academy and CTRL-01/02/03 engineering without touching the tracked C11 PCB. **NO-CHARGE; NO STACK / NO POWER**.
