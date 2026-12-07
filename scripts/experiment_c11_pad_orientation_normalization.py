@@ -65,7 +65,7 @@ def pad_map(fp):
 def normalize_c11_pad_angles(board_tree,library_tree):
     placed=find_c11(board_tree); rotation=angle_at(placed)
     bp,lp=pad_map(placed),pad_map(library_tree)
-    if set(bp)!=set(lp) or set(bp)!={"1","2"}: raise RuntimeError("C11 pad numbers differ")
+    if not bp or set(bp)!=set(lp): raise RuntimeError("C11 board/library pad numbers differ or are empty")
     changes={}
     for number in sorted(bp):
         current,lib=angle_at(bp[number]),angle_at(lp[number])
@@ -140,8 +140,12 @@ def main():
       json.dumps(result,indent=2,sort_keys=True),"",
       "Pass requires local pad geometry and all graphics to match, zero candidate library-mismatch DRC markers, and pcbnew FootprintNeedsUpdate=false.",""]
     REPORT.write_text("\n".join(lines),encoding="utf-8"); print("\n".join(lines))
-    if before_drc["mismatch_count"]!=1 or not before_parity["needs_update"]:
-        raise RuntimeError("baseline did not reproduce the known single C11 mismatch")
+    if before_drc["mismatch_count"] not in (0, 1):
+        raise RuntimeError("baseline has unexpected C11 mismatch count")
+    if bool(before_drc["mismatch_count"]) != bool(before_parity["needs_update"]):
+        raise RuntimeError("baseline DRC mismatch and pcbnew FootprintNeedsUpdate disagree")
+    # Accept either the historical one-mismatch state or the corrected clean state.
+    # In both cases the disposable candidate must finish with zero mismatch and no update.
     if after_drc["mismatch_count"]!=0 or after_parity["needs_update"]:
         raise RuntimeError("pad-angle normalization did not clear C11 library parity")
     if after_drc["unconnected_pad_count"]!=before_drc["unconnected_pad_count"]:
