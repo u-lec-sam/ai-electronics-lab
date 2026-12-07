@@ -242,3 +242,8 @@
 - [Chapters 08–19 traceability](AEL-002_TRACEABILITY_CH08_19.md)
 
 These are draft mapping documents. Verify exact section headings against each chapter file; planned sheet IDs do not imply native sheets have been captured.
+
+
+## 2026-12-07 implementation checkpoint
+
+The native KiCad root project now links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. Exact KiCad 9.0.8 netlist evidence lists 59 components and 141 nets. These are functional candidate captures, not approved BOMs or finished interfaces; external fault sources, isolated supplies/returns, VBUS divider, connectors and exact footprints remain TBD. Current artifact reports ERC 8 errors / 130 warnings; pre-C11-correction DRC baseline 1 library mismatch / 40 unconnected pads / 0 footprint errors. Final post-C11 tracked-board exact-head CI is pending. See the CTRL-02/03 design contract and SOURCE_REVIEW_REGISTER for pin-level unresolved contracts. **NO STACK / NO POWER**.
