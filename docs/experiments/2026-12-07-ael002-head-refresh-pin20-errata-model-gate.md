@@ -405,3 +405,11 @@ Added AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md.
 - One-time exact-head run lookup: Push `47767816021` and PR `47767823088` both in progress. Push jobs: 4/9 success, 5 in progress, no failures. PR jobs: 3/9 success, 6 in progress, no failures. No polling.
 - This HEAD includes the ADC SOC scheduling proposal and Chapter 15 §15.1.12. The previous code-bearing HEAD `01d7c184...` has fully completed 9/9 Push and PR runs; the current docs HEAD is not yet CI-complete.
 - No CAD/firmware values changed. Do not infer CI success for `b29d5195...` from the previous HEAD.
+
+
+## 21. Final docs checkpoint before next one-shot CI
+
+- Current PR #3 docs HEAD `b67b5b7ff8b704cc98a1e057549dca0195fbb506`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 1,699 ahead / 2 behind. PR #4 remains `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. Both Open/Draft/Unmerged.
+- Exact-head Push `47767991772` and PR `47767998907`: both in progress at one-time inspection. Each had 3/9 jobs completed success and 6 in progress; no failures observed. No polling.
+- Re-fetched all 15 active changed files at this branch ref, including the ADC channel/SOC notes, Chapter 15, traceability/source register, C11 diagnostic script, experiment note, project state, closeout and operator loop.
+- Next state-record commit will record this one-shot result; inspect the resulting final HEAD once and do not poll.
