@@ -3404,3 +3404,13 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 ## Follow-on documentation checkpoint
 
 Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR run returned by one-time lookup. No polling. Subsequent closeout update is documentation-only; resulting HEAD CI status must be refreshed once.
+
+
+## 2026-12-07 — ADC filter design-space and exact-head CI refresh
+
+- Refreshed PR #3 HEAD `5e02a60d0b8ed3325e214a6d22e240624868521d`; PR #3 remains Open/Draft/Unmerged. Main current compare base is `3d9c08d701631d4adb2892d56fb4308d08659c0b`; compare is 1,660 ahead / 2 behind. PR #4 remains Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact-head Push run `47740802126` and PR-event run `47740810480` both completed **success, 9/9 jobs**. Each job list was inspected once; no polling.
+- Added `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md`: current 100 Ω / 1 nF gives 1.592 MHz simple pole; 8.2/10/15 nF give about 194/159/106 kHz if 100 Ω is held as a calculation input. Larger C reduces ideal sample-memory disturbance but increases separate external-RC step settling to about 7.4–13.5 µs. These are sensitivity calculations, not approved values.
+- Corrected stale preliminary-design prose: C11 refresh parity is inconclusive; no tracked +90° C11 edit is claimed; original board/library hashes remain unchanged.
+- No native schematic/PCB change. OPAx320 Rev.G model still not acquired; full transient BLOCKED / NOT RUN. Pin-20 B10 C_P TBD; ADC pin/mux, SOC/ACQPS, bias, resistor/shunt selections remain TBD. Safe-off/fault reporting UNVERIFIED.
+- NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
