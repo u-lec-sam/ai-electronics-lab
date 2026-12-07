@@ -196,3 +196,15 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - New exact-head artifact C11 diagnostic and KiCad report results are recorded in the exact-part review. No native CAD edits.
 - No merge/rebase, local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. NO-CHARGE; NO STACK / NO POWER.
 - Next: acquire official SBOM437G through an accessible official TI route; build full OPA320 + switched-capacitor ADC transient with actual SOC order and C_P; resolve Table 6-14 alias; choose no ADC/CMPSS pin/filter/trip timing until errata mitigations are evaluated. Keep all remaining unverified items TBD.
+
+
+## 2026-12-07 final closeout checkpoint before this record-only commit
+
+- Verified docs/research parent HEAD: 73477456389e7309b7624d22a9f413aec7d6136a. Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 Open/Draft/Unmerged, branch head 73477456389e7309b7624d22a9f413aec7d6136a, 1,616 ahead / 2 behind; PR #4 Open/Draft/Unmerged, branch head 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- PR #3 exact-head Push 47728824666 and PR 47728831105 were queued at one-time lookup. No polling. PR #4 exact-head Push 47721468007 and PR 47721473264 succeeded 2/2 each.
+- Latest inspected KiCad artifact belongs to parent 8bcee7a7fcbaf584741ca2362a0fbe648f099f1b, not the docs-only 7347745 HEAD: artifact 16020442848 SHA-256 884718b387dc50393eafb62b150a42d80eaa3c7db6f60bb9a76218f44d313b45; 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 geometry violations / 40 unconnected pads / 0 footprint errors. C11 diagnostic remains inconclusive and original CAD/library hashes unchanged.
+- Current native CAD blobs re-fetched at 7347745: root e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. No CAD changes.
+- Technical updates committed: PZ B10 pin20/B11 pin30 mapping corroborated; Table 6-14 C_P alias unresolved; SPRZ496E Rev.E AGPIO ADC/CMPSS false-trip up to 50ns, CMPSS latch latency, ADC fractional divider/DMA advisories, and ePWM trip/blanking caveats; OPAx320 SBOM437G official listing confirmed but ZIP download inaccessible, no model import or transient claimed; resistor ratio tracking sensitivity recorded without selecting MPN/tolerance/TCR.
+- All remaining unverified values remain TBD. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+- This closeout/operator/dashboard update is a docs-only commit. CI must be checked once at the resulting new HEAD; do not poll.
