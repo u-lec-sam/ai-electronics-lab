@@ -66,3 +66,24 @@ Fix commits: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a` and `0bdf6f11585713db1ce
 ## 2026-12-07 exact artifact reconciliation
 
 The KiCad 9.0.8 artifact `16017515627` on exact SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports **8 ERC errors / 130 warnings**. The eight open pins are U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes are 103 `endpoint_off_grid`, 24 `global_label_dangling` and 3 `same_local_global_label`. This supersedes the older ten-error / 131-warning and 18-error / 151-warning historical snapshots above; those older figures are retained only as historical run records. The 8-error allowlist is not a clean ERC. No arbitrary source, power flag, pull-up, divider or ground tie may be added to silence ERC.
+
+
+## 2026-12-07 exact-head ERC/DRC reconfirmation — candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7
+
+Fresh KiCad 9.0.8 Push artifact 16017608773 and PR artifact 16018172364 both target this exact SHA and agree on 8 ERC errors / 130 warnings. This supersedes the prior artifact-specific checkpoint above for current candidate reporting; the prior SHA/run remains historical.
+
+The exact eight open pins remain:
+- U1.17 — external temperature-sense ADC source
+- U201.16 — isolated gate-side VCC2 supply
+- U201.11 — external gate-driver fault output A
+- U201.9 — isolated gate-side GND2 return
+- U202.11 — external gate-driver fault output B
+- U3U.1 — field-side AFE VDD1 supply
+- U3U.4 — field-side AFE GND1 return
+- U3VBUS.2 — high-voltage bus divider input
+
+Warning classes remain 103 endpoint_off_grid, 24 global_label_dangling, and 3 same_local_global_label. Exact ERC summary: 138 messages, 8 errors, 130 warnings. The allowlist is staged only; **ERC is not clean**.
+
+Both fresh DRC reports: 0 violations / 40 unconnected pads / 0 footprint errors. The 40 pads are unrouted at the placement-only checkpoint. C11 disposable normalization has mismatch 0 and pcbnew FootprintNeedsUpdate=false; no tracked library refresh is authorized by the experiment.
+
+See docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md for artifact IDs, ZIP SHA-256 values, native file blobs and full scope boundary. Do not add arbitrary sources, pull-ups, PWR_FLAGs, divider values or ground ties. **NO STACK / NO POWER**.
