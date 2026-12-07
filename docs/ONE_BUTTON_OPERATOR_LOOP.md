@@ -1376,3 +1376,8 @@ After verified work, update experiment note, SESSION_CLOSEOUT, PROJECT_STATE and
 - Final docs HEAD ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 1,652 ahead / 2 behind; PR #3/#4 remain Open/Draft/Unmerged.
 - Push 47740625545 queued; one-time job snapshot 7 in progress / 2 success. PR 47740631856 pending with no jobs returned. No polling. Do not call final docs HEAD CI successful.
 - Official TI SBOM437G listing reconfirmed, official download endpoint inaccessible; no substitute.
+
+
+## Immediate next operator cycle — documentation-head refresh
+
+Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR workflow run returned by one-time lookup. The following closeout commit is documentation-only and has not been CI-verified. Start by refreshing the actual branch HEAD, main, PR #3/#4, active documents, and exact-head Push/PR runs once; no polling. Continue CTRL-02/CTRL-03 source-backed circuit implementation and Korean-first Academy Chapter 15 linkage. Keep every unresolved electrical contract TBD and preserve NO-CHARGE / NO STACK / NO POWER.
