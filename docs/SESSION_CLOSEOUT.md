@@ -369,3 +369,11 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Current docs include the source-backed ADC-C0 pin-20 workaround, AIO/AGPIO errata analysis, candidate SOC0 A/B/C phase sampling and sequential/lower-rate VBUS SOC1, and Chapter 15 §§15.1.11–15.1.12.
 - The prior code-bearing HEAD `01d7c184...` had both exact-head workflows 9/9 success. Do not claim the newer documentation HEAD CI is complete.
 - No native CAD/firmware changes. NO-CHARGE. NO STACK / NO POWER.
+
+
+## Final docs checkpoint — exact-head CI status
+
+- Current PR #3 docs HEAD `b67b5b7ff8b704cc98a1e057549dca0195fbb506`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; 1,699 ahead / 2 behind. PR #3 and #4 remain Open/Draft/Unmerged; PR #4 is 28 ahead / 3 behind.
+- Exact-head Push `47767991772` and PR `47767998907`: both in progress at one-time inspection, 3/9 success and 6 in progress each; no failures observed. No polling.
+- The previous code-bearing HEAD `01d7c184...` was fully CI-verified, 9/9 each. Current documentation HEAD is not CI-complete.
+- No native CAD/firmware changes. NO-CHARGE. NO STACK / NO POWER.
