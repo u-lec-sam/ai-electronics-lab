@@ -1350,3 +1350,22 @@ Continue four-element resistor local-temperature worst-case analysis using the f
 
 After any verified work, update experiment note, SESSION_CLOSEOUT, PROJECT_STATE and this operator loop; re-fetch every changed file; then inspect the resulting exact-head Push/PR CI once, no polling. Preserve NO-CHARGE and NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 ~~~
+
+
+## 2026-12-07 — verified CI refresh and next circuit/academy cycle
+
+- Start HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged 1,645 ahead / 2 behind; PR #4 6b62f195643299283d094d3685bbaa2dbac9d763 Open/Draft/Unmerged 28 ahead / 3 behind. Both mergeable metadata true; no merge/rebase.
+- Exact Push 47738111704 and PR 47738119024 both success 9/9. Scaffold 194 tests, PWR eight tests, C parameter-store and payload host tests pass.
+- KiCad 9.0.8: 260 hierarchy mappings / 59 components; 70 PCB pad-net mappings / 14 footprints; ERC 8/130; placement DRC 0 violations / 40 unconnected pads. Artifact 16025375150 SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45. C11 remains inconclusive; CAD unchanged.
+- Chapter 15 §15.1.9 and AEL-002 traceability now connect actual CTRL-02/03 native candidate circuit paths to the lessons. Preliminary design status corrected; no CAD edits. TI OPAx320 model blocked, pin-20 C_P TBD, errata gates and safe-off UNVERIFIED.
+- Continue source-backed AFE and gate-interface contract closure, ADC acquisition model, and lesson-linked implementation. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, power, motor drive, flashing, HIL or hardware test.
+
+~~~text
+Continue AI Electronics Lab from the actual latest PR #3 branch HEAD after the documentation commits in this closeout. Refresh main, PR #3/#4, branch refs, active docs and exact-head Push/PR CI once; no polling. Previous verified start HEAD was 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged 1645 ahead / 2 behind; PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged 28 ahead / 3 behind. Both latest mergeability metadata true; do not merge/rebase.
+
+Exact start-head Push 47738111704 and PR 47738119024 both success 9/9. Scaffold 194 Python tests pass; PWR-01/PWR-02 analytic invariants and eight PWR tests pass; parameter_store and 62-byte parameter_payload_v1 C host tests pass. KiCad 9.0.8: 260 hierarchical pin mappings / 59 components; 70 schematic-to-PCB pad mappings / 14 footprints; ERC 8 errors / 130 warnings (24 dangling labels, 103 off-grid); placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. Artifact 16025375150 SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45. C11 disposable refresh mismatch 0→1, FootprintNeedsUpdate false, reporter unavailable: inconclusive. Native CAD unchanged.
+
+Continue actual CTRL-02 ISO7741F PWM/fault candidate and CTRL-03 three AMC1300B+OPA320 current channels / AMC1311B+OPA320 VBUS channel, linked to Academy Chapter 15 §15.1.9 and product traceability. Keep external supplies/returns, gate-driver truth/fault, phase/shunt position, shunt MPN/TCR/thermal rating, ratio tolerance/tracking/TCR, bias, VBUS divider, ADC mapping/ACQPS, footprints and isolation geometry TBD. Do not modify tracked CAD without exact source-backed proof. Retrieve only TI official OPAx320 PSpice Rev.G SBOM437G.ZIP; still blocked, no substitute; full transient BLOCKED / NOT RUN. Pin-20 C_P TBD; apply SPRZ496E Rev.E errata. System safe-off/fault reporting UNVERIFIED.
+
+After verified work, update experiment note, SESSION_CLOSEOUT, PROJECT_STATE and this operator loop; re-fetch changed files and inspect resulting exact-head Push/PR CI once, no polling. Preserve NO-CHARGE and NO STACK / NO POWER. No local-device access, external contact, charges, merge/rebase, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+~~~
