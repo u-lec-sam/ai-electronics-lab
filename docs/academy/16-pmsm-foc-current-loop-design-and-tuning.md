@@ -1132,3 +1132,9 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 **다음 장 연결:** 17장은 속도/위치 외부 루프, 궤적·지령 형상화, 토크/전류 제한 및 명령 중재를 다루며, 이 장의 전류 루프 계약 위에 캐스케이드 제어를 구축한다. 실제 관성, 토크/전류 범위, 엔코더 한계와 각 루프 주기는 계속 TBD로 둔다.
 
 **안전 상태: NO STACK / NO POWER.**
+
+
+
+## 2026-12-07 — CTRL-03 implementation traceability boundary
+
+The current native CTRL-03 sheet contains package-mapped candidate channels: three shunt + AMC1300B DWV-8 + OPA320 DBV-5 phase-current chains and one AMC1311B DWV-8 + OPA320 DBV-5 VBUS channel. This is a schematic pin-map capture, not a verified ADC transfer function. The 5-mΩ shunt placeholders, matched difference-amplifier resistor values, 1.65-V bias net, ADC acquisition/filter values, current range, amplifier settling under PWM common-mode transients and DC-link divider remain assumptions/TBD. Chapter 16 equations and loop-tuning exercises are therefore theoretical/model-derived; no physical phase-current signal, ADC calibration, motor parameter or current-loop stability measurement exists. **NO STACK / NO POWER**.
