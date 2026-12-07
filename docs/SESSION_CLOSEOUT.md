@@ -36,3 +36,19 @@
 ## Final pre-closeout commit checkpoint
 
 After the initial closeout content was created, PR #3 reached pre-closeout HEAD `e77e431f6aa95f2dcd9ace2b1a78767221874d66`. Exact Push run `47722193931` was pending and the exact-head PR lookup returned no run. The subsequent memory-state commit is `62e80fa0ce1c399f6b3255aaef7d6ae9361d20da`; it is a new SHA and requires its own one-time Push/PR lookup. No results transfer across SHAs. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — exact-head CI and fresh KiCad artifact closeout
+
+- Main refreshed: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 branch agent/ael-002-48v-modular-servo-brief at validated candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7; PR #3 Open/Draft/Unmerged.
+- PR #4 branch agent/mandatory-session-closeout at 6b62f195643299283d094d3685bbaa2dbac9d763; PR #4 Open/Draft/Unmerged. Its exact-head Push 47721468007 and PR 47721473264 were success. No merge or rebase.
+- PR #3 exact candidate Push 47722301587 (#2522) and PR 47722306531 (#2523): both completed success. All scaffold, model-validation, independent numerical probe, and KiCad jobs completed success.
+- Downloaded and inspected both KiCad artifacts: Push 16017608773 (ZIP SHA-256 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e1b992e2a693) and PR 16018172364 (ZIP SHA-256 0ca917f87ff62bba2fe1b5bf52441bfb6fcf0f3fd625eb66a1e92a55bdaf41d0). Both agree: 3 sheets / 59 unique components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors.
+- Exact eight ERC pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes: 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label. ERC is not clean.
+- C11 normalization disposable-copy report: baseline/candidate mismatch 0, pcbnew FootprintNeedsUpdate=false, 40 unconnected pads; board/library hashes unchanged; pad-local geometry and all 11 graphics equal. A disposable library refresh worsens mismatch 0→1; tracked instance not refreshed.
+- Native files re-fetched at candidate SHA: root blob e5e20988baa8b3299ce3f2c768c663b5d2c270a5, CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb, CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b, PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. Root/child hierarchy and package-mapped pin counts remain unchanged; candidate interface footprints blank.
+- Full evidence: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md.
+- Remaining TBD: external fault sources, isolated supplies/returns, phase reference, ADC bias/acquisition, VBUS divider, connectors/cables, exact footprints/package suffixes, isolation working voltage/creepage/clearance. No arbitrary source, pull-up, PWR_FLAG, divider value or ground tie.
+- This artifact is exact for candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7; do not transfer its values to later commits. Final documentation/state commit must be re-fetched and its own Push/PR CI inspected once each. No repeated polling.
+- **NO-CHARGE; NO STACK / NO POWER.** No local access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
