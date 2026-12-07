@@ -436,3 +436,17 @@ The current root project hierarchically links CTRL-02 and CTRL-03. Re-fetched na
 The exact KiCad artifact `16017515627` on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. The eight ERC pins are U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes are 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label. This supersedes older ERC counts in earlier dated records but does not make ERC clean.
 
 No approved BOM/footprints, validated AFE transfer function, external safety interface, copper routing, stack-up, fabrication or hardware test is implied. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — fresh exact-head Push/PR KiCad artifact verification
+
+Candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7 completed both exact-head workflows: Push 47722301587 and PR 47722306531, both success. KiCad 9.0.8 artifacts were downloaded independently and inspected: Push artifact 16017608773 (ZIP SHA-256 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e1b992e2a693) and PR artifact 16018172364 (ZIP SHA-256 0ca917f87ff62bba2fe1b5bf52441bfb6fcf0f3fd625eb66a1e92a55bdaf41d0).
+
+Both artifacts agree:
+- Hierarchical netlist: 3 sheets / 59 unique components / 141 nets.
+- ERC: 8 errors / 130 warnings; exact pins U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2.
+- Warnings: 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label.
+- DRC: 0 violations / 40 unconnected pads / 0 footprint errors.
+- C11 disposable normalization: mismatch 0, FootprintNeedsUpdate=false; original board/library hashes unchanged, local pad geometry and all 11 graphics equal. Library refresh on a disposable copy worsens mismatch 0→1, so no tracked refresh.
+
+Native source blobs re-fetched at the same candidate: root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. This is a candidate schematic and placement-only board, not a completed electrical interface or fabrication release. The 40 pads remain unrouted. **NO STACK / NO POWER**.
