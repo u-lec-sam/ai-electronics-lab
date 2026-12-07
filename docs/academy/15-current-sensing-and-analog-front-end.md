@@ -796,3 +796,29 @@ C11 library refresh는 disposable copy에서 mismatch marker 0→1, DRC-mode Foo
 - OPA320 output impedance, closed-loop stability, capacitor parasitics, exact ADC pin C_P, previous-channel voltage, ACQPS, SOC sequence, PWM aperture 및 FOC phase budget을 함께 검증해야 한다.
 
 계산과 조건은 [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md)에 기록한다. 8.2/10/15 nF는 교육용 설계공간 예시이며 선택값이 아니다. 공식 OPAx320 Rev.G model 확보와 full switched-capacitor transient 전까지 schematic의 100 Ω / 1 nF를 변경하지 않는다. **NO STACK / NO POWER**.
+
+
+## 15.1.11 실제 MCU ADC 채널과 CMPSS 입력 경로 연결
+
+CTRL-03의 아날로그 신호는 MCU에 도착한 뒤 실제 어느 ADC 모듈의 어느 채널로 들어가는지까지 추적해야 한다. KiCad netlist에서 확인한 F280039C 100-PZ package pin과 TI SPRSP61C Rev.C Table 6-10/6-14를 연결하면 다음과 같은 후보 배치가 가능하다.
+
+| 신호 | MCU package pin | ADC channel 후보 | C_P (CMPSS disabled / enabled) | CMPSS 경로 |
+|---|---:|---|---:|---|
+| IA | 23 | ADC-A0 | 9.1 / 11.6 pF | CMPSS3 HP/LP MUXSEL=2 |
+| IB | 41 | ADC-B0 | 4.1 / 6.6 pF | CMPSS2 HP/LP MUXSEL=4 |
+| IC | 20 | ADC-C0 | 4.0 / 6.5 pF | CMPSS1 MUXSEL=1 |
+| VBUS | 22 | ADC-A1 | 7.4 / 9.9 pF | CMPSS1 HP/LP MUXSEL=4 |
+
+이 표는 승인된 firmware allocation이 아니라 설계 후보다. IA/IB/IC를 ADC-A/B/C에 하나씩 배치하면 세 전류 채널의 모듈별 trigger/샘플 정렬을 설계할 수 있다. VBUS의 ADC-A1은 IA의 ADC-A0와 같은 ADC-A 모듈이므로 SOC 순서, 우선순위, conversion 간격을 별도로 정해야 한다. 실제 동시 샘플 정렬은 TRM과 SysConfig/펌웨어 타이밍 검증 전까지 보장하지 않는다.
+
+### Pin 20의 B10/B11 문서 충돌
+
+TI Table 6-10은 100-PZ pin 20을 A11/B10/C0로 표기한다. 반면 Table 6-14의 C_P 행은 A11/B11/C0라고 적혀 있다. B11은 Table 6-10에서 별도 package pin 30으로 표시된다. 따라서 ADC-B10을 선택하면 C_P를 확정할 수 없다. 그러나 ADC-C0 또는 ADC-A11을 선택하면 Table 6-14의 같은 행에 명시되어 있으므로 4.0 pF (CMPSS disabled) / 6.5 pF (CMPSS enabled)를 적용할 수 있다. 이번 후보는 ADC-C0이며 B10은 사용하지 않는다.
+
+### AIO와 AGPIO는 다르다
+
+선택한 네 package pin은 Table 6-10에서 각각 AIO231/AIO253/AIO237/AIO232로 표시된다. TI SPRZ496E Rev.E (2026년 8월 개정) Table 3-2는 AIO pin type에서 ADC sampling과 CMPSS comparator input을 함께 사용하는 경우 AGPIO 전용 workaround가 필요하지 않다고 명시한다. 최대 50 ns의 sampling disturbance는 추가 53 Ω switch가 있는 AGPIO 경로에 관한 advisory다. 따라서 이 후보 pin들을 AIO 상태로 유지한다는 전제에서 AGPIO용 50-ns filter/dummy-sample workaround를 자동으로 적용하지 않는다. 핀을 GPIO/AGPIO로 재설정하면 이 판단을 다시 검토해야 한다.
+
+**아직 정하지 않은 것:** SOC index/order, ADC priority, ePWM trigger source/phase, SYSCLK/ADCCLK, reference mode, ACQPS, channel-to-channel previous voltage, CMPSS threshold/filter/latch, fast-trip output path. 75 ns 최소 sample window는 source impedance ≤50 Ω 조건이므로 CTRL-03의 100 Ω series placeholder에 그대로 적용할 수 없다.
+
+자세한 pin/channel/C_P/mux 근거는 [AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md)에 기록한다. 이 section의 채널 배치는 DATASHEET_NOMINAL에 근거한 AEL_ASSUMPTION 후보이며 firmware 승인값이 아니다. **NO STACK / NO POWER**.
