@@ -674,3 +674,13 @@ ADC 숫자에 valid=true를 붙이려면 다음 조건을 모두 확인해야 �
 | AFE-10 | hardware OCP | comparator/driver trip path 및 propagation budget |
 
 **현재 판정:** 이 장은 설계·모델·문서 검토만 허용한다. PCB stack-up, copper routing, 물리 조립, 전원 인가, 모터 구동과 실제 고장 주입 시험은 승인되지 않았다. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-07 — CTRL-03 native capture mapping and evidence boundary
+
+The native hierarchical candidate sheet `CTRL-03_CURRENT_VOLTAGE_AFE` is linked from the AEL-002 root schematic. The exact KiCad 9.0.8 netlist checkpoint identifies phase-current candidate channels using shunt inputs and AMC1300B-class isolated amplifiers with OPA320-class output conditioning, plus an AMC1311B-class bus-voltage isolation channel with OPA320-class conditioning. These are captured functional candidates, not a released BOM or validated measurement chain.
+
+Still unresolved: exact orderable part suffixes and packages, field-side supply/return, MCU-side analog supply/return, phase reference, shunt ratings and Kelvin layout, amplifier CMTI/settling under the actual PWM transient, ADC acquisition/filter values, bias source, HV divider topology/rating, connector/cable contracts and hardware fast-trip path. No arbitrary ground tie, PWR_FLAG, supply source, divider ratio or connector pinout is to be inferred from the candidate sheet.
+
+The current staged KiCad evidence is 8 ERC errors / 130 warnings, 40 unrouted PCB pads and a placement-only PCB. This is not a clean ERC, a validated AFE transfer function, or a fabricated-board measurement. **NO STACK / NO POWER**.
