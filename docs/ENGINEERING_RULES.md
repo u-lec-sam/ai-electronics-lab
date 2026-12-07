@@ -47,3 +47,7 @@
 
 
 27. **CAD 변경의 증거 게이트:** disposable-copy 실험이 사전에 정의한 모든 수용 기준을 통과하기 전에는 추적 KiCad 파일을 수정하지 않는다. 통과 후에도 입증된 최소 속성만 변경하고, native 파일을 직접 읽는 회귀 테스트로 pad number/net/UUID/position/size/shape/drill/layers 및 기타 보존 계약을 검사한다. 변경 커밋 diff와 exact-head KiCad 결과를 별도로 확인한다. disposable 결과를 tracked-board DRC 성공으로 대체하지 않는다.
+
+
+
+28. **네이티브 CAD 증거 계층 분리:** 논리 블록, 물리 패키지 핀맵 심볼, footprint/land-pattern 승인, PCB 배치·배선, 실물 검증을 별도 단계로 기록한다. 물리 핀맵 심볼이 존재해도 footprint/BOM/절연 안전성이 승인된 것은 아니다. 오래된 ERC/DRC 수치는 exact SHA와 run을 붙여 역사 기록으로 보존하되 현재 대시보드·허용 목록은 최신 exact artifact에 맞춘다. ERC 허용 핀과 경고 클래스는 artifact에서 재검증하고, 임의의 전원원·PWR_FLAG·pull-up·divider·ground tie로 오류를 숨기지 않는다.
