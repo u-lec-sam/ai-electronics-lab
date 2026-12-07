@@ -1334,3 +1334,14 @@ Detailed calculations and open contracts:
 | Register-level synchronization / arbitration sign-off | Same TRM §§16.5, 16.7, 16.12, 16.13.1–16.13.3 | PDF is indexed and section/page map confirmed, but the extracted source in this session returned TOC text rather than the ADC section bodies. Do not yet claim body-level TRM sign-off. Continue retrieving/extracting these sections and record exact rules before changing design decisions. |
 
 The prior “TRM PDF could not be retrieved / document discovery blocked” status is superseded by this discovery. The remaining gate is section-body extraction and technical review.
+
+
+## 2026-12-07 — F28003x ADC synchronization: datasheet body cross-check
+
+| Claim | Exact primary locator | Verified content | Boundary |
+|---|---|---|---|
+| Per-module vs per-SOC configurability | TI SPRSP61C Rev.C §6.13.3.1, Table 6-12, printed p.126; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | Clock, EOC location and burst mode are per ADC module; trigger source, converted channel and acquisition-window duration are per SOC; reference source is selected for all modules. TI warns that writing the marked settings differently across ADC modules could cause asynchronous operation. | Datasheet cross-check; detailed TRM procedure remains pending. |
+| S+H and result-latch semantics | TI SPRSP61C Rev.C §6.13.3.2.4, Tables 6-18/6-19, printed pp.132–133; same URL | tSH=(ACQPS+1) SYSCLK cycles; tLAT is after S+H close; early ADCRESULT read returns previous conversion; tEOC can permit next sample before result latch; tINT depends on INTPULSEPOS and ADCINTCYCLE.OFFSET. | Do not convert table cycles to project wall-clock time before clocks are fixed. |
+| SOC0/SOC1 ordering assumptions | TI SPRSP61C Rev.C §6.13.3.2.4, Figure 6-45, printed p.132; same URL | SOC0-first timing example assumes same trigger, no other converting/pending SOC, round-robin pointer selects SOC0, and ADCINTSEL flag is configured on SOC0 EOC. | Not a universal priority guarantee; TRM §16.5 arbitration body still required. |
+| ADC input acquisition constraints | TI SPRSP61C Rev.C §6.13.3.2, printed p.127; same URL | ADCCLK range 5–60 MHz; sample window also at least one ADCCLK cycle; 75 ns minimum is conditioned on Rs ≤ 50 Ω. | Do not apply 75 ns to unresolved amplifier output impedance plus 100 Ω placeholder. |
+| TRM section map | TI SPRUIW9C Rev.C, Chapter 16; https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf | §16.5 p.1861; §16.7 p.1866; §16.12 p.1875; §16.13.1 p.1878; §16.13.2 p.1881; §16.13.3 p.1883. Figure index identifies Figures 16-14…16-18 as synchronous/asynchronous timing examples. | TI PDF extraction available in this session stops before Chapter 16 body. TRM body-level sign-off remains OPEN. |
