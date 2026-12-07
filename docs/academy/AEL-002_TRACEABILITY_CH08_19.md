@@ -91,3 +91,12 @@
 | 15 §15.1.10 ADC filter bandwidth vs sample memory | CTRL-03 R301–R304/C301–C304 → IA/IB/IC/VBUS ADC labels | AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md | Distinguish external RC step settling from ADC S+H charge-sharing; verify anti-alias, OPA320 stability, SOC/ACQPS, channel memory and PWM aperture before selecting C |
 
 The 8.2/10/15-nF values are MODEL_DERIVED design-space examples only. They are not approved schematic values or BOM selections. Native CAD remains unchanged; full OPA320/ADC transient is BLOCKED / NOT RUN.
+
+
+## 2026-12-07 — Chapter 15 ADC/CMPSS pin-level mapping linkage
+
+| Academy section | Native circuit path | Engineering note | Lesson / verification gate |
+|---|---|---|---|
+| 15 §15.1.11 ADC/CMPSS package-pin mapping | CTRL-03 IA/IB/IC/VBUS → U1 pins 23/41/20/22 | AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md | ADC-A0/B0/C0/A1 candidate mapping; channel-specific C_P; CMPSS3/2/1 mux; AIO vs AGPIO erratum; SOC/ACQPS/trigger timing still TBD |
+
+Pin 20's B10 C_P alias remains unresolved, but the candidate ADC-C0 channel has a documented 4.0/6.5-pF C_P row. No SysConfig or native CAD assignment was changed.
