@@ -761,3 +761,24 @@ ADC 핀은 단순히 전압계를 연결한 입력이 아니다. 변환이 시�
 10 kΩ/6.98 kΩ 후보의 nominal ratio는 0.698이다. 네 저항이 각각 독립 ±1%라고 가정한 계산 예시에서는 이상적 network CMRR이 약 32.49 dB까지 낮아질 수 있다. AMC1300B gain 8.2와 가정된 5 mΩ shunt를 이용한 조건부 환산은 약 0.863 A equivalent offset이다. 이는 실제 측정 오차 예측이 아니라, discrete tolerance를 임의 선택하지 말아야 하는 이유를 보여주는 모델이다.
 
 정확한 ratio tolerance, ratio tracking over temperature, resistor network MPN, shunt MPN/TCR, AMC gain/offset, bias accuracy와 ADC error가 정해질 때 전체 오차 예산을 닫는다. 계산과 가정은 AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md에 기록한다.
+
+
+## 15.1.9 — 2026-12-07 실제 CTRL-03 회로와 exact-head 검증 연결
+
+이번 절의 수식과 절차를 실제 계층 회로의 부품/넷에 연결한다. 기준 회로는 projects/002-modular-servo-drive/hardware/CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch이며, CTRL-01 root schematic에서 계층 연결된다.
+
+| 회로 경로 | 실제 캡처된 후보 | 이 장에서 검증할 내용 |
+|---|---|---|
+| 상전류 U/V/W | RSH_U/V/W → AMC1300B U3U/U3V/U3W → OPA320 U4U/U4V/U4W → IA/IB/IC ADC labels | Kelvin 위치·전류 부호·션트 손실·절연 전원·차동 출력·저항비·ADC 정착 |
+| DC bus | 외부 divider placeholder → AMC1311B U3VBUS → OPA320 U4VBUS → VBUS ADC label | divider working voltage/pulse/power/fault-open, 절연·입력 범위·ADC 보호 |
+| MCU ADC interface | 100 Ω series + 1 nF shunt-C placeholders, IA/IB/IC/VBUS outputs | ADC source impedance, external capacitor charge sharing, ACQPS, channel-to-channel memory, PWM aperture |
+
+현재 회로도에 적힌 5 mΩ / 2 W shunt, 10 kΩ / 6.98 kΩ resistor pairs, 100 Ω / 1 nF RC는 후보/교육용 시작값이다. 실제 MPN, tolerance, ratio tracking, TCR, power derating, capacitor effective value, bias source, reference mode, ADC SOC/ACQPS 및 protection clamp는 승인되지 않았다. 특히 100 Ω series resistor가 있다는 사실만으로 F28003x의 75 ns minimum sample-window 조건(R_S ≤ 50 Ω 조건)을 만족한다고 볼 수 없다.
+
+### Exact-head 검증 결과
+
+PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4의 Push run 47738111704와 PR run 47738119024가 각각 9/9 Job 성공했다. KiCad 9.0.8 netlist는 59 components의 260 hierarchical pin-to-net assignments와 14 footprints의 70 schematic-to-PCB pad-net mappings를 확인했다. ERC는 8 errors / 130 warnings(24 dangling labels, 103 off-grid), placement DRC는 0 violations / 40 unconnected pads다. 즉 회로 계층과 일부 net mapping은 검사되었지만, ERC clean이나 PCB 제조 가능을 뜻하지 않는다.
+
+C11 library refresh는 disposable copy에서 mismatch marker 0→1, DRC-mode FootprintNeedsUpdate=false, 상세 WX_STRING_REPORTER unavailable로 inconclusive다. 원본 PCB/library는 변경되지 않았다. 이 결과를 footprint parity 승인으로 승격하지 않는다.
+
+**설계-강의 연결:** 이 장의 §§2–7은 shunt 위치/Kelvin/analog path, §§5–6은 OPA320 ratio·bias·ADC range, §7은 ADC acquisition settling, §§8–10은 calibration/fast-trip, §§14–15.1은 CTRL-03 회로의 source-backed release gates에 직접 적용된다. 다음 안전한 엔지니어링 작업은 field-side supply/reference와 shunt/phase current path의 계약을 공식 부품 자료로 닫고, 그 다음에만 OPA320/ADC 전체 동적 모델을 검증하는 것이다. TI OPAx320 Rev.G 모델이 확보되기 전까지 full switched-capacitor transient는 BLOCKED / NOT RUN이다. **NO STACK / NO POWER**.
