@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh C11 from its local library on disposable copies and compare KiCad 9 DRC."""
+"""Show why copying library-local geometry into a placed board footprint is not a valid parity test."""
 from __future__ import annotations
 import copy, hashlib, re, shutil, subprocess, tempfile
 from pathlib import Path
@@ -36,7 +36,8 @@ def allc(x,n): return [v for v in x if isinstance(v,list) and head(v)==n]
 def child(x,n): return next(iter(allc(x,n)),None)
 def setq(x,i,v): x[i]='"'+v.replace("\\","\\\\").replace('"','\\"')+'"'
 
-def refresh(board,lib):
+def naive_replace_untransformed_library_geometry(board,lib):
+    """Diagnostic only: this does not transform library-local geometry into board coordinates."""
     old=next((x for x in board if isinstance(x,list) and head(x)=="footprint" and qv(x)=="AEL_Passives:C_0805_2012Metric"),None)
     if old is None: raise RuntimeError("C11 footprint not found")
     refp=next(x for x in allc(old,"property") if qv(x)=="Reference")
@@ -96,11 +97,11 @@ def main():
         work=Path(td); shutil.copy2(BOARD,work/BOARD.name); shutil.copytree(LIB_DIR,work/LIB_DIR.name); shutil.copy2(HW/"fp-lib-table",work/"fp-lib-table")
         bp=work/BOARD.name
         before,before_report=drc(bp,work)
-        board=parse_sexpr(bp.read_text(encoding="utf-8")); ref,val=refresh(board,lib)
+        board=parse_sexpr(bp.read_text(encoding="utf-8")); ref,val=naive_replace_untransformed_library_geometry(board,lib)
         bp.write_text(emit(board)+"\n",encoding="utf-8")
         after,after_report=drc(bp,work)
-        status="RESOLVED ON DISPOSABLE COPY" if before>0 and after==0 else "WARNING REMAINS / INCONCLUSIVE" if after>=before else "WARNING COUNT REDUCED; REVIEW REQUIRED"
-        lines=["# C11 disposable-copy library refresh comparison","",f"- KiCad: {version}",f"- Original board SHA-256: {original[str(BOARD)]}",f"- Original library SHA-256: {original[str(LIB_FILE)]}",f"- Preserved instance: {ref} / {val}","- Only a temporary board copy was refreshed from the local library.",f"- lib_footprint_mismatch before: {before}",f"- lib_footprint_mismatch after: {after}",f"- Result: {status}","- Pad numbers, pad nets, instance UUID, reference/value and placement were preserved.","- Original source files were never written.","- No routing, copper, stack-up, BOM or physical assembly changed.",""]
+        status="DIAGNOSTIC ONLY — NOT A VALID FOOTPRINT PARITY VERDICT"
+        lines=["# C11 naive library-object replacement diagnostic (not a parity test)","",f"- KiCad: {version}",f"- Original board SHA-256: {original[str(BOARD)]}",f"- Original library SHA-256: {original[str(LIB_FILE)]}",f"- Preserved instance: {ref} / {val}","- Only a temporary board copy was refreshed from the local library.",f"- lib_footprint_mismatch before: {before}",f"- lib_footprint_mismatch after: {after}",f"- Result: {status}","- Pad numbers, pad nets, instance UUID, reference/value and placement were preserved.","- **Method limitation:** this helper copies library-local graphics/pads directly into a placed board footprint while retaining the board placement transform. It does not rotate/translate the copied local geometry into the board coordinate frame. Therefore an after-refresh mismatch is caused by this naive replacement procedure and is not evidence of a native C11 footprint mismatch.","- Use the read-only DRC-mode pcbnew FootprintNeedsUpdate result and rotation-normalized local geometry comparison as the parity evidence; inspect the reporter when the KiCad API exposes it.","- Original source files were never written.","- No routing, copper, stack-up, BOM or physical assembly changed.",""]
         REPORT.write_text("\n".join(lines),encoding="utf-8")
         print("\n".join(lines))
         print("BEFORE DRC:",*[x for x in before_report.splitlines() if "lib_footprint_mismatch" in x or "DRC violations" in x],sep="\n")
