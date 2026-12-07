@@ -3491,3 +3491,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Updated experiment, PROJECT_STATE, SESSION_CLOSEOUT, ONE_BUTTON_OPERATOR_LOOP, SOURCE_REVIEW_REGISTER, CTRL-03 SOC proposal and Academy Chapter 15. All seven files were fetched again at `bc695d52959e2b3c1cc6069c0e46408565bae345` and each expected marker was confirmed.
 - Next-turn action control must submit the operator-loop prompt via the chat action; a copy-only control is not an execution button. No background or GitHub Actions dispatch is implied.
 - No SOC/clock/ACQPS/trigger/VBUS cadence/DMA/ISR design value selected; no native CAD, firmware, SysConfig or BOM edit. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-07 — ADC sync evidence refinement
+
+- Official TI SPRUIW9C Rev.C is located and ADC Chapter 16 TOC/page map is confirmed, but the available PDF extraction did not expose Chapter 16 body. TRM §16.5/§16.7/§16.12/§16.13.1–16.13.3 register-level review remains OPEN; do not describe it as complete.
+- Direct TI SPRSP61C Rev.C body cross-check completed: Table 6-12 p.126 says ADC clock is per module; trigger source and acquisition window are per SOC; differing marked settings across modules may cause asynchronous operation. A common ePWM trigger alone is insufficient to claim synchronized apertures.
+- Tables 6-18/6-19 pp.132–133 define tSH, tLAT, tEOC, tINT; early result-register reads return prior data, and next S+H can begin before prior result latch. Figure 6-45 p.132 SOC0-first example assumes same trigger, no other converting/pending SOC, round-robin pointer selecting SOC0, and SOC0 EOC ADCINT selection.
+- Keep IA=A0 / IB=B0 / IC=C0 and VBUS=A1 as candidates only. No clock, SOC, priority, ACQPS, trigger phase, VBUS cadence, DMA/ISR or PWM deadline selected. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. No firmware/SysConfig/CAD/BOM changes.
