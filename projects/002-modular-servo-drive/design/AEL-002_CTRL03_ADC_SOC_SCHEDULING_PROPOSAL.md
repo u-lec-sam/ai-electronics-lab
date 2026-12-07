@@ -259,3 +259,8 @@ Do not infer any technical behavior from TOC titles. Preserve SPRSP61C Rev.C ver
 - Official TI PDF search result `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` exposed the TOC entries: Figures 16-12/13 (12-bit early/late interrupt timing), Figures 16-14 through 16-18 (synchronous/asynchronous examples), Table 16-50 ADCSOCPRICTL and Table 16-57 ADCSOC0CTL page locations. This remains TOC/index metadata, not actual figure artwork or register field descriptions. A direct open at the Figure 16-12 printed page anchor (1876) returned an internal error. No ADC Chapter 16 body, figure image or field definition was obtained.
 - TRM review remains **OPEN / NOT SIGNED OFF**. Preserve independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidates only. Do not infer SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
 - Safety boundary: **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+### TOC label correction (2026-12-08)
+
+The latest TI-hosted indexed PDF extraction explicitly labels **Figure 16-50 as ADCSOCPRICTL** (printed p.1930) and **Figure 16-57 as ADCSOC0CTL** (printed p.1951). Earlier notes in this file that called these Table/Figure 16-44 and 16-51 respectively reflect a conflicting earlier TOC extraction and must not be used as the current index label. This correction is strictly TOC metadata; it does not provide the underlying register field definitions or bitfield semantics. The TRM remains **OPEN / NOT SIGNED OFF**.
