@@ -141,3 +141,13 @@ Both runs failed the same parameterized assertion: test_cross_chat_continuation_
 Remediation: update the canonical prompt to explicitly say “No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing”; keep that exact same prompt for both Run and Copy controls. Re-run exact-head CI on the resulting new commit; do not claim this remediation is validated until those runs complete.
 
 PR #3 at HEAD 3ad4117e4ed2fa70644185a1e1bcd3b3c6f22f0a: Push 47780389173 and PR 47780395576 both completed **success** across scaffold, QRR, PWR model, RK4, resistive zero-event, MNA comparison, KiCad, Lian regression and post-QRR test slice. These results apply only to that PR #3 SHA.
+
+
+## 2026-12-07 latest exact-HEAD closeout
+
+- Refreshed actual GitHub refs and PR metadata: PR #4 HEAD `89e63aea968956da9f7842b4aabef4f9011bba31`, main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR remains Open/Draft/Unmerged. Compare: 45 ahead / 3 behind. No merge or rebase.
+- Exact-HEAD Push run 47782769331 and PR run 47782782001 both completed **success**. Both scaffold jobs passed. Their KiCad jobs completed successfully but KiCad install/ERC/DRC steps were skipped because this PR changes no KiCad files; this is not a hardware validation result.
+- PR #3, the active AEL-002 engineering branch, was independently refreshed at HEAD `23b6917b543d3adceca647e64186179f2eb4164a`; compare 1,752 ahead / 2 behind. Exact-HEAD Push 47782751524 and PR 47782762626 both completed **success**, and all returned jobs passed, including KiCad netlist/ERC/DRC and disposable-copy C11 checks.
+- Official TI SPRUIW9C Rev.C PDF access improved to an opened TI PDF index (13,148 indexed lines), but the parser still exposes TOC/early content only. Actual Chapter 16 ADC prose, Figures 16-12–18 artwork and ADC register field definitions remain unretrieved. TRM review stays **OPEN / NOT SIGNED OFF**; no substitute MCU or nonofficial source used.
+- Preserve SPRSP61C Rev.C facts and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidates only. No SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline is assumed. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
+- Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
