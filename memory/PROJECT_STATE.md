@@ -3458,3 +3458,15 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Exact-head Push `47767991772` and PR `47767998907`: in progress at one-time inspection, each 3/9 success / 6 in progress, no failures observed. No polling.
 - Current HEAD includes ADC channel/CMPSS candidate map, SOC scheduling proposal, Academy §§15.1.11–15.1.12, source-register update, C11 diagnostic-only script correction and current closeout.
 - The previous code-bearing HEAD `01d7c18461d594cde66a1e08ea827996c1eef746` has fully completed Push and PR CI, 9/9 each. Do not transfer that result to current docs HEAD.
+
+
+## 2026-12-07 — verified exact-head ADC timing and CI continuation
+
+- Refreshed PR #3 actual branch agent/ael-002-48v-modular-servo-brief: HEAD 13fe251101189f1615a467cdd48b89be68efbf83; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; comparison 1,703 ahead / 2 behind. PR #3 Open/Draft/Unmerged. PR #4 actual HEAD 6b62f195643299283d094d3685bbaa2dbac9d763; 28 ahead / 3 behind; Open/Draft/Unmerged. No merge/rebase.
+- Exact-head Push run 47768214404 completed **success 9/9**. Exact-head PR-event lookup returned no run; PR CI unverified. No polling/retry.
+- Inspected KiCad artifact 16037885134 (ZIP SHA-256 62bed0a71d66acbba6dc3b8d18fb4d037d07a8730f1118f4912ceaf94cc4ffd8): KiCad 9.0.8 ERC 8 errors / 130 warnings; placement DRC 0 geometric violations / 40 unconnected pads / 0 footprint errors. C11 DRC-mode FootprintNeedsUpdate=false; reporter unavailable. Naive untransformed replacement 0→1 mismatch is diagnostic-only. Original board/library SHA-256 values match before/after and remain preserved.
+- ADC timing review corrected SOC0/SOC1 ordering to reflect Figure 6-45's explicit assumptions; documented S+H resource separation, tLAT result freshness, ACQPS units/minimum, correct even-PRESCALE encoding interpretation, and the exact conditional DMA stale-result advisory.
+- Official TI SPRUIW9 Rev.C F28003x TRM is listed but its PDF could not be retrieved. Accessible sources are SPRSP61C Rev.C, F28003x Driverlib API Guide and SPRZ496E Rev.E. Register-level trigger synchronization/arbitration remains OPEN; do not claim TRM-complete verification.
+- IA=A0 / IB=B0 / IC=C0 common-trigger sampling and VBUS=A1 sequential/lower-rate remain candidates only. All clocks, SOC numbers, priority, ACQPS, trigger phase, VBUS cadence, reference mode and DMA/ISR strategy remain TBD. No firmware/SysConfig/CAD/BOM change.
+- Official OPAx320 SBOM437G Rev.G remains inaccessible; no substitute model; full OPAx320/ADC transient **BLOCKED / NOT RUN**. System safe-off/fault reporting remains UNVERIFIED.
+- Preserve **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
