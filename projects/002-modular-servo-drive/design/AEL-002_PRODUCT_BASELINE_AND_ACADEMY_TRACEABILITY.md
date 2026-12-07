@@ -186,3 +186,11 @@ The native root project links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLT
 On exact SHA `5990230b6925f4bf32b029b8278b3170f4d97453`, the KiCad artifact reports DRC **0 violations / 40 unconnected pads / 0 footprint errors**, C11 mismatch **0**, and pcbnew `FootprintNeedsUpdate=false`. Hierarchical ERC remains **8 errors / 130 warnings**; this is staged/incomplete electrical capture, not a clean ERC. The same report confirms the tracked C11 correction; the disposable experiment's baseline and candidate are both clean, with pad-local geometry and all 11 graphics equal and original PCB/library hashes unchanged. Push/PR workflows for this SHA failed in scaffold and in the experiment guard because the regression code still assumed the pre-correction mismatch; a two-file helper/test correction is committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`, with exact-head CI pending at last inspection. This is not yet a validated fix.
 
 The 40 unconnected pads are the intentional placement-only checkpoint. No copper, routing, board stack-up, BOM approval, physical assembly, energization, motor drive, HIL or hardware testing is authorized. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-07 — current native CTRL symbol capture status
+
+The current native root schematic links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. KiCad 9.0.8 netlist evidence: 3 sheets / 59 components / 141 nets. CTRL-02 contains three ISO7741F DW-16 package-mapped symbols (48/48 physical pins documented); CTRL-03 contains three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 package-mapped symbols (52/52 pins documented). This supersedes earlier logical-symbol-only pin-map statements, not the footprint/BOM approval gates.
+
+The exact artifact reports ERC 8 errors / 130 warnings and DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`. The board remains placement-only. All external supply/return, gate-driver fault, phase reference, ADC bias, HV divider, connector, exact footprint and isolation geometry contracts remain TBD. No clean ERC, fabrication, or hardware validation is claimed. **NO STACK / NO POWER**.
