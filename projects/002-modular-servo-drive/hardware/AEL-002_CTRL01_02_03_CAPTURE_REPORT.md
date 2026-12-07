@@ -405,3 +405,21 @@ All calculations retain explicit assumption/provenance status. No shunt rating, 
 - Run #7 generated blobs re-fetched at head f21e45aeb3a915cb59f69dbab0cc851a52d6b3f3 and match: board.c 3c67ac7917f90e9fef2ec7c0b7de8648e0fe23d5; board.h ee5c5743f9d13f47b2c38303acd953e89f0fa819; pinmux.csv 6c6428813239417ac47904b306b0a98b82a30944.
 - CTRL-01/02/03 physical mapping: U1 100-PZ pins 1..100; CTRL-02 three ISO7741F DW16 instances / 48 package pins; CTRL-03 AMC1300B/AMC1311B/OPA320 52 physical package pins. GPIO10–13 remain AEL_ASSUMPTION safety interfaces, not approved electrical polarity or trip route.
 - **NO STACK / NO POWER.**
+
+
+
+## 2026-12-07 — C11 tracked-board result and exact-head regression diagnosis
+
+Exact-head Push run `47719914837` and PR run `47719919303` target `5990230b6925f4bf32b029b8278b3170f4d97453`; both concluded **failure**. Scaffold ran 194 tests and failed exactly two C11 tests: (1) tracked-board net assertion compared the raw quoted KiCad S-expression string `"ADC_VREFHI_TBD"` against an unquoted expected name; (2) the zero-degree synthetic fixture intentionally contained one pad while the helper hard-required pads 1 and 2. KiCad job also failed because the disposable experiment required the baseline to reproduce the historical mismatch even though the tracked board was already corrected and clean.
+
+The exact KiCad artifact ZIP `16017515627` (SHA-256 `11080b780bbbf6c58ebf24e0601f2fcea0f2c63086d575ef8258e8609cd74647`) was downloaded and inspected:
+- Hierarchical netlist: 3 sheets, 59 components, 141 nets.
+- DRC: 0 violations, 40 unconnected pads, 0 footprint errors.
+- C11: mismatch 0; `FootprintNeedsUpdate=false`.
+- ERC: 8 errors / 130 warnings. Keep ERC separate from DRC.
+- Disposable normalization report: baseline and candidate both have mismatch 0 and `FootprintNeedsUpdate=false`; C11 pad-local geometry matches, all 11 graphics match, 40 unconnected pads remain unchanged, and original board/library SHA-256 hashes are unchanged.
+- Disposable library-refresh comparison: refreshing the instance from the library changes mismatch 0→1; do not refresh/overwrite the tracked instance.
+
+Corrected the helper to accept any nonempty matching board/library pad-number set (the production tracked-board test still requires exactly pads 1 and 2) and to accept either the historical one-mismatch baseline or the already-corrected clean baseline, while requiring the disposable candidate to finish clean. Corrected the test to unquote net names with `value()` and validate the net code/name separately. Commits: `b129b6d1c6758a459dd03740e67bb24e44d933b4` and `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`.
+
+Exact-head Push run `47720810756` and PR run `47720817876` for `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0` were pending at one-time inspection; do not poll those events or transfer results from the prior SHA. **NO STACK / NO POWER**.
