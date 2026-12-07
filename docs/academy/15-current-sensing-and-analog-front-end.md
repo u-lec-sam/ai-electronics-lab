@@ -883,3 +883,19 @@ ADCINT가 결과 레지스터 갱신보다 먼저 발생할 수 있다. 그러�
 - 공식 OPAx320 SBOM437G Rev.G가 확보되기 전까지 전체 OPA320/ADC transient는 BLOCKED / NOT RUN이다.
 
 **학습 핵심:** ADC 설정은 단순히 SOC 번호를 정하는 작업이 아니다. 입력 정착, S+H 자원, SOC 중재, 결과 latch, 인터럽트, DMA/ISR, PWM 업데이트 deadline을 하나의 시간 예산으로 묶어야 한다. **NO STACK / NO POWER**.
+
+
+## 15.1.14 TI TRM 원문 검토 위치와 검증 상태 (2026-12-07)
+
+공식 F28003x TRM 원문을 찾았다: **SPRUIW9C Rev.C**, TI PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. ADC Chapter 16은 인쇄 페이지 1849부터 시작한다.
+
+- §16.5 ADC Conversion Priority — p.1861
+- §16.7 EOC and Interrupt Operation — p.1866
+- §16.12 ADC Timings — p.1875
+- §16.13.1 Ensuring Synchronous Operation — p.1878
+- §16.13.2 Choosing an Acquisition Window Duration — p.1881
+- §16.13.3 Achieving Simultaneous Sampling — p.1883
+
+현재 검색·열람 경로로 문서의 판본과 목차 위치는 확인했지만, 이 절들의 본문/그림 추출은 아직 완료되지 않았다. 그러므로 “TRM 동기화 규칙 검증 완료”라고 말하면 안 된다. 다른 C2000 제품군 또는 다른 TI MCU의 동기화 규칙을 F280039C에 그대로 옮기지 않는다.
+
+본문과 그림을 확보한 뒤 각 ADC 모듈의 clock/trigger lockstep 조건, SOC 번호와 pending 요청의 영향, ACQPS 일치 조건, simultaneous sampling의 idle 조건을 확인한다. 그 전까지 모든 구체 설정값은 TBD이며 기존 후보 배치도 승인된 설계가 아니다.
