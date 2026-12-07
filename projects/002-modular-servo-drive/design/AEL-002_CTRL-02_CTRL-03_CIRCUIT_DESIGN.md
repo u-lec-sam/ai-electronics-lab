@@ -414,7 +414,7 @@ Latest TI silicon errata reviewed: SPRZ496E Rev.E (Aug. 2026), applicable to F28
 - ADC fractional ADCCLK dividers can degrade performance. DMA stale-result conditions and ADCINT continuation requirements must be checked when firmware trigger/read architecture is defined.
 - ePWM blanking/trip errata affect future hardware shutdown proof: first three blanking cycles are not blanked; trip transition near blanking expiration may glitch; asynchronous forced one-shot/CBC behavior has a documented caveat.
 
-Pin 20 is corroborated as B10 by SPRSP61C Table 5-2 and official LAUNCHXL-F280039C SPRR444A; B11 is pin 30. Table 6-14 C_P alias conflict remains unresolved, so pin-20 C_P stays TBD. Full OPA320 transient remains blocked until official SBOM437G Rev.G is acquired and inspected. No design value or mux approved.
+Pin 20 is listed as A11/B10/C0 in SPRSP61C Rev.C Table 6-10, while Table 6-14 labels the C_P row A11/B11/C0; B11 is separately pin 30 in Table 6-10. Therefore ADC-B10 C_P remains unresolved, but ADC-C0 or ADC-A11 on the same pin has documented C_P=4.0/6.5 pF (CMPSS disabled/enabled). Candidate phase-current mapping is IA→ADC-A0 (pin 23), IB→ADC-B0 (pin 41), IC→ADC-C0 (pin 20), VBUS→ADC-A1 (pin 22); this is documented, not yet committed to SysConfig/firmware. Table 6-10 marks these as AIO pins; SPRZ496E Rev.E Table 3-2 says AIO + ADC + CMPSS use does not require the AGPIO-specific workaround. See AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md. Full OPA320 transient remains blocked until official SBOM437G Rev.G is acquired and inspected. No design value or mux approved.
 
 
 ## 2026-12-07 — CTRL-03 ADC filter design-space follow-up
