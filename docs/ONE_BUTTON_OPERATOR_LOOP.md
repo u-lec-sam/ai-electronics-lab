@@ -1303,3 +1303,20 @@ Pin 20 is A11/B10/C0 by package/mux and board evidence; Table 6-14's A11/B11/C0 
 
 Preserve native CAD. NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Update PROJECT_STATE, SESSION_CLOSEOUT and this operator loop after verified work. Inspect exact-head Push/PR CI once each, no polling.
 ```
+
+
+## 2026-12-07 — latest actual continuation prompt after 27507de CI inspection
+
+```text
+Continue AI Electronics Lab from latest actual PR #3 branch ref. Refresh main, PR #3/#4, branch refs, compare counts, active docs and exact-head CI once; no polling. The last engineering parent was 27507de8877920bef5374aae9fbd76142b2d4616. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged, 1633 ahead / 2 behind at that parent. PR #4 Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+
+Exact parent Push run 47736872161 and PR run 47736878059 were both in progress at one-time inspection. Push: 4 success, 4 in progress, 1 queued. PR: 6 success, 3 in progress. No polling; full CI completion is unknown. Both exact-head KiCad 9.0.8 jobs passed: 70 schematic pin-to-net assignments match PCB pad nets across 14 footprints; ERC 8 errors / 130 warnings (24 dangling external labels, 103 off-grid warnings, documented interface/power errors); placement PCB DRC 0 violations, 40 unconnected pads. No copper routing. Push artifact 16024755836 SHA-256 4d234dc7b2da095235e4224bcedb38826faaa906b1a236100d125e11e83f0d40; PR artifact 16024810222 SHA-256 27596bd77288e2a76a41ba3732ea9a8af15a7d33021280533cb139153b3e5ca1. Not clean ERC or routed PCB.
+
+C11 disposable refresh still has mismatch markers 0 before / 1 after; DRC-mode FootprintNeedsUpdate false but detailed reporter unavailable. Treat as inconclusive. Separate orientation normalization passes geometry/graphics parity on disposable copies. Original PCB/library SHA-256 unchanged: b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27. Do not edit tracked CAD on this evidence.
+
+Continue official TI OPAx320 PSpice Rev.G SBOM437G only. TI product listing confirms 30-KB ZIP, but archive download still inaccessible; no ZIP bytes/hash/import and no substitute model. Full OPA320 + F28003x switched-capacitor transient remains BLOCKED / NOT RUN.
+
+Continue resistor initial ratio mismatch + four individual thermal-gradient worst-case analysis. No MPN/tolerance/ratio grade/tracking TCR/package/power selection. Pin-20 C_P remains TBD due SPRSP61C Rev.C Table 5-2 vs Table 6-14 alias conflict; B11 is pin 30. Apply SPRZ496E Rev.E silicon revision 0 AGPIO/CMPSS glitch, latch, ADC fractional-divider/DMA stale-result/ADCINT, ePWM blanking/trip advisories. No mux/ACQPS/bias/shunt/VBUS/gate-driver/rail/return/fault/latency/connectors/footprints/isolation selections without evidence. System safe-off and fault reporting UNVERIFIED.
+
+Preserve native CAD. NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Update experiment, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop after verified work. After documentation commits, refresh actual branch and inspect exact-head Push/PR CI once, no polling.
+```
