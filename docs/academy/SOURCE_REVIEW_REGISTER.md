@@ -1293,3 +1293,19 @@ Detailed calculations and open contracts:
 
 
 | ISO7741 enable-bank direction | TI SLLSEP4K Rev.K Figure 4-2 / Table 4-1 pp.4–5; §7.4/Table 7-2 p.29 | EN1 controls side-1 reverse OUTD; EN2 controls side-2 forward OUTA/B/C; EN LOW -> Hi-Z | Exact-head U201–U203 have both EN pins LOW, disabling both banks when supplies are valid; reverse fault return is also disabled. VCCO unpowered -> undetermined; no system safe-off claim |
+
+
+## 2026-12-07 — exact-head ADC channel / C_P / errata review correction
+
+| Review item | Exact evidence | Result / boundary |
+|---|---|---|
+| Exact-head CI and KiCad artifact | Push 47751004753 and PR 47751012277, both 9/9 success; artifact 16029929007, ZIP SHA-256 3968301ddedabf726548ce0df10d3837b8e3755c363d5b72907e02a5816bdd97 | KiCad 9.0.8: 260 pin-to-net / 59 components; 70 pad-net / 14 footprints; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads |
+| IA / pin 23 | SPRSP61C Rev.C Table 6-10: A0/B15/C15, CMPSS3 HP/LP MUXSEL=2, AIO231; Table 6-14: C_P 9.1/11.6 pF | Candidate ADC-A0 |
+| IB / pin 41 | SPRSP61C Rev.C Table 6-10: B0/C11, CMPSS2 HP/LP MUXSEL=4, AIO253; Table 6-14: C_P 4.1/6.6 pF | Candidate ADC-B0 |
+| IC / pin 20 | Table 6-10: A11/B10/C0, CMPSS1 MUXSEL=1, AIO237; Table 6-14: A11/B11/C0, C_P 4.0/6.5 pF; B11 separately pin 30 | ADC-B10 C_P remains unresolved; candidate ADC-C0 or ADC-A11 uses documented C_P; candidate selects ADC-C0 |
+| VBUS / pin 22 | SPRSP61C Rev.C Table 6-10: A1/B7/DACB_OUT, CMPSS1 HP/LP MUXSEL=4, AIO232; Table 6-14: C_P 7.4/9.9 pF | Candidate ADC-A1 |
+| AIO vs AGPIO | SPRZ496E Rev.E, revised Aug 2026, Table 3-2 and AGPIO advisory | AIO + ADC + CMPSS combination does not require AGPIO-specific workaround; conditional on keeping selected pins AIO |
+| OPAx320 model | TI OPA320 product page lists SBOM437G.ZIP Rev.G; official /lit/zip/SBOM437 download route and direct retrieval attempts fail | No archive bytes/import; full OPA320/ADC transient remains BLOCKED / NOT RUN |
+| C11 parity | Exact-head artifact: DRC-mode FootprintNeedsUpdate=false; normalized pad/11-graphic comparison passes; candidate DRC mismatch0; original hashes unchanged | Limited parity PASS; naive replacement 0→1 result invalid because library-local geometry was copied without board transform; reporter unavailable |
+
+**Channel allocation remains a candidate:** IA→ADC-A0, IB→ADC-B0, IC→ADC-C0, VBUS→ADC-A1. SOC order/priority, trigger alignment, ACQPS, clock, reference mode and CMPSS thresholds remain TBD. No native CAD or SysConfig changes.
