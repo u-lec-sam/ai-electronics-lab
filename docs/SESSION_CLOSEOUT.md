@@ -290,3 +290,15 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Full technical findings remain in `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`. SBOM437G remains inaccessible/unacquired; no substitute. Pin-20 C_P TBD. SPRZ496E Rev.E gates remain. All unverified values remain TBD. System safe-off/fault reporting UNVERIFIED.
 - NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Documentation-only closeout. Inspect the next exact-head Push/PR runs once, without polling.
+
+
+## 2026-12-07 — exact HEAD e83f8c69 CI completion
+
+- Refreshed main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 branch HEAD e83f8c6907f4a5edd7765d9cd7c0ef791177ab87, Open/Draft/Unmerged, 1,641 ahead / 2 behind. GitHub's latest metadata says mergeable=true; prior false was stale. PR #4 remains Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- Exact-head Push 47737235317 and PR event 47737242115 both completed success, 9/9 jobs each. Inspected once; no polling.
+- PWR-01 analytical invariants and PWR-02 averaged dq-loop invariants passed in both runs; id_error_A=-0.00060919584. Eight PWR host regression tests passed. These do not constitute physical power-stage or switched-capacitor testing.
+- KiCad 9.0.8: 260 hierarchy pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints. ERC 8 errors / 130 warnings (24 dangling labels, 103 off-grid); placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper routing. Exact Push artifact 16024617109 SHA-256 76930172639707e5d070e25dca6debc8473758d21c0ff75c5aa945c9b434740b.
+- C11 refresh remains inconclusive (0 mismatch markers before / 1 after; detailed reporter unavailable). Orientation normalization passes only on disposable copies. Original PCB/library SHA-256 unchanged; no tracked CAD edits.
+- Four-element thermal-gradient sensitivity added to the experiment record. Illustrative independent ±25 ppm/°C TCR corners and ±10/25/50°C local offsets, with 100 ppm initial ratio mismatch, yield ideal resistor-only total mismatch of 1,100.6 / 2,603.4 / 5,113.0 ppm respectively. Not a part recommendation or total error budget; all resistor selections remain TBD.
+- Official TI OPAx320 Rev.G SBOM437G.ZIP is listed (30 KB) but the official download endpoint remains inaccessible. No file/hash/import and no substitute. Full OPA320 + F28003x transient BLOCKED / NOT RUN.
+- Pin-20 C_P TBD; SPRZ496E Rev.E errata remain gates; system safe-off/fault reporting UNVERIFIED. Native CAD preserved. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
