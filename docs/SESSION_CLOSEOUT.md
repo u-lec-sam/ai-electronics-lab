@@ -325,3 +325,13 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 ## Follow-on closeout — parent HEAD 25f33ce5
 
 At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit Push and PR workflow lookups returned no runs. No polling. This closeout update is documentation-only; the resulting new HEAD has not been CI-verified.
+
+
+## 2026-12-07 — continuation: ADC filter design-space and exact-head CI
+
+- Start PR #3 HEAD `5e02a60d0b8ed3325e214a6d22e240624868521d`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b); PR #3 compare 1,660 ahead / 2 behind. PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. Both remain Open/Draft/Unmerged.
+- Exact-head Push `47740802126` and PR `47740810480`: completed success, 9/9 jobs each; inspected once, no polling.
+- Added ADC filter design-space note. Existing 100 Ω / 1 nF gives 1.592-MHz simple pole; 8.2/10/15 nF are arithmetic candidates for about 194/159/106 kHz but not selected. Larger C reduces ideal ADC sample-memory disturbance while increasing external RC full-scale step settling. Full OPA320 + switched-capacitor ADC transient remains BLOCKED / NOT RUN.
+- Corrected stale C11 paragraph in preliminary design: disposable refresh result remains inconclusive; no tracked C11 pad-angle edit is claimed; original PCB/library hashes unchanged.
+- Native CAD unchanged. Pin-20 C_P, ADC mux/SOC/ACQPS, bias, OPA model, resistor/shunt MPN, supply/return, gate-driver and fault contracts remain unresolved. System safe-off/fault reporting UNVERIFIED.
+- NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
