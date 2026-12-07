@@ -94,3 +94,10 @@ The current channel map remains a pin/channel candidate only. The timing review 
 **Source retrieval boundary:** the official F28003x TRM (SPRUIW9 Rev.C) is listed by TI, but its PDF could not be retrieved in this session. Therefore register-level synchronization details remain an open verification gate; the statements above are cross-checked against the accessible TI datasheet, Driverlib API Guide and silicon errata, and are not represented as a completed TRM review.
 
 No SOC number, priority, SYSCLK, ADCCLK, PRESCALE, ACQPS, reference mode, trigger phase, VBUS rate, DMA/ISR strategy or native CAD/firmware setting is approved.
+
+
+## 2026-12-07 — synchronization gate tightened by SPRSP61C Rev.C
+
+TI SPRSP61C Rev.C Table 6-12 (printed p.126) says ADC clock is per module, while trigger source and acquisition-window duration are per SOC; TI warns that differing these settings between ADC modules could make them asynchronous. Therefore matching ePWM trigger labels alone does not establish matched sample apertures. For the IA/IB/IC multi-module candidate, require evidence for module clock configuration, each SOC's trigger, ACQPS, module synchronization procedure and idle/pending conditions before calling it simultaneous. The exact TRM §16.13.1/§16.13.3 body remains to be extracted; no zero-skew statement is approved.
+
+The same datasheet's Figure 6-45 SOC0→SOC1 sequence is conditional on no other pending/converting SOC and a round-robin pointer selecting SOC0. tLAT is distinct from tEOC and tINT; early result reads return stale previous data. See Academy Chapter 15 and the source register for the complete timing table and caveats.
