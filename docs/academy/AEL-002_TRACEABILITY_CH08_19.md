@@ -100,3 +100,8 @@ The 8.2/10/15-nF values are MODEL_DERIVED design-space examples only. They are n
 | 15 §15.1.11 ADC/CMPSS package-pin mapping | CTRL-03 IA/IB/IC/VBUS → U1 pins 23/41/20/22 | AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md | ADC-A0/B0/C0/A1 candidate mapping; channel-specific C_P; CMPSS3/2/1 mux; AIO vs AGPIO erratum; SOC/ACQPS/trigger timing still TBD |
 
 Pin 20's B10 C_P alias remains unresolved, but the candidate ADC-C0 channel has a documented 4.0/6.5-pF C_P row. No SysConfig or native CAD assignment was changed.
+
+
+| Academy section | Native circuit path | Engineering note | Lesson / verification gate |
+|---|---|---|---|
+| 15 §15.1.12 simultaneous phase-current / sequential VBUS sampling | CTRL-03 IA/IB/IC/VBUS → ADCA/B/C | AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md | One S+H per ADC module; same-trigger SOC0 across A/B/C is candidate; VBUS on ADCA SOC1 is sequential; verify SOC priority, ACQPS, result latch, DMA and PWM deadline |
