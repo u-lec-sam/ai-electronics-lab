@@ -3096,3 +3096,11 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - CTRL-02 contains three ISO7741F-class isolator candidates and GATE_EN/fault/trip paths. CTRL-03 contains three shunt/AMC1300B/OPA320 phase-current candidate channels and AMC1311B/OPA320 VBUS channel. External fault source, field-side supply/return, phase reference, HV divider, connectors and exact footprints remain TBD.
 - Exact artifact ERC: 8 errors / 130 warnings. Errors: U1-17, U201-16, U201-11, U201-9, U202-11, U3U-1, U3U-4, U3VBUS-2. Warnings: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. Do not add arbitrary drivers, PWR_FLAGs, divider values or ground ties.
 - Pre-tracked-C11-change DRC baseline: 1 C11 mismatch, 40 unconnected pads, 0 footprint errors. Disposable C11 normalization passed; tracked board pad-angle correction now applied. Final tracked-board exact-head KiCad validation remains pending.
+
+
+## 2026-12-07 final docs checkpoint
+
+- Latest branch head at checkpoint: `8231ca162c2a4058f70bffd0a9a7a78a74994aa0`; exact-head Push `47719733520` and PR `47719739298` were pending at one-time inspection. Do not poll these same events.
+- Current product docs and Academy portal now distinguish actual native CTRL-02/03 hierarchical candidate capture (3 sheets, 59 components, 141 nets) from unresolved external contracts and unapproved BOM/footprints.
+- Current tracked C11 PCB change is the two-angle-only +90° correction. The full regression asserts C11 pad identity/geometry/net/layer metadata and compares pad-local geometry/11 footprint graphics to the library. Post-change exact-head KiCad DRC/ERC and complete scaffold suite remain unverified.
+- PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. Main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. NO-CHARGE; NO STACK / NO POWER.
