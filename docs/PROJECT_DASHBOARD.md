@@ -1954,3 +1954,24 @@ Original PCB/library SHA-256 remain recorded in `memory/PROJECT_STATE.md`. PR #4
 | PR #4 closeout | `docs/SESSION_CLOSEOUT.md` exists on PR #4 branch; not on PR #3 or main |
 
 Next task: inspect exact-head CI once on the next continuation; if pending, continue safe source-backed Academy and AEL-002 work without modifying the C11 PCB. **NO-CHARGE; NO STACK / NO POWER**.
+
+
+## 2026-12-07 — native CTRL-02/03 capture and C11 correction checkpoint
+
+| Item | State |
+|---|---|
+| main | `3d9c08d701631d4adb2892d56fb4308d08659c0b` |
+| PR #3 | Open/Draft/Unmerged; branch `agent/ael-002-48v-modular-servo-brief`; compare snapshot 1,520 ahead / 2 behind main |
+| PR #4 | Open/Draft/Unmerged; branch `agent/mandatory-session-closeout`; HEAD `f2c0ca7570818bd2298aad096bed03217123d9d1`; 27 ahead / 3 behind main |
+| CTRL-02/03 | Native hierarchical sheets linked to root; exact netlist 3 sheets / 59 components / 141 nets |
+| Candidate schematic status | Functional candidate capture; no approved BOM/footprints; external sources, supplies, divider, connectors remain TBD |
+| ERC | 8 errors / 130 warnings; exact unresolved pins and warning classes recorded in CTRL-02/03 design contract |
+| DRC baseline before C11 change | 1 C11 library mismatch / 40 unconnected pads / 0 footprint errors |
+| C11 disposable experiment | Pass: mismatch 1→0, pcbnew true→false, local geometry and 11 graphics equal, unrouted 40→40, source hashes unchanged |
+| Tracked C11 change | Commit `31a45d3907836300810eb137c2a07a231febe8ac`; only pad 1/2 serialized angles 0°→90° |
+| Regression | Actual tracked-board test checks pads 1/2 metadata, net, UUID, XY, size, shape, layers, no drill, and library geometry/graphics parity |
+| Test-fixture repair | Zero-degree S-expression fixture root close parenthesis fixed; full suite rerun pending |
+| Final code candidate CI | Push `47719280711` queued; PR `47719283163` in progress at one-time inspection |
+| Post-change KiCad | Not yet validated; do not transfer baseline artifact to updated board |
+
+Next: inspect the final exact-head Push/PR jobs once when available, then inspect post-change KiCad artifact. If pending, continue safe source-backed Academy work without repeated polling. **NO-CHARGE; NO STACK / NO POWER**.
