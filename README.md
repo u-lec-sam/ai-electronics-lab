@@ -86,7 +86,7 @@
 ### AEL-002 — iX7 스타일 모듈형 산업용 서보 드라이브
 - 제품 입력 요구: **3상 380 VAC 및 단상 220 VAC**. 입력별 전력 모듈과 공통 DC 링크/인버터/제어 플랫폼을 우선 검토합니다.
 - 24–48 VDC BOOSTXL은 저전압 FOC·센싱·펌웨어 평가 플랫폼일 뿐 제품 AC 입력이 아닙니다.
-- 현재 산출물에는 CTRL-01 MCU 전원·리셋·디커플링/JTAG와 CTRL-02 PWM/Trip, CTRL-03 Current/Voltage AFE의 **네이티브 KiCad 3개 계층형 물리 패키지 회로 시트**가 포함됩니다. 최신 KiCad 9.0.8 산출물은 3개 시트·59개 부품·143개 net입니다. 다만 ERC 원본 보고서에는 오류 10개/경고 131개가 남아 있고, PCB는 배치 전용으로 40개 미배선 패드가 있습니다. C11 라이브러리 불일치 경고 1개도 미해결입니다. PWR-01/02는 문서·모델 기반 설계 단계이며 제작 승인이 아닙니다.
+- 현재 산출물에는 CTRL-01 MCU 전원·리셋·디커플링/JTAG, CTRL-02 PWM/Trip, CTRL-03 Current/Voltage AFE의 **네이티브 KiCad 3개 계층형 시트**가 포함됩니다. KiCad 9.0.8 netlist는 3개 시트·59개 부품·141개 net을 확인했습니다. 최신 확인된 PCB 보고서(2026-12-07, SHA `5990230b…`)는 DRC 위반 0건, C11 라이브러리 불일치 0건, footprint 오류 0건, 미배선 패드 40개입니다. 계층형 ERC는 오류 8개/경고 130개이며 아직 미해결 인터페이스/전원 계약이 있습니다. PCB는 배치 전용이며 구리 배선·스택업·제작 승인이 아닙니다. PWR-01/02는 문서·모델 기반 설계 단계입니다.
 - 설계 문서: [시스템·AC 입력 전력단 아키텍처](projects/002-modular-servo-drive/design/AEL-002_SYSTEM_AND_AC_FRONT_END_ARCHITECTURE.md), [저전압 제어 보드 예비 설계](projects/002-modular-servo-drive/design/AEL-002_CONTROL_BOARD_PRELIMINARY_DESIGN.md), [입력 모듈 경계 ADR](projects/002-modular-servo-drive/design/ADR-002-001-INPUT-MODULE-BOUNDARY.md).
 - 기존 펌웨어에는 듀얼 슬롯 파라미터 저장과 62바이트 canonical payload v1 코덱·호스트 테스트가 있습니다. 이것은 하드웨어 설계 완료를 뜻하지 않습니다.
 - EVB 분석: [BOOSTXL 인터페이스·시험 계획](projects/002-modular-servo-drive/BOOSTXL_3PHGANINV_INTERFACE_AND_TEST_PLAN.md), [SENS007 회로 감사](projects/002-modular-servo-drive/SENS007_ENABLE_AND_POWER_JUMPER_AUDIT.md).
@@ -146,3 +146,10 @@ KiCad 9 CLI on exact CAD baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: 
 ## AEL-002 electrical pin and connector design update — 2026-11-30
 
 The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. These are not yet wired in the native schematic; PCB has no nets or copper. NO STACK / NO POWER.
+
+
+## AEL-002 exact-head CI correction checkpoint — 2026-12-07
+
+- The tracked C11 pad-angle correction is confirmed by the exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453`: DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0; `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings.
+- That SHA's Push run `47719914837` and PR run `47719919303` both failed due two C11 regression-test defects and an experiment guard that still required the historical mismatch. PWR model and independent simulation jobs passed.
+- Test/helper fixes are committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`; its exact-head Push `47720810756` and PR `47720817876` were pending at the one-time lookup. No result transfers to the new SHA. **NO STACK / NO POWER**.
