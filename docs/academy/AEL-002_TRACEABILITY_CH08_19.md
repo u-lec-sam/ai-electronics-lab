@@ -82,3 +82,12 @@
 16 kHz center-aligned PWM period는 62.5 µs다. ADC trigger는 ePWM timebase에 동기화하고 conversion/FOC/PWM shadow update deadline을 같은 주기에서 검증한다. ADC aperture와 ISR WCET는 TI source/host model로 확인한다.
 
 절 제목이 변경되면 표도 같은 커밋에서 수정한다. 실제 시트가 없는 블록은 설계 매핑으로만 기록하며 회로 캡처 완료로 표시하지 않는다.
+
+
+## 2026-12-07 — Chapter 15 filter design-space linkage
+
+| Academy section | Native circuit path | Engineering note | Lesson / verification gate |
+|---|---|---|---|
+| 15 §15.1.10 ADC filter bandwidth vs sample memory | CTRL-03 R301–R304/C301–C304 → IA/IB/IC/VBUS ADC labels | AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md | Distinguish external RC step settling from ADC S+H charge-sharing; verify anti-alias, OPA320 stability, SOC/ACQPS, channel memory and PWM aperture before selecting C |
+
+The 8.2/10/15-nF values are MODEL_DERIVED design-space examples only. They are not approved schematic values or BOM selections. Native CAD remains unchanged; full OPA320/ADC transient is BLOCKED / NOT RUN.
