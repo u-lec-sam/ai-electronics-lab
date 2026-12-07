@@ -397,3 +397,11 @@ Added AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md.
 - VBUS/A1 shares ADCA with IA/A0 and cannot be sampled simultaneously. Candidate VBUS ADCA SOC1 is sequential after SOC0 if same-triggered, or uses a slower separate ePWM event.
 - SOC0 high-priority on ADCA is only a proposal; pending SOC and round-robin state must be checked. Result-latch/DMA stale-result timing, even ADCCLK divider, ACQPS and PWM deadline remain gates.
 - No clock, PWM, SOC, ACQPS, trigger, reference mode or VBUS cadence selected. No firmware or CAD changed.
+
+
+## 20. Current documentation HEAD and one-shot CI status
+
+- After the ADC channel/SOC mapping and Academy updates, current PR #3 docs HEAD is `b29d5195efcb7b8e635c5543e19d472a5408cae2`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3 is 1,694 ahead / 2 behind, Open/Draft/Unmerged. PR #4 remains `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind, Open/Draft/Unmerged.
+- One-time exact-head run lookup: Push `47767816021` and PR `47767823088` both in progress. Push jobs: 4/9 success, 5 in progress, no failures. PR jobs: 3/9 success, 6 in progress, no failures. No polling.
+- This HEAD includes the ADC SOC scheduling proposal and Chapter 15 §15.1.12. The previous code-bearing HEAD `01d7c184...` has fully completed 9/9 Push and PR runs; the current docs HEAD is not yet CI-complete.
+- No CAD/firmware values changed. Do not infer CI success for `b29d5195...` from the previous HEAD.
