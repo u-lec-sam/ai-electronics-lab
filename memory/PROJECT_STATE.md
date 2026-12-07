@@ -3126,3 +3126,14 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Exact-head Push `47720810756` and PR `47720817876` for `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0` were pending at one-time inspection. Do not poll those events; inspect the final documentation commit's own exact-head runs once.
 - Remaining design gates: ERC 8 errors / 130 warnings; 40 unrouted pads; provisional F280039C PZ land pattern; no copper/stack-up; unresolved external fault sources, isolated supplies/returns, phase reference, VBUS divider, connector and exact package contracts. No arbitrary drivers, pull-ups, PWR_FLAGs, divider values or ground ties.
 - Safety remains **NO-CHARGE; NO STACK / NO POWER**. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — Academy scope correction and final verification checkpoint
+
+- Academy Chapter 14 corrected an obsolete AEL-002 scope sentence: AEL-002 product variants are single-phase 220 VAC and three-phase 380 VAC; BOOSTXL 24–48 VDC is a separate low-voltage evaluation platform. Exact product switch/driver/BOM and motor/load values remain TBD.
+- Academy Chapter 15 now maps its measurement theory to the actual native CTRL-03 candidate sheet (shunt / AMC1300B-class / OPA320-class phase channels and AMC1311B-class / OPA320-class VBUS channel) while preserving unresolved supply, return, phase reference, divider, ADC, connector and exact-part gates.
+- SOURCE_REVIEW_REGISTER now records exact KiCad artifact 16017515627, ZIP SHA-256 11080b780bbbf6c58ebf24e0601f2fcea0f2c63086d575ef8258e8609cd74647, netlist 3 sheets / 59 components / 141 nets, DRC 0 violations / 40 unconnected pads / 0 footprint errors, C11 mismatch 0 / FootprintNeedsUpdate=false, ERC 8 errors / 130 warnings, and the failed regression run diagnosis.
+- Academy changes were re-fetched at SHA ebe3ef543006b447568f75c46c8a585d7bf4ad6b; Chapter 14's obsolete 24–48 VDC product-scope sentence is absent and the corrected 220/380 VAC + BOOSTXL distinction is present.
+- Exact Push/PR workflow-run lookup for SHA ebe3ef543006b447568f75c46c8a585d7bf4ad6b returned no runs; combined status contexts were empty. This is unavailable/not observed, not pass or fail. Previous Push run 47721189603 belongs to prior docs head 9965c3024bf672bf3599c7b9a6431aa55d5ab86b and was in progress at its one-time jobs inspection; do not transfer it or poll it.
+- PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b. No merge or rebase.
+- Remaining task: refresh the final branch head after this state update; inspect its exact Push/PR once each. If no run is returned or a run is pending, do not idle-poll; continue independent safe source-backed engineering. Keep unresolved external contracts and the NO-CHARGE / NO STACK / NO POWER boundary.
