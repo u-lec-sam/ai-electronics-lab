@@ -3434,3 +3434,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - C11 limited parity passes DRC-mode `FootprintNeedsUpdate=false` and normalized local geometry/11-graphic comparison; candidate DRC mismatch 0. The naive 0→1 replacement experiment was methodologically invalid because it failed to transform library-local geometry into board coordinates. The script now labels that diagnostic-only. Original board/library hashes unchanged; reporter API unavailable.
 - Native CAD unchanged. No final ADC channel/SOC firmware allocation, component value, supply, bias, resistor/shunt MPN, ground tie or footprint selected. Safe-off/fault reporting remains UNVERIFIED.
 - **NO-CHARGE. NO STACK / NO POWER.** No merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 2026-12-07 — ADC SOC scheduling proposal
+
+- Added AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md and Academy Chapter 15 §15.1.12.
+- Candidate phase-current sampling: IA/A0, IB/B0, IC/C0 on ADCA/B/C SOC0 with common ePWM trigger; TI states ADC modules each have one S+H and duplicated modules can sample simultaneously.
+- VBUS/A1 shares ADCA with IA/A0, so it must be sequential (candidate SOC1) or use a slower separate trigger. Candidate ADCA SOC0 high priority is not approved.
+- SOC index, priority, ePWM event, SYSCLK/ADCCLK, ACQPS, reference mode, VBUS cadence and DMA/ISR timing remain TBD. No firmware or native CAD changed.
