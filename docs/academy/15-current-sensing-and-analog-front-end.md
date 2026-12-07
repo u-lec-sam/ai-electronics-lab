@@ -684,3 +684,10 @@ The native hierarchical candidate sheet `CTRL-03_CURRENT_VOLTAGE_AFE` is linked 
 Still unresolved: exact orderable part suffixes and packages, field-side supply/return, MCU-side analog supply/return, phase reference, shunt ratings and Kelvin layout, amplifier CMTI/settling under the actual PWM transient, ADC acquisition/filter values, bias source, HV divider topology/rating, connector/cable contracts and hardware fast-trip path. No arbitrary ground tie, PWR_FLAG, supply source, divider ratio or connector pinout is to be inferred from the candidate sheet.
 
 The current staged KiCad evidence is 8 ERC errors / 130 warnings, 40 unrouted PCB pads and a placement-only PCB. This is not a clean ERC, a validated AFE transfer function, or a fabricated-board measurement. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — exact-head measurement-chain evidence refresh
+
+The exact candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7 was validated by both Push 47722301587 and PR 47722306531. KiCad 9.0.8 exports the native three-sheet design (59 components / 141 nets). The current staged ERC still has 8 errors / 130 warnings, including unresolved field-side AFE VDD1/GND1 at U3U.1/U3U.4 and the HV divider input U3VBUS.2. The three AMC1300B + OPA320 phase-current channels and AMC1311B + OPA320 VBUS channel remain package-mapped schematic candidates, not a verified measurement chain.
+
+No values or source contracts are inferred from the green CI: isolated field-side supply/return, phase reference, shunt Kelvin geometry/rating, ADC bias, amplifier output scaling, acquisition/filter timing, VBUS divider, external connector, and fast hardware overcurrent path remain TBD. The 40 unconnected PCB pads remain unrouted; no physical ADC transfer, calibration, CMTI transient or motor-current measurement exists. **NO STACK / NO POWER**.
