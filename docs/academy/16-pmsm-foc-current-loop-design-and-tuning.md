@@ -1138,3 +1138,13 @@ Host/SIL 고장 주입만으로 실제 OCP, 게이트 차단, STO, EMC 내성 �
 ## 2026-12-07 — CTRL-03 implementation traceability boundary
 
 The current native CTRL-03 sheet contains package-mapped candidate channels: three shunt + AMC1300B DWV-8 + OPA320 DBV-5 phase-current chains and one AMC1311B DWV-8 + OPA320 DBV-5 VBUS channel. This is a schematic pin-map capture, not a verified ADC transfer function. The 5-mΩ shunt placeholders, matched difference-amplifier resistor values, 1.65-V bias net, ADC acquisition/filter values, current range, amplifier settling under PWM common-mode transients and DC-link divider remain assumptions/TBD. Chapter 16 equations and loop-tuning exercises are therefore theoretical/model-derived; no physical phase-current signal, ADC calibration, motor parameter or current-loop stability measurement exists. **NO STACK / NO POWER**.
+
+## 2026-12-07 — CTRL-03 AFE pole and acquisition timing dependency
+
+The current CTRL-03 sheet's 100 Ω / 1 nF ADC placeholders imply an ideal single-pole estimate of 1.592 MHz (ignoring OPA output impedance and the ADC sampled-data network). The separate initial 100–200 kHz anti-alias assumption corresponds to an RC product 8–16 times larger. This mismatch is recorded, not silently corrected.
+
+At the design note's 16-kHz PWM assumption, the ideal single-pole phase at 16 kHz would be about −0.576° for 1.592 MHz, versus −9.09° at 100 kHz and −4.57° at 200 kHz. The corresponding low-frequency group-delay estimates are approximately 0.100 µs, 1.592 µs and 0.796 µs respectively. These are first-order illustrations, not measured AFE delay and not the complete FOC sample-to-actuation delay.
+
+F28003x SPRSP61C Rev.C specifies a 75-ns minimum acquisition window only for source impedance ≤50 Ω; the present 100-Ω series placeholder does not meet that stated condition. The actual acquisition window must include the full OPA output impedance/bandwidth, external R/C, ADC R_ON/C_H/C_P, channel-to-channel step, ACQPS/ADCCLK and PWM quiet-window constraints. Do not claim 75-ns acquisition or close the phase-delay budget until that model is complete. See projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md.
+
+No ADC or PWM configuration is released; channel mapping, bias, RC, reference mode and timing remain TBD. **NO STACK / NO POWER**.
