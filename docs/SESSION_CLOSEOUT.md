@@ -342,3 +342,14 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Academy Chapter 15 §15.1.10 now teaches the filter-bandwidth versus sample-memory tradeoff using actual CTRL-03 R301–R304/C301–C304 placeholders.
 - CH08–19 traceability now links the section to the dedicated filter design-space note and its verification gates.
 - 8.2/10/15 nF remain calculation-only examples, not selected values. Native CAD unchanged; OPA320 Rev.G transient remains BLOCKED / NOT RUN.
+
+
+## 2026-12-07 — exact-head CI, source-backed ADC mapping and C11 method correction
+
+- Verified PR #3 HEAD `01d7c18461d594cde66a1e08ea827996c1eef746`, main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 1,672 ahead / 2 behind. PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. Both remain Open/Draft/Unmerged.
+- Exact-head Push `47751004753` and PR `47751012277`: success 9/9 each. Scaffold 194 Python tests; C parameter store/payload tests; PWR-01/PWR-02 8 tests and averaged dq invariants passed.
+- KiCad artifact `16029929007` / SHA-256 `3968301ddedabf726548ce0df10d3837b8e3755c363d5b72907e02a5816bdd97`. 260 hierarchical pin assignments / 59 components; 70 PCB pad-net mappings / 14 footprints; ERC 8 errors / 130 warnings; placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper.
+- Added source-backed candidate ADC mapping IA→A0, IB→B0, IC→C0, VBUS→A1 for 100-PZ pins 23/41/20/22. Pin-20 B10 C_P remains unresolved, but C0/A11 have explicit C_P 4.0/6.5 pF. AIO type + ADC/CMPSS is not subject to the AGPIO-specific glitch workaround per SPRZ496E Rev.E Table 3-2. SOC/trigger/ACQPS and firmware allocation remain TBD.
+- C11 current parity checks: DRC-mode FootprintNeedsUpdate=false, normalized local geometry and 11 graphics match, candidate DRC mismatch 0. The 0→1 naive library-object replacement test is invalid because it omits coordinate transformation; its script/report now explicitly says diagnostic-only. Original PCB/library unchanged.
+- TI OPAx320 SBOM437G Rev.G is still listed, but official download and direct attempts are inaccessible. Full transient BLOCKED / NOT RUN; no substitute.
+- No native CAD changes, no final values or firmware assignment. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
