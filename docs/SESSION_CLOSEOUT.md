@@ -360,3 +360,12 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Added source-backed ADC scheduling proposal and Chapter 15 §15.1.12.
 - IA/IB/IC candidate channels A0/B0/C0 can be sampled on separate ADC-A/B/C modules with a common ePWM trigger; VBUS A1 shares ADCA with IA A0 and must be sequential or lower-rate.
 - No SOC numbers, priority, trigger phase, clocks, ACQPS, reference mode or VBUS cadence selected. No SysConfig/firmware/CAD changes.
+
+
+## Current documentation HEAD — one-time CI inspection
+
+- PR #3 docs HEAD `b29d5195efcb7b8e635c5543e19d472a5408cae2`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; 1,694 ahead / 2 behind. PR #3 and #4 remain Open/Draft/Unmerged; PR #4 is 28 ahead / 3 behind.
+- Exact-head Push `47767816021`: in progress, 4/9 success, 5 in progress. PR `47767823088`: in progress, 3/9 success, 6 in progress. No failures observed at one-time inspection; no polling.
+- Current docs include the source-backed ADC-C0 pin-20 workaround, AIO/AGPIO errata analysis, candidate SOC0 A/B/C phase sampling and sequential/lower-rate VBUS SOC1, and Chapter 15 §§15.1.11–15.1.12.
+- The prior code-bearing HEAD `01d7c184...` had both exact-head workflows 9/9 success. Do not claim the newer documentation HEAD CI is complete.
+- No native CAD/firmware changes. NO-CHARGE. NO STACK / NO POWER.
