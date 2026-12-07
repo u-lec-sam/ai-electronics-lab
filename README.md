@@ -167,3 +167,8 @@ The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocat
 ## AEL-002 exact-head KiCad verification — 2026-12-07
 
 On candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7, exact Push run 47722301587 (#2522) and PR run 47722306531 (#2523) both passed, including KiCad 9.0.8. Both downloaded KiCad artifacts agree: 3 hierarchical sheets / 59 unique components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 and pcbnew FootprintNeedsUpdate=false. The eight ERC pins remain U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes remain 103 endpoint_off_grid, 24 global_label_dangling and 3 same_local_global_label. This is not a clean ERC or fabrication-ready PCB. Full evidence and artifact SHA-256 values: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. **NO STACK / NO POWER**.
+
+
+### CTRL-03 ADC interface review (2026-12-07)
+
+The current CTRL-03 analog-to-ADC path has a source-backed engineering review in projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. The 100 Ω / 1 nF ADC placeholder has an ideal first-order pole of 1.592 MHz, which does not match the separate 100–200 kHz initial anti-alias assumption. The F28003x 75 ns sample-window minimum is conditional on source impedance ≤50 Ω; the current 100 Ω series placeholder does not meet that condition. No schematic values were changed. Bias, exact ADC channels, RC, acquisition window, shunt rating, VBUS divider and isolation interfaces remain TBD. **NO STACK / NO POWER**.
