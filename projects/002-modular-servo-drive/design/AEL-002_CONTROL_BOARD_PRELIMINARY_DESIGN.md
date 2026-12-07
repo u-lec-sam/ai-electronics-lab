@@ -149,7 +149,7 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 | Exact PZ land pattern | **미완료** | [PZ package audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md); package envelope only, U1 footprint remains provisional |
 | VDDIO/VDD/VDDA/VSSA/VREFHI/VREFLO and VREGENZ review | **진행 중** | Current local decoupling/reset capture exists; reference pin configuration, return strategy and complete source-backed power review remain open |
 | XRSn / reset / boot / JTAG final contract | **진행 중** | Preliminary reset pull-up and optional DNP filter/JTAG TMS pull-up captured; supervisor, boot-state and header contracts require final review |
-| External PWM/fault, ADC/sensor, eQEP/encoder, MCAN interfaces | **미완료** | Voltage levels, protection, isolation, connectors and external equipment requirements remain TBD |
+| External PWM/fault, ADC/sensor, eQEP/encoder, MCAN interfaces | **후보 회로 캡처 / 계약 미완료** | CTRL-02/03 native hierarchical sheets are linked; external voltage levels, fault sources, power domains, protection, isolation, connectors and exact footprints remain TBD |
 | PCB routing, BOM and manufacturing release | **미완료** | No copper routing; placement-only CAD checkpoint |
 | C2000Ware/SysConfig exact-device export and target firmware build | **미완료** | No generated exact-device configuration or target build claimed |
 
@@ -199,7 +199,7 @@ TI SPRZ496E Rev. E (revised August 2026), silicon revision 0: BOR/XRSn 2.45–3.
 
 ## 12. Native CAD scope
 
-Current native schematic captures U1 supply/ground/reset/JTAG nets and C1–C10/R1/R2 connections. The PCB contains 13 footprints with matching pad-net assignments and no copper. PR #3 exact-HEAD KiCad CI exported the netlist, verified 43 schematic pin-to-net assignments and the PCB pad-net contract, and reported ERC 0/0 plus DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. The PZ footprint remains provisional, external PWM/ADC/eQEP/MCAN circuits remain TBD, and this is not a routed or released board. **NO STACK / NO POWER**.
+Historical 2026-11-30 CAD snapshot: CTRL-01-only capture and 13 footprints. Current 2026-12-07 root schematic integrates CTRL-01/02/03 as three hierarchical sheets; exact KiCad 9.0.8 netlist on SHA `0868e6c6925c75f64c3e145b5d6628b937a6c92a` lists 59 components and 141 nets. Candidate ERC baseline is 8 errors / 130 warnings; pre-C11-correction DRC baseline is 1 C11 library mismatch / 40 unconnected pads / 0 footprint errors. The C11 +90° pad-angle-only tracked change is now applied; post-change exact-head KiCad verification remains pending. The PZ footprint is provisional, external contracts remain incomplete, PCB has no copper, and this is not a routed or released board. **NO STACK / NO POWER**.
 
 
 ## 2026-12-07 CAD implementation status correction
