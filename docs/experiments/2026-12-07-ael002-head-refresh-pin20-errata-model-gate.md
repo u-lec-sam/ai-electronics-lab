@@ -334,3 +334,15 @@ TI official product page was re-opened and still lists OPAx320 PSpice Model (Rev
 ## 16. Follow-on documentation checkpoint
 
 The previous four-file closeout checkpoint was parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84. A one-time exact-head lookup at that SHA returned no Push or PR workflow runs. This entry records that absence without polling. The present closeout adds documentation only; inspect its resulting branch HEAD and exact-head CI once in the next operator cycle.
+
+
+## 17. 2026-12-07 — CTRL-03 ADC filter design-space calculation
+
+Added `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md` after re-reading the ADC settling note and current CTRL-03 design contract.
+
+- The current 100 Ω / 1 nF placeholder gives a simple 1.592-MHz RC pole; this does not match the separately stated initial 100–200-kHz anti-alias design assumption.
+- Holding 100 Ω only as a calculation input, 8.2/10/15 nF give 194.1/159.2/106.1 kHz. No capacitor is selected.
+- The existing charge-memory submodel predicts the initial previous-channel disturbance falls from about 22.8–24.5 mV at 1 nF to about 1.65–3.0 mV at 8.2–15 nF. In contrast, the separate ideal external-RC full-scale-to-0.5-LSB settling estimate increases to about 7.39–13.52 µs. These are two distinct settling phenomena and must not be conflated.
+- A 100-nF comparison reduces the ideal charge-sharing disturbance below 0.5 LSB in the stated model, but its 15.9-kHz simple pole and 90.1-µs external step-settling estimate make it unsuitable to treat as an automatic fix.
+- No OPA320 closed-loop dynamics, actual pin C_P assignment for pin 20, SOC order, ACQPS, PWM aperture, or system phase budget is closed. Full SPICE remains BLOCKED / NOT RUN. No schematic or PCB changes.
+- This is MODEL_DERIVED sensitivity only. Keep all C values as AEL_ASSUMPTION; no BOM, no net changes, no power. **NO-CHARGE. NO STACK / NO POWER**.
