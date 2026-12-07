@@ -1485,3 +1485,12 @@ The chat's **Next Task Execute** control must submit the next operator-loop prom
 - Updated experiment, PROJECT_STATE, SESSION_CLOSEOUT, ONE_BUTTON_OPERATOR_LOOP, SOURCE_REVIEW_REGISTER, CTRL-03 SOC proposal and Academy Chapter 15. All seven files were fetched again at `bc695d52959e2b3c1cc6069c0e46408565bae345` and each expected marker was confirmed.
 - Next-turn action control must submit the operator-loop prompt via the chat action; a copy-only control is not an execution button. No background or GitHub Actions dispatch is implied.
 - No SOC/clock/ACQPS/trigger/VBUS cadence/DMA/ISR design value selected; no native CAD, firmware, SysConfig or BOM edit. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-07 — ADC synchronization evidence update / next action
+
+At starting HEAD `5338115b1d13b3c78cbf0dfa1b3355b988a06eeb`, PR #3 was Open/Draft/Unmerged (1,723 ahead / 2 behind main `3d9c08d701631d4adb2892d56fb4308d08659c0b`); PR #4 was Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763` (28 ahead / 3 behind). Starting-HEAD Push `47774805887` and PR `47774811776` were each inspected once and were in progress. No polling.
+
+New verified TI datasheet evidence: SPRSP61C Rev.C Table 6-12 p.126 establishes per-module ADC clock and per-SOC trigger/ACQPS; differing module settings can cause asynchronous operation. Tables 6-18/6-19 and Figure 6-45 pp.132–133 define aperture/result/interrupt timing and conditional SOC0-first assumptions. Official TRM SPRUIW9C Rev.C is located, but requested Chapter 16 body extraction remains blocked. Do not claim TRM sign-off.
+
+Next: obtain actual TI TRM Chapter 16 body/figures through a verifiable primary-source path; complete §16.5, §16.7, §16.12, §16.13.1–16.13.3 review. Keep all clock/SOC/ACQPS/trigger/DMA/ISR decisions TBD. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
