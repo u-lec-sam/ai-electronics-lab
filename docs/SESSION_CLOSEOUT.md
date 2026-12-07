@@ -377,3 +377,14 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Exact-head Push `47767991772` and PR `47767998907`: both in progress at one-time inspection, 3/9 success and 6 in progress each; no failures observed. No polling.
 - The previous code-bearing HEAD `01d7c184...` was fully CI-verified, 9/9 each. Current documentation HEAD is not CI-complete.
 - No native CAD/firmware changes. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — ADC timing-source review and exact-head closeout
+
+- Verified PR #3 HEAD 13fe251101189f1615a467cdd48b89be68efbf83 (Open/Draft/Unmerged, 1,703 ahead / 2 behind) against main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763 (Open/Draft/Unmerged, 28 ahead / 3 behind). No merge/rebase.
+- Exact-head Push 47768214404: **success 9/9**. PR-event lookup: no run returned; PR CI remains unverified. No polling.
+- KiCad artifact 16037885134 inspected (SHA-256 62bed0a71d66acbba6dc3b8d18fb4d037d07a8730f1118f4912ceaf94cc4ffd8): ERC 8/130; placement DRC 0 geometric violations / 40 unconnected pads / 0 footprint errors. C11 DRC-mode FootprintNeedsUpdate=false; reporter unavailable; naive local-coordinate replacement remains diagnostic-only. Original PCB/library hashes are unchanged.
+- ADC review: three ADC modules with separate S+H circuits support a common-trigger phase-current candidate; VBUS shares ADCA with IA and must be sequential or slower. SOC0-first is conditional in Figure 6-45, not unconditional. Corrected PRESCALE wording to even register encodings (integer divide enumerators 0,2,…,14), ACQPS/sampleWindow requirements, tLAT freshness and conditional DMA stale-result workaround.
+- TI SPRUIW9 Rev.C TRM is officially listed but direct PDF retrieval failed. The accessible datasheet/API/errata evidence is recorded; register-level synchronization/arbitration remains OPEN, and this work is not called TRM-complete.
+- No clock/SOC/ACQPS/trigger/priority/VBUS cadence/firmware/SysConfig/CAD/BOM value selected. Official OPAx320 SBOM437G Rev.G remains blocked; full OPAx320/ADC transient BLOCKED / NOT RUN; no substitute model.
+- **NO-CHARGE / NO STACK / NO POWER**. No local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
