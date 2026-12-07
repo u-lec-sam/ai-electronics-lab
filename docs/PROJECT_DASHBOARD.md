@@ -2024,3 +2024,11 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - F28003x 75 ns minimum sample window only applies for source impedance ≤50 Ω; candidate 100 Ω series resistor alone exceeds this. Actual ADC acquisition, channel mapping, comparator mux state and full analog settling remain TBD.
 - Bias source is not implemented; do not infer it from internal VREFHI. All field-side/MCU-side supplies/returns, phase reference, shunt rating/Kelvin geometry, VBUS divider, connectors, exact footprints and isolation geometry remain TBD.
 - Earlier KiCad ERC/DRC metrics are scoped to candidate SHA 3b79f9d only; no new KiCad artifact on the current docs review. **NO STACK / NO POWER; NO-CHARGE.**
+
+
+## 2026-12-07 — final docs-head verification checkpoint
+
+- Source-backed CTRL-03 ADC review commit a4c5f6af88b37c41214735174a29e7ba15a44774: Push 47724842135 pending; exact PR lookup returned no run. Not polled.
+- Current native CAD blobs unchanged from prior capture. No new KiCad artifact on this docs-only head; historic metrics remain scoped to 3b79f9d.
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged (1,602 ahead / 2 behind at this checkpoint); PR #4 Open/Draft/Unmerged (28 ahead / 3 behind).
+- Final closeout/operator-loop commit will be inspected once for exact-head CI. No repeated polling.
