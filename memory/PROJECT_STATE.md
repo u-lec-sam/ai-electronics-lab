@@ -3189,3 +3189,13 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Previous KiCad metrics are still exact only for candidate 3b79f9d; no new KiCad artifact for this docs-only review. Keep all external fault/supply/return/phase/ADC bias/acquisition/VBUS/connector/footprint/isolation contracts TBD. No arbitrary connections.
 - Next: inspect final docs HEAD and metadata; exact-head Push/PR CI once each only. If queued, do not poll. Continue full ADC input model and resistor-ratio corner analysis using source data.
 - **NO-CHARGE; NO STACK / NO POWER.** No merge/rebase, local access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## Final docs-head checkpoint — 2026-12-07
+
+- PR #3 source-backed CTRL-03 ADC review docs HEAD before this checkpoint: a4c5f6af88b37c41214735174a29e7ba15a44774.
+- Exact Push 47724842135 was pending; exact PR workflow lookup returned no matching run. One-time lookup only; no polling and no inferred success.
+- Native KiCad source blobs were re-fetched and unchanged. ADC budget note, circuit design, Academy 15/16, source register, recursive-improvement, README, dashboard, closeout, memory and operator-loop content are recorded at this HEAD.
+- Compare from a8bd4da5: 13 commits ahead / 0 behind; branch vs main 1,602 ahead / 2 behind. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3/#4 remain Open/Draft/Unmerged.
+- No new KiCad artifact for the docs-only work. Prior ERC/DRC metrics are exact only for candidate 3b79f9d and must not be represented as an artifact generated for a4c5f6 or later.
+- Next final state/operator-loop commit must receive one exact-head Push/PR lookup, without polling.
