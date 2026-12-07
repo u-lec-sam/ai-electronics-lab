@@ -1436,3 +1436,26 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR w
 - All changed files have been re-fetched at this head. The next commit records this checkpoint; then inspect its exact-head Push/PR once and stop without polling.
 - Continue with TI TRM-backed ADC timing, bounded OPA320 model acquisition, and further Chapter 15/CTRL-03 linkage. Keep all SOC/ACQPS/clock/trigger and analog component values unapproved until evidence closes.
 - NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 2026-12-07 — next operator loop: ADC timing-source closure
+
+Start from the actual PR #3 branch head 13fe251101189f1615a467cdd48b89be68efbf83 only if it is still current; refresh refs before doing work. At this checkpoint main is 3d9c08d701631d4adb2892d56fb4308d08659c0b, PR #3 is Open/Draft/Unmerged (1,703 ahead / 2 behind), and PR #4 HEAD is 6b62f195643299283d094d3685bbaa2dbac9d763 (Open/Draft/Unmerged, 28 ahead / 3 behind).
+
+- Exact-head Push 47768214404 completed success 9/9. Exact-head PR-event lookup returned no run; do not claim PR CI success. No polling.
+- KiCad artifact 16037885134, SHA-256 62bed0a71d66acbba6dc3b8d18fb4d037d07a8730f1118f4912ceaf94cc4ffd8: ERC 8/130; placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. C11 DRC-mode FootprintNeedsUpdate false; reporter unavailable; naive untransformed replacement is diagnostic-only. Original PCB/library hashes unchanged.
+- Continue official TI SPRUIW9 Rev.C ADC chapter retrieval and review. Its TI product-page listing is confirmed, but direct PDF retrieval failed in the previous session; do not claim TRM-level verification until the text is actually obtained. Current datasheet/API/errata findings are documented in Chapter 15 §15.1.13 and the experiment note.
+- Specifically close module trigger synchronization/aperture alignment, SOC arbitration and pending-request behavior, ADC clock-domain details, ADCINT/tLAT/tEOC timing, and DMA stale-result conditions against the official TRM and exact F280039C silicon revision.
+- Keep IA=A0 / IB=B0 / IC=C0 common-trigger and VBUS=A1 sequential/slower as candidates only. Do not choose SYSCLK, PRESCALE, ADCCLK, SOC numbers, priority, ACQPS, PWM trigger phase, VBUS cadence, reference mode, DMA/ISR path or timing deadline without source-backed calculation.
+- OPAx320 SBOM437G Rev.G remains blocked; no substitute model; full transient BLOCKED / NOT RUN. No native CAD/firmware/SysConfig/BOM edits unless exact evidence closes all relevant gates.
+- After any changes, update experiment, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop; re-fetch changed files; inspect exact-head Push and PR CI once each, no polling.
+
+Preserve NO-CHARGE / NO STACK / NO POWER. No merge/rebase, local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+~~~text
+Continue AI Electronics Lab from the actual latest GitHub state. Refresh main, PR #3/#4, both branch heads, compare counts, active ADC/CTRL-03/Academy documents and exact-head Push/PR CI once; no polling. Last verified PR #3 HEAD 13fe251101189f1615a467cdd48b89be68efbf83, main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged 1703 ahead / 2 behind; PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763 Open/Draft/Unmerged 28 ahead / 3 behind. Push 47768214404 success 9/9; PR-event lookup returned no run. Artifact 16037885134 SHA-256 62bed0a71d66acbba6dc3b8d18fb4d037d07a8730f1118f4912ceaf94cc4ffd8: ERC 8/130, placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. C11 DRC FootprintNeedsUpdate false, reporter unavailable; original PCB/library SHA-256 unchanged.
+
+Continue official TI SPRUIW9 Rev.C ADC chapter retrieval; PDF download previously failed, so do not claim TRM verification complete. Use SPRSP61C Rev.C, F28003x Driverlib API Guide and SPRZ496E Rev.E for current verified facts. Correct Figure 6-45 ordering assumptions, separate ADC module S+H vs same-module sequential SOC, correct even PRESCALE register encoding interpretation, tLAT result freshness and conditional DMA stale-result workaround. Keep IA=A0/IB=B0/IC=C0 common-trigger and VBUS=A1 sequential/slower candidates only. Do not select clocks, SOC numbers, priority, ACQPS, trigger phase, VBUS cadence, reference, DMA/ISR strategy or PWM deadlines without evidence.
+
+OPAx320 SBOM437G Rev.G remains inaccessible; no substitute; full OPA320/ADC transient BLOCKED / NOT RUN. No CAD/firmware/SysConfig/BOM edits. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+~~~
