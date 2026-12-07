@@ -100,3 +100,13 @@ Remaining TBD: exact ADC channel mapping and CMPSS mux state, bias generator, OP
 - Re-fetched final candidate docs and native CAD files. Native root/CTRL-02/CTRL-03/PCB blobs remain unchanged. The new ADC budget note and Academy/design updates are present.
 - Compare from prior docs head a8bd4da5c49bba8842e87da576908f6241de3fff: 13 commits ahead, 0 behind; branch versus main is 1,602 ahead / 2 behind. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
 - Next final docs/state commit requires its own one-time Push/PR lookup. Do not poll.
+
+
+## Final operator-loop HEAD verification — 2026-12-07
+
+- Final branch HEAD after operator-loop commit: 5c64f3943312204b3f1f3215a01ae896285a680f.
+- Commit metadata: message "Finalize operator loop with latest closeout and ADC budget"; changed docs/ONE_BUTTON_OPERATOR_LOOP.md.
+- Exact-head Push lookup: no run returned. Exact-head PR lookup: no run returned. One-time inspection only; no polling and no inferred pass/fail.
+- Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged, 1,606 ahead / 2 behind. PR #4 Open/Draft/Unmerged, head 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- Re-fetched closeout, memory, operator loop, dashboard, README, recursive protocol, Academy 15/16, source register, ADC budget note, and all native CTRL-01/02/03/PCB files at this HEAD. Native CAD blobs unchanged.
+- Exact KiCad metrics remain scoped to artifact candidate 3b79f9d. No new KiCad artifact on docs-only HEADs. **NO-CHARGE; NO STACK / NO POWER.**
