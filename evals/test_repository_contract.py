@@ -154,5 +154,27 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(required, document)
 
 
+    def test_response_delivery_contract_documents_both_controls_and_limit(self):
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        for document, required in (
+            (operator, "mandatory response-rendering checklist"),
+            (operator, "copy for new chat"),
+            (operator, "one source string, two actions"),
+            (protocol, "response-delivery regression"),
+            (protocol, "cannot prove that a hosted chatgpt response"),
+            (closeout, "repeated missing copy control"),
+        ):
+            with self.subTest(text=required):
+                self.assertIn(required, document)
+
+
 if __name__ == "__main__":
     unittest.main()
