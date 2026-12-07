@@ -1381,3 +1381,12 @@ After verified work, update experiment note, SESSION_CLOSEOUT, PROJECT_STATE and
 ## Immediate next operator cycle — documentation-head refresh
 
 Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR workflow run returned by one-time lookup. The following closeout commit is documentation-only and has not been CI-verified. Start by refreshing the actual branch HEAD, main, PR #3/#4, active documents, and exact-head Push/PR runs once; no polling. Continue CTRL-02/CTRL-03 source-backed circuit implementation and Korean-first Academy Chapter 15 linkage. Keep every unresolved electrical contract TBD and preserve NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-07 — next operator loop after ADC filter analysis
+
+- Current verified starting HEAD: `5e02a60d0b8ed3325e214a6d22e240624868521d`; exact Push `47740802126` and PR-event `47740810480` both success 9/9. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. Refresh actual refs before work; never merge/rebase.
+- New design note: `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md`. 100 Ω / 1 nF is 1.592 MHz; 8.2/10/15 nF produce about 194/159/106 kHz as simple arithmetic only. C growth reduces ideal sample-memory kick but increases external-RC step settling. No value selected and no native CAD changed.
+- Corrected preliminary-design C11 status: refresh parity inconclusive; no tracked C11 edit. Preserve original PCB/library.
+- Next: continue source-backed OPA320 Rev.G acquisition attempt only through official TI sources; if unavailable, keep transient blocked and develop a transparent bounded behavioral testbench specification without substituting a model. Independently close exact ADC pin/mux/CP and SOC sequence; keep pin-20 B10 CP TBD. Extend Chapter 15 linkage to the new filter tradeoff note. Only then consider a disposable simulation comparison of 1 nF vs 8.2/10/15 nF; do not edit tracked schematic until model, settling, phase and stability gates pass.
+- After work, update experiment note, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop; re-fetch all changed docs and inspect exact-head Push/PR CI once, no polling. Preserve NO-CHARGE / NO STACK / NO POWER; no local access, external contact, merge/rebase, physical assembly, routing, energization, motor drive, flashing, HIL or hardware test.
