@@ -3382,3 +3382,13 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Resistor local thermal-gradient bound now covers four independent elements and combines with initial ratio mismatch. Illustrative results are recorded in the experiment note; no resistor MPN/tolerance/ratio/TCR/package/power selected.
 - TI OPAx320 PSpice Rev.G SBOM437G remains listed but archive retrieval failed; no substitute; full OPA320/F28003x transient BLOCKED / NOT RUN. Pin-20 C_P TBD. SPRZ496E Rev.E gates remain. System safe-off/fault reporting UNVERIFIED.
 - NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local/external/physical/hardware activity.
+
+
+## 2026-12-07 — exact current branch refresh and implementation/academy link
+
+- Latest verified branch HEAD at start of this cycle: 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4; main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged 1,645 ahead / 2 behind; PR #4 6b62f195643299283d094d3685bbaa2dbac9d763 Open/Draft/Unmerged 28 ahead / 3 behind. Both latest mergeability metadata true; no merge/rebase.
+- Exact Push 47738111704 and PR 47738119024: success 9/9 each. Scaffold 194 Python tests; PWR eight model tests; C parameter-store and 62-byte payload host tests all passed.
+- Exact KiCad 9.0.8 evidence: 260 full-hierarchy pin mappings / 59 components; 70 PCB mappings / 14 footprints; ERC 8 errors / 130 warnings; placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. Artifact 16025375150 SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45.
+- CTRL-02/03 actual native candidate circuit paths documented against Chapter 15 and Academy traceability. CTRL-02 ISO7741F candidates; CTRL-03 three AMC1300B/OPA320 phase channels and AMC1311B/OPA320 VBUS channel. All external power/return/fault/connector, shunt, ratio, bias, divider, ADC timing and footprint selections remain TBD.
+- Four native CAD blob IDs unchanged. C11 refresh inconclusive, originals unchanged. No tracked CAD edits.
+- TI SBOM437G Rev.G model remains inaccessible; no substitute; full transient BLOCKED / NOT RUN. Pin-20 C_P TBD; SPRZ496E Rev.E gates remain; safe-off/fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER.
