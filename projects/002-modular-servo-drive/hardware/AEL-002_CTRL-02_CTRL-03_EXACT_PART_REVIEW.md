@@ -99,3 +99,8 @@ The earlier “Critical CAD mismatch” and “existing logical AFE block” sta
 - Root `AEL-002_CONTROL_BOARD.kicad_sch` (blob `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`) links both child sheets hierarchically.
 
 The exact KiCad artifact `16017515627` on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. The artifact predates the latest helper/Academy documentation commits and does not validate their exact-head CI. Exact suffixes, footprint land patterns, isolation working voltage/creepage/clearance, isolated supplies/returns, external fault sources, phase reference, ADC bias, VBUS divider and connector/cable contracts remain TBD. No footprint, BOM or product safety approval is implied. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — exact-head artifact reconfirmation
+
+The physical package-mapped symbol capture described above was re-fetched at candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7. The exact-head Push and PR KiCad 9.0.8 artifacts both pass the workflow's staged checks and agree on 3 sheets / 59 components / 141 nets, ERC 8 errors / 130 warnings, and DRC 0 violations / 40 unconnected pads / 0 footprint errors. The eight ERC pins and warning classes are documented in AEL-002_ERC_OPEN_ITEMS.md and the experiment record. This does not convert candidate symbols into approved orderable parts or footprints. All supply/return, external fault, phase reference, bias/acquisition, divider, connector, land-pattern and isolation-geometry gates remain open. **NO STACK / NO POWER**.
