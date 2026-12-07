@@ -842,3 +842,44 @@ F280039C에는 ADC-A/B/C 모듈이 있고 각 모듈은 하나의 sample-and-hol
 - ADC result latch 이전에 읽으면 이전 값이 반환될 수 있다. DMA stale-result erratum과 ADCINT timing을 함께 검증한다.
 
 후보 구조와 검증 항목은 [AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md)에 기록한다. SOC index, priority, trigger phase, PWM rate, SYSCLK/ADCCLK, ACQPS, VBUS cadence는 아직 승인하지 않았다. **NO STACK / NO POWER**.
+
+
+## 15.1.13 ADC 동기 샘플링, SOC 중재와 결과 신선도 검증
+
+### 먼저 직관적으로 이해하기
+
+ADC 모듈은 아날로그 전압을 잠깐 붙잡아 두는 작은 표본 보관소(Sample-and-Hold, S+H)를 가진다. F280039C의 ADCA, ADCB, ADCC는 각각 독립된 S+H 회로를 가진다. 그래서 세 상전류를 서로 다른 모듈에 배치하고 같은 ePWM 이벤트를 보내면 같은 제어 시점의 전류를 얻는 설계가 가능하다.
+
+하지만 ADCA 안의 IA(A0)와 VBUS(A1)는 같은 S+H 회로를 공유한다. 한 모듈의 S+H는 한 순간에 두 전압을 동시에 붙잡을 수 없다. 같은 트리거를 주면 두 변환은 순서대로 진행되고, 별도 느린 트리거를 쓰면 VBUS 측정이 전류 샘플 이벤트와 분리된다.
+
+### SOC는 변환 대기표다
+
+SOC(Start of Conversion)는 ADC에 “어느 입력을 언제 측정할지” 등록하는 요청이다. 한 ADC 모듈에 여러 SOC 요청이 동시에 들어오면 우선순위 규칙이 다음 요청을 선택한다. Round-robin은 대기 요청을 순환하며 선택하고, high-priority SOC는 순환 대기열보다 우선한다.
+
+TI 데이터시트 Figure 6-45의 SOC0→SOC1 예시는 무조건적인 순서 규칙이 아니다. 다른 변환/대기 SOC가 없고 round-robin 포인터가 SOC0를 선택하는 조건이 명시되어 있다. Driverlib은 all-round-robin, all-high-priority, SOC0부터 특정 SOC까지 high-priority인 정책을 제공한다. 따라서 ADC_PRI_SOC0_HIPRI는 검토 가능한 정책 후보지만, 실제 펌웨어 설정은 pending SOC와 deadline 분석 후 결정해야 한다.
+
+### 샘플 창과 결과 레지스터
+
+- 샘플 창은 t_SH=(ACQPS+1)×T_SYSCLK이다.
+- 샘플 창은 최소 한 ADCCLK 주기 이상이어야 한다.
+- TI의 75 ns 최소 조건은 입력 소스 저항 R_S≤50 Ω일 때의 조건이다. CTRL-03의 100 Ω series placeholder와 증폭기 출력 임피던스가 있으므로 이 값을 그대로 채택하면 안 된다.
+- S+H가 끝났다고 결과 레지스터가 즉시 새 값으로 바뀌는 것은 아니다. t_LAT 전에 읽으면 이전 변환값을 얻을 수 있다.
+
+### PRESCALE의 “짝수”는 분주비가 아니라 레지스터 코드
+
+SPRZ496E Rev.E는 fractional ADCCLK divider 성능 저하를 피하기 위해 짝수 ADCCTL2.PRESCALE 값을 권고한다. Driverlib의 정수 분주 열거형은 DIV1부터 DIV8까지 각각 레지스터 코드 0, 2, 4, 6, 8, 10, 12, 14에 대응한다. 따라서 “짝수 분주비를 선택한다”는 설명은 틀리다. 짝수인 것은 레지스터 인코딩이며, 실제 분주비에는 1, 3, 5, 7도 포함된다. 이 설계에서는 클록 요구사항이 정해지지 않았으므로 어떤 값도 선택하지 않는다.
+
+### DMA stale-result 주의는 조건부다
+
+ADCINT가 결과 레지스터 갱신보다 먼저 발생할 수 있다. 그러나 TI의 DMA stale-result advisory는 late interrupt, PRESCALE>2, ADCINT에 의해 트리거된 DMA, 다른 값을 읽지 않은 즉시 결과 읽기, DMA가 유휴 상태였다는 조건이 모두 겹칠 때의 문제다. 이 경우 TI는 dummy DMA transaction을 먼저 수행한 뒤 두 번째 DMA 채널에서 실제 결과를 읽는 방법을 제시한다. 해당 advisory는 CPU ISR, CLA task, CPU polling 경로는 영향을 받지 않는다고 명시한다.
+
+### AEL-002의 현재 후보와 미결정 항목
+
+- IA=A0 / IB=B0 / IC=C0: ADCA/B/C에 각각 배치하고 공통 ePWM 트리거를 주는 동시 샘플링 후보.
+- VBUS=A1: ADCA S+H를 IA와 공유하므로 순차 또는 저속 별도 트리거 후보.
+- SOC 번호, priority, trigger phase, SYSCLK, PRESCALE/ADCCLK, ACQPS, VBUS cadence, reference mode, ADCINT/DMA/ISR 방식은 모두 TBD.
+- 세 ADC의 동일 시점 aperture alignment는 TRM과 실제 generated configuration으로 확인해야 한다. 현재 확보된 자료만으로 zero-skew를 주장하지 않는다.
+- TI F28003x TRM SPRUIW9 Rev.C는 공식 제품 문서로 목록화되어 있으나 이번 세션에서 PDF 원문 확보가 실패했다. 이 절은 데이터시트/API/errata 교차검토이며 TRM 검증 완료가 아니다.
+- 공식 OPAx320 SBOM437G Rev.G가 확보되기 전까지 전체 OPA320/ADC transient는 BLOCKED / NOT RUN이다.
+
+**학습 핵심:** ADC 설정은 단순히 SOC 번호를 정하는 작업이 아니다. 입력 정착, S+H 자원, SOC 중재, 결과 latch, 인터럽트, DMA/ISR, PWM 업데이트 deadline을 하나의 시간 예산으로 묶어야 한다. **NO STACK / NO POWER**.
