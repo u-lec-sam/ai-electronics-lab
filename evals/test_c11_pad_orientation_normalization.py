@@ -36,8 +36,8 @@ class C11PadOrientationNormalizationTests(unittest.TestCase):
         pads = pad_map(fp)
         self.assertEqual(set(pads), {"1", "2"})
         expected = {
-            "1": {"xy": ["-0.925", "0"], "net": ["7", "ADC_VREFHI_TBD"], "uuid": "f4002000-0000-4000-8000-000000000201"},
-            "2": {"xy": ["0.925", "0"], "net": ["3", "AGND"], "uuid": "f4002000-0000-4000-8000-000000000202"},
+            "1": {"xy": ["-0.925", "0"], "net_code": "7", "net_name": "ADC_VREFHI_TBD", "uuid": "f4002000-0000-4000-8000-000000000201"},
+            "2": {"xy": ["0.925", "0"], "net_code": "3", "net_name": "AGND", "uuid": "f4002000-0000-4000-8000-000000000202"},
         }
         for number, pad in pads.items():
             self.assertEqual(pad[2:4], ["smd", "roundrect"])
@@ -48,7 +48,9 @@ class C11PadOrientationNormalizationTests(unittest.TestCase):
             self.assertEqual(child(pad, "layers")[1:], ['"F.Cu"', '"F.Mask"', '"F.Paste"'])
             self.assertEqual(child(pad, "roundrect_rratio")[1], "0.25")
             self.assertIsNone(child(pad, "drill"))
-            self.assertEqual(child(pad, "net")[1:], expected[number]["net"])
+            net = child(pad, "net")
+            self.assertEqual(net[1], expected[number]["net_code"])
+            self.assertEqual(value(net[2]), expected[number]["net_name"])
             self.assertEqual(value(child(pad, "uuid")[1]), expected[number]["uuid"])
         library_path = board_path.parent / "AEL_Passives.pretty" / "C_0805_2012Metric.kicad_mod"
         library = parse_sexpr(library_path.read_text(encoding="utf-8"))
