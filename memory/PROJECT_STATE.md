@@ -3226,3 +3226,14 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Native KiCad source blobs unchanged. No net/source/value/footprint/PCB changes.
 - Next: derive full OPA320 + ADC RON/CH/CP acquisition transient and resistor-network ratio tracking requirements; map exact MCU ADC pins/CMPSS states only from TI sources; obtain exact gate-driver source data before defining safe-off matrix. Keep all unverified contracts TBD.
 - NO-CHARGE; NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 2026-12-07 — post-analysis commit checkpoint
+
+- Latest PR #3 HEAD before this closeout note: 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed (docs-only engineering update); PR #3 Open/Draft/Unmerged, 1,611 ahead / 2 behind.
+- Exact-head Push 47726418065 and PR 47726423659 on SHA 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed were both in progress at one-time inspection. No polling.
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #4 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind.
+- Latest KiCad artifact is exact Push parent 2b550f8 artifact, not 5e1e1ca. Native root/CTRL-02/CTRL-03/PCB blobs were re-fetched at 5e1e1ca and remain unchanged; parent artifact metrics therefore remain attributable only to unchanged native CAD: ERC 8/130, DRC 0 violations / 40 unconnected pads / 0 footprint errors, 3 sheets / 59 components / 141 nets.
+- Two new engineering notes and Academy/source/portal updates were committed. ADC pin/CMPSS state, ACQPS, bias, resistor tolerance/MPN, shunt rating/Kelvin, OPA stability, RC target, VBUS divider, gate-driver MPN/default, independent disable, isolated supplies/returns, fault polarity and trip latency remain TBD.
+- Next continuation: refresh exact branch and inspect 5e1e1ca Push/PR once; then continue full OPA320 + F28003x ADC acquisition transient and ratio tracking requirements. Do not poll.
+- NO-CHARGE; NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.

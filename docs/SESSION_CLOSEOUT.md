@@ -140,3 +140,14 @@ Remaining TBD: exact ADC channel mapping and CMPSS mux state, bias generator, OP
 - No arbitrary bias/supply/pull-up/pull-down/PWR_FLAG/divider/ground tie was added.
 
 NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/rebase, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — post-analysis documentation commit and next CI baseline
+
+- The technical analysis commit 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed was pushed to PR #3; it adds two design notes and updates 11 related docs/Academy/portal files. Native KiCad root/CTRL-02/CTRL-03/PCB blobs remain unchanged.
+- After that commit, exact-head Push run 47726418065 and PR run 47726423659 were each inspected once for SHA 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed. Both were in progress at inspection; no polling.
+- PR #3 is Open/Draft/Unmerged at 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed, 1,611 ahead / 2 behind main. PR #4 remains Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- The latest available KiCad artifact is from parent SHA 2b550f8a9afe4801f60c266b05f21c5724c5f5dc. Because this subsequent commit changes documentation only and all four native CAD blob SHAs were re-fetched unchanged, the artifact remains evidence for those unchanged CAD files, not a new KiCad run on 5e1e1ca.
+- Exact-head parent artifact metrics: KiCad 9.0.8; 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors. Push artifact ZIP SHA-256 3b674f9d83c01c4bbcd975fe0ad4c210fca7fd863d7b32b5cd027173df7341a6.
+- Current 5e1e1ca CI outcome is not yet known; inspect each run once on the next continuation and do not poll.
+- No merge/rebase. NO-CHARGE. NO STACK / NO POWER.

@@ -173,3 +173,8 @@ On candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7, exact Push run 477223
 ### CTRL-03 ADC interface review (2026-12-07)
 
 The current CTRL-03 analog-to-ADC path has a source-backed engineering review in projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. The 100 Ω / 1 nF ADC placeholder has an ideal first-order pole of 1.592 MHz, which does not match the separate 100–200 kHz initial anti-alias assumption. The F28003x 75 ns sample-window minimum is conditional on source impedance ≤50 Ω; the current 100 Ω series placeholder does not meet that condition. No schematic values were changed. Bias, exact ADC channels, RC, acquisition window, shunt rating, VBUS divider and isolation interfaces remain TBD. **NO STACK / NO POWER**.
+
+ 
+## Latest branch checkpoint — 2026-12-07
+
+PR #3 latest inspected HEAD is 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed (docs-only design/Academy update). Its exact Push run 47726418065 and PR run 47726423659 were in progress at one-time inspection. The latest KiCad report is from parent SHA 2b550f8a9afe4801f60c266b05f21c5724c5f5dc; all native CAD blobs are unchanged in 5e1e1ca, but the parent artifact is not a new CI result for 5e1e1ca.

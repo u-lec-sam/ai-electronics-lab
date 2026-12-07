@@ -2053,3 +2053,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Independent ±1% four-resistor tolerance illustration gives ~32.49 dB ideal network CMRR and ~0.863-A shunt-equivalent offset under assumed AMC gain 8.2 and 5-mΩ shunt. No tolerance/MPN selected.
 - ISO7741F: default LOW only while enabled; EN LOW=Hi-Z; VCCO unpowered=undetermined. Current EN1/EN2 LOW therefore does not prove gate safe-off. Gate-driver default input, independent disable, isolated supply UVLO, fault polarity and trip latency remain TBD.
 - NO-CHARGE; NO STACK / NO POWER. No merge/rebase, local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — latest docs-only HEAD and CI status
+
+- PR #3 latest inspected HEAD 5e1e1ca4c54cd2eb70eb563c4967a8fe6afc15ed; 1,611 ahead / 2 behind main; Open/Draft/Unmerged.
+- PR #4 6b62f195643299283d094d3685bbaa2dbac9d763; 28 ahead / 3 behind main; Open/Draft/Unmerged. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Exact-head Push 47726418065 and PR 47726423659 on 5e1e1ca were each inspected once and both were in progress. No polling.
+- 5e1e1ca changes docs only. The four native CAD blobs remain unchanged from 2b550f8. The latest KiCad artifact remains the parent exact-head Push artifact ID 16018672485, ZIP SHA-256 3b674f9d83c01c4bbcd975fe0ad4c210fca7fd863d7b32b5cd027173df7341a6: 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors.
+- Current SHA CI has no completed result at last inspection. Do not transfer parent CI conclusion to the docs-only commit.
