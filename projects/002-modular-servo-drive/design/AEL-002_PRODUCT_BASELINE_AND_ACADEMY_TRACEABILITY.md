@@ -176,3 +176,13 @@ The same exact-head KiCad job completed netlist export, hierarchical ERC, DRC, C
 - Baseline DRC: 1 C11 `lib_footprint_mismatch`, 40 unconnected pads, 0 footprint errors. The disposable orientation-normalized copy clears the C11 mismatch, with 40 unconnected pads unchanged; this is not yet the post-change tracked-board DRC result.
 
 The C11 tracked-board correction is recorded in commit `31a45d3907836300810eb137c2a07a231febe8ac`; only the two serialized pad angles changed. Exact final-head KiCad/Scaffold confirmation is pending on Push `47719280711` and PR `47719283163`. Do not transfer the pre-change artifact's DRC count to the updated board.
+
+
+
+## 2026-12-07 — exact native capture and post-C11 KiCad evidence
+
+The native root project links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. KiCad 9.0.8 hierarchical netlist evidence: **3 sheets, 59 components, 141 nets**. CTRL-02/03 are functional candidate captures only. Gate-driver fault sources, isolated supplies/returns, phase reference, HV divider, connector contracts, exact orderable suffixes and land patterns remain unresolved; no arbitrary drivers, pull-ups, PWR_FLAGs, divider values or ground ties are to be added.
+
+On exact SHA `5990230b6925f4bf32b029b8278b3170f4d97453`, the KiCad artifact reports DRC **0 violations / 40 unconnected pads / 0 footprint errors**, C11 mismatch **0**, and pcbnew `FootprintNeedsUpdate=false`. Hierarchical ERC remains **8 errors / 130 warnings**; this is staged/incomplete electrical capture, not a clean ERC. The same report confirms the tracked C11 correction; the disposable experiment's baseline and candidate are both clean, with pad-local geometry and all 11 graphics equal and original PCB/library hashes unchanged. Push/PR workflows for this SHA failed in scaffold and in the experiment guard because the regression code still assumed the pre-correction mismatch; a two-file helper/test correction is committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`, with exact-head CI pending at last inspection. This is not yet a validated fix.
+
+The 40 unconnected pads are the intentional placement-only checkpoint. No copper, routing, board stack-up, BOM approval, physical assembly, energization, motor drive, HIL or hardware testing is authorized. **NO STACK / NO POWER**.
