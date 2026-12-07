@@ -3210,3 +3210,19 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - All changed documentation and native KiCad sheets/PCB re-fetched at 5c64f39; native blobs unchanged. The new CTRL-03 ADC budget and Academy work are present.
 - No KiCad artifact generated for this docs-only HEAD. ERC/DRC figures remain valid only for candidate 3b79f9d's exact artifacts. Do not report them as new 5c64f39 metrics.
 - Next documentation/state commit requires its own exact-head Push/PR lookup once, no polling.
+
+
+## 2026-12-07 — exact-head CI and CTRL-02/03 model update
+
+- Current PR #3 HEAD: 2b550f8a9afe4801f60c266b05f21c5724c5f5dc; parent 6f0767387d19a1ec4d2fdd0d9fe53352b56a1f46; PR #3 Open/Draft/Unmerged, 1,610 ahead / 2 behind main.
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind.
+- Exact Push 47725056031: 8/9 jobs successful at one-time inspection; MNA compare still in progress. Exact PR 47725061618: 9/9 jobs success. No polling.
+- Exact-head Push KiCad artifact 16018672485, ZIP SHA-256 3b674f9d83c01c4bbcd975fe0ad4c210fca7fd863d7b32b5cd027173df7341a6: ERC 8/130; DRC 0 violations / 40 unconnected pads / 0 footprint errors; 3 sheets / 59 components / 141 nets. Eight ERC pins U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2; warnings 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label.
+- C11 disposable-copy report: source board/library SHA-256 unchanged; DRC mismatch 0; FootprintNeedsUpdate=false; pads and graphics preserved. Separate library-refresh disposable copy remains inconclusive (mismatch 0→1); no tracked source modified.
+- Added AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md and AEL-002_CTRL02_FAILSAFE_CONTRACT.md. Updated circuit basis, Academy 14/15/16, source register, recursive protocol, README/dashboard/closeout.
+- ADC model: CP=3.3–11.6 pF by PZ channel/CMPSS state; simplified previous-channel 3.3-V step gives ~24.3–24.5mV initial charge-sharing (~30 LSB) with 1nF external C and 7.5pF CH. Simplified two-cap estimate ~29.3ns to 0.5 LSB is not ACQPS. 75ns remains conditional on RS≤50Ω.
+- Independent ±1% resistor tolerance example: network CMRR ~32.49dB; ~0.863A equivalent current error under explicit AMC gain 8.2 / 5mΩ assumptions. No tolerance grade or MPN selected.
+- ISO7741F: default LOW only while enabled; EN LOW=Hi-Z; VCCO unpowered=undetermined. Current EN1/EN2 LOW does not prove gate safe-off. External gate-driver input default, independent disable, isolated supply/UVLO, fault polarity and trip latency remain TBD.
+- Native KiCad source blobs unchanged. No net/source/value/footprint/PCB changes.
+- Next: derive full OPA320 + ADC RON/CH/CP acquisition transient and resistor-network ratio tracking requirements; map exact MCU ADC pins/CMPSS states only from TI sources; obtain exact gate-driver source data before defining safe-off matrix. Keep all unverified contracts TBD.
+- NO-CHARGE; NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware test.

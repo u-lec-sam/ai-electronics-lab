@@ -110,3 +110,33 @@ Remaining TBD: exact ADC channel mapping and CMPSS mux state, bias generator, OP
 - Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged, 1,606 ahead / 2 behind. PR #4 Open/Draft/Unmerged, head 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
 - Re-fetched closeout, memory, operator loop, dashboard, README, recursive protocol, Academy 15/16, source register, ADC budget note, and all native CTRL-01/02/03/PCB files at this HEAD. Native CAD blobs unchanged.
 - Exact KiCad metrics remain scoped to artifact candidate 3b79f9d. No new KiCad artifact on docs-only HEADs. **NO-CHARGE; NO STACK / NO POWER.**
+
+
+## 2026-12-07 — refreshed HEAD, exact CI and source-backed CTRL-02/03 review
+
+### Repository and PR state
+- Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 agent/ael-002-48v-modular-servo-brief: HEAD 2b550f8a9afe4801f60c266b05f21c5724c5f5dc, Open/Draft/Unmerged, 1,610 ahead / 2 behind main.
+- PR #4 agent/mandatory-session-closeout: HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind main.
+- PR #3 commit message: "Synchronize operator loop with final closeout state"; parent 6f0767387d19a1ec4d2fdd0d9fe53352b56a1f46.
+- No merge or rebase.
+
+### Exact-head CI and KiCad evidence
+- Push run 47725056031, event=push, head_sha=2b550f8...: last one-time job inspection showed 8/9 successful; resistive-zero-event-mna-compare was still in progress. No polling.
+- PR run 47725061618, event=pull_request, head_sha=2b550f8...: completed success, all 9 jobs successful.
+- Exact-head Push KiCad artifact ID 16018672485; ZIP SHA-256 3b674f9d83c01c4bbcd975fe0ad4c210fca7fd863d7b32b5cd027173df7341a6. KiCad 9.0.8: 3 sheets / 59 components / 141 nets (netlist); ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors. ERC open pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label.
+- C11 disposable-copy evidence: board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063; library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27; both unchanged before/after. KiCad 9.0.8 pad numbers/nets/geometry and graphics preserved; DRC mismatch count 0; FootprintNeedsUpdate=false. Separate disposable library-refresh comparison changed mismatch 0→1 and is inconclusive; tracked source remained read-only.
+- Do not merge historic candidate 3b79f9d metrics with this current artifact; current exact-head artifact now has its own evidence.
+
+### Engineering changes committed in this session
+- Added AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md: F28003x PZ CP by pin/CMPSS state; conditional two-capacitor channel-step charge-sharing; simplified settling estimate; resistor-ratio tolerance corner table.
+- Added AEL-002_CTRL02_FAILSAFE_CONTRACT.md: ISO7741F Rev.K enable/default truth table, VCC loss states, timing and external gate-driver safe-off requirements.
+- Updated circuit design basis, Academy Chapters 14–16, source review register, recursive improvement protocol, README, dashboard, closeout, PROJECT_STATE and operator loop.
+- No native KiCad schematic/PCB values, nets, sources, grounds, footprints or geometry changed.
+
+### Key unresolved design boundaries
+- ADC pin/CMPSS mapping, ACQPS, SYSCLK/ADCCLK, bias source, OPA output load/stability, filter target/values, resistor MPN/tolerance/ratio tracking, shunt MPN/thermal/pulse rating/Kelvin geometry and VBUS divider remain TBD.
+- ISO7741F default LOW applies only when receiver output is enabled. EN LOW means Hi-Z; VCCO unpowered means undetermined. Gate-driver MPN/input default/independent disable, isolated supply/UVLO, fault source/polarity and hardware shutdown latency remain TBD.
+- No arbitrary bias/supply/pull-up/pull-down/PWR_FLAG/divider/ground tie was added.
+
+NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/rebase, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.

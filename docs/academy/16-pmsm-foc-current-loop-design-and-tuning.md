@@ -1148,3 +1148,12 @@ At the design note's 16-kHz PWM assumption, the ideal single-pole phase at 16 kH
 F28003x SPRSP61C Rev.C specifies a 75-ns minimum acquisition window only for source impedance ≤50 Ω; the present 100-Ω series placeholder does not meet that stated condition. The actual acquisition window must include the full OPA output impedance/bandwidth, external R/C, ADC R_ON/C_H/C_P, channel-to-channel step, ACQPS/ADCCLK and PWM quiet-window constraints. Do not claim 75-ns acquisition or close the phase-delay budget until that model is complete. See projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md.
 
 No ADC or PWM configuration is released; channel mapping, bias, RC, reference mode and timing remain TBD. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — 센서 ratio mismatch가 FOC 전류 오차로 들어오는 경로
+
+FOC 전류 루프의 PI gain을 정교하게 계산해도 ADC 앞단에서 공통모드 전압이 차동 오차로 변환되면 실제 id/iq feedback에는 offset과 scale error가 들어간다. 네 저항 차동 증폭기의 ratio mismatch는 AMC1300B 출력 공통모드를 출력 오차로 변환할 수 있다. 이 오차는 Clarke/Park 변환 뒤에도 사라지지 않으며, 전류 offset과 토크 추정 오차에 영향을 줄 수 있다.
+
+현재 10 kΩ/6.98 kΩ 네트워크의 독립 ±1% resistor tolerance를 가정한 worst-corner 예시는 약 0.863 A shunt-equivalent offset(5 mΩ assumed)이다. 이 숫자는 부품 선택 결과가 아니고, 실제 shunt MPN, resistor ratio tracking, temperature, AMC gain/offset, ADC calibration을 포함하지 않는다. 따라서 실제 전류 센서 체인에서 확보한 오차 예산 없이 PI current-loop stability나 torque accuracy를 검증했다고 주장하지 않는다.
+
+ADC S+H settling, sample timestamp, PWM quiet-window, channel skew 및 analog filter phase delay를 함께 모델링해야 한다. 자세한 식과 corner table은 AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md를 기준으로 한다.

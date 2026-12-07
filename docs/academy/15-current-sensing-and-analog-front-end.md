@@ -744,3 +744,20 @@ TI SPRSP61C Rev.C의 75 ns 최소 sample window는 R_S≤50 Ω 조건이다. 현
 실제 ADC pin mapping과 comparator mux state를 정한 후 전체 회로 모델로 worst-case channel step과 반복 샘플을 검증한다. 그 전에는 ACQPS, RC 값, filter delay 또는 ADC accuracy를 확정하지 않는다.
 
 **현재 결론:** CTRL-03은 package-mapped schematic candidate다. Bias generator, field-side/MCU-side supplies, ADC channel mapping, exact resistor tolerance, RC, shunt thermal rating, VBUS divider, connector와 isolation geometry는 여전히 TBD. **NO STACK / NO POWER**.
+
+
+## 15.1.8 ADC sample capacitor: channel switching and charge sharing
+
+ADC 핀은 단순히 전압계를 연결한 입력이 아니다. 변환이 시작되면 내부 sample-and-hold(S+H) 커패시터가 입력에 연결되어 충전된다. 내부 커패시터가 직전 채널의 전압을 가지고 있다면 새 채널과 전하를 나누며 순간적인 입력 교란이 생긴다.
+
+현재 후보의 외부 capacitor 1 nF, F28003x 3.3-V reference mode의 내부 CH=7.5 pF, ADC pin CP=3.3–11.6 pF를 넣은 1차 계산은 3.3-V full-scale 채널 전환에서 약 24.3–24.5 mV, 즉 30 LSB 정도의 초기 교란을 보여준다. 이 값은 직전 채널 full-scale 차이와 charge-sharing만 고려한 단순 예시다. OPA320의 출력 임피던스·대역폭, RON, ACQPS, PWM quiet window와 실제 sample-capacitor 초기 상태를 포함한 결과가 아니다.
+
+**핵심:** 0.5 LSB 정착은 내부 ADC 커패시터만의 문제가 아니다. 외부 증폭기, 직렬 저항, 외부 capacitor, ADC pin capacitance, 이전 채널, 실제 획득 시간의 합성 응답이다. 75 ns는 source impedance ≤50 Ω 조건에 묶여 있으므로 현재 100 Ω placeholder에 그대로 적용하지 않는다.
+
+## 15.1.9 네 저항 차동 증폭기: 비율 공차가 만드는 공통모드 오차
+
+차동 증폭기의 네 저항은 각 부품의 절대 공차만으로 평가하면 안 된다. 두 저항비가 서로 다르면 AMC1300B의 출력 공통모드 전압이 차동 출력 오차로 변환된다.
+
+10 kΩ/6.98 kΩ 후보의 nominal ratio는 0.698이다. 네 저항이 각각 독립 ±1%라고 가정한 계산 예시에서는 이상적 network CMRR이 약 32.49 dB까지 낮아질 수 있다. AMC1300B gain 8.2와 가정된 5 mΩ shunt를 이용한 조건부 환산은 약 0.863 A equivalent offset이다. 이는 실제 측정 오차 예측이 아니라, discrete tolerance를 임의 선택하지 말아야 하는 이유를 보여주는 모델이다.
+
+정확한 ratio tolerance, ratio tracking over temperature, resistor network MPN, shunt MPN/TCR, AMC gain/offset, bias accuracy와 ADC error가 정해질 때 전체 오차 예산을 닫는다. 계산과 가정은 AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md에 기록한다.

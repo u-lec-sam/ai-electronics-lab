@@ -197,3 +197,10 @@ When a native CAD design evolves, never leave an older “current state” claim
 ## 2026-12-07 — schematic target versus placeholder arithmetic gate
 
 For every analog interface, compare the stated bandwidth/settling target with the actual native R/C placeholders using explicit equations before accepting the capture. A placeholder is not an implementation of a target merely because it is labelled “anti-alias.” Include the op-amp output impedance and load, MCU ADC input model, S+H acquisition window, previous-channel charge state, signal/noise bandwidth and control-loop phase delay. Record numeric inconsistencies without silently changing tracked values. Re-fetch the native schematic at the final SHA and keep unapproved values marked assumption/TBD.
+
+
+## 2026-12-07 — fail-safe truth tables and analog ratio corners
+
+A digital isolator's default output is not automatically a system safe state. For every gate-control interface, enumerate input open, input-side supply loss, output-side supply loss, UVLO transition, EN disable, MCU reset and gate-driver unpowered states. Distinguish LOW from High-Z and undetermined. A safe-off claim requires the downstream gate-driver input behavior and an independent disable path to be source-backed.
+
+For precision analog paths, evaluate ratio tolerance corners, not only nominal resistor values. Convert the resulting common-mode coefficient into output error and, only with explicitly stated gain/shunt assumptions, input-referred current error. Keep the assumed tolerance scenarios separate from selected MPNs. Include ADC pin capacitance, previous-channel charge state, external capacitor, series resistance, ADC RON/CH and amplifier dynamics in the acquisition model. A simplified RC estimate is a diagnostic, never an ACQPS selection.

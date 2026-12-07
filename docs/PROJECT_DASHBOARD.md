@@ -2039,3 +2039,17 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - PR #3 HEAD 5c64f3943312204b3f1f3215a01ae896285a680f; exact Push and PR lookups returned no matching run. No polling.
 - PR #3 Open/Draft/Unmerged, 1,606 ahead / 2 behind main. PR #4 Open/Draft/Unmerged, 28 ahead / 3 behind. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
 - Final docs and native KiCad files re-fetched; native blobs unchanged. No new KiCad artifact for this docs-only HEAD. Prior KiCad metrics remain scoped to 3b79f9d.
+
+
+## 2026-12-07 — exact HEAD 2b550f8 CI, KiCad artifact and engineering continuation
+
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 HEAD 2b550f8a9afe4801f60c266b05f21c5724c5f5dc (1,610 ahead / 2 behind); PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763 (28 ahead / 3 behind). Both Open/Draft/Unmerged.
+- Exact-head Push run 47725056031: last inspected with 8/9 jobs successful and resistive-zero-event-mna-compare still in progress. Do not poll.
+- Exact-head PR run 47725061618: success, 9/9 jobs. Its head_sha is 2b550f8...
+- Push KiCad 9.0.8 artifact ID 16018672485, ZIP SHA-256 3b674f9d83c01c4bbcd975fe0ad4c210fca7fd863d7b32b5cd027173df7341a6: ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors. Eight ERC pins remain U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes remain 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label.
+- C11 disposable-copy evidence: KiCad 9.0.8; pad numbers 1/2 and local pad geometry preserved; board/library source SHA-256 unchanged; DRC mismatch count 0; FootprintNeedsUpdate=false. A separate library-refresh disposable copy still showed mismatch 0→1 and remains inconclusive; no tracked source was modified.
+- Added ADC charge-sharing / resistor-ratio analysis and ISO7741F safe-off contract. No native schematic/PCB values or wiring changed.
+- CTRL-03 1-nF/100-Ω ADC placeholder simplified model: initial channel-step charge-sharing about 24.3–24.5 mV (~30 LSB) under the stated previous-channel assumption; simplified 2-cap model estimates ~29.3 ns to 0.5 LSB, not an ACQPS selection. 75-ns minimum remains conditional on source impedance ≤50 Ω.
+- Independent ±1% four-resistor tolerance illustration gives ~32.49 dB ideal network CMRR and ~0.863-A shunt-equivalent offset under assumed AMC gain 8.2 and 5-mΩ shunt. No tolerance/MPN selected.
+- ISO7741F: default LOW only while enabled; EN LOW=Hi-Z; VCCO unpowered=undetermined. Current EN1/EN2 LOW therefore does not prove gate safe-off. Gate-driver default input, independent disable, isolated supply UVLO, fault polarity and trip latency remain TBD.
+- NO-CHARGE; NO STACK / NO POWER. No merge/rebase, local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.

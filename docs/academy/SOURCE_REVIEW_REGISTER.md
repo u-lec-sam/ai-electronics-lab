@@ -1236,3 +1236,19 @@ Push artifact ZIP SHA-256: 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e
 | Difference-amplifier ratio | Native CTRL-03 design note / schematic, 10 kΩ and 6.98 kΩ pairs | Ideal matched-ratio differential gain k=0.698; mismatch creates common-mode conversion A_CM=(b-a)/(1+b) | Values/tolerance/ratio tracking/bias source remain unapproved |
 
 Full calculation and assumptions: projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. All source links and limitations are recorded there.
+
+
+## 2026-12-07 — CTRL-03 ADC settling / resistor ratio and CTRL-02 fail-safe sources
+
+| Claim / interface | Primary source and exact locator | Verified statement | Design boundary |
+|---|---|---|---|
+| F28003x ADC pin capacitance | TI SPRSP61C Rev.C, Table 6-14 p.129 | PZ ADC pin CP varies by channel and CMPSS comparator mux state; examples range 3.3–11.6 pF | Exact IA/IB/IC/VBUS pins and mux state remain TBD |
+| ADC source/sample model | TI SPRSP61C Rev.C, Table 6-13 p.129 | 3.3-V internal-reference mode RON=860 Ω, CH=7.5 pF, nominal RS=50 Ω | The 75-ns minimum sample window is conditional on RS≤50 Ω; actual ACQPS not selected |
+| Charge sharing / settling method | TI SPRACT6A Rev.A §1.1 p.3 and §2 pp.6–12 | Driver/filter and ADC S+H capacitor dynamics both affect settling; typically target 0.5 LSB | Current 1-nF/100-Ω calculation is a simplified model, not proof of acquisition |
+| OPA320 capacitive load | TI SBOS513F Rev.F §7.3.8 p.19 | Capacitive load with output impedance can reduce phase margin; stability depends on noise gain, configuration and load | Actual OPA output network and stability remain unverified |
+| ISO7741F enable/default behavior | TI SLLSEP4K Rev.K Table 4-1 pp.4–5 and Table 7-2 p.29 | F suffix default LOW applies when receiver is enabled; EN LOW forces Hi-Z; VCCO unpowered gives undetermined output | Current EN1/EN2 LOW means outputs Hi-Z; external gate-driver safe-off not proven |
+| ISO7741F default and enable timing | TI SLLSEP4K Rev.K §5.16 p.20 | tDO 0.1–0.3 µs from VCC<1.7 V; F suffix Hi-Z→HIGH 3.2–8.5 µs and Hi-Z→LOW 17–30 ns at 3.3-V supply | Component timing only; complete gate-off latency requires gate-driver, supply and trip-path budget |
+
+Detailed calculations and open contracts:
+- projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md
+- projects/002-modular-servo-drive/design/AEL-002_CTRL02_FAILSAFE_CONTRACT.md

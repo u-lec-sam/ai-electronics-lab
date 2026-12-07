@@ -386,3 +386,21 @@ Key findings:
 - The 1.65-V internal VREFHI output in the F28003x 3.3-V ADC range is not automatically a valid bias generator. Bias source implementation, accuracy, noise, impedance and startup behavior remain TBD.
 
 No values, sources, footprints, grounds or PCB wiring were changed. Exact ADC pin mapping, CMPSS mux state, ADC clock/reference mode, bias source, OPA loading, RC, shunt MPN/thermal rating and VBUS divider remain unresolved. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — ADC S+H charge-sharing and resistor-ratio corner analysis
+
+- Added AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md.
+- F28003x PZ ADC CP is channel/CMPSS-mux dependent (3.3–11.6 pF in the cited Table 6-14 examples). Exact ADC pins and mux states remain TBD.
+- Conditional two-capacitor charge-sharing estimate using CF=1 nF, CH=7.5 pF, CP=3.3–11.6 pF and a previous-channel full-scale 3.3-V step: about 24.29–24.49 mV initial node disturbance (30.1–30.4 ideal 12-bit LSB). A simplified 100 Ω + 860 Ω model gives about 29.3 ns to 0.5 LSB, but excludes OPA320 dynamics and is not an ACQPS selection.
+- The 75-ns datasheet sample-window floor remains conditional on source impedance ≤50 Ω; current 100-Ω series placeholder does not meet that condition.
+- Independent resistor tolerance corners for the 10-kΩ/6.98-kΩ four-resistor network show that even illustrative ±1% discrete tolerances can yield ~32.49 dB ideal network CMRR and ~0.863-A shunt-equivalent error under the explicitly assumed AMC1300B gain 8.2 and 5-mΩ shunt. No tolerance grade or MPN selected.
+- No schematic values, sources, grounds, footprints or PCB data changed.
+
+## 2026-12-07 — ISO7741F output-enable and safe-off contract
+
+- Added AEL-002_CTRL02_FAILSAFE_CONTRACT.md based on TI ISO774x Rev.K (Aug. 2026).
+- Important distinction: ISO7741F default LOW applies when input is open or VCCI is unpowered and the output is enabled. EN LOW forces Hi-Z; VCCO unpowered means output undetermined.
+- Current CTRL-02 candidate ties EN1/EN2 LOW, therefore outputs are Hi-Z. This does not prove gate-driver safe-off. The exact gate-driver input bias/default, independent disable path, isolated supply UVLO/sequencing, fault source/polarity and hardware trip latency remain TBD.
+- TI 3.3-V timing includes tDO 0.1–0.3 µs after VCC falls below 1.7 V; ISO7741F Hi-Z→HIGH 3.2–8.5 µs and Hi-Z→LOW 17–30 ns. These are component timing, not complete system shutdown latency.
+- No external pull-up/down, power source, fault source, ground tie or schematic wiring added.
