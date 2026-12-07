@@ -89,3 +89,14 @@ Derived checks:
 Remaining TBD: exact ADC channel mapping and CMPSS mux state, bias generator, OPA loading, resistor ratio tolerance, filter values and settling, shunt MPN/thermal/pulse rating/Kelvin geometry, field-side supplies/returns, phase reference, VBUS divider, connectors, exact footprints and isolation geometry.
 
 **NO-CHARGE. NO STACK / NO POWER.** No physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final documentation-head CI checkpoint — 2026-12-07
+
+- Final source-backed engineering/documentation commit before this checkpoint: a4c5f6af88b37c41214735174a29e7ba15a44774.
+- Exact-head Push run 47724842135: pending at its one-time inspection.
+- Exact-head PR workflow lookup: no matching run returned.
+- No polling. No pass/fail inference for this SHA. The earlier 3b79f9d success remains scoped to that earlier candidate.
+- Re-fetched final candidate docs and native CAD files. Native root/CTRL-02/CTRL-03/PCB blobs remain unchanged. The new ADC budget note and Academy/design updates are present.
+- Compare from prior docs head a8bd4da5c49bba8842e87da576908f6241de3fff: 13 commits ahead, 0 behind; branch versus main is 1,602 ahead / 2 behind. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Next final docs/state commit requires its own one-time Push/PR lookup. Do not poll.
