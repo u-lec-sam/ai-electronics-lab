@@ -122,3 +122,86 @@ AMC1300B nominal gain 8.2, OPA difference gain 0.698, VCM=1.49 V, shunt=5 mΩ를
 4. TI, *AMC1300 Precision, ±250-mV Input, Reinforced Isolated Amplifier*, SBAS895D Rev.D, Table 5 p.3 and §7.9: https://www.ti.com/lit/ds/symlink/amc1300.pdf
 
 **분류:** 데이터시트 값은 DATASHEET_LIMIT / DATASHEET_NOMINAL, 위 계산은 MODEL_DERIVED, tolerance 및 5 mΩ 환산은 명시적 AEL_ASSUMPTION이다.
+
+
+## 2026-12-07 exact-HEAD research addendum — full PZ pin/mux audit and transient-model boundary
+
+### 1. Exact 100-pin PZ ADC pin and CMPSS cross-reference
+
+Primary source: TI SPRSP61C Rev. C, Table 5-1 pp.16–19, Table 6-14 pp.129–130, Figure 6-37 p.116. The following is a package-pin cross-reference only. It does **not** allocate IA/IB/IC/VBUS, select a CMPSS instance, or establish any HPMXSEL/LPMXSEL register value.
+
+| 100-PZ pin | ADC channel(s) / alternate function | CMPSS pin functions or analog-mux group | C_P pF, comparator disabled / enabled |
+|---:|---|---|---:|
+| 14 | A6 | CMPSS1 HP2 / LP2 | 3.2 / 5.7 |
+| 15 | B2, C6 | CMPSS3 HP0 / LP0 | 3.9 / 6.4 |
+| 16 | B3; VDAC | CMPSS3 HN0, HP3, LN0, LP3; VDAC alternate | 75 / 77.5 |
+| 17 | A2, B6, C9 | CMPSS1 HP0 / LP0 | 4.1 / 6.6 |
+| 18 | A3, B9, C7 | A3: CMPSS3 HP5 / LP5; B9/C7 are shown in the analog mux grouping | 3.3 / 5.8 |
+| 19 | A14, B14, C4 | CMPSS3 HP4 / LP4 | 3.8 / 6.3 |
+| 20 | A11, B10, C0 | CMPSS1 HN1, HP1, LN1, LP1 | **TBD — source label conflict below** |
+| 21 | B12, C2 | CMPSS3 HN1, HP1, LN1, LP1 | 3.6 / 6.1 |
+| 22 | A1, B7; DACB_OUT alternate | CMPSS1 HP4 / LP4 | 7.4 / 9.9 |
+| 23 | A0, B15, C15; DACA_OUT alternate | CMPSS3 HP2 / LP2 | 9.1 / 11.6 |
+| 28 | A12, C5 | A12: CMPSS2 HN1, HP1, LN1, LP1; C5 is also in the CMPSS2 analog mux group | A12 3.4 / 5.9; C5 3.6 / 6.1 |
+| 29 | C1 | CMPSS4 HP2 / LP2 | 3.0 / 5.5 |
+| 30 | B11 | CMPSS4 HP5 / LP5 | 3.0 / 5.5 |
+| 31 | A7, C3 | CMPSS4 HN1, HP1, LN1, LP1 | 3.8 / 6.3 |
+| 32 | B5 | CMPSS1 HP5 / LP5 | 3.5 / 6.0 |
+| 35 | A5 | CMPSS2 HP5 / LP5 | 3.5 / 6.0 |
+| 36 | A4, B8 | CMPSS2 HP0 / LP0 | 3.8 / 6.3 |
+| 37 | A8 | CMPSS4 HP4 / LP4 | 4.1 / 6.6 |
+| 38 | A9 | CMPSS2 HP2 / LP2 | 3.1 / 5.6 |
+| 39 | B4, C8 | CMPSS4 HP0 / LP0 | 3.8 / 6.3 |
+| 40 | A10, B1, C10 | CMPSS2 HN0, HP3, LN0, LP3 | 4.7 / 7.2 |
+| 41 | B0, C11 | CMPSS2 HP4 / LP4 | 4.1 / 6.6 |
+| 42 | C14 | CMPSS4 HN0, HP3, LN0, LP3 | 4.2 / 6.7 |
+
+**Source discrepancy — do not silently normalize:** Table 5-1 pp.17–18 identifies the pin-20 group as A11/B10/C0, while Table 6-14 p.130 prints A11/B11/C0 with C_P = 4.0/6.5 pF. Table 5-1 separately identifies B11 at pin 30. Therefore the 4.0/6.5-pF row is **not** assigned to B10 or pin 20 in this design record. Keep pin-20 C_P unresolved pending TI errata/clarification or another authoritative source. This is a source-table alias conflict, not permission to choose a different pin.
+
+Comparator-enabled C_P values are the datasheet's comparator-enabled condition; they do not by themselves specify which CMPSS high/low mux selector is programmed. The exact HPMXSEL/LPMXSEL field values, comparator instance, ADC module/channel, pin mux mode, and simultaneous ADC/CMPSS use remain TBD.
+
+### 2. Acquisition-window semantics and bounded two-capacitor submodel
+
+TI SPRSP61C Rev. C Table 6-18 defines t_SH = (ACQPS + 1) × SYSCLK period and notes that the sample capacitor is captured approximately 5 ns before the end of the S+H window. ACQPS is per SOC. The sample window must also be at least one ADCCLK cycle. No ACQPS is selected here.
+
+For 3.3-V internal-reference mode, Table 6-13 gives R_ON = 860 Ω, C_H = 7.5 pF, and nominal source impedance R_S = 50 Ω; Table 6-14 supplies pin-dependent C_P. The 75-ns minimum in the ADC operating-conditions table is conditional on R_S ≤ 50 Ω. The current 100-Ω series-resistor placeholder alone exceeds that condition, before adding amplifier output impedance and interconnect. Thus 75 ns is not a valid default for this candidate network.
+
+For transparent comparison only, the existing placeholder C_F = 1 nF, R_SER = 100 Ω, full-scale prior-channel step ΔV = 3.3 V, C_H = 7.5 pF, R_ON = 860 Ω, and PZ C_P values can be reduced to the following switched-capacitor submodel:
+
+- Initial instantaneous charge-sharing disturbance: ΔV_0 = C_H × ΔV / (C_F + C_P + C_H).
+- Equivalent capacitance during the simplified switch-closing transient: C_EQ = C_H × (C_F + C_P) / (C_F + C_P + C_H).
+- First-order time constant: τ = (R_SER + R_ON) × C_EQ. This deliberately treats the amplifier as an ideal source behind the explicit 100-Ω placeholder; OPA320 closed-loop dynamics and frequency-dependent output impedance are not included.
+- Illustrative 0.5-LSB threshold for a 3.3-V, 12-bit conversion: V_ERR = 3.3 / (2 × 4096) = 0.4028 mV.
+- Simplified settling estimate: t_0.5LSB = τ × ln(ΔV_0 / V_ERR).
+
+Across the sourced PZ C_P range 3.0–77.5 pF, this submodel gives ΔV_0 ≈ 24.49–22.81 mV, τ ≈ 7.147–7.150 ns, and t_0.5LSB ≈ 29.36–28.86 ns. These are MODEL_DERIVED estimates under a stated previous-channel initial condition, not measured results, not an ACQPS recommendation, and not a complete OPA320+ADC simulation. Channel sequence matters: TI SPRACT6A and SPRACV0A describe S+H charge memory and muxed-sample channel-step behavior; actual previous sample voltage and sequence must be represented in the eventual model.
+
+### 3. OPA320 dynamic model requirements and current blocker
+
+TI SBOS513F Rev. F specifies 20-MHz GBW, 10-V/µs slew rate, and unity-gain 2-V step settling of 0.25 µs to 0.1%, 0.32 µs to 0.01%, and 0.5 µs to 0.0015% under the datasheet test conditions. It lists 47° phase margin at 5-V supply and 50-pF capacitive load; the capacitive-load section says unity-gain stability with a pure capacitive load is approximately up to 1 nF, and shows 10–20-Ω series isolation as one technique to reduce overshoot/ringing. These values are not interchangeable with the present difference-amplifier configuration or the 100-Ω + 1-nF ADC network. TI's ADC-drive application section discusses ADC sampling rates up to 1 MSPS; F28003x datasheet maximum sample-rate entries reach 4 MSPS under specified clock conditions. No rate compatibility is inferred without the actual configured rate and full circuit model.
+
+TI product page lists the OPAx320 PSpice Model Rev. G (SBOM437G). The model ZIP retrieval was attempted but was not accessible through the current download route; no model file was imported and no SPICE transient was run. Therefore the full OPA320 closed-loop + series network + F28003x R_ON/C_H/C_P switched-capacitor transient remains **not yet simulated**. The next engineering step is to obtain and inspect the official SBOM437G model through an accessible source, verify model revision/pin mapping, then simulate (a) startup/bias settling, (b) full-scale and small channel-to-channel steps in both polarities, (c) repeated same-channel sampling, (d) worst sourced C_P/comparator states, (e) OPA output recovery/current and phase-margin/load cases, and (f) 0.5-LSB/system-error settling against each candidate SOC window. Do not substitute a one-pole approximation for this full model.
+
+### 4. Resistor-ratio tracking contract (not an MPN selection)
+
+For the existing nominal ratio k = 6.98 kΩ / 10 kΩ = 0.698, define the two difference-amplifier ratios as a = R2/R1 and b = R4/R3. The ideal common-mode transfer coefficient is:
+
+A_CM = (b − a) / (1 + b).
+
+Thus the relevant matching requirement is the tracking error between the two ratios, not merely the individual absolute tolerance of four independent resistors. For small mismatch around a ≈ b ≈ k, A_CM ≈ (b − a)/(1 + k), and network CMRR is approximately 20 log10(A_D / |A_CM|) for the actual differential gain A_D. This is resistor-network CMRR only; OPA320 intrinsic CMRR, AMC1300B gain/offset, bias source, ADC reference/offset/gain, PCB leakage and temperature gradients remain separate error terms.
+
+For a defined common-mode voltage ceiling V_CM,max and allocated output common-mode error V_ERR,CM,max, the symbolic acceptance condition is:
+
+|b − a| ≤ V_ERR,CM,max × (1 + b) / V_CM,max.
+
+Temperature tracking must also bound the difference between the two ratio TCRs; to first order, ratio drift is proportional to k × (TCR_b − TCR_a) × ΔT. No numeric error budget, ratio tolerance, ratio-TCR limit, resistor MPN, shunt, or VBUS divider is approved. Keep them TBD until the system common-mode range, current accuracy budget, temperature range, source impedance and exact part data are known.
+
+### 5. Exact schematic and CI evidence at parent HEAD
+
+At parent SHA 26dc11823ede7e01cd2f5053d1c65bd4f2d3c107, the exact-head Push and PR CI runs both completed successfully: Push 47726637564 (9/9 jobs) and PR 47726643564 (9/9 jobs). The Push KiCad 9.0.8 artifact is ID 16019039906, ZIP SHA-256 57a3105786e3a49dd52e35e40753428ec67dc13c628050ae4b26c52bb825a915. It contains 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 geometry violations / 40 unconnected pads / 0 footprint errors. The four native CAD blobs were re-fetched at this HEAD and are unchanged: root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5, CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb, CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b, PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. The artifact's C11 library-refresh disposable-copy comparison remains inconclusive (mismatch 0→1); original board/library hashes are unchanged. No native CAD file was modified.
+
+### 6. Safety truth table cross-check retained
+
+TI ISO774x Rev. K Table 7-2 p.29 confirms: with VCCI/VCCO powered and EN high/open, normal input logic is transferred; an open INx selects the F-suffix default LOW; VCCI unpowered with VCCO powered and EN high/open selects default LOW; EN low forces output Z (high impedance); VCCO unpowered makes output undetermined. A strongly driven input can weakly power a floating VCC through the protection diode and cause an undetermined output. This is an isolator logic truth table, not a complete gate-driver safe-off proof. Current EN1/EN2 LOW therefore means Hi-Z, not guaranteed LOW. Gate-driver MPN/input default, independent hardware disable, output-side supply/UVLO, gate discharge behavior, fault polarity, trip path and total shutdown latency all remain TBD.
+
+**No schematic/PCB changes, no new nets, values, grounds, flags, pull-ups/down, bias source, or footprints were made. NO-CHARGE. NO STACK / NO POWER.**

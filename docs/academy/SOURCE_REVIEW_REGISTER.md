@@ -1252,3 +1252,18 @@ Full calculation and assumptions: projects/002-modular-servo-drive/design/AEL-00
 Detailed calculations and open contracts:
 - projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md
 - projects/002-modular-servo-drive/design/AEL-002_CTRL02_FAILSAFE_CONTRACT.md
+
+
+## 2026-12-07 — F28003x PZ mapping, source discrepancy, and complete OPA/ADC model requirements
+
+| Claim / interface | Primary source and exact locator | Verified statement | Design boundary |
+|---|---|---|---|
+| F280039C 100-PZ ADC/CMPSS package mapping | TI SPRSP61C Rev.C, Table 5-1 pp.16–19 and Figure 6-37 p.116 | Package pins 14–42 carry the listed ADC A/B/C aliases and CMPSS input alternatives; the full pin cross-reference is in AEL-002_CTRL03_ADC_SETTLING_AND_RATIO_CORNERS.md | Pin cross-reference only; IA/IB/IC/VBUS assignments and HPMXSEL/LPMXSEL register values remain TBD |
+| Pin-20 channel alias conflict | TI SPRSP61C Rev.C, Table 5-1 pp.17–18 vs Table 6-14 p.130 | Table 5-1 says A11/B10/C0; Table 6-14 prints A11/B11/C0; Table 5-1 separately lists B11 at pin 30 | Do not transfer 4.0/6.5-pF C_P to B10/pin 20; keep pin-20 C_P unresolved pending authoritative clarification |
+| 100-PZ ADC input capacitance | TI SPRSP61C Rev.C, Table 6-14 pp.129–130 | C_P is pin-dependent and comparator-state-dependent; B3/VDAC is 75/77.5 pF, much higher than the other listed channels | Do not treat 3.3–11.6 pF as the complete PZ range; actual selected pin and comparator state are TBD |
+| ACQPS semantics | TI SPRSP61C Rev.C, Table 6-18 p.133 | t_SH=(ACQPS+1)×SYSCLK period; sample capacitor capture is about 5 ns before end of S+H window | ACQPS is per SOC; no value selected |
+| OPA320 transient model | TI SBOS513F Rev.F, Table 6.7 p.8, §7.3.8 p.19, §8.1.4 p.24 | 20-MHz GBW, 10-V/µs SR, specified step settling; capacitive-load stability depends on gain/configuration/layout/load; ADC-drive application discusses up to 1 MSPS | No OPAx320 PSpice model was retrieved; full switched-capacitor transient is not yet simulated |
+| ADC channel memory | TI SPRACT6A Rev.A §§1.1, 2; TI SPRACV0A Rev.A §A.2.3–A.2.4 p.37 | Multiplexed S+H capacitor can retain prior-channel voltage; sequence and prior conversion affect charge sharing | Model both step polarities and actual SOC order; simplified two-cap estimate is not complete proof |
+| Difference-amplifier ratio tracking | Ideal difference-amplifier relation, cross-checked against current 10-kΩ / 6.98-kΩ nominal pair values | A_CM=(b−a)/(1+b); ratio-to-ratio tracking, not individual tolerance alone, sets common-mode conversion | Symbolic budget only; MPN, ratio tolerance and TCR tracking remain TBD |
+| ISO7741F default / enable | TI SLLSEP4K Rev.K, Table 7-2 p.29 | F suffix default LOW applies for enabled outputs; EN LOW forces Z; VCCO unpowered output is undetermined | Not a complete gate-off proof; gate-driver default and independent disable remain TBD |
+

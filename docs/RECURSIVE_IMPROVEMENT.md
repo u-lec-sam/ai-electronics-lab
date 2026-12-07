@@ -204,3 +204,20 @@ For every analog interface, compare the stated bandwidth/settling target with th
 A digital isolator's default output is not automatically a system safe state. For every gate-control interface, enumerate input open, input-side supply loss, output-side supply loss, UVLO transition, EN disable, MCU reset and gate-driver unpowered states. Distinguish LOW from High-Z and undetermined. A safe-off claim requires the downstream gate-driver input behavior and an independent disable path to be source-backed.
 
 For precision analog paths, evaluate ratio tolerance corners, not only nominal resistor values. Convert the resulting common-mode coefficient into output error and, only with explicitly stated gain/shunt assumptions, input-referred current error. Keep the assumed tolerance scenarios separate from selected MPNs. Include ADC pin capacitance, previous-channel charge state, external capacitor, series resistance, ADC RON/CH and amplifier dynamics in the acquisition model. A simplified RC estimate is a diagnostic, never an ACQPS selection.
+
+
+## 2026-12-07 — exact-head verification and source-backed continuation
+
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 agent/ael-002-48v-modular-servo-brief: HEAD 26dc11823ede7e01cd2f5053d1c65bd4f2d3c107, Open/Draft/Unmerged, 1,612 ahead / 2 behind, 192 changed files.
+- PR #4 agent/mandatory-session-closeout: HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind, 10 changed files.
+- Exact-head CI inspected once per run, no polling: PR #3 Push 47726637564 success 9/9; PR #3 PR 47726643564 success 9/9; PR #4 Push 47721468007 success 2/2; PR #4 PR 47721473264 success 2/2.
+- Exact PR #3 Push artifact 16019039906, ZIP SHA-256 57a3105786e3a49dd52e35e40753428ec67dc13c628050ae4b26c52bb825a915: KiCad 9.0.8, 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors. C11 refresh comparison inconclusive; source board/library hashes unchanged.
+- Re-fetched native CAD blob SHAs remain root e5e20988baa8b3299ce3f2c768c663b5d2c270a5, CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb, CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b, PCB 829e1ad6262d2393179ed3f40c51d44f942d8375.
+- Source review found the pin-20 alias conflict: SPRSP61C Table 5-1 says A11/B10/C0; Table 6-14 says A11/B11/C0; B11 is separately pin 30. C_P for pin 20/B10 remains TBD; do not silently assign 4.0/6.5 pF.
+- New source-backed PZ pin/CMPSS cross-reference and updated switched-capacitor submodel were added to the ADC settling note. With C_P included, the explicit simplified model gives 22.81–24.49 mV initial charge sharing and 28.86–29.36 ns to 0.5 LSB across the sourced C_P range. It excludes OPA320 dynamics and is not ACQPS.
+- OPAx320 PSpice Model Rev.G SBOM437G is listed on TI product page, but download retrieval failed. No SPICE run is claimed. Full OPA320 + F28003x ADC transient remains next work.
+- Ratio tracking is now specified symbolically: A_CM=(b−a)/(1+b) and |b−a|≤V_ERR,CM,max×(1+b)/V_CM,max; no numeric budget or resistor MPN/tolerance/TCR selected.
+- ISO7741F Rev.K truth table retained: enabled F-default LOW, EN LOW=Hi-Z, VCCO unpowered=undetermined. No complete gate-driver safe-off claim.
+- No native CAD changes. No merge/rebase, local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. NO-CHARGE; NO STACK / NO POWER.
+- Next: obtain official OPAx320 model through an accessible route; implement a transparent switched-capacitor transient model with real SOC sequence and pin-specific C_P; resolve TI pin-20 alias conflict from authoritative TI evidence; keep every unverified pin/mux/ACQPS/bias/MPN/shunt/VBUS/gate-driver/supply/return/fault/timing/connector/footprint/isolation item TBD.
