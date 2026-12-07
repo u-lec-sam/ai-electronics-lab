@@ -30,3 +30,9 @@
 - Continue source-backed design/Academy work while PR #3 CI is running; do not idle-poll.
 - 40 unrouted pads are the placement-only checkpoint. No copper, stack-up, fabrication, power-up or hardware validation.
 - **NO-CHARGE; NO STACK / NO POWER.** No local-device access, external contact, physical assembly, energization, motor drive, flashing, HIL or hardware testing.
+
+
+
+## Final pre-closeout commit checkpoint
+
+After the initial closeout content was created, PR #3 reached pre-closeout HEAD `e77e431f6aa95f2dcd9ace2b1a78767221874d66`. Exact Push run `47722193931` was pending and the exact-head PR lookup returned no run. The subsequent memory-state commit is `62e80fa0ce1c399f6b3255aaef7d6ae9361d20da`; it is a new SHA and requires its own one-time Push/PR lookup. No results transfer across SHAs. PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. **NO STACK / NO POWER**.
