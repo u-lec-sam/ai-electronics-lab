@@ -250,3 +250,48 @@ Exact final documentation HEAD Push run `47737147545` was returned as pending; t
 The four native CAD Git blob SHA-1s were re-fetched at `f6ec2d54...` and are unchanged: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`.
 
 No new component values or CAD changes. SBOM437G retrieval remains blocked; no substitute. Pin-20 C_P TBD; SPRZ496E Rev.E gates remain. Resistor MPN/tolerance/ratio/TCR TBD. System safe-off and fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER. No merge/rebase or physical/hardware activity.
+
+
+## 13. 2026-12-07 exact-head CI completion and four-element thermal-gradient bound
+
+### Exact branch refresh
+
+- PR #3 actual branch agent/ael-002-48v-modular-servo-brief and PR metadata both point to e83f8c6907f4a5edd7765d9cd7c0ef791177ab87. PR #3 remains Open / Draft / Unmerged. GitHub's refreshed metadata now reports mergeable=true (the earlier mergeable=false value is stale); no merge was attempted.
+- Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b. Compare: PR #3 1,641 ahead / 2 behind. PR #4 agent/mandatory-session-closeout remains Open / Draft / Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- Exact-commit Push run 47737235317 and PR-event run 47737242115 were each inspected once; both completed success, all 9/9 jobs success. No polling.
+- PWR validation passed in both events. PWR-01 ideal analytical invariants passed. PWR-02 averaged dq-loop invariants passed (id_error_A=-0.00060919584). Eight host regression tests passed: nominal current/bus ripple, voltage sensitivity, capacitor headroom/excess energy, invalid bus-window rejection, negative-regeneration rejection, zero-regeneration energy, averaged current loop, and operating point. These are analytical/model/host tests only, not physical or switched-capacitor validation.
+- KiCad 9.0.8 exact Push artifact 16024617109, ZIP SHA-256 76930172639707e5d070e25dca6debc8473758d21c0ff75c5aa945c9b434740b: https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/47737235317/artifacts/16024617109. Full hierarchy: 260 pin-to-net assignments across 59 components, U1 package pins 1–100 present. PCB mapping: 70 exported schematic assignments match PCB pad nets across 14 footprints; no copper routing.
+- ERC: 138 total = 8 errors / 130 warnings. Warning categories include 24 dangling global labels and 103 off-grid endpoints; do not describe this as clean ERC. Placement PCB DRC: 0 DRC violations, 40 unconnected pads, 0 footprint errors. It is still unrouted and not manufacturable.
+- C11 disposable refresh remains inconclusive: lib_footprint_mismatch 0 before / 1 after; pcbnew DRC-mode FootprintNeedsUpdate=false, but optional WX_STRING_REPORTER is unavailable. Orientation normalization separately passes pad geometry and all 11 graphics parity on disposable copies. Original PCB SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 remain unchanged. No tracked CAD edits.
+
+### Four-independent-resistor local-temperature worst case
+
+Let a=R2/R1, b=R4/R3, and delta=b/a-1. For four independently heated resistors, first-order ratio mismatch is:
+
+~~~text
+delta(T) ≈ delta0
+          + alpha4*DeltaT4 - alpha3*DeltaT3
+          - alpha2*DeltaT2 + alpha1*DeltaT1
+~~~
+
+For a conservative symmetric bound |alpha_i| <= alpha_max and |DeltaT_i| <= DeltaT_max, the first-order thermal contribution is bounded by 4*alpha_max*DeltaT_max. An exact independent-corner bound for each fractional resistance change x=alpha_max*DeltaT_max is:
+
+~~~text
+delta_thermal,max = ((1+x)/(1-x))^2 - 1
+~~~
+
+If the initial ratio mismatch delta0 aligns with the thermal error, combine exactly as delta_total=(1+delta0)*(1+delta_thermal)-1. The following are sensitivity examples only: assume alpha_max=25 ppm/°C, delta0=100 ppm, k=0.698, V_CM=1.49 V, and a 3.3-V / 12-bit ADC (0.8057 mV/LSB). Each resistor's local temperature offset is independently allowed to reach ±DeltaT_max; this is deliberately more conservative than a matched, thermally coupled network.
+
+| Per-element |ΔT| bound | Thermal-only mismatch | Total mismatch incl. 100 ppm initial | Ideal CM output error | Ideal ADC LSB |
+|---:|---:|---:|---:|---:|
+| ±10°C | 1,000.5 ppm | 1,100.6 ppm | 673.8 µV | 0.836 |
+| ±25°C | 2,503.1 ppm | 2,603.4 ppm | 1.593 mV | 1.977 |
+| ±50°C | 5,012.5 ppm | 5,113.0 ppm | 3.125 mV | 3.879 |
+
+The network coefficient is A_CM=k*delta/[1+k*(1+delta)]; error is |V_CM*A_CM|. These figures do not assert that the design sees these temperature differences or that 25 ppm/°C is the chosen resistor TCR. The bound assumes independent worst-sign TCR/temperature corners and ignores thermal coupling. Replace it only with manufacturer-guaranteed ratio tolerance/tracking TCR and a defensible per-element thermal map. Keep MPN, tolerance, ratio grade, TCR, package, power and thermal field TBD. This remains resistor-only ideal math, not a total AFE error budget.
+
+### Official model and design gates
+
+- Rechecked TI's official OPA320 page: it lists OPAx320 PSpice Model (Rev. G), SBOM437G.ZIP, 30 KB. The official Download link resolves to https://www.ti.com/lit/zip/SBOM437, but the retrieval route and direct download still fail. No ZIP bytes, archive hash, model inspection or import. No substitute. Full OPA320 + F28003x switched-capacitor transient remains BLOCKED / NOT RUN.
+- Pin-20 C_P remains TBD: do not resolve the SPRSP61C Rev.C package/mux vs Table 6-14 alias conflict without authoritative TI evidence. SPRZ496E Rev.E silicon-revision-0 ADC/CMPSS/DMA/ePWM errata remain design and firmware gates.
+- System safe-off and fault reporting remain UNVERIFIED. Preserve native CAD and all TBDs. NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
