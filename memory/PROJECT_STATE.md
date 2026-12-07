@@ -3442,3 +3442,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Candidate phase-current sampling: IA/A0, IB/B0, IC/C0 on ADCA/B/C SOC0 with common ePWM trigger; TI states ADC modules each have one S+H and duplicated modules can sample simultaneously.
 - VBUS/A1 shares ADCA with IA/A0, so it must be sequential (candidate SOC1) or use a slower separate trigger. Candidate ADCA SOC0 high priority is not approved.
 - SOC index, priority, ePWM event, SYSCLK/ADCCLK, ACQPS, reference mode, VBUS cadence and DMA/ISR timing remain TBD. No firmware or native CAD changed.
+
+
+## Current exact docs HEAD — 2026-12-07
+
+- PR #3 HEAD `b29d5195efcb7b8e635c5543e19d472a5408cae2`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; 1,694 ahead / 2 behind. PR #3 Open/Draft/Unmerged. PR #4 `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind, Open/Draft/Unmerged.
+- Exact-head Push `47767816021`: in progress at one-time inspection, 4/9 jobs completed success and 5 in progress. Exact-head PR `47767823088`: in progress, 3/9 success and 6 in progress. No failures observed; no polling.
+- This docs HEAD includes the ADC channel/CMPSS mapping and SOC scheduling proposal, Academy §§15.1.11–15.1.12, traceability and C11 diagnostic-method correction. Do not transfer the previous HEAD's completed CI to this SHA.
+- Previous code-bearing HEAD `01d7c18461d594cde66a1e08ea827996c1eef746` remains verified: Push/PR 9/9 success each. No native CAD changes in the later docs commits.
