@@ -187,3 +187,9 @@ For each exact SHA/event, inspect Push and pull_request once; if a run exists, i
 ## 2026-12-07 — CAD experiment and regression-fixture failure separation
 
 When a CI run contains both a domain-validation job and a scaffold regression failure, inspect them independently. A successful KiCad artifact can prove a disposable CAD experiment even when the overall workflow fails; it does not make the full exact-head CI green. Conversely, a fixture/parser unit-test failure does not invalidate a separately completed KiCad artifact. Fix the smallest demonstrated fixture defect, then rerun the full exact-head suite. For a CAD mutation, use the passing disposable experiment as the evidence gate, make only the approved property-level change, and add a regression that reads the tracked native CAD file and asserts all required preserved properties. Re-fetch the exact tracked file and inspect commit diff before claiming the change is limited.
+
+
+
+## 2026-12-07 — versioned evidence and supersession rule
+
+When a native CAD design evolves, never leave an older “current state” claim unqualified. Keep historical measurements with their exact SHA/run, but add an explicit supersession note at the current summary and update active dashboards/registers to the latest artifact. Distinguish (1) logical architecture, (2) physical package pin-mapped symbols, (3) footprint/land-pattern approval, (4) PCB placement/routing, and (5) hardware validation. Evidence at one layer cannot be promoted to the next. For ERC, reconcile the active open-pin allowlist and warning classes to the exact artifact; preserve older counts only as historical records. Re-fetch every changed native file and doc at the final branch HEAD before recording its blob SHA.
