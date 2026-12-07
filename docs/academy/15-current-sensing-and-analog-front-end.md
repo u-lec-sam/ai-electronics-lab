@@ -899,3 +899,50 @@ ADCINT가 결과 레지스터 갱신보다 먼저 발생할 수 있다. 그러�
 현재 검색·열람 경로로 문서의 판본과 목차 위치는 확인했지만, 이 절들의 본문/그림 추출은 아직 완료되지 않았다. 그러므로 “TRM 동기화 규칙 검증 완료”라고 말하면 안 된다. 다른 C2000 제품군 또는 다른 TI MCU의 동기화 규칙을 F280039C에 그대로 옮기지 않는다.
 
 본문과 그림을 확보한 뒤 각 ADC 모듈의 clock/trigger lockstep 조건, SOC 번호와 pending 요청의 영향, ACQPS 일치 조건, simultaneous sampling의 idle 조건을 확인한다. 그 전까지 모든 구체 설정값은 TBD이며 기존 후보 배치도 승인된 설계가 아니다.
+
+
+## 15.1.15 ADC 동기화 검증 — 데이터시트에서 확인된 선행 조건 (2026-12-07)
+
+이번 검토에서 TI F28003x 데이터시트 **SPRSP61C Rev.C**의 ADC 원문 §6.13.3.1~§6.13.3.2.4를 직접 확보했다. 이것은 TRM SPRUIW9C 본문 검토를 대신하지 않지만, TRM 본문을 기다리는 동안 동기화 판단에 필요한 전제와 시간 정의를 명확히 한다.
+
+### A. ADC 설정은 모듈 공통과 SOC별 설정으로 나뉜다
+
+데이터시트 Table 6-12(인쇄 p.126)는 다음을 구분한다.
+
+| 항목 | 설정 범위 | 동기화에 주는 의미 |
+|---|---|---|
+| ADC clock | ADC 모듈별 | 모듈별 clock 설정이 다르면 비동기 동작 가능 |
+| Trigger source | SOC별 | 세 모듈에 같은 이벤트를 연결했는지 확인 필요 |
+| Acquisition window | SOC별 | 각 SOC의 ACQPS가 다르면 sample aperture가 달라질 수 있음 |
+| EOC location | ADC 모듈별 | 모듈별 EOC 선택을 별도로 검토 |
+| Burst mode | ADC 모듈별 | 모듈 간 설정 차이가 비동기 원인이 될 수 있음 |
+| Reference source | 모든 모듈 공통 선택 | 내부/외부 reference 선택이 모듈별 독립이라고 가정하지 않음 |
+
+TI는 표의 주석에서 이 설정들을 ADC 모듈마다 다르게 기록하면 ADC들이 비동기로 동작할 수 있다고 명시하고, 동기/비동기 판정은 TRM §16.13.1을 보라고 지시한다. 따라서 **공통 ePWM trigger 하나만으로 동기 샘플링이 보장된다고 말할 수 없다.** 모듈 clock, 각 SOC trigger, acquisition-window 구성이 함께 검증되어야 한다.
+
+### B. sample aperture와 result latch는 서로 다른 시점이다
+
+SPRSP61C Rev.C Table 6-18/6-19 (인쇄 pp.132–133):
+
+- tSH: S+H window 길이. tSH = (ACQPS + 1) × SYSCLK period. ACQPS는 SOC별 설정이므로 SOC마다 tSH가 달라질 수 있다. 실제 샘플 전압은 S+H window 끝보다 약 5 ns 앞서 capture된다고 명시한다.
+- tLAT: S+H 종료 후 결과가 ADCRESULTx에 latch될 때까지의 지연. 그 전에 결과 레지스터를 읽으면 **이전 변환값**을 읽는다.
+- tEOC: S+H 종료부터 다음 ADC 변환의 S+H window가 시작될 수 있을 때까지의 시간. 다음 샘플이 이전 결과 latch보다 먼저 시작될 수도 있다.
+- tINT: ADCINT flag 설정 시점. INTPULSEPOS=1이면 EOC와 일치하고, INTPULSEPOS=0이면 기본적으로 S+H 종료 시점에 놓이며 ADCINTCYCLE.OFFSET으로 지연 조정할 수 있다. ISR/DMA read가 result latch보다 빠르면 이전 값을 읽을 수 있다.
+
+Table 6-19의 SYSCLK-cycle 예시는 PRESCALE encoding 0,2,4,6,8,10,12,14에 따라 tEOC 11,21,31,41,51,61,71,81 cycles 및 tLAT 13,23,34,44,55,65,76,86 cycles를 제시한다. 이 숫자는 clock 구성별 데이터시트 값이며, 프로젝트 SYSCLK/PRESCALE 미확정 상태에서 임의의 실제 시간으로 환산하지 않는다.
+
+### C. SOC0→SOC1 예제는 명시적인 전제 조건을 갖는다
+
+SPRSP61C Rev.C §6.13.3.2.4, Figure 6-45 (인쇄 p.132)는 같은 trigger를 쓰는 SOC0/SOC1 예제다. 그러나 이 순서는 다음을 모두 전제로 한다.
+
+1. trigger 발생 시 다른 SOC가 변환 중이거나 pending 상태가 아님
+2. round-robin pointer가 SOC0을 먼저 선택하는 상태
+3. ADCINTSEL이 SOC0 EOC에서 ADCINT flag를 세우도록 설정됨
+
+따라서 SOC0-first는 무조건적 arbitration 규칙이 아니다. pending SOC와 pointer 상태를 포함한 실제 arbitration은 TRM §16.5 및 관련 register description에서 추가 확인해야 한다.
+
+### D. 아직 열려 있는 TRM 검증 게이트
+
+공식 SPRUIW9C Rev.C PDF는 찾았고 목차상 §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881, §16.13.3 p.1883을 확인했다. 다만 현재 TI PDF 텍스트 추출은 본문 초반부에서 끊기며 ADC Chapter 16 본문/그림을 직접 확보하지 못했다. 그러므로 이 작업은 **TRM 목차 확인 + 데이터시트 원문 교차검토**이지, TRM 본문 완독/레지스터 수준 동기화 sign-off가 아니다.
+
+**설계 판정:** IA=A0 / IB=B0 / IC=C0 공통 trigger는 여전히 후보. 모듈별 ADC clock 동일성, SOC별 trigger 연결, ACQPS 일치, module idle/pending 상태 및 실제 trigger-to-aperture 관계가 확인되기 전에는 simultaneous/zero-skew로 승인하지 않는다. VBUS=A1도 같은 ADCA의 S+H 자원을 공유하므로 IA와 동시 acquisition으로 취급하지 않는다. SYSCLK, PRESCALE, SOC 번호, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR은 계속 TBD.
