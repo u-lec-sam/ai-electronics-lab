@@ -322,3 +322,10 @@ The network coefficient is A_CM=k*delta/[1+k*(1+delta)]; error is |V_CM*A_CM|. T
 ### Open gates
 
 TI OPAx320 PSpice Rev.G SBOM437G.ZIP remains listed on TI's official page, but archive retrieval is still unavailable; no substitute or model import. Full OPA320 + F28003x switched-capacitor transient BLOCKED / NOT RUN. SPRSP61C Rev.C pin-20 C_P conflict remains TBD. Apply SPRZ496E Rev.E ADC/CMPSS/DMA/ePWM errata. System safe-off/fault reporting UNVERIFIED. Preserve NO-CHARGE and NO STACK / NO POWER.
+
+
+## 15. Documentation-head CI snapshot — 2026-12-07
+
+After the seven documentation commits, PR #3 branch HEAD is ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; compare to main 3d9c08d701631d4adb2892d56fb4308d08659c0b: 1,652 ahead / 2 behind. PR #3 and PR #4 remain Open/Draft/Unmerged. Exact-head Push run 47740625545 was queued at the one-time lookup; its job snapshot showed 7 jobs in progress and 2 completed successfully. Exact-head PR run 47740631856 was pending and returned no jobs at the one-time snapshot. No polling. This final documentation HEAD is therefore NOT yet CI-verified.
+
+TI official product page was re-opened and still lists OPAx320 PSpice Model (Rev. G), SBOM437G.ZIP (30 KB). Clicking the official Download link resolves to https://www.ti.com/lit/zip/SBOM437, which is inaccessible through the retrieval path. No archive bytes/hash/import; no substitute. Full transient remains BLOCKED / NOT RUN.
