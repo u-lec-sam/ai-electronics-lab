@@ -1209,3 +1209,16 @@ All source links are manufacturer primary datasheets. No datasheet alone selects
 The native child-sheet review supersedes the 2026-12-02 logical-symbol pin-count warning for the *current symbol capture only*. CTRL-02 uses three ISO7741F DW-16 mapped instances (48/48 pins documented); CTRL-03 uses three AMC1300B DWV-8 + four OPA320 DBV-5 + one AMC1311B DWV-8 mapped instances (52/52 pins documented). Source pin maps and orderable candidates are documented in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`; native files are `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`. This does not approve footprints, BOM, working-voltage/creepage/clearance, supply architecture or functional safety.
 
 Reconciled exact KiCad artifact `16017515627` (SHA-256 `11080b780bbbf6c58ebf24e0601f2fcea0f2c63086d575ef8258e8609cd74647`): 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. Current eight ERC pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warnings: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. Earlier ten-error/131-warning and 18-error/151-warning entries remain historical, not current.
+
+
+## 2026-12-07 — exact-head KiCad artifact reconfirmation at 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7
+
+| Evidence | Exact locator | Result | Limitation |
+|---|---|---|---|
+| Native hierarchical netlist | Push run 47722301587 artifact 16017608773; PR run 47722306531 artifact 16018172364; KiCad 9.0.8 | 3 sheets / 59 unique components / 141 nets | Capture and hierarchy only; not electrical sign-off |
+| ERC | Both exact-head artifacts, root AEL-002_CONTROL_BOARD-erc.rpt | 8 errors / 130 warnings; eight pins U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2 | Open source/supply/return contracts; ERC is not clean |
+| ERC warning classes | Same reports | 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label | Warnings remain visible; no blanket suppression |
+| PCB DRC | Both exact-head artifacts, AEL-002_CONTROL_BOARD-drc.rpt | 0 violations / 40 unconnected pads / 0 footprint errors | 40 unrouted pads; placement-only checkpoint |
+| C11 normalization | C11_PAD_ORIENTATION_NORMALIZATION.md in both artifacts | mismatch 0 before/after; FootprintNeedsUpdate=false; pad-local geometry and 11 graphics equal; original hashes unchanged | Disposable-copy evidence only; tracked board unchanged |
+
+Push artifact ZIP SHA-256: 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e1b992e2a693. PR artifact ZIP SHA-256: 0ca917f87ff62bba2fe1b5bf52441bfb6fcf0f3fd625eb66a1e92a55bdaf41d0. Full record: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. This exact-head result supersedes earlier artifact-specific “pending” statements only for candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7; it does not apply to later documentation commits.
