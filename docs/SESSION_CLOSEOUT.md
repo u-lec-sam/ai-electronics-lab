@@ -409,3 +409,12 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Updated experiment, PROJECT_STATE, SESSION_CLOSEOUT, ONE_BUTTON_OPERATOR_LOOP, SOURCE_REVIEW_REGISTER, CTRL-03 SOC proposal and Academy Chapter 15. All seven files were fetched again at `bc695d52959e2b3c1cc6069c0e46408565bae345` and each expected marker was confirmed.
 - Next-turn action control must submit the operator-loop prompt via the chat action; a copy-only control is not an execution button. No background or GitHub Actions dispatch is implied.
 - No SOC/clock/ACQPS/trigger/VBUS cadence/DMA/ISR design value selected; no native CAD, firmware, SysConfig or BOM edit. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-07 — ADC synchronization evidence update
+
+- Current starting HEAD inspected: PR #3 `5338115b1d13b3c78cbf0dfa1b3355b988a06eeb`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 Open/Draft/Unmerged, 1,723 ahead / 2 behind. PR #4 `6b62f195643299283d094d3685bbaa2dbac9d763`, Open/Draft/Unmerged, 28 ahead / 3 behind.
+- Starting-HEAD Push run `47774805887` and PR run `47774811776` were each inspected once and were **in_progress**; no polling. No new CI conclusion is available yet.
+- TI SPRSP61C Rev.C body cross-check completed for Table 6-12 p.126, §6.13.3.2/Table 6-18/6-19 pp.127, 132–133 and Figure 6-45 p.132. Per-module clock, per-SOC trigger/ACQPS, async risk when marked settings differ, tSH/tLAT/tEOC/tINT and SOC0-first assumptions recorded in Academy, source register, ADC proposal and channel map.
+- Official SPRUIW9C Rev.C PDF remains only partially extractable in this session: section map and figure index confirmed, but requested Chapter 16 body was not obtained. TRM register-level review remains OPEN, not signed off.
+- No ADC values selected; no firmware/SysConfig/CAD/BOM changes. OPAx320 SBOM437G Rev.G remains blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
