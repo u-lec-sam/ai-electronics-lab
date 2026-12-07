@@ -121,3 +121,15 @@ Both runs failed the same parameterized assertion: test_cross_chat_continuation_
 Remediation: update the canonical prompt to explicitly say “No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing”; keep that exact same prompt for both Run and Copy controls. Re-run exact-head CI on the resulting new commit; do not claim this remediation is validated until those runs complete.
 
 PR #3 at HEAD 3ad4117e4ed2fa70644185a1e1bcd3b3c6f22f0a: Push 47780389173 and PR 47780395576 both completed **success** across scaffold, QRR, PWR model, RK4, resistive zero-event, MNA comparison, KiCad, Lian regression and post-QRR test slice. These results apply only to that PR #3 SHA.
+
+
+
+## 2026-12-07 final closeout snapshot — exact-head checks and contract correction
+
+- PR #3 prior audit HEAD: 91685b8b19c6ab70045f6cddfc3c01a699dfada6. Push run 47782645254 was pending; PR run 47782650456 was in progress at one inspection. No polling and no pass claimed.
+- PR #4 prior remediation HEAD: af5b587f9e8657c5a2c33e073aa71014d5832c59. Push run 47782681263 was pending; exact-head PR-event query returned no run. No polling and no pass claimed.
+- Earlier PR #4 SHA 7f9fabc8cb6c3a4a54fca5bbc9f719d81cc6488c had Push run 47780537173 and PR run 47780546414 fail. Both failed scaffold repository-contract test test_cross_chat_continuation_has_run_and_copy_contract because the operator canonical prompt omitted the exact phrase “no physical assembly”; the dedicated response-control regression test passed. Both KiCad jobs passed.
+- Remediation added the exact phrase to the canonical prompt and kept one shared prompt for both controls. The remediation's new CI was pending at the time of this closeout; not yet validated.
+- Official TI SPRUIW9C Rev.C PDF parse now confirms the official document identity and TOC page index, but not Chapter 16 body or figure/register contents. Actual prose, Figures 16-12–18 and register field descriptions remain unavailable through the current parser and direct page rendering. TRM review remains OPEN / NOT SIGNED OFF.
+- Preserve SPRSP61C Rev.C verified facts separately. IA=A0, IB=B0, IC=C0, VBUS=A1 are candidates only. All forbidden timing/configuration values remain unresolved. OPAx320 SBOM437G Rev.G remains unavailable / BLOCKED / NOT RUN.
+- Safety unchanged: NO-CHARGE / NO STACK / NO POWER; no local access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. PR #3/#4 remain unmerged and unre-based.
