@@ -360,3 +360,10 @@ ISO7741F Rev.K Figure 4-2/Table 4-1은 pin 11 IND가 reverse-direction input임�
 4. TI AMC1311x datasheet SBAS786C Rev. C, Table 6-1, §9.2.1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
 
 **판정:** 8개 ERC 항목 모두 실제 외부 source / supply / reference contract가 없는 상태다. 이 재검토로 전기적 연결을 임의 추가하지 않는다. NO STACK / NO POWER.
+
+
+## 2026-12-07 native hierarchical capture and ERC evidence
+
+The root schematic links both child sheets. KiCad 9.0.8 exact candidate netlist export lists three sheets and 59 components / 141 nets, including U201/U202/U203 ISO7741F-class candidates, three phase-current shunt + AMC1300B + OPA320 channels, and the AMC1311B + OPA320 VBUS channel. This is native functional candidate capture, not an approved BOM or finished interface. Footprints are intentionally blank for unapproved package selections; candidate parts are excluded from board/BOM until exact suffix and power-domain contracts are reviewed.
+
+The same pre-C11-correction ERC artifact has 8 errors / 130 warnings. The eight errors are U1 pin 17 external ADC input; U201 VCC2/GND2 and IND; U202 IND; U3U VDD1/GND1; and U3VBUS IN. The unresolved sources are respectively external temperature sensor, isolated gate-side supply/return, gate-driver fault outputs, floating phase-side AFE supply/return, and a properly rated DC-link divider. The 130 warnings are 103 endpoint_off_grid, 24 dangling global labels, and 3 same-name local/global label warnings. Do not blanket-allow these or add arbitrary sources/flags. The next exact-head KiCad run must be inspected after the C11 tracked-board change; no post-change ERC/DRC result is claimed yet.
