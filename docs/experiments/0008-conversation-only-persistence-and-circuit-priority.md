@@ -29,3 +29,20 @@ Persist the failure and operating changes in project state, dashboard, operator 
 - Export netlist; compare all intended pin-to-net assignments; run ERC and DRC; list all unresolved electrical, package and isolation constraints.
 
 This record does not claim the native circuit tranche is complete.
+
+
+## 2026-12-07 — recursive-improvement delivery regression and TI ADC source retrieval
+
+**Problem / user feedback:** User again found the Copy for new chat button missing and questioned whether conversation-level findings were consistently persisted. User explicitly expressed serious concern about the reliability of the recursive-improvement process.
+
+**Baseline evidence:** PR #4 already contained a Run + Copy requirement, but main's operator contract did not. The assistant still omitted the Copy control in a response despite the PR-side requirement. This demonstrates both a branch integration gap and a response-delivery execution failure. Documentation-only regression protection cannot inspect the actual hosted ChatGPT response renderer.
+
+**Corrective change:** On the mandatory-session-closeout branch, strengthen the recursive-improvement, operator-loop, session-closeout and project-state records with a pre-send checklist: render both controls, use identical canonical prompt text, put them together at the response end, and explicitly report CONTROL UNAVAILABLE if the interface cannot render either. Existing CI can verify the written contract only; actual UI rendering remains outside CI observability.
+
+**TI source investigation:** TI official SPRUIW9C Rev.C PDF located at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. Search-indexed TOC confirms §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881, §16.13.3 p.1883 and §16.15 p.1891. Attempts to open the PDF body and page-anchored content failed; indexed results exposed no target body, Figures 16-12–16-18, or register field definitions. Direct PDF download also failed. No alternate-family or nonofficial substitute used.
+
+**Decision:** Keep SPRUIW9C ADC body review OPEN. Preserve the prior independently verified SPRSP61C Rev.C clock/SOC/ACQPS/timing and Figure 6-45 preconditions. Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only; all requested timing/configuration selections remain TBD. OPAx320 SBOM437G Rev.G remains unavailable and transient BLOCKED / NOT RUN.
+
+**Validation:** PR #3 baseline SHA cf9b4148f7a556dd4bb1eb6653e26cc0c46ad1ac had Push run 47775538389 success and PR run 47775543350 success before this new documentation update. PR #4 baseline SHA 6b62f195643299283d094d3685bbaa2dbac9d763 had Push run 47721468007 success and PR run 47721473264 success before this new process-document update. These prior runs do not validate the new commits. Exact-head CI must be queried after writes.
+
+**Safety:** NO-CHARGE / NO STACK / NO POWER. No local access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. PR #3 must remain unmerged.
