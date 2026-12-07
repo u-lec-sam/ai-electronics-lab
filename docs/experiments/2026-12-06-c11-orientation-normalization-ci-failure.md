@@ -54,3 +54,11 @@ Inspect corrected-head Push/PR results once on the next continuation. If complet
 - Baseline artifact still shows DRC 1 mismatch / 40 unconnected pads / 0 footprint errors and ERC 8 errors / 130 warnings. The disposable candidate's zero mismatch is not the final tracked-board DRC result. Keep these categories separate.
 - Next: inspect exact final SHA Push/PR results once on the next continuation; if complete, inspect KiCad artifact and scaffold test result. If all pass, record final post-change DRC/ERC. If the fixture or board regression fails, fix only the demonstrated issue; do not undo or broaden the C11 change without evidence.
 - Safety: NO STACK / NO POWER. No copper, assembly, energization, motor drive, flashing, HIL, or physical test.
+
+
+## 2026-12-07 — exact code-candidate CI cancellation
+
+- Exact code-bearing commit `e1056858210d6eb24ec6ef059a2ec81b1fb8c24d` Push run `47719439649` and PR run `47719445047` both returned conclusion `cancelled`. Each jobs endpoint returned an empty list and each artifact list was empty. No tests ran and no validation conclusion can be drawn. Do not call these pass or failure.
+- The preceding parent candidate `4bb88b77ce20d6644479e66b5dfab90f7cb657c6` had Push `47719280711` queued and PR `47719283163` in progress at its one-time query; do not poll those same events.
+- The current latest docs head before this closeout was `26cba2327d067766997a3b8852dd5613582fa3b7`; exact-head Push/PR lookup returned no runs. A final canonical prompt/state commit will be used as the next exact-head CI trigger. Inspect that new SHA once; no repeated polling.
+- The tracked PCB correction remains limited to the two C11 pad-angle tokens. Post-change KiCad DRC/ERC and full suite are still unverified.
