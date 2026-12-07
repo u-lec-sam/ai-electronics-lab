@@ -2013,3 +2013,14 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Candidate interface contracts remain TBD: external fault source, isolated supplies/returns, phase reference, ADC bias/acquisition, VBUS divider, connectors/cables, exact footprints/suffixes, isolation working voltage/creepage/clearance.
 - Evidence: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. Candidate exact CI evidence is SHA-scoped; later docs commits require their own exact-head CI.
 - **NO-CHARGE; NO STACK / NO POWER.**
+
+
+## 2026-12-07 — CTRL-03 analog/ADC budget progress
+
+- PR #3 branch start ref a8bd4da5c49bba8842e87da576908f6241de3fff; PR #3 and #4 remain Open/Draft/Unmerged. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 prior exact Push 47723709111 and PR 47723713888 queued; not polled.
+- Re-fetched native root/CTRL-02/CTRL-03/PCB blobs unchanged. No CAD values or connections changed.
+- Added AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. Updated design note, Academy 15/16, source register and recursive improvement.
+- Key issue: existing 100 Ω / 1 nF ADC placeholder has ideal fc=1.592 MHz, inconsistent with separately stated 100–200 kHz initial anti-alias target. No arbitrary value changes.
+- F28003x 75 ns minimum sample window only applies for source impedance ≤50 Ω; candidate 100 Ω series resistor alone exceeds this. Actual ADC acquisition, channel mapping, comparator mux state and full analog settling remain TBD.
+- Bias source is not implemented; do not infer it from internal VREFHI. All field-side/MCU-side supplies/returns, phase reference, shunt rating/Kelvin geometry, VBUS divider, connectors, exact footprints and isolation geometry remain TBD.
+- Earlier KiCad ERC/DRC metrics are scoped to candidate SHA 3b79f9d only; no new KiCad artifact on the current docs review. **NO STACK / NO POWER; NO-CHARGE.**
