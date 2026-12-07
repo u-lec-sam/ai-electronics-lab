@@ -1201,3 +1201,11 @@ All source links are manufacturer primary datasheets. No datasheet alone selects
 - **C11 parity:** disposable baseline and candidate both clean after the tracked +90° pad-angle correction. Pad-local geometry and all 11 footprint graphics match; original PCB/library SHA-256 values unchanged. A disposable library refresh worsened mismatch from 0 to 1, so no tracked refresh is appropriate.
 - **Workflow result:** exact Push `47719914837` and PR `47719919303` both failed due two regression-test defects and a stale baseline precondition, not due the KiCad DRC result. The helper/test fixes are committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`; its exact-head CI was pending when queried. Do not claim the correction passes until the final exact-head artifacts are inspected.
 - **Safety/application limit:** no physical board, no copper, no powered measurement, no HIL, no hardware validation. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-07 — native physical pin-map capture cross-check
+
+The native child-sheet review supersedes the 2026-12-02 logical-symbol pin-count warning for the *current symbol capture only*. CTRL-02 uses three ISO7741F DW-16 mapped instances (48/48 pins documented); CTRL-03 uses three AMC1300B DWV-8 + four OPA320 DBV-5 + one AMC1311B DWV-8 mapped instances (52/52 pins documented). Source pin maps and orderable candidates are documented in `AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md`; native files are `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`. This does not approve footprints, BOM, working-voltage/creepage/clearance, supply architecture or functional safety.
+
+Reconciled exact KiCad artifact `16017515627` (SHA-256 `11080b780bbbf6c58ebf24e0601f2fcea0f2c63086d575ef8258e8609cd74647`): 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. Current eight ERC pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warnings: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. Earlier ten-error/131-warning and 18-error/151-warning entries remain historical, not current.
