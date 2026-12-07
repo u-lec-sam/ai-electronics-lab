@@ -47,7 +47,7 @@ R=100 Ω일 때:
 - Cnode = CF + CP
 - ΔV0 = CH × ΔVstep / (CF + CP + CH)
 - CH=7.5 pF, ΔVstep=3.3 V
-- pin/mux C_P는 문서화된 범위 3.0–77.5 pF를 sensitivity envelope로 사용한다. Pin 20 B10의 C_P는 source table conflict로 계속 TBD다.
+- 기존 전체 sensitivity envelope 3.0–77.5 pF는 다양한 PZ 채널을 아우르는 범위다. Pin 20은 Table 6-10의 A11/B10/C0와 Table 6-14의 A11/B11/C0 alias가 충돌한다. B10을 선택하면 C_P는 TBD지만, 후보 ADC-C0 또는 ADC-A11은 Table 6-14에 명시되어 4.0 pF (CMPSS disabled) / 6.5 pF (CMPSS enabled)를 사용할 수 있다. 실제 후보 채널은 별도 AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md 참조.
 - 12-bit 3.3-V ADC의 0.5 LSB는 3.3/(2×4096)=0.4028 mV.
 
 | 외부 CF | 초기 ΔV0 범위(대략) | 0.5-LSB 기준 대비 |
@@ -86,14 +86,14 @@ R=100 Ω일 때:
 
 - TI가 제시한 75 ns 최소 sample window는 source impedance ≤50 Ω 조건이다. 현재 100 Ω series placeholder만으로 그 조건을 만족하지 않으므로 75 ns를 기본 ACQPS로 복사하지 않는다.
 - 실제 t_SH=(ACQPS+1)×T_SYSCLK와 최소 1 ADCCLK 조건을 함께 확인한다.
-- ADC pin과 CMPSS mux를 확정하기 전에는 C_P를 하나로 고정하지 않는다. Pin 20 B10의 C_P alias conflict는 계속 TBD.
+- ADC-A0/B0/C0/A1은 source-backed 후보 채널이며 아직 SysConfig/firmware에 할당되지 않았다. Pin 20의 B10 C_P만 alias conflict로 TBD이고, ADC-C0 후보는 4.0/6.5 pF가 표에 명시되어 있다. CMPSS mux selection과 SOC scheduling은 여전히 후보/TBD.
 - SPRZ496E Rev.E의 ADC/CMPSS AGPIO charge disturbance, CMPSS filter/latch sequencing, fractional ADCCLK divider 및 DMA stale-result advisory를 반영한다.
 - PWM-triggered SOC의 실제 quiet window, 채널 scan order, previous-channel worst-case voltage, 반복 동일 채널 조건을 모두 모델링한다.
 - OPA320 공식 SBOM437G Rev.G 모델을 확보·검증하기 전까지 full closed-loop transient는 BLOCKED / NOT RUN이다. Rev.F 또는 제3자 모델로 대체하지 않는다.
 
 ## 7. 다음 검증 순서
 
-1. ADC 핀 후보와 CMPSS 동시사용 가능성을 공식 pin/mux/errata 자료로 닫는다. Pin 20 C_P는 해결 전까지 제외하거나 worst-case를 미확정 변수로 남긴다.
+1. ADC-A0/B0/C0/A1 후보와 CMPSS3/2/1 mux 경로를 TI Table 6-10/6-14 및 SPRZ496E Rev.E Table 3-2로 검토한다. ADC-B10은 C_P alias conflict가 해결되기 전까지 사용하지 않는다.
 2. 실제 SYSCLK/ADCCLK, SOC order, PWM trigger phase, ADC reference mode를 정의한다. 근거가 없으면 TBD 유지.
 3. 공식 OPAx320 SBOM437G Rev.G 모델을 취득해 revision과 pin mapping을 검사한다.
 4. 현재 1 nF와 계산 후보 8.2/10/15 nF를 동일 testbench에서 비교한다. startup/bias settling, 양·음 full-scale step, small step, same-channel repeat, worst C_P, OPA output recovery, noise/attenuation, phase delay를 기록한다.
@@ -102,7 +102,7 @@ R=100 Ω일 때:
 
 ## 8. 금지 및 미확정
 
-Bias source, ADC pin/mux, CMPSS filter, ACQPS, ADCCLK divider, RC value, OPA supply, resistor MPN, shunt rating, ground tie, footprint를 임의로 선택하지 않는다. 현재 native CAD는 수정하지 않았다.
+Bias source, final ADC channel/SOC allocation, CMPSS filter/threshold, ACQPS, ADCCLK divider, RC value, OPA supply, resistor MPN, shunt rating, ground tie, footprint를 임의로 선택하지 않는다. 현재 native CAD는 수정하지 않았다.
 
 **NO-CHARGE. NO STACK / NO POWER.** 물리 조립, 전원 인가, 모터 구동, flashing, HIL 및 hardware test 없음.
 
