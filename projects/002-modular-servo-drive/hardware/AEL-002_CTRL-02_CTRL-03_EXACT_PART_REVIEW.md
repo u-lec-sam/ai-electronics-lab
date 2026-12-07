@@ -112,3 +112,15 @@ The physical package-mapped symbol capture described above was re-fetched at can
 - KiCad 9.0.8 netlist: 3 sheets / 59 components / 141 nets. ERC: 8 errors / 130 warnings. DRC: 0 geometry violations / 40 unconnected pads / 0 footprint errors.
 - C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md: FootprintNeedsUpdate in DRC compare mode is false; reporter API unavailable; board/library pad numbers match 1,2 and pad_differences empty. Snapshot reports GetFileFormatVersionAtLoad board 0 vs library 20241229 and orientation board 90° vs library 0°; not sufficient to claim refresh is safe. Disposable-copy refresh still reports mismatch 0→1 and remains INCONCLUSIVE. Orientation normalization experiment reports geometry equal, FootprintNeedsUpdate=false, DRC mismatch 0, 40 unconnected pads; original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 unchanged. Do not refresh tracked C11 or change orientation.
 - No native CAD edits. Artifact is for exact HEAD 8bcee7a7fcbaf584741ca2362a0fbe648f099f1b.
+
+
+## 2026-12-07 exact-head KiCad artifact — HEAD 1957308ee8c53e9caed448506e397735879cda29
+
+- Push run: 47728950627, success 9/9; PR run: 47728956804, success 9/9. The KiCad job completed successfully in both workflows.
+- Push artifact: 16019714710, kicad-validation-reports-1957308ee8c53e9caed448506e397735879cda29; ZIP SHA-256 7d5663c551da6f1ae5ce102c78f1188e60374c9d8ab2f0812e2179135a975df6.
+- KiCad 9.0.8 netlist: 3 sheets / 59 components / 141 nets. ERC: 8 errors / 130 warnings. DRC: 0 geometry violations / 40 unconnected pads / 0 footprint errors.
+- ERC error pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. No arbitrary PWR_FLAG, bias or ground tie was introduced.
+- Netlist confirms U201–U203 EN1 pin 7 -> GND and EN2 pin 10 -> GND_GATE_ISO_TBD; the latter shares the gate-side local-reference net with GND2 pins 9/15. VCC2 pin 16 is +3V3_GATE_ISO_TBD. This confirms net labels only; no gate-driver safe-off proof.
+- C11 diagnostic: FootprintNeedsUpdate in DRC compare mode false; pads 1/2 and relative pad angles agree; orientation-normalization disposable copy preserves pad geometry and 11 graphics, mismatch 0, and 40 unconnected pads. Separate disposable library refresh changes mismatch 0 -> 1 and remains INCONCLUSIVE. Original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 are unchanged. No tracked C11 refresh/orientation edit.
+- Native CAD blob SHAs re-fetched at this HEAD: root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. All unchanged.
+- Artifact is exact to this docs-only HEAD. The metrics above are not evidence of completed routing, physical assembly, or electrical safety.

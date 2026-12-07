@@ -100,3 +100,21 @@ TI SPRZ496E Rev.E (Aug. 2026), silicon revision 0, adds constraints before CTRL-
 - These MCU-side errata are independent of ISO7741F behavior. ISO7741F EN=LOW is Hi-Z, not LOW; VCCO unpowered is undetermined. The isolator truth table alone does not prove gate-driver safe-off or bound total shutdown latency.
 
 No trip filter, blanking value, external bias, gate-driver MPN, independent disable, supply, return or timing value is chosen. Do not use ADC software diagnosis as a substitute for independent hardware overcurrent shutdown. NO STACK / NO POWER.
+
+
+## 2026-12-07 exact-head netlist audit — EN1/EN2 pin-level evidence
+
+The KiCad 9.0.8 netlist exported by exact-head Push run 47728950627 for commit 1957308ee8c53e9caed448506e397735879cda29 was inspected directly. For all three ISO7741F candidate instances U201–U203:
+
+| Device pin | Function | Netlist net | Interpretation |
+|---|---|---|---|
+| 1 | VCC1 | +3V3_MCU | MCU-side supply label; implementation/validity not proven by net name |
+| 2, 8 | GND1 | GND | MCU-side local reference |
+| 7 | EN1 | GND | EN1 tied LOW relative to MCU-side local reference |
+| 9, 15 | GND2 | GND_GATE_ISO_TBD | Gate-side local reference remains TBD |
+| 10 | EN2 | GND_GATE_ISO_TBD | EN2 tied to the gate-side local reference |
+| 16 | VCC2 | +3V3_GATE_ISO_TBD | Gate-side supply remains TBD |
+
+Thus the schematic/netlist expresses both enables LOW in their respective local domains. This is only a net-connectivity observation. Per TI ISO774x Rev.K, EN LOW selects a high-impedance output state; it does not force a logic LOW. If the associated output-side supply is absent or outside its specified operating region, output behavior is not thereby proven and must be treated according to the datasheet's undetermined/unpowered conditions. The GND_GATE_ISO_TBD label is not evidence of a completed isolated return or a tie to MCU GND.
+
+**Safe-off remains UNVERIFIED.** The gate-driver MPN/input truth table and Hi-Z behavior, independent hardware disable, gate-side supply/return implementation, UVLO/brownout sequencing, fault path and total shutdown latency are still missing. Do not add bias/pull-up/down, PWR_FLAG, supply, return or ground tie to resolve this. No schematic or PCB was modified by this audit.

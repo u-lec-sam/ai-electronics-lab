@@ -249,3 +249,8 @@ For precision analog paths, evaluate ratio tolerance corners, not only nominal r
 - New exact-head artifact C11 diagnostic and KiCad report results are recorded in the exact-part review. No native CAD edits.
 - No merge/rebase, local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. NO-CHARGE; NO STACK / NO POWER.
 - Next: acquire official SBOM437G through an accessible official TI route; build full OPA320 + switched-capacitor ADC transient with actual SOC order and C_P; resolve Table 6-14 alias; choose no ADC/CMPSS pin/filter/trip timing until errata mitigations are evaluated. Keep all remaining unverified items TBD.
+
+
+## 2026-12-07 — exact-head evidence and no-poll discipline
+
+A fresh exact-head Push and PR run lookup returned completed success for both events (9/9 jobs each). The Push KiCad artifact was downloaded and SHA-256 checked against the current HEAD before its netlist/ERC/DRC/C11 reports were used. This prevents an older parent artifact from being presented as current. C11 library refresh remains inconclusive despite a clean read-only comparison; no tracked CAD edit is justified. ISO7741F EN pin-to-net mapping was extracted from that exact artifact and documented separately from system-level gate-safe proof. The official OPAx320 Rev.G model remains unavailable through the official download route, so the full transient remains blocked rather than being replaced by an unapproved model. Continue one-shot CI inspection without polling; if a required source/artifact is inaccessible, record the blocker and proceed with independently supportable work.

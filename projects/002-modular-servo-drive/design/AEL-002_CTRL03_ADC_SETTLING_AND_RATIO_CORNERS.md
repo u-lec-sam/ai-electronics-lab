@@ -236,3 +236,19 @@ TI's official OPA320 product page lists OPAx320 PSpice Model Rev.G, SBOM437G.ZIP
 Schematic placeholders repeat pairs R311/R313/R321/R323/R331/R333/R341/R343 = 10 kΩ and R312/R314/R322/R324/R332/R334/R342/R344 = 6.98 kΩ, all marked AEL_ASSUMPTION. Define a=R_lower/R_upper and b=R_feedback/R_reference; A_CM=(b−a)/(1+b). Around a=b=k=0.698, normalized ratio tracking error ε=(b−a)/k gives |A_CM|≈k|ε|/(1+k). With ideal differential gain A_D=k, network-only CMRR≈20log10((1+k)/|ε|). Sensitivity examples only (not tolerance grades or targets): 1 ppm→124.6 dB; 100 ppm→84.6 dB; 1000 ppm→64.6 dB. Excludes amplifier CMRR, AMC1300B gain/offset, bias, ADC reference/offset/gain, thermal gradients and PCB leakage. No MPN, tolerance or TCR selected.
 
 No CAD changes. Pin mux, simultaneous ADC/CMPSS use, filter, SOC order, ACQPS, ADCCLK divider, bias, resistor MPN/tolerance/TCR, shunt, VBUS divider and safety values remain TBD. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — ratio tracking sensitivity and model retrieval recheck
+
+For nominal ratio k = 0.698, define normalized pair-to-pair tracking error ε = (b − a)/k. With the ideal four-resistor difference network, A_CM ≈ k|ε|/(1+k) and network-only CMRR ≈ 20log10((1+k)/|ε|). Sensitivity (not a component tolerance or system requirement):
+
+| |ε| | Ideal network-only CMRR |
+|---:|---:|
+| 1 ppm | 124.6 dB |
+| 10 ppm | 104.6 dB |
+| 100 ppm | 84.6 dB |
+| 1,000 ppm | 64.6 dB |
+
+To first order, ratio tracking drift is proportional to the difference between the two ratio TCRs and temperature excursion: ε_T ≈ ΔTCR_ratio × ΔT. For illustration only, 1 ppm/°C over 100°C corresponds to 100 ppm ratio drift and approximately 84.6 dB ideal network-only CMRR; this is not a selected TCR or temperature requirement. OPA320 intrinsic CMRR, AMC1300B gain/offset, bias, ADC reference/offset/gain, thermal gradients, leakage and PCB parasitics remain separate terms. No resistor MPN, tolerance, ratio-tracking grade or TCR is selected.
+
+The official TI product listing still identifies OPAx320 PSpice Rev.G as SBOM437G.ZIP (30 KB). On 2026-12-07, both the official TI download route and the current retrieval tools returned access errors. No model file was acquired, inspected or imported. No full OPA320 + F28003x ADC switched-capacitor transient is claimed; do not substitute Rev.F TINA or third-party models.

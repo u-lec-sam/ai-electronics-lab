@@ -563,3 +563,8 @@ AEL-002 제품 방향은 **단상 220 VAC 입력 변형과 삼상 380 VAC 입력
 ISO7741F의 F suffix는 입력 신호가 열리거나 VCCI가 상실될 때 enabled receiver output을 LOW로 만드는 부품 기능이다. 그러나 EN1/EN2가 LOW이면 출력은 LOW가 아니라 High-Z이며, VCCO가 상실되면 output state는 undetermined다. 따라서 “F suffix이므로 gate가 무조건 꺼진다”는 주장은 성립하지 않는다.
 
 현재 CTRL-02 후보의 EN1/EN2는 LOW에 묶여 있어 출력은 Hi-Z다. 실제 gate-driver input이 Hi-Z에서 어떤 상태가 되는지, 독립 disable이 있는지, isolated supply가 brownout될 때 어떻게 동작하는지 확인해야 한다. 정확한 gate-driver MPN 및 입력 회로가 정해지기 전에는 pull-down 값이나 전원/신호 연결을 추가하지 않는다. 검증 계약은 AEL-002_CTRL02_FAILSAFE_CONTRACT.md에 정리한다.
+
+
+## 2026-12-07 — native ISO7741F enable-pin audit
+
+The exact-head KiCad netlist for U201–U203 shows EN1 (DW-16 pin 7) tied to MCU-side GND, and EN2 (pin 10) tied to GND_GATE_ISO_TBD; pins 9/15 are on that same gate-side reference and pin 16 is labelled +3V3_GATE_ISO_TBD. These are net labels, not proof that the isolated supply/return has been implemented. EN LOW means Hi-Z, not LOW. A Hi-Z isolator output is not a gate-driver safe state unless the exact driver input/default behavior and independent disable are documented. VCC2 unpowered/undetermined behavior remains a separate case. See AEL-002_CTRL02_FAILSAFE_CONTRACT.md and the exact-head experiment record. **NO STACK / NO POWER**.

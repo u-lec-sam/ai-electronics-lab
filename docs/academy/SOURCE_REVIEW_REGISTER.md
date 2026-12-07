@@ -1279,3 +1279,14 @@ Detailed calculations and open contracts:
 | ePWM trip/blanking errata | TI SPRZ496E Rev.E, §3.2, pp.22–23 | Trip near blanking-window expiry can glitch; first 3 blanking cycles are not blanked; asynchronous forced one-shot/CBC path has a caveat | Hardware trip latency and blanking configuration unverified |
 | Official OPAx320 model availability | TI OPA320 product page, Design & Development > Simulation model | OPAx320 PSpice Model Rev.G SBOM437G.ZIP (30 KB) is listed and linked from TI | Official listing verified; file inaccessible via current route; no import/transient claimed |
 | OPAx320 model retrieval | TI product page link https://www.ti.com/lit/zip/SBOM437 | Download endpoint returned access error in current retrieval environment | No third-party substitute; full OPA+ADC transient blocked until official file acquired |
+
+
+## 2026-12-07 exact-head evidence refresh
+
+| Review item | Exact evidence | Result / boundary |
+|---|---|---|
+| Latest KiCad artifact | Push 47728950627, artifact 16019714710, ZIP SHA-256 7d5663c551da6f1ae5ce102c78f1188e60374c9d8ab2f0812e2179135a975df6 | KiCad 9.0.8; 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 geometry violations / 40 unconnected pads / 0 footprint errors |
+| ISO7741F EN pins | Exact-head netlist for U201–U203, pins 7 and 10 | EN1=GND; EN2=GND_GATE_ISO_TBD; EN LOW=Hi-Z, not a gate-safe proof |
+| OPAx320 PSpice model | TI OPA320 product listing and official SBOM437 URL re-attempted 2026-12-07 | Rev.G SBOM437G.ZIP remains listed; official download inaccessible in current environment; no import or transient claimed |
+| ADC/CMPSS errata | TI SPRZ496E Rev.E §3.2 pp.12, 17–19, 22–23 | Existing AGPIO false-event, latch-clear/latency, ADC divider/DMA and ePWM trip/blanking constraints remain open design gates |
+| ADC physical mapping | TI SPRSP61C Rev.C Table 5-2 p.37 and TI SPRR444A p.4 | B10 pin 20 / B11 pin 30 corroborated; pin-20 C_P remains TBD due Table 6-14 alias |

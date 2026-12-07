@@ -51,3 +51,6 @@
 
 
 28. **네이티브 CAD 증거 계층 분리:** 논리 블록, 물리 패키지 핀맵 심볼, footprint/land-pattern 승인, PCB 배치·배선, 실물 검증을 별도 단계로 기록한다. 물리 핀맵 심볼이 존재해도 footprint/BOM/절연 안전성이 승인된 것은 아니다. 오래된 ERC/DRC 수치는 exact SHA와 run을 붙여 역사 기록으로 보존하되 현재 대시보드·허용 목록은 최신 exact artifact에 맞춘다. ERC 허용 핀과 경고 클래스는 artifact에서 재검증하고, 임의의 전원원·PWR_FLAG·pull-up·divider·ground tie로 오류를 숨기지 않는다.
+
+
+29. **Isolator enable is not system safe-off:** inspect exact-head netlist pin-to-net mapping for each EN pin and local reference. EN LOW means Hi-Z, not logic LOW; an unpowered/undetermined output domain and a Hi-Z gate-driver input require separate analysis. Never infer gate-safe state from an EN=LOW net label or an F-suffix default alone. Record exact run/artifact SHA and keep gate-driver MPN, independent disable, supplies/returns, fault polarity and shutdown latency TBD until source-backed.
