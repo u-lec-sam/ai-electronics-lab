@@ -247,3 +247,11 @@ These are draft mapping documents. Verify exact section headings against each ch
 ## 2026-12-07 implementation checkpoint
 
 The native KiCad root project now links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. Exact KiCad 9.0.8 netlist evidence lists 59 components and 141 nets. These are functional candidate captures, not approved BOMs or finished interfaces; external fault sources, isolated supplies/returns, VBUS divider, connectors and exact footprints remain TBD. Current artifact reports ERC 8 errors / 130 warnings; pre-C11-correction DRC baseline 1 library mismatch / 40 unconnected pads / 0 footprint errors. Final post-C11 tracked-board exact-head CI is pending. See the CTRL-02/03 design contract and SOURCE_REVIEW_REGISTER for pin-level unresolved contracts. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-07 — updated native capture and exact validation evidence
+
+The current hierarchical native KiCad capture includes CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE: 3 sheets, 59 components and 141 nets (KiCad 9.0.8 netlist evidence). These sheets are functional candidate captures, not approved BOM/footprints or complete external interfaces. External gate-driver fault sources, isolated supplies/returns, phase reference, VBUS divider and connector contracts remain TBD.
+
+The exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports DRC 0 violations / 40 unconnected pads / 0 footprint errors, C11 mismatch 0, and `FootprintNeedsUpdate=false`; hierarchical ERC remains 8 errors / 130 warnings. The 40 unrouted pads are a placement-only checkpoint. The exact-head Push/PR pair failed in scaffold and a stale C11 experiment precondition; helper/test corrections are at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`, whose exact-head CI was pending at last inspection. No pass is claimed for that correction. **NO STACK / NO POWER**.
