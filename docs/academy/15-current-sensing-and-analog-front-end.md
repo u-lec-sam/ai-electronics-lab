@@ -822,3 +822,23 @@ TI Table 6-10은 100-PZ pin 20을 A11/B10/C0로 표기한다. 반면 Table 6-14�
 **아직 정하지 않은 것:** SOC index/order, ADC priority, ePWM trigger source/phase, SYSCLK/ADCCLK, reference mode, ACQPS, channel-to-channel previous voltage, CMPSS threshold/filter/latch, fast-trip output path. 75 ns 최소 sample window는 source impedance ≤50 Ω 조건이므로 CTRL-03의 100 Ω series placeholder에 그대로 적용할 수 없다.
 
 자세한 pin/channel/C_P/mux 근거는 [AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md)에 기록한다. 이 section의 채널 배치는 DATASHEET_NOMINAL에 근거한 AEL_ASSUMPTION 후보이며 firmware 승인값이 아니다. **NO STACK / NO POWER**.
+
+
+## 15.1.12 세 상전류 동시 샘플링과 DC-bus 순차 샘플링
+
+F280039C에는 ADC-A/B/C 모듈이 있고 각 모듈은 하나의 sample-and-hold 회로를 가진다. TI 데이터시트 §6.13.3은 여러 ADC 모듈이 복제되어 있어 여러 ADC의 동시 샘플링 또는 독립 동작이 가능하다고 설명한다. 따라서 IA=A0, IB=B0, IC=C0 후보를 ADCA/ADCB/ADCC의 SOC0에 각각 연결하고 같은 ePWM 이벤트로 시작하는 구성이 합리적인 후보가 된다.
+
+하지만 VBUS=A1은 IA=A0와 같은 ADCA를 사용한다. ADCA는 S+H가 하나이므로 IA와 VBUS를 같은 순간에 샘플할 수 없다. VBUS는 다음 두 방식 중 하나로 검토한다.
+
+1. 같은 ePWM trigger로 ADCA SOC0(IA)와 SOC1(VBUS)을 요청하면 SOC0가 먼저 처리되고 SOC1은 뒤따른다. TI Figure 6-45는 같은 trigger를 받은 SOC0/SOC1이 순차 처리되는 예를 보여준다.
+2. VBUS SOC1에 별도의 느린 ePWM 이벤트를 사용해 전류 루프의 매 주기 샘플링과 분리한다.
+
+### 우선순위와 정착 조건
+
+- ADCA SOC0는 IA의 current-sample deadline을 보호하기 위한 high-priority 후보이며, TI Driverlib의 ADC_PRI_SOC0_HIPRI로 구현할 수 있다. 실제 설정은 pending SOC와 round-robin 상태까지 검증한 뒤 확정한다.
+- ADC-B/C에도 불필요한 pending SOC가 phase-current sample을 지연시키지 않는지 확인한다.
+- 모든 phase SOC에 동일 trigger, 동일 ADC prescale, 동일 ACQPS를 쓰면 aperture alignment를 맞추기 쉽지만, 실제 source settling이 허용하는 값이 우선이다.
+- ACQPS는 (ACQPS+1)×T_SYSCLK이며 한 ADCCLK 주기 이상이어야 한다. 100 Ω series placeholder에 75 ns 최소 sample-window 조건(RS≤50 Ω)을 그대로 적용하면 안 된다.
+- ADC result latch 이전에 읽으면 이전 값이 반환될 수 있다. DMA stale-result erratum과 ADCINT timing을 함께 검증한다.
+
+후보 구조와 검증 항목은 [AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md)에 기록한다. SOC index, priority, trigger phase, PWM rate, SYSCLK/ADCCLK, ACQPS, VBUS cadence는 아직 승인하지 않았다. **NO STACK / NO POWER**.
