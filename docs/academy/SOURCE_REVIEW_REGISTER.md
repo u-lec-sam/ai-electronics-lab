@@ -1189,3 +1189,15 @@ All source links are manufacturer primary datasheets. No datasheet alone selects
 - ERC: 8 errors / 130 warnings. Exact error pins: U1-17 (external ADC input), U201-16 VCC2, U201-11 IND, U201-9 GND2, U202-11 IND, U3U-1 VDD1, U3U-4 GND1, U3VBUS-2 IN. Warning classes: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label.
 - DRC baseline before tracked C11 angle correction: 1 `lib_footprint_mismatch` at C11, 40 unconnected pads, 0 footprint errors. The same run's disposable orientation experiment reported candidate mismatch 0, pcbnew `FootprintNeedsUpdate=false`, local pad geometry and all 11 graphics equal, 40 unconnected pads unchanged, original PCB/library hashes unchanged. This artifact is not post-change tracked-board DRC evidence.
 - The exact tracked-board +90° correction changed only C11 pad 1 and 2 angle tokens. Final-head Push/PR validation is pending on SHA `4bb88b77ce20d6644479e66b5dfab90f7cb657c6`; do not call the final board DRC clean until that artifact is inspected.
+
+
+
+## 2026-12-07 — exact KiCad artifact evidence and C11 regression diagnosis
+
+- **Evidence source:** GitHub Actions KiCad 9.0.8 artifact `16017515627`, from Push run `47719914837` on exact candidate SHA `5990230b6925f4bf32b029b8278b3170f4d97453`; ZIP SHA-256 `11080b780bbbf6c58ebf24e0601f2fcea0f2c63086d575ef8258e8609cd74647`.
+- **Native netlist evidence:** 3 hierarchical sheets (root CTRL-01 plus CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE), 59 components, 141 nets. This proves hierarchy capture only; it does not approve exact BOM/footprints or external interface contracts.
+- **ERC:** 8 errors / 130 warnings. Exact unresolved pins and warning classes are tracked in `AEL-002_ERC_OPEN_ITEMS.md`; staged ERC is not clean sign-off.
+- **DRC:** 0 violations / 40 unconnected pads / 0 footprint errors. C11 library mismatch 0; pcbnew `FootprintNeedsUpdate=false`. The 40 unconnected pads remain expected for placement-only checkpoint.
+- **C11 parity:** disposable baseline and candidate both clean after the tracked +90° pad-angle correction. Pad-local geometry and all 11 footprint graphics match; original PCB/library SHA-256 values unchanged. A disposable library refresh worsened mismatch from 0 to 1, so no tracked refresh is appropriate.
+- **Workflow result:** exact Push `47719914837` and PR `47719919303` both failed due two regression-test defects and a stale baseline precondition, not due the KiCad DRC result. The helper/test fixes are committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`; its exact-head CI was pending when queried. Do not claim the correction passes until the final exact-head artifacts are inspected.
+- **Safety/application limit:** no physical board, no copper, no powered measurement, no HIL, no hardware validation. **NO STACK / NO POWER**.
