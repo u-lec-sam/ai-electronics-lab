@@ -1983,3 +1983,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Exact-head Push run `47719733520`: pending. Exact-head PR run `47719739298`: pending. Each was inspected once; no polling.
 - C11 tracked-board +90° pad-angle correction and expanded source regression are committed. Final tracked-board KiCad result is not yet available.
 - CTRL-02/03 native hierarchical candidate sheets are captured and netlist-integrated (59 components / 141 nets); external contracts remain TBD.
+
+
+## 2026-12-07 code-candidate CI cancellation
+
+- Code commit `e1056858210d6eb24ec6ef059a2ec81b1fb8c24d`: Push `47719439649` and PR `47719445047` both cancelled; each jobs list and artifact list were empty. No tests ran; no pass/fail conclusion.
+- Parent candidate Push `47719280711` queued / PR `47719283163` in progress at its one-time query; no polling.
+- Post-change C11 tracked-board KiCad DRC/ERC and full scaffold suite remain unverified.
