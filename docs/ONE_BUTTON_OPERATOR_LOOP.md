@@ -1320,3 +1320,15 @@ Continue resistor initial ratio mismatch + four individual thermal-gradient wors
 
 Preserve native CAD. NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Update experiment, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop after verified work. After documentation commits, refresh actual branch and inspect exact-head Push/PR CI once, no polling.
 ```
+
+## 2026-12-07 — final documentation-head continuation prompt
+
+```text
+Continue AI Electronics Lab from latest actual PR #3 branch HEAD f6ec2d5491f0df2d2138519cc66bf04d76ed8686. Refresh main, PR #3/#4, both branch refs, compare counts, active docs and exact-head CI once; do not poll. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged, 1637 ahead / 2 behind. PR #4 Open/Draft/Unmerged HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+
+Exact final docs HEAD Push run 47737147545 was pending and jobs endpoint returned an empty list; PR-event lookup returned no run. No polling. Do not claim final-head CI pass. Parent 27507de8877920bef5374aae9fbd76142b2d4616 had both KiCad jobs success (Push 47736872161, PR 47736878059): 70 pin-to-net assignments / 14 footprints, ERC 8 errors / 130 warnings (24 dangling labels, 103 off-grid), PCB DRC 0 violations, 40 unconnected pads. Parent full workflows were still in progress at one-time inspection. Artifacts: Push 16024755836 SHA-256 4d234dc7b2da095235e4224bcedb38826faaa906b1a236100d125e11e83f0d40; PR 16024810222 SHA-256 27596bd77288e2a76a41ba3732ea9a8af15a7d33021280533cb139153b3e5ca1.
+
+Review docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md, docs/SESSION_CLOSEOUT.md, memory/PROJECT_STATE.md, and this operator loop. Continue official TI OPAx320 PSpice Rev.G SBOM437G retrieval only; no substitute. Full OPA320 + F28003x transient BLOCKED / NOT RUN. Continue resistor initial ratio mismatch, ratio tracking TCR and four-resistor thermal-gradient worst-case analysis; keep all values TBD. Resolve SPRSP61C Rev.C pin-20 C_P alias conflict only with authoritative TI evidence; keep C_P TBD. Apply SPRZ496E Rev.E ADC/CMPSS/DMA/ePWM errata. Preserve native CAD blobs. System safe-off/fault reporting UNVERIFIED.
+
+No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER. After docs updates, refresh actual branch and inspect exact-head Push/PR CI once, no polling.
+```
