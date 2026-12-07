@@ -254,3 +254,10 @@ For precision analog paths, evaluate ratio tolerance corners, not only nominal r
 ## 2026-12-07 — exact-head evidence and no-poll discipline
 
 A fresh exact-head Push and PR run lookup returned completed success for both events (9/9 jobs each). The Push KiCad artifact was downloaded and SHA-256 checked against the current HEAD before its netlist/ERC/DRC/C11 reports were used. This prevents an older parent artifact from being presented as current. C11 library refresh remains inconclusive despite a clean read-only comparison; no tracked CAD edit is justified. ISO7741F EN pin-to-net mapping was extracted from that exact artifact and documented separately from system-level gate-safe proof. The official OPAx320 Rev.G model remains unavailable through the official download route, so the full transient remains blocked rather than being replaced by an unapproved model. Continue one-shot CI inspection without polling; if a required source/artifact is inaccessible, record the blocker and proceed with independently supportable work.
+
+
+## 2026-12-07 — diagnostic-method quality improvement
+
+A diagnostic must preserve the coordinate frame and semantics of the object it compares. The earlier C11 disposable replacement helper copied library-local footprint graphics/pads directly into a placed board footprint while retaining the board placement transform. The resulting DRC mismatch (0→1) was an artifact of the helper, not evidence of native footprint mismatch. The helper now labels the operation diagnostic-only and states the missing transform. Use the KiCad DRC-mode `FootprintNeedsUpdate` result plus normalized local pad/graphic geometry for bounded parity evidence; retain the reporter-API limitation and original-file hashes. Never turn an invalid transformation experiment into a tracked CAD edit.
+
+A second improvement is to resolve analog pin aliases at the actual ADC channel level rather than treating the whole physical pin as one unresolved value. For pin 20, ADC-B10 remains ambiguous in Table 6-14, while ADC-C0 and ADC-A11 are explicitly listed and have documented C_P. Candidate ADC-C0 avoids the ambiguous alias without inventing a capacitance.
