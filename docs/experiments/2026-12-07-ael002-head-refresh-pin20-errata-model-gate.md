@@ -240,3 +240,13 @@ Pin 20 remains ADCIN A11/B10/C0 by the package/mux evidence; Table 6-14's A11/B1
 - Official TI OPAx320 Rev.G PSpice listing remains `SBOM437G.ZIP` (30 KB). Direct official archive retrieval remains inaccessible; no ZIP/hash/model inspection/import. Full OPA320 + F28003x transient remains BLOCKED / NOT RUN. No substitute.
 - No design change: pin-20 C_P TBD; SPRZ496E Rev.E silicon revision 0 errata remain gates; ratio-tolerance/TCR/thermal-gradient calculations remain analytical; no resistor selection. System safe-off/fault reporting UNVERIFIED. Preserve CAD and all other TBDs.
 - No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware tests. NO-CHARGE. NO STACK / NO POWER.
+
+## 12. Final documentation-head checkpoint — 2026-12-07
+
+The four durable records were updated and re-fetched successfully. Their commits advanced PR #3 from the engineering parent `27507de8877920bef5374aae9fbd76142b2d4616` to documentation HEAD `f6ec2d5491f0df2d2138519cc66bf04d76ed8686` (1,637 ahead / 2 behind main). Main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #4 remains Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. PR #3 remains Open/Draft/Unmerged.
+
+Exact final documentation HEAD Push run `47737147545` was returned as pending; the one-time jobs lookup returned an empty list. Exact-head PR-event lookup returned no run. No polling. Do not infer any result from parent SHA CI. The engineering parent `27507de...` had Push `47736872161` and PR `47736878059` both in progress at one-time inspection, while both KiCad 9.0.8 jobs were complete-success as detailed in §11. The documentation commits do not alter CAD.
+
+The four native CAD Git blob SHA-1s were re-fetched at `f6ec2d54...` and are unchanged: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`.
+
+No new component values or CAD changes. SBOM437G retrieval remains blocked; no substitute. Pin-20 C_P TBD; SPRZ496E Rev.E gates remain. Resistor MPN/tolerance/ratio/TCR TBD. System safe-off and fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER. No merge/rebase or physical/hardware activity.
