@@ -222,3 +222,10 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - OPAx320 official PSpice Rev.G SBOM437G listing remains confirmed by TI, but the official download endpoint was inaccessible in web and direct-download attempts. No file was imported and no full OPA320 + F28003x switched-capacitor ADC transient was run. Do not substitute another model.
 - Resistor ratio sensitivity is documented for 1/10/100/1000 ppm tracking error; no resistor MPN, tolerance, ratio tracking grade or TCR is selected. Pin-20 ADC C_P remains TBD because of the SPRSP61C Table 6-14 alias. SPRZ496E Rev.E errata constraints remain design gates.
 - No merge/rebase, local-device access, external contact, charges, assembly, copper routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — post-closeout SHA and CI checkpoint
+
+- Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
+- At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
+- Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.

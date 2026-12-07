@@ -178,3 +178,10 @@ The current CTRL-03 analog-to-ADC path has a source-backed engineering review in
 ## Latest branch checkpoint — 2026-12-07
 
 PR #3 is at ab9f77b38f8eb55abd5880f40f4ad0b0b469548f (Open/Draft/Unmerged, 1,619 ahead / 2 behind main); exact-head Push/PR run lookup returned no run IDs at one-time inspection. The immediately prior exact-head baseline 1957308ee8c53e9caed448506e397735879cda29 passed both workflows 9/9 and produced KiCad artifact 16019714710 (ZIP SHA-256 7d5663c551da6f1ae5ce102c78f1188e60374c9d8ab2f0812e2179135a975df6). PR #4 remains 6b62f195643299283d094d3685bbaa2dbac9d763 (Open/Draft/Unmerged, 28 ahead / 3 behind). The latest technical audit confirms ISO7741F EN1/EN2 both LOW, disabling both output banks (including reverse fault return) to Hi-Z when supplies are valid; system safe-off remains unverified. Official OPAx320 PSpice Rev.G SBOM437G download remains inaccessible, so no full transient or substitute model is claimed. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — post-closeout SHA and CI checkpoint
+
+- Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
+- At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
+- Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.
