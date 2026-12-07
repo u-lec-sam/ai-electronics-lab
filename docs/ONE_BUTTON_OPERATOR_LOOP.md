@@ -1409,3 +1409,12 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR w
 - OPAx320 Rev.G SBOM437G remains listed by TI but download inaccessible; no model import or substitute; full transient BLOCKED / NOT RUN.
 - Next: verify current HEAD, then review TI TRM for ADC-A/B/C synchronized triggering and SOC arbitration; create a bounded SOC scheduling proposal with explicit TBD clock inputs. Keep current values unchanged until OPA model and full stability/settling/phase gates pass. Continue Chapter 15 teaching and traceability. Update experiment note, PROJECT_STATE, SESSION_CLOSEOUT and this loop; re-fetch all changed files; inspect exact-head Push/PR CI once, no polling.
 - Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Next operator loop — verify SOC proposal and exact-head CI
+
+- Latest docs/code branch was advanced with AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md and Academy Chapter 15 §15.1.12. Candidate IA/IB/IC samples use ADCA/B/C SOC0 on a common ePWM event; VBUS A1 shares ADCA and must be sequential or lower-rate.
+- Re-fetch current PR #3 HEAD/main and PR #4; inspect exact-head Push/PR CI once each, no polling. The immediately preceding HEAD 9a8210a9a392019feda6c56a807a9bd8c0503996 had Push 47767450656 and PR 47767457225 in progress at one-time inspection (5/9 jobs success in each, no failures; four in progress).
+- Confirm the new SOC proposal, Chapter 15, traceability, source register, experiment log, PROJECT_STATE, SESSION_CLOSEOUT, C11 diagnostic script and preliminary design are re-fetched at exact HEAD.
+- Do not choose SOC/ACQPS/trigger/clock/priority or VBUS cadence without exact timing evidence. OPAx320 Rev.G model remains blocked; no substitute. No native CAD changes.
+- Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
