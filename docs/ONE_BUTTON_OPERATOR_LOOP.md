@@ -1369,3 +1369,10 @@ Continue actual CTRL-02 ISO7741F PWM/fault candidate and CTRL-03 three AMC1300B+
 
 After verified work, update experiment note, SESSION_CLOSEOUT, PROJECT_STATE and this operator loop; re-fetch changed files and inspect resulting exact-head Push/PR CI once, no polling. Preserve NO-CHARGE and NO STACK / NO POWER. No local-device access, external contact, charges, merge/rebase, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 ~~~
+
+
+## 2026-12-07 — final docs HEAD continuation gate
+
+- Final docs HEAD ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 1,652 ahead / 2 behind; PR #3/#4 remain Open/Draft/Unmerged.
+- Push 47740625545 queued; one-time job snapshot 7 in progress / 2 success. PR 47740631856 pending with no jobs returned. No polling. Do not call final docs HEAD CI successful.
+- Official TI SBOM437G listing reconfirmed, official download endpoint inaccessible; no substitute.
