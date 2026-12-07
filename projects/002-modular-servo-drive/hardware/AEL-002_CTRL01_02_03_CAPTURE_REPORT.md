@@ -423,3 +423,16 @@ The exact KiCad artifact ZIP `16017515627` (SHA-256 `11080b780bbbf6c58ebf24e0601
 Corrected the helper to accept any nonempty matching board/library pad-number set (the production tracked-board test still requires exactly pads 1 and 2) and to accept either the historical one-mismatch baseline or the already-corrected clean baseline, while requiring the disposable candidate to finish clean. Corrected the test to unquote net names with `value()` and validate the net code/name separately. Commits: `b129b6d1c6758a459dd03740e67bb24e44d933b4` and `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`.
 
 Exact-head Push run `47720810756` and PR run `47720817876` for `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0` were pending at one-time inspection; do not poll those events or transfer results from the prior SHA. **NO STACK / NO POWER**.
+
+
+
+## 2026-12-07 — current physical-symbol capture and ERC reconciliation
+
+The current root project hierarchically links CTRL-02 and CTRL-03. Re-fetched native files at the PR #3 branch head used for this review:
+- Root `AEL-002_CONTROL_BOARD.kicad_sch`: blob `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`, links `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`.
+- CTRL-02 child: blob `866e2fe0af6741bea2ddefd99115b23367d1c1bb`, three ISO7741F DW-16 package-mapped symbol instances U201–U203. Native capture experiment documents 48/48 physical pin labels mapped. EN1/EN2 are tied LOW in their respective domains; external gate-driver bias, supply, fault polarity/timing and safe-off proof remain TBD. Footprints blank.
+- CTRL-03 child: blob `6f7abf612f607ce4e3a7a677f1550e196cdf900b`, three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 package-mapped instances. Native capture experiment documents 52/52 physical pin labels mapped. Shunt/resistor/bias values remain assumptions; supply/return, ADC, phase reference, divider and connector contracts remain TBD. Footprints blank.
+
+The exact KiCad artifact `16017515627` on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. The eight ERC pins are U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes are 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label. This supersedes older ERC counts in earlier dated records but does not make ERC clean.
+
+No approved BOM/footprints, validated AFE transfer function, external safety interface, copper routing, stack-up, fabrication or hardware test is implied. **NO STACK / NO POWER**.
