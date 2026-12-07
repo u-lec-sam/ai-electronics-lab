@@ -1324,3 +1324,13 @@ Detailed calculations and open contracts:
 | F28003x TRM availability | TI product page documentation listing, TMS320F28003x Real-Time Microcontrollers Technical Reference Manual Rev.C (SPRUIW9); https://www.ti.com/product/TMS320F280039C | Official document is listed; direct PDF retrieval in this session failed. Do not claim register-level TRM review complete. |
 
 **Evidence classification:** datasheet/API/errata facts are source-documented. The proposed A/B/C common-trigger allocation and VBUS sequential/lower-rate option remain AEL_ASSUMPTION. No clock, SOC, ACQPS, PWM event, VBUS cadence or DMA architecture is released.
+
+
+## 2026-12-07 — official F28003x TRM retrieval update
+
+| Claim / topic | Primary source and exact locator | Result / limitation |
+|---|---|---|
+| Official TRM identity and ADC review map | TI SPRUIW9C Rev.C, TMS320F28003x Technical Reference Manual; https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf | Official PDF endpoint and indexed document are now confirmed. ADC Chapter 16 begins p.1849; §16.5 conversion priority p.1861; §16.7 EOC/interrupt p.1866; §16.12 timing diagrams p.1875; §16.13.1 synchronous operation p.1878; §16.13.2 acquisition-window duration p.1881; §16.13.3 simultaneous sampling p.1883. |
+| Register-level synchronization / arbitration sign-off | Same TRM §§16.5, 16.7, 16.12, 16.13.1–16.13.3 | PDF is indexed and section/page map confirmed, but the extracted source in this session returned TOC text rather than the ADC section bodies. Do not yet claim body-level TRM sign-off. Continue retrieving/extracting these sections and record exact rules before changing design decisions. |
+
+The prior “TRM PDF could not be retrieved / document discovery blocked” status is superseded by this discovery. The remaining gate is section-body extraction and technical review.
