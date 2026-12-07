@@ -3480,3 +3480,14 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - **Evidence boundary:** this session confirmed the official document identity, revision, PDF endpoint, and precise section/page map. The extracted PDF text available in this session exposed the table of contents but not yet the body text for those ADC sections. Therefore the register-level synchronizer/lockstep rules are **not yet signed off**. The former statement that the document could not be found is superseded; the remaining task is body-text extraction and section-by-section review, not document discovery.
 - No ADC clocks, SOC indices, priority policy, ACQPS, trigger phase, VBUS cadence, reference mode, DMA/ISR topology or PWM deadlines selected. No firmware/SysConfig/CAD/BOM changes. IA=A0 / IB=B0 / IC=C0 and VBUS=A1 remain candidates only.
 - OPAx320 SBOM437G Rev.G remains unavailable for model validation; no substitute. Full OPA320/ADC transient remains **BLOCKED / NOT RUN**. Preserve **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-07 final continuation checkpoint — official TRM discovery
+
+- Final documentation HEAD before this closeout: `bc695d52959e2b3c1cc6069c0e46408565bae345`. PR #3 Open/Draft/Unmerged; 1,719 ahead / 2 behind main `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #4 remains Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763` (28 ahead / 3 behind).
+- At prior exact code/document HEAD `9bea72cdaaa79da30ff69c5cb10340da0745afb1`, Push run `47770823398` and PR run `47770831056` were both independently inspected and completed 9/9 success. Do not transfer those CI results to later documentation-only commits.
+- Exact-head Push and PR-event lookups for `bc695d52959e2b3c1cc6069c0e46408565bae345` each returned no workflow runs. No polling.
+- Official TI SPRUIW9C Rev.C PDF endpoint and ADC Chapter 16 section/page map are now recorded. The PDF index confirms §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881 and §16.13.3 p.1883. However this session's extracted PDF text exposed the table of contents, not the section bodies. Register-level timing/synchronization sign-off remains OPEN; the previous “document unavailable” wording is superseded by “document located, body extraction pending”.
+- Updated experiment, PROJECT_STATE, SESSION_CLOSEOUT, ONE_BUTTON_OPERATOR_LOOP, SOURCE_REVIEW_REGISTER, CTRL-03 SOC proposal and Academy Chapter 15. All seven files were fetched again at `bc695d52959e2b3c1cc6069c0e46408565bae345` and each expected marker was confirmed.
+- Next-turn action control must submit the operator-loop prompt via the chat action; a copy-only control is not an execution button. No background or GitHub Actions dispatch is implied.
+- No SOC/clock/ACQPS/trigger/VBUS cadence/DMA/ISR design value selected; no native CAD, firmware, SysConfig or BOM edit. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
