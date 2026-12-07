@@ -193,3 +193,15 @@ These are page/title indexes only. No waveform detail, synchronization condition
 Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. Do not select SYSCLK, PRESCALE, SOC number, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR route or PWM deadline. Preserve the separately verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G remains unavailable; transient status is **BLOCKED / NOT RUN**.
 
 **Safety:** NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. PR #3 and PR #4 remain unmerged; do not merge or rebase.
+
+
+
+## 2026-12-07 exact-head CI failure diagnosis and remediation
+
+Latest pre-remediation PR #4 HEAD was 7f9fabc8cb6c3a4a54fca5bbc9f719d81cc6488c. Exact-head Push run 47780537173 and PR run 47780546414 both completed **failure**. The KiCad jobs succeeded; the scaffold job failed in the repository contract test.
+
+Both runs failed the same parameterized assertion: test_cross_chat_continuation_has_run_and_copy_contract for operator document, expected text no physical assembly. The current canonical prompt had the words “physical assembly” but not the exact contiguous phrase “no physical assembly”. The new response-control regression test itself passed. This is a real documentation/test contract mismatch, not a CI infrastructure failure.
+
+Remediation: update the canonical prompt to explicitly say “No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing”; keep that exact same prompt for both Run and Copy controls. Re-run exact-head CI on the resulting new commit; do not claim this remediation is validated until those runs complete.
+
+PR #3 at HEAD 3ad4117e4ed2fa70644185a1e1bcd3b3c6f22f0a: Push 47780389173 and PR 47780395576 both completed **success** across scaffold, QRR, PWR model, RK4, resistive zero-event, MNA comparison, KiCad, Lian regression and post-QRR test slice. These results apply only to that PR #3 SHA.
