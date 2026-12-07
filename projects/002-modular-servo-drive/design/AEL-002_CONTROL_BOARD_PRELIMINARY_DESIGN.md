@@ -200,3 +200,10 @@ TI SPRZ496E Rev. E (revised August 2026), silicon revision 0: BOR/XRSn 2.45–3.
 ## 12. Native CAD scope
 
 Current native schematic captures U1 supply/ground/reset/JTAG nets and C1–C10/R1/R2 connections. The PCB contains 13 footprints with matching pad-net assignments and no copper. PR #3 exact-HEAD KiCad CI exported the netlist, verified 43 schematic pin-to-net assignments and the PCB pad-net contract, and reported ERC 0/0 plus DRC 0 geometry violations / 37 expected unrouted pads / 0 footprint errors. The PZ footprint remains provisional, external PWM/ADC/eQEP/MCAN circuits remain TBD, and this is not a routed or released board. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 CAD implementation status correction
+
+The previous §12 snapshot is historical. The current native KiCad root schematic now integrates three sheets (CTRL-01, CTRL-02 PWM/TRIP, CTRL-03 current/VBUS AFE). KiCad 9.0.8 netlist from exact candidate SHA `0868e6c6925c75f64c3e145b5d6628b937a6c92a` contains 59 components and 141 nets. CTRL-02/03 are functional candidate captures; selected part suffixes, power/return domains, external signal contracts, connectors and footprints are not released. Their candidate symbols/components are not evidence of approved BOM or production design.
+
+The associated pre-C11-correction artifact reports ERC 8 errors / 130 warnings and DRC 1 C11 library mismatch / 40 unconnected pads / 0 footprint errors. The mismatch was independently cleared in the disposable C11 orientation experiment, and the exact +90° C11 pad-angle-only change is now in the tracked board. The final post-change exact-head KiCad run is pending; no clean ERC/DRC or board-release claim is made. PCB remains placement-only with no copper, no approved stack-up, and provisional PZ package land pattern. **NO STACK / NO POWER**.
