@@ -1267,3 +1267,15 @@ Detailed calculations and open contracts:
 | Difference-amplifier ratio tracking | Ideal difference-amplifier relation, cross-checked against current 10-kΩ / 6.98-kΩ nominal pair values | A_CM=(b−a)/(1+b); ratio-to-ratio tracking, not individual tolerance alone, sets common-mode conversion | Symbolic budget only; MPN, ratio tolerance and TCR tracking remain TBD |
 | ISO7741F default / enable | TI SLLSEP4K Rev.K, Table 7-2 p.29 | F suffix default LOW applies for enabled outputs; EN LOW forces Z; VCCO unpowered output is undetermined | Not a complete gate-off proof; gate-driver default and independent disable remain TBD |
 
+
+
+| Claim / interface | Primary source and exact locator | Verified statement | Design boundary |
+|---|---|---|---|
+| 100-PZ B10/B11 package pin assignment | TI SPRSP61C Rev.C, Table 5-2 p.37; TI SPRR444A, LAUNCHXL-F280039C schematic p.4 | B10 is pin 20; B11 is pin 30; LaunchPad routes ADCINA11/B10/C0 via R22 and ADCINB11 via R85 | Physical mapping corroborated; Table 6-14 C_P alias remains unresolved |
+| Pin-20 parasitic-capacitance alias | TI SPRSP61C Rev.C, Table 6-14 p.130 versus Table 5-2 p.37 / Figure 6-37 p.116 | Table 6-14 prints A11/B11/C0 at 4.0/6.5 pF, but package map identifies A11/B10/C0 at pin 20 and B11 at pin 30; separate B11 row is 3.0/5.5 pF | B10/pin-20 C_P TBD; do not assign 4.0/6.5 pF without corrected source |
+| ADC/CMPSS AGPIO interaction | TI SPRZ496E Rev.E, §3.2, pp.18–19, Table 3-2 and Figure 3-1 | AGPIO shared ADC/CMPSS node can be disturbed by ADC S+H prior voltage through 53-Ω switch and produce false CMPSS event up to 50 ns | Exact pin type/simultaneous use TBD; AIO, ≥50-ns filter or polarity-aware preconditioning are options, not selected |
+| CMPSS latch clear/latency | TI SPRZ496E Rev.E, §3.2, pp.17–18 | LATENCY = 1 + FILTER_PRESCALE + FILTER_THRESH×FILTER_PRESCALE module clocks; filter output still high can relatch after clear | Filter parameters/clock/clear synchronization TBD |
+| ADC clock-divider erratum | TI SPRZ496E Rev.E, §3.2, p.12, Table 3-1 | Fractional ADCCLK dividers (e.g. SYSCLK/1.5 or /2.5) degrade ADC performance; even divider encodings are integer ratios | No ADC clock or PRESCALE selected |
+| ePWM trip/blanking errata | TI SPRZ496E Rev.E, §3.2, pp.22–23 | Trip near blanking-window expiry can glitch; first 3 blanking cycles are not blanked; asynchronous forced one-shot/CBC path has a caveat | Hardware trip latency and blanking configuration unverified |
+| Official OPAx320 model availability | TI OPA320 product page, Design & Development > Simulation model | OPAx320 PSpice Model Rev.G SBOM437G.ZIP (30 KB) is listed and linked from TI | Official listing verified; file inaccessible via current route; no import/transient claimed |
+| OPAx320 model retrieval | TI product page link https://www.ti.com/lit/zip/SBOM437 | Download endpoint returned access error in current retrieval environment | No third-party substitute; full OPA+ADC transient blocked until official file acquired |

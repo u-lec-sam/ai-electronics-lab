@@ -89,3 +89,14 @@ TI Rev.K switching table은 3.3-V supply 조건에서 다음을 제시한다.
 2. TI, *What Is the Logic State of a Digital Isolator with No Input Signal?*, SSZT546: https://www.ti.com/document-viewer/lit/html/sszt546
 
 **분류:** ISO7741F logic/timing은 DATASHEET_LIMIT / DATASHEET_NOMINAL. AEL-002 safe-off status는 아직 UNVERIFIED이며, 실제 gate-driver truth table 없이는 닫을 수 없다.
+
+
+## 2026-12-07 addendum — silicon errata constraints on the hardware trip path
+
+TI SPRZ496E Rev.E (Aug. 2026), silicon revision 0, adds constraints before CTRL-02 safety closure:
+- CMPSS AGPIO + ADC sampling the same pin can cause a false event up to 50 ns due to S+H prior-voltage disturbance on a shared low-capacitance node through an extra 53-Ω AGPIO switch (§3.2, pp.18–19). Pin type/mux must be known before simultaneous ADC/CMPSS use. AIO, ≥50-ns CMPSS filtering, or polarity-aware S+H preconditioning are options, not selected settings.
+- CMPSS latch latency is 1 + FILTER_PRESCALE + FILTER_THRESH × FILTER_PRESCALE CMPSS module clocks (§3.2, pp.17–18). A clear can relatch if digital-filter output remains 1; require output 0 before clear. For PWMSYNC clear, require the trip condition absent for at least the calculated latency before sync. Parameters and clock TBD.
+- F28003x ePWM errata (§3.2, pp.22–23) document a possible output glitch near blanking-window expiration, no blanking for the first three cycles after blanking-window start, and an asynchronous forced one-shot/CBC trip caveat. Exact trip path, sync/async selection, blanking timing and hardware gate-disable path remain unverified.
+- These MCU-side errata are independent of ISO7741F behavior. ISO7741F EN=LOW is Hi-Z, not LOW; VCCO unpowered is undetermined. The isolator truth table alone does not prove gate-driver safe-off or bound total shutdown latency.
+
+No trip filter, blanking value, external bias, gate-driver MPN, independent disable, supply, return or timing value is chosen. Do not use ADC software diagnosis as a substitute for independent hardware overcurrent shutdown. NO STACK / NO POWER.

@@ -205,3 +205,34 @@ At parent SHA 26dc11823ede7e01cd2f5053d1c65bd4f2d3c107, the exact-head Push and 
 TI ISO774x Rev. K Table 7-2 p.29 confirms: with VCCI/VCCO powered and EN high/open, normal input logic is transferred; an open INx selects the F-suffix default LOW; VCCI unpowered with VCCO powered and EN high/open selects default LOW; EN low forces output Z (high impedance); VCCO unpowered makes output undetermined. A strongly driven input can weakly power a floating VCC through the protection diode and cause an undetermined output. This is an isolator logic truth table, not a complete gate-driver safe-off proof. Current EN1/EN2 LOW therefore means Hi-Z, not guaranteed LOW. Gate-driver MPN/input default, independent hardware disable, output-side supply/UVLO, gate discharge behavior, fault polarity, trip path and total shutdown latency all remain TBD.
 
 **No schematic/PCB changes, no new nets, values, grounds, flags, pull-ups/down, bias source, or footprints were made. NO-CHARGE. NO STACK / NO POWER.**
+
+
+## 2026-12-07 addendum — authoritative PZ pin-20 cross-check and Rev.E silicon errata
+
+### A. Pin 20 alias: package mapping is corroborated; C_P remains unresolved
+
+Three official TI references corroborate the physical ADC pin mapping:
+1. SPRSP61C Rev.C Table 5-2 p.37 lists ADCINB10 at 100-PZ pin 20 and ADCINB11 at pin 30; C0 is also pin 20.
+2. SPRR444A, LAUNCHXL-F280039C schematic p.4, routes ADCINA11/B10/C0 through R22 to MCU_A11/B10/C0 and separately routes ADCINB11 through R85.
+3. SPRSP61C Rev.C Figure 6-37 p.116 lists A11/B10/C0 in the CMPSS1 analog input mux group and B11 in the CMPSS4 group.
+
+Thus B10=pin 20 and B11=pin 30 are corroborated. The remaining conflict is narrower: SPRSP61C Table 6-14 p.130 prints the parasitic-capacitance row as A11/B11/C0 (4.0 pF comparator disabled / 6.5 pF enabled), while Table 5-2 and Figure 6-37 identify pin 20 as A11/B10/C0 and pin 30 as B11. The separate Table 6-14 B11 row lists 3.0/5.5 pF. Do not decide whether the 4.0/6.5-pF row is intended for B10 or another alias. Keep C_P for B10/pin 20 TBD until corrected authoritative clarification. Pin mapping is corroborated; capacitance assignment is not.
+
+### B. Newly reviewed silicon errata: ADC/CMPSS interaction is safety-relevant
+
+Primary source: TI SPRZ496E Rev.E, TMS320F28003x Real-Time MCUs Silicon Errata, revised Aug. 2026, silicon revision 0.
+
+- §3.2, CMPSS AGPIO/ADC sampling advisory, pp.18–19: AGPIO has an extra 53-Ω series switch and a low-capacitance node shared by ADC and CMPSS. Sampling can disturb the node based on prior ADC S+H voltage and cause a false CMPSS event up to 50 ns.
+- Listed mitigation options: choose an AIO pin when ADC and CMPSS both use the signal; configure CMPSS digital filter to at least 50 ns; or precondition ADC S+H with a polarity-aware dummy conversion. These are alternatives, not selected settings. Do not invent a dummy source or filter.
+- §3.2, CMPSS COMPxLATCH clear advisory, pp.17–18: LATENCY = 1 + (1 × FILTER_PRESCALE) + (FILTER_THRESH × FILTER_PRESCALE) CMPSS module clock cycles. Clearing while the digital-filter output remains 1 can set it again on the next clock. Confirm filter output is 0 before clearing; for PWMSYNC clear, trip condition must have cleared at least LATENCY cycles before sync.
+- §3.2, ADC fractional divider advisory, p.12: fractional ADCCTL2.PRESCALE settings such as SYSCLK/1.5 and /2.5 degrade ADC performance; even divider encodings produce integer ratios. No ADCCLK or PRESCALE selected.
+- §3.2, ADC DMA stale-result advisory, p.12: stale DMA reads are possible only with the documented combination of late interrupt, PRESCALE > 2, DMA trigger from ADCINT, immediate ADCRESULT read, and idle DMA. Keep as future firmware/trigger review item.
+- §3.2 ePWM advisories, pp.22–23: active trip transition near blanking-window end can cause output glitch; first three ePWM cycles after blanking-window start are not blanked; one-shot/CBC asynchronous forced-trip behavior has a configuration caveat. Include these in future CTRL-02 trip-latency/blanking proof. Current path is not proven safe.
+
+### C. Official OPAx320 model and ratio tracking
+
+TI's official OPA320 product page lists OPAx320 PSpice Model Rev.G, SBOM437G.ZIP (30 KB), linked at https://www.ti.com/lit/zip/SBOM437. The listing is authoritative, but the download endpoint returned an access error through the current retrieval route. No ZIP was obtained, inspected or imported; no OPA320 SPICE transient was run. Do not silently substitute Rev.F TINA or third-party models. Full closed-loop OPA320 + ADC switched-capacitor transient remains blocked on acquiring the official Rev.G file.
+
+Schematic placeholders repeat pairs R311/R313/R321/R323/R331/R333/R341/R343 = 10 kΩ and R312/R314/R322/R324/R332/R334/R342/R344 = 6.98 kΩ, all marked AEL_ASSUMPTION. Define a=R_lower/R_upper and b=R_feedback/R_reference; A_CM=(b−a)/(1+b). Around a=b=k=0.698, normalized ratio tracking error ε=(b−a)/k gives |A_CM|≈k|ε|/(1+k). With ideal differential gain A_D=k, network-only CMRR≈20log10((1+k)/|ε|). Sensitivity examples only (not tolerance grades or targets): 1 ppm→124.6 dB; 100 ppm→84.6 dB; 1000 ppm→64.6 dB. Excludes amplifier CMRR, AMC1300B gain/offset, bias, ADC reference/offset/gain, thermal gradients and PCB leakage. No MPN, tolerance or TCR selected.
+
+No CAD changes. Pin mux, simultaneous ADC/CMPSS use, filter, SOC order, ACQPS, ADCCLK divider, bias, resistor MPN/tolerance/TCR, shunt, VBUS divider and safety values remain TBD. NO-CHARGE. NO STACK / NO POWER.

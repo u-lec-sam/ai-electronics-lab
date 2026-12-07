@@ -404,3 +404,14 @@ No values, sources, footprints, grounds or PCB wiring were changed. Exact ADC pi
 - Current CTRL-02 candidate ties EN1/EN2 LOW, therefore outputs are Hi-Z. This does not prove gate-driver safe-off. The exact gate-driver input bias/default, independent disable path, isolated supply UVLO/sequencing, fault source/polarity and hardware trip latency remain TBD.
 - TI 3.3-V timing includes tDO 0.1–0.3 µs after VCC falls below 1.7 V; ISO7741F Hi-Z→HIGH 3.2–8.5 µs and Hi-Z→LOW 17–30 ns. These are component timing, not complete system shutdown latency.
 - No external pull-up/down, power source, fault source, ground tie or schematic wiring added.
+
+
+## 2026-12-07 — F28003x Rev.E errata review (ADC/CMPSS/ePWM)
+
+Latest TI silicon errata reviewed: SPRZ496E Rev.E (Aug. 2026), applicable to F28003x silicon revision 0:
+- AGPIO pins shared between ADC sampling and CMPSS comparison can exhibit a false CMPSS event up to 50 ns due to S+H charge disturbance through the 53-Ω AGPIO switch. AIO use, ≥50-ns CMPSS filtering, or polarity-selected S+H preconditioning are documented options; none selected until exact pin type/mux is established.
+- CMPSS latch clear/re-arm must respect LATENCY = 1 + FILTER_PRESCALE + FILTER_THRESH × FILTER_PRESCALE module clocks and filter-output state. A clear while filter output remains asserted can relatch.
+- ADC fractional ADCCLK dividers can degrade performance. DMA stale-result conditions and ADCINT continuation requirements must be checked when firmware trigger/read architecture is defined.
+- ePWM blanking/trip errata affect future hardware shutdown proof: first three blanking cycles are not blanked; trip transition near blanking expiration may glitch; asynchronous forced one-shot/CBC behavior has a documented caveat.
+
+Pin 20 is corroborated as B10 by SPRSP61C Table 5-2 and official LAUNCHXL-F280039C SPRR444A; B11 is pin 30. Table 6-14 C_P alias conflict remains unresolved, so pin-20 C_P stays TBD. Full OPA320 transient remains blocked until official SBOM437G Rev.G is acquired and inspected. No design value or mux approved.

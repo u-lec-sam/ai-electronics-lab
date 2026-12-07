@@ -104,3 +104,11 @@ The exact KiCad artifact `16017515627` on SHA `5990230b6925f4bf32b029b8278b3170f
 ## 2026-12-07 — exact-head artifact reconfirmation
 
 The physical package-mapped symbol capture described above was re-fetched at candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7. The exact-head Push and PR KiCad 9.0.8 artifacts both pass the workflow's staged checks and agree on 3 sheets / 59 components / 141 nets, ERC 8 errors / 130 warnings, and DRC 0 violations / 40 unconnected pads / 0 footprint errors. The eight ERC pins and warning classes are documented in AEL-002_ERC_OPEN_ITEMS.md and the experiment record. This does not convert candidate symbols into approved orderable parts or footprints. All supply/return, external fault, phase reference, bias/acquisition, divider, connector, land-pattern and isolation-geometry gates remain open. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 exact-head artifact and C11 diagnostic
+
+- Exact-head Push run 47728084234 artifact 16020442848, ZIP SHA-256 884718b387dc50393eafb62b150a42d80eaa3c7db6f60bb9a76218f44d313b45.
+- KiCad 9.0.8 netlist: 3 sheets / 59 components / 141 nets. ERC: 8 errors / 130 warnings. DRC: 0 geometry violations / 40 unconnected pads / 0 footprint errors.
+- C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md: FootprintNeedsUpdate in DRC compare mode is false; reporter API unavailable; board/library pad numbers match 1,2 and pad_differences empty. Snapshot reports GetFileFormatVersionAtLoad board 0 vs library 20241229 and orientation board 90° vs library 0°; not sufficient to claim refresh is safe. Disposable-copy refresh still reports mismatch 0→1 and remains INCONCLUSIVE. Orientation normalization experiment reports geometry equal, FootprintNeedsUpdate=false, DRC mismatch 0, 40 unconnected pads; original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 unchanged. Do not refresh tracked C11 or change orientation.
+- No native CAD edits. Artifact is for exact HEAD 8bcee7a7fcbaf584741ca2362a0fbe648f099f1b.
