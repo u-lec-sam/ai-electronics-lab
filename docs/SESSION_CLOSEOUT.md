@@ -268,3 +268,16 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
 - Detailed calculations and log-derived evidence: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`.
 - This closeout update is documentation-only; refresh exact branch HEAD and inspect its exact-head Push/PR CI once each, without polling.
+
+
+## 2026-12-07 — latest exact-head CI snapshot (27507de)
+
+- PR #3 actual head at refresh: `27507de8877920bef5374aae9fbd76142b2d4616`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 Open/Draft/Unmerged, 1,633 ahead / 2 behind. PR #4 Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact-head Push run `47736872161` and PR-event run `47736878059`: each inspected once, both in progress at inspection; no polling. Push job snapshot: 4 completed success, 4 in progress, 1 queued. PR job snapshot: 6 completed success, 3 in progress. Do not claim full CI completion.
+- Both exact-head KiCad 9.0.8 jobs succeeded: netlist/strict mapping passed with 70 pin-to-net assignments across 14 footprints, no copper routing; ERC 138 messages (8 errors / 130 warnings), including 24 dangling external labels and 103 off-grid warnings; placement PCB DRC 0 violations, with 40 expected unconnected pads. ERC is not clean and PCB is not routed/manufacturable.
+- Push artifact `16024755836`, SHA-256 `4d234dc7b2da095235e4224bcedb38826faaa906b1a236100d125e11e83f0d40`; PR artifact `16024810222`, SHA-256 `27596bd77288e2a76a41ba3732ea9a8af15a7d33021280533cb139153b3e5ca1`.
+- C11 refresh remains inconclusive: mismatch markers 0 before / 1 after on disposable copy; DRC-mode FootprintNeedsUpdate false but detailed reporter unavailable. Separate orientation normalization is geometrically equivalent on disposable copies. Source PCB/library hashes unchanged.
+- Exact detail and artifact links: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`.
+- TI official OPAx320 Rev.G listing SBOM437G.ZIP 30 KB remains verified; archive bytes still unobtained, no substitute model, no full transient. Pin-20 C_P remains TBD; SPRZ496E Rev.E advisories remain gates; resistor MPN/tolerance/ratio tracking/TCR remain TBD; system safe-off/fault reporting UNVERIFIED.
+- No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+- This closeout update is documentation-only. Refresh latest branch and inspect the resulting exact-head Push/PR runs once, no polling.
