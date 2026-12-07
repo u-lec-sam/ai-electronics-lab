@@ -223,7 +223,7 @@ The current KiCad project is an actual hierarchical candidate circuit, not only 
 
 | Sheet | Captured circuit | Explicitly unresolved |
 |---|---|---|
-| CTRL-01 | F280039C PZ 100-pin symbol, MCU power/reference/reset/boot/JTAG, candidate PWM/ADC/eQEP/MCAN nets | exact package land pattern, C_P pin-20 alias, VREF mode, power-source contract, SysConfig |
+| CTRL-01 | F280039C PZ 100-pin symbol, MCU power/reference/reset/boot/JTAG, candidate PWM/ADC/eQEP/MCAN nets | exact package land pattern, ADC/SOC allocation, B10 C_P alias only if B10 is selected, VREF mode, power-source contract, SysConfig |
 | CTRL-02 | U201–U203 ISO7741F DW-16 package-mapped candidate symbols; six PWM forward paths, fault/return paths, enable and isolated-domain labels | field-side supply/return, fault source/polarity, gate-driver input truth table, isolation working voltage/CMTI/creepage, connector and footprints |
 | CTRL-03 | U3U/U3V/U3W AMC1300B DWV-8 + U4U/U4V/U4W OPA320 DBV-5 phase-current channels; U3VBUS AMC1311B DWV-8 + U4VBUS OPA320 DBV-5 bus channel; candidate four-resistor ratios and ADC RC labels | shunt location/current direction/MPN/thermal rating, isolated supplies, bias source, ratio tolerance/tracking/TCR, VBUS divider, ADC mapping/ACQPS, amplifier dynamics, footprints |
 
@@ -233,12 +233,13 @@ The four current/voltage channels are physically represented in the schematic hi
 
 ### Exact-head CI evidence
 
-- PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4; main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
-- Push 47738111704 and PR event 47738119024: both success, 9/9 jobs.
-- KiCad 9.0.8: 260 full-hierarchy pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints.
-- ERC 138 messages: 8 errors / 130 warnings; 24 dangling external labels and 103 off-grid warnings remain.
-- Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper routing.
-- C11 disposable refresh still reports library mismatch 0 before / 1 after; FootprintNeedsUpdate=false, but WX_STRING_REPORTER is unavailable. Keep the result inconclusive. Original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 are unchanged.
-- Push KiCad artifact 16025375150; ZIP SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45.
+- PR #3 HEAD 01d7c18461d594cde66a1e08ea827996c1eef746; main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Exact-head Push run 47751004753 and PR-event run 47751012277: both success, 9/9 jobs.
+- Scaffold: 194 Python tests passed in 84.243 s; 100-pin symbol/electrical audit and pin-map validators passed; parameter-store and canonical payload C host tests passed.
+- PWR-02 averaged dq loop invariants passed; final id error −0.00060919584 A; PWR-01/PWR-02 model suite 8 tests passed.
+- KiCad 9.0.8: 260 full-hierarchy pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints. ERC 138 messages: 8 errors / 130 warnings (24 dangling labels, 103 off-grid). Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper routing.
+- C11 limited parity result: DRC-mode pcbnew FootprintNeedsUpdate=false; normalized local pad geometry and all 11 graphics match; disposable candidate DRC mismatch count 0; original board/library SHA-256 values unchanged. The separate 0→1 mismatch from the naive replacement script is not a valid parity result because it copies library-local geometry into board coordinates without applying the placement transform; script now labels it diagnostic-only. Reporter API unavailable.
+- KiCad artifact 16029929007; ZIP SHA-256 3968301ddedabf726548ce0df10d3837b8e3755c363d5b72907e02a5816bdd97.
+- The exact-head ERC errors remain open-interface/power items; this is not ERC-clean, a routed PCB, or manufacturing sign-off.
 
 This is a valid native schematic-capture and placement checkpoint, not a complete, routed, manufacturable or electrically signed-off board. **NO STACK / NO POWER**.
