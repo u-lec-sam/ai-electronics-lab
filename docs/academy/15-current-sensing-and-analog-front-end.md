@@ -782,3 +782,17 @@ PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4의 Push run 47738111704와 P
 C11 library refresh는 disposable copy에서 mismatch marker 0→1, DRC-mode FootprintNeedsUpdate=false, 상세 WX_STRING_REPORTER unavailable로 inconclusive다. 원본 PCB/library는 변경되지 않았다. 이 결과를 footprint parity 승인으로 승격하지 않는다.
 
 **설계-강의 연결:** 이 장의 §§2–7은 shunt 위치/Kelvin/analog path, §§5–6은 OPA320 ratio·bias·ADC range, §7은 ADC acquisition settling, §§8–10은 calibration/fast-trip, §§14–15.1은 CTRL-03 회로의 source-backed release gates에 직접 적용된다. 다음 안전한 엔지니어링 작업은 field-side supply/reference와 shunt/phase current path의 계약을 공식 부품 자료로 닫고, 그 다음에만 OPA320/ADC 전체 동적 모델을 검증하는 것이다. TI OPAx320 Rev.G 모델이 확보되기 전까지 full switched-capacitor transient는 BLOCKED / NOT RUN이다. **NO STACK / NO POWER**.
+
+
+## 15.1.10 ADC filter bandwidth와 샘플 메모리의 상충관계
+
+실제 CTRL-03의 R301–R304/C301–C304 후보는 100 Ω / 1 nF다. 이 값의 단순 RC pole은 1.592 MHz다. 별도 초기 anti-alias 설계 가정인 100–200 kHz와 일치하지 않는다. 100 Ω을 계산상 고정하면 8.2 nF ≈194 kHz, 10 nF ≈159 kHz, 15 nF ≈106 kHz다.
+
+하지만 capacitor를 키우는 것이 무조건 좋은 것은 아니다.
+
+- 외부 C가 커지면 ADC 내부 sample capacitor와의 charge-sharing으로 생기는 순간 교란은 작아진다.
+- 반대로 외부 R-C 신호 경로의 full-scale step settling은 길어진다. 100 Ω 기준 8.2/10/15 nF의 이상적 0.5-LSB settling은 약 7.39/9.01/13.52 µs다.
+- ADC 내부 S+H charge-sharing transient와 외부 anti-alias RC step response는 서로 다른 시간상수/물리현상이다. 하나의 settling 숫자로 합치면 안 된다.
+- OPA320 output impedance, closed-loop stability, capacitor parasitics, exact ADC pin C_P, previous-channel voltage, ACQPS, SOC sequence, PWM aperture 및 FOC phase budget을 함께 검증해야 한다.
+
+계산과 조건은 [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](../../projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md)에 기록한다. 8.2/10/15 nF는 교육용 설계공간 예시이며 선택값이 아니다. 공식 OPAx320 Rev.G model 확보와 full switched-capacitor transient 전까지 schematic의 100 Ω / 1 nF를 변경하지 않는다. **NO STACK / NO POWER**.
