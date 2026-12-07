@@ -302,3 +302,14 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Four-element thermal-gradient sensitivity added to the experiment record. Illustrative independent ±25 ppm/°C TCR corners and ±10/25/50°C local offsets, with 100 ppm initial ratio mismatch, yield ideal resistor-only total mismatch of 1,100.6 / 2,603.4 / 5,113.0 ppm respectively. Not a part recommendation or total error budget; all resistor selections remain TBD.
 - Official TI OPAx320 Rev.G SBOM437G.ZIP is listed (30 KB) but the official download endpoint remains inaccessible. No file/hash/import and no substitute. Full OPA320 + F28003x transient BLOCKED / NOT RUN.
 - Pin-20 C_P TBD; SPRZ496E Rev.E errata remain gates; system safe-off/fault reporting UNVERIFIED. Native CAD preserved. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — exact HEAD 79537a6c refreshed and CI closed
+
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4 Open/Draft/Unmerged, 1,645 ahead / 2 behind; PR #4 6b62f195643299283d094d3685bbaa2dbac9d763 Open/Draft/Unmerged, 28 ahead / 3 behind. Both latest metadata mergeable=true. No merge/rebase.
+- Exact Push 47738111704 and PR 47738119024 both success, 9/9 jobs. No polling.
+- PWR-01/PWR-02 analytical checks pass; eight PWR model tests pass. Scaffold 194 Python tests pass; C parameter-store and parameter-payload host tests pass.
+- KiCad 9.0.8: 260 hierarchical pin mappings / 59 components; 70 schematic-to-PCB mappings / 14 footprints. ERC 8 errors / 130 warnings (24 dangling external labels, 103 off-grid). Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors; no routing.
+- C11 refresh remains inconclusive (mismatch marker 0→1; DRC-mode FootprintNeedsUpdate=false; detailed reporter unavailable). Original PCB/library hashes unchanged.
+- Re-fetched all four native CAD files; blob hashes unchanged. CTRL-02/03 circuit-to-lesson mapping was added to Academy Chapter 15 and AEL-002 traceability. Preliminary design status corrected to reflect actual native captures and exact-head CI. No tracked CAD edits.
+- TI OPAx320 Rev.G SBOM437G retrieval remains blocked; no substitute; full transient BLOCKED / NOT RUN. Pin-20 C_P TBD; errata gates remain; safe-off/fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER.
