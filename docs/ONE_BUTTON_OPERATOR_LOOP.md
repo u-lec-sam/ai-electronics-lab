@@ -1418,3 +1418,12 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR w
 - Confirm the new SOC proposal, Chapter 15, traceability, source register, experiment log, PROJECT_STATE, SESSION_CLOSEOUT, C11 diagnostic script and preliminary design are re-fetched at exact HEAD.
 - Do not choose SOC/ACQPS/trigger/clock/priority or VBUS cadence without exact timing evidence. OPAx320 Rev.G model remains blocked; no substitute. No native CAD changes.
 - Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## Current one-button state — 2026-12-07
+
+- Current branch head at this checkpoint: `b29d5195efcb7b8e635c5543e19d472a5408cae2`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 1,694 ahead / 2 behind; PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. Both Open/Draft/Unmerged.
+- Exact-head Push `47767816021`: in progress, 4/9 success / 5 in progress. PR `47767823088`: in progress, 3/9 success / 6 in progress. No polling.
+- New docs: `AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md`, `AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md`, Academy Chapter 15 §§15.1.11–15.1.12, and traceability/source-register updates.
+- Next: refresh current refs and inspect exact-head Push/PR once. If runs are still in progress, record status and continue independent source-backed work without polling. Review TRM scheduling constraints, then bounded transient plan once OPAx320 SBOM437G Rev.G can be obtained. Do not select SOC/ACQPS/trigger/clock, VBUS rate, bias or RC values without evidence.
+- Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
