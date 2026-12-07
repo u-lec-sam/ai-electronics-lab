@@ -946,3 +946,10 @@ SPRSP61C Rev.C §6.13.3.2.4, Figure 6-45 (인쇄 p.132)는 같은 trigger를 쓰
 공식 SPRUIW9C Rev.C PDF는 찾았고 목차상 §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881, §16.13.3 p.1883을 확인했다. 다만 현재 TI PDF 텍스트 추출은 본문 초반부에서 끊기며 ADC Chapter 16 본문/그림을 직접 확보하지 못했다. 그러므로 이 작업은 **TRM 목차 확인 + 데이터시트 원문 교차검토**이지, TRM 본문 완독/레지스터 수준 동기화 sign-off가 아니다.
 
 **설계 판정:** IA=A0 / IB=B0 / IC=C0 공통 trigger는 여전히 후보. 모듈별 ADC clock 동일성, SOC별 trigger 연결, ACQPS 일치, module idle/pending 상태 및 실제 trigger-to-aperture 관계가 확인되기 전에는 simultaneous/zero-skew로 승인하지 않는다. VBUS=A1도 같은 ADCA의 S+H 자원을 공유하므로 IA와 동시 acquisition으로 취급하지 않는다. SYSCLK, PRESCALE, SOC 번호, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR은 계속 TBD.
+
+
+## 2026-12-07 — TI SPRUIW9C Rev.C ADC Chapter 16 retrieval addendum
+
+TI's official SPRUIW9C Rev.C PDF is now directly identified at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. Its indexed table of contents confirms the relevant printed pages: §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881 and §16.13.3 p.1883; ADC registers begin at §16.15 p.1891. This is only a section/page-map verification. The document reader could not open the PDF body or page-anchored Chapter 16 content, and the indexed results did not expose Figures 16-12 through 16-18 or register field definitions. Therefore no new register-level or timing conclusion is accepted from SPRUIW9C in this update; the TRM review remains **OPEN**.
+
+The prior SPRSP61C Rev.C evidence remains intact: per-module ADC clock configuration, per-SOC trigger and ACQPS, tSH/tLAT/tEOC/tINT distinctions, and the Figure 6-45 SOC0→SOC1 ordering preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain channel candidates only. No SYSCLK, PRESCALE, SOC number, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline is selected. The official TI Driverlib API guide may be used as an API cross-reference, but it cannot replace the requested TRM body evidence.
