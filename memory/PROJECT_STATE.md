@@ -3450,3 +3450,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Exact-head Push `47767816021`: in progress at one-time inspection, 4/9 jobs completed success and 5 in progress. Exact-head PR `47767823088`: in progress, 3/9 success and 6 in progress. No failures observed; no polling.
 - This docs HEAD includes the ADC channel/CMPSS mapping and SOC scheduling proposal, Academy §§15.1.11–15.1.12, traceability and C11 diagnostic-method correction. Do not transfer the previous HEAD's completed CI to this SHA.
 - Previous code-bearing HEAD `01d7c18461d594cde66a1e08ea827996c1eef746` remains verified: Push/PR 9/9 success each. No native CAD changes in the later docs commits.
+
+
+## Final docs checkpoint — 2026-12-07
+
+- Current PR #3 HEAD `b67b5b7ff8b704cc98a1e057549dca0195fbb506`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 1,699 ahead / 2 behind. PR #3 Open/Draft/Unmerged. PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind, Open/Draft/Unmerged.
+- Exact-head Push `47767991772` and PR `47767998907`: in progress at one-time inspection, each 3/9 success / 6 in progress, no failures observed. No polling.
+- Current HEAD includes ADC channel/CMPSS candidate map, SOC scheduling proposal, Academy §§15.1.11–15.1.12, source-register update, C11 diagnostic-only script correction and current closeout.
+- The previous code-bearing HEAD `01d7c18461d594cde66a1e08ea827996c1eef746` has fully completed Push and PR CI, 9/9 each. Do not transfer that result to current docs HEAD.
