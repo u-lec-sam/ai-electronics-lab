@@ -225,3 +225,18 @@ These are ideal resistor-only calculations, not a total CTRL-03 accuracy budget 
 ### Unchanged design gates
 
 Pin 20 remains ADCIN A11/B10/C0 by the package/mux evidence; Table 6-14's A11/B11/C0 C_P row remains conflicting and is not assigned to pin 20. Keep pin-20 C_P TBD. Apply SPRZ496E Rev.E AGPIO/CMPSS false-event, CMPSS latch, ADC fractional-divider/DMA stale-result, ADCINT and ePWM blanking/trip advisories. No mux, ACQPS, bias, resistor part, shunt, VBUS divider, gate-driver, rail/return, fault polarity or trip-latency selection is approved. System safe-off and fault reporting remain UNVERIFIED. No native CAD changes; NO-CHARGE; NO STACK / NO POWER.
+
+
+## 11. 2026-12-07 exact-head CI checkpoint — 27507de
+
+- Actual PR #3 branch and PR metadata both identify exact HEAD `27507de8877920bef5374aae9fbd76142b2d4616`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3 Open/Draft/Unmerged, 1,633 ahead / 2 behind. PR #4 Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact-head Push run `47736872161` and PR-event run `47736878059` were each inspected once. Both were **in progress** at inspection; no polling. Push: four jobs in progress, four completed success, one queued (9 jobs total). PR: three jobs in progress, six completed success (9 jobs total). No failure observed in the returned job snapshot; do not claim full workflow success.
+- KiCad 9.0.8 job completed success in both runs. Netlist export and strict mapping validator: **70 schematic pin-to-net assignments match native PCB pad nets across 14 footprints; no copper routing**.
+- Hierarchical ERC: **138 messages = 8 errors / 130 warnings**. The CI source contract accepts the 8 documented open-interface/power errors; **24 dangling external labels and 103 off-grid warnings remain**. This is not a clean ERC.
+- Placement PCB DRC: **0 violations**. This does not mean routed/manufacturable: 40 pads remain unconnected at the placement-only checkpoint.
+- Push artifact `16024755836`, 16,196 bytes, ZIP SHA-256 `4d234dc7b2da095235e4224bcedb38826faaa906b1a236100d125e11e83f0d40`: [exact-head KiCad report](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/47736872161/artifacts/16024755836).
+- PR artifact `16024810222`, 16,196 bytes, ZIP SHA-256 `27596bd77288e2a76a41ba3732ea9a8af15a7d33021280533cb139153b3e5ca1`: [exact-head KiCad report](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/47736878059/artifacts/16024810222).
+- C11 refresh diagnostic is unchanged: disposable library refresh produces 0 mismatch markers before / 1 after; DRC-mode `FootprintNeedsUpdate=false`, optional detailed reporter unavailable. Keep refresh disposition inconclusive. Pad-orientation normalization separately passes geometry/graphics parity on disposable copies. Original PCB and library SHA-256 remain unchanged: `b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063` and `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27`.
+- Official TI OPAx320 Rev.G PSpice listing remains `SBOM437G.ZIP` (30 KB). Direct official archive retrieval remains inaccessible; no ZIP/hash/model inspection/import. Full OPA320 + F28003x transient remains BLOCKED / NOT RUN. No substitute.
+- No design change: pin-20 C_P TBD; SPRZ496E Rev.E silicon revision 0 errata remain gates; ratio-tolerance/TCR/thermal-gradient calculations remain analytical; no resistor selection. System safe-off/fault reporting UNVERIFIED. Preserve CAD and all other TBDs.
+- No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware tests. NO-CHARGE. NO STACK / NO POWER.
