@@ -3392,3 +3392,10 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - CTRL-02/03 actual native candidate circuit paths documented against Chapter 15 and Academy traceability. CTRL-02 ISO7741F candidates; CTRL-03 three AMC1300B/OPA320 phase channels and AMC1311B/OPA320 VBUS channel. All external power/return/fault/connector, shunt, ratio, bias, divider, ADC timing and footprint selections remain TBD.
 - Four native CAD blob IDs unchanged. C11 refresh inconclusive, originals unchanged. No tracked CAD edits.
 - TI SBOM437G Rev.G model remains inaccessible; no substitute; full transient BLOCKED / NOT RUN. Pin-20 C_P TBD; SPRZ496E Rev.E gates remain; safe-off/fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — final documentation HEAD CI state
+
+- Current PR #3 branch HEAD after documentation updates: ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; 1,652 ahead / 2 behind. PR #3/#4 Open/Draft/Unmerged.
+- Exact Push 47740625545 queued at inspection; 7 jobs in progress / 2 success. PR event 47740631856 pending with empty job snapshot. No polling. Final docs HEAD CI not yet verified.
+- Official TI OPAx320 Rev.G SBOM437G 30 KB listing reconfirmed; direct official download inaccessible; full transient BLOCKED / NOT RUN.
