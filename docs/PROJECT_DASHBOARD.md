@@ -2079,3 +2079,13 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - ISO7741F Rev.K truth table retained: enabled F-default LOW, EN LOW=Hi-Z, VCCO unpowered=undetermined. No complete gate-driver safe-off claim.
 - No native CAD changes. No merge/rebase, local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. NO-CHARGE; NO STACK / NO POWER.
 - Next: obtain official OPAx320 model through an accessible route; implement a transparent switched-capacitor transient model with real SOC sequence and pin-specific C_P; resolve TI pin-20 alias conflict from authoritative TI evidence; keep every unverified pin/mux/ACQPS/bias/MPN/shunt/VBUS/gate-driver/supply/return/fault/timing/connector/footprint/isolation item TBD.
+
+
+## 2026-12-07 — post-documentation exact-HEAD CI checkpoint
+
+- Documentation/research commit: bc7f4d8b4a64067b2c03f0e0496a51b29902a054 on PR #3 branch; verified remote branch and PR head match exactly. PR #3 remains Open/Draft/Unmerged, 1,613 ahead / 2 behind main; main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #4 remains Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- One-time exact-SHA workflow-run lookup returned no workflow-run IDs for bc7f4d8. Exact commit status was pending; check-runs were in progress for scaffold, KiCad, Lian, Qrr runtime, post-Qrr, RK4 and resistive zero-event checks. PWR-model-validation and Qrr-runtime-probe had completed successfully. No polling was performed. Do not transfer parent 26dc118 CI success as a final conclusion for bc7f4d8.
+- Parent 26dc118 exact Push/PR CI was success 9/9 each. Parent artifact 16019039906 SHA-256 57a3105786e3a49dd52e35e40753428ec67dc13c628050ae4b26c52bb825a915 remains the latest KiCad artifact inspected; it is tied to parent 26dc118, not the docs-only bc7f4d8 commit.
+- The full PZ pin/CMPSS cross-reference, pin-20 TI datasheet alias discrepancy, C_P-aware two-capacitor submodel, OPA320 transient-model blocker, symbolic resistor ratio tracking requirement and ISO7741F truth-table limits are committed in the ADC settling note and source register. No CAD changes.
+- Next exact-head action: inspect the Push and PR CI for the latest docs-only HEAD once each; do not poll. Then continue obtaining the official OPAx320 PSpice Rev.G model, full OPA320 + F28003x switched-capacitor transient, and authoritative resolution of the pin-20 Table 5-1/Table 6-14 alias conflict.
+- Preserve all TBDs and NO-CHARGE / NO STACK / NO POWER boundaries.
