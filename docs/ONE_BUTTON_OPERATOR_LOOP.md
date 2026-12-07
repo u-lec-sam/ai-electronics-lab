@@ -1494,3 +1494,13 @@ At starting HEAD `5338115b1d13b3c78cbf0dfa1b3355b988a06eeb`, PR #3 was Open/Draf
 New verified TI datasheet evidence: SPRSP61C Rev.C Table 6-12 p.126 establishes per-module ADC clock and per-SOC trigger/ACQPS; differing module settings can cause asynchronous operation. Tables 6-18/6-19 and Figure 6-45 pp.132–133 define aperture/result/interrupt timing and conditional SOC0-first assumptions. Official TRM SPRUIW9C Rev.C is located, but requested Chapter 16 body extraction remains blocked. Do not claim TRM sign-off.
 
 Next: obtain actual TI TRM Chapter 16 body/figures through a verifiable primary-source path; complete §16.5, §16.7, §16.12, §16.13.1–16.13.3 review. Keep all clock/SOC/ACQPS/trigger/DMA/ISR decisions TBD. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 final checkpoint — ADC synchronization research
+
+- PR #3 HEAD before closeout `b9169d8a9ab580629a735e02357569d8677c9fb6`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 Open/Draft/Unmerged, 1,731 ahead / 2 behind. PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, Open/Draft/Unmerged, 28 ahead / 3 behind. No merge/rebase.
+- On `b9169d8...`, Push run `47775339386` was **queued** at the one-time inspection; PR-event lookup returned no run. No polling.
+- Eight updated artifacts (Academy Ch.15, SOURCE_REVIEW_REGISTER, ADC SOC proposal, channel/CMPSS map, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and ONE_BUTTON_OPERATOR_LOOP) were fetched at `b9169d8...`; every expected technical/status marker was present.
+- TI SPRSP61C Rev.C body cross-check: Table 6-12 p.126 (per-module clock; per-SOC trigger and ACQPS; differing module settings can cause asynchronous operation), Tables 6-18/6-19 pp.132–133 (tSH/tLAT/tEOC/tINT), Figure 6-45 p.132 (conditional SOC0-first assumptions). Common ePWM trigger alone does not prove synchronous aperture.
+- TI SPRUIW9C Rev.C official PDF and ADC Chapter 16 TOC map are confirmed, but TI PDF extraction in this session stops before Chapter 16 body. Requested TRM sections remain **NOT YET REVIEWED / OPEN**; no register-level synchronization or arbitration sign-off. Third-party copy was not accepted as primary evidence.
+- No ADC values selected. IA=A0 / IB=B0 / IC=C0 and VBUS=A1 remain candidates only. OPAx320 SBOM437G Rev.G still blocked; full transient BLOCKED / NOT RUN. No firmware/SysConfig/CAD/BOM changes. **NO-CHARGE / NO STACK / NO POWER**.
