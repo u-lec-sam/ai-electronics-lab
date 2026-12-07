@@ -229,3 +229,15 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
 - At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
 - Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.
+
+
+## 2026-12-07 — exact-head refresh and source-gated engineering checkpoint
+
+- Main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `1afec90738cd2cb63534b85b4a330916f0e93a20` (Open/Draft/Unmerged, 1,621 ahead / 2 behind); PR #4 `6b62f195643299283d094d3685bbaa2dbac9d763` (Open/Draft/Unmerged, 28 ahead / 3 behind).
+- PR #3 exact Push `47731645864` and PR `47731650992`: Success 9/9 jobs each. PR #4 exact Push `47721468007` and PR `47721473264`: Success 2/2 each; KiCad steps skipped because PR #4 has no native CAD. No polling.
+- Current native CAD Git blob IDs re-fetched at PR #3 HEAD: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`. Prior artifact 16019714710 is from ancestor 1957308e, not current HEAD.
+- Pin 20 source conflict: package/mux pin map says A11/B10/C0; Table 6-14 says A11/B11/C0. B11 is separately pin 30. Keep C_P TBD.
+- SPRZ496E Rev.E AGPIO/CMPSS glitch, latch latency, ADC fractional divider/DMA stale-result and ePWM blanking/trip advisories are recorded as gates. Ratio tracking sensitivity is analytical only.
+- Official TI OPAx320 PSpice Rev.G SBOM437G listing confirmed; archive retrieval blocked, no model acquired/imported; full transient not run. No substitute.
+- System safe-off and fault reporting UNVERIFIED. All unverified mux/ACQPS/bias/resistor/shunt/VBUS/gate-driver/supply/return/fault/latency/connector/footprint/isolation values remain TBD. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+- Details: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`.
