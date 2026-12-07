@@ -105,3 +105,12 @@ Pin 20's B10 C_P alias remains unresolved, but the candidate ADC-C0 channel has 
 | Academy section | Native circuit path | Engineering note | Lesson / verification gate |
 |---|---|---|---|
 | 15 §15.1.12 simultaneous phase-current / sequential VBUS sampling | CTRL-03 IA/IB/IC/VBUS → ADCA/B/C | AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md | One S+H per ADC module; same-trigger SOC0 across A/B/C is candidate; VBUS on ADCA SOC1 is sequential; verify SOC priority, ACQPS, result latch, DMA and PWM deadline |
+
+
+## 2026-12-07 — Chapter 15 §15.1.13 ADC timing-source review
+
+| Academy section | Native circuit path | Engineering note | Lesson / verification gate |
+|---|---|---|---|
+| 15 §15.1.13 ADC S+H, SOC arbitration, tLAT and DMA freshness | CTRL-03 IA/IB/IC/VBUS → F280039C ADCA/B/C | AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md; experiment 2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md | Separate simultaneous multi-module acquisition from sequential same-module SOCs; Figure 6-45 ordering assumptions; correct PRESCALE register encoding; conditional DMA erratum; TRM PDF retrieval still open |
+
+No firmware/SysConfig/native CAD setting was approved. Do not describe the timing review as TRM-complete until SPRUIW9 Rev.C is retrieved and its ADC synchronization/arbitration sections are checked.
