@@ -77,7 +77,7 @@ The individual AMC differential outputs have nominal common-mode 1.44 V, so thei
 [
 V_+=\frac{R_{REF}V_{OUTP}+R_{INP}V_{BIAS}}{R_{INP}+R_{REF}}
 ]
-With the illustrative 1.65-V bias, this gives approximately 1.143–1.985 V. This is inside a 0–3.3-V OPA input range, but supply tolerance, output common-mode limits, input offset, resistor mismatch and transient recovery still need a corner analysis.
+With the illustrative 1.65-V bias, this gives approximately 1.142–1.985 V. This is inside a 0–3.3-V OPA input range, but supply tolerance, output common-mode limits, input offset, resistor mismatch and transient recovery still need a corner analysis.
 
 The F28003x 12-bit ideal code width for a 3.3-V range is:
 [
