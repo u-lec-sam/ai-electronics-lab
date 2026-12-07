@@ -2001,3 +2001,15 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - CTRL-02: three ISO7741F DW-16 physical package-mapped symbol instances, 48/48 pin labels documented; footprints blank. CTRL-03: 3 AMC1300B DWV-8 + 4 OPA320 DBV-5 + 1 AMC1311B DWV-8, 52/52 pin labels documented; footprints blank. This supersedes the old logical-symbol pin-map warning only; it does not approve BOM/footprints or safety.
 - Exact KiCad artifact `16017515627`: DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings (103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label).
 - 40 unconnected pads are expected at the placement-only checkpoint. ERC remains staged/incomplete. External fault sources, isolated supplies/returns, phase reference, ADC bias, HV divider, connectors and exact packages remain TBD. No copper or fabrication readiness. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — latest exact-head CI + KiCad report (candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7)
+
+- PR #3 Open/Draft/Unmerged; PR #4 Open/Draft/Unmerged. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Exact candidate Push 47722301587 (#2522) and PR 47722306531 (#2523): both completed success; all scaffold, model/probe and KiCad jobs passed.
+- Both downloaded KiCad artifacts agree: 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors.
+- Eight ERC pins: U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes 103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label. ERC is staged, not clean.
+- C11 disposable normalization: mismatch 0; FootprintNeedsUpdate=false; board/library source hashes unchanged; all 11 graphics and pad-local geometry equal. Do not refresh tracked C11 from library.
+- Candidate interface contracts remain TBD: external fault source, isolated supplies/returns, phase reference, ADC bias/acquisition, VBUS divider, connectors/cables, exact footprints/suffixes, isolation working voltage/creepage/clearance.
+- Evidence: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. Candidate exact CI evidence is SHA-scoped; later docs commits require their own exact-head CI.
+- **NO-CHARGE; NO STACK / NO POWER.**
