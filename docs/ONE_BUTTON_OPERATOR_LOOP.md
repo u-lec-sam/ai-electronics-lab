@@ -1390,3 +1390,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR w
 - Corrected preliminary-design C11 status: refresh parity inconclusive; no tracked C11 edit. Preserve original PCB/library.
 - Next: continue source-backed OPA320 Rev.G acquisition attempt only through official TI sources; if unavailable, keep transient blocked and develop a transparent bounded behavioral testbench specification without substituting a model. Independently close exact ADC pin/mux/CP and SOC sequence; keep pin-20 B10 CP TBD. Extend Chapter 15 linkage to the new filter tradeoff note. Only then consider a disposable simulation comparison of 1 nF vs 8.2/10/15 nF; do not edit tracked schematic until model, settling, phase and stability gates pass.
 - After work, update experiment note, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop; re-fetch all changed docs and inspect exact-head Push/PR CI once, no polling. Preserve NO-CHARGE / NO STACK / NO POWER; no local access, external contact, merge/rebase, physical assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## Next operator cycle — Chapter 15 and exact-head verification
+
+- Re-fetch current PR #3 HEAD and main; do not assume previous HEAD. Latest completed exact-head CI was on prior HEAD d4d3416774b345d7ee7f154e4638d41ff89977a2: Push 47750838874 and PR 47750841886 were both in progress at one-time inspection (3/9 jobs completed success in each; no polling).
+- Chapter 15 §15.1.10 and CH08–19 traceability now link the real CTRL-03 100 Ω / 1 nF placeholders to the new ADC filter design-space note.
+- Verify the new note, Chapter 15, traceability, design contract, preliminary design correction, experiment log, state, closeout and operator loop at exact HEAD.
+- Inspect exact-head Push/PR CI once each, no polling. If still running, record that accurately and continue independent source-backed work. Do not change native CAD or choose any RC/ACQPS/mux/bias values without full evidence. Preserve NO-CHARGE / NO STACK / NO POWER.
