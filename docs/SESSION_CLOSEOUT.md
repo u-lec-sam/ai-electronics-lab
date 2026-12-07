@@ -313,3 +313,10 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - C11 refresh remains inconclusive (mismatch marker 0→1; DRC-mode FootprintNeedsUpdate=false; detailed reporter unavailable). Original PCB/library hashes unchanged.
 - Re-fetched all four native CAD files; blob hashes unchanged. CTRL-02/03 circuit-to-lesson mapping was added to Academy Chapter 15 and AEL-002 traceability. Preliminary design status corrected to reflect actual native captures and exact-head CI. No tracked CAD edits.
 - TI OPAx320 Rev.G SBOM437G retrieval remains blocked; no substitute; full transient BLOCKED / NOT RUN. Pin-20 C_P TBD; errata gates remain; safe-off/fault reporting UNVERIFIED. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — final documentation HEAD and CI snapshot
+
+- Final docs branch HEAD after the seven-file update: ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; 1,652 ahead / 2 behind. PR #3 and #4 remain Open/Draft/Unmerged.
+- Exact-head Push 47740625545 was queued; one-time job snapshot: 7 in progress, 2 success. PR run 47740631856 pending, no jobs returned. No polling; final docs HEAD CI NOT YET VERIFIED.
+- TI official product page confirms Rev.G SBOM437G.ZIP (30 KB) remains listed; official download URL /lit/zip/SBOM437 remains inaccessible. No substitute or model import.
