@@ -346,3 +346,44 @@ Added `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_
 - A 100-nF comparison reduces the ideal charge-sharing disturbance below 0.5 LSB in the stated model, but its 15.9-kHz simple pole and 90.1-µs external step-settling estimate make it unsuitable to treat as an automatic fix.
 - No OPA320 closed-loop dynamics, actual pin C_P assignment for pin 20, SOC order, ACQPS, PWM aperture, or system phase budget is closed. Full SPICE remains BLOCKED / NOT RUN. No schematic or PCB changes.
 - This is MODEL_DERIVED sensitivity only. Keep all C values as AEL_ASSUMPTION; no BOM, no net changes, no power. **NO-CHARGE. NO STACK / NO POWER**.
+
+
+## 18. 2026-12-07 — exact-head CI artifact, ADC channel mapping and C11 method correction
+
+### Exact-head CI and artifact
+
+At PR #3 HEAD `01d7c18461d594cde66a1e08ea827996c1eef746`:
+
+- Push run `47751004753`: success, 9/9 jobs.
+- PR-event run `47751012277`: success, 9/9 jobs.
+- Scaffold: 194 Python tests passed in 84.243 s; 100-pin pin-type/package allocation validators passed; C parameter-store and canonical payload host tests passed.
+- PWR-02 averaged dq loop invariants passed (`id_error_A=-0.00060919584`); PWR-01/PWR-02 model suite 8/8 passed.
+- KiCad 9.0.8: 260 full-hierarchy pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints. ERC 138 messages = 8 errors / 130 warnings (24 dangling labels, 103 off-grid). Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper routing.
+- Artifact `16029929007`, ZIP SHA-256 `3968301ddedabf726548ce0df10d3837b8e3755c363d5b72907e02a5816bdd97`. Exact artifact contains the ERC/DRC/netlist and C11 reports.
+
+### Source-backed ADC channel candidate
+
+Added `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md`.
+
+- Native netlist maps IA/IB/IC/VBUS to U1 package pins 23/41/20/22.
+- Candidate channels: IA→ADC-A0, IB→ADC-B0, IC→ADC-C0, VBUS→ADC-A1.
+- SPRSP61C Rev.C Table 6-10 lists pin 20 as A11/B10/C0; Table 6-14 lists its C_P row as A11/B11/C0 (4.0 pF disabled / 6.5 pF enabled). B11 is separately pin 30. Therefore B10 C_P remains unresolved, but ADC-C0 or ADC-A11 on pin 20 has a documented C_P value. The candidate selects C0 and avoids B10.
+- The four selected pins are identified as AIO inputs in Table 6-10. Current TI SPRZ496E Rev.E (revised August 2026) Table 3-2 says AIO + ADC + CMPSS does not require the AGPIO-specific workaround; the 53-Ω / up-to-50-ns glitch is specific to the AGPIO path. This is conditional on retaining AIO pin configuration.
+- SOC index/order, cross-module trigger alignment, ADC-A0/A1 sequencing, ACQPS, SYSCLK/ADCCLK, reference mode and CMPSS filter/latch remain TBD. No SysConfig or native CAD assignment was changed.
+
+### C11 evidence correction
+
+The exact artifact shows:
+- C11 DRC-mode `FootprintNeedsUpdate=false`.
+- Pad numbers and normalized local pad geometry match; all 11 graphics match after accounting for board placement coordinates vs library-local coordinates.
+- The disposable normalized candidate has 0 library-mismatch DRC markers and the same 40 unconnected pads; original board/library hashes remain unchanged.
+- The separate 0→1 mismatch from `experiment_c11_disposable_copy.py` is not a valid parity result. Its helper copied library-local graphics/pads directly into the board-coordinate footprint while retaining the board placement transform, without applying the required rotation/translation. This naive replacement creates a mismatch. The script was corrected to label the run diagnostic-only and explain the coordinate-frame limitation.
+- Limited conclusion: **current C11 parity passes the available DRC-mode FootprintNeedsUpdate + normalized-geometry checks**. WX_STRING_REPORTER is unavailable, so this is not a blanket library-update/manufacturing sign-off.
+
+### Official OPA320 Rev.G model
+
+TI OPA320 product page still lists OPAx320 PSpice Model Rev.G, `SBOM437G.ZIP` (30 KB). The official download link resolves to `https://www.ti.com/lit/zip/SBOM437`, which remains inaccessible through web retrieval; direct download attempts to both the resolved URL and the SBOM437G variant failed. No bytes, archive SHA, model pin/revision inspection or import. Full OPA320 + switched-capacitor ADC transient remains **BLOCKED / NOT RUN**. No Rev.F TINA or third-party substitute.
+
+### Safety / disposition
+
+No native schematic/PCB changes. No component values, SOC/ACQPS, supply, bias, ground tie or footprint selected. PR #3 and PR #4 remain Open/Draft/Unmerged; no merge/rebase. **NO-CHARGE. NO STACK / NO POWER.** No local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
