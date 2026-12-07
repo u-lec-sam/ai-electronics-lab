@@ -164,3 +164,15 @@ L1/L2/L3/PE → 입력 퓨즈/차단 → 서지/EMI 필터 → 프리차지/메�
 6. Chapter 07 본문 예제를 이 잠정 제품 기준값에 연결하고, 다른 장에도 해당 설계 블록 매핑을 절 단위로 추가한다.
 
 **릴리스 상태:** 제품 기준선 A 개정은 설계를 진행하기 위한 잠정값이다. 회로/PCB 전체 완성, 부품 BOM 승인, 절연/EMC/열/안전 검증, 인증, 제작 적합성 또는 실물 동작을 뜻하지 않는다. **NO STACK / NO POWER.**
+
+
+## 2026-12-07 — native CTRL-02/CTRL-03 capture and exact KiCad artifact review
+
+The root KiCad project now contains three hierarchical sheets: root CTRL-01, `CTRL-02_PWM_TRIP`, and `CTRL-03_CURRENT_VOLTAGE_AFE`. The exact-head KiCad 9.0.8 job for candidate `0868e6c6925c75f64c3e145b5d6628b937a6c92a` exported a native hierarchical netlist with **59 components and 141 nets**. This confirms actual schematic capture and hierarchy integration, not merely design-document placeholders. CTRL-02 contains U201/U202/U203 ISO7741F-class candidate symbols; CTRL-03 contains three phase-current shunt/AMC1300B/OPA320 candidate channels and an AMC1311B/OPA320 VBUS channel. Candidate values and interfaces remain assumptions; exact gate-driver source, isolated supplies, phase reference, VBUS divider, connectors, footprints and package approval remain open.
+
+The same exact-head KiCad job completed netlist export, hierarchical ERC, DRC, C11 disposable library refresh, pcbnew parity diagnosis and the new C11 pad-orientation normalization step successfully. Its artifact is a **pre-tracked-board-change baseline**:
+- ERC: **8 errors / 130 warnings**. Errors: U1 pin 17 external ADC temperature input; U201 VCC2 and GND2 supply/return; U201 IND and U202 IND fault-source inputs; U3U VDD1 and GND1 floating high-side source/return; U3VBUS IN divider input. These require real source contracts; no arbitrary PWR_FLAG, pull-up, divider, or ground tie is added.
+- ERC warnings: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label.
+- Baseline DRC: 1 C11 `lib_footprint_mismatch`, 40 unconnected pads, 0 footprint errors. The disposable orientation-normalized copy clears the C11 mismatch, with 40 unconnected pads unchanged; this is not yet the post-change tracked-board DRC result.
+
+The C11 tracked-board correction is recorded in commit `31a45d3907836300810eb137c2a07a231febe8ac`; only the two serialized pad angles changed. Exact final-head KiCad/Scaffold confirmation is pending on Push `47719280711` and PR `47719283163`. Do not transfer the pre-change artifact's DRC count to the updated board.
