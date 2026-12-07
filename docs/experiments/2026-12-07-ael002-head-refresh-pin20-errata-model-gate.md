@@ -463,3 +463,12 @@ No SOC, priority, trigger, SYSCLK, ADCCLK/PRESCALE, ACQPS, PWM timing, VBUS cade
 - Updated experiment, PROJECT_STATE, SESSION_CLOSEOUT, ONE_BUTTON_OPERATOR_LOOP, SOURCE_REVIEW_REGISTER, CTRL-03 SOC proposal and Academy Chapter 15. All seven files were fetched again at `bc695d52959e2b3c1cc6069c0e46408565bae345` and each expected marker was confirmed.
 - Next-turn action control must submit the operator-loop prompt via the chat action; a copy-only control is not an execution button. No background or GitHub Actions dispatch is implied.
 - No SOC/clock/ACQPS/trigger/VBUS cadence/DMA/ISR design value selected; no native CAD, firmware, SysConfig or BOM edit. OPAx320 SBOM437G Rev.G still blocked; transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+### 2026-12-07 — ADC Chapter 16 body retrieval attempt and datasheet cross-check
+
+- Re-confirmed official TI SPRUIW9C Rev.C document identity and TOC locators: §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881, §16.13.3 p.1883; Figure index lists synchronous-operation examples 16-14 through 16-18.
+- Attempted body extraction from TI's official PDF endpoint. The web PDF parser exposed the document front matter/TOC and stops before ADC Chapter 16. A third-party Scribd copy has a searchable TOC but did not expose a verifiable body passage for the requested sections in this session. The manual body is therefore **NOT YET REVIEWED**. Do not cite the third-party copy as primary evidence or claim TRM sign-off.
+- Directly retrieved and inspected TI SPRSP61C Rev.C §6.13.3.1/Table 6-12 (printed p.126), §6.13.3.2/Table 6-18/6-19 (pp.127, 132–133), and Figure 6-45 (p.132). Confirmed per-module ADC clock, per-SOC trigger and ACQPS; differing module settings may cause asynchronous operation. Confirmed tSH/tLAT/tEOC/tINT definitions and conditional SOC0-first assumptions.
+- New design constraint: a common ePWM trigger is not sufficient to claim simultaneous/matched apertures. Require identical/compatible module clock configuration, matching per-SOC trigger and acquisition-window settings, and TRM-confirmed synchronization/idle/pending behavior. No numerical settings chosen.
+- IA=A0 / IB=B0 / IC=C0 remains a candidate only; VBUS=A1 remains sequential/slower candidate only. No firmware/SysConfig/CAD/BOM change. OPAx320 SBOM437G Rev.G remains blocked; full transient BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
