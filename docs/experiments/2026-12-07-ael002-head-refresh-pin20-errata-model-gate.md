@@ -150,3 +150,78 @@ Official listing: https://www.ti.com/product/OPA320
 Official archive endpoint: https://www.ti.com/lit/zip/SBOM437
 
 The full OPA320 + F28003x switched-capacitor ADC transient remains **BLOCKED / NOT RUN**. No alternate PSpice, TINA, Rev.A, Rev.F or third-party model is substituted.
+
+
+## 10. 2026-12-07 exact-head CI, resistor worst-case corners, and C11 diagnostics
+
+### Exact-head CI
+
+- Exact PR #3 HEAD: `13bb00522c1c571356cee63346248553c0499096`.
+- Push run `47734365767` and PR-event run `47734374238`: both completed **success**, all 9/9 jobs passed. Each run was looked up once; no polling.
+- Push KiCad job `146350853659`, KiCad CLI 9.0.8: schematic netlist export passed; hierarchical ERC completed with 138 messages (8 errors / 130 warnings). CI's explicit contract accepts only the 8 documented open-interface/power errors; 24 dangling external labels and 103 off-grid warnings remain documented. This is not a clean ERC.
+- Placement-only PCB DRC: 0 hard DRC violations, 0 footprint errors, 40 unconnected pads (expected at this no-copper/no-routing checkpoint). No claim of a routed or manufacturable PCB.
+- Artifact `16022243567`, SHA-256 `7b3a2ac3260940e4ad2f5c45248e98754794995131f7ea3a03732b82f5ff4620`, exact-head KiCad reports.
+- C11 disposable-copy refresh comparison: baseline mismatch count 0; refreshed candidate mismatch count 1 (`lib_footprint_mismatch`); before DRC 0 violations, after DRC 1. The read-only `pcbnew FootprintNeedsUpdate` DRC-mode result was false, but the optional detailed reporter API was unavailable. Treat refresh parity as **INCONCLUSIVE / WARNING REMAINS**, not as a clean refresh.
+- Separate disposable-copy pad-orientation normalization passed its stated checks: baseline and candidate DRC both 0 violations / 40 unconnected pads; local pad geometry and graphics matched; `FootprintNeedsUpdate=false`. Original board SHA-256 `b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063` and library SHA-256 `40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27` were unchanged. No tracked CAD/library edits.
+- Therefore the two C11 experiments answer different questions: orientation normalization is geometrically equivalent on disposable copies; library refresh still creates one mismatch marker. Do not alter tracked C11 until the exact differing property is proven.
+
+### Initial ratio mismatch and thermal-gradient worst case
+
+For `a=R2/R1`, `b=R4/R3`, and `delta=b/a-1`, the first-order temperature model for four independently heated resistors is:
+
+```text
+delta(T) ≈ delta0
+          + alpha4*DeltaT4 - alpha3*DeltaT3
+          - alpha2*DeltaT2 + alpha1*DeltaT1
+```
+
+Here delta0 is the initial *ratio-to-ratio* mismatch, not an individual resistor's tolerance. For a common uniform temperature rise, this reduces to the difference between the two pair-ratio TCRs multiplied by DeltaT. With unequal local temperatures, the four signed terms must be evaluated individually; a single common-temperature tracking number does not bound PCB thermal gradients unless the manufacturer's matched-network thermal coupling and the actual thermal field are known.
+
+A conservative bound is:
+
+```text
+|delta(T)| <= |delta0|max
+              + |alpha4*DeltaT4| + |alpha3*DeltaT3|
+              + |alpha2*DeltaT2| + |alpha1*DeltaT1|
+```
+
+This bound is intentionally conservative because it assumes all contributions align in the error-worsening direction. The exact network common-mode coefficient remains:
+
+```text
+A_CM = k*delta / (1 + k*(1+delta))
+V_ERROR,CM = |V_CM*A_CM|
+```
+
+Illustrative ideal-network results for k=0.698, V_CM=1.49 V and a 3.3-V/12-bit ADC (0.8057 mV/LSB):
+
+| Direct ratio mismatch | Ideal network CMRR | CM output error | Ideal ADC LSB |
+|---:|---:|---:|---:|
+| 100 ppm | 84.60 dB | 61.25 µV | 0.076 |
+| 200 ppm | 78.58 dB | 122.49 µV | 0.152 |
+| 500 ppm | 70.62 dB | 306.19 µV | 0.380 |
+| 600 ppm | 69.04 dB | 367.41 µV | 0.456 |
+| 1000 ppm | 64.60 dB | 612.25 µV | 0.760 |
+
+If four resistors are merely specified as independent absolute-tolerance parts at ±t, with no matched ratio guarantee, the opposite ratio corners give:
+
+```text
+|delta0|max = ((1+t)/(1-t))^2 - 1
+```
+
+| Independent absolute tolerance per resistor | Worst opposite-corner ratio mismatch | Ideal CM error at 1.49 V | Ideal ADC LSB |
+|---:|---:|---:|---:|
+| ±0.10% | 4008 ppm | 2.451 mV | 3.042 |
+| ±0.05% | 2002 ppm | 1.225 mV | 1.521 |
+| ±0.01% | 400 ppm | 245.0 µV | 0.304 |
+
+These are ideal resistor-only calculations, not a total CTRL-03 accuracy budget or a component recommendation. The 600-ppm example is only an arithmetic illustration of 100-ppm initial ratio mismatch plus 500-ppm temperature-induced mismatch (e.g. 5-ppm/°C pair-ratio TCR difference over 100°C) with aligned signs; it does not include additional per-resistor thermal gradients. Do not assume independent absolute-tolerance parts provide matched ratio tracking. Manufacturer guaranteed ratio tolerance, tracking TCR, thermal coupling, package, power coefficient, voltage coefficient, aging and actual thermal map are still required. MPN, tolerance, ratio grade, TCR, package and power remain TBD.
+
+### OPAx320 Rev.G retrieval recheck
+
+- Re-opened TI's official OPA320 product page and followed its Rev.G model download link. The page confirms `OPAx320 PSpice Model (Rev. G)`, `SBOM437G.ZIP`, 30 KB.
+- The official click resolves to `https://www.ti.com/lit/zip/SBOM437`, but the web retrieval route reports it inaccessible; direct download retries of both uppercase and lowercase paths failed. No ZIP bytes or SHA-256 were obtained.
+- No Rev.A, Rev.F, TINA-TI, OPA320S-only or third-party substitute was used. Full OPA320 + F28003x switched-capacitor transient remains **BLOCKED / NOT RUN**.
+
+### Unchanged design gates
+
+Pin 20 remains ADCIN A11/B10/C0 by the package/mux evidence; Table 6-14's A11/B11/C0 C_P row remains conflicting and is not assigned to pin 20. Keep pin-20 C_P TBD. Apply SPRZ496E Rev.E AGPIO/CMPSS false-event, CMPSS latch, ADC fractional-divider/DMA stale-result, ADCINT and ePWM blanking/trip advisories. No mux, ACQPS, bias, resistor part, shunt, VBUS divider, gate-driver, rail/return, fault polarity or trip-latency selection is approved. System safe-off and fault reporting remain UNVERIFIED. No native CAD changes; NO-CHARGE; NO STACK / NO POWER.
