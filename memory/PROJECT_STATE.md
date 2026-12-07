@@ -3371,3 +3371,14 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Four CAD Git blob SHA-1s unchanged at final HEAD: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`.
 - No model acquired; official TI OPAx320 PSpice Rev.G SBOM437G retrieval remains blocked. Pin-20 C_P TBD; SPRZ496E Rev.E gates remain; resistor MPN/tolerance/ratio/TCR TBD; system safe-off/fault reporting UNVERIFIED.
 - No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+
+
+## 2026-12-07 — latest exact-head refresh and verification
+
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 e83f8c6907f4a5edd7765d9cd7c0ef791177ab87 (Open/Draft/Unmerged, 1,641 ahead / 2 behind); PR #4 6b62f195643299283d094d3685bbaa2dbac9d763 (Open/Draft/Unmerged, 28 ahead / 3 behind). Latest PR #3 mergeability metadata is true; do not merge.
+- Exact-head Push 47737235317 and PR 47737242115: success 9/9 jobs each. PWR-01/PWR-02 analytical checks and eight host tests pass; this is not physical power validation.
+- Exact Push KiCad artifact 16024617109, SHA-256 76930172639707e5d070e25dca6debc8473758d21c0ff75c5aa945c9b434740b: 260 hierarchy pin assignments / 59 components; 70 schematic-to-PCB mappings / 14 footprints; ERC 8 errors / 130 warnings; placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No routing.
+- C11 refresh 0→1 mismatch remains inconclusive; detailed reporter unavailable. Orientation normalization only on disposable copies; original PCB/library hashes unchanged.
+- Resistor local thermal-gradient bound now covers four independent elements and combines with initial ratio mismatch. Illustrative results are recorded in the experiment note; no resistor MPN/tolerance/ratio/TCR/package/power selected.
+- TI OPAx320 PSpice Rev.G SBOM437G remains listed but archive retrieval failed; no substitute; full OPA320/F28003x transient BLOCKED / NOT RUN. Pin-20 C_P TBD. SPRZ496E Rev.E gates remain. System safe-off/fault reporting UNVERIFIED.
+- NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local/external/physical/hardware activity.
