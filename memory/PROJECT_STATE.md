@@ -3172,3 +3172,20 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Native files re-fetched at candidate SHA: root blob e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375.
 - Evidence record: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. Next: append/reconcile this result into active dashboard/register/Academy/operator docs, then verify the final docs SHA and its exact CI once each.
 - Keep all external source/supply/return/fault/phase/ADC/VBUS/connector/footprint/isolation contracts TBD. No arbitrary sources, pull-ups, PWR_FLAGs, divider values or ground ties. **NO-CHARGE; NO STACK / NO POWER.**
+
+
+## 2026-12-07 — refreshed repository and CTRL-03 ADC interface review
+
+- Main refreshed: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 branch at start: a8bd4da5c49bba8842e87da576908f6241de3fff, Open/Draft/Unmerged, 1,589 ahead / 2 behind main.
+- PR #4 branch: 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, last verified 28 ahead / 3 behind.
+- Prior PR #3 exact-head Push 47723709111 and PR 47723713888 were queued; deliberately not polled. Earlier candidate 3b79f9d exact Push/PR runs both succeeded, but evidence does not transfer to later docs SHAs.
+- Re-fetched native root schematic, CTRL-02, CTRL-03 and PCB at a8bd4da. Blobs unchanged: e5e20988baa8b3299ce3f2c768c663b5d2c270a5; 866e2fe0af6741bea2ddefd99115b23367d1c1bb; 6f7abf612f607ce4e3a7a677f1550e196cdf900b; 829e1ad6262d2393179ed3f40c51d44f942d8375. No native CAD edit.
+- New design note: projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. Updated circuit design, Academy Chapters 15/16, source register and recursive improvement protocol.
+- Source-backed results: AMC1300B ±250 mV / gain 8.2 / output common-mode 1.39–1.49 V; OPA320 1.8–5.5 V / 20 MHz typical GBW / 10 V/µs typical slew / 150 µV maximum offset; F28003x 12-bit ADC, 0–3.3 V internal range, 75 ns sample-window minimum only when source impedance ≤50 Ω, and 3.3-V mode RON=860 Ω / CH=7.5 pF.
+- Derived nominal illustration: k=0.698; with hypothetical 1.65-V bias and 3.3-V supply, ADC output 0.2191–3.0809 V at AMC1300B ±250 mV input. This is not an approved range guarantee.
+- Demonstrated placeholder mismatch: native 100 Ω / 1 nF gives ideal fc=1.592 MHz, versus the separate 100–200 kHz initial anti-alias target. No values changed.
+- 100-Ω series resistor means the 75-ns ADC sample-window condition (source impedance ≤50 Ω) is not met. Full source/filter/S+H/channel-step model and ACQPS selection remain open.
+- Previous KiCad metrics are still exact only for candidate 3b79f9d; no new KiCad artifact for this docs-only review. Keep all external fault/supply/return/phase/ADC bias/acquisition/VBUS/connector/footprint/isolation contracts TBD. No arbitrary connections.
+- Next: inspect final docs HEAD and metadata; exact-head Push/PR CI once each only. If queued, do not poll. Continue full ADC input model and resistor-ratio corner analysis using source data.
+- **NO-CHARGE; NO STACK / NO POWER.** No merge/rebase, local access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware test.
