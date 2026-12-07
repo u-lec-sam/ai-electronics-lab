@@ -3150,3 +3150,13 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Exact KiCad artifact above predates this documentation commit series. It does not validate the current final HEAD. Re-fetch all changed files and commit metadata, then inspect current exact-head Push/PR once each. If pending, do not poll; continue independent safe work.
 - Open gates: ERC 8/130; 40 unrouted pads; provisional F280039C PZ land pattern; exact footprints/BOM; isolated supply/return contracts; external gate fault source/polarity/timing; phase reference; ADC bias/acquisition; VBUS divider; connectors/cables; isolation working voltage/creepage/clearance. No arbitrary source, pull-up, PWR_FLAG, divider or ground tie.
 - **NO-CHARGE; NO STACK / NO POWER**. No local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+
+## 2026-12-07 — final pre-closeout branch checkpoint
+
+- PR #3 final pre-closeout HEAD: `e77e431f6aa95f2dcd9ace2b1a78767221874d66`; exact-head Push run `47722193931` was pending; exact-head PR run lookup returned no run. No polling and no pass/fail inference.
+- PR #4 remains at `6b62f195643299283d094d3685bbaa2dbac9d763`, Open/Draft/Unmerged; its exact Push `47721468007` and PR `47721473264` succeeded. This does not validate PR #3.
+- PR #3 docs/code work since the start-of-session head includes current ERC register (8 open pins / 130 warnings), native CTRL-02/03 physical symbol capture reconciliation, README and dashboard correction, exact-part review, circuit design, capture report, product baseline, Academy Chapter 16/source register, recursive-improvement rule, engineering rule, and session closeout.
+- Current branch is 1,575 ahead / 2 behind main; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
+- Next action: refresh branch after this state note, inspect its exact Push/PR runs once each, re-fetch all changed files and commit metadata. Do not poll if pending.
