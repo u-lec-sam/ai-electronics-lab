@@ -353,3 +353,10 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - C11 current parity checks: DRC-mode FootprintNeedsUpdate=false, normalized local geometry and 11 graphics match, candidate DRC mismatch 0. The 0→1 naive library-object replacement test is invalid because it omits coordinate transformation; its script/report now explicitly says diagnostic-only. Original PCB/library unchanged.
 - TI OPAx320 SBOM437G Rev.G is still listed, but official download and direct attempts are inaccessible. Full transient BLOCKED / NOT RUN; no substitute.
 - No native CAD changes, no final values or firmware assignment. Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 2026-12-07 — ADC SOC scheduling and Academy linkage
+
+- Added source-backed ADC scheduling proposal and Chapter 15 §15.1.12.
+- IA/IB/IC candidate channels A0/B0/C0 can be sampled on separate ADC-A/B/C modules with a common ePWM trigger; VBUS A1 shares ADCA with IA A0 and must be sequential or lower-rate.
+- No SOC numbers, priority, trigger phase, clocks, ACQPS, reference mode or VBUS cadence selected. No SysConfig/firmware/CAD changes.
