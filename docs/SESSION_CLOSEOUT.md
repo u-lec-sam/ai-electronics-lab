@@ -281,3 +281,12 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - TI official OPAx320 Rev.G listing SBOM437G.ZIP 30 KB remains verified; archive bytes still unobtained, no substitute model, no full transient. Pin-20 C_P remains TBD; SPRZ496E Rev.E advisories remain gates; resistor MPN/tolerance/ratio tracking/TCR remain TBD; system safe-off/fault reporting UNVERIFIED.
 - No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
 - This closeout update is documentation-only. Refresh latest branch and inspect the resulting exact-head Push/PR runs once, no polling.
+
+## 2026-12-07 — final documentation HEAD checkpoint
+
+- Four records were updated and re-fetched. PR #3 branch HEAD is now `f6ec2d5491f0df2d2138519cc66bf04d76ed8686`, 1,637 ahead / 2 behind main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 remains Open/Draft/Unmerged. PR #4 remains Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact final docs HEAD Push run `47737147545`: pending; one-time jobs lookup returned no jobs. Exact-head PR-event lookup returned no run. No polling. Parent `27507de...` KiCad results remain valid for that parent only; do not transfer full CI status to this new docs HEAD.
+- Four native CAD blobs re-fetched at final HEAD remain unchanged: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`.
+- Full technical findings remain in `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`. SBOM437G remains inaccessible/unacquired; no substitute. Pin-20 C_P TBD. SPRZ496E Rev.E gates remain. All unverified values remain TBD. System safe-off/fault reporting UNVERIFIED.
+- NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Documentation-only closeout. Inspect the next exact-head Push/PR runs once, without polling.
