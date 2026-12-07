@@ -3160,3 +3160,15 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - PR #3 docs/code work since the start-of-session head includes current ERC register (8 open pins / 130 warnings), native CTRL-02/03 physical symbol capture reconciliation, README and dashboard correction, exact-part review, circuit design, capture report, product baseline, Academy Chapter 16/source register, recursive-improvement rule, engineering rule, and session closeout.
 - Current branch is 1,575 ahead / 2 behind main; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Next action: refresh branch after this state note, inspect its exact Push/PR runs once each, re-fetch all changed files and commit metadata. Do not poll if pending.
+
+
+## 2026-12-07 — exact-head native KiCad and CI verification (candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7)
+
+- Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged; candidate branch head 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7. PR #4 Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763. No merge/rebase.
+- Exact-head PR #3 Push 47722301587 (#2522) and PR 47722306531 (#2523) both completed success. Scaffold, PWR model validation, independent MNA/RK4/event probes and KiCad jobs all succeeded.
+- Both exact-head KiCad artifacts inspected: Push 16017608773 (ZIP SHA-256 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e1b992e2a693); PR 16018172364 (ZIP SHA-256 0ca917f87ff62bba2fe1b5bf52441bfb6fcf0f3fd625eb66a1e92a55bdaf41d0). Both show 3 sheets / 59 unique components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors.
+- The eight ERC pins are U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4, U3VBUS.2. Warning classes 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. This is staged/incomplete ERC, not clean.
+- C11 disposable normalization: mismatch 0 before/after, FootprintNeedsUpdate=false, 40 unrouted pads; board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 unchanged; pad-local geometry and 11 graphics equal. Disposable library refresh changes mismatch 0→1; do not refresh tracked footprint.
+- Native files re-fetched at candidate SHA: root blob e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375.
+- Evidence record: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. Next: append/reconcile this result into active dashboard/register/Academy/operator docs, then verify the final docs SHA and its exact CI once each.
+- Keep all external source/supply/return/fault/phase/ADC/VBUS/connector/footprint/isolation contracts TBD. No arbitrary sources, pull-ups, PWR_FLAGs, divider values or ground ties. **NO-CHARGE; NO STACK / NO POWER.**
