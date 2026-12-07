@@ -1407,3 +1407,13 @@ Official-source evidence obtained from TI's own PDF delivery URL:
 - No actual ADC prose, Figure 16-12–18 artwork, or register field descriptions have been retrieved. The review remains **OPEN / NOT SIGNED OFF**. This is a retrieval/parser limitation; it is not evidence that TI's document itself is unavailable.
 
 Do not infer any technical behavior from TOC titles. Preserve SPRSP61C Rev.C verified facts separately. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidates only; SYSCLK, PRESCALE, SOC, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR and PWM deadline remain unresolved. OPAx320 SBOM437G Rev.G remains unavailable and transient **BLOCKED / NOT RUN**.
+
+
+
+## Exact-head CI snapshot after official TI retrieval audit — 2026-12-07
+
+- PR #3 branch HEAD at snapshot: 91685b8b19c6ab70045f6cddfc3c01a699dfada6.
+- Exact-head Push run 47782645254: **pending** at one inspection.
+- Exact-head PR run 47782650456: **in progress** at one inspection.
+- These statuses apply to that SHA only; no polling was performed and no completion/pass is claimed.
+- PR #3 remains Open/Draft/Unmerged. Do not merge or rebase.
