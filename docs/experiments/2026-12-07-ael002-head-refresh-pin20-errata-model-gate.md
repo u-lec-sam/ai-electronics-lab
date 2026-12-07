@@ -387,3 +387,13 @@ TI OPA320 product page still lists OPAx320 PSpice Model Rev.G, `SBOM437G.ZIP` (3
 ### Safety / disposition
 
 No native schematic/PCB changes. No component values, SOC/ACQPS, supply, bias, ground tie or footprint selected. PR #3 and PR #4 remain Open/Draft/Unmerged; no merge/rebase. **NO-CHARGE. NO STACK / NO POWER.** No local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 19. 2026-12-07 — ADC SOC scheduling proposal
+
+Added AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md.
+
+- TI SPRSP61C §6.13.3 says each ADC module has one S+H and multiple duplicated ADC modules permit simultaneous sampling. Candidate phase-current mapping therefore places IA/A0, IB/B0, IC/C0 on ADCA/B/C SOC0 with the same ePWM trigger.
+- VBUS/A1 shares ADCA with IA/A0 and cannot be sampled simultaneously. Candidate VBUS ADCA SOC1 is sequential after SOC0 if same-triggered, or uses a slower separate ePWM event.
+- SOC0 high-priority on ADCA is only a proposal; pending SOC and round-robin state must be checked. Result-latch/DMA stale-result timing, even ADCCLK divider, ACQPS and PWM deadline remain gates.
+- No clock, PWM, SOC, ACQPS, trigger, reference mode or VBUS cadence selected. No firmware or CAD changed.
