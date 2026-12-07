@@ -1975,3 +1975,11 @@ Next task: inspect exact-head CI once on the next continuation; if pending, cont
 | Post-change KiCad | Not yet validated; do not transfer baseline artifact to updated board |
 
 Next: inspect the final exact-head Push/PR jobs once when available, then inspect post-change KiCad artifact. If pending, continue safe source-backed Academy work without repeated polling. **NO-CHARGE; NO STACK / NO POWER**.
+
+
+## 2026-12-07 final docs-head CI snapshot
+
+- PR #3 branch docs head at this snapshot: `8231ca162c2a4058f70bffd0a9a7a78a74994aa0`.
+- Exact-head Push run `47719733520`: pending. Exact-head PR run `47719739298`: pending. Each was inspected once; no polling.
+- C11 tracked-board +90° pad-angle correction and expanded source regression are committed. Final tracked-board KiCad result is not yet available.
+- CTRL-02/03 native hierarchical candidate sheets are captured and netlist-integrated (59 components / 141 nets); external contracts remain TBD.
