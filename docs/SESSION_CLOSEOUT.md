@@ -320,3 +320,8 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Final docs branch HEAD after the seven-file update: ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; 1,652 ahead / 2 behind. PR #3 and #4 remain Open/Draft/Unmerged.
 - Exact-head Push 47740625545 was queued; one-time job snapshot: 7 in progress, 2 success. PR run 47740631856 pending, no jobs returned. No polling; final docs HEAD CI NOT YET VERIFIED.
 - TI official product page confirms Rev.G SBOM437G.ZIP (30 KB) remains listed; official download URL /lit/zip/SBOM437 remains inaccessible. No substitute or model import.
+
+
+## Follow-on closeout — parent HEAD 25f33ce5
+
+At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit Push and PR workflow lookups returned no runs. No polling. This closeout update is documentation-only; the resulting new HEAD has not been CI-verified.
