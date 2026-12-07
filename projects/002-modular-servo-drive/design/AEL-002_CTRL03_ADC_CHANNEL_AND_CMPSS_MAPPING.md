@@ -1,0 +1,80 @@
+# AEL-002 CTRL-03 ADC channel / CMPSS mapping candidate
+
+**Document ID:** AEL2-CTRL03-ADC-004 Rev.A0  
+**Status:** TI-source-backed mapping candidate; SysConfig and firmware allocation not released  
+**Source device/package:** TMS320F280039C, 100-PZ  
+**Safety:** **NO-CHARGE. NO STACK / NO POWER.**
+
+## 1. Decision summary
+
+The native hierarchical netlist already maps the four CTRL-03 analog outputs to MCU package pins 23, 41, 20 and 22. TI SPRSP61C Rev.C Table 6-10 and Tables 6-14 resolve a practical ADC channel candidate without relying on the conflicting B10 capacitance alias:
+
+| CTRL-03 net | 100-PZ pin | TI ADC channel candidate | C_P (CMPSS disabled / enabled) | Comparator mux candidate | Analog pin type |
+|---|---:|---|---:|---|---|
+| IA_SENSE_ADC_MCU | 23 | ADC-A0 | 9.1 / 11.6 pF | CMPSS3 HP/LP MUXSEL=2 | AIO231 |
+| IB_SENSE_ADC_MCU | 41 | ADC-B0 | 4.1 / 6.6 pF | CMPSS2 HP/LP MUXSEL=4 | AIO253 |
+| IC_SENSE_ADC_MCU | 20 | ADC-C0 (not ADC-B10) | 4.0 / 6.5 pF | CMPSS1 HP/HN/LP/LN MUXSEL=1 | AIO237 |
+| VBUS_SENSE_ADC_MCU | 22 | ADC-A1 | 7.4 / 9.9 pF | CMPSS1 HP/LP MUXSEL=4 | AIO232 |
+
+**Candidate phase-current allocation:** IA→ADC-A0, IB→ADC-B0, IC→ADC-C0.  
+**Candidate bus-voltage allocation:** VBUS→ADC-A1. ADC-A0 and ADC-A1 share ADC-A, so their SOC scheduling is sequential/priority-dependent and must be designed explicitly. The three phase channels use ADC-A/B/C modules respectively, but exact simultaneous sampling alignment and trigger behavior still require the TRM/SysConfig timing review.
+
+This table is a candidate pin/channel mapping, not a released SysConfig configuration. No ADC channel, SOC number, trigger, priority, ACQPS, reference mode or CMPSS enable has been committed to firmware or native CAD.
+
+## 2. Evidence: actual schematic netlist
+
+KiCad 9.0.8 exact-head netlist at PR #3 HEAD `01d7c18461d594cde66a1e08ea827996c1eef746` confirms:
+
+- `IA_SENSE_ADC_MCU` → U1 package pin 23, symbol alias `A0,B15,C15,DACA_OUT`.
+- `IB_SENSE_ADC_MCU` → U1 package pin 41, alias `B0,C11`.
+- `IC_SENSE_ADC_MCU` → U1 package pin 20, alias `A11,B10,C0`.
+- `VBUS_SENSE_ADC_MCU` → U1 package pin 22, alias `A1,B7,DACB_OUT`.
+
+The same run's netlist validator reports 260 hierarchical pin-to-net assignments across 59 components and 70 schematic-to-PCB pad-net assignments across 14 footprints. These are connectivity checks, not electrical sign-off.
+
+## 3. Pin-20 alias conflict: what is and is not resolved
+
+TI SPRSP61C Rev.C Table 6-10 lists 100-PZ pin 20 as `A11/B10/C0`, with ADC-A11, ADC-B10, ADC-C0, CMPSS1 mux selection 1 and AIO237.
+
+TI SPRSP61C Rev.C Table 6-14 instead labels the 100-PZ parasitic-capacitance row `A11/B11/C0` and gives C_P=4.0 pF with comparator disabled / 6.5 pF with comparator enabled. The same Table 6-14 separately lists B11 as its own 3.0/5.5-pF row; Table 6-10 identifies B11/GPIO21 at package pin 30. No authoritative TI correction was found during this review.
+
+**Resolution for this candidate:** use ADC-C0 on package pin 20. C0 is explicitly present in both Table 6-10 and the Table 6-14 `A11/B11/C0` row, so the C_P value for the C0 channel is documented. Do not allocate ADC-B10 on pin 20 until TI clarifies the B10/B11 discrepancy. ADC-A11 is also present in both tables, but ADC-C0 is the candidate chosen here to place the three phase-current channels on ADC-A/B/C modules.
+
+This does not correct TI's table alias inconsistency; it routes around it for the candidate mapping.
+
+## 4. CMPSS / AGPIO erratum review
+
+- SPRSP61C Rev.C Table 6-10 identifies the four selected pins as AIO inputs: AIO231, AIO253, AIO237 and AIO232.
+- SPRSP61C Rev.C Table 6-11 defines AIOx as a digital input on an ADC pin; the selected pins are not the B5/GPIO20 or B11/GPIO21 AGPIO package pins called out in the analog pin notes.
+- Current TI SPRZ496E Rev.E (revised August 2026), Advisory “CMPSS: A CMPSS Glitch can Occur if Comparator Input Pin has AGPIO Functionality and ADC is Sampling the Input Pin”, Table 3-2 states that AIO-type use with ADC sampling and CMPSS comparator input needs no special analysis/workaround. The up-to-50-ns sampling disturbance applies to the AGPIO path, which contains an additional 53-Ω switch.
+
+Therefore, for the selected AIO pin candidates, the specific AGPIO shared-node glitch advisory does not force a 50-ns CMPSS filter or dummy-sample workaround. This is conditional on the actual pin configuration remaining AIO and not being changed to AGPIO. Other CMPSS errata, filtering, latch, comparator thresholds, blanking and hardware trip timing still require separate closure.
+
+## 5. ADC acquisition and scheduling gates
+
+The mapping does not select acquisition timing.
+
+- SPRSP61C Rev.C Table 6-13: 3.3-V internal-reference mode input model uses R_ON=860 Ω and C_H=7.5 pF.
+- Table 6-14 provides the per-channel C_P values above.
+- The 75-ns sample-window minimum is specified with source impedance R_S≤50 Ω; the CTRL-03 series placeholder is 100 Ω before including OPA output impedance. Do not copy 75 ns as the acquisition setting.
+- Table 6-18 defines t_SH=(ACQPS+1) SYSCLK cycles, individually configurable per SOC; the sample window must also be at least one ADCCLK cycle.
+- SPRZ496E Rev.E requires even ADCCTL2.PRESCALE values for normal ADC performance; fractional divider settings are affected.
+- SOC order, priority/round-robin state, ADC module synchronization, sample trigger phase, current-vs-VBUS sequencing, previous-channel voltage, acquisition window, result latch/DMA timing and PWM quiet window remain TBD.
+- If CMPSS is enabled for a channel, use the comparator-enabled C_P column as the corresponding input-model case; if disabled, use the disabled column. Do not assume the comparator state.
+
+## 6. Required next validation
+
+1. Review the exact SPRSP61C Rev.C Table 6-10 / 6-14 mapping and SPRZ496E Rev.E advisories against the device revision once known; silicon REVID remains a bring-up gate.
+2. Verify ADC-A/B/C trigger synchronization and SOC scheduling from the TI technical reference manual.
+3. Define SYSCLK, integer ADCCLK divider, reference mode, SOC priorities, acquisition windows and ADC result/DMA/ISR timing from actual project requirements.
+4. Build a channel-order worst-case settling model using the exact pin C_P values above, including comparator-enabled and disabled cases.
+5. Acquire and inspect official OPAx320 SBOM437G Rev.G before any closed-loop OPA320/ADC transient. The TI product page lists the model, but the official download endpoint has not yielded archive bytes. Full transient remains BLOCKED / NOT RUN; no substitute model.
+6. Only after these gates pass, update SysConfig/firmware mapping and native schematic notes. No physical tests or power application.
+
+## 7. Sources
+
+1. TI SPRSP61C Rev.C, §6.13.1 Table 6-10 (analog pins, ADC and CMPSS mux), §6.13.2 Table 6-11, §6.13.3.2.1–.3 Tables 6-13/6-14, §6.13.3.2.4 Table 6-18: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf
+2. TI SPRZ496E Rev.E, revised August 2026, Table 1-2, ADC divider advisory, CMPSS latch advisory and AGPIO/AIO advisory Table 3-2: https://www.ti.com/lit/er/sprz496e/sprz496e.pdf
+3. TI OPA320 product page, OPAx320 PSpice Model Rev.G, SBOM437G.ZIP (30 KB): https://www.ti.com/product/OPA320
+
+**Data classification:** package/channel and C_P values are DATASHEET_NOMINAL; the proposed IA/IB/IC/VBUS allocation is AEL_ASSUMPTION pending SysConfig/firmware timing validation. **NO-CHARGE. NO STACK / NO POWER.**
