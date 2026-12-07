@@ -1398,3 +1398,14 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR w
 - Chapter 15 §15.1.10 and CH08–19 traceability now link the real CTRL-03 100 Ω / 1 nF placeholders to the new ADC filter design-space note.
 - Verify the new note, Chapter 15, traceability, design contract, preliminary design correction, experiment log, state, closeout and operator loop at exact HEAD.
 - Inspect exact-head Push/PR CI once each, no polling. If still running, record that accurately and continue independent source-backed work. Do not change native CAD or choose any RC/ACQPS/mux/bias values without full evidence. Preserve NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-07 — next operator loop: ADC mapping, CI artifact and model gate
+
+- Refresh current main, PR #3/#4 and branch heads before work; do not assume prior refs. At the last refresh PR #3 HEAD was `01d7c18461d594cde66a1e08ea827996c1eef746`, main `3d9c08d701631d4adb2892d56fb4308d08659c0b`, PR #3 1,672 ahead / 2 behind; PR #4 HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind. Both Open/Draft/Unmerged.
+- Exact-head Push `47751004753` and PR `47751012277`: success 9/9 each. Artifact `16029929007` (SHA-256 `3968301ddedabf726548ce0df10d3837b8e3755c363d5b72907e02a5816bdd97`) inspected: ERC 8 errors/130 warnings; placement DRC 0 violations/40 unconnected pads.
+- New note `AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md`: candidate IA→ADC-A0, IB→ADC-B0, IC→ADC-C0, VBUS→ADC-A1. Pin-20 B10 C_P unresolved; candidate C0 has documented 4.0/6.5 pF. AIO+ADC+CMPSS avoids the AGPIO-specific workaround per SPRZ496E Rev.E Table 3-2. Keep SOC/trigger/ACQPS/reference and firmware allocation TBD.
+- C11 parity: DRC-mode FootprintNeedsUpdate=false, normalized local geometry/11 graphics match, candidate DRC mismatch0. Naive replacement experiment invalid due untransformed coordinate frames; script now marks it diagnostic-only. Preserve original board/library.
+- OPAx320 Rev.G SBOM437G remains listed by TI but download inaccessible; no model import or substitute; full transient BLOCKED / NOT RUN.
+- Next: verify current HEAD, then review TI TRM for ADC-A/B/C synchronized triggering and SOC arbitration; create a bounded SOC scheduling proposal with explicit TBD clock inputs. Keep current values unchanged until OPA model and full stability/settling/phase gates pass. Continue Chapter 15 teaching and traceability. Update experiment note, PROJECT_STATE, SESSION_CLOSEOUT and this loop; re-fetch all changed files; inspect exact-head Push/PR CI once, no polling.
+- Preserve NO-CHARGE / NO STACK / NO POWER; no merge/rebase, local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
