@@ -2032,3 +2032,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Current native CAD blobs unchanged from prior capture. No new KiCad artifact on this docs-only head; historic metrics remain scoped to 3b79f9d.
 - Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged (1,602 ahead / 2 behind at this checkpoint); PR #4 Open/Draft/Unmerged (28 ahead / 3 behind).
 - Final closeout/operator-loop commit will be inspected once for exact-head CI. No repeated polling.
+
+
+## Final operator-loop HEAD — 2026-12-07
+
+- PR #3 HEAD 5c64f3943312204b3f1f3215a01ae896285a680f; exact Push and PR lookups returned no matching run. No polling.
+- PR #3 Open/Draft/Unmerged, 1,606 ahead / 2 behind main. PR #4 Open/Draft/Unmerged, 28 ahead / 3 behind. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Final docs and native KiCad files re-fetched; native blobs unchanged. No new KiCad artifact for this docs-only HEAD. Prior KiCad metrics remain scoped to 3b79f9d.
