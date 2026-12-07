@@ -1222,3 +1222,17 @@ Reconciled exact KiCad artifact `16017515627` (SHA-256 `11080b780bbbf6c58ebf24e0
 | C11 normalization | C11_PAD_ORIENTATION_NORMALIZATION.md in both artifacts | mismatch 0 before/after; FootprintNeedsUpdate=false; pad-local geometry and 11 graphics equal; original hashes unchanged | Disposable-copy evidence only; tracked board unchanged |
 
 Push artifact ZIP SHA-256: 08ec97ea20a77723b710e7f03cdc1932d471c820c9a88b822b17e1b992e2a693. PR artifact ZIP SHA-256: 0ca917f87ff62bba2fe1b5bf52441bfb6fcf0f3fd625eb66a1e92a55bdaf41d0. Full record: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. This exact-head result supersedes earlier artifact-specific “pending” statements only for candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7; it does not apply to later documentation commits.
+
+## 2026-12-07 — CTRL-03 analog-to-ADC chain cross-check
+
+| Claim / interface | Primary source and exact locator | Verified statement | Design boundary |
+|---|---|---|---|
+| AMC1300B grade / input / gain | TI SBAS895D Rev.D, Table 5 p.3; §7.9 p.9 | AMC1300B VDD1 3.0–5.5 V; ±250 mV differential input; nominal gain 8.2; input offset max ±0.2 mV; gain error max ±0.3%; output common-mode 1.39–1.49 V; min bandwidth 250 kHz | Do not silently substitute non-B grade; actual field supply and return TBD |
+| OPA320 operating envelope | TI SBOS513F Rev.F, §1 and electrical characteristics | 1.8–5.5 V supply; 20 MHz typical GBW; 10 V/µs typical slew; 150 µV maximum offset; rail-to-rail input/output under specified conditions | Actual supply, load, output swing, stability and noise must be checked in full circuit |
+| F28003x ADC interface | TI SPRSP61C Rev.C, §6.13.3.1–6.13.3.2.3, pp.126–130 | 12-bit single-ended ADC; 0–3.3 V range in internal 3.3-V mode; 75 ns sample-window floor only for source impedance ≤50 Ω; 3.3-V mode input model R_ON=860 Ω, C_H=7.5 pF, nominal R_S=50 Ω | The native 100 Ω series resistor violates the 50 Ω condition; do not use 75 ns as selected ACQPS |
+| F280039C PZ input capacitance | TI SPRSP61C Rev.C, Table 6-14 p.129 and continued p.130 | C_P is ADC-pin dependent and comparator-mux dependent; for example A2/B6/C9 = 4.1 pF with comparator disabled / 6.6 pF enabled | Exact current/VBUS ADC pin and CMPSS mux state must be mapped before settling model |
+| S+H settling method | TI SPRACT6A Rev.A, §1.1 p.3 and §2 pp.6–12 | S+H capacitor should generally settle within 0.5 LSB during acquisition; both external driver/filter and internal switch/capacitor dynamics matter | Full transient simulation with channel steps and actual acquisition window required |
+| Current candidate RC arithmetic | Native CTRL-03 schematic at candidate HEAD a8bd4da5; R301–R304=100 Ω, C301–C304=1 nF | Ideal 1/(2πRC)=1.592 MHz, not the separately stated 100–200 kHz initial anti-alias assumption | Demonstrated spec/placeholder inconsistency; no component value changed |
+| Difference-amplifier ratio | Native CTRL-03 design note / schematic, 10 kΩ and 6.98 kΩ pairs | Ideal matched-ratio differential gain k=0.698; mismatch creates common-mode conversion A_CM=(b-a)/(1+b) | Values/tolerance/ratio tracking/bias source remain unapproved |
+
+Full calculation and assumptions: projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md. All source links and limitations are recorded there.
