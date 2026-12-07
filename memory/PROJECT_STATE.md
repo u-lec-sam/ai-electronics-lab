@@ -93,3 +93,15 @@ This snapshot is a dated summary, not a substitute for live repository reads. Re
 - Inspected the full job log and corrected the assertion. Correction commit: d7a3e2e67de360923a7fcd4bd0978ff2ab570eae.
 - All seven changed files were re-fetched and content markers verified at that commit. No exact-head CI run for the corrected SHA has yet been observed; prior failure is not attributed to the corrected SHA, and no pass is claimed.
 - Next action: obtain and inspect CI for the exact corrected branch/PR head. PR #3 remains unmerged; NO STACK / NO POWER.
+
+
+## 2026-12-07 — user trust concern, continuation-control regression, and ADC review
+
+- User explicitly questioned whether recursive improvement is actually being performed and expressed serious concern after repeated missing Copy controls and uncertain GitHub persistence. Treat this as a high-priority reliability incident, not a cosmetic preference.
+- Live repository baseline checked: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 and PR #4 remain open/draft/unmerged per the latest open-PR search. Branch comparisons: PR #3 1,739 ahead / 2 behind; PR #4 28 ahead / 3 behind. Do not merge/rebase either PR.
+- Exact SHA CI queried once per event: PR #3 cf9b4148f7a556dd4bb1eb6653e26cc0c46ad1ac, Push run 47775538389 success, PR run 47775543350 success. PR #4 6b62f195643299283d094d3685bbaa2dbac9d763, Push run 47721468007 success, PR run 47721473264 success. Main SHA Push run 47047728894 success; no PR-event run. These checks validate only the specified SHAs.
+- The Run + Copy requirement exists on PR #4 but is absent from main's operator contract. The assistant also omitted the Copy control in a response despite the requirement. Corrective documentation on this branch adds a pre-send rendering checklist, same-prompt invariant, and CONTROL UNAVAILABLE fallback. Hosted UI rendering cannot be validated by repository CI.
+- TI official SPRUIW9C Rev.C PDF and TOC were found. TOC identifies §16.5 p.1861, §16.7 p.1866, §16.12 p.1875, §16.13.1 p.1878, §16.13.2 p.1881, §16.13.3 p.1883, and Chapter 16 register section §16.15 beginning p.1891. PDF body extraction/open failed in this session; do not mark the requested section bodies, Figures 16-12–16-18, or register definitions reviewed. TRM review remains OPEN.
+- Preserve prior verified SPRSP61C Rev.C per-module ADC clock / per-SOC trigger and ACQPS / tSH,tLAT,tEOC,tINT / Figure 6-45 SOC0 ordering preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidates only. Do not invent SYSCLK, PRESCALE, SOC numbers, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR or PWM deadline.
+- OPAx320 SBOM437G Rev.G remains unavailable; transient BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER. PR #3 remains unmerged.
+- Next action: complete the response-control corrective branch commit and exact-head CI inspection, then resume official TI PDF acquisition by an alternate official delivery route without substituting nonofficial or other-family documentation.
