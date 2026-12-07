@@ -1990,3 +1990,14 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Code commit `e1056858210d6eb24ec6ef059a2ec81b1fb8c24d`: Push `47719439649` and PR `47719445047` both cancelled; each jobs list and artifact list were empty. No tests ran; no pass/fail conclusion.
 - Parent candidate Push `47719280711` queued / PR `47719283163` in progress at its one-time query; no polling.
 - Post-change C11 tracked-board KiCad DRC/ERC and full scaffold suite remain unverified.
+
+
+
+## 2026-12-07 — native CTRL capture and exact KiCad evidence reconciliation
+
+- Main last refreshed at `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 branch HEAD at the time of this update: `8d7a79fb90267f8f6c748c33c97d9efb9d5647be`; PR #4 HEAD: `6b62f195643299283d094d3685bbaa2dbac9d763`. Both PRs Open/Draft/Unmerged.
+- PR #3 exact-head Push `47721408896` and PR `47721414351` were in progress at one-time inspection; no polling. PR #4 exact-head Push `47721468007` and PR `47721473264` both completed successfully.
+- Native root schematic links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. KiCad 9.0.8 netlist evidence on SHA `5990230b6925f4bf32b029b8278b3170f4d97453`: 3 sheets / 59 components / 141 nets.
+- CTRL-02: three ISO7741F DW-16 physical package-mapped symbol instances, 48/48 pin labels documented; footprints blank. CTRL-03: 3 AMC1300B DWV-8 + 4 OPA320 DBV-5 + 1 AMC1311B DWV-8, 52/52 pin labels documented; footprints blank. This supersedes the old logical-symbol pin-map warning only; it does not approve BOM/footprints or safety.
+- Exact KiCad artifact `16017515627`: DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings (103 endpoint_off_grid / 24 global_label_dangling / 3 same_local_global_label).
+- 40 unconnected pads are expected at the placement-only checkpoint. ERC remains staged/incomplete. External fault sources, isolated supplies/returns, phase reference, ADC bias, HV divider, connectors and exact packages remain TBD. No copper or fabrication readiness. **NO STACK / NO POWER**.
