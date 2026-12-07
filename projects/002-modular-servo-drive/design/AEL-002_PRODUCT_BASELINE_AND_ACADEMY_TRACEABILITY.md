@@ -194,3 +194,19 @@ The 40 unconnected pads are the intentional placement-only checkpoint. No copper
 The current native root schematic links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. KiCad 9.0.8 netlist evidence: 3 sheets / 59 components / 141 nets. CTRL-02 contains three ISO7741F DW-16 package-mapped symbols (48/48 physical pins documented); CTRL-03 contains three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 package-mapped symbols (52/52 pins documented). This supersedes earlier logical-symbol-only pin-map statements, not the footprint/BOM approval gates.
 
 The exact artifact reports ERC 8 errors / 130 warnings and DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`. The board remains placement-only. All external supply/return, gate-driver fault, phase reference, ADC bias, HV divider, connector, exact footprint and isolation geometry contracts remain TBD. No clean ERC, fabrication, or hardware validation is claimed. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — exact-head circuit/academy traceability update
+
+The current native candidate hierarchy at PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4 is CTRL-01 + CTRL-02 + CTRL-03. KiCad 9.0.8 exact-head CI validates 260 full-hierarchy pin-to-net assignments across 59 components and 70 schematic-to-PCB pad-net mappings across 14 footprints. This is the implementation evidence level for the captured control/AFE candidate, not a released board.
+
+| Academy chapter | Actual AEL-002 implementation target | Current evidence and remaining gate |
+|---|---|---|
+| 07 — DC link / inverter | PWR-01 rectifier/DC-link model and PWR-02 averaged dq/AFE model | Analytical invariants and 8 host regressions pass; models remain ideal/averaged, not physical switched power stage |
+| 10 — MCU timing | CTRL-01 F280039C ADC/PWM/Trip scheduling | Pin candidate exists; exact SysConfig, ADC SOC/ACQPS, silicon workaround integration and target build unverified |
+| 14 — power semiconductors / gate driver | CTRL-02 isolated PWM/Trip interface | ISO7741F candidates captured; external gate-driver and field-side power/fault contracts TBD |
+| 15 — current sensing / AFE | CTRL-03 three AMC1300B phase channels + OPA320; AMC1311B + OPA320 VBUS channel | Netlist/hierarchy verified; shunt, isolated supplies, bias, resistor matching, ADC acquisition and divider remain TBD |
+| 16 — current-loop tuning | FOC current loop using synchronized phase-current samples | Averaged model only; actual sensor transfer, ADC delay, PWM aperture and plant parameters unverified |
+| 19 — parameter codec | firmware parameter store/payload | Host tests pass; physical calibration/provenance inputs not measured |
+
+Current exact-head KiCad evidence: ERC 8 errors / 130 warnings; placement DRC 0 violations / 40 unconnected pads. C11 refresh remains inconclusive; original CAD hashes unchanged. Do not count these as electrical sign-off or fabrication readiness. The corresponding teaching detail is in docs/academy/15-current-sensing-and-analog-front-end.md §15.1.9. **NO STACK / NO POWER**.
