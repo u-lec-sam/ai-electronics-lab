@@ -3088,3 +3088,11 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Baseline artifact still shows DRC 1 mismatch / 40 unconnected pads / 0 footprint errors and ERC 8 errors / 130 warnings. The disposable candidate's zero mismatch is not the final tracked-board DRC result. Keep these categories separate.
 - Next: inspect exact final SHA Push/PR results once on the next continuation; if complete, inspect KiCad artifact and scaffold test result. If all pass, record final post-change DRC/ERC. If the fixture or board regression fails, fix only the demonstrated issue; do not undo or broaden the C11 change without evidence.
 - Safety: NO STACK / NO POWER. No copper, assembly, energization, motor drive, flashing, HIL, or physical test.
+
+
+## 2026-12-07 — CTRL-02/CTRL-03 native capture evidence
+
+- KiCad 9.0.8 netlist on exact candidate `0868e6c6925c75f64c3e145b5d6628b937a6c92a` confirms root + CTRL-02 + CTRL-03 hierarchical sheets, 59 components and 141 nets. Functional candidate capture exists; not BOM approval or finished interface.
+- CTRL-02 contains three ISO7741F-class isolator candidates and GATE_EN/fault/trip paths. CTRL-03 contains three shunt/AMC1300B/OPA320 phase-current candidate channels and AMC1311B/OPA320 VBUS channel. External fault source, field-side supply/return, phase reference, HV divider, connectors and exact footprints remain TBD.
+- Exact artifact ERC: 8 errors / 130 warnings. Errors: U1-17, U201-16, U201-11, U201-9, U202-11, U3U-1, U3U-4, U3VBUS-2. Warnings: 103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label. Do not add arbitrary drivers, PWR_FLAGs, divider values or ground ties.
+- Pre-tracked-C11-change DRC baseline: 1 C11 mismatch, 40 unconnected pads, 0 footprint errors. Disposable C11 normalization passed; tracked board pad-angle correction now applied. Final tracked-board exact-head KiCad validation remains pending.
