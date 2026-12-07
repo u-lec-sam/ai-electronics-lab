@@ -329,3 +329,8 @@ TI OPAx320 PSpice Rev.G SBOM437G.ZIP remains listed on TI's official page, but a
 After the seven documentation commits, PR #3 branch HEAD is ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; compare to main 3d9c08d701631d4adb2892d56fb4308d08659c0b: 1,652 ahead / 2 behind. PR #3 and PR #4 remain Open/Draft/Unmerged. Exact-head Push run 47740625545 was queued at the one-time lookup; its job snapshot showed 7 jobs in progress and 2 completed successfully. Exact-head PR run 47740631856 was pending and returned no jobs at the one-time snapshot. No polling. This final documentation HEAD is therefore NOT yet CI-verified.
 
 TI official product page was re-opened and still lists OPAx320 PSpice Model (Rev. G), SBOM437G.ZIP (30 KB). Clicking the official Download link resolves to https://www.ti.com/lit/zip/SBOM437, which is inaccessible through the retrieval path. No archive bytes/hash/import; no substitute. Full transient remains BLOCKED / NOT RUN.
+
+
+## 16. Follow-on documentation checkpoint
+
+The previous four-file closeout checkpoint was parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84. A one-time exact-head lookup at that SHA returned no Push or PR workflow runs. This entry records that absence without polling. The present closeout adds documentation only; inspect its resulting branch HEAD and exact-head CI once in the next operator cycle.
