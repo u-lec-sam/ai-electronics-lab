@@ -3399,3 +3399,8 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Current PR #3 branch HEAD after documentation updates: ff2dd14d0cf8e3da7b10264e2c58399f673d7e41; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; 1,652 ahead / 2 behind. PR #3/#4 Open/Draft/Unmerged.
 - Exact Push 47740625545 queued at inspection; 7 jobs in progress / 2 success. PR event 47740631856 pending with empty job snapshot. No polling. Final docs HEAD CI not yet verified.
 - Official TI OPAx320 Rev.G SBOM437G 30 KB listing reconfirmed; direct official download inaccessible; full transient BLOCKED / NOT RUN.
+
+
+## Follow-on documentation checkpoint
+
+Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR run returned by one-time lookup. No polling. Subsequent closeout update is documentation-only; resulting HEAD CI status must be refreshed once.
