@@ -78,3 +78,19 @@ The mapping does not select acquisition timing.
 3. TI OPA320 product page, OPAx320 PSpice Model Rev.G, SBOM437G.ZIP (30 KB): https://www.ti.com/product/OPA320
 
 **Data classification:** package/channel and C_P values are DATASHEET_NOMINAL; the proposed IA/IB/IC/VBUS allocation is AEL_ASSUMPTION pending SysConfig/firmware timing validation. **NO-CHARGE. NO STACK / NO POWER.**
+
+
+## 8. ADC timing cross-check — 2026-12-07
+
+The current channel map remains a pin/channel candidate only. The timing review adds the following constraints without assigning firmware values:
+
+- **Independent S+H resources:** SPRSP61C Rev.C §6.13.3 describes one S+H circuit per ADC module and duplicated ADC modules that permit simultaneous sampling or independent operation. IA/A0, IB/B0 and IC/C0 on ADCA/B/C with a common ePWM event are therefore a valid architecture candidate, not proof of zero aperture skew. Verify trigger distribution, module clock phase/prescale, ACQPS equality and pending-SOC effects against the F28003x TRM and generated configuration before claiming alignment.
+- **Shared ADCA resource:** IA/A0 and VBUS/A1 share ADCA's single S+H circuit. They cannot acquire at the same instant. A common trigger requests sequential conversions; a separate slower VBUS trigger is another candidate. Neither VBUS cadence nor trigger phase is selected.
+- **SOC arbitration:** a same-trigger SOC0/SOC1 sequence is not unconditionally SOC0-first. SPRSP61C Figure 6-45 explicitly assumes no other pending/converting SOC and a round-robin pointer state that selects SOC0 first. Driverlib exposes round-robin and high-priority modes; the actual mode and pointer/pending conditions must be designed and verified.
+- **Acquisition window:** t_SH=(ACQPS+1)×T_SYSCLK; the window must also be at least one ADCCLK cycle. The 75-ns datasheet minimum is conditioned on R_S≤50 Ω; it cannot be copied to the 100-Ω series placeholder plus the unresolved amplifier output impedance.
+- **Divider encoding:** SPRZ496E Rev.E says to use even ADCCTL2.PRESCALE register encodings to avoid fractional-divider degradation. F28003x Driverlib maps ADC_CLK_DIV_1_0 through ADC_CLK_DIV_8_0 to encodings 0, 2, 4, …, 14. “Even” describes the register encoding; it does not mean choose an even numerical divide ratio. No divider is selected.
+- **Result freshness:** do not read ADCRESULTx before t_LAT; the register then still contains the previous conversion. The DMA stale-result advisory is conditional (late ADC interrupt, PRESCALE>2, DMA triggered by ADCINT, immediate result read, and DMA idle at trigger). If all conditions apply, TI's workaround is a dummy first DMA transaction followed by the actual result transfer. The advisory says CPU ISR, CLA task and CPU polling reads are not affected by this specific stale-DMA condition.
+
+**Source retrieval boundary:** the official F28003x TRM (SPRUIW9 Rev.C) is listed by TI, but its PDF could not be retrieved in this session. Therefore register-level synchronization details remain an open verification gate; the statements above are cross-checked against the accessible TI datasheet, Driverlib API Guide and silicon errata, and are not represented as a completed TRM review.
+
+No SOC number, priority, SYSCLK, ADCCLK, PRESCALE, ACQPS, reference mode, trigger phase, VBUS rate, DMA/ISR strategy or native CAD/firmware setting is approved.
