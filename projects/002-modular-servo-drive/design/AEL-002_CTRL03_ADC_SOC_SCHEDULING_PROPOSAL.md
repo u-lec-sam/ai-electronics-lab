@@ -141,3 +141,18 @@ The official TMS320F28003x Technical Reference Manual SPRUIW9C Rev.C is now loca
 The current retrieval path confirms document identity/revision and the table-of-contents section map. It has not yet yielded the body text of these sections in a form that supports a register-level technical sign-off. Accordingly, the previous “document not found” status is superseded, but the technical gate remains OPEN until the actual section text and figures are extracted and checked. Do not infer synchronization requirements from another C2000 family or another TI MCU's TRM.
 
 No ADC register, SOC, clock, ACQPS, trigger or firmware decision is released by this document-discovery step.
+
+
+## 11. SPRSP61C Rev.C cross-check — synchronization and timing semantics (2026-12-07)
+
+The datasheet body was retrieved directly for §6.13.3.1 and §6.13.3.2.4. This adds an important qualification to the common-trigger proposal:
+
+- ADC clock is configured per module; trigger source and acquisition-window duration are configured per SOC. TI explicitly warns that writing these differently across ADC modules can cause asynchronous operation (Table 6-12, printed p.126).
+- Thus a common ePWM event is not sufficient evidence of synchronous aperture. The selected ADC modules' clock configuration, the trigger source of the participating SOCs, and the SOC-specific ACQPS values must be checked together against TRM §16.13.1.
+- In Table 6-18, tSH=(ACQPS+1)×T_SYSCLK; tLAT is the result-register latch delay after S+H closes; tEOC is when the next S+H can begin; tINT depends on INTPULSEPOS and ADCINTCYCLE.OFFSET. A next sample may begin before the previous result is latched.
+- Figure 6-45 SOC0-first is conditional on same trigger, no other active/pending SOC, a round-robin pointer selecting SOC0, and ADCINTSEL configured for SOC0 EOC. It is not a blanket arbitration guarantee.
+- Table 6-19's timings are cycle counts indexed by ADCCTL2.PRESCALE encodings 0,2,…,14. No selected clock/prescale means no project-specific time budget can yet be calculated.
+
+**Evidence status:** datasheet body cross-check is complete for these statements. Official TRM SPRUIW9C Rev.C has been located and its ADC section/page map verified, but the PDF text extraction available in this session stops before Chapter 16 body. The TRM register-level sync/arbitration sign-off remains OPEN. Do not promote this proposal to a released ADC schedule.
+
+No SOC number, priority, clock, ACQPS, trigger phase, VBUS cadence, DMA/ISR path, or PWM deadline is selected.
