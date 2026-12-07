@@ -133,3 +133,11 @@ TI's F28003x product documentation lists the TMS320F28003x Real-Time Microcontro
 - No firmware, SysConfig, schematic, PCB or BOM changes.
 
 **Sources:** TI SPRSP61C Rev.C §6.13.3, Figure 6-45, Tables 6-18/6-19; F28003x Driverlib ADC API Guide (ADC_setupSOC, ADC_setSOCPriority, ADC_setPrescaler); TI SPRZ496E Rev.E ADC fractional-divider and DMA stale-result advisories. URLs are recorded in docs/academy/SOURCE_REVIEW_REGISTER.md.
+
+## 10. Official TI TRM retrieval — section map and remaining gate (2026-12-07)
+
+The official TMS320F28003x Technical Reference Manual SPRUIW9C Rev.C is now located at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. Its ADC Chapter 16 starts on printed page 1849. Review targets are §16.5 ADC Conversion Priority (p.1861), §16.7 EOC and Interrupt Operation (p.1866), §16.12 ADC Timings (p.1875), §16.13.1 Ensuring Synchronous Operation (p.1878), §16.13.2 Choosing an Acquisition Window Duration (p.1881), and §16.13.3 Achieving Simultaneous Sampling (p.1883).
+
+The current retrieval path confirms document identity/revision and the table-of-contents section map. It has not yet yielded the body text of these sections in a form that supports a register-level technical sign-off. Accordingly, the previous “document not found” status is superseded, but the technical gate remains OPEN until the actual section text and figures are extracted and checked. Do not infer synchronization requirements from another C2000 family or another TI MCU's TRM.
+
+No ADC register, SOC, clock, ACQPS, trigger or firmware decision is released by this document-discovery step.
