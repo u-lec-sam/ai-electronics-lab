@@ -482,3 +482,11 @@ No SOC, priority, trigger, SYSCLK, ADCCLK/PRESCALE, ACQPS, PWM timing, VBUS cade
 - TI SPRSP61C Rev.C body cross-check: Table 6-12 p.126 (per-module clock; per-SOC trigger and ACQPS; differing module settings can cause asynchronous operation), Tables 6-18/6-19 pp.132–133 (tSH/tLAT/tEOC/tINT), Figure 6-45 p.132 (conditional SOC0-first assumptions). Common ePWM trigger alone does not prove synchronous aperture.
 - TI SPRUIW9C Rev.C official PDF and ADC Chapter 16 TOC map are confirmed, but TI PDF extraction in this session stops before Chapter 16 body. Requested TRM sections remain **NOT YET REVIEWED / OPEN**; no register-level synchronization or arbitration sign-off. Third-party copy was not accepted as primary evidence.
 - No ADC values selected. IA=A0 / IB=B0 / IC=C0 and VBUS=A1 remain candidates only. OPAx320 SBOM437G Rev.G still blocked; full transient BLOCKED / NOT RUN. No firmware/SysConfig/CAD/BOM changes. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## Final exact-head check — 2026-12-07
+
+- After the documentation closeout commits, PR #3 points to `6866ea296b4965b6373e7db84c722c77957966de`; it remains Open/Draft/Unmerged, 1,735 ahead / 2 behind main `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #4 remains Open/Draft/Unmerged at `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact-head Push lookup for `6866ea296b4965b6373e7db84c722c77957966de`: **no workflow run returned**. Exact-head PR-event lookup: **no workflow run returned**. Each queried once; no polling. CI is **UNVERIFIED** for this exact final docs HEAD.
+- All eight technical artifacts were fetched at this exact HEAD and the new ADC evidence markers were confirmed. The four closeout/state/operator artifacts also contain the current ADC sync evidence and prior CI caveats.
+- Keep the TRM body review OPEN: official SPRUIW9C Rev.C document/TOC is located, but Chapter 16 body extraction did not succeed. The datasheet SPRSP61C Rev.C body evidence is separately verified and must not be mislabelled as TRM review.
