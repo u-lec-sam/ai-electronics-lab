@@ -1358,3 +1358,37 @@ The prior “TRM PDF could not be retrieved / document discovery blocked” stat
 **Review decision:** TRM Chapter 16 body-level review remains **OPEN / NOT VERIFIED**. Figure 16-12 through Figure 16-18 actual graphics and the corresponding register definitions were not retrieved. Do not infer their content from page titles, other family TRMs, or the device datasheet. The previously verified SPRSP61C Rev.C per-module ADC clock, per-SOC trigger/ACQPS, tSH/tLAT/tEOC/tINT and Figure 6-45 SOC0 ordering conditions remain separate verified evidence and are not promoted to SPRUIW9C body verification.
 
 **Source-search evidence:** TI-hosted search-indexed TOC results: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (section map; Chapter 16 pages above). Official TI Driverlib API guide: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html (API reference only; not a substitute for the requested TRM prose/figures).
+
+
+
+## 2026-12-07 follow-up — official TI PDF parser reach and CI recheck
+
+### Official-source retrieval result (SPRUIW9C Rev.C only)
+
+The official TI PDF is accessible at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`. The PDF reader identifies the document as **TMS320F28003x Real-Time Microcontrollers Technical Reference Manual**, literature number **SPRUIW9C**, revised March 2024. This confirms document identity and revision.
+
+A new full-document open through TI's own PDF URL returned a parsed document of 13,268 lines, but the extracted body stops around printed page 182. The ADC Chapter 16 body (printed pages 1849 onward) is therefore not present in the retrieved text. Searches within the opened PDF locate only table-of-contents entries, not the ADC body. Direct page-anchor opens for printed pages 1876, 1878 and 1930 still return an internal error.
+
+The official TI PDF's indexed table of contents confirms:
+- Figures 16-12 and 16-13: 12-bit ADC timing in early/late interrupt modes, printed pages 1876–1877.
+- Figures 16-14 through 16-18: synchronous/asynchronous operation examples, printed pages 1878–1881.
+- Table 16-44: ADCSOCPRICTL register field descriptions, printed page 1930.
+- Tables 16-51 onward: ADCSOCxCTL register field descriptions, beginning printed page 1951.
+- Chapter 16 register section starts at printed page 1891.
+
+These are page/title indexes only. No waveform detail, synchronization condition, arbitration behavior, timing field semantics, register bit positions, reset values or field descriptions were extracted from those entries. Do not treat a figure title or table index as its contents.
+
+**Disposition remains OPEN / NOT SIGNED OFF.** The retrieval limitation is the TI PDF text-delivery/parser boundary, not evidence that the manual is unavailable. No nonofficial copy, other MCU family, or API-only substitute was used to fill the gap. Next allowed attempts: official TI document endpoint variants/localized TI-hosted URL and TI official HTML document landing page/download links; if those fail, retain the explicit blocker and do not infer.
+
+### Exact-head CI recheck (before this follow-up commit)
+
+- PR #3 branch was identical to `67e5f95e8e0d899f55b0def11a036dbc27de6777`; exact-SHA Push run `47778793673` and PR run `47778800196` both completed **success**. Jobs scaffold, QRR runtime probe, PWR model validation, RK4 crosscheck, resistive zero-event probe, KiCad, MNA compare, Lian regression and post-QRR slice all succeeded in both runs.
+- PR #4 branch was identical to `ff37669bdbb2d6b71997b4d6a8e940b89a6b1931`; exact-SHA Push run `47778812024` and PR run `47778823326` both completed **success**. Scaffold and KiCad jobs succeeded.
+- The PR #4 repository contract regression `test_response_delivery_contract_documents_both_controls_and_limit` is present and checks the dual controls, shared canonical prompt, response-rendering limitation, and closeout incident.
+- These CI results validate the named pre-follow-up SHAs only. They do not validate the new documentation commit created by this follow-up.
+
+### Preserved project constraints
+
+Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. Do not select SYSCLK, PRESCALE, SOC number, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR route or PWM deadline. Preserve the separately verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G remains unavailable; transient status is **BLOCKED / NOT RUN**.
+
+**Safety:** NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. PR #3 and PR #4 remain unmerged; do not merge or rebase.
