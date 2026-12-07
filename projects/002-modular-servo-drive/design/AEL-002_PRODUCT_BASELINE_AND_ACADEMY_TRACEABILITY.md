@@ -105,7 +105,7 @@ L1/L2/L3/PE → 입력 퓨즈/차단 → 서지/EMI 필터 → 프리차지/메�
 | 8 | PWR-04 Brake/Discharge | brake chopper/resistor option, bus discharge, residual voltage monitor | energy/peak power/duty, resistor thermal, discharge time |
 | 9 | SYS-01 Safety/Interconnect | STO dual channel, PE/bonding, inter-board connectors, interlocks | fault tree, isolation coordination, EMC, safety review |
 
-현재 KiCad 회로도는 **CTRL-01의 일부(MCU 전원·리셋·디커플링·JTAG)**만 캡처한 상태다. 나머지 시트는 다음 회로 캡처 작업이다. 전체 전력단 회로가 이미 그려졌다고 표시하지 않는다.
+현재 KiCad root 회로도는 **CTRL-01의 일부(MCU 전원·리셋·디커플링·JTAG)**와 **CTRL-02 PWM/Trip 및 CTRL-03 Current/VBUS AFE의 기능 후보 계층 시트**를 포함한다. KiCad 9.0.8 netlist에서 3개 sheet, 59개 component, 141개 net이 확인됐다. 다만 CTRL-02/03의 외부 fault source, 절연 전원/리턴, phase reference, VBUS divider, connector, exact footprint/BOM은 미확정이다. 전체 전력단 회로가 이미 구현됐다고 표시하지 않는다.
 
 ## 5. Engineering Academy 각 장 → 실제 제품 설계 매핑
 
@@ -158,7 +158,7 @@ L1/L2/L3/PE → 입력 퓨즈/차단 → 서지/EMI 필터 → 프리차지/메�
 
 1. CTRL-01 회로도와 PCB의 최신 netlist/footprint/DRC 상태를 exact-head CI에서 확인한다.
 2. 24-V aux 입력을 AEL_ASSUMPTION으로 채택한 전원 트리와 절연 DC/DC 후보 계산서를 작성한다.
-3. CTRL-02 PWM/Trip 및 CTRL-03 Current/VBUS AFE를 회로도에 추가한다.
+3. 캡처된 CTRL-02/03 후보 회로의 외부 source/supply/reference/connector contracts를 source-backed로 닫고 ERC/DRC를 검증한다.
 4. PWR-01 단상 220-V / 1-kW PFC 전력단의 평균·스위칭 모델과 부품 정격 계산서를 만든다.
 5. PWR-02 삼상 380-V / 5-kW AFE 전력단의 입력 필터·전류루프·DC 링크·회생 모델을 만든다.
 6. Chapter 07 본문 예제를 이 잠정 제품 기준값에 연결하고, 다른 장에도 해당 설계 블록 매핑을 절 단위로 추가한다.
