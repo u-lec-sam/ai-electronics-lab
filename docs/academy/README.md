@@ -241,7 +241,7 @@
 - [Chapters 00–07 traceability](AEL-002_TRACEABILITY_CH00_07.md)
 - [Chapters 08–19 traceability](AEL-002_TRACEABILITY_CH08_19.md)
 
-These are draft mapping documents. Verify exact section headings against each chapter file; planned sheet IDs do not imply native sheets have been captured.
+These are draft mapping documents. Verify exact section headings against each chapter file; planned sheet IDs do not imply every planned sheet has been captured. As of 2026-12-07, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE are linked native hierarchical candidate sheets (3-sheet netlist, 59 components, 141 nets); their external contracts and exact BOM/footprints remain unresolved.
 
 
 ## 2026-12-07 implementation checkpoint
