@@ -372,3 +372,17 @@ The exact KiCad 9.0.8 artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453`
 ## 2026-12-07 physical-symbol capture reconciliation
 
 The root schematic hierarchically links CTRL-02 and CTRL-03. The current CTRL-02 child sheet has three ISO7741F DW-16 package-mapped symbol instances (48/48 pins documented in the capture experiment); CTRL-03 has three AMC1300B DWV-8, four OPA320 DBV-5 and one AMC1311B DWV-8 package-mapped instances (52/52 pins documented). This supersedes earlier logical-symbol pin-count warnings, but does not approve footprints or BOM. All external supply/return, fault, phase, bias, divider, ADC and connector contracts remain TBD. **NO STACK / NO POWER**.
+
+## 2026-12-07 — CTRL-03 analog/ADC budget cross-check
+
+Added source-backed companion analysis: projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md.
+
+Key findings:
+- AMC1300B Rev.D gives ±250 mV input, nominal gain 8.2, input offset max ±0.2 mV, gain error max ±0.3%, output common-mode 1.39–1.49 V, and minimum output bandwidth 250 kHz. Do not substitute non-B AMC1300.
+- OPA320 Rev.F gives 1.8–5.5 V supply, 20 MHz typical GBW, 10 V/µs typical slew, 150 µV maximum offset, and rail-to-rail behavior under specified test conditions. These figures do not establish actual circuit settling/stability.
+- With the existing illustrative k=0.698, 1.65-V bias and 3.3-V ADC assumption, full-scale AMC1300B differential output ±2.05 V maps nominally to 0.2191–3.0809 V. This is conditional arithmetic, not proof that the bias source or OPA supply exists.
+- The native 100 Ω / 1 nF placeholder gives an ideal single-pole estimate of 1.592 MHz, not the separately stated 100–200 kHz initial anti-alias target. This is a demonstrated arithmetic inconsistency; no tracked schematic value was changed.
+- F28003x Rev.C's 75 ns minimum acquisition window is conditional on source impedance ≤50 Ω. The candidate's 100 Ω series resistor already exceeds that condition before OPA output impedance and filter dynamics. Its ADC model lists 860 Ω switch resistance and 7.5 pF sampling capacitance for the 3.3-V internal-reference mode. The final ACQPS must be derived from the complete driver/filter/S+H model, not copied from the 75 ns floor.
+- The 1.65-V internal VREFHI output in the F28003x 3.3-V ADC range is not automatically a valid bias generator. Bias source implementation, accuracy, noise, impedance and startup behavior remain TBD.
+
+No values, sources, footprints, grounds or PCB wiring were changed. Exact ADC pin mapping, CMPSS mux state, ADC clock/reference mode, bias source, OPA loading, RC, shunt MPN/thermal rating and VBUS divider remain unresolved. **NO STACK / NO POWER**.
