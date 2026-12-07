@@ -335,3 +335,10 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Corrected stale C11 paragraph in preliminary design: disposable refresh result remains inconclusive; no tracked C11 pad-angle edit is claimed; original PCB/library hashes unchanged.
 - Native CAD unchanged. Pin-20 C_P, ADC mux/SOC/ACQPS, bias, OPA model, resistor/shunt MPN, supply/return, gate-driver and fault contracts remain unresolved. System safe-off/fault reporting UNVERIFIED.
 - NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — Academy Chapter 15 implementation linkage
+
+- Academy Chapter 15 §15.1.10 now teaches the filter-bandwidth versus sample-memory tradeoff using actual CTRL-03 R301–R304/C301–C304 placeholders.
+- CH08–19 traceability now links the section to the dedicated filter design-space note and its verification gates.
+- 8.2/10/15 nF remain calculation-only examples, not selected values. Native CAD unchanged; OPA320 Rev.G transient remains BLOCKED / NOT RUN.
