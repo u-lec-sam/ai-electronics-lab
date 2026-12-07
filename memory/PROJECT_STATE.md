@@ -3264,3 +3264,21 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - The full PZ pin/CMPSS cross-reference, pin-20 TI datasheet alias discrepancy, C_P-aware two-capacitor submodel, OPA320 transient-model blocker, symbolic resistor ratio tracking requirement and ISO7741F truth-table limits are committed in the ADC settling note and source register. No CAD changes.
 - Next exact-head action: inspect the Push and PR CI for the latest docs-only HEAD once each; do not poll. Then continue obtaining the official OPAx320 PSpice Rev.G model, full OPA320 + F28003x switched-capacitor transient, and authoritative resolution of the pin-20 Table 5-1/Table 6-14 alias conflict.
 - Preserve all TBDs and NO-CHARGE / NO STACK / NO POWER boundaries.
+
+
+## 2026-12-07 — latest exact-head refresh, artifact inspection, and source-backed continuation
+
+- Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 branch agent/ael-002-48v-modular-servo-brief HEAD before this docs-only follow-up was 8bcee7a7fcbaf584741ca2362a0fbe648f099f1b, Open/Draft/Unmerged, 1,614 ahead / 2 behind, 192 changed files. This session added a new docs-only commit; refresh the final branch/PR head and compare count after commit.
+- PR #4 branch agent/mandatory-session-closeout HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind, 10 changed files.
+- PR #4 exact-head CI: Push 47721468007 success 2/2; PR 47721473264 success 2/2.
+- PR #3 exact-head CI at pre-follow-up SHA, inspected once: Push 47728084234 had 8/9 jobs successful and resistive-zero-event-mna-compare in progress; PR 47728089897 had 6/9 successful and scaffold, resistive-zero-event-probe, resistive-zero-event-mna-compare in progress. Both runs remained in progress; no polling.
+- Latest Push artifact at pre-follow-up SHA: 16020442848, ZIP SHA-256 884718b387dc50393eafb62b150a42d80eaa3c7db6f60bb9a76218f44d313b45: KiCad 9.0.8, 3 sheets / 59 components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 geometry violations / 40 unconnected pads / 0 footprint errors.
+- C11 disposable-copy diagnostic: FootprintNeedsUpdate=false, no pad-number/net differences; refresh mismatch 0→1 remains inconclusive. Orientation normalization copy passes with no geometry mismatch. Board/library source hashes unchanged. Do not modify tracked C11.
+- Newly corroborated physical pin mapping: B10=100-PZ pin 20; B11=pin 30 (SPRSP61C Table 5-2 and official LAUNCHXL-F280039C SPRR444A schematic). Table 6-14 still has a C_P alias conflict, so B10 C_P remains TBD.
+- New TI SPRZ496E Rev.E errata review: AGPIO shared ADC/CMPSS sampling can cause false CMPSS event up to 50 ns; CMPSS latch latency/clear rules; fractional ADCCLK divider degradation; DMA stale-result conditions; ePWM blanking/trip path caveats. These gate future CTRL-02/03 pin/mux, filter, SOC and hardware trip-latency proof.
+- Official TI OPA320 page confirms SBOM437G Rev.G 30-KB PSpice model, but the linked ZIP endpoint is inaccessible via current retrieval route. No model imported and no OPA320 transient simulated. Do not substitute Rev.F or third-party model.
+- Ratio tracking sensitivity is expressed symbolically and with illustrative normalized mismatch examples; no resistor MPN/tolerance/TCR approved.
+- New exact-head artifact C11 diagnostic and KiCad report results are recorded in the exact-part review. No native CAD edits.
+- No merge/rebase, local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. NO-CHARGE; NO STACK / NO POWER.
+- Next: acquire official SBOM437G through an accessible official TI route; build full OPA320 + switched-capacitor ADC transient with actual SOC order and C_P; resolve Table 6-14 alias; choose no ADC/CMPSS pin/filter/trip timing until errata mitigations are evaluated. Keep all remaining unverified items TBD.
