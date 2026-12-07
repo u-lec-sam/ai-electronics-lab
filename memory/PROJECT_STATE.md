@@ -3199,3 +3199,14 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Compare from a8bd4da5: 13 commits ahead / 0 behind; branch vs main 1,602 ahead / 2 behind. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3/#4 remain Open/Draft/Unmerged.
 - No new KiCad artifact for the docs-only work. Prior ERC/DRC metrics are exact only for candidate 3b79f9d and must not be represented as an artifact generated for a4c5f6 or later.
 - Next final state/operator-loop commit must receive one exact-head Push/PR lookup, without polling.
+
+
+## Final operator-loop HEAD — 2026-12-07
+
+- PR #3 branch HEAD after operator-loop commit: 5c64f3943312204b3f1f3215a01ae896285a680f.
+- Commit message: "Finalize operator loop with latest closeout and ADC budget"; changed docs/ONE_BUTTON_OPERATOR_LOOP.md.
+- Exact-head Push and PR workflow lookups both returned no matching run. One-time inspection only; no polling and no status transfer from earlier SHA.
+- Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged 1,606 ahead / 2 behind; PR #4 Open/Draft/Unmerged at 6b62f195643299283d094d3685bbaa2dbac9d763, 28 ahead / 3 behind.
+- All changed documentation and native KiCad sheets/PCB re-fetched at 5c64f39; native blobs unchanged. The new CTRL-03 ADC budget and Academy work are present.
+- No KiCad artifact generated for this docs-only HEAD. ERC/DRC figures remain valid only for candidate 3b79f9d's exact artifacts. Do not report them as new 5c64f39 metrics.
+- Next documentation/state commit requires its own exact-head Push/PR lookup once, no polling.
