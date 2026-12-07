@@ -162,3 +162,8 @@ The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocat
 - CTRL-03 captures 3 AMC1300B DWV-8, 4 OPA320 DBV-5 and 1 AMC1311B DWV-8 package-mapped instances, 52/52 physical pins mapped. Field and MCU returns remain separate; exact supply, reference, ADC and external contracts remain unresolved. Footprints remain blank.
 - Exact KiCad artifact `16017515627`: DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; hierarchical ERC 8 errors / 130 warnings (103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label).
 - These are native functional candidate captures, not approved BOM/footprints, a completed electrical interface, clean ERC, fabrication release or hardware validation. **NO STACK / NO POWER**.
+
+
+## AEL-002 exact-head KiCad verification — 2026-12-07
+
+On candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7, exact Push run 47722301587 (#2522) and PR run 47722306531 (#2523) both passed, including KiCad 9.0.8. Both downloaded KiCad artifacts agree: 3 hierarchical sheets / 59 unique components / 141 nets; ERC 8 errors / 130 warnings; DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 and pcbnew FootprintNeedsUpdate=false. The eight ERC pins remain U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes remain 103 endpoint_off_grid, 24 global_label_dangling and 3 same_local_global_label. This is not a clean ERC or fabrication-ready PCB. Full evidence and artifact SHA-256 values: docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md. **NO STACK / NO POWER**.
