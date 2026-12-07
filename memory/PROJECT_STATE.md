@@ -3315,3 +3315,13 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
 - At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
 - Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.
+
+
+## 2026-12-07 — exact-head refresh after 23f1477 checkpoint
+
+- PR #3 exact HEAD `1afec90738cd2cb63534b85b4a330916f0e93a20`, Open/Draft/Unmerged, 1,621 ahead / 2 behind main; exact Push `47731645864` and PR `47731650992` succeeded 9/9 jobs each, inspected once. PR #4 exact HEAD `6b62f195643299283d094d3685bbaa2dbac9d763`, Open/Draft/Unmerged, 28 ahead / 3 behind; Push `47721468007` and PR `47721473264` succeeded 2/2 each; KiCad steps skipped because no CAD files. Main `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- Re-fetched native CAD Git blob IDs at PR #3 HEAD: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`, CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`, CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`, PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`. These are Git blob SHA-1 identifiers. Latest KiCad artifact remains ancestor 1957308e, not current-head regenerated.
+- SPRSP61C Rev.C conflict confirmed: PZ pin 20 = A11/B10/C0 in package and mux tables; Table 6-14 prints A11/B11/C0 (4.0/6.5 pF); B11 is separately pin 30. Pin-20 C_P remains TBD; no inferred correction or capacitance assigned.
+- SPRZ496E Rev.E Rev.0 AGPIO/CMPSS glitch, CMPSS latch reassert latency, fractional ADCCLK divider degradation, DMA stale-result condition, and ePWM blanking-window trip glitch recorded as explicit design gates. Resistor ratio/TCR sensitivity remains analytical; no MPN/tolerance/TCR selected.
+- TI confirms OPAx320 PSpice Rev.G SBOM437G listing; official ZIP endpoint inaccessible to current retrieval/download, no archive acquired or imported. Full OPAx320+F28003x transient remains NOT RUN; no substitute model.
+- Full detail: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`. No merge/rebase, no CAD edit, no local access, no power/stack/hardware activity. NO-CHARGE; NO STACK / NO POWER.
