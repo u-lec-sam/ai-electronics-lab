@@ -1,6 +1,6 @@
 # AEL-002 저전압 제어 보드 예비 설계
 
-**상태:** 회로 캡처 전 설계 입력 / Preliminary  
+**상태:** CTRL-01/02/03 네이티브 후보 회로 캡처 + placement-only PCB / Preliminary (미출시)  
 **주 MCU 후보:** TI TMS320F280039C, PZ 100-pin LQFP  
 **전원 경계:** 외부에서 공급되는 규정된 저전압 3.3-V 제어 레일만 다룸. AC 주전원/DC-link와 물리적으로 분리.  
 **안전:** **NO STACK / NO POWER**. 이 문서는 제작·전원 인가 지시가 아니다.
@@ -144,8 +144,8 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 |---|---|---|
 | 100-pin PZ symbol 생성 및 pin number/name 구성 | **완료** | Native symbol `AEL_MCU:TMS320F280039C_PZ`에 100개 핀 정의 |
 | SPRSP61C Rev. C pin attributes / electrical type 감사 | **완료** | 100-row `F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv`; GPIO와 alternate mux type 구분 |
-| Schematic pin-to-net / PCB pad-net mapping | **CI 검증** | 이전 exact-head KiCad CI에서 43/43 + 43/43; 현재 native CAD blob은 동일 |
-| ERC / DRC geometry | **CI 검증** | 이전 exact-head KiCad CI ERC 0/0, DRC 0 geometry; 37 pads remain unrouted |
+| Schematic pin-to-net / PCB pad-net mapping | **CI 검증** | PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4, KiCad 9.0.8: 전체 계층 260 pin-to-net / 59 components; 70 schematic-to-PCB pad-net mappings / 14 footprints |
+| ERC / DRC geometry | **CI 검증 — 열린 항목 존재** | 같은 exact-head: ERC 8 errors / 130 warnings (24 dangling labels, 103 off-grid); placement DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 refresh inconclusive |
 | Exact PZ land pattern | **미완료** | [PZ package audit](../hardware/F280039C_PZ_PACKAGE_FOOTPRINT_AUDIT.md); package envelope only, U1 footprint remains provisional |
 | VDDIO/VDD/VDDA/VSSA/VREFHI/VREFLO and VREGENZ review | **진행 중** | Current local decoupling/reset capture exists; reference pin configuration, return strategy and complete source-backed power review remain open |
 | XRSn / reset / boot / JTAG final contract | **진행 중** | Preliminary reset pull-up and optional DNP filter/JTAG TMS pull-up captured; supervisor, boot-state and header contracts require final review |
@@ -162,7 +162,7 @@ TI SPRSP61C Rev. C §5.1 Figure 5-1의 100-pin PZ package diagram과 §5.2 Table
 - TI TMS320F280039C product page and package options: https://www.ti.com/product/TMS320F280039C
 - TI, *UCC21520, UCC21520A 4A, 6A, 5.7kVRMS Isolated Dual-Channel Gate Drivers*, SLUSCJ9F Rev. F: https://www.ti.com/lit/ds/symlink/ucc21520.pdf
 
-**검증 경계:** 문서 기반 설계 검토만 수행했다. KiCad 회로도/PCB 캡처, ERC/DRC, firmware target build, hardware measurement, stack, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
+**검증 경계(역사적 문구 정정):** 이후 CTRL-01/02/03 네이티브 KiCad 회로도 및 placement-only PCB 캡처가 추가되었고, exact-head CI에서 netlist/ERC/DRC가 실행되었다. 단, target firmware build, hardware measurement, stack, power-up, motor test, HIL은 수행하지 않았다. **NO STACK / NO POWER**.
 
 
 ## 9. SPRSP61C per-pin electrical type and mux audit — 2026-11-30
@@ -215,3 +215,30 @@ The associated pre-C11-correction artifact reports ERC 8 errors / 130 warnings a
 The earlier historical CTRL-01-only snapshot is superseded for schematic capture scope: the current root KiCad project hierarchically links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE. KiCad 9.0.8 netlist evidence on SHA `0868e6c6925c75f64c3e145b5d6628b937a6c92a` reports 3 sheets, 59 components and 141 nets. CTRL-02 contains ISO7741F-class isolator candidate paths; CTRL-03 contains phase-shunt/AMC1300B/OPA320 candidate channels and AMC1311B/OPA320 VBUS sensing. These are functional candidate captures, not an approved BOM or finished interface design.
 
 The exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports DRC 0 violations / 40 unconnected pads / 0 footprint errors, C11 mismatch 0, and `FootprintNeedsUpdate=false`. ERC remains 8 errors / 130 warnings. External fault sources, field-side supplies/returns, phase reference, HV divider, connectors, exact package suffixes and land patterns remain TBD. PCB remains placement-only with no copper; F280039C PZ footprint remains provisional pending land-pattern evidence. No release/fabrication readiness is claimed. **NO STACK / NO POWER**.
+
+
+## 13. 2026-12-07 — actual native CTRL-02/CTRL-03 capture and exact-head status
+
+The current KiCad project is an actual hierarchical candidate circuit, not only a block diagram:
+
+| Sheet | Captured circuit | Explicitly unresolved |
+|---|---|---|
+| CTRL-01 | F280039C PZ 100-pin symbol, MCU power/reference/reset/boot/JTAG, candidate PWM/ADC/eQEP/MCAN nets | exact package land pattern, C_P pin-20 alias, VREF mode, power-source contract, SysConfig |
+| CTRL-02 | U201–U203 ISO7741F DW-16 package-mapped candidate symbols; six PWM forward paths, fault/return paths, enable and isolated-domain labels | field-side supply/return, fault source/polarity, gate-driver input truth table, isolation working voltage/CMTI/creepage, connector and footprints |
+| CTRL-03 | U3U/U3V/U3W AMC1300B DWV-8 + U4U/U4V/U4W OPA320 DBV-5 phase-current channels; U3VBUS AMC1311B DWV-8 + U4VBUS OPA320 DBV-5 bus channel; candidate four-resistor ratios and ADC RC labels | shunt location/current direction/MPN/thermal rating, isolated supplies, bias source, ratio tolerance/tracking/TCR, VBUS divider, ADC mapping/ACQPS, amplifier dynamics, footprints |
+
+CTRL-03 visible candidate values include 5 mΩ / 2 W shunt labels, 10 kΩ / 6.98 kΩ difference-amplifier resistor pairs, and 100 Ω / 1 nF ADC filter placeholders. These are AEL_ASSUMPTION / placeholders, not approved component selections. The nominal resistor ratio 6.98k/10k=0.698 is a transfer-function starting point only. Do not convert these values into an orderable BOM or assert a measurement accuracy without the full tolerance, bias, dynamic and thermal budget.
+
+The four current/voltage channels are physically represented in the schematic hierarchy, but the external phase-current path, field-side supply/return and VBUS high-voltage divider are not fully contracted. A symbol or net label is not proof of a complete sensor chain.
+
+### Exact-head CI evidence
+
+- PR #3 HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4; main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Push 47738111704 and PR event 47738119024: both success, 9/9 jobs.
+- KiCad 9.0.8: 260 full-hierarchy pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints.
+- ERC 138 messages: 8 errors / 130 warnings; 24 dangling external labels and 103 off-grid warnings remain.
+- Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors. No copper routing.
+- C11 disposable refresh still reports library mismatch 0 before / 1 after; FootprintNeedsUpdate=false, but WX_STRING_REPORTER is unavailable. Keep the result inconclusive. Original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 are unchanged.
+- Push KiCad artifact 16025375150; ZIP SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45.
+
+This is a valid native schematic-capture and placement checkpoint, not a complete, routed, manufacturable or electrically signed-off board. **NO STACK / NO POWER**.
