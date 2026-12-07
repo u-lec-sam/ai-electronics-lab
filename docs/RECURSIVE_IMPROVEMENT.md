@@ -193,3 +193,7 @@ When a CI run contains both a domain-validation job and a scaffold regression fa
 ## 2026-12-07 — versioned evidence and supersession rule
 
 When a native CAD design evolves, never leave an older “current state” claim unqualified. Keep historical measurements with their exact SHA/run, but add an explicit supersession note at the current summary and update active dashboards/registers to the latest artifact. Distinguish (1) logical architecture, (2) physical package pin-mapped symbols, (3) footprint/land-pattern approval, (4) PCB placement/routing, and (5) hardware validation. Evidence at one layer cannot be promoted to the next. For ERC, reconcile the active open-pin allowlist and warning classes to the exact artifact; preserve older counts only as historical records. Re-fetch every changed native file and doc at the final branch HEAD before recording its blob SHA.
+
+## 2026-12-07 — schematic target versus placeholder arithmetic gate
+
+For every analog interface, compare the stated bandwidth/settling target with the actual native R/C placeholders using explicit equations before accepting the capture. A placeholder is not an implementation of a target merely because it is labelled “anti-alias.” Include the op-amp output impedance and load, MCU ADC input model, S+H acquisition window, previous-channel charge state, signal/noise bandwidth and control-loop phase delay. Record numeric inconsistencies without silently changing tracked values. Re-fetch the native schematic at the final SHA and keep unapproved values marked assumption/TBD.
