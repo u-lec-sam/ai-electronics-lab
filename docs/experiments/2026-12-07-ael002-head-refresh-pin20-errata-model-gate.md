@@ -295,3 +295,30 @@ The network coefficient is A_CM=k*delta/[1+k*(1+delta)]; error is |V_CM*A_CM|. T
 - Rechecked TI's official OPA320 page: it lists OPAx320 PSpice Model (Rev. G), SBOM437G.ZIP, 30 KB. The official Download link resolves to https://www.ti.com/lit/zip/SBOM437, but the retrieval route and direct download still fail. No ZIP bytes, archive hash, model inspection or import. No substitute. Full OPA320 + F28003x switched-capacitor transient remains BLOCKED / NOT RUN.
 - Pin-20 C_P remains TBD: do not resolve the SPRSP61C Rev.C package/mux vs Table 6-14 alias conflict without authoritative TI evidence. SPRZ496E Rev.E silicon-revision-0 ADC/CMPSS/DMA/ePWM errata remain design and firmware gates.
 - System safe-off and fault reporting remain UNVERIFIED. Preserve native CAD and all TBDs. NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 14. 2026-12-07 — refresh of final docs HEAD 79537a6c
+
+### Repository and exact-head CI
+
+- Main HEAD confirmed by recent commit lookup: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 agent/ael-002-48v-modular-servo-brief: HEAD 79537a6cdec6a148a1f7e6bb89f12ad37603d3d4, Open/Draft/Unmerged, 1,645 ahead / 2 behind; refreshed metadata mergeable=true.
+- PR #4 agent/mandatory-session-closeout: HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind; refreshed metadata mergeable=true.
+- Exact-head Push 47738111704 and PR 47738119024 both completed success; 9/9 jobs in each. Inspected once; no polling.
+- PWR-01 ideal analytical invariants pass. PWR-02 averaged dq-loop invariants pass (id_error_A=-0.00060919584). Eight PWR model host tests pass. These are not switched-capacitor or physical power-stage tests.
+- Scaffold: 194 Python tests pass. C11 parameter-store and 62-byte parameter-payload C host tests both pass.
+- KiCad 9.0.8: 260 hierarchical pin-to-net assignments / 59 components; 70 schematic-to-PCB pad-net assignments / 14 footprints. ERC 138 messages = 8 errors / 130 warnings (24 dangling external labels, 103 off-grid). Placement DRC 0 violations / 40 unconnected pads / 0 footprint errors; no copper routing.
+- C11 disposable refresh: lib_footprint_mismatch 0 before / 1 after; DRC-mode FootprintNeedsUpdate=false; WX_STRING_REPORTER unavailable. Result remains inconclusive. Original PCB SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 remain unchanged.
+- Push KiCad artifact 16025375150; ZIP SHA-256 4a62a0279c4b4fd83f599920f3be73149a63a0b12550a7fb974b6a3c98ad7e45.
+
+### Native circuit and academy integration
+
+- Re-fetched CTRL-01 root, CTRL-02 PWM/TRIP, CTRL-03 current/VBUS AFE and placement PCB at exact HEAD. All four Git blob SHA values are unchanged: root e5e20988baa8b3299ce3f2c768c663b5d2c270a5, CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb, CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b, PCB 829e1ad6262d2393179ed3f40c51d44f942d8375.
+- CTRL-02 contains three ISO7741F DW-16 candidate symbols; external supply/return, gate-driver truth table, fault source/polarity, insulation and connectors remain unresolved.
+- CTRL-03 contains three AMC1300B + OPA320 phase-current candidates and one AMC1311B + OPA320 VBUS candidate. 5 mΩ/2 W, 10 kΩ/6.98 kΩ and 100 Ω/1 nF labels are assumptions/placeholders, not approved BOM values.
+- Chapter 15 §15.1.9 now maps these actual schematic paths to shunt/Kelvin, isolation, ratio, ADC acquisition and fast-trip lessons. The Academy traceability matrix maps Chapters 07/10/14/15/16/19 to implementation and verification gates.
+- Preliminary control-board design status was corrected from stale pre-capture / 43-pin / clean ERC-DRC statements to exact current 260/70 mappings, ERC 8/130 and DRC 0/40 status. No native CAD edit.
+
+### Open gates
+
+TI OPAx320 PSpice Rev.G SBOM437G.ZIP remains listed on TI's official page, but archive retrieval is still unavailable; no substitute or model import. Full OPA320 + F28003x switched-capacitor transient BLOCKED / NOT RUN. SPRSP61C Rev.C pin-20 C_P conflict remains TBD. Apply SPRZ496E Rev.E ADC/CMPSS/DMA/ePWM errata. System safe-off/fault reporting UNVERIFIED. Preserve NO-CHARGE and NO STACK / NO POWER.
