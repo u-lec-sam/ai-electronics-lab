@@ -1345,3 +1345,16 @@ The prior “TRM PDF could not be retrieved / document discovery blocked” stat
 | SOC0/SOC1 ordering assumptions | TI SPRSP61C Rev.C §6.13.3.2.4, Figure 6-45, printed p.132; same URL | SOC0-first timing example assumes same trigger, no other converting/pending SOC, round-robin pointer selects SOC0, and ADCINTSEL flag is configured on SOC0 EOC. | Not a universal priority guarantee; TRM §16.5 arbitration body still required. |
 | ADC input acquisition constraints | TI SPRSP61C Rev.C §6.13.3.2, printed p.127; same URL | ADCCLK range 5–60 MHz; sample window also at least one ADCCLK cycle; 75 ns minimum is conditioned on Rs ≤ 50 Ω. | Do not apply 75 ns to unresolved amplifier output impedance plus 100 Ω placeholder. |
 | TRM section map | TI SPRUIW9C Rev.C, Chapter 16; https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf | §16.5 p.1861; §16.7 p.1866; §16.12 p.1875; §16.13.1 p.1878; §16.13.2 p.1881; §16.13.3 p.1883. Figure index identifies Figures 16-14…16-18 as synchronous/asynchronous timing examples. | TI PDF extraction available in this session stops before Chapter 16 body. TRM body-level sign-off remains OPEN. |
+
+
+## 2026-12-07 — TI SPRUIW9C Rev.C Chapter 16 retrieval audit
+
+**Official source:** Texas Instruments, TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C, revised March 2024. Official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+
+**Newly verified from TI-hosted PDF search-indexed text:** Chapter 16 ADC begins at printed p.1849. Section map: §16.5 ADC Conversion Priority p.1861; §16.7 EOC and Interrupt Operation p.1866; §16.12 ADC Timings p.1875; §16.13.1 Ensuring Synchronous Operation p.1878; §16.13.2 Choosing an Acquisition Window Duration p.1881; §16.13.3 Achieving Simultaneous Sampling p.1883; §16.15 ADC Registers begins p.1891. The TI PDF search result exposes the table of contents/page map, not the requested section body.
+
+**Retrieval attempts:** (1) open the official ti.com PDF through the web document reader; the reader returned an internal error/unavailable response; (2) open the same official PDF at the Chapter 16 printed page anchor; same failure; (3) search TI-hosted PDF text for the requested section titles and timing terms; the index returned the TOC but not §16.5/§16.7/§16.12/§16.13 body content or Figures 16-12–16-18. A direct PDF download attempt through the available container download path also failed. No non-TI mirror or other C2000 family document was substituted.
+
+**Review decision:** TRM Chapter 16 body-level review remains **OPEN / NOT VERIFIED**. Figure 16-12 through Figure 16-18 actual graphics and the corresponding register definitions were not retrieved. Do not infer their content from page titles, other family TRMs, or the device datasheet. The previously verified SPRSP61C Rev.C per-module ADC clock, per-SOC trigger/ACQPS, tSH/tLAT/tEOC/tINT and Figure 6-45 SOC0 ordering conditions remain separate verified evidence and are not promoted to SPRUIW9C body verification.
+
+**Source-search evidence:** TI-hosted search-indexed TOC results: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (section map; Chapter 16 pages above). Official TI Driverlib API guide: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html (API reference only; not a substitute for the requested TRM prose/figures).
