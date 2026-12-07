@@ -87,3 +87,15 @@ The existing symbol has seven logical pins and omits the physical SHTDN pin; it 
 8. OPA320AIDBVR exact orderable / DBV-5 package: https://www.ti.com/product/OPA320/part-details/OPA320AIDBVR
 
 **Status:** Datasheet/package review recorded; exact physical selection, footprints, isolation approval, PCB layout and power testing remain incomplete. NO STACK / NO POWER.
+
+
+
+## 2026-12-07 native sheet supersession and remaining gates
+
+The earlier “Critical CAD mismatch” and “existing logical AFE block” statements above describe the 2026-12-02 pre-capture state and are **superseded for symbol pin mapping** by the native child-sheet update. Re-fetched files at PR #3 HEAD `8d7a79fb90267f8f6c748c33c97d9efb9d5647be`:
+
+- `CTRL-02_PWM_TRIP.kicad_sch` (blob `866e2fe0af6741bea2ddefd99115b23367d1c1bb`): three `ISO7741F_DW16` physical package-mapped instances U201–U203; the native capture record documents 48/48 pin coordinates/net labels. EN1 pin 7 is tied to MCU GND and EN2 pin 10 to `GND_GATE_ISO_TBD`. The gate-driver-side power, external input bias, fault truth table, timing, and safe-off proof remain open. Footprints are intentionally blank.
+- `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch` (blob `6f7abf612f607ce4e3a7a677f1550e196cdf900b`): three `AMC1300B_DWV8`, four `OPA320_DBV5`, and one `AMC1311B_DWV8` physical package-mapped instances. The native capture record documents 52/52 pin coordinates/net labels. This supersedes the old seven-pin/one-output composite-symbol warning; it does **not** validate the analog transfer function or approve the resistor/shunt assumptions. Footprints remain blank.
+- Root `AEL-002_CONTROL_BOARD.kicad_sch` (blob `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`) links both child sheets hierarchically.
+
+The exact KiCad artifact `16017515627` on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports 3 sheets / 59 components / 141 nets; DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 / `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings. The artifact predates the latest helper/Academy documentation commits and does not validate their exact-head CI. Exact suffixes, footprint land patterns, isolation working voltage/creepage/clearance, isolated supplies/returns, external fault sources, phase reference, ADC bias, VBUS divider and connector/cable contracts remain TBD. No footprint, BOM or product safety approval is implied. **NO STACK / NO POWER**.
