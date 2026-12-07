@@ -413,3 +413,32 @@ Added AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md.
 - Exact-head Push `47767991772` and PR `47767998907`: both in progress at one-time inspection. Each had 3/9 jobs completed success and 6 in progress; no failures observed. No polling.
 - Re-fetched all 15 active changed files at this branch ref, including the ADC channel/SOC notes, Chapter 15, traceability/source register, C11 diagnostic script, experiment note, project state, closeout and operator loop.
 - Next state-record commit will record this one-shot result; inspect the resulting final HEAD once and do not poll.
+
+
+## 22. 2026-12-07 — exact-head CI and ADC timing-source correction
+
+### Exact-head CI snapshot
+
+- PR #3 branch agent/ael-002-48v-modular-servo-brief HEAD: 13fe251101189f1615a467cdd48b89be68efbf83; main: 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged, 1,703 ahead / 2 behind.
+- PR #4 HEAD 6b62f195643299283d094d3685bbaa2dbac9d763, Open/Draft/Unmerged, 28 ahead / 3 behind.
+- Exact-head Push run 47768214404: **completed success, 9/9 jobs**. Jobs: resistive-zero-event-probe, pwr-model-validation, post-qrr-test-slice, rk4-crosscheck-probe, KiCad, Lian regression, resistive-zero-event-MNA comparison, scaffold, Qrr runtime probe — all success.
+- Exact-head PR-event lookup for the same SHA returned no workflow run. PR CI is **not verified**; no polling/retry.
+- KiCad artifact 16037885134, downloaded and inspected; ZIP SHA-256 62bed0a71d66acbba6dc3b8d18fb4d037d07a8730f1118f4912ceaf94cc4ffd8.
+  - KiCad 9.0.8 ERC: **8 errors / 130 warnings**.
+  - Placement DRC: **0 geometric violations / 40 unconnected pads / 0 footprint errors**. The 40 unconnected pads remain an expected placement-only, unrouted checkpoint; this is not a routed-board sign-off.
+  - C11 FootprintNeedsUpdate in DRC mode: **false**. Reporter API unavailable. Raw getter fields include coordinate-frame/version differences and are supplementary, not a parity verdict.
+  - The naive temporary replacement experiment still reports 0→1 lib_footprint_mismatch, but it copies library-local geometry without board rotation/translation; it is **diagnostic-only and invalid as a parity test**.
+  - Original board SHA-256 before/after: b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063; original library SHA-256 before/after: 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27. Both preserved unchanged.
+
+### ADC timing-source findings
+
+- SPRSP61C Rev.C §6.13.3 supports the A/B/C separate-module common-trigger candidate, but no zero-skew claim is justified without TRM/register/clock-path verification.
+- Figure 6-45's SOC0-before-SOC1 sequence is conditional on no other pending/converting SOC and a round-robin pointer selecting SOC0. Treat it as an example, not an unconditional order.
+- Driverlib defines sampleWindow in SYSCLK cycles (1–512) and requires at least one ADCCLK cycle. t_SH=(ACQPS+1)×T_SYSCLK; t_LAT gates result freshness.
+- Errata “even PRESCALE” means even register encodings. Driverlib integer divider enumerators DIV1..DIV8 map to register values 0,2,4,6,8,10,12,14. Do not confuse encoding parity with numerical divide ratio parity.
+- DMA stale-result advisory is conditional on late ADC interrupt, PRESCALE>2, ADCINT-triggered immediate DMA result read, and DMA idle at trigger. Dummy-then-real two-channel DMA is the workaround only when that conjunction applies; CPU ISR/CLA/poll paths are stated unaffected.
+- Official SPRUIW9 Rev.C TRM is listed by TI, but direct PDF retrieval failed in this session. The review is based on the accessible datasheet, Driverlib API and silicon errata; TRM-level synchronization/arbitration review remains OPEN.
+
+### Design disposition
+
+No SOC, priority, trigger, SYSCLK, ADCCLK/PRESCALE, ACQPS, PWM timing, VBUS cadence, reference mode, DMA/ISR strategy or firmware configuration selected. No SysConfig, firmware, schematic, PCB, BOM, C11 board or library modification. Full OPA320 + switched-capacitor ADC transient remains **BLOCKED / NOT RUN** until official OPAx320 SBOM437G Rev.G is obtained and inspected; no substitute model. Preserve **NO-CHARGE / NO STACK / NO POWER**.
