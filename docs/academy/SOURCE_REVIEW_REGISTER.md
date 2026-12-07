@@ -1309,3 +1309,18 @@ Detailed calculations and open contracts:
 | C11 parity | Exact-head artifact: DRC-mode FootprintNeedsUpdate=false; normalized pad/11-graphic comparison passes; candidate DRC mismatch0; original hashes unchanged | Limited parity PASS; naive replacement 0→1 result invalid because library-local geometry was copied without board transform; reporter unavailable |
 
 **Channel allocation remains a candidate:** IA→ADC-A0, IB→ADC-B0, IC→ADC-C0, VBUS→ADC-A1. SOC order/priority, trigger alignment, ACQPS, clock, reference mode and CMPSS thresholds remain TBD. No native CAD or SysConfig changes.
+
+
+## 2026-12-07 — F28003x ADC scheduling cross-check
+
+| Claim / topic | Primary source and exact locator | Result / limitation |
+|---|---|---|
+| ADC module S+H and multi-module simultaneous sampling | TI SPRSP61C Rev.C §6.13.3, ADC module architecture; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | One S+H per ADC module; duplicated ADC modules permit simultaneous sampling or independent operation. Does not alone prove zero aperture skew for a specific trigger/clock configuration. |
+| Same-trigger SOC0/SOC1 ordering | TI SPRSP61C Rev.C Figure 6-45, §6.13.3.2.4; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | SOC0-first example assumes no other active/pending SOC and a round-robin pointer state selecting SOC0. Not unconditional. |
+| SOC setup, priority and acquisition-window units | TI F28003x Driverlib ADC API Guide; https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/adc.html | ADC_setupSOC sampleWindow is SYSCLK cycles (1–512), at least one ADCCLK cycle; priority modes include round-robin and SOC high-priority ranges; ADC_setPrescaler enumerators map DIV1..DIV8 to even register encodings 0..14. |
+| ADC sample aperture and result latch | TI SPRSP61C Rev.C Table 6-18 and Table 6-19; https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf | t_SH=(ACQPS+1) SYSCLK cycles; early read before t_LAT returns previous result. Numerical cycle budget requires actual clock selection. |
+| Fractional ADCCLK divider | TI SPRZ496E Rev.E, silicon revision 0 advisory “ADC: Degraded ADC Performance With ADCCLK Fractional Divider”, Table 3-1; https://www.ti.com/lit/er/sprz496e/sprz496e.pdf | Use even ADCCTL2.PRESCALE register encodings. “Even” refers to encoding, not numerical divide ratio. |
+| DMA stale result | TI SPRZ496E Rev.E, silicon revision 0 advisory “ADC: DMA Read of Stale Result”, p.12; https://www.ti.com/lit/er/sprz496e/sprz496e.pdf | Conditional on late interrupt, PRESCALE>2, ADCINT-triggered DMA, immediate result read and idle DMA. Two-channel dummy-then-real workaround. CPU ISR/CLA/poll paths are stated unaffected by this specific advisory. |
+| F28003x TRM availability | TI product page documentation listing, TMS320F28003x Real-Time Microcontrollers Technical Reference Manual Rev.C (SPRUIW9); https://www.ti.com/product/TMS320F280039C | Official document is listed; direct PDF retrieval in this session failed. Do not claim register-level TRM review complete. |
+
+**Evidence classification:** datasheet/API/errata facts are source-documented. The proposed A/B/C common-trigger allocation and VBUS sequential/lower-rate option remain AEL_ASSUMPTION. No clock, SOC, ACQPS, PWM event, VBUS cadence or DMA architecture is released.
