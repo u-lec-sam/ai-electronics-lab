@@ -52,3 +52,40 @@ After the initial closeout content was created, PR #3 reached pre-closeout HEAD 
 - Remaining TBD: external fault sources, isolated supplies/returns, phase reference, ADC bias/acquisition, VBUS divider, connectors/cables, exact footprints/package suffixes, isolation working voltage/creepage/clearance. No arbitrary source, pull-up, PWR_FLAG, divider value or ground tie.
 - This artifact is exact for candidate 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7; do not transfer its values to later commits. Final documentation/state commit must be re-fetched and its own Push/PR CI inspected once each. No repeated polling.
 - **NO-CHARGE; NO STACK / NO POWER.** No local access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — refreshed repository and CTRL-03 ADC interface analysis
+
+### Refreshed repository state before this work
+- Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 branch agent/ael-002-48v-modular-servo-brief: a8bd4da5c49bba8842e87da576908f6241de3fff; Open/Draft/Unmerged; compare to main was 1,589 ahead / 2 behind.
+- PR #4 branch agent/mandatory-session-closeout: 6b62f195643299283d094d3685bbaa2dbac9d763; Open/Draft/Unmerged; last verified compare was 28 ahead / 3 behind.
+- PR #3 exact-head Push 47723709111 and PR 47723713888 were queued at the prior one-time lookup. Per instruction, these were not polled. No status is inferred.
+- PR #3 candidate 3b79f9d had exact Push 47722301587 and PR 47722306531 success; those results validate that candidate only. They are not transferred to later docs commits.
+- No merge, rebase, local-device access, external contact or charges.
+
+### Native source refresh
+Re-fetched root CTRL-01, child CTRL-02 and CTRL-03 schematics, and the placement-only PCB at branch ref a8bd4da5c49bba8842e87da576908f6241de3fff. Their blobs remain:
+- root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5
+- CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb
+- CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b
+- PCB 829e1ad6262d2393179ed3f40c51d44f942d8375
+
+No schematic or PCB change was made. The previous exact KiCad metrics (3 sheets / 59 components / 141 nets; ERC 8/130; DRC 0 violations / 40 unconnected pads / 0 footprint errors) remain scoped to candidate SHA 3b79f9d and its artifacts only. No new KiCad artifact was generated for this documentation-only engineering review.
+
+### Source-backed CTRL-03 engineering work
+Created projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md and updated the circuit-design note, Academy Chapters 15/16, SOURCE_REVIEW_REGISTER and recursive-improvement protocol.
+
+Verified source facts: AMC1300B ±250 mV / gain 8.2 / output CM 1.39–1.49 V; OPA320 1.8–5.5 V supply, 20 MHz typical GBW, 10 V/µs typical slew and 150 µV maximum offset; F28003x 12-bit single-ended ADC, 0–3.3 V internal range, 75 ns minimum acquisition only for source impedance ≤50 Ω, and 3.3-V mode input model RON=860 Ω / CH=7.5 pF.
+
+Derived checks:
+- k=6.98k/10k=0.698.
+- Under explicitly illustrative 1.65-V bias and 3.3-V OPA/ADC assumptions, ±2.05-V AMC differential output maps to 0.2191–3.0809 V.
+- OPA non-inverting input nominal range under the same assumptions is approximately 1.142–1.985 V.
+- 100 Ω / 1 nF gives a simple ideal pole of 1.592 MHz, not the separate 100–200 kHz initial anti-alias assumption. This is recorded as an inconsistency; no schematic value changed.
+- The 100-Ω series placeholder does not satisfy the F28003x 75-ns sample-window condition of source impedance ≤50 Ω. ACQPS is not selected; full source/filter/S+H/channel-step analysis remains required.
+- Bias source is not implemented. The internal 1.65-V VREFHI output is not automatically an approved external bias generator.
+
+Remaining TBD: exact ADC channel mapping and CMPSS mux state, bias generator, OPA loading, resistor ratio tolerance, filter values and settling, shunt MPN/thermal/pulse rating/Kelvin geometry, field-side supplies/returns, phase reference, VBUS divider, connectors, exact footprints and isolation geometry.
+
+**NO-CHARGE. NO STACK / NO POWER.** No physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
