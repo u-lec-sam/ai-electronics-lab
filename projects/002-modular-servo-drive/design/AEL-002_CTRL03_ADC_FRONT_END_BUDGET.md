@@ -171,3 +171,12 @@ Do not add arbitrary bias sources, supplies, pull-ups, PWR_FLAGs, divider values
 3. Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C, Rev. C, §6.13.3.2.1–6.13.3.2.3, Tables 6-13/6-14, pp. 127–130: https://www.ti.com/lit/ds/symlink/tms320f280039.pdf
 4. Texas Instruments, *ADC Input Circuit Evaluation for C2000 MCUs (using TINA-TI simulation tool)*, SPRACT6A, Rev. A, §1.1 and §2, pp. 3, 6–12: https://www.ti.com/lit/an/spract6a/spract6a.pdf
 5. Texas Instruments, *AMC1311x High-Impedance, 2-V Input, Reinforced Isolated Amplifiers*, SBAS786C, Rev. C, §§7.3/7.9: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+
+
+## 2026-12-07 — Source-backed ADC channel candidate mapping
+
+The exact native netlist maps IA/IB/IC/VBUS to U1 100-PZ package pins 23/41/20/22. A candidate ADC channel assignment is IA→ADC-A0, IB→ADC-B0, IC→ADC-C0, VBUS→ADC-A1. Table 6-10 and Table 6-14 C_P values are recorded in [AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md](AEL-002_CTRL03_ADC_CHANNEL_AND_CMPSS_MAPPING.md).
+
+The pin-20 documentation conflict is narrower than previously recorded: Table 6-10 says A11/B10/C0, Table 6-14 says A11/B11/C0. B10 C_P remains unresolved; C0 and A11 are explicitly named in the C_P row (4.0 pF disabled / 6.5 pF enabled). Candidate ADC-C0 avoids using B10. The four selected analog pins are AIO-type per Table 6-10; SPRZ496E Rev.E Table 3-2 does not require the AGPIO-specific ADC/CMPSS workaround for AIO-type pins.
+
+This is a channel allocation candidate only. ADC SOC order/priority, same-trigger timing across ADC-A/B/C, ADC-A0 vs ADC-A1 sequencing, SYSCLK/ADCCLK, reference mode, ACQPS, CMPSS threshold/filter/latch, and PWM aperture remain TBD. No SysConfig or native CAD change.
