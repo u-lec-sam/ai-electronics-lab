@@ -145,3 +145,17 @@ Every user turn—not only explicit continuation or implementation requests—mu
 - Investigate stale CI at job/step/log level and report the last verified state. Use reasonable polling intervals; do not busy-poll or repeatedly wait without new evidence.
 - Long work is appropriate when it produces meaningful engineering evidence. Optimize idle time, not the duration of necessary analysis or validation.
 - Record timing evidence and any avoidable-wait incident in the session/experiment log.
+
+
+## Response-delivery regression: continuation controls
+
+The continuation interaction is not complete merely because the canonical prompt exists in this repository. The assistant must render both user-facing controls in every substantive project response:
+
+- **Run next task** submits the canonical continuation prompt through the conversation action.
+- **Copy for new chat** copies that exact same prompt text to the clipboard.
+- Both controls must be present together, at the end of the response. A plain-text prompt, a single button, or a promise to include the controls later is a failure.
+- Before sending, compare the prompt used by both controls byte-for-byte with the canonical prompt in docs/ONE_BUTTON_OPERATOR_LOOP.md.
+- If the response environment cannot render a control, report that limitation explicitly; do not claim the control is present or treat the interaction contract as satisfied.
+- CI can verify the repository's canonical prompt and written contract, but cannot prove that a hosted ChatGPT response actually rendered its UI controls. Record this as a platform-level limitation, not a passed regression test.
+
+This corrective rule addresses a repeated delivery failure observed on 2026-12-07: the repository already contained the Run + Copy requirement, but the assistant omitted the copy control in its user-facing answer. Treat that as an execution defect, not a missing-documentation defect.
