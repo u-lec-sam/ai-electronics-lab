@@ -140,12 +140,12 @@ The low-voltage controller board now has an initial native KiCad symbol, schemat
 
 ## AEL-002 KiCad checkpoint — ERC/DRC baseline 2026-11-29
 
-KiCad 9 CLI on exact CAD baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: schematic ERC **0 errors / 0 warnings**; PCB DRC **0 violations / 0 unconnected pads / 0 footprint errors**. This is only the current MCU symbol/placement checkpoint: the schematic is not yet wired, the PCB has no nets or copper routing, and the footprint land pattern is provisional. The ERC-neutral symbol uses passive pin types; its zero findings do not prove electrical correctness. See the [CAD audit](projects/002-modular-servo-drive/hardware/F280039C_PZ_CAD_AUDIT.md) and [CI report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228). **NO STACK / NO POWER**.
+Historical checkpoint only — KiCad 9 CLI on CAD baseline SHA 28bc565f45d69e7be2af149170f0a874a03244c4: schematic ERC **0 errors / 0 warnings**; PCB DRC **0 violations / 0 unconnected pads / 0 footprint errors**. That early snapshot covered only MCU symbol/placement and is superseded by the later hierarchical CTRL-01/02/03 native capture and its nonzero staged ERC. The ERC-neutral symbol uses passive pin types; its zero findings do not prove electrical correctness. See the [CAD audit](projects/002-modular-servo-drive/hardware/F280039C_PZ_CAD_AUDIT.md) and [CI report artifact](https://github.com/u-lec-sam/ai-electronics-lab/actions/runs/46270289018/artifacts/15313813228). **NO STACK / NO POWER**.
 
 
 ## AEL-002 electrical pin and connector design update — 2026-11-30
 
-The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. These are not yet wired in the native schematic; PCB has no nets or copper. NO STACK / NO POWER.
+The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocation are documented in projects/002-modular-servo-drive/hardware/F280039C_PZ_PIN_ELECTRICAL_AUDIT.csv. Current candidate: eQEP1 GPIO6/7/9 (PZ97/84/90), MCAN GPIO60/61 (PZ44/91); GPIO50/51 are a conflicting alternate MCAN/eQEP mux pair. Power/reset/boot/JTAG/cJTAG design basis and TBD external connector contracts are documented in the AEL-002 hardware directory. At the 2026-11-30 snapshot, these were not yet wired in the native schematic. The later root project now links CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE; see the 2026-12-07 native capture status below. PCB remains placement-only with no copper. NO STACK / NO POWER.
 
 
 ## AEL-002 exact-head CI correction checkpoint — 2026-12-07
@@ -153,3 +153,12 @@ The F280039C PZ 100-pin electrical-type audit and revised peripheral mux allocat
 - The tracked C11 pad-angle correction is confirmed by the exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453`: DRC 0 violations / 40 unconnected pads / 0 footprint errors; C11 mismatch 0; `FootprintNeedsUpdate=false`; ERC 8 errors / 130 warnings.
 - That SHA's Push run `47719914837` and PR run `47719919303` both failed due two C11 regression-test defects and an experiment guard that still required the historical mismatch. PWR model and independent simulation jobs passed.
 - Test/helper fixes are committed at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`; its exact-head Push `47720810756` and PR `47720817876` were pending at the one-time lookup. No result transfers to the new SHA. **NO STACK / NO POWER**.
+
+
+## AEL-002 current native capture status — 2026-12-07
+
+- Root native schematic links CTRL-01 plus `CTRL-02_PWM_TRIP.kicad_sch` and `CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch`. KiCad 9.0.8 exact netlist evidence on SHA `5990230b6925f4bf32b029b8278b3170f4d97453`: 3 sheets / 59 components / 141 nets.
+- CTRL-02 captures three ISO7741F DW-16 package-mapped symbol instances, 48/48 physical pins mapped; EN1/EN2 are tied LOW in their respective domains. This is not proof that external gate drivers are safe-off. Footprints remain blank.
+- CTRL-03 captures 3 AMC1300B DWV-8, 4 OPA320 DBV-5 and 1 AMC1311B DWV-8 package-mapped instances, 52/52 physical pins mapped. Field and MCU returns remain separate; exact supply, reference, ADC and external contracts remain unresolved. Footprints remain blank.
+- Exact KiCad artifact `16017515627`: DRC 0 violations / 40 unrouted pads / 0 footprint errors; C11 mismatch 0 and `FootprintNeedsUpdate=false`; hierarchical ERC 8 errors / 130 warnings (103 endpoint_off_grid, 24 global_label_dangling, 3 same_local_global_label).
+- These are native functional candidate captures, not approved BOM/footprints, a completed electrical interface, clean ERC, fabrication release or hardware validation. **NO STACK / NO POWER**.
