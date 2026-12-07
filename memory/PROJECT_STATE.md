@@ -3414,3 +3414,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Corrected stale preliminary-design prose: C11 refresh parity is inconclusive; no tracked +90° C11 edit is claimed; original board/library hashes remain unchanged.
 - No native schematic/PCB change. OPAx320 Rev.G model still not acquired; full transient BLOCKED / NOT RUN. Pin-20 B10 C_P TBD; ADC pin/mux, SOC/ACQPS, bias, resistor/shunt selections remain TBD. Safe-off/fault reporting UNVERIFIED.
 - NO-CHARGE. NO STACK / NO POWER. No merge/rebase, local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-07 — Academy Chapter 15 filter linkage
+
+- Extended Academy Chapter 15 with §15.1.10, distinguishing external R-C step settling from ADC S+H channel-memory charge-sharing.
+- Extended CH08–19 traceability with a direct mapping from CTRL-03 R301–R304/C301–C304 to the new ADC filter design-space note and its verification gates.
+- New note: `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md`. 100 Ω / 1 nF is 1.592 MHz simple pole; 8.2/10/15 nF arithmetic candidates are 194/159/106 kHz. No C value selected.
+- No native CAD change. Full OPA320/ADC transient remains BLOCKED / NOT RUN; all electrical contracts TBD. NO-CHARGE. NO STACK / NO POWER.
