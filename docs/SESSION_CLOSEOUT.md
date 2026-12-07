@@ -241,3 +241,14 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Official TI OPAx320 PSpice Rev.G SBOM437G listing confirmed; archive retrieval blocked, no model acquired/imported; full transient not run. No substitute.
 - System safe-off and fault reporting UNVERIFIED. All unverified mux/ACQPS/bias/resistor/shunt/VBUS/gate-driver/supply/return/fault/latency/connector/footprint/isolation values remain TBD. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
 - Details: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`.
+
+
+## 2026-12-07 — actual-ref refresh and continued ratio/model work
+
+- Actual branch refs refreshed: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `4e8b09883a8ac1308f0bb9dd800c95f70b9270da`; PR #4 `6b62f195643299283d094d3685bbaa2dbac9d763`. Both PRs Open/Draft/Unmerged. Compare counts PR #3 1625 ahead / 2 behind; PR #4 28 ahead / 3 behind.
+- At PR #3 HEAD: Push `47734059313` and PR-event `47734063924` both in progress. Push job list: 6/9 success, 3/9 in progress, no visible failures. No polling. PR #4 Push `47721468007` and PR `47721473264`: success; both job sets 2/2.
+- Native CAD blob IDs at PR #3 `4e8b098...`: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`. Git blob IDs, not SHA-256. No current-head KiCad artifact; previous report belongs to ancestor 1957308e.
+- Ratio-TCR equations and 100°C sensitivity examples appended to the exact-head research note. No resistor MPN/tolerance/tracking/TCR selected.
+- TI official product page lists SBOM437G Rev.G, 30 KB. Official ZIP endpoint inaccessible; direct download failed. No archive acquired/hashed/imported. Full transient remains blocked/not run.
+- Pin-20 alias conflict/C_P TBD; SPRZ496E Rev.E advisory gates unchanged. System safe-off and fault reporting UNVERIFIED. No CAD changes, merge/rebase, local/physical/power work. NO-CHARGE. NO STACK / NO POWER.
+- Detail: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`.
