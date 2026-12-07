@@ -180,3 +180,13 @@ The exact native netlist maps IA/IB/IC/VBUS to U1 100-PZ package pins 23/41/20/2
 The pin-20 documentation conflict is narrower than previously recorded: Table 6-10 says A11/B10/C0, Table 6-14 says A11/B11/C0. B10 C_P remains unresolved; C0 and A11 are explicitly named in the C_P row (4.0 pF disabled / 6.5 pF enabled). Candidate ADC-C0 avoids using B10. The four selected analog pins are AIO-type per Table 6-10; SPRZ496E Rev.E Table 3-2 does not require the AGPIO-specific ADC/CMPSS workaround for AIO-type pins.
 
 This is a channel allocation candidate only. ADC SOC order/priority, same-trigger timing across ADC-A/B/C, ADC-A0 vs ADC-A1 sequencing, SYSCLK/ADCCLK, reference mode, ACQPS, CMPSS threshold/filter/latch, and PWM aperture remain TBD. No SysConfig or native CAD change.
+
+
+## 2026-12-07 — ADC SOC scheduling architecture candidate
+
+Added [AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md](AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md).
+
+- Candidate phase-current architecture: IA/A0, IB/B0, IC/C0 each use SOC0 on ADCA/B/C with a common ePWM trigger. TI SPRSP61C §6.13.3 says each ADC has one S+H and duplicated ADC modules permit simultaneous sampling.
+- VBUS/A1 shares ADCA with IA/A0 and cannot be sampled simultaneously on that module. Candidate VBUS SOC1 is sequential after IA SOC0 or uses a separate slower ePWM event.
+- SOC0 high-priority on ADCA is a candidate only; pending SOC, round-robin state, ADCINT, DMA and result-latch timing must be checked.
+- SYSCLK, even ADCCLK divider, PWM rate/trigger phase, ACQPS, reference mode, VBUS cadence and all SOC numbers remain unapproved. No firmware or native CAD changes.
