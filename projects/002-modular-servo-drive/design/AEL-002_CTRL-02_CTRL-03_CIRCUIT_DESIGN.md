@@ -415,3 +415,14 @@ Latest TI silicon errata reviewed: SPRZ496E Rev.E (Aug. 2026), applicable to F28
 - ePWM blanking/trip errata affect future hardware shutdown proof: first three blanking cycles are not blanked; trip transition near blanking expiration may glitch; asynchronous forced one-shot/CBC behavior has a documented caveat.
 
 Pin 20 is corroborated as B10 by SPRSP61C Table 5-2 and official LAUNCHXL-F280039C SPRR444A; B11 is pin 30. Table 6-14 C_P alias conflict remains unresolved, so pin-20 C_P stays TBD. Full OPA320 transient remains blocked until official SBOM437G Rev.G is acquired and inspected. No design value or mux approved.
+
+
+## 2026-12-07 — CTRL-03 ADC filter design-space follow-up
+
+Added [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md) to separate ADC sample-capacitor charge memory from the external R_SER–C_F signal-filter settling problem.
+
+- Existing 100 Ω / 1 nF placeholder has a simple 1.592-MHz pole, not the separate 100–200-kHz initial anti-alias assumption.
+- With 100 Ω held only for arithmetic, 8.2/10/15 nF yield approximately 194/159/106 kHz.
+- Larger C_F reduces the ideal previous-channel sample-memory disturbance (about 22.8–24.5 mV at 1 nF to about 1.65–3.0 mV at 8.2–15 nF), but the external full-scale-to-0.5-LSB RC settling estimate grows to about 7.4–13.5 µs.
+- These are MODEL_DERIVED comparisons, not component choices, ACQPS values, or a full OPA320/ADC transient. OPA320 Rev.G model remains unavailable; pin-20 B10 C_P remains TBD.
+- No schematic, PCB, net, value, supply, bias or footprint changed. **NO STACK / NO POWER**.
