@@ -691,3 +691,56 @@ The current staged KiCad evidence is 8 ERC errors / 130 warnings, 40 unrouted PC
 The exact candidate SHA 3b79f9d3314b307212e4cf0cd33c2d6cfa28a1f7 was validated by both Push 47722301587 and PR 47722306531. KiCad 9.0.8 exports the native three-sheet design (59 components / 141 nets). The current staged ERC still has 8 errors / 130 warnings, including unresolved field-side AFE VDD1/GND1 at U3U.1/U3U.4 and the HV divider input U3VBUS.2. The three AMC1300B + OPA320 phase-current channels and AMC1311B + OPA320 VBUS channel remain package-mapped schematic candidates, not a verified measurement chain.
 
 No values or source contracts are inferred from the green CI: isolated field-side supply/return, phase reference, shunt Kelvin geometry/rating, ADC bias, amplifier output scaling, acquisition/filter timing, VBUS divider, external connector, and fast hardware overcurrent path remain TBD. The 40 unconnected PCB pads remain unrouted; no physical ADC transfer, calibration, CMTI transient or motor-current measurement exists. **NO STACK / NO POWER**.
+
+## 15.1.7 AEL-002 CTRL-03: 차동 출력, ADC 범위와 정착 오차 예산
+
+이 절은 현재 native CTRL-03 후보 회로를 TI 데이터시트와 F28003x ADC 모델에 대조한 계산 예시다. 수치는 부품 승인값이 아니며, 계산 결과는 MODEL_DERIVED, 데이터시트 값은 DATASHEET_LIMIT 또는 DATASHEET_NOMINAL, 바이어스·전원은 AEL_ASSUMPTION으로 구분한다. 자세한 추적 기록은 projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_FRONT_END_BUDGET.md를 참조한다.
+
+### AMC1300B → OPA320 → F280039C 범위 계산
+
+AMC1300B의 입력은 ±250 mV이고 nominal gain은 8.2 V/V다. 따라서 차동 출력은 nominal하게:
+\[
+V_{OUTP}-V_{OUTN}=8.2\times(\pm0.250)=\pm2.05\ V
+\]
+
+현재 네 저항 차동 증폭기 후보는 저항비가 정확히 일치할 때:
+\[
+V_{ADC}=V_{BIAS}+k(V_{OUTP}-V_{OUTN}),\quad
+k=6.98k/10k=0.698
+\]
+
+가정한 V_BIAS=1.65 V, OPA 전원 3.3 V, 이상적 저항비라면:
+\[
+V_{ADC}=1.65\pm(0.698\times2.05)
+=0.2191\ldots3.0809\ V
+\]
+
+F28003x 3.3-V ADC range의 이상적인 12-bit LSB는:
+\[
+LSB=3.3/4096=0.8057\ mV
+\]
+계산된 rail margin은 약 219 mV, 즉 272 LSB다. 그러나 이 계산은 bias source, OPA 출력 부하, resistor mismatch, offset, ADC reference error, transient overshoot를 제외한다. 내부 ADC reference의 VREFHI 출력이 1.65 V라는 사실만으로 이를 외부 차동 증폭기 bias source로 사용할 수 있다고 가정하지 않는다.
+
+### 저항비 불일치가 만드는 공통모드 오차
+
+a=R_FB/R_INN, b=R_REF/R_INP라 두면 이상적인 OPA의 공통모드 이득 계수는:
+\[
+A_{CM}=(b-a)/(1+b)
+\]
+즉 네 저항의 nominal value가 비슷하다는 것만으로 충분하지 않고 두 저항비의 공차·온도 추적성이 필요하다. 부품 공차와 bias source impedance가 정해지기 전에는 CMRR/정확도 수치를 주장하지 않는다.
+
+### ADC 입력 필터의 숫자 불일치 찾기
+
+현재 native sheet의 100 Ω 직렬 저항과 1 nF shunt capacitor를 단순 1차 RC로 보면:
+\[
+f_c=1/(2\pi RC)=1.592\ MHz
+\]
+설계 문서의 초기 100–200 kHz 목표와 8–16배 차이가 난다. 이는 값 변경 지시가 아니라 현재 문서 요구와 schematic placeholder의 불일치다. OPA 출력 임피던스, ADC 입력 모델, noise spectrum, switching transient, FOC phase delay 및 S+H settling을 함께 모델링하기 전까지 R/C는 TBD로 유지한다.
+
+### F280039C ADC acquisition: 75 ns를 그대로 쓰면 안 되는 이유
+
+TI SPRSP61C Rev.C의 75 ns 최소 sample window는 R_S≤50 Ω 조건이다. 현재 후보의 series resistor만 100 Ω이므로 이 조건을 만족하지 않는다. 3.3-V internal-reference mode의 ADC input model은 R_ON=860 Ω, C_H=7.5 pF를 제시하지만 외부 1 nF capacitor, OPA320 output impedance/bandwidth, ADC pin parasitic C_P, 이전 채널 전압 및 ACQPS까지 포함한 settling 해석이 필요하다. TI SPRACT6A는 S+H capacitor가 acquisition window 내에 일반적으로 0.5 LSB까지 settle해야 한다고 설명한다.
+
+실제 ADC pin mapping과 comparator mux state를 정한 후 전체 회로 모델로 worst-case channel step과 반복 샘플을 검증한다. 그 전에는 ACQPS, RC 값, filter delay 또는 ADC accuracy를 확정하지 않는다.
+
+**현재 결론:** CTRL-03은 package-mapped schematic candidate다. Bias generator, field-side/MCU-side supplies, ADC channel mapping, exact resistor tolerance, RC, shunt thermal rating, VBUS divider, connector와 isolation geometry는 여전히 TBD. **NO STACK / NO POWER**.
