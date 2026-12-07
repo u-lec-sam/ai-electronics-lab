@@ -1290,3 +1290,6 @@ Detailed calculations and open contracts:
 | OPAx320 PSpice model | TI OPA320 product listing and official SBOM437 URL re-attempted 2026-12-07 | Rev.G SBOM437G.ZIP remains listed; official download inaccessible in current environment; no import or transient claimed |
 | ADC/CMPSS errata | TI SPRZ496E Rev.E §3.2 pp.12, 17–19, 22–23 | Existing AGPIO false-event, latch-clear/latency, ADC divider/DMA and ePWM trip/blanking constraints remain open design gates |
 | ADC physical mapping | TI SPRSP61C Rev.C Table 5-2 p.37 and TI SPRR444A p.4 | B10 pin 20 / B11 pin 30 corroborated; pin-20 C_P remains TBD due Table 6-14 alias |
+
+
+| ISO7741 enable-bank direction | TI SLLSEP4K Rev.K Figure 4-2 / Table 4-1 pp.4–5; §7.4/Table 7-2 p.29 | EN1 controls side-1 reverse OUTD; EN2 controls side-2 forward OUTA/B/C; EN LOW -> Hi-Z | Exact-head U201–U203 have both EN pins LOW, disabling both banks when supplies are valid; reverse fault return is also disabled. VCCO unpowered -> undetermined; no system safe-off claim |

@@ -118,3 +118,14 @@ The KiCad 9.0.8 netlist exported by exact-head Push run 47728950627 for commit 1
 Thus the schematic/netlist expresses both enables LOW in their respective local domains. This is only a net-connectivity observation. Per TI ISO774x Rev.K, EN LOW selects a high-impedance output state; it does not force a logic LOW. If the associated output-side supply is absent or outside its specified operating region, output behavior is not thereby proven and must be treated according to the datasheet's undetermined/unpowered conditions. The GND_GATE_ISO_TBD label is not evidence of a completed isolated return or a tie to MCU GND.
 
 **Safe-off remains UNVERIFIED.** The gate-driver MPN/input truth table and Hi-Z behavior, independent hardware disable, gate-side supply/return implementation, UVLO/brownout sequencing, fault path and total shutdown latency are still missing. Do not add bias/pull-up/down, PWR_FLAG, supply, return or ground tie to resolve this. No schematic or PCB was modified by this audit.
+
+
+## 2026-12-07 addendum — EN1/EN2 disable both direction banks
+
+TI ISO774x Rev.K, Figure 4-2 and Table 4-1 (pp.4–5) identify the ISO7741 direction split: EN1 (pin 7) controls the side-1 output bank, which is the single reverse-direction OUTD output at pin 6; EN2 (pin 10) controls the side-2 output bank, OUTA/OUTB/OUTC at pins 14/13/12. The function table in §7.4/Table 7-2 p.29 states that EN LOW makes the corresponding output bank high impedance (Z).
+
+Combining that pinout with the exact-head netlist means the present U201–U203 candidate instances have **both output banks disabled**: EN1 is tied to GND and EN2 to GND_GATE_ISO_TBD. Therefore, when the respective supplies are valid, the three forward PWM/enable/clear outputs on side 2 and the reverse fault-return output on side 1 are all Hi-Z. In particular, the current state also suppresses the reverse fault-return channel; it is not a working fault-reporting path. The ISO7741F F-suffix default LOW does not override EN LOW: the default-low mode is described for an open input or VCCI loss with output enable high/open and VCCO powered. If VCCO is unpowered, Table 7-2 states output is undetermined; outputs are also undetermined in the stated 1.7-V to 2.25-V supply interval.
+
+This is a precise description of the present schematic state, not a proposed change. Do not change EN wiring, add pull-ups/downs, or assume the Hi-Z state is safe for the external driver. Gate-driver MPN/input bias, independent disable, isolated supplies/returns and fault semantics remain TBD. System safe-off remains **UNVERIFIED**.
+
+Source: TI SLLSEP4K Rev.K (Aug. 2026), ISO7741 Figure 4-2, Table 4-1 pp.4–5 and §7.4/Table 7-2 p.29: https://www.ti.com/lit/ds/symlink/iso7741.pdf

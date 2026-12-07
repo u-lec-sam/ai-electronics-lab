@@ -568,3 +568,8 @@ ISO7741F의 F suffix는 입력 신호가 열리거나 VCCI가 상실될 때 enab
 ## 2026-12-07 — native ISO7741F enable-pin audit
 
 The exact-head KiCad netlist for U201–U203 shows EN1 (DW-16 pin 7) tied to MCU-side GND, and EN2 (pin 10) tied to GND_GATE_ISO_TBD; pins 9/15 are on that same gate-side reference and pin 16 is labelled +3V3_GATE_ISO_TBD. These are net labels, not proof that the isolated supply/return has been implemented. EN LOW means Hi-Z, not LOW. A Hi-Z isolator output is not a gate-driver safe state unless the exact driver input/default behavior and independent disable are documented. VCC2 unpowered/undetermined behavior remains a separate case. See AEL-002_CTRL02_FAILSAFE_CONTRACT.md and the exact-head experiment record. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 — direction-aware ISO7741F enable interpretation
+
+For ISO7741 (3 forward + 1 reverse), TI SLLSEP4K Rev.K Table 4-1 assigns EN1 to side-1 outputs (the reverse OUTD channel) and EN2 to side-2 outputs (the three forward OUTA/B/C channels). The current exact-head netlist ties EN1 and EN2 LOW on U201–U203. Thus both output banks are Hi-Z when their respective supplies are valid; this also disables the reverse fault-return channel, not only the PWM outputs. F-suffix default LOW applies to the enabled output state under the specified input/power-loss conditions and does not replace the EN-low Hi-Z behavior. If VCCO is unpowered, output is undetermined. Do not treat this as safe-off or a functioning fault-reporting path. See AEL-002_CTRL02_FAILSAFE_CONTRACT.md.
