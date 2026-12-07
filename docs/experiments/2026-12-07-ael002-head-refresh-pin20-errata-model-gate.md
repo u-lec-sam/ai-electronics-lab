@@ -80,3 +80,73 @@ Accordingly, the full OPA320 + F28003x switched-capacitor ADC transient has **no
 System safe-off and fault reporting remain **UNVERIFIED**. ISO7741F EN LOW supports the two-bank Hi-Z behavior only while relevant supplies are valid; VCCO unpowered behavior remains undetermined. Keep mux, CMPSS selectors, ACQPS, bias, resistor MPN/tolerance/TCR, shunt, VBUS divider, gate driver, supply/return, fault polarity, latency, connector, footprint, and isolation values TBD.
 
 No arbitrary sources, pull-ups/down, PWR_FLAGs, or ground ties. No local-device access, external contact, charges, assembly, copper routing, energization, motor drive, flashing, HIL, or hardware testing.
+
+
+## 8. Resistor-ratio temperature tracking — derived sensitivity extension
+
+**Purpose:** separate initial ratio matching from temperature tracking. This is a symbolic sensitivity study, not a resistor selection or accuracy guarantee.
+
+For the four-resistor difference amplifier:
+
+- (a(T)=R_{FB}(T)/R_{INN}(T))
+- (b(T)=R_{REF}(T)/R_{INP}(T))
+- (A_{CM}(T)=[b(T)-a(T)]/[1+b(T)])
+- (k=6.98/10=0.698) is the nominal candidate ratio only.
+
+For small temperature excursions and approximately linear resistor TCR:
+
+[
+a(T)approx a_0[1+(alpha_{FB}-alpha_{INN})Delta T]
+]
+[
+b(T)approx b_0[1+(alpha_{REF}-alpha_{INP})Delta T]
+]
+
+If the two ratios are nominally equal at reference temperature, the first-order *relative ratio mismatch* is:
+
+[
+delta(T)approxdelta_0+
+{(alpha_{REF}-alpha_{INP})-(alpha_{FB}-alpha_{INN})}Delta T
+]
+
+Here (delta_0) is the initial relative mismatch between the two resistor ratios. The bracketed term is the difference between the two pair-ratio TCRs. It is not the absolute TCR of one resistor and not necessarily the maximum individual-resistor TCR.
+
+For (b=a(1+delta)), (a=k), the exact ideal resistor-network common-mode coefficient is:
+
+[
+A_{CM}=rac{kdelta}{1+k(1+delta)}
+]
+
+and the corresponding ideal network CMRR is (20log_{10}(k/|A_{CM}|)). The common-mode output error is (|V_{CM}A_{CM}|).
+
+Illustrative temperature-only sensitivity, assuming (delta_0=0), (V_{CM}=1.49,V), (Delta T=100,^{circ}C), differential gain (k=0.698), and a 3.3-V/12-bit ADC LSB of 0.8057 mV:
+
+| Difference between pair-ratio TCRs | Resulting ratio mismatch | Network CMRR | Output CM error | Ideal ADC LSB |
+|---:|---:|---:|---:|---:|
+| 1 ppm/°C | 100 ppm | 84.60 dB | 61.25 µV | 0.076 LSB |
+| 2 ppm/°C | 200 ppm | 78.58 dB | 122.49 µV | 0.152 LSB |
+| 5 ppm/°C | 500 ppm | 70.62 dB | 306.19 µV | 0.380 LSB |
+| 10 ppm/°C | 1000 ppm | 64.60 dB | 612.25 µV | 0.760 LSB |
+
+This table deliberately excludes initial tolerance mismatch, resistor self-heating, unequal PCB thermal gradients, voltage coefficient, long-term drift, OPA320 intrinsic CMRR/offset/drift, AMC1300B gain/offset/drift, bias-source error, ADC reference/gain/offset/INL, noise and calibration. Those terms cannot be collapsed into the ratio-TCR number.
+
+### Required component evidence before any ratio grade can be approved
+
+1. Exact manufacturer and orderable part number for all four resistors, including package/land pattern.
+2. Individual absolute tolerance and the manufacturer's guaranteed ratio tolerance for the selected network (if supplied as a matched network).
+3. Guaranteed ratio tracking TCR over the intended temperature interval, not merely typical individual-resistor TCR.
+4. Whether the four elements share a substrate/package and the guaranteed thermal coupling/gradient limits.
+5. Power dissipation per element at the actual signal and fault envelope; self-heating and power coefficient.
+6. Voltage coefficient, aging/load-life drift, humidity/contamination sensitivity and solder/reflow shift where specified.
+7. Worst-case propagation of the initial ratio mismatch and pair-ratio TCR mismatch into (A_{CM}), ADC error and current-equivalent error using the finally selected shunt and amplifier conditions.
+
+**Disposition:** do not infer that a four-resistor network is matched merely because its four nominal values are 10 kΩ / 6.98 kΩ. Do not choose a 0.1%, 0.05%, 0.01% or ppm/°C grade from this sensitivity table. Keep MPN, tolerance, ratio tolerance, tracking TCR, package and power rating TBD. No native CAD value changes.
+
+## 9. Official SBOM437G retrieval attempt — still blocked
+
+The official TI OPA320 product page was rechecked and lists **OPAx320 PSpice Model (Rev. G), SBOM437G.ZIP, 30 KB**. The product page is reachable, but the direct official archive endpoint `https://www.ti.com/lit/zip/SBOM437` returned an inaccessible/error response in the web retrieval route; a direct download attempt also failed. No archive bytes were received, so no ZIP integrity test, SHA-256, contents listing, model revision/pin inspection or import can honestly be reported.
+
+Official listing: https://www.ti.com/product/OPA320  
+Official archive endpoint: https://www.ti.com/lit/zip/SBOM437
+
+The full OPA320 + F28003x switched-capacitor ADC transient remains **BLOCKED / NOT RUN**. No alternate PSpice, TINA, Rev.A, Rev.F or third-party model is substituted.
