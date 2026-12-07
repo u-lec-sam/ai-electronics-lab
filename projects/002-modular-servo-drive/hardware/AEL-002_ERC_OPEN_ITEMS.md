@@ -5,28 +5,26 @@
 
 ## Allowed open ERC errors
 
-The exact-head KiCad 9.0.8 run reported these ten unresolved source/power pins. The list is evidence-bounded and must not be broadened without a design reason.
+The historical 2026-12-04 run listed ten pins. The later exact KiCad 9.0.8 artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports the following eight current unresolved source/power pins; the table below is reconciled to that artifact. The list is evidence-bounded and must not be broadened without a design reason.
 
 | Ref / pin | Signal / domain | Why it remains open | Closure evidence |
 |---|---|---|---|
 | U1.17 | TEMP_SENSE_ADC_MCU | External temperature sensor/interface source not selected | Sensor topology, connector contract and source impedance review |
-| U201.2 | GND1 / GND_MCU | MCU-side ground source is not represented as an explicit power-output source | Approved MCU power-entry and ground-source contract |
 | U201.9 | GND2 / GND_GATE_ISO_TBD | Isolated-side return source not designed | Approved isolated power tree and return contract |
 | U201.16 | VCC2 / +3V3_GATE_ISO_TBD | Isolated-side supply not designed | Approved isolated DC/DC source and power tree |
 | U201.11 | IND / GATE_FAULT_A_ISO | Gate-driver fault output is external to this capture | Exact gate-driver MPN, fault polarity/timing and connector contract |
 | U202.11 | IND / GATE_FAULT_B_ISO | Gate-driver fault output is external to this capture | Exact gate-driver MPN, fault polarity/timing and connector contract |
 | U3U.1 | VDD1 / +3V3_FIELD_AFE_TBD | Field-side AFE supply not designed | Approved isolated AFE power architecture |
 | U3U.4 | GND1 / GND_FIELD_AFE_TBD | Field-side return source not designed | Approved isolation-domain grounding review |
-| U3U.5 | GND2 / AGND | MCU-side analog return source is not explicitly driven | Approved MCU analog-ground/power-entry contract |
 | U3VBUS.2 | IN / VBUS_DIVIDER_HV_P_TBD | HV bus divider and isolation ratings intentionally unresolved | Approved DC-link range, divider, working voltage, creepage/clearance and safety review |
 
 U203 unused inputs INC (pin 5) and IND (pin 11) are no longer open: they are tied to GND_MCU and GND_GATE_ISO_TBD respectively. This is a local input-bias decision for unused channels, not a gate-driver safe-off claim. ISO7741F EN1/EN2 remain LOW in their respective domains.
 
 ## Warning classification
 
-- global_label_dangling: external TEMP_SENSE, encoder/eQEP and MCAN interfaces not yet terminated in approved connector/transceiver sheets.
-- endpoint_off_grid: inherited symbol/wire placement coordinates require a later grid-alignment pass.
-- same_local_global_label warnings are tracked separately from hard ERC errors; they must be reconciled before release and must not hide a strict-netlist pin mismatch.
+- `global_label_dangling`: 24 warnings at the 2026-12-07 exact KiCad artifact; external TEMP_SENSE, encoder/eQEP and MCAN interfaces are not yet terminated in approved connector/transceiver sheets.
+- `endpoint_off_grid`: 103 warnings at the same artifact; inherited symbol/wire placement coordinates require a later grid-alignment pass.
+- `same_local_global_label`: 3 warnings; tracked separately from hard ERC errors and must be reconciled before release.
 - multiple_net_names and lib_symbol_issues are not accepted.
 - Unconnected wire endpoints and dangling-wire errors are not accepted; the six stale CTRL-02 wire fragments identified in the 2026-12-04 run are removed, and the next exact-head ERC must confirm their disappearance.
 
@@ -63,3 +61,8 @@ Strict netlist validation identified 12 legitimate but unlisted pins: four pins 
 ERC reported 18 errors / 151 warnings. Six disconnected CTRL-02 wires and one orphan global label were removed; source audit found two duplicate UUID values. U203 unused inputs INC.5 and IND.11 are now tied to their respective grounds based on TI SSZT546 guidance. The exact remaining open pins are U1.17, U201.11, U202.11, U201.2/.9/.16, U3U.1/.4/.5 and U3VBUS.2. The staged allowlist and table above were corrected accordingly. Remaining warnings are 109 off-grid endpoints, 26 dangling external global labels and four same-local/global-label warnings.
 
 Fix commits: `8b47bf97eba72c563d55f2aeccb472150fbe9e6a` and `0bdf6f11585713db1ce70e735141fa67535058dd`. The UUID uniqueness regression test was corrected in the latter. New-head CI remains unverified; no pass is inferred from the earlier scaffold run. **NO STACK / NO POWER**.
+
+
+## 2026-12-07 exact artifact reconciliation
+
+The KiCad 9.0.8 artifact `16017515627` on exact SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports **8 ERC errors / 130 warnings**. The eight open pins are U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2. Warning classes are 103 `endpoint_off_grid`, 24 `global_label_dangling` and 3 `same_local_global_label`. This supersedes the older ten-error / 131-warning and 18-error / 151-warning historical snapshots above; those older figures are retained only as historical run records. The 8-error allowlist is not a clean ERC. No arbitrary source, power flag, pull-up, divider or ground tie may be added to silence ERC.
