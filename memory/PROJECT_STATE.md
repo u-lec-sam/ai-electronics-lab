@@ -3104,3 +3104,11 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Current product docs and Academy portal now distinguish actual native CTRL-02/03 hierarchical candidate capture (3 sheets, 59 components, 141 nets) from unresolved external contracts and unapproved BOM/footprints.
 - Current tracked C11 PCB change is the two-angle-only +90° correction. The full regression asserts C11 pad identity/geometry/net/layer metadata and compares pad-local geometry/11 footprint graphics to the library. Post-change exact-head KiCad DRC/ERC and complete scaffold suite remain unverified.
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged. Main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. NO-CHARGE; NO STACK / NO POWER.
+
+
+## 2026-12-07 — exact code-candidate CI cancellation
+
+- Exact code-bearing commit `e1056858210d6eb24ec6ef059a2ec81b1fb8c24d` Push run `47719439649` and PR run `47719445047` both returned conclusion `cancelled`. Each jobs endpoint returned an empty list and each artifact list was empty. No tests ran and no validation conclusion can be drawn. Do not call these pass or failure.
+- The preceding parent candidate `4bb88b77ce20d6644479e66b5dfab90f7cb657c6` had Push `47719280711` queued and PR `47719283163` in progress at its one-time query; do not poll those same events.
+- The current latest docs head before this closeout was `26cba2327d067766997a3b8852dd5613582fa3b7`; exact-head Push/PR lookup returned no runs. A final canonical prompt/state commit will be used as the next exact-head CI trigger. Inspect that new SHA once; no repeated polling.
+- The tracked PCB correction remains limited to the two C11 pad-angle tokens. Post-change KiCad DRC/ERC and full suite are still unverified.
