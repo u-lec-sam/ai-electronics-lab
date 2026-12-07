@@ -3350,3 +3350,15 @@ Parent branch SHA `6cf221e37c09ea66449449a22482da2fdc030607`: Push #2390 / run `
 - Native CAD Git blob SHA-1s unchanged: root `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`; CTRL-02 `866e2fe0af6741bea2ddefd99115b23367d1c1bb`; CTRL-03 `6f7abf612f607ce4e3a7a677f1550e196cdf900b`; PCB `829e1ad6262d2393179ed3f40c51d44f942d8375`.
 - No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
 - Full record: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md`; closeout: `docs/SESSION_CLOSEOUT.md`.
+
+
+## 2026-12-07 — latest exact-head CI snapshot at 27507de
+
+- Actual branch/PR #3 HEAD at refresh: `27507de8877920bef5374aae9fbd76142b2d4616`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3 Open/Draft/Unmerged 1,633 ahead / 2 behind; PR #4 Open/Draft/Unmerged `6b62f195643299283d094d3685bbaa2dbac9d763`, 28 ahead / 3 behind.
+- Exact-head Push `47736872161` and PR `47736878059` inspected once, both in progress; no polling. Push: 4 success / 4 in progress / 1 queued; PR: 6 success / 3 in progress. Full CI not complete at snapshot.
+- Both KiCad jobs succeeded on KiCad 9.0.8. Strict netlist mapping: 70 pin-to-net assignments / 14 footprints, no copper routing. ERC: 8 errors / 130 warnings (24 dangling external labels, 103 off-grid warnings, documented interface/power errors). PCB placement DRC: 0 violations, 40 unconnected pads. This is not clean ERC or routed PCB acceptance.
+- Push artifact `16024755836` SHA-256 `4d234dc7b2da095235e4224bcedb38826faaa906b1a236100d125e11e83f0d40`; PR artifact `16024810222` SHA-256 `27596bd77288e2a76a41ba3732ea9a8af15a7d33021280533cb139153b3e5ca1`.
+- C11 refresh remains inconclusive (one new mismatch marker on disposable refresh; detailed reporter unavailable). Orientation normalization passes geometric parity on disposable copy. Source PCB/library hashes unchanged.
+- Official TI OPAx320 Rev.G SBOM437G listing confirmed, ZIP still inaccessible/unacquired; full transient BLOCKED / NOT RUN; no substitute. Pin-20 C_P TBD. SPRZ496E Rev.E errata gates remain. Resistor tolerance/ratio tracking/TCR values TBD. Safe-off/fault reporting UNVERIFIED.
+- No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
+- Details: `docs/experiments/2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md` and `docs/SESSION_CLOSEOUT.md`.
