@@ -156,3 +156,10 @@ The datasheet body was retrieved directly for §6.13.3.1 and §6.13.3.2.4. This 
 **Evidence status:** datasheet body cross-check is complete for these statements. Official TRM SPRUIW9C Rev.C has been located and its ADC section/page map verified, but the PDF text extraction available in this session stops before Chapter 16 body. The TRM register-level sync/arbitration sign-off remains OPEN. Do not promote this proposal to a released ADC schedule.
 
 No SOC number, priority, clock, ACQPS, trigger phase, VBUS cadence, DMA/ISR path, or PWM deadline is selected.
+
+
+## 2026-12-07 — official TRM body-retrieval status
+
+The official TI SPRUIW9C Rev.C PDF has been located at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. TI-hosted indexed text confirms the section/page map for §16.5 (p.1861), §16.7 (p.1866), §16.12 (p.1875), §16.13.1 (p.1878), §16.13.2 (p.1881), §16.13.3 (p.1883), and §16.15 ADC Registers (p.1891). The official PDF reader and page-anchored open both failed; search indexing returned only TOC text, not the target body, timing figures or register definitions. The direct official PDF download attempt also failed. Accordingly, this proposal's SPRUIW9C body-level arbitration/synchronous-sampling review remains **OPEN**; no additional implementation conclusion is inferred.
+
+Preserve the prior SPRSP61C Rev.C facts already documented above. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidates only. Do not select SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR route or PWM deadline until exact F280039C evidence and system requirements support them.
