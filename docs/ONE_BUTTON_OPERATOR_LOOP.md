@@ -26,22 +26,24 @@
 
 ### AEL-002: retrieve and verify official TI ADC Chapter 16 evidence
 
-**Why now:** Native KiCad netlist/pad-net mapping and symbol consistency were validated on the code-bearing PR #3 candidate. The control board still has no implemented external +3V3_MCU source, +5V_IF rail or isolated +5V_BUS rail. The next design dependency is the upstream auxiliary-power contract.
+**Why now:** The current ADC schedule proposal correctly preserves unresolved timing and arbitration decisions, but the official TI SPRUIW9C Rev.C body, Figures 16-12 through 16-18 and register field descriptions have not yet been extracted. A page map is not sufficient for a register-level sign-off.
 
 **Scope:**
-- Compare externally regulated 3.3-V/5-V, separate 24-V/48-V DC auxiliary, isolated auxiliary from the main converter, and mains-derived isolated AC/DC options at a conceptual architecture level.
-- For each, document input range, isolation boundary, power/current, protection, startup/brownout, EMI/surge and thermal implications.
-- Preserve the verified internal VREG configuration: VREGENZ low generates +1V2_CORE from VDDIO; +1V2_CORE is not an external supply.
-- Do not select regulators, fuses, connectors, isolation components or ratings until the actual upstream source contract is known.
+- Continue through official TI-hosted document landing pages and official TI PDF delivery variants only.
+- Retrieve and review the actual prose for §16.5, §16.7, §16.12, §16.13.1–16.13.3 and the relevant §16.15 register descriptions.
+- Inspect Figures 16-12 through 16-18 and the register field tables that control SOC priority, trigger selection, acquisition window and interrupt behavior.
+- Reconcile each conclusion with the independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions.
+- If official TI delivery still fails, record the exact route and failure; keep the TRM review OPEN and continue other safe independent work.
 
 **Acceptance criteria:**
-- Each source option has explicit assumptions and unresolved requirements.
-- No 24-V, 48-V or mains-derived supply is treated as existing.
-- +3V3_MCU, +5V_IF, isolated +5V_BUS, GND/AGND and chassis domains are mapped without assuming ties.
-- Safety boundaries and NO STACK / NO POWER remain intact.
-- Exact-head CI and GitHub persistence closeout are checked before claiming completion.
+- Every technical statement cites the exact SPRUIW9C section, printed page, figure or table.
+- Figure contents and register fields are read from the official TI body, not inferred from titles or other MCU families.
+- IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidates only.
+- SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR route and PWM deadline remain TBD unless the exact source and system requirements justify a decision.
+- OPAx320 SBOM437G Rev.G remains unavailable and transient BLOCKED / NOT RUN.
+- Re-fetch every changed file and inspect exact-head Push/PR CI once each, without polling.
 
-**Dependencies / blockers:** upstream control-board supply source/range and isolation relationship are product-level inputs. Ask one concise question only if this decision is the sole blocker to further safe work.
+**Safety:** NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Do not merge or rebase PR #3 or #4.
 
 ## Cross-chat continuation: Run button + Copy button
 
@@ -55,7 +57,7 @@ The two controls are complementary, not alternatives. Never provide only the Run
 **Canonical continuation prompt (use identical text for both controls):**
 
 ```text
-Continue AI Electronics Lab autonomously from the latest GitHub state. First refresh the repository default branch, active PRs (especially PR #3 and PR #4), exact HEAD CI, docs/RECURSIVE_IMPROVEMENT.md, docs/SESSION_CLOSEOUT.md, docs/ENGINEERING_RULES.md, docs/ONE_BUTTON_OPERATOR_LOOP.md, memory/PROJECT_STATE.md, and the active project's source files. Do not rely on prior chat summaries when GitHub can be checked. Execute the highest-priority safe active task, currently official TI SPRUIW9C Rev.C ADC Chapter 16 body, Figures 16-12 through 16-18, and register field definitions retrieval for +3V3_MCU, optional +5V_IF and isolated +5V_BUS. Do not assume 24 V, 48 V or mains-derived auxiliary power; record missing requirements and preserve NO STACK / NO POWER. Inspect actual native files and CI evidence; do not infer mappings from prose or hard-coded validator expectations alone. Report material GitHub/tool delays and independently useful intermediate findings promptly. Record user feedback, decisions, changes, exact test outcomes, failures, blockers, and next action in canonical GitHub files. Add regression tests for repeatable process failures. Commit on a traceable branch, re-fetch changed files and commit metadata, and inspect CI for the exact commit/PR HEAD before claiming completion. If any closeout step is blocked, explicitly say INCOMPLETE / NOT PERSISTED and record the blocker. Do not access my local device. NO STACK / NO POWER: no physical assembly, energization, motor drive, or hardware tests.
+Continue AI Electronics Lab from the latest actual GitHub state. Refresh main, PR #3/#4, branch HEADs and exact-head CI; inspect each current run once without polling. Do not merge or rebase either PR. Continue retrieving the actual official TI SPRUIW9C Rev.C ADC Chapter 16 body, Figures 16-12 through 16-18, and ADC register field definitions using official TI delivery routes only. Do not substitute other MCU families or nonofficial copies; keep the TRM review OPEN until the actual evidence is retrieved and reviewed. Preserve independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. Do not invent SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline. Keep OPAx320 SBOM437G Rev.G unavailable and transient BLOCKED / NOT RUN. Update the Academy, source register, ADC proposal, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and ONE_BUTTON_OPERATOR_LOOP with verified findings. Re-fetch every changed file, verify commit and branch HEAD, and inspect exact-head Push/PR CI once each. Report failures and pending checks honestly. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 ```
 
 New-chat fallback: when the user opens a new chat, they can press **Copy for new chat**, paste the prompt, and send it. If the button is unavailable, the same canonical prompt must remain visible in this document for manual copying.
