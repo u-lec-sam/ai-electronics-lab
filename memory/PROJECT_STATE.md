@@ -151,3 +151,14 @@ Both runs failed the same parameterized assertion: test_cross_chat_continuation_
 Remediation: update the canonical prompt to explicitly say “No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing”; keep that exact same prompt for both Run and Copy controls. Re-run exact-head CI on the resulting new commit; do not claim this remediation is validated until those runs complete.
 
 PR #3 at HEAD 3ad4117e4ed2fa70644185a1e1bcd3b3c6f22f0a: Push 47780389173 and PR 47780395576 both completed **success** across scaffold, QRR, PWR model, RK4, resistive zero-event, MNA comparison, KiCad, Lian regression and post-QRR test slice. These results apply only to that PR #3 SHA.
+
+
+
+## Current continuation state — 2026-12-07
+
+- PR #3 ADC evidence branch had HEAD 91685b8b19c6ab70045f6cddfc3c01a699dfada6 before the source-register CI snapshot update. Its exact-head Push run 47782645254 was pending and PR run 47782650456 was in progress at one inspection.
+- PR #4 response-control remediation branch had HEAD af5b587f9e8657c5a2c33e073aa71014d5832c59 before this state update. Exact-head Push run 47782681263 was pending; PR-event query returned no run. The previous SHA failed only the operator safety-phrase contract; the exact phrase “no physical assembly” is now restored to the canonical prompt. New CI is not yet a pass.
+- TI's official SPRUIW9C Rev.C PDF parser exposes only early manual pages and Chapter 16 TOC indexes. Page rendering at the requested Chapter 16 range fails. Actual ADC prose, Figures 16-12–18 and register field definitions remain unverified; review OPEN.
+- Preserve SPRSP61C Rev.C verified facts and Figure 6-45 preconditions. Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only; no timing/configuration assumptions. OPAx320 SBOM437G Rev.G unavailable, transient BLOCKED / NOT RUN.
+- Active next task remains official TI-only Chapter 16 body/figure/register retrieval, then reconcile evidence and re-run exact-head CI. No merge/rebase.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
