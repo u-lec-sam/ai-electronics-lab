@@ -208,3 +208,17 @@ NO-CHARGE. NO STACK / NO POWER. No local-device access, external contact, merge/
 - Technical updates committed: PZ B10 pin20/B11 pin30 mapping corroborated; Table 6-14 C_P alias unresolved; SPRZ496E Rev.E AGPIO ADC/CMPSS false-trip up to 50ns, CMPSS latch latency, ADC fractional divider/DMA advisories, and ePWM trip/blanking caveats; OPAx320 SBOM437G official listing confirmed but ZIP download inaccessible, no model import or transient claimed; resistor ratio tracking sensitivity recorded without selecting MPN/tolerance/TCR.
 - All remaining unverified values remain TBD. No merge/rebase, local-device access, external contact, charges, assembly, routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
 - This closeout/operator/dashboard update is a docs-only commit. CI must be checked once at the resulting new HEAD; do not poll.
+
+
+## 2026-12-07 — exact-head refresh and engineering closeout
+
+- Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3: Open / Draft / Unmerged; branch agent/ael-002-48v-modular-servo-brief; HEAD ab9f77b38f8eb55abd5880f40f4ad0b0b469548f; 1,619 ahead / 2 behind main; 193 changed files.
+- PR #4: Open / Draft / Unmerged; branch agent/mandatory-session-closeout; HEAD 6b62f195643299283d094d3685bbaa2dbac9d763; 28 ahead / 3 behind main; 10 changed files.
+- Exact-head workflow lookup for ab9f77b returned no Push or PR run IDs at one-time inspection. No polling. Its parent technical commit 21629cc also returned no run IDs. The immediately preceding verified code/docs baseline 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 both success 9/9. PR #4 exact-head Push 47721468007 and PR 47721473264 remain success.
+- Exact-head KiCad artifact 16019714710 belongs to 1957308e (not the later docs-only ab9f77b): ZIP SHA-256 7d5663c551da6f1ae5ce102c78f1188e60374c9d8ab2f0812e2179135a975df6; KiCad 9.0.8, 3 sheets / 59 components / 141 nets, ERC 8 errors / 130 warnings, DRC 0 geometry violations / 40 unconnected pads / 0 footprint errors. C11 remains inconclusive on disposable library refresh; original board/library hashes unchanged.
+- Re-fetched native CAD blobs remain unchanged: root e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375.
+- ISO7741F netlist audit: U201–U203 EN1 pin 7 = GND, EN2 pin 10 = GND_GATE_ISO_TBD. TI Rev.K: EN1 disables side-1 reverse OUTD; EN2 disables side-2 forward OUTA/B/C; EN LOW = Hi-Z. Current schematic therefore disables both banks when supplies are valid, including the reverse fault-return path. F-suffix default LOW does not override EN LOW; VCCO unpowered -> undetermined. System safe-off and fault reporting remain UNVERIFIED.
+- OPAx320 official PSpice Rev.G SBOM437G listing remains confirmed by TI, but the official download endpoint was inaccessible in web and direct-download attempts. No file was imported and no full OPA320 + F28003x switched-capacitor ADC transient was run. Do not substitute another model.
+- Resistor ratio sensitivity is documented for 1/10/100/1000 ppm tracking error; no resistor MPN, tolerance, ratio tracking grade or TCR is selected. Pin-20 ADC C_P remains TBD because of the SPRSP61C Table 6-14 alias. SPRZ496E Rev.E errata constraints remain design gates.
+- No merge/rebase, local-device access, external contact, charges, assembly, copper routing, power, motor drive, flashing, HIL or hardware testing. NO-CHARGE. NO STACK / NO POWER.
