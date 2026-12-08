@@ -60,3 +60,16 @@ Added a device-independent RMS sample-time jitter lesson to 15A:
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. Every other ADC setting TBD.
 - OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final pre-log verification and closeout writes
+
+- Pre-closeout tip f7a43fd3664936cefb0faaba77a74457298b62b2 had no Push or pull_request runs surfaced at the single exact-head lookup.
+- Verified five-file Blob SHAs at that pre-closeout tip:
+  - 15A lesson 4cccafa9c04d58fcab78c69231567b4f2da51a8b
+  - TI delivery audit 0a16a58b3c1c54274f58d7a0849390edb0cedd19
+  - PROJECT_STATE 5ba3cb3a5b56c3f93272af5839899288e37ea8ce
+  - SESSION_CLOSEOUT dff989894b140bcf8d482a98b9098a30277f0eac
+  - This session log d53f6fbc666088341ff260916f809fbb6a275e75
+- Follow-up verification commits: PROJECT_STATE f9a5fda09469ee406d56a190101ffcc9103e0ae3 (blob 1dad57dd3d02c89d8b1e46db4dbb61907104d620); SESSION_CLOSEOUT 966a4c2d706d4c40600292bbca57a482cbb06bfb (blob 5e1d380d168364c6d0ef8809d74e0fab35ea9a52).
+- This final log update is the last sequential write. Its resulting commit SHA, all final re-fetched Blob SHAs, and exact-head Push/PR run lookup outcome are reported in the session closeout response.
