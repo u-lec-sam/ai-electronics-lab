@@ -4071,3 +4071,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Next: continue official TI-only retrieval for actual Chapter 16 text, Figures 16-12–16-18 and Tables 16-35–16-69. Do not use datasheet timing tables as a replacement for TRM field rows. Continue generic ADC education only where device-independent.
 - IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Exact-head CI checkpoint — 2026-12-09 08:17 KST
+
+- Final documentation update before this checkpoint produced branch HEAD 0eeeeebc42b1c955139adf34590e896edb16e377. Exact-head Push run 48185452831 was surfaced and confirmed to target that exact SHA; its status was pending, conclusion null, and jobs list was empty at the one-time inspection. Exact-head pull_request run list returned no run. Commit check-runs endpoint returned zero checks and combined status pending. No polling.
+- The exact-head run state is not success. Prior SHA 880f57c956487bdef01ee57fe8e105a122723a4c had successful exact-head Push 48035410150 and pull_request 48035422526, each 9/9 jobs successful; these results do not apply to the new documentation commit.
+- Documentation changes at 0eeeeebc42b1c955139adf34590e896edb16e377 were re-fetched at branch tip: Academy Chapter 15A Blob d84554ba394eaf787b5000c4a51d4ff7ccfdb75d; SOURCE_REVIEW_REGISTER Blob b077e03ad5bc9ad7be76699c7fc823cbcbe1fe2d; TI delivery audit Blob 9be87a24b196b605db502b7d963e81ec575d9978; PROJECT_STATE Blob before this checkpoint 7be4b980e0f5493e50838d98f5215d1c5f107ffb.
+- PR #3 Open/Draft/Unmerged, 1,987 ahead / 2 behind main; PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind main. main 3d9c08d701631d4adb2892d56fb4308d08659c0b. All 11 branch refs enumerated.
+- Official TI-only retrieval on 2026-12-09 confirms SPRUIW9C Rev.C identity and Chapter 16 TOC locators, including 16.3.3 at p.1857 and Table 16-35 at p.1916 through Table 16-69 at p.1988. Actual chapter prose, Figures 16-12–16-18 artwork and all requested register field/access/reset rows remain NOT RETRIEVED; direct official PDF page access fails. A separate MCU-family manual and datasheet content were not used as substitutes.
+- Next: continue official TI-only retrieval, then inspect exact-head CI for the final branch tip once. Do not poll. Keep all ADC settings TBD except candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge/rebase.
