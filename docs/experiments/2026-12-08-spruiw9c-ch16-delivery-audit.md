@@ -34,3 +34,27 @@ Continue official TI-only acquisition through verified product/document delivery
 - Push run `47976389710`: run pending; job list returned empty at the one-time inspection. No job result can be inferred.
 - PR run `47976400790`: run in progress. Job inspection: pwr-model-validation success; qrr-runtime-probe success; post-qrr-test-slice, resistive-zero-event-probe, KiCad, scaffold, Lian, resistive-zero-event-MNA compare and RK4 jobs in progress. No failures observed at this snapshot; do not call the run successful.
 - Combined status contexts empty. No polling. This status applies only to this exact SHA.
+
+
+## 2026-12-08 — second official TI delivery retry and branch-wide CI snapshot
+
+### GitHub baseline and exact-head CI (one-shot; no polling)
+- Main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3: `089b5cecf777a001058428d4c6bc4b617dc12090`; PR #4: `b97aa5a2ff3a3c5241dcc20d60777e8a06fe9437`. Both PRs Open/Draft/Unmerged. Ten branches enumerated. No merge/rebase.
+- PR #3 Push `47976521294` pending with no jobs returned; PR `47976524414` in progress with 8 successful jobs and MNA comparison in progress. Do not claim complete.
+- PR #4 Push `47976543867` and PR `47976552747` both success, 2/2 jobs. KiCad CLI install/ERC/DRC steps skipped because no KiCad file changes.
+- Main Push `47047728894` success, 2/2; KiCad install/ERC/DRC skipped. Auxiliary branch runs and job lists were each inspected once; historical failures/cancellations are summarized in SOURCE_REVIEW_REGISTER. No polling.
+
+### TI-only delivery findings
+- Re-opened TI product page: exact SPRUIW9C Rev.C is listed as User Guide with PDF and HTML formats, dated 2024-03-28. The product page confirms availability of format options but did not expose a working chapter URL.
+- Official TI PDF search/index confirms Chapter 16 begins at printed p.1849. Figure locators: 16-12 p.1876, 16-13 p.1877, 16-14 p.1878, 16-15 p.1879, 16-16 and 16-17 p.1880, 16-18 p.1881. Table 16-35 through 16-69 titles locate pp.1916–1988.
+- These results contain TOC/caption/page metadata only. They do not include the body paragraphs, artwork, register bit positions, field names, access codes, reset values or descriptions.
+- Direct official PDF open attempts at printed pp.1876 and 1916 failed with internal access errors. The official TI viewer route `https://www.ti.com/document-viewer/lit/html/SPRUIW9C` also failed. No per-page HTML GUID, split PDF or page asset URL was verified; no endpoint was guessed.
+- Excluded all non-TI copies, community mirrors, unrelated TI document families and other MCU families.
+
+### Engineering disposition
+- Actual Chapter 16 prose: NOT RETRIEVED. Figures 16-12–16-18 artwork: NOT RETRIEVED. Tables 16-35–16-69 field descriptions: NOT RETRIEVED. TRM remains **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets ADCINT flag on SOC0 EOC (CPU delivery depends on PIE configuration).
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; every other ADC setting remains TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+This is the pre-write snapshot. The documentation commits created after this note need their own exact-head CI inspection; no polling and no inherited CI claims.
