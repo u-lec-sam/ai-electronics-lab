@@ -139,3 +139,23 @@ This is the pre-write snapshot. The documentation commits created after this not
 ### Engineering / safety
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — follow-up: official PDF extraction boundary and live CI
+
+### TI retrieval result
+- Official TI-hosted PDF URL opened from TI search result: `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`.
+- The PDF extraction reports 13,287 lines but only includes document body through printed p.196 (Chapter 3). It does not contain the ADC Chapter 16 pages. This explains why the PDF object is technically accessible while requested pages are not.
+- Official TOC metadata confirms: Chapter 16 begins p.1849; Figures 16-12–16-18 are pp.1876–1881; Tables 16-35–16-69 are pp.1916–1988. Captions, table titles and page locators are not substitutes for the actual graphics or table rows.
+- Direct page-anchored opens at pp.1876/1916/1930/1951 and the official HTML viewer remain inaccessible. No endpoint/GUID was guessed. No non-TI mirror or other MCU family was used.
+- Outcome: Chapter 16 prose **NOT RETRIEVED**; Figures 16-12–16-18 artwork **NOT RETRIEVED**; Tables 16-35–16-69 field rows **NOT RETRIEVED**. TRM **OPEN / NOT SIGNED OFF**.
+
+### Live exact-head CI snapshot before this documentation append
+- PR #3 HEAD `1812c72d47a110b9ef43de4ad3361bdadb4b12ca`: Push `47979659072` and PR `47979668178` completed success. Push job list inspected once; all nine jobs successful, including netlist export, hierarchical ERC, DRC and disposable-copy C11 diagnostics. PR run also completed success.
+- PR #4 HEAD `3c21e1f12f9c70c317e3e4421483803a3b1a9fac`: Push `47979678673` and PR `47979685890` completed success, 2 jobs each. KiCad CLI install/ERC/DRC steps skipped; not CAD validation.
+- main Push `47047728894` success, 2 jobs; KiCad install/ERC/DRC skipped.
+- Each surfaced run and job list was inspected once; no polling. Historical auxiliary branch failures/cancellations are documented in the session closeout; they do not alter current PR-head status.
+
+### Engineering constraints retained
+- IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
