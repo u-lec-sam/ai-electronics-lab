@@ -643,3 +643,30 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 ### Safety / next task
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Continue official TI retrieval only. No ADC settings approved from TOC metadata.
+
+
+## 2026-12-08 — session closeout: live CI and TI delivery boundary
+
+### Verified live refs
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: Open/Draft/Unmerged, HEAD `1812c72d47a110b9ef43de4ad3361bdadb4b12ca`.
+- PR #4: Open/Draft/Unmerged, HEAD `3c21e1f12f9c70c317e3e4421483803a3b1a9fac`.
+- All 11 branches refreshed. No merge or rebase.
+
+### Exact-head CI (each surfaced run and job list inspected once; no polling)
+- PR #3 Push `47979659072` and PR `47979668178`: both completed success. Push job list showed 9 successful jobs, including netlist export, hierarchical ERC, DRC and C11 disposable-copy diagnostics. PR run also completed success.
+- PR #4 Push `47979678673` and PR `47979685890`: both completed success, 2 jobs each. KiCad install/ERC/DRC skipped because this branch changed no KiCad files; not CAD validation.
+- main Push `47047728894`: success, 2 jobs; KiCad install/ERC/DRC skipped.
+- Historical auxiliary refs: ch07 `46806347239` failed zero-event probe; ci-closeout `46806234061` and `46806176324` failed zero-event probe with scaffold cancelled, `46806185439` cancelled/no jobs; ci-diagnostic `46806146515`, `46806067031`, `46806047218` failed zero-event probe with scaffold cancelled; ci-fixes2 `46811550556` failed zero-event probe and KiCad DRC, `46811874874` Push and `46811881708` PR cancelled/no jobs; ci-fixes `46808740059` failed scaffold and zero-event probe, `46808619024` failed scaffold/zero-event with KiCad cancelled, `46808664345` cancelled/no jobs, PR `46808670972` failed scaffold/zero-event; mna-heartbeat `46807779810` failed scaffold, netlist export and zero-event probe, `46807833101` cancelled/no jobs. one-button and recursive-bootstrap Push/PR runs succeeded with KiCad CLI/ERC/DRC skipped.
+- Empty job lists on cancelled runs are unavailable, not passes. Do not transfer historical run conclusions to PR #3/#4.
+
+### TI retrieval outcome
+- Official TI PDF search/open route is reachable but the extracted PDF body ends at printed p.196 / Chapter 3. TOC metadata locates Chapter 16 p.1849, Figures 16-12–16-18 pp.1876–1881 and Tables 16-35–16-69 pp.1916–1988. Actual prose, figure artwork and field rows remain NOT RETRIEVED.
+- Direct page-anchored PDF opens and official HTML viewer remain inaccessible. No guessed endpoints/GUIDs, unofficial sources or other MCU families used. TRM remains **OPEN / NOT SIGNED OFF**.
+
+### Unchanged gates
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### Next task
+- Continue official TI-only delivery acquisition and review of the actual ADC Chapter 16 pages. If inaccessible, preserve the blocker; do not promote candidate mappings or infer register settings. Re-fetch all changed files, verify Blob SHAs/branch HEADs and inspect exact-head CI once after final writes; no polling.
