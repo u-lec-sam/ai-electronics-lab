@@ -3722,3 +3722,13 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - PR #3 exact-head Push 47992796611 and PR 47992806548 both SUCCESS 9/9. PR #4 Push/PR both SUCCESS 2/2; main Push SUCCESS 2/2. All jobs inspected once. No polling, merge or rebase.
 - TI product page confirms PDF | HTML for SPRUIW9C Rev.C, but the extracted page/search interface does not reveal the HTML link target. Actual ADC Chapter 16 body, requested figure artwork and register table field contents remain NOT RETRIEVED. Do not guess viewer URL/GUID. TRM OPEN / NOT SIGNED OFF.
 - Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all remaining ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — live refresh and TI PDF extraction boundary
+
+- Live refs before this record: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; PR #4 `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf`. Both PRs Open/Draft/Unmerged. Ten branches enumerated; no merge/rebase.
+- Exact-head CI inspected once per run and jobs endpoint: main Push `47047728894` SUCCESS 2/2; PR #3 Push `47994660822` and PR `47994667680` SUCCESS 9/9 each; PR #4 Push `48000287355` and PR `48000296043` SUCCESS 2/2 each. PR #3 actual netlist export/ERC/DRC and C11 disposable-copy diagnostics passed. PR #4/main KiCad install/ERC/DRC steps skipped because no KiCad files changed. No polling.
+- Official TI SPRUIW9C Rev.C PDF now opens via TI-hosted search result; its extracted text includes the Chapter 16 TOC/index but stops at early Chapter 3 / printed p.198, while Chapter 16 begins p.1849. PDF access is therefore confirmed, but requested Chapter 16 body is not available in this extraction. TOC maps sections 16.1–16.15 and confirms requested figure/table locators only.
+- Exact TI HTML href/GUID remains unexposed. Do not guess a viewer route. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

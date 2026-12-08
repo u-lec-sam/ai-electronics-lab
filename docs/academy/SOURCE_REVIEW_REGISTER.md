@@ -2040,3 +2040,13 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Evidence class: document availability/metadata only. The extracted page does not provide the HTML href; TI-domain searches for SPRUIW9C document-viewer/lit/html did not yield a verifiable HTML destination. Do not infer a document-viewer URL.
 - The TI-hosted PDF search index returns Chapter 16 TOC and figure/register index captions/page locators. These are navigation metadata, not the underlying prose, figure artwork, bit-field layouts, or register semantics. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field contents remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - CI evidence is separate from hardware/source sign-off: PR #3 HEAD fdb57531d58597ab4c684bb9e207be0d802bd777 Push 47992796611 and PR 47992806548 each SUCCESS 9/9 jobs. This validates repository workflows only.
+
+
+## 2026-12-08 — SPRUIW9C Rev.C official PDF extraction boundary clarified
+
+**Primary source:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, SPRUIW9C Rev.C, revised March 2024. Official product page: https://www.ti.com/product/TMS320F280039. Official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+
+- The TI-hosted PDF opens in the available reader and identifies SPRUIW9C Rev.C. Its extracted text has 13,041 lines and exposes the Chapter 16 TOC and register/figure index, but the extracted body ends around printed p.198 / early Chapter 3. The target chapter begins at printed p.1849; do not mistake successful PDF opening for access to its later pages.
+- TOC-confirmed Chapter 16 map: 16.1 Introduction p.1850; 16.2 ADC Configurability p.1853; 16.3 SOC Principle of Operation p.1856; 16.4 SOC Configuration Examples p.1859; 16.5 ADC Conversion Priority p.1861; 16.6 Burst Mode p.1864; 16.7 EOC and Interrupt Operation p.1866; 16.8 PPBs p.1868; 16.9 OSDETECT p.1872; 16.10 Power-Up Sequence and 16.11 Calibration p.1874; 16.12 ADC Timings p.1875; 16.13 Additional Information p.1878; 16.14 Software p.1886; 16.15 ADC Registers p.1891.
+- Figure 16-12–16-18 captions/pages and Table 16-35–16-69 titles/pages are index-only evidence. Actual Chapter 16 prose, figure artwork and field rows remain NOT RETRIEVED. Exact TI HTML href/GUID remains not exposed by the product-page extraction; no viewer URL guessed.
+- Evidence status: TRM OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.

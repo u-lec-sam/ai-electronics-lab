@@ -244,3 +244,30 @@ This is the pre-write snapshot. The documentation commits created after this not
 - The HTML route is therefore confirmed to be offered by TI but its destination is not exposed by the available retrieval interface. Next official-only action: recover the actual HTML href from the TI product page's document-format link target, or obtain the exact manual through a TI-provided downloadable/reader route. Continue to reject inferred viewer paths.
 - Exact-head CI for preceding HEAD fdb57531d58597ab4c684bb9e207be0d802bd777 subsequently completed: Push run 47992796611 SUCCESS 9/9; PR run 47992806548 SUCCESS 9/9. Every job succeeded in both runs, including kicad, scaffold, resistive-zero-event-mna-compare, pwr-model-validation, qrr-runtime-probe, post-qrr-test-slice, lian-regression and rk4-crosscheck-probe. This is workflow validation only, not hardware/ADC sign-off.
 - Keep TRM OPEN / NOT SIGNED OFF; preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — fifth TI-only retrieval attempt: PDF opens, extraction boundary confirmed
+
+### New verified retrieval observation
+- Opened the official TI-hosted PDF through TI's indexed result: `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`. The document identity is confirmed in the PDF header as **SPRUIW9C — OCTOBER 2021 – REVISED MARCH 2024**.
+- The opened PDF extraction exposes 13,041 lines, including the complete Table of Contents through Chapter 16 and the register/figure index. The extracted body itself reaches only early Chapter 3 / printed p.198; it does not contain Chapter 16's body pages. Thus the PDF URL is accessible, but this retrieval interface truncates the extracted content before the requested chapter. This corrects the earlier shorthand that the PDF itself was wholly inaccessible.
+- The extracted Chapter 16 TOC confirms: 16.1 Introduction p.1850; 16.2 ADC Configurability p.1853; 16.3 SOC Principle of Operation p.1856; 16.4 SOC Configuration Examples p.1859; 16.5 Conversion Priority p.1861; 16.6 Burst Mode p.1864; 16.7 EOC/Interrupt p.1866; 16.8 PPB p.1868; 16.9 OSDETECT p.1872; 16.10 Power-Up p.1874; 16.11 Calibration p.1874; 16.12 ADC Timings p.1875; 16.13 Additional Information p.1878; 16.14 Software p.1886; 16.15 ADC Registers p.1891.
+- TI index still locates Figures 16-12–16-18 at pp.1876–1881 and Tables 16-35–16-69 at pp.1916–1988. These entries remain captions/names and page locators, not actual figures or field rows.
+- Exact Chapter 16 body, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 bit/field/access/reset/description rows remain **NOT RETRIEVED**. Direct page-anchor retrieval at the target pages remains unresolved. No alternate MCU family, non-TI copy, guessed viewer URL or GUID used.
+
+### HTML route status
+- The official TMS320F280039 product page lists the exact SPRUIW9C Rev.C User Guide and PDF | HTML format choices: `https://www.ti.com/product/TMS320F280039`.
+- The extracted page does not expose the HTML anchor href. TI-domain searches for the exact SPRUIW9C document-viewer HTML target did not reveal a verified destination. Do not synthesize a viewer URL/GUID from unrelated TI documents.
+
+### Engineering disposition unchanged
+- TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer selects SOC0 first; ADCINTSEL flag at SOC0 EOC (CPU delivery depends on PIE configuration).
+- IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All other ADC settings remain TBD.
+- OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### Live state before this documentation commit
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; PR #4 `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf`. Both PRs Open/Draft/Unmerged; ten branches enumerated. No merge/rebase.
+- main Push `47047728894` SUCCESS 2/2; PR #3 Push `47994660822` and PR `47994667680` SUCCESS 9/9 each; PR #4 Push `48000287355` and PR `48000296043` SUCCESS 2/2 each. Each run's jobs inspected once; no polling.
+- PR #3 ran KiCad netlist export, hierarchical ERC, DRC and disposable-copy C11 diagnostics. PR #4 and main KiCad install/ERC/DRC steps were skipped because no KiCad files changed.
+- The current documentation commit requires its own exact-head Push/PR lookup and one-time job inspection; no CI result is inherited.

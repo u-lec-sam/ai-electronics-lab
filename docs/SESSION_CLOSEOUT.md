@@ -669,3 +669,12 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - TI official product page exposes PDF | HTML as format choices for SPRUIW9C Rev.C, but the HTML link href is not exposed by page extraction or TI-domain document-viewer searches. Do not guess the viewer path. Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field definitions remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
 - No changes to candidate ADC mappings/TBDs or safety holds. NO-CHARGE / NO STACK / NO POWER.
 - This checkpoint commit advances PR #3 HEAD. Inspect exact-head Push/PR CI once after updating the branch ref; no polling.
+
+
+## 2026-12-08 — live exact-head CI and official TI PDF extraction review
+
+- Live refs before this documentation update: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; PR #4 `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf`. Both PRs Open/Draft/Unmerged; ten branches enumerated. No merge/rebase.
+- Exact-head CI: main Push `47047728894` SUCCESS 2/2; PR #3 Push `47994660822` and PR `47994667680` SUCCESS 9/9 each; PR #4 Push `48000287355` and PR `48000296043` SUCCESS 2/2 each. Every surfaced run's jobs endpoint inspected once. PR #3 KiCad netlist/ERC/DRC and C11 disposable-copy diagnostics executed and passed; PR #4/main KiCad steps skipped because no KiCad files changed. No polling.
+- Official TI-hosted SPRUIW9C Rev.C PDF opened successfully; extracted content includes TOC/index but body truncates at early Chapter 3 / printed p.198. Chapter 16 starts p.1849. The TI product page confirms PDF | HTML choices, but extracted product page does not expose HTML href/GUID. No URL/GUID guessed.
+- Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. This is not ADC or hardware sign-off.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.

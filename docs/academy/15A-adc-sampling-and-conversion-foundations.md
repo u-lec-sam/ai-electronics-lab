@@ -336,3 +336,36 @@ t=40\,ns\times4.60517\approx184.2\,ns
 - [ ] trigger, aperture, conversion complete, PWM update를 구분할 수 있다.
 - [ ] 일반 원리와 특정 MCU의 사실을 혼동하지 않는다.
 - [ ] 미확인 F28003x ADC 설정을 TBD로 유지한다.
+
+
+## 10. TI SPRUIW9C Rev.C 문서 탐색 지도와 현재 근거 경계
+
+공식 TI PDF의 목차에서 Chapter 16의 실제 구조를 확인할 수 있다. 이는 설계 검토 순서를 세우는 데 유용하지만, 목차만으로 세부 동작이나 레지스터 필드 의미를 확정할 수는 없다.
+
+| 절 | 주제 | 인쇄 페이지 |
+|---|---|---:|
+| 16.1 | ADC 소개 | 1850 |
+| 16.2 | ADC 구성: 클록·분해능·기준전압·신호 모드 | 1853 |
+| 16.3 | SOC 동작 원리, 트리거, S/H, 입력 모델, 채널 선택 | 1856–1858 |
+| 16.4 | SOC 구성 예제 | 1859–1861 |
+| 16.5 | ADC 변환 우선순위 | 1861 |
+| 16.6 | Burst Mode | 1864–1865 |
+| 16.7 | EOC 및 인터럽트 | 1866–1867 |
+| 16.8 | PPB 후처리 | 1868–1871 |
+| 16.9 | 입력 Open/Short 감지 | 1872–1873 |
+| 16.10–16.11 | 전원 인가 순서 및 ADC 보정 | 1874 |
+| 16.12 | ADC 타이밍 | 1875–1877 |
+| 16.13 | 동기화·획득창·동시 표본화 등 추가 정보 | 1878–1885 |
+| 16.14 | 소프트웨어 예제 | 1886 |
+| 16.15 | ADC 레지스터 | 1891–2025 |
+
+**현재 출처 상태:** TI 공식 제품 페이지는 SPRUIW9C Rev.C의 PDF 및 HTML 제공을 표시한다. 공식 PDF는 열리지만 사용 가능한 추출 본문은 Chapter 3 / 인쇄 페이지 약 198에서 끝나며, Chapter 16은 인쇄 페이지 1849부터 시작한다. 따라서 Chapter 16 본문은 아직 검토하지 못했다. Figure 16-12–16-18과 Table 16-35–16-69의 목차 캡션/페이지 위치는 확인했지만, 실제 그림과 레지스터 필드 표는 확보하지 못했다.
+
+- TRM OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1은 후보 매핑만 유지한다.
+- SOC, ADC clock/prescaler, resolution, signal mode, ACQPS, trigger/phase, priority, interrupt, DMA/ISR 설정은 모두 TBD.
+- SPRSP61C Rev.C Figure 6-45 선행조건을 유지한다.
+- OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. 실제 보드 측정·통전·모터 구동·플래싱·HIL 금지.
+
+**1차 출처:** TI TMS320F28003x Technical Reference Manual SPRUIW9C Rev.C, https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf ; 제품 문서 페이지 https://www.ti.com/product/TMS320F280039.
