@@ -3964,3 +3964,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Exact final commit, re-fetched Blob SHAs and final-head CI lookup are recorded in memory/SESSION_2026-12-08_LIVE_REFRESH_14.md.
+
+
+## 2026-12-08 live refresh #15 — ADC education and repository checkpoint
+
+- Live GitHub refresh: all 11 expected branch refs resolved. main = 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 branch = fb367d694e28f49fb7461f7af1e4ff816c43f33a; PR #4 branch = e24134876728467a15a8d512511eb3c2ee1813e5. Both PRs Open / Draft / Unmerged; no merge/rebase.
+- PR #3 compare: 1,949 ahead / 2 behind. PR #4 compare: 150 ahead / 3 behind.
+- Exact-head CI was queried once per event. PR #3 Push run 48030561462 pending with no jobs returned; PR #3 pull_request run 48030573298 had 8/9 jobs successful and resistive-zero-event-mna-compare in progress. PR #4 Push 48004195004 and pull_request 48004204452 each succeeded 2/2. Each surfaced run's jobs were inspected once; no polling. Do not transfer CI results between SHAs.
+- Korean ADC lesson extended with second-order filter order/Q/prototype and group-delay tradeoffs; generic single-pole acquisition settling derivation; full synthetic uncertainty budget with Type A/Type B, sensitivity coefficients, covariance, RSS, expanded uncertainty and separate bounded systematic effects. All numeric values are pedagogical only.
+- Official TI SPRUIW9C Rev.C refresh exposed TOC/table/figure indexes only. Chapter 16 prose, Figures 16-12–16-18 artwork, Tables 16-35–16-69 actual field/access/reset rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- ADC candidate mapping remains IA=A0, IB=B0, IC=C0, VBUS=A1 only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
