@@ -621,3 +621,14 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Exact HEAD `994d5ace...` Push run `47990591479`: IN PROGRESS at its one-time job inspection (qrr runtime and power-model jobs succeeded; remaining seven jobs in progress). PR run `47990594720`: QUEUED at its one-time run inspection; eight jobs in progress and power-model job succeeded. No polling; no success claimed for this SHA.
 - This note itself is a documentation-only commit. Its resulting new HEAD requires its own exact-head Push/PR CI inspection; results from `994d5ace...` must not be transferred to that new SHA.
 - TI Chapter 16 delivery boundary and all ADC safety holds above remain unchanged. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — latest refresh and Korean ADC Academy work
+
+- Live main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0` Open/Draft/Unmerged; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` Open/Draft/Unmerged; all 11 branches enumerated.
+- Exact-head PR #3 Push `47990655098` SUCCESS 9/9; PR `47990662933` IN PROGRESS with 8/9 jobs complete-success and MNA compare in progress. Exact-head PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each. main Push `47047728894` SUCCESS 2/2. No polling.
+- Auxiliary historical branch CI and all returned jobs inspected once. ch07 and CI experiment branches preserve historical probe/scaffold/KiCad failures/cancellations; one-button and recursive-bootstrap branches passed 2/2 Push and PR. See this session's live CI inspection and the previous detailed historical entries; no historical run is attributed to a different SHA.
+- TI-only search retry against the canonical TI-hosted SPRUIW9C Rev.C PDF returned TOC metadata (Figure captions and Table names/page locators) only. Direct page opens at printed pp.1849 and 1916 returned access errors. Exact register/body queries did not retrieve actual Chapter 16 prose, figure artwork or Tables 16-35–16-69 field rows. Other MCU-family hits excluded. No endpoint/GUID guessed. TRM OPEN / NOT SIGNED OFF.
+- Added Korean Academy companion `docs/academy/15A-adc-sampling-and-conversion-foundations.md` covering general sampling, quantization, S/H settling, first-order RC derivation, aliasing, sequential/simultaneous sampling and PWM-to-control timing. It explicitly does not define F28003x register semantics or configuration. Linked from Academy README and Chapter 15.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
