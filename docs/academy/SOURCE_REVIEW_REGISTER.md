@@ -1931,3 +1931,28 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - TRM remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - This entry precedes the resulting documentation commits; the new final HEADs require separate exact-head Push/PR inspection.
+## 2026-12-08 — live refresh #4: final branch-wide CI and TI Rev.C source retry
+
+### Current refs
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `69f05fff53e4e6ff6b5c478c7fc16f58c9420797`, Open/Draft/Unmerged.
+- PR #4: `906b8c6dc985d21cd297812cf448abbab1d2809c`, Open/Draft/Unmerged.
+- All 11 branches were re-enumerated and their refs refreshed: main `3d9c08d...`; AEL-002 `69f05fff...`; ch07 `dc72d8c1...`; ci-closeout `0c50c282...`; ci-diagnostic `9ace4635...`; ci-fixes2 `d31dccc6...`; ci-fixes `0dd9c49f...`; mna-event-heartbeat `72c7e217...`; mandatory-session-closeout `906b8c6d...`; one-button `2c5d2765...`; recursive-bootstrap `ec2845ae...`. Full SHA values are in the current branch refs and session report. No merge/rebase.
+
+### Exact-head CI — one run and job-list inspection only; no polling
+- main Push `47047728894`: completed success, 2/2 jobs; KiCad CLI install/ERC/DRC skipped.
+- PR #3 HEAD Push `47978315012`: completed success, 9/9 jobs. Scaffold, MNA compare, RK4, post-Qrr slice, PWR models, KiCad netlist/ERC/DRC and disposable-copy C11 diagnostics all passed.
+- PR #3 HEAD PR `47978321950`: run was In Progress; 8/9 jobs succeeded. `resistive-zero-event-mna-compare` remained In Progress at the single inspection. Do not call PR CI complete.
+- PR #4 HEAD Push `47978336114` and PR `47978344273`: completed success, 2/2 jobs each. KiCad CLI install/ERC/DRC skipped because no KiCad files changed; not CAD validation.
+- one-button Push/PR `45949196745`/`45949202860` and recursive-bootstrap Push/PR `45942875998`/`45942880235`: completed success, 2/2 each; KiCad install/ERC/DRC skipped.
+- Historical auxiliary heads: ch07 Push `46806347239` failed (resistive-zero-event-probe; scaffold cancelled); ci-closeout Push `46806234061`/`46806176324` failed at probe and `46806185439` cancelled/no jobs; ci-diagnostic Push `46806146515`, `46806067031`, `46806047218` failed at probe; ci-fixes2 Push `46811550556` failed at probe and KiCad DRC, `46811874874` Push/`46811881708` PR cancelled/no jobs; ci-fixes Push `46808740059` and `46808619024` failed at scaffold/probe, `46808664345` cancelled/no jobs, PR `46808670972` failed at scaffold/probe; mna-event-heartbeat Push `46807779810` failed at scaffold/netlist/probe, `46807833101` cancelled/no jobs. Empty job lists are unavailable, not passed. Historical runs remain distinct from active PR heads.
+
+### TI official delivery retry
+- TI-hosted SPRUIW9C Rev.C PDF search result `turn537002search12` / `turn999431search12` exposes TOC page 70 and exact Table 16-35–16-69 names/page locators (pp.1916–1988), not field rows.
+- TI-hosted TOC result `turn537002search13` / `turn999431search13` exposes Figure 16-12–16-18 captions/page locators (pp.1876–1881), not artwork.
+- Exact TI-domain searches for `ADCPWDNZ`, `ADCCTL1`, `Figure 16-12`, `Table 16-51` and `ADCSOC0CTL` returned only TOC/index material or unrelated results; no actual SPRUIW9C Chapter 16 body/field row was retrieved.
+- Direct official TI PDF opens at pp.1876, 1916, 1930 and 1951 returned internal errors. No verified alternate TI chapter endpoint/GUID was found. No unofficial source or other MCU family used.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- This is a pre-write snapshot. Resulting branch HEADs require their own exact-head Push/PR inspection after the documentation updates.
