@@ -498,3 +498,41 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Exact-head PR run `47975554263`: run status **pending** at the single inspection. Scaffold job success; KiCad job in progress, with CLI install/ERC/DRC steps skipped and only post-checkout still running at inspection. Do not call this PR CI complete or successful.
 - Combined status contexts were empty. Each run and job list was inspected once; no polling. This is the state of `f4eb302...` only; any further documentation commit needs its own exact-head inspection.
 - Next action remains official TI-only retrieval of SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions. TRM remains OPEN / NOT SIGNED OFF; no TOC-only inference.
+
+
+## 2026-12-08 — live refresh, branch-wide exact-head CI audit and TI ADC delivery retry
+
+### Live GitHub state
+- `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 Open / Draft / Unmerged: `agent/ael-002-48v-modular-servo-brief`, HEAD `6b88061d171a69b123dc68657e3b832cf505b7c5` at initial refresh; ADC source/proposal/mapping/experiment updates were then committed on this branch (new final HEAD recorded after re-fetch).
+- PR #4 Open / Draft / Unmerged: `agent/mandatory-session-closeout`, initial HEAD `38c5b2b0787827c15f456e933d5e1173ad72f94f`. This branch receives only project memory / closeout / operator-loop updates.
+- All 11 branches were refreshed. No PR merged, rebased or closed.
+
+### One-shot CI inspection for all current branch heads
+- `main` Push `47047728894`: success, 2/2 jobs.
+- PR #3 initial HEAD Push `47972700908` and PR `47972709765`: success, 9/9 jobs each.
+- PR #4 initial HEAD Push `47975644986` and PR `47975652881`: success, 2/2 jobs each.
+- `agent/one-button-operator-loop` Push `45949196745`: success, 2/2.
+- `agent/recursive-evaluation-bootstrap` Push `45942875998`: success, 2/2.
+- Older auxiliary heads remain red/cancelled and are not the active PR heads: `agent/ael-002-ch07-regeneration-exercise-20261202` run `46806347239` failed (resistive-zero-event-probe failure; scaffold cancelled); `agent/ael-002-ci-closeout-20261202` runs `46806234061` and `46806176324` failed (resistive-zero-event-probe failure; scaffold cancelled), `46806185439` cancelled with no jobs; `agent/ael-002-ci-diagnostic-20261202` runs `46806146515`, `46806067031`, `46806047218` failed (resistive-zero-event-probe failure; scaffold cancelled); `agent/ael-002-ci-fixes2-20261202` run `46811550556` failed (resistive-zero-event-probe and KiCad failed; scaffold/post-QRR cancelled), `46811874874` cancelled with no jobs; `agent/ael-002-ci-fixes-20261202` run `46808740059` failed (scaffold and resistive-zero-event-probe), `46808619024` failed (scaffold and resistive-zero-event-probe; KiCad cancelled), `46808664345` cancelled with no jobs; `agent/ael-002-mna-event-heartbeat-20261202` run `46807779810` failed (scaffold, KiCad and resistive-zero-event-probe), `46807833101` cancelled with no jobs.
+- Each surfaced run and its job list was inspected once; no polling. Empty job lists on cancelled runs are reported as unavailable, not as passed. Combined status contexts were empty on the active latest documentation SHA. The current PR #3 and PR #4 green results apply only to their exact inspected SHAs, not subsequent documentation commits.
+- PR #4 KiCad job reports success, but CLI installation, ERC and DRC steps were skipped because no KiCad files changed. Do not claim CAD validation from those jobs.
+
+### Official TI-only SPRUIW9C Rev.C retrieval update
+- TI product page confirms the exact F28003x Technical Reference Manual Rev.C is listed with PDF and HTML options: https://www.ti.com/product/TMS320F280039C (retrieved lines 285–293).
+- Official localized TI PDF route opened: https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fja-jp%252FTMS320F280039C&ts=1777074874780. It yields TOC plus early Chapter 3 content only (10,116 extracted lines ending around printed p.198), not ADC Chapter 16 body.
+- TI TOC lines locate Chapter 16 at printed p.1849; Figures 16-12–16-18 at pp.1876–1881; Tables 16-35–16-69 at pp.1916–1988. Captions/titles/page positions are navigation metadata only.
+- TI's HTML option is verified on the product page, but the exact attempted official viewer path `https://www.ti.com/document-viewer/lit/html/SPRUIW9C` returned an internal access error. Direct PDF opens at pp.1876 and 1930 and screenshot pageno 1875 also failed. No page-specific delivery URL or GUID was verified; none was fabricated.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field descriptions NOT RETRIEVED. Keep TRM **OPEN / NOT SIGNED OFF**. No unofficial copies or other MCU families used.
+
+### Engineering state unchanged
+- Preserve SPRSP61C Rev.C facts and Figure 6-45 preconditions; same-trigger SOC0/SOC1, no other pending/converting SOC, round-robin pointer selects SOC0 first, and ADCINTSEL configured for SOC0 EOC flag are assumptions, not general guarantees.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC settings remain TBD; no SOC numbering, priority, SYSCLK, PRESCALE, ACQPS, trigger phase, interrupt or DMA/ISR choice is promoted.
+- OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+### Next task queue
+1. Continue official TI-only acquisition of the actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows through verified TI delivery routes.
+2. Review retrieved pages claim-by-claim and reconcile the ADC proposal/source register before approving any settings.
+3. If official content remains inaccessible, retain the explicit blocker and all ADC TBDs; do not substitute TOC, unofficial sources or another MCU family.
+4. Re-fetch every edited file, verify Blob SHAs and branch/PR HEADs, then inspect each exact-head Push/PR run and jobs once; no polling.
