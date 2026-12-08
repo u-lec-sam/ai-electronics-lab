@@ -455,3 +455,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 
 ### Retrieval status
 **TRM OPEN / NOT SIGNED OFF.** Next retrieval attempt must use a newly surfaced, verifiable TI-owned page or asset; otherwise preserve the blocker. Do not infer field semantics, reset values or bit access codes from table titles.
+
+
+## 2026-12-08 live refresh #15 — official TI-only retrieval checkpoint
+
+- Refreshed the canonical TI-hosted SPRUIW9C Rev.C PDF route: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf . The official PDF extraction still exposes the document front matter/TOC and table/figure indexes, not the actual Chapter 16 prose or register field rows.
+- TI-hosted PDF TOC independently confirms Table 16-35 ADCCTL1, 16-36 ADCCTL2, 16-37 ADCBURSTCTL, 16-38..50 interrupt/SOC control tables, 16-51..66 ADCSOC0CTL..ADCSOC15CTL, and 16-67..69 ADC event tables with printed page locators. This is index metadata only; no field descriptions, access codes or reset values were exposed.
+- Official PDF figure index locates Figure 16-12..16-18 around printed pages 1876–1881, but the artwork itself was not returned. A direct TI PDF open at the printed-page anchor failed as inaccessible through the available retrieval interface. No split-file URL, GUID or alternate endpoint was guessed.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. No other MCU family or nonofficial source substituted.
+- The new official TI TOC result corroborates the printed-page index, not device configuration. Do not infer ADC clock, mode, resolution, acquisition window, trigger, SOC order/priority, interrupt, DMA or ISR settings from it.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Next: continue only with TI-hosted observed document routes and actual returned section-body content; otherwise keep the blocker explicit and continue device-independent Korean ADC education.
