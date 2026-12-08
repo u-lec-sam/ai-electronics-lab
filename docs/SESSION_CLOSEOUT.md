@@ -660,3 +660,12 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - The official TI TMS320F280039C product page lists the exact TMS320F28003x Technical Reference Manual Rev.C as a User guide and shows PDF | HTML in the document-format table. However, the page extraction did not expose the HTML link target; exact TI-domain searches for SPRUIW9C HTML did not reveal the target chapter page.
 - This is a concrete next retrieval route, not retrieved content. Do not guess a document-viewer URL or GUID. Until the actual link href is recovered, Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
 - No change to ADC candidates/TBDs or safety holds. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — CI completion and TI HTML href still unresolved
+
+- Refreshed live refs: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 fdb57531d58597ab4c684bb9e207be0d802bd777; PR #4 4ba1d340052c6d4ca6127b98cf149ac85bd57a4b. PRs remain Open/Draft/Unmerged; 11 branches.
+- PR #3 exact-head Push 47992796611 SUCCESS 9/9 and PR 47992806548 SUCCESS 9/9; all jobs inspected once and successful. PR #4 Push 47985440667 and PR 47985447504 SUCCESS 2/2 each. main Push 47047728894 SUCCESS 2/2; main PR lookup no run. No polling, merge or rebase.
+- TI official product page exposes PDF | HTML as format choices for SPRUIW9C Rev.C, but the HTML link href is not exposed by page extraction or TI-domain document-viewer searches. Do not guess the viewer path. Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field definitions remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+- No changes to candidate ADC mappings/TBDs or safety holds. NO-CHARGE / NO STACK / NO POWER.
+- This checkpoint commit advances PR #3 HEAD. Inspect exact-head Push/PR CI once after updating the branch ref; no polling.

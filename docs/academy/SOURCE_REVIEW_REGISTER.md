@@ -2032,3 +2032,11 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Added `docs/academy/15A-adc-sampling-and-conversion-foundations.md` as an original Korean teaching supplement for general ADC concepts: sampling, quantization, ideal LSB, first-order RC settling derivation, aliasing, sequential/simultaneous sampling and event timing.
 - The equations are explicitly identified as idealized educational models with assumptions and limitations. The document does not assert F28003x register semantics, ADC timing values, ACQPS, channel mappings or configuration.
 - TI SPRUIW9C Rev.C remains the only accepted device-specific ADC primary source for the active AEL-002 task. Its Chapter 16 prose, figure artwork and register field rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+
+
+## 2026-12-08 — SPRUIW9C official product-page and CI evidence refresh
+
+- Primary source landing page: Texas Instruments, TMS320F280039C product page, https://www.ti.com/product/TMS320F280039C. The extracted Technical documentation table identifies the exact TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (Rev. C) as a User guide with PDF | HTML format options (retrieval lines 289–293; page content current at 2026-12-08).
+- Evidence class: document availability/metadata only. The extracted page does not provide the HTML href; TI-domain searches for SPRUIW9C document-viewer/lit/html did not yield a verifiable HTML destination. Do not infer a document-viewer URL.
+- The TI-hosted PDF search index returns Chapter 16 TOC and figure/register index captions/page locators. These are navigation metadata, not the underlying prose, figure artwork, bit-field layouts, or register semantics. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field contents remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- CI evidence is separate from hardware/source sign-off: PR #3 HEAD fdb57531d58597ab4c684bb9e207be0d802bd777 Push 47992796611 and PR 47992806548 each SUCCESS 9/9 jobs. This validates repository workflows only.

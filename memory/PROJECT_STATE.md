@@ -3714,3 +3714,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 
 - Official TI product page confirms the SPRUIW9C Rev.C Technical Reference Manual has a PDF | HTML format option. The extracted product page does not expose the HTML anchor destination; exact TI-domain searches did not locate a Chapter 16 HTML URL. Do not infer or guess a document-viewer path/GUID.
 - Treat the HTML destination as the next official retrieval lead, not as retrieved evidence. Actual Chapter 16 prose, figures 16-12–16-18 and table field rows 16-35–16-69 remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+
+
+## 2026-12-08 — current verified CI and TI HTML route status
+
+- Live refs before checkpoint: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 fdb57531d58597ab4c684bb9e207be0d802bd777; PR #4 4ba1d340052c6d4ca6127b98cf149ac85bd57a4b. PRs Open/Draft/Unmerged; 11 branches.
+- PR #3 exact-head Push 47992796611 and PR 47992806548 both SUCCESS 9/9. PR #4 Push/PR both SUCCESS 2/2; main Push SUCCESS 2/2. All jobs inspected once. No polling, merge or rebase.
+- TI product page confirms PDF | HTML for SPRUIW9C Rev.C, but the extracted page/search interface does not reveal the HTML link target. Actual ADC Chapter 16 body, requested figure artwork and register table field contents remain NOT RETRIEVED. Do not guess viewer URL/GUID. TRM OPEN / NOT SIGNED OFF.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all remaining ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
