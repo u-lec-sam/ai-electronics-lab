@@ -3994,3 +3994,18 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Academy 15A adds Section 21 integrating source/filter/ADC acquisition, sample-capacitor charge-sharing intuition, multiplexed-channel memory, amplifier recovery, analog group delay, PWM-synchronous disturbances and uncertainty classification. Numeric examples are generic/hypothetical; no device setting selected.
 - TI official PDF and observed HTML viewer were re-opened. Both expose TOC/index for Chapter 16 but not the requested body, artwork or field/access/reset rows. Exact routes and retrieval limitations are recorded in docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md. TRM OPEN / NOT SIGNED OFF.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## Commit and exact Blob verification — checkpoint before final closeout commit
+
+- Content commit: 5174593faa53cbdec477b6ccaa2ffb2f4a2193f0 (Academy/TI audit/state/operator-loop/session-log update).
+- Final-tip re-fetch verified these seven Blob SHAs at that commit:
+  - docs/academy/15A-adc-sampling-and-conversion-foundations.md — c3945a4c0605d78c6e258809c1d7d6280f158aed
+  - docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md — 84a097e8bf49b369a00e97462eb5dbd1487bb02e
+  - memory/PROJECT_STATE.md — 2f9cb1afb773cab55f68933c85a3f02b67a1bfbc
+  - docs/SESSION_CLOSEOUT.md — fb12a8cee941037cda4dec6bfa19c8c89dbe0cc5
+  - docs/ONE_BUTTON_OPERATOR_LOOP.md — 6a2a2d237a2aeecb853ffed903fd8a656473fea1
+  - docs/academy/SOURCE_REVIEW_REGISTER.md — 25bcc612dd7214a4a20dc326426cb2fa74ac5a6d
+  - memory/SESSION_2026-12-08_LIVE_REFRESH_17.md — 65057f3075771e6b1e4c541fc3ee4c750105be9e
+- Exact-head Actions lookup for 5174593faa53cbdec477b6ccaa2ffb2f4a2193f0: Push run 48033611673 was queued at run lookup; one jobs inspection returned 9 jobs, several in progress, with PWR-model-validation completed successfully. The pull_request lookup returned no run. No polling and no final CI success claim.
+- The following closeout-only commit is intended to record this checkpoint. Its own exact-head Push/PR CI must be looked up once after commit and reported separately; do not transfer the 5174593 CI state to it.
