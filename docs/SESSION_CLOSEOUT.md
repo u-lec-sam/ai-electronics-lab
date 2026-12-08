@@ -878,3 +878,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - ADC mapping candidates IA=A0, IB=B0, IC=C0, VBUS=A1 only; all other settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no physical or local-device actions.
 - Final tip and final Blob SHAs are recorded in memory/SESSION_2026-12-08_LIVE_REFRESH_16.md after sequential writes and final re-fetch.
+
+
+## Live refresh #17 — 2026-12-08
+
+- main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 HEAD 3c0b5c79c31cc3615a978b0dca4a1273c40fe26b (1,963 ahead / 2 behind); PR #4 HEAD e24134876728467a15a8d512511eb3c2ee1813e5 (150 ahead / 3 behind). Both Open/Draft/Unmerged. All 11 branch heads are listed in memory/SESSION_2026-12-08_LIVE_REFRESH_17.md. No merge/rebase.
+- PR #3 Push 48032797970 pending / no jobs returned; PR #3 pull_request 48032808243 in progress at one-time inspection, 8/9 jobs completed successfully and MNA compare still running. PR #4 Push 48004195004 success 2/2; PR #4 pull_request 48004204452 success 2/2. KiCad install/ERC/DRC steps skipped for PR #4 because no KiCad files changed. No polling.
+- Academy 15A Section 21 adds source/filter/acquisition co-design, charge-sharing intuition, channel memory, amplifier recovery, filter delay and switching disturbance separation. Hypothetical values only.
+- Official TI-only PDF/HTML retrieval remains TOC/index only; Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 actual rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Exact final SHA, Blob SHAs and final-head CI must be appended after final re-fetch and one-time CI lookup.
