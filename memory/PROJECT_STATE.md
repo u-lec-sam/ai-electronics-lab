@@ -3689,3 +3689,13 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - TI official-only retry still provides TOC/index metadata only. Actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Always render separate adjacent Run next task and Copy for new chat controls using the same canonical continuation prompt.
+
+
+## 2026-12-08 — latest live refresh (PR #3 HEAD 7d5b3b8)
+
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0` Open/Draft/Unmerged; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` Open/Draft/Unmerged; 11 branches.
+- Exact-head PR #3 Push `47990655098` SUCCESS 9/9; PR `47990662933` IN PROGRESS (8/9 success; MNA compare still running at one-time inspection). PR #4 Push/PR SUCCESS 2/2; main Push SUCCESS 2/2. No polling.
+- Official TI-only Chapter 16 retrieval remains blocked at delivery: TOC/index metadata only; direct page opens fail. Actual prose, figures 16-12–16-18 artwork and table field rows 16-35–16-69 NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Added Korean Academy supplement `docs/academy/15A-adc-sampling-and-conversion-foundations.md`, with general ADC principles and explicit separation from F28003x-specific settings. Linked from Academy README and Chapter 15.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Always render adjacent Run next task and Copy for new chat controls with identical canonical prompt.
