@@ -903,3 +903,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
   - memory/SESSION_2026-12-08_LIVE_REFRESH_17.md — 65057f3075771e6b1e4c541fc3ee4c750105be9e
 - Exact-head Actions lookup for 5174593faa53cbdec477b6ccaa2ffb2f4a2193f0: Push run 48033611673 was queued at run lookup; one jobs inspection returned 9 jobs, several in progress, with PWR-model-validation completed successfully. The pull_request lookup returned no run. No polling and no final CI success claim.
 - The following closeout-only commit is intended to record this checkpoint. Its own exact-head Push/PR CI must be looked up once after commit and reported separately; do not transfer the 5174593 CI state to it.
+
+
+## Final closeout — 2026-12-09 ADC education and TI retrieval
+
+- Parent checkpoint: 0a8a49d2c64f31dc4f0a993c7d78cf6119c77ee6; project-state checkpoint commit: ee97b6da71c8b5d2c3ade5085fce59c5c779fd64.
+- Added Korean ADC Academy Sections 11–14 for aperture jitter, filter order/Q/group delay, acquisition settling interaction and complete uncertainty budgeting.
+- Added official TI retrieval retry details and refreshed the canonical operator prompt. TI Chapter 16 body, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED; no unsupported ADC settings were inferred.
+- Parent exact-head CI at ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48: Push 48185507236 and pull_request 48185520434 SUCCESS, 9/9 jobs each. These results do not apply to later documentation commits.
+- Branch enumeration at refresh: 10 refs total (9 agent + main). PR #3 1,988 ahead / 2 behind; PR #4 150 ahead / 3 behind. Both Open/Draft/Unmerged; no merge/rebase.
+- All design gates remain: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
+- Exact resulting HEAD and CI are recorded after final re-fetch; no polling.
