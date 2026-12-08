@@ -563,3 +563,20 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Continue official TI-only acquisition; only actual reviewed Chapter 16 pages can unblock ADC register decisions. If unavailable, keep the blocker and do not sign off.
 - Re-fetch every changed file, verify Blob SHAs and final branch/PR HEADs, then inspect exact-head Push/PR CI once. No polling; no merge/rebase.
+
+
+## 2026-12-08 — session closeout: TI Rev.C index-only evidence
+
+### GitHub
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `e9a444befa60a400a893b2a8eb479b8c70d6d6db`; PR #4 `fa1b14895af60f9eb7db62fdd91e0bb40847989b`. PRs Open/Draft/Unmerged. Ten branches enumerated; no merge/rebase.
+- PR #3 Push `47977214127`: In Progress, 8 jobs success, MNA compare In Progress. PR `47977217665`: In Progress, 8 jobs success, scaffold In Progress.
+- PR #4 Push `47977236486` and PR `47977245247`: run-list In Progress, jobs 2/2 success each; KiCad CLI install/ERC/DRC skipped. Main Push `47047728894`: success 2/2; KiCad steps skipped. One-button/recursive branch pairs success 2/2; KiCad steps skipped. Historical auxiliary failures/cancellations and unavailable job lists are in SOURCE_REVIEW_REGISTER. Every run/job list inspected once; no polling.
+
+### TI retrieval
+- Product page confirms exact SPRUIW9C Rev.C PDF/HTML options. TI-hosted PDF search index returns TOC page 70, including Table 16-35–16-69 titles/page locators and Figure 16-12–16-18 captions/page locators.
+- This is TOC/index metadata only. Actual Chapter 16 prose, figure artwork and register field descriptions were not retrieved. Direct official PDF page opens (1876, 1881, 1916), localized PDF open and cloud download failed. No verified alternate TI HTML chapter/GUID. No guessed endpoint, unofficial copy or other MCU family.
+- TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+### Safety and next action
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Continue official TI-only retrieval; only actual reviewed Chapter 16 pages can unblock ADC register decisions. After all documentation writes, re-fetch every file, verify Blob SHA and final branch/PR HEAD, then inspect exact-head Push/PR CI once. No polling, merge or rebase.
