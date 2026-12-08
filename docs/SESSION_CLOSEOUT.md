@@ -365,3 +365,16 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Safety boundary maintained: NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
 
 **Next:** obtain a usable official TI delivery path for the actual ADC Chapter 16 pages, then retrieve current branch HEAD SHAs through a GitHub API action that returns refs before attributing CI results to current heads.
+
+
+
+## 2026-12-08 — current session closeout: exact-head CI passed, TI ADC body still blocked
+
+- Refreshed current PR metadata and branch compare. main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `da2f1730901c05f82a359281d8f0e16ad21243db` (1,804 ahead / 2 behind); PR #4 HEAD `756e397184505533df6524f93a48c27413cfe6ec` (86 ahead / 3 behind). Both Open/Draft/Unmerged. No merge/rebase.
+- PR #3 exact-head Push `47956929278` and PR `47956936112` completed success; all nine jobs passed in each. PR #4 exact-head Push `47956955707` and PR `47956968793` completed success; scaffold passed, KiCad CLI installation/ERC/DRC were skipped because no KiCad files changed. Each run and job list inspected once; no polling.
+- Official TI SPRUIW9C Rev.C TOC locators: Chapter 16 p.1849; Figures 16-12/13 pp.1876/1877; Figures 16-14–18 pp.1878–1881; `ADCSOCPRICTL` Table 16-44 p.1930; `ADCSOC0CTL` Table 16-51 p.1951. These are TOC facts only.
+- Official PDF extraction still exposes technical body only through Chapter 3 / printed p.200. TI product page lists PDF and HTML formats, but HTML/document-viewer route and direct ADC-page opening fail; direct screenshot at page index 1875 fails; direct official download fails DNS/network resolution. No actual ADC Chapter 16 prose, requested figure artwork, or register field semantics retrieved. TRM review OPEN / NOT SIGNED OFF.
+- Candidate-only mappings and all TBD ADC clock/SOC/priority/ACQPS/trigger/data-path constraints unchanged. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN. Preserve SPRSP61C Rev.C and Figure 6-45 preconditions.
+- Safety boundary maintained: NO-CHARGE / NO STACK / NO POWER; no local device, external contact or physical/hardware activity.
+
+**Next:** continue only TI-official delivery routes for actual Chapter 16 content; keep review open unless primary evidence is retrieved and checked. Maintain exact-head CI checks once per session, no polling.
