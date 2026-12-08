@@ -576,3 +576,52 @@ V(0+) ≈ (C_SH·V_prev + C_S·V_new) / (C_SH + C_S)
 6. 버퍼를 쓸 경우 안정성·부하 구동·settling 검증 근거
 
 AEL-002 설정 보류: IA=A0, IB=B0, IC=C0, VBUS=A1은 후보만 유지한다. ADC 입력 모델의 실제 수치, SOC 순서, ADC clock, resolution/mode, acquisition window, trigger, priority, interrupt 및 DMA/ISR은 공식 F280039C 근거가 확인될 때까지 TBD다. 본 절은 장치 독립 교육이며 회로·레지스터 설정을 승인하지 않는다.
+## 14. 오차 예산: 허용오차, 표준불확도, worst-case를 구분하기
+
+측정 오차를 한 숫자로 합치기 전에 각 항목의 성격을 분리한다.
+
+- **보증 한계 / 허용오차**: 데이터시트가 보장하는 최대·최소 범위. 분포가 주어지지 않으면 곧바로 표준편차로 취급하지 않는다.
+- **표준불확도 u(x)**: 측정량 x의 표준편차에 대응하는 불확도 표현. 독립적인 항목은 감도계수와 함께 RSS(root-sum-square)로 결합할 수 있다.
+- **Worst-case bound**: 모든 오차 항목이 불리한 방향으로 동시에 놓이는 경계 분석. RSS와 다른 목적이며, 서로 대체하지 않는다.
+- **Bias와 random variation**: 보정으로 제거 가능한 일정한 offset과 반복 측정에서 달라지는 잡음을 구분한다.
+
+### 14.1 분압기 비율의 불확도 전파 예
+
+분압기 비율 k = R_B / (R_T + R_B), ADC 입력 전압 V_ADC = k V_IN으로 둔다. 저항값의 작은 변화에 대한 감도계수는
+
+∂k/∂R_B = R_T / (R_T + R_B)^2
+
+∂k/∂R_T = -R_B / (R_T + R_B)^2
+
+이다. R_T와 R_B의 표준불확도가 서로 독립이라고 가정하면
+
+u(k) = sqrt[(∂k/∂R_B · u(R_B))^2 + (∂k/∂R_T · u(R_T))^2]
+
+이고, V_IN과 k도 독립이라고 가정할 때
+
+u(V_ADC) = sqrt[(k · u(V_IN))^2 + (V_IN · u(k))^2]
+
+로 근사할 수 있다. 상관관계가 있으면 공분산 항을 포함해야 하며, 이 RSS 식을 그대로 적용하면 안 된다.
+
+**교육용 수치 예시(실제 AEL-002 부품 선정 아님):** R_T=R_B=10 kΩ, 각 저항 허용오차 ±1%이고, 이 허용오차 안에서 값이 균일 분포한다고 추가 가정한다. 그러면 각 표준불확도는 u(R)=100 Ω/√3=57.7 Ω이고, k=0.5이다. 각 감도계수의 절댓값은 25 µ/Ω이므로 u(k)≈0.00204 (분압비 절대 표준불확도)이다. 즉 분압비 0.5에 대한 상대 표준불확도는 약 0.408%다.
+
+같은 저항 허용오차의 독립적인 최악 조합을 별도로 계산하면 R_B=10.1 kΩ, R_T=9.9 kΩ일 때 k≈0.505이고 반대 조합에서는 k≈0.495다. 따라서 분압비의 worst-case 편차는 약 ±0.005다. 이 ±0.005와 RSS 결과 0.00204는 서로 다른 질문에 답하는 값이며, 하나를 다른 하나 대신 사용하지 않는다.
+
+이 예시에는 ADC offset/gain/INL, reference 오차, 입력 누설, 획득 정착, 열 드리프트, PCB 누설, 센서 오차 및 보정 잔차가 포함되지 않았다. 실제 예산에서는 각 항목의 정의·조건·분포·상관관계·온도 범위·대역폭을 추적해야 한다.
+
+### 14.2 AEL-002 측정 오차 예산 템플릿
+
+| 항목 | 기록할 값 | 결합 원칙 |
+|---|---|---|
+| 센서 gain/offset | 조건이 명시된 보증 한계 또는 교정 결과 | bias와 random을 분리 |
+| 분압 저항 비율 | 실제 저항·공차·온도계수·추적성 | 상관관계 포함한 민감도 전파 |
+| AFE 증폭기 | offset, bias current, gain error, noise, drift | 조건별 max와 noise density 구분 |
+| ADC reference | initial accuracy, drift, noise, loading | system reference path 전체 검토 |
+| ADC core | offset, gain, INL, noise, quantization | 데이터시트 정의와 측정 조건 유지 |
+| Sampling/settling | source impedance, acquisition interval, channel step | dynamic error로 별도 평가 |
+| PCB/environment | leakage, contamination, thermal gradient, EMI | 환경·레이아웃 조건 명시 |
+| Calibration | standard uncertainty, residual, temperature coverage | calibration uncertainty와 residual 분리 |
+
+모든 항목에 대해 provenance class와 출처·revision·page/table·조건을 연결한다. DATASHEET_MAX를 표준불확도로 변환하려면 분포 가정이 필요하며, 그 가정을 문서화한다.
+
+**AEL-002 설정 보류:** 본 절의 저항 예시는 교육용이다. IA=A0, IB=B0, IC=C0, VBUS=A1은 후보만 유지하고 모든 ADC·AFE 실부품값 및 설정은 승인된 근거가 확보될 때까지 TBD다.
