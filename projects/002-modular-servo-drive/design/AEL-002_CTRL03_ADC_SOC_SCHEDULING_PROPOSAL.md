@@ -673,3 +673,12 @@ Direct TI PDF page opens at #page=1876, #page=1881 and #page=1916 failed; the lo
 **Disposition unchanged:** SPRUIW9C Rev.C ADC review **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets ADCINT flag on SOC0 EOC (CPU propagation depends on PIE configuration). Candidate channel map only: IA=A0, IB=B0, IC=C0, VBUS=A1. All remaining ADC settings stay TBD: SOC numbers, priority/arbitration, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, interrupt mode/selection, overflow handling, DMA/ISR ownership, VBUS cadence and PWM deadline. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**. No configuration is signed off from TOC data.
 
 **NO-CHARGE / NO STACK / NO POWER**. No local-device or hardware activity.
+
+
+## 2026-12-08 — TI source retry #3: no ADC scheduling promotion
+
+Official TI PDF search/index retrieval for the requested ADC register descriptions again returned only TOC page 70. It identifies Table 16-35 ADCCTL1 (p.1916), 16-36 ADCCTL2 (p.1918), 16-37 ADCBURSTCTL (p.1919), 16-38–16-43 interrupt registers (pp.1921–1928), 16-44 ADCSOCPRICTL (p.1930), 16-45–16-50 SOC control/status (pp.1932–1948), 16-51–16-66 ADCSOC0CTL–ADCSOC15CTL (pp.1951–1981), and 16-67–16-69 event registers (pp.1983–1988). Exact searches for ADCCTL1, ADCINTSEL1N2, ADCSOCPRICTL and ADCSOC0CTL returned index/TOC text only. Figure 16-12–16-18 search results were captions/page locators, not artwork. Actual Chapter 16 prose, diagrams and register field rows remain unavailable. Direct TI PDF page opens at 1876/1916 and the official HTML viewer failed; no verified alternate TI endpoint/GUID found.
+
+**No engineering setting is inferred from TOC metadata.** Keep SPRUIW9C Rev.C **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 conditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets flag on SOC0 EOC (CPU propagation depends on PIE configuration). IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC configuration remains TBD, including SOC numbers, priority, SYSCLK, PRESCALE, ACQPS, trigger source/phase, interrupt pulse/selection/overflow, DMA/ISR ownership and PWM deadline. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access or hardware activity.
