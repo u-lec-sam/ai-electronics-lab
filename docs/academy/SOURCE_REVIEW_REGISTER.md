@@ -2098,3 +2098,31 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Post-write one-time exact-head Actions lookup for documentation commit `af6f9cd836a7f54fe85f103c166d56fe36034c6f` returned no Push or PR workflow runs; combined status returned zero contexts. No polling was performed. Do not claim CI success for that documentation commit.
 - Source routes checked: official TI product page `https://www.ti.com/product/TMS320F280039`, official SPRUIW9C PDF search result `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`, official HTML viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9`, and official SPRSP61C datasheet search results. Search snippets are not a substitute for page-level extraction.
 - Status remains TRM OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — live refresh and official TI PDF extraction audit (current session)
+
+### GitHub state and exact-head validation
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `agent/ael-002-48v-modular-servo-brief` HEAD `4d2455b69ddafdfc968b2e1e47aa07735756c236`; PR #4 `agent/mandatory-session-closeout` HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`. Both PRs Open/Draft/Unmerged; no merge/rebase.
+- Enumerated all 11 branch refs; all report `protected=false`.
+- Latest compare: PR #3 1,911 ahead / 2 behind / 199 files; PR #4 150 ahead / 3 behind / 11 files.
+- Exact-head Actions runs and jobs each inspected once, no polling: main Push `47047728894` SUCCESS 2/2; PR #3 Push `48013978883` SUCCESS 9/9; PR #3 PR `48013988743` SUCCESS 9/9; PR #4 Push `48004195004` SUCCESS 2/2; PR #4 PR `48004204452` SUCCESS 2/2. All listed jobs completed successfully, including KiCad jobs for both PR #3 and PR #4.
+- Combined commit-status API has zero contexts for all three exact SHAs; record separately from Actions results.
+
+### Official TI-only SPRUIW9C Rev.C investigation
+- Opened TI-hosted PDF through two official indexed variants: `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` and `https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ts=1781643365273`. The latter extraction reports 13,456 lines, but visible body still reaches only Chapter 3 / printed page approximately 150; the Chapter 16 content is not included in extracted body. Earlier extraction variant reported 10,116 lines and likewise stopped far before Chapter 16.
+- Confirmed Chapter 16 TOC metadata: starts printed p.1849; 16.1 p.1850; 16.2 p.1853; 16.3 p.1856–1858; SOC examples 16.4 pp.1859–1861; ADC timing 16.12 pp.1875–1877; register tables begin 16-35 at p.1916 and continue through Table 16-69 p.1988. Figure 16-12 and 16-13 captions are at pp.1876–1877. These are TOC/caption locators only.
+- PDF find operations on the 13,456-line extraction return Chapter 16 headings and register-table names only; `ACQPS` and target body phrases do not occur in extracted text. Thus no Chapter 16 prose or register field rows were extracted.
+- Screenshot requests for PDF page indices 1875 and 1915 returned inaccessible/internal errors. Do not treat page indices as evidence of page artwork. No guessed URL/GUID/page endpoint and no nonofficial/other-MCU substitution.
+- Official TI Driverlib F28003x ADC module guide search result states the `sampleWindow` parameter is in SYSCLK cycles, with 1–512 cycle range, at least one ADCCLK cycle and a datasheet minimum-ns requirement. This is official supporting collateral but does not replace SPRUIW9C Chapter 16 text or authorize a selected ACQPS. Record as collateral only, not as TRM table content.
+- TI SPRSP61C Rev.C Table 6-18 remains a separate datasheet cross-check for tSH=(ACQPS+1) SYSCLK cycles and approximately 5 ns pre-end sample-capacitor capture; not TRM evidence and not configuration approval.
+- Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual fields/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+
+### Academy and design boundary
+- Updated this evidence note in the Korean-first ADC foundations lesson 15A as an explicit source-status update; general sampling theory remains distinct from device-specific facts.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 as candidate-only. All other ADC settings TBD, including SOC, clock/prescale, resolution/mode, ACQPS, trigger/phase, priority, interrupt and DMA/ISR.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### Next action
+Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level content. If the official artifact remains inaccessible, keep the blocker explicit and proceed only with Korean general ADC fundamentals, never device-specific bitfields or settings inferred from TOC or adjacent MCU documents.
