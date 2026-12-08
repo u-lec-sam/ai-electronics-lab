@@ -388,3 +388,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - TI-only route retry confirms the official product page lists SPRUIW9C Rev.C PDF and HTML, while the PDF and HTML reader routes did not expose Chapter 16. Only TOC locators were available; actual ADC prose, Figures 16-12–16-18 artwork and field descriptions remain unreviewed. No nonofficial source or other MCU family was substituted.
 - Keep TRM review **OPEN / NOT SIGNED OFF**; preserve ADC candidate-only mappings and all timing/register TBDs; OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — exact-head CI completion and official TI ADC access boundary
+
+- Live GitHub refs: `main` `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `24d733aa16aa970daf23c131fbc4840c0a124d33` (1,812 ahead / 2 behind); PR #4 HEAD `0fc70d232a320e55b3155b92e7a4bcfbe6d1933f` (92 ahead / 3 behind). Both PRs Open/Draft/Unmerged. No merge/rebase.
+- PR #3 exact-head Push `47961547234` and PR `47961554503`: completed success, all 9 jobs each. Both KiCad jobs ran and passed CLI, netlist, hierarchical ERC, DRC-if-board, and disposable-copy C11 diagnostics. Other model/regression/probe jobs passed.
+- PR #4 exact-head Push `47961572305` and PR `47961581129`: completed success. Scaffold passed; KiCad CLI install/ERC/DRC steps were skipped due no KiCad file changes. This is not AEL-002 CAD verification.
+- TI official product page confirms SPRUIW9C Rev.C PDF/HTML, dated 2024-03-28. TI-hosted PDF extraction still exposes only the TOC and technical content through printed p.200; Chapter 16 body, Figures 16-12–16-18 artwork and ADC register field semantics remain unavailable. Direct TI HTML viewer, direct HTML path and regional TI PDF path returned access/internal errors. No unofficial source or other MCU family substituted.
+- TRM review stays **OPEN / NOT SIGNED OFF**. Preserve candidate-only ADC mappings and all clock/SOC/priority/ACQPS/trigger/data-path/deadline TBDs. OPAx320 `SBOM437G Rev.G` unavailable, transient **BLOCKED / NOT RUN**. Preserve SPRSP61C Rev.C and Figure 6-45 preconditions.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
