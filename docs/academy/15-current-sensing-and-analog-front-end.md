@@ -1418,3 +1418,8 @@ No actual ADC prose, Figures 16-12–16-18 artwork, or field descriptions have b
 - Preserve SPRSP61C Rev.C verified facts and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only. SYSCLK, PRESCALE, SOC assignments, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline remain TBD.
 - OPAx320 SBOM437G Rev.G remains unavailable: BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## ADC 표본화 기초 보충 자료
+
+ADC의 표본화·양자화·S/H 정착·aliasing·채널 시간차·PWM 이벤트 시간축의 기초는 [보충 강의 15A](15A-adc-sampling-and-conversion-foundations.md)를 참조한다. 해당 자료는 일반 원리이며 F28003x의 특정 레지스터 설정을 확정하지 않는다.
