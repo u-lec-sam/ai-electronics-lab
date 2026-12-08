@@ -3937,3 +3937,16 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC configuration TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
 - Exact final commit and changed Blob SHAs are recorded in memory/SESSION_2026-12-08_LIVE_REFRESH_13.md after final re-fetch verification.
+
+
+## Final verification checkpoint — refresh #13 pre-closeout tip
+
+- Verified PR #3 branch tip before this closeout append: f7a43fd3664936cefb0faaba77a74457298b62b2. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #4 remains e24134876728467a15a8d512511eb3c2ee1813e5.
+- Re-fetched five updated files at that tip. Blob SHAs:
+  - 15A lesson: 4cccafa9c04d58fcab78c69231567b4f2da51a8b
+  - TI delivery audit: 0a16a58b3c1c54274f58d7a0849390edb0cedd19
+  - PROJECT_STATE: 5ba3cb3a5b56c3f93272af5839899288e37ea8ce
+  - SESSION_CLOSEOUT: dff989894b140bcf8d482a98b9098a30277f0eac
+  - SESSION_2026-12-08_LIVE_REFRESH_13: d53f6fbc666088341ff260916f809fbb6a275e75
+- Exact SHA f7a43fd3664936cefb0faaba77a74457298b62b2 had no Push or pull_request workflow runs surfaced at the one-time lookup. No polling. No CI result is inferred.
+- The final sequential session-log commit and its exact-head CI are checked separately after this note.
