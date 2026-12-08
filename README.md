@@ -185,3 +185,12 @@ PR #3 is at ab9f77b38f8eb55abd5880f40f4ad0b0b469548f (Open/Draft/Unmerged, 1,619
 - Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
 - At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
 - Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.
+
+
+## 2026-12-08 — live repository checkpoint
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3: `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0` (Open/Draft/Unmerged); PR #4: `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` (Open/Draft/Unmerged). Eleven branch refs verified. No merge/rebase.
+- Exact-head PR #3 Push `47990655098`: SUCCESS 9/9. PR `47990662933`: IN PROGRESS at one-time inspection, 8/9 jobs successful and `resistive-zero-event-mna-compare` still running. No polling.
+- Exact-head PR #4 Push/PR `47985440667`/`47985447504`: SUCCESS 2/2 each. main Push `47047728894`: SUCCESS 2/2.
+- Official TI-only retry still does not expose SPRUIW9C Rev.C ADC Chapter 16 body, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field rows. TRM OPEN / NOT SIGNED OFF. ADC settings remain TBD except candidate-only IA/IB/IC/VBUS mappings.
+- New Korean Academy companion: `docs/academy/15A-adc-sampling-and-conversion-foundations.md`; general theory only, no MCU-specific setting is inferred.
+- OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
