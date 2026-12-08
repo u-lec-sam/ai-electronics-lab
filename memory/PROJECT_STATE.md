@@ -483,3 +483,34 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 
 
 - Closeout verification after the documentation update: branch HEAD is now `4f9e7f5792628d99b8f443605751373ffede57da`; all three edited files were re-fetched at that branch and their Blob SHAs/content markers matched the write results. PR #4 now points to this exact HEAD. Exact-SHA Push and PR workflow-run listings returned no runs at the one-time check; this new documentation commit's CI is **NOT YET AVAILABLE / NOT VERIFIED**. No polling was performed. Do not inherit the preceding HEAD's green CI as evidence for this commit.
+
+
+## 2026-12-08 — continuation from requested HEAD 02bb86f2: exact-head CI and official TI route recheck
+
+### Live GitHub baseline
+- User-supplied continuation SHA `02bb86f2e7ea22836d93a114a417cc42983310c7` was confirmed as the current `agent/mandatory-session-closeout` branch and PR #4 HEAD.
+- `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `6b88061d171a69b123dc68657e3b832cf505b7c5`, Open / Draft / Unmerged.
+- PR #4: `02bb86f2e7ea22836d93a114a417cc42983310c7`, Open / Draft / Unmerged.
+- All 11 branches were enumerated. No merge or rebase. Combined commit-status contexts were empty for both PR heads; workflow runs below are the available CI evidence.
+
+### Exact-head CI — one inspection per run and job list; no polling
+- PR #3 Push `47972700908` and PR `47972709765`: completed success; all 9/9 jobs successful on the exact PR #3 SHA. KiCad job completed CLI setup, custom symbol/footprint library checks, netlist export, hierarchical ERC, board DRC-if-present, and disposable-copy C11 footprint diagnostics. Scaffold, power-model, MNA, Lian, zero-event, QRR, post-QRR and RK4 jobs all passed.
+- PR #4 Push `47974486766` and PR `47974494379`: completed success; both 2/2 jobs successful on exact PR #4 SHA. Scaffold passed. KiCad job itself concluded success, but Install KiCad CLI, ERC and DRC steps were explicitly skipped because no KiCad files changed. This is not AEL-002 CAD validation.
+- Every run and its jobs were inspected once. No polling. CI does not establish physical/electrical safety or product readiness.
+
+### Official TI SPRUIW9C Rev.C retrieval boundary
+- Rechecked the official TI TMS320F280039C product page. It lists SPRUIW9C Rev.C as a User Guide but does not expose a usable separate HTML chapter destination in the retrieved page.
+- The official TI PDF `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` remains indexable for its TOC. Search/find results locate ADC Chapter 16 at printed p.1849; Figures 16-12–16-18 at pp.1876–1881; Tables 16-35–16-69 at pp.1916–1988. These are locator/title metadata only, not actual figure artwork or register field descriptions.
+- Reopening the official PDF at printed pp.1876 and 1930 returned an internal access error. The currently extracted PDF text still ends at printed p.200 / Chapter 3 (13,172 extracted lines); it does not contain Chapter 16 body. No actual Chapter 16 prose, requested figure artwork, or Table 16-35–16-69 field descriptions were retrieved or reviewed.
+- No alternate verified TI page-delivery endpoint was found. No guessed endpoint, unofficial copy, community mirror, or other MCU family was used. Keep TRM review **OPEN / NOT SIGNED OFF**.
+
+### Engineering state and next task
+- Preserve SPRSP61C Rev.C verified facts and Figure 6-45 preconditions.
+- ADC mapping candidates only: `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`. All other ADC settings remain TBD; do not infer clocks, SOC numbering, priority, ACQPS, trigger timing, PWM phase, VBUS cadence, DMA/ISR path or deadline.
+- OPAx320 `SBOM437G Rev.G` remains unavailable: **BLOCKED / NOT RUN**.
+- Highest-priority next task: continue official TI-only acquisition of the actual Rev.C Chapter 16 pages through a verified TI delivery route; if unavailable, preserve the blocker and do not sign off. After actual retrieval, review prose, Figures 16-12–16-18 and every Table 16-35–16-69 field description against the source before changing ADC proposal or source register.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### Closeout status
+- This record is a documentation/memory update on PR #4 only; it does not alter `main` or PR #3. Re-fetch all changed files, verify their Blob SHAs and resulting branch/PR HEAD, then inspect exact-head Push/PR CI once each. Do not poll and do not inherit older-head CI.
