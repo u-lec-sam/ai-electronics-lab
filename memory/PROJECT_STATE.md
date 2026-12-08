@@ -3658,3 +3658,13 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — mandatory Run / Copy continuation controls
+
+- User requirement reaffirmed: every substantive project progress response must end with two separate, adjacent controls. **Run next task** submits the canonical continuation prompt to the current conversation; **Copy for new chat** copies the exact same prompt to the clipboard. Neither is optional and neither substitutes for the other.
+- Audit found the dual-control contract in the PR #3 branch's `docs/ONE_BUTTON_OPERATOR_LOOP.md`, but the current `main` copy still had the older single-button wording. The PR #3 file also contained one later sentence that weakened copy to optional; that contradiction has been corrected.
+- Operator-contract correction commit: `40e1798f7b59969d8ea6345f5e142df8759fbb55`. Verified operator-loop blob: `63755cffc4be2f47b44b7ab55a1b7b349eadaa20`.
+- PR #3 now points to the correction commit and remains Open/Draft/Unmerged. PR #4 remains Open/Draft/Unmerged. No merge/rebase.
+- Exact-head Push and pull_request workflow lookups for the documentation commit returned no runs. CI is **NOT OBSERVED / NOT VERIFIED** for this docs-only head; do not transfer prior-head success.
+- Actual response implementation must call `GenUI.issueNewTurn(prompt)` for Run next task and `GenUI.copy(prompt)` for Copy for new chat, with one identical canonical prompt string.
