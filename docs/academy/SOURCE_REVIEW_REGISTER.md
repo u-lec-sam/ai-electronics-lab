@@ -2180,3 +2180,10 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI HTML viewer route https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 returns outline-only Chapter 16 entries (turn995993view0, turn137860view0).
 - Fresh TI searches turn196762search0 through turn196762search3 remain TOC/index excerpts. Direct PDF page opens at pp.1876 and 1916 failed (turn303023view1, turn303023view2).
 - Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows not retrieved. TRM OPEN / NOT SIGNED OFF. Do not infer register settings.
+
+
+## 2026-12-09 — ADC source and acquisition settling education
+
+- Expanded docs/academy/15A-adc-sampling-and-conversion-foundations.md with a first-order source-impedance/sample-capacitor settling model, full-scale step and half-LSB educational bound, channel-to-channel memory effect, external RC filter/acquisition interaction, driver amplifier large-signal settling, and an integrated filter/acquisition/timing workflow.
+- Clearly separated filter group delay, acquisition residual settling error and aperture timing jitter as distinct effects and budget items.
+- All numerical examples are explicitly educational models, not F280039C specifications. No ADC clock, sample capacitor, switch resistance, ACQPS, SOC priority or trigger timing was inferred. Official SPRUIW9C Rev.C evidence gate remains open.
