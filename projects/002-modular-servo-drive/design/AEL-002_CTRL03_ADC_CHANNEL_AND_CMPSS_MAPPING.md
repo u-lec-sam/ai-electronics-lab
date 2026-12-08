@@ -101,3 +101,28 @@ No SOC number, priority, SYSCLK, ADCCLK, PRESCALE, ACQPS, reference mode, trigge
 TI SPRSP61C Rev.C Table 6-12 (printed p.126) says ADC clock is per module, while trigger source and acquisition-window duration are per SOC; TI warns that differing these settings between ADC modules could make them asynchronous. Therefore matching ePWM trigger labels alone does not establish matched sample apertures. For the IA/IB/IC multi-module candidate, require evidence for module clock configuration, each SOC's trigger, ACQPS, module synchronization procedure and idle/pending conditions before calling it simultaneous. The exact TRM §16.13.1/§16.13.3 body remains to be extracted; no zero-skew statement is approved.
 
 The same datasheet's Figure 6-45 SOC0→SOC1 sequence is conditional on no other pending/converting SOC and a round-robin pointer selecting SOC0. tLAT is distinct from tEOC and tINT; early result reads return stale previous data. See Academy Chapter 15 and the source register for the complete timing table and caveats.
+
+
+## 2026-12-08 — SPRUIW9C Rev.C official TI delivery retry (TOC verified; Chapter 16 body still blocked)
+
+### Official-source route evidence
+- TI's official TMS320F280039C product page lists the exact TMS320F28003x Technical Reference Manual (Rev. C), dated Mar 28, 2024, with both PDF and HTML format options: https://www.ti.com/product/TMS320F280039C (retrieved page lines 285–293).
+- The canonical official PDF is https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. The TI-hosted localized delivery route was also opened: https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fja-jp%252FTMS320F280039C&ts=1777074874780. Its extraction exposes the front matter/TOC and early Chapter 3 body, but the retrieved text ends at printed page 198 (10,116 extracted lines); it does not include the Chapter 16 body at printed page 1849 onward.
+- TI product page establishes that an HTML rendition is offered, but the attempted exact TI viewer path https://www.ti.com/document-viewer/lit/html/SPRUIW9C returned an internal access error. No usable chapter-page URL or per-page HTML route was exposed. This is a failed access attempt, not proof that no TI HTML file exists.
+- Direct PDF opens at printed pages 1876 and 1930 and screenshot at zero-based page index 1875 returned internal access errors. Do not infer or fabricate document GUIDs, split-PDF paths, asset IDs or other endpoints.
+
+### Verified TOC metadata only (not engineering content)
+- Chapter 16 ADC starts at printed p.1849. TOC sections list SOC principle, configuration, trigger operation, acquisition window, ADC input models, channel selection, conversion priority, burst mode, EOC/interrupt operation, timing, synchronous operation, acquisition duration and simultaneous sampling (TOC lines 500–568).
+- Figures 16-12–16-18 captions/page locators are listed at printed pp.1876–1881: early interrupt timing, late interrupt timing, basic synchronous operation, multiple trigger sources, uneven SOC numbers, asynchronous trigger overflow and synchronous equivalent non-overlapping conversions (TOC lines 2173–2179). Artwork itself was not retrieved.
+- Tables 16-35–16-69 titles/page locators are listed at printed pp.1916–1988 (TOC lines 4574–4608). This does not expose any register field bit, access type, reset value or description. The requested field descriptions remain NOT RETRIEVED.
+- TI source: TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C, revised March 2024. Treat the TOC as navigation metadata only; do not derive ADC settings from it.
+
+### Engineering disposition
+- TRM remains **OPEN / NOT SIGNED OFF**. Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field descriptions NOT RETRIEVED.
+- Preserve SPRSP61C Rev.C facts and Figure 6-45 assumptions/preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All other ADC settings remain TBD; no SOC, priority, ADC clock/prescale, ACQPS, interrupt mode, trigger phase or DMA/ISR choice is promoted.
+- OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+- No unofficial copies, mirrors, non-TI sources or other MCU families were used. No endpoint/GUID invented.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### Next action
+Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapter 16 text, figures and register-field tables; review all requested material against the Rev.C source before updating the ADC proposal or approving any configuration. If access remains unavailable, retain this blocker and keep all settings TBD.
