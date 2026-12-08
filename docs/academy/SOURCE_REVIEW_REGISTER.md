@@ -2008,3 +2008,14 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live refresh at PR #3 HEAD 40777f45
+
+- Refreshed live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `40777f45e1f802245615f020ae0edd83c8a08c13` (Open/Draft/Unmerged); PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` (Open/Draft/Unmerged). Eleven branch refs enumerated. No merge/rebase.
+- Exact PR #3 HEAD CI inspected once: Push run `47988857391` was In Progress; eight of nine jobs completed success, with `resistive-zero-event-mna-compare` still In Progress. PR run `47988864212` completed SUCCESS, 9/9 jobs. Do not claim Push completion or poll.
+- Exact PR #4 HEAD CI: Push `47985440667` and PR `47985447504` SUCCESS, 2/2 jobs each. main Push `47047728894` SUCCESS, 2/2.
+- Other branch exact-head CI inspected once. Historical failures/cancellations remain on ch07, ci-closeout, ci-diagnostic, ci-fixes2, ci-fixes and mna-event-heartbeat branches; the one-button and recursive-bootstrap branches have successful 2/2 Push and PR runs. See session closeout for run/job detail. No polling.
+- Official TI-only search result `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` exposes Figure 16-12–16-18 captions: early/late 12-bit interrupt timing (pp.1876–1877), basic synchronous operation (p.1878), multiple trigger sources (p.1879), uneven SOC numbers and asynchronous trigger overflow (p.1880), and synchronous-equivalent non-overlapping conversions (p.1881). TI index also lists Tables 16-35–16-69 (ADCCTL1 through ADCEVTSEL) at pp.1916–1988. This is TOC/index metadata only.
+- Targeted TI-only searches for ADCCTL1/ADCPWDNZ, ADCSOC0CTL, acquisition window and Chapter 16 prose returned no actual Rev.C field rows or chapter body. Direct TI PDF page opens and direct download remain inaccessible; extracted PDF body stops at Chapter 3 / printed p.200. Actual Chapter 16 prose, figure artwork and field rows remain NOT RETRIEVED. No guessed endpoints/GUIDs, unofficial sources or other MCU families used.
+- TRM OPEN / NOT SIGNED OFF. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
