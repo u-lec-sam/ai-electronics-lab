@@ -535,3 +535,11 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Direct official PDF opens at printed pages 1857, 1876 and 1916 fail with access errors. The previously observed HTML chapter GUID route also fails. No guessed endpoint/GUID, unofficial mirror or other MCU family used.
 - Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
 - Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC setting TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+## 2026-12-09 — official PDF extraction retry #2
+
+- The exact official Rev.C PDF URL now opens through the web document reader as a TI-hosted PDF, confirming literature number SPRUIW9C and revision history October 2021–March 2024. The reader exposes 13,148 extracted lines, but its accessible body currently reaches only printed page 147 (Chapter 3); it does not expose Chapter 16 pages 1849–2026.
+- TI PDF index extraction confirms Figure 16-12 Early Interrupt 1876; Figure 16-13 Late Interrupt 1877; Figure 16-14 Basic Synchronous Operation 1878; Figure 16-15 Multiple Trigger Sources 1879; Figure 16-16 Uneven SOC Numbers 1880; Figure 16-17 Trigger Overflow 1880; Figure 16-18 Non-Overlapping Conversions 1881. These are index captions/page locators, not figure artwork.
+- The TI index confirms Tables 16-35–16-69 names and pages 1916–1988, but searching the actual field-table title resolves only to the index. No field/access/reset/description row content surfaced. ACQPS string search also returned no match in the exposed PDF body.
+- The official HTML viewer remains a navigation outline. The TI product page confirms the Rev.C TRM listing. No nonofficial source, guessed GUID or other MCU family used.
+- Status remains actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
