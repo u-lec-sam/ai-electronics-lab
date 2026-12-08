@@ -424,3 +424,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Clicking the surfaced TOC link id 162 returned the same observed official GUID route and same TOC. No new section GUID or body route was exposed. No speculative URL was constructed.
 - Official TI references observed in this refresh: https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 .
 - Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. No ADC configuration inferred.
+
+## 2026-12-08 live refresh #13 — official PDF extraction boundary rechecked
+
+- The exact official TI canonical PDF URL was surfaced by TI-domain search and opened successfully as a PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTMS320F280039C&ts=1780282951894#page=70 .
+- The PDF extraction available from that official response contains 13,041 lines but reaches only printed page 198 (Chapter 3, System Control and Interrupts). It does not expose Chapter 16 body text. This is a retrieval/extraction boundary, not evidence that the manual lacks Chapter 16.
+- The official PDF TOC is now confirmed directly from the opened PDF: Chapter 16 starts at printed p.1849; 16.3.3 ADC Acquisition (Sample and Hold) Window and 16.3.4 ADC Input Models are listed at p.1857; Figures 16-12–16-18 are listed at pp.1876–1881; Tables 16-35–16-69 are listed at pp.1916–1988. These are locator/caption metadata only.
+- Find operations against the opened PDF matched the Chapter 16 TOC and figure/table index entries, not the actual body. Screenshot attempts at PDF zero-based pages 1875 and 1915 returned internal access errors. No artwork or field rows were extracted.
+- The official HTML viewer root and observed GUID routes still render the TOC. No page-specific Chapter 16 HTML route or asset link was observed. No GUID or URL was guessed.
+- Current status remains: actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Next retrieval route: continue only from a TI product/document link or a verified TI-hosted page/asset surfaced by the official product page or document itself. Do not treat search-indexed TOC excerpts as source body.
