@@ -580,3 +580,20 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 ### Safety and next action
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Continue official TI-only retrieval; only actual reviewed Chapter 16 pages can unblock ADC register decisions. After all documentation writes, re-fetch every file, verify Blob SHA and final branch/PR HEAD, then inspect exact-head Push/PR CI once. No polling, merge or rebase.
+
+
+## 2026-12-08 — session closeout #3
+
+### Repository / CI
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `bc63321026b83eef3d356126654bd7431626b5a1`; PR #4 `d3b2a484a3cf0e1f62fa3048d9f05662ba300ce5`. Both PRs Open/Draft/Unmerged. Eleven branches refreshed; no merge/rebase.
+- PR #3 Push `47977834704`: In Progress, 8 jobs success and MNA compare in progress. PR `47977839179`: In Progress, 7 jobs success, MNA compare/scaffold in progress. PR #4 Push `47977855733` and PR `47977863095`: completed success 2/2 each, KiCad CLI/ERC/DRC skipped. Main Push `47047728894`: success 2/2, KiCad steps skipped. one-button/recursive-bootstrap Push/PR pairs success 2/2; KiCad steps skipped. Historical failures/cancellations documented in SOURCE_REVIEW_REGISTER.
+- Each surfaced run and jobs list inspected once; no polling. No-job cancelled runs unavailable, not passes.
+
+### TI source state
+- Official TI PDF index returns TOC page 70 with Table 16-35–16-69 names/page locators only; target term searches return TOC/index text only. Figures 16-12–16-18 captions/locators only; artwork unavailable. Direct TI PDF opens at pp.1876/1916 and official HTML viewer failed. No verified alternate TI delivery route/GUID; none invented.
+- Actual Chapter 16 prose, figures and register field descriptions remain NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+### Safety / next step
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
+- Continue official TI-only source retrieval; review actual pages before ADC decisions. After writes, re-fetch changed files, verify Blob SHA and final branch/PR HEADs, then inspect exact-head Push/PR once; no polling. Do not merge/rebase.
