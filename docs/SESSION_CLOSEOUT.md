@@ -690,3 +690,12 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; every other ADC setting TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Next action: continue official TI-supported navigation/delivery only; if no verifiable chapter artifact is exposed, retain the explicit retrieval blocker and proceed with Korean-first general ADC fundamentals without claiming device-specific register semantics.
 - Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — additional official TI search and post-write CI visibility
+
+- Additional searches were restricted to TI-owned domains. The SPRUIW9C Rev.C search results again expose the ADC Chapter 16 TOC, Figure 16-12–16-18 captions and Table 16-35–16-69 names/page locators only; no actual Chapter 16 prose, figure artwork or ADC register field/bit/access/reset rows were surfaced. Do not substitute the older F2802x/F2803x guide or other MCU-family documents returned by broad indexing.
+- A separate TI-hosted SPRSP61C Rev.C datasheet search result exposes Table 6-18: the S+H duration is (ACQPS + 1) SYSCLK cycles, individually configurable per SOC, and the sample capacitor value is captured approximately 5 ns before the end of the S+H window. This is a datasheet timing cross-check only, not retrieval of the SPRUIW9C Chapter 16 text or register table; it does not select ACQPS or authorize any ADC configuration.
+- Post-write one-time exact-head Actions lookup for documentation commit `af6f9cd836a7f54fe85f103c166d56fe36034c6f` returned no Push or PR workflow runs; combined status returned zero contexts. No polling was performed. Do not claim CI success for that documentation commit.
+- Source routes checked: official TI product page `https://www.ti.com/product/TMS320F280039`, official SPRUIW9C PDF search result `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`, official HTML viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9`, and official SPRSP61C datasheet search results. Search snippets are not a substitute for page-level extraction.
+- Status remains TRM OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
