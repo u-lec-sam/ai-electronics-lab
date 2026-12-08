@@ -459,3 +459,34 @@ TI의 F280039C 제품 페이지에서 SPRUIW9C Rev.C 문서가 PDF와 HTML 두 �
 - TI official HTML output remains outline-only; actual Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. No nonofficial or other-MCU substitution.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; TRM OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 11. 센서 스케일링과 오차 전파 — 장치 독립 예제
+
+ADC가 읽는 값은 대개 센서의 물리량 자체가 아니라 AFE가 변환한 전압이다. 따라서 ADC 코드의 불확도와 센서·저항·증폭기의 오차를 분리한 뒤 최종 물리량으로 전파해야 한다.
+
+### 11.1 저항 분압기의 이상 모델
+
+상단 저항을 \(R_T\), 하단 저항을 \(R_B\), 입력 전압을 \(V_{in}\)이라 하면 무부하 이상 모델은
+
+\[
+V_{ADC}=V_{in}\frac{R_B}{R_T+R_B},\qquad V_{in}=V_{ADC}\frac{R_T+R_B}{R_B}
+\]
+
+이다. 실제 회로에서는 ADC 입력 부하, 저항 허용오차와 온도계수, 필터 커패시터, 보호소자 누설, PCB 오염 및 buffer 입력 특성을 추가로 검토해야 한다. 이 식은 특정 회로의 값이나 부품 선택을 승인하지 않는다.
+
+### 11.2 불확도 전파
+
+일반적인 변환 관계를 \(y=f(x_1,x_2,\ldots,x_n)\)라 두면, 작고 독립적인 표준 불확도에 대한 1차 근사 합성 표준 불확도는
+
+\[
+u_y\approx\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}u_{x_i}\right)^2}
+\]
+
+로 계산할 수 있다. 입력 오차가 상관되어 있으면 공분산 항을 포함해야 한다. 데이터시트의 최대 허용오차를 독립 랜덤 오차처럼 RSS 합산해서는 안 되며, 최악값 보증이 필요한 한계에는 별도의 worst-case 분석을 사용한다.
+
+### 11.3 설계 기록 체크리스트
+
+각 오차 항목에 (1) 근거 문서와 조건, (2) 단위, (3) 최대값인지 표준불확도인지, (4) 상관관계, (5) 보정 가능 여부, (6) 최종 물리량 환산 민감도를 기록한다. ADC reference, offset/gain, INL/DNL, quantization, source settling, AFE gain/offset, sensor accuracy를 하나의 숫자로 뭉개지 않는다.
+
+이 절은 장치 독립 교육 내용이다. AEL-002의 IA/IB/IC/VBUS 후보 핀, SOC, ADC clock, resolution/mode, acquisition window, trigger, priority, interrupt 또는 DMA/ISR 설정은 승인하지 않는다.
