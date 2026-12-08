@@ -372,3 +372,12 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Tried the official TI TMS320F280037 product-folder documentation index and the official standard/Japan HTML viewer paths. Product page confirms the Rev.C TRM document listing, but did not yield a usable chapter link through the available reader. The official PDF TOC remains extractable; Chapter 16 body and requested figure artwork remain inaccessible. No field semantics were obtained.
 - ADC technical sign-off remains **OPEN / NOT SIGNED OFF**. Candidate mappings and TBD timing/priority/register constraints are unchanged. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
 - Safety remains **NO-CHARGE / NO STACK / NO POWER**; no local device, external contact or physical/hardware activity.
+
+
+## 2026-12-08 — post-write exact-head CI and TI extraction boundary
+
+- Following the seven-file update, PR #3 HEAD `2e7ec56e4665c1399804d582da7eb0b6d62ff78e` had Push `47956125112` queued and PR `47956127739` in progress; only PWR model validation had completed successfully at the single inspection, with the remaining jobs in progress.
+- PR #4 HEAD `5e4bb87f37ea332cd2ff376fb6715155f402f213` had Push `47956146512` pending with no jobs and PR `47956156033` queued with KiCad/scaffold in progress.
+- Each run and job list was inspected once; no polling. No failure reported at inspection. These are pre-closeout documentation-update heads; subsequent writes require new exact-head CI inspection.
+- Official TI PDF extraction contains 13,148 lines but readable technical content ends at printed page 200 in Chapter 3; ADC Chapter 16 starts at printed page 1849 per the same official TOC. The requested ADC chapter text, figures and field descriptions remain absent. Product-folder metadata lists both PDF and HTML, but the available HTML reader route did not expose a usable chapter URL.
+- TRM review remains **OPEN / NOT SIGNED OFF**. Preserve ADC candidate-only mappings, TBD timing/configuration values, unavailable OPAx320 source status and **NO-CHARGE / NO STACK / NO POWER**.
