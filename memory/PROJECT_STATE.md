@@ -3679,3 +3679,13 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every ADC timing/configuration value TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Next: continue official TI-only delivery retrieval without guessed URLs/GUIDs; meanwhile improve Korean-first ADC sampling/AFE learning material and safe design traceability without promoting unverified device settings.
 - User interaction contract: always render both separate adjacent controls, Run next task and Copy for new chat, with identical canonical prompt.
+
+
+## 2026-12-08 — refreshed live checkpoint (PR #3 HEAD 3c63c18)
+
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `3c63c18aea5a6c4e517eb870ea759e357ecf7121` Open/Draft/Unmerged; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` Open/Draft/Unmerged. All 11 branch refs refreshed. No merge/rebase.
+- Exact-head CI: PR #3 Push `47989609232` SUCCESS 9/9 and pull_request `47989617538` SUCCESS 9/9. PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each. main Push `47047728894` SUCCESS 2/2.
+- Auxiliary branch outcomes were inspected once with job lists; historical failures/cancellations are preserved in `docs/SESSION_CLOSEOUT.md`. No polling.
+- TI official-only retry still provides TOC/index metadata only. Actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Always render separate adjacent Run next task and Copy for new chat controls using the same canonical continuation prompt.
