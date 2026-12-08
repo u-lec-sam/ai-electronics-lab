@@ -1669,3 +1669,12 @@ Next: obtain actual TI TRM Chapter 16 body/figures through a verifiable primary-
 ```text
 Continue AI Electronics Lab autonomously from the actual latest GitHub state. Refresh main, PR #3/#4, all branch heads, active docs and exact-head Push/PR CI once; inspect each run and its jobs once only, no polling. Do not merge or rebase either PR. Continue official TI-only retrieval of the actual TMS320F28003x SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 register field definitions. Do not guess endpoints/GUIDs or use unofficial sources/other MCU families. If unavailable, record the precise delivery limitation without inventing ADC semantics. Keep TRM OPEN / NOT SIGNED OFF; preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. Continue Korean-first Engineering Academy and safe AEL-002 engineering/documentation in parallel. Re-fetch changed GitHub files and verify Blob SHAs, branch/PR HEADs and exact-head CI before claiming completion. NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
 ```
+
+
+## 2026-12-08 — current live checkpoint at HEAD 40777f45
+
+- Live main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3: `40777f45e1f802245615f020ae0edd83c8a08c13` Open/Draft/Unmerged; PR #4: `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` Open/Draft/Unmerged; 11 branches enumerated.
+- Exact-head PR #3 PR CI `47988864212` SUCCESS 9/9. Push CI `47988857391` In Progress at one-time job inspection (8/9 success, MNA compare in progress). Exact-head PR #4 Push/PR success 2/2 each; main Push success 2/2. No polling.
+- Official TI-only search reconfirmed TOC captions for Figures 16-12–16-18 and Table 16-35–16-69 locators. Actual Chapter 16 prose, artwork and field rows remain NOT RETRIEVED; direct PDF page access/download unavailable; no guessed endpoint/GUID or cross-family substitution. TRM OPEN / NOT SIGNED OFF.
+- Preserve Figure 6-45 preconditions; IA/IB/IC/VBUS candidates only; all other ADC configuration TBD; OPAx320 BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
+- Always present the two distinct adjacent controls. Both use the identical canonical continuation prompt below.
