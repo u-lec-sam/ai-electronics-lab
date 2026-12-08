@@ -1979,3 +1979,13 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Chapter 16 prose NOT RETRIEVED; figure artwork NOT RETRIEVED; field rows NOT RETRIEVED. Do not substitute other TI MCU families or unofficial sources. TRM **OPEN / NOT SIGNED OFF**.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device or hardware activity.
+
+
+## 2026-12-08 — SPRUIW9C Rev.C delivery-boundary and live CI review
+
+- Official TI PDF route `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` was opened through the TI-hosted search result. The extracted document is truncated: 13,287 lines and ends at printed page 196 (Chapter 3), not at the ADC chapter. This does not provide Chapter 16 body content.
+- Official TI TOC extraction confirms Chapter 16 starts at p.1849; Figures 16-12–16-18 are located at pp.1876–1881; Tables 16-35–16-69 are located at pp.1916–1988. These are locator/caption metadata only. No actual requested figure artwork or field rows were obtained.
+- TI PDF opens with page anchors at pp.1876/1916/1930/1951 remain inaccessible; official HTML viewer route also remains inaccessible. No guessed endpoint/GUID, unofficial source or other MCU family used. TRM remains **OPEN / NOT SIGNED OFF**.
+- Live exact-head CI on PR #3 HEAD `1812c72d47a110b9ef43de4ad3361bdadb4b12ca`: Push run `47979659072` and PR run `47979668178` both completed success. Push jobs inspected once: all nine jobs successful, including KiCad netlist export, hierarchical ERC, DRC, and disposable-copy C11 diagnostics. PR run completed success; do not transfer to later SHAs.
+- `IA=A0`, `IB=B0`, `IC=C0` and `VBUS=A1` remain candidate-only. All other ADC settings remain TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+- Access date: 2026-12-08. No electrical, physical or hardware sign-off is implied. **NO-CHARGE / NO STACK / NO POWER**.
