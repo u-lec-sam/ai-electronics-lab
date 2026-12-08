@@ -2204,3 +2204,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Equations state assumptions and units. RSS is restricted to independent standard uncertainties; covariance is required for correlated inputs. Worst-case limits, calibration residuals, datasheet guaranteed maxima, typical values and measured distributions remain distinct.
 - No MCU-specific clock, ADC jitter, sample capacitor, switch resistance, acquisition window, filter value or SOC setting inferred. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only; all other ADC settings TBD.
 - Education only; no physical measurement, energization, motor drive, flashing or HIL.
+
+## 2026-12-09 — source access boundary clarification
+
+- TI official PDF web-reader access improved: PDF metadata and TOC/index lines are readable, but the exposed extracted body stops at printed page 147, before Chapter 16 (starts p.1849). Figure 16-12–16-18 and Table 16-35–16-69 references are index-only. This is not actual technical-content retrieval.
+- Do not infer register field semantics, reset values, access type or ADC configuration from table names or captions. Preserve TRM OPEN / NOT SIGNED OFF.
+- Device-independent ADC theory in Academy Sections 11–14 remains educational, not an F280039C setting source.
