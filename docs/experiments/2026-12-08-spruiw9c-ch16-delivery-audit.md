@@ -1,0 +1,28 @@
+# 2026-12-08 — SPRUIW9C Rev.C ADC Chapter 16 delivery audit
+
+## Objective
+Retrieve and review the actual official TI SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions without using unofficial sources, other MCU families or guessed endpoints.
+
+## Official TI evidence inspected
+1. TI product page for TMS320F280039C lists the exact F28003x Technical Reference Manual Rev.C with PDF and HTML options, dated 2024-03-28: https://www.ti.com/product/TMS320F280039C.
+2. Canonical official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+3. TI-hosted localized PDF retrieval opened successfully: https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fja-jp%252FTMS320F280039C&ts=1777074874780. Its current extraction contains 10,116 lines and reaches early Chapter 3 / printed p.198; the Chapter 16 body is not present in extracted content.
+4. TI product page's HTML option was followed up by attempting https://www.ti.com/document-viewer/lit/html/SPRUIW9C; the exact page was inaccessible through the current retrieval route. Do not assume another GUID or alternate endpoint.
+5. Direct opens at printed pp.1876 and 1930 and PDF screenshot at zero-based pageno 1875 failed with internal access errors.
+
+## What was retrieved (TOC metadata only)
+- Chapter 16 begins at printed p.1849. The TOC lists its ADC configuration, SOC, priority, burst, EOC/interrupt, PPB, OSDETECT, power-up, calibration, timing and synchronous operation sections.
+- Figures 16-12–16-18 are indexed at printed pp.1876–1881. Captions cover 12-bit early/late interrupt timing and synchronous/asynchronous operation cases. No actual figure artwork was retrieved.
+- Tables 16-35–16-69 are indexed at printed pp.1916–1988. No register bit/field rows, access types, reset values or descriptions were retrieved.
+
+## Result
+**BLOCKED — NOT SIGNED OFF.** Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field descriptions NOT RETRIEVED. TOC locators are not evidence for ADC configuration.
+
+## Engineering hold points
+- Preserve SPRSP61C Rev.C facts and Figure 6-45 assumptions: SOC0/SOC1 same trigger, no other pending/converting SOC, round-robin pointer selects SOC0 first, ADCINTSEL sets the flag at SOC0 EOC. These preconditions must not be generalized.
+- IA=A0, IB=B0, IC=C0 and VBUS=A1 are candidate-only. Every other ADC setting remains TBD.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local device, physical work, assembly, routing, power, motor drive, flashing, HIL or hardware test.
+
+## Next step
+Continue official TI-only acquisition through verified product/document delivery. If a TI-hosted HTML or page-specific delivery link becomes verifiably available, retrieve the actual source pages and review them. Otherwise preserve the blocker and do not approve SOC, clock, prescale, ACQPS, trigger, priority, interrupt or DMA settings.
