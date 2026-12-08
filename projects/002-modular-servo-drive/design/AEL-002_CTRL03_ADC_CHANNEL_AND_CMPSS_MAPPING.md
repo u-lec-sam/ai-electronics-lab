@@ -126,3 +126,14 @@ The same datasheet's Figure 6-45 SOC0→SOC1 sequence is conditional on no other
 
 ### Next action
 Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapter 16 text, figures and register-field tables; review all requested material against the Rev.C source before updating the ADC proposal or approving any configuration. If access remains unavailable, retain this blocker and keep all settings TBD.
+
+
+## 2026-12-09 — multichannel aperture-skew review gate
+
+The device-independent Academy Section 15 now separates trigger time, sampling aperture and result-ready time. A common trigger is not evidence of identical sampling apertures. For phase-current channels, the timing-error model is Δi ≈ (di/dt)Δt; actual Δt and operating-point |di/dt| require source-backed bounds before an error budget can be closed.
+
+- IA=A0, IB=B0 and IC=C0 remain candidate-only.
+- VBUS=A1 remains candidate-only and shares the ADC-A candidate module with IA=A0; do not assume simultaneous aperture on that module.
+- Cross-module synchronization, trigger delivery skew, SOC ordering/priority, acquisition timing and result-consumption sequence remain TBD pending actual SPRUIW9C Rev.C prose, Figures 16-12–16-18 and Tables 16-35–16-69.
+- This is an analytical review addition only; no SysConfig, firmware, schematic, PCB or component value changed.
+- TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
