@@ -1473,7 +1473,7 @@ OPAx320 SBOM437G Rev.G remains inaccessible; no substitute; full OPA320/ADC tran
 
 ### Actual next-turn execution control
 
-The chat's **Next Task Execute** control must submit the next operator-loop prompt as a new conversation message (not merely copy it). Keep a separate copy-only control if useful; never label a copy-only control as execution. This interface control is not a GitHub Actions workflow dispatch and must not imply background execution.
+The chat must always show both **Run next task** and **Copy for new chat** as separate adjacent controls, using the identical canonical prompt. Run next task submits a new conversation message; Copy for new chat only copies that text. Both are mandatory on every substantive project response. Neither control is a GitHub Actions workflow dispatch or background execution.
 
 
 ## 2026-12-07 final continuation checkpoint — official TRM discovery
@@ -1653,3 +1653,19 @@ Next: obtain actual TI TRM Chapter 16 body/figures through a verifiable primary-
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — mandatory dual-control correction and verified state
+
+- User requirement: both controls are mandatory and distinct on every substantive project progress response: **Run next task** submits the canonical prompt to the current conversation; **Copy for new chat** copies the exact same prompt for transfer to a new chat. A copy-only control is never an execution control.
+- Audit result: this dual-control requirement already existed in the PR #3 branch version of this file (Korean operating contract, including the adjacent-button rule), but it was absent from the current `main` version. A later English paragraph incorrectly weakened the copy control to optional ("if useful"), creating a contradictory instruction. The wording is corrected here; no user instruction withdrew the two-control requirement.
+- Response rendering contract: put the two separate controls at the bottom, adjacent, with no intervening prose. Use one identical prompt string for both `GenUI.issueNewTurn(prompt)` and `GenUI.copy(prompt)`. Do not show only one button.
+- Current verified repository state for this checkpoint: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 branch HEAD before this documentation correction `14fbfe5a12540f94f53540950f61798d95b1e6fe`; PR #3 Open/Draft/Unmerged; PR #4 HEAD `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`, Open/Draft/Unmerged. Do not merge or rebase.
+- Exact-head CI at PR #3 SHA `14fbfe5a12540f94f53540950f61798d95b1e6fe`: PR run `47987988198` completed SUCCESS, 9/9 jobs. Push run `47987980757` had completed-success jobs plus four jobs still in progress at the one-time jobs inspection; do not claim Push CI complete. No polling.
+- The canonical prompt for both controls is the block below. Keep it identical in the actual two UI controls.
+
+### Canonical continuation prompt for both controls — 2026-12-08
+
+```text
+Continue AI Electronics Lab autonomously from the actual latest GitHub state. Refresh main, PR #3/#4, all branch heads, active docs and exact-head Push/PR CI once; inspect each run and its jobs once only, no polling. Do not merge or rebase either PR. Continue official TI-only retrieval of the actual TMS320F28003x SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 register field definitions. Do not guess endpoints/GUIDs or use unofficial sources/other MCU families. If unavailable, record the precise delivery limitation without inventing ADC semantics. Keep TRM OPEN / NOT SIGNED OFF; preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. Continue Korean-first Engineering Academy and safe AEL-002 engineering/documentation in parallel. Re-fetch changed GitHub files and verify Blob SHAs, branch/PR HEADs and exact-head CI before claiming completion. NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+```
