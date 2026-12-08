@@ -613,3 +613,11 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge/rebase.
 - This entry precedes the current documentation commits. Re-fetch each changed file and verify Blob SHA and resulting PR HEAD; inspect each resulting exact-head Push/PR run and job list once only. Do not poll or inherit prior-head CI.
+## 2026-12-08 — live refresh #5: CI completed; TI Rev.C delivery remains blocked
+
+- Live main HEAD `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `735737a331e6853cc4e8d482bfe05541634ab700`; PR #4 `ea906cfb2517e72d4c4b5bc0103ae32c15383ff1`. Both PRs Open/Draft/Unmerged. All 11 branches refreshed; no merge/rebase.
+- PR #3 exact-head Push `47978969883` and PR `47978973616`: success 9/9 each, including netlist export, hierarchical ERC, DRC and C11 disposable-copy diagnostics. PR #4 Push `47978988817` and PR `47978998321`: success 2/2 each, but KiCad install/ERC/DRC skipped. main Push `47047728894`: success 2/2, KiCad steps skipped.
+- One-button and recursive-bootstrap Push/PR pairs success 2/2; auxiliary historical branch failures/cancellations are recorded in SOURCE_REVIEW_REGISTER. All surfaced runs and job lists inspected once; no polling.
+- Official TI TOC results: page 35 lists Figure 16-12–16-18 captions/pages; page 70 lists Table 16-35–16-69 titles/pages. Direct TI PDF page opens and download failed. Actual Chapter 16 prose, artwork and field rows remain NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
