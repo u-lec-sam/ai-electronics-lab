@@ -466,3 +466,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - The new official TI TOC result corroborates the printed-page index, not device configuration. Do not infer ADC clock, mode, resolution, acquisition window, trigger, SOC order/priority, interrupt, DMA or ISR settings from it.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Next: continue only with TI-hosted observed document routes and actual returned section-body content; otherwise keep the blocker explicit and continue device-independent Korean ADC education.
+
+
+## 2026-12-08 live refresh #16 — TI-only retrieval retry
+
+- Re-opened the official TI-hosted SPRUIW9C Rev.C PDF. It is identified as SPRUIW9C, October 2021, revised March 2024. The currently exposed PDF extraction has 13,148 lines and includes the TOC/index.
+- Official TI extraction confirms Table 16-35 ADCCTL1 (p.1916), 16-36 ADCCTL2 (p.1918), 16-37 ADCBURSTCTL (p.1919), 16-38..50 interrupt/SOC tables, 16-51..66 ADCSOC0CTL..ADCSOC15CTL, and 16-67..69 ADC event register field-description tables (p.1983..1988). These are table titles and page numbers only, not field rows, access types or reset values.
+- Official figure index confirms Figures 16-12 through 16-18 captions and printed pages 1876..1881. This does not expose their artwork.
+- Searches within the extracted TI PDF for “ADCCTL1 Register Field Descriptions”, “16.15.3 ADC_REGS” and the early-interrupt figure caption return only TOC/index content. Direct opens of the TI-hosted PDF at printed pp.1876, 1881 and 1916 returned inaccessible/internal-error responses. No page artwork, body section or table field row was obtained.
+- No guessed split PDF, asset URL, GUID, or non-TI copy used. No other MCU family substituted. Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
+- Official evidence: TI PDF extraction ref turn884463view0; TOC table locator ref turn609083search24; figure-index locator ref turn609083search25. These support document identity and index locators only.
+- Do not infer ADC configuration from these indexes. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
