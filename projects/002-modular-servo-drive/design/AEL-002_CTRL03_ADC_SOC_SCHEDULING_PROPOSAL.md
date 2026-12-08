@@ -696,3 +696,12 @@ Exact PR #3 HEAD `735737a331e6853cc4e8d482bfe05541634ab700` now has completed Pu
 TI official PDF TOC page 35 lists Figure 16-12–16-18 captions/pages (1876–1881); TOC page 70 lists Table 16-35–16-69 names/pages (1916–1988). Actual prose, figure artwork and register field rows remain unavailable. Direct TI PDF page opens and download failed; no alternate verified TI route. TRM remains **OPEN / NOT SIGNED OFF**.
 
 No ADC settings promoted: IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. SOC assignment, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt pulse/selection/overflow, DMA/ISR ownership, VBUS cadence and PWM deadline remain TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-08 — official TRM delivery check (no configuration promotion)
+
+- The official TI SPRUIW9C Rev.C PDF search/open route exposes TOC metadata but its extracted content ends at printed p.196 (Chapter 3). Chapter 16 pages are not present in the retrieved body. TOC locators only: Chapter 16 p.1849; Figures 16-12–16-18 pp.1876–1881; Tables 16-35–16-69 pp.1916–1988.
+- Therefore no Chapter 16 prose, requested figure artwork, or Table 16-35–16-69 bit/access/reset/description rows have been reviewed. Do not treat TOC captions or page numbers as register evidence. TRM review remains **OPEN / NOT SIGNED OFF**.
+- No ADC configuration is promoted: `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` are candidate mappings only; SOC assignment, priority, ADC clock/prescale, ACQPS, trigger source/phase, interrupt behavior, DMA/ISR and timing budget remain TBD.
+- Preserve the SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer selects SOC0 first; ADCINTSEL flags on SOC0 EOC (CPU interrupt delivery still depends on PIE configuration).
+- OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**. **NO-CHARGE / NO STACK / NO POWER**; no hardware test or physical action.
