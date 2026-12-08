@@ -211,7 +211,7 @@ class RepositoryContractTests(unittest.TestCase):
             "status api discrepancy",
             "actions workflow-run endpoint",
             "zero status contexts",
-            "exact-head actions ci",
+            "exact-head actions workflow runs",
         ):
             with self.subTest(text=required):
                 self.assertIn(required, branch_map)

@@ -739,3 +739,13 @@ PR #3 successful stages include F280039C symbol electrical pin types, 100PZ pack
 - PR #3 new documentation commit `0843d005e8969268ac655eaf9153ab61d0509ef9`: exact-head Push `48002738397` and PR `48002745263` are in progress at one-time inspection. Jobs endpoint inspected once for each run; several jobs remain in progress. No polling; do not claim CI success.
 - Next PR #4 documentation commit must be checked against its own exact-head CI; no parent result transfers.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live refresh #8 closeout and regression repair
+
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `baddd4dc69dc0cfa0cd2d49549d30cc6b421f454`; PR #4 `ddff4d877179b54d5832e54fb15c202ef7ab72ee`. PRs remain Open/Draft/Unmerged. 11 branches, all unprotected in listing. Divergence: PR #3 1,907 ahead / 2 behind / 199 files; PR #4 149 ahead / 3 behind / 11 files.
+- Exact-head Actions: main Push `47047728894` SUCCESS 2/2; PR #3 Push `48003212129` SUCCESS 9/9; PR #3 PR `48003217365` IN_PROGRESS (8/9 jobs success; MNA compare in progress); PR #4 Push `48002947258` FAILURE and PR `48002955734` FAILURE. Jobs inspected once, no polling.
+- PR #4 failure diagnosis from failed scaffold job logs: new regression assertion expected `exact-head actions ci`, but branch-state document used `exact-head actions workflow runs`. This single assertion failed; 11 other tests passed. KiCad job succeeded with checks skipped because no KiCad files changed.
+- Corrective commit updates the assertion to the canonical documented phrase. Its exact-head Push/PR CI must be checked independently; no parent CI transfer. Combined commit status pending/zero contexts is separate from Actions runs.
+- TI: official PDF/HTML source identity verified; current PDF extraction only reaches printed p.186 and HTML exposes TOC. Chapter 16 body, Figures 16-12–16-18 artwork, Tables 16-35–16-69 rows remain unavailable through current extraction. TRM OPEN / NOT SIGNED OFF.
+- NO-CHARGE / NO STACK / NO POWER; no local access, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

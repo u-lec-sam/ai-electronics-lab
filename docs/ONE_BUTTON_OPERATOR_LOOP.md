@@ -628,3 +628,9 @@ Continue AI Electronics Lab autonomously from actual live GitHub state. Latest v
 Continue official TI-only retrieval of actual TMS320F28003x SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions. Latest TI-only searches reconfirmed TOC/index locators but not body/artwork/field rows; direct PDF page opens fail and exact HTML href/GUID remains unexposed. Do not invent endpoints or use nonofficial/other-MCU substitutes. Keep TRM OPEN / NOT SIGNED OFF. Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 
 Continue Korean-first Academy and safe AEL-002 documentary engineering. Re-fetch every changed file and verify Blob SHAs and final refs. Inspect resulting exact-head Push/PR CI once; no polling. Report exact commit, branch, Blob SHA, CI state, unfinished work and next action. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — CI regression wording correction
+
+- CI evidence is documented with the phrase `exact-head actions workflow runs` in `docs/BRANCH_STATE_AND_PERSISTENCE.md`.
+- Regression tests must assert the canonical phrase actually stored in the governing document, not a near-synonym invented by the test author. This mismatch caused PR #4 Push and PR checks to fail even though the underlying CI reporting evidence was present.

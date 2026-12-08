@@ -661,3 +661,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - **Status API discrepancy:** GitHub combined commit-status endpoint returned `pending` with zero status contexts for main, PR #3 and PR #4, while the Actions workflow-run endpoint returned completed/success for the exact same SHAs. Report the exact Actions runs as successful and separately disclose the empty combined-status response; do not collapse these distinct interfaces into one status.
 - These runs validate only the exact SHAs above. PR #4 has no KiCad artifact validation, and PR #3's CAD checks do not prove electrical pin-type sign-off, completed PCB layout, hardware behavior or safety.
 - PR #4 governance changes remain **PR-BRANCH PERSISTED / MAIN NOT INTEGRATED**. The main ref remains unchanged. NO merge/rebase.
+
+
+## 2026-12-08 — live refresh #8 and CI failure diagnosis
+
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `baddd4dc69dc0cfa0cd2d49549d30cc6b421f454`; PR #4 `ddff4d877179b54d5832e54fb15c202ef7ab72ee`. Both PRs Open/Draft/Unmerged. Eleven branches enumerated; all returned unprotected. PR #3 is 1,907 ahead / 2 behind / 199 files; PR #4 is 149 ahead / 3 behind / 11 files. No merge/rebase.
+- Exact-head Actions workflow runs/jobs inspected once, no polling: main Push `47047728894` SUCCESS 2/2; PR #3 Push `48003212129` SUCCESS 9/9; PR #3 pull_request `48003217365` IN_PROGRESS at snapshot (8 jobs success, `resistive-zero-event-mna-compare` in progress); PR #4 Push `48002947258` FAILURE; PR #4 pull_request `48002955734` FAILURE.
+- PR #4 failure root cause retrieved from failed scaffold job logs (job IDs `147262219913` and `147262249920`): only new test `test_ci_reporting_distinguishes_actions_runs_from_commit_status` failed because it asserted literal `exact-head actions ci`, while the evidence document correctly used `exact-head actions workflow runs`. All other 11 tests passed. KiCad job succeeded; install/ERC/DRC were skipped because no KiCad files changed. This is a test/document wording defect introduced by our last change, not a hardware or KiCad failure.
+- Corrective change: update the regression assertion to the actual canonical wording `exact-head actions workflow runs`; preserve assertions for `status api discrepancy`, `actions workflow-run endpoint`, and `zero status contexts`. New commit CI must be checked independently; do not inherit parent results.
+- GitHub combined commit-status API continues to return pending with zero contexts for these refs; this is distinct from Actions workflow-run conclusions.
+- **PR-BRANCH PERSISTED / MAIN NOT INTEGRATED**. NO merge/rebase. NO-CHARGE / NO STACK / NO POWER.
