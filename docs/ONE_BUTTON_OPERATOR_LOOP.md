@@ -575,3 +575,10 @@ When starting a new session, re-fetch live state; do not assume these refs remai
 ### Pre-write CI snapshot (not inherited by resulting commits)
 - PR #3 Push `47977834704`: 8 jobs success, MNA comparison in progress; PR `47977839179`: 7 jobs success, MNA comparison/scaffold in progress.
 - PR #4 Push/PR `47977855733`/`47977863095`: 2/2 success each; KiCad CLI/ERC/DRC skipped. Main Push `47047728894`: success 2/2; KiCad steps skipped.
+## 2026-12-08 — canonical continuation prompt refresh #4
+
+Continue AI Electronics Lab from live GitHub state. Last verified baseline before this update: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `69f05fff53e4e6ff6b5c478c7fc16f58c9420797`; PR #4 `906b8c6dc985d21cd297812cf448abbab1d2809c`. Both PRs Open/Draft/Unmerged. Refresh main, PR #3/#4, every branch and exact-head Push/PR CI. Inspect each surfaced run and job list once only; no polling. Do not merge/rebase.
+
+Continue official TI-only retrieval of actual SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows. Current official TI search/index results expose TOC captions/page locators only; direct PDF page opens at pp.1876/1916/1930/1951 fail. Do not invent endpoints/GUIDs or use unofficial sources/other MCU families. Keep TRM **OPEN / NOT SIGNED OFF** until actual pages are retrieved and reviewed. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+Update source register, ADC proposal, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop only with verified findings. Re-fetch every changed file and verify Blob SHAs and final branch/PR HEADs. Inspect resulting exact-head Push/PR CI once; report pending/skipped/unavailable/failed honestly. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
