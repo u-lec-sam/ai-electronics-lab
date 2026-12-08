@@ -1,0 +1,338 @@
+# 보충 강의 — ADC 표본화·변환의 기초와 설계 검토법
+
+> **핵심 질문:** 연속적으로 변하는 전압을 MCU가 읽을 수 있는 숫자로 바꿀 때, 그 숫자는 어느 시각의 전압이며 얼마나 믿을 수 있을까?
+
+## 안전·적용 범위
+
+- 이 문서는 ADC의 일반 원리와 설계 검토 방법을 설명하는 교육 자료다.
+- 특정 MCU의 레지스터 의미, ADC 클록, SOC 배정, ACQPS, 변환 지연, 트리거 번호 또는 성능을 정의하지 않는다.
+- AEL-002의 실제 ADC 설정은 정확한 TMS320F28003x SPRUIW9C Rev.C 본문·그림·필드 표와 해당 데이터시트/실리콘 리비전의 확인 전까지 TBD다.
+- IA=A0, IB=B0, IC=C0, VBUS=A1은 후보 핀 매핑일 뿐 확정 배선이 아니다.
+- NO-CHARGE / NO STACK / NO POWER. 실물 보드 측정·전원 인가·모터 구동·플래싱·HIL은 이 자료의 범위가 아니다.
+
+## 학습 목표
+
+1. 표본화, 양자화, 부호화의 차이를 설명한다.
+2. ADC 코드와 입력 전압의 관계를 이상적인 모델로 계산한다.
+3. 표본/유지 회로가 왜 유한한 acquisition time을 요구하는지 설명한다.
+4. 소스 임피던스와 샘플 커패시터가 정착 오차에 미치는 영향을 계산한다.
+5. Nyquist 조건과 anti-alias filter의 역할 및 한계를 설명한다.
+6. 다중 채널 순차 표본화의 시간차와 동시 표본화의 차이를 구분한다.
+7. PWM 이벤트, ADC aperture, 변환 완료, 데이터 소비 시점을 구분한다.
+8. 데이터시트/TRM 근거가 없는 MCU별 값은 TBD로 남긴다.
+
+---
+
+## 1. 먼저 직관: 사진 한 장과 자
+
+전압은 시간에 따라 계속 변하는 파도와 같다. ADC는 파도를 매 순간 기록하지 않고, 정해진 순간에 값을 찍는다. 이 순간의 측정을 **표본화(sampling)**라고 한다.
+
+그 순간의 전압을 잠깐 저장하는 동작은 카메라가 셔터를 누르는 것과 비슷하다. ADC 내부의 표본/유지(sample-and-hold, S/H) 회로가 입력 전압을 작은 커패시터에 저장하고, 변환기가 그 값을 숫자로 바꾼다.
+
+마지막으로 연속적인 전압을 유한한 단계 중 하나로 반올림하는 과정이 **양자화(quantization)**다. 눈금이 촘촘한 자일수록 더 세밀하게 읽을 수 있지만, 자의 눈금이 촘촘하다고 측정 시점이 정확해지는 것은 아니다.
+
+ADC 결과의 품질은 적어도 다음 세 문제를 구분해야 한다.
+
+- **언제 측정했는가?** 표본 시점과 지터
+- **입력값이 제대로 저장됐는가?** S/H 정착과 source impedance
+- **숫자로 얼마나 세밀하게 표현했는가?** 분해능과 양자화 오차
+
+분해능만 높여도 다른 두 문제가 자동으로 해결되지는 않는다.
+
+## 2. 표본화·양자화·부호화
+
+### 2.1 표본화
+
+연속 시간 입력을 (v(t)), 표본 간격을 (T_s)라 하면 이상적인 표본은
+
+\[
+v[n]=v(nT_s),\qquad f_s=\frac{1}{T_s}
+\]
+
+- (n): 정수 표본 번호
+- (T_s): 표본 주기, s
+- (f_s): 표본화 주파수, Hz
+
+표본 시점이 일정하지 않고 조금씩 흔들리는 현상은 **표본 지터(sampling jitter)**다. 입력 신호의 기울기가 큰 순간에는 작은 시간 오차도 큰 전압 오차가 될 수 있다.
+
+1차 근사로
+
+\[
+\Delta v\approx\frac{dv}{dt}\Delta t
+\]
+
+이다. 따라서 ADC 정확도를 논할 때 전압 오차뿐 아니라 aperture 시점과 시간 지터도 살펴야 한다.
+
+### 2.2 이상적인 양자화
+
+이상적인 N-bit ADC는 (2^N)개의 코드 상태를 갖는다. 입력 범위가 (V_{min}\)에서 (V_{max}\)까지라면 한 코드 폭(LSB)의 이상적 크기는
+
+\[
+V_{LSB}=\frac{V_{max}-V_{min}}{2^N}
+\]
+
+이다. 이상적 반올림 양자화기의 양자화 오차는 보통 ±0.5 LSB 이내로 표현한다. 이는 이상적인 모델의 결과이며, 실제 ADC의 offset, gain error, INL, DNL, noise, reference error를 포함한 전체 오차 한계가 아니다.
+
+**가상 예제:** 입력 범위가 0~3.3 V이고 N=12라고 가정하면
+
+\[
+V_{LSB}=\frac{3.3}{4096}=0.000805664\ldots\,V
+\]
+
+즉 약 0.806 mV/code다. 이상적 반 LSB는 약 0.403 mV다. 이 숫자는 계산 연습용이며 AEL-002의 ADC 입력 범위나 분해능을 뜻하지 않는다.
+
+### 2.3 코드에서 전압을 역산할 때의 주의
+
+이상적인 unipolar ADC의 간단한 근사식은
+
+\[
+V_{in}\approx V_{min}+Code\cdot V_{LSB}
+\]
+
+이다. 그러나 실제 변환기의 endpoint 정의, 코드 전이점, 입력 범위, differential/unipolar 방식, signed representation 및 제조사 보정식에 따라 정확한 식이 달라질 수 있다. 실제 MCU 결과를 해석할 때는 해당 문서의 transfer characteristic을 사용한다.
+
+## 3. 표본/유지 회로와 acquisition time
+
+### 3.1 왜 입력 전압을 저장해야 할까?
+
+ADC가 변환하는 동안 입력 전압이 계속 움직이면 변환 중 값이 달라질 수 있다. 표본/유지 회로는 입력을 일정 순간에 샘플 커패시터에 저장해 변환기가 읽는 동안 값을 유지한다.
+
+개념적인 등가 회로는 다음과 같다.
+
+\[
+V_{source}\rightarrow R_{source}\rightarrow R_{switch}\rightarrow C_{sample}
+\]
+
+실제 회로에는 amplifier 출력 임피던스, 배선 저항·인덕턴스, 내부 스위치, 기생 커패시턴스, charge injection, reference 및 ADC 내부 구조가 더해진다. 위 회로는 정착 시간을 이해하기 위한 1차 모델이다.
+
+### 3.2 RC 정착의 일반식
+
+입력 전압이 계단처럼 바뀌고, 1차 RC 회로가 초기 오차 (V_0)에서 최종값으로 수렴한다고 가정하면 잔류 오차의 크기는
+
+\[
+|V_{error}(t)|=|V_0|e^{-t/(R_{eq}C_{eq})}
+\]
+
+이다.
+
+초기 step 크기에 대한 잔류 오차 비율을 \(\epsilon\) 이하로 만들려면
+
+\[
+t_{acq}\ge -R_{eq}C_{eq}\ln(\epsilon)
+\]
+
+가 필요하다.
+
+이상적인 N-bit ADC에서 step 크기의 반 LSB까지 정착시키는 단순 모델을 가정하면
+
+\[
+\epsilon=\frac{1}{2^{N+1}}
+\]
+
+이므로
+
+\[
+t_{acq}\ge (N+1)\ln(2)\,R_{eq}C_{eq}
+\]
+
+가 된다.
+
+**중요한 한계:** 이 식은 단순 1차 RC와 step 입력을 가정한 교육용 하한 계산이다. 실제 ADC의 acquisition 설정을 이 식 하나로 결정할 수 없다. 내부 sample capacitor, switch resistance, 입력 driver의 안정도, 채널 간 전압 step, charge kickback, 온도·공정, 입력 범위, 데이터시트의 settling definition을 확인해야 한다.
+
+### 3.3 채널을 바꿀 때 생기는 문제
+
+멀티플렉서가 채널 A에서 채널 B로 바뀌면 샘플 커패시터는 이전 채널의 전압을 일부 기억하고 있을 수 있다. 채널 A와 B의 전압 차가 크거나 소스 임피던스가 높으면 acquisition 시간 안에 충분히 정착하지 못할 수 있다.
+
+따라서 채널별 평균 입력만 보는 것으로 충분하지 않다. 다음 조건을 따로 검토한다.
+
+- 직전 채널과 현재 채널의 최악 전압 차
+- 각 채널의 source impedance와 buffer amplifier 출력 특성
+- acquisition 시작 시점의 초기 전하 상태
+- acquisition time 및 채널 전환 순서
+- ADC 입력에 연결된 RC 필터와 amplifier 안정도
+- 데이터시트가 정의한 허용 정착 오차와 시험 조건
+
+### 3.4 설계 검토 순서
+
+1. 센서와 divider의 출력 임피던스를 계산한다.
+2. 필터 저항·커패시터와 buffer amplifier의 출력 임피던스를 포함한다.
+3. ADC 입력 등가 회로 및 정착 요구사항을 정확한 MCU 문서에서 확인한다.
+4. 채널 전환 시 최악 step과 source impedance corner를 정의한다.
+5. 정착 오차 예산을 ADC LSB 또는 시스템 허용 오차에 연결한다.
+6. 필요한 경우 buffer, RC 값, 채널 순서, 표본 시점을 재검토한다.
+7. 실제 측정이 허용된 단계에서만 계측 검증을 계획한다. 이 프로젝트의 현재 NO POWER 게이트에서는 물리 시험을 수행하지 않는다.
+
+## 4. Nyquist 조건과 aliasing
+
+표본화 주파수가 입력 신호의 두 배보다 낮으면 서로 다른 아날로그 주파수가 동일하거나 비슷한 표본열로 보일 수 있다. 이 현상을 **에일리어싱(aliasing)**이라고 한다.
+
+이상적으로 대역 제한된 신호의 최고 주파수를 \(f_{max}\)라 하면 기본 Nyquist 조건은
+
+\[
+f_s>2f_{max}
+\]
+
+이다. 이는 이상적인 band-limited 신호에 대한 이론적 조건이다. 실제 회로에서는 입력 잡음과 고주파 간섭이 완전히 사라지지 않고, 필터는 유한한 차단 기울기와 위상 지연을 갖는다. 따라서 anti-alias filter는 ADC 표본화 이전에 관심 대역 밖 신호를 충분히 줄여야 한다.
+
+**오해 방지:** PWM 주파수의 두 배를 ADC 표본화 주파수로 정하면 항상 충분하다는 규칙은 없다. 측정하려는 전류·전압 신호의 대역폭, PWM ripple, 스위칭 노이즈, 필터 차수, 허용 alias error, 제어 대역폭을 함께 정의해야 한다.
+
+## 5. 순차 표본화와 동시 표본화
+
+### 5.1 순차 표본화
+
+한 ADC 모듈이 채널을 차례로 읽는다면 각 채널의 실제 aperture 시점은 서로 다르다. 채널 A와 B의 표본 시점 차가 \(\Delta t\)일 때, 주파수 \(f\)의 사인파는
+
+\[
+\Delta\phi=2\pi f\Delta t
+\]
+
+만큼 위상이 달라진다.
+
+따라서 두 전류가 빠르게 변하는 시스템에서 순차 표본을 같은 시각의 값처럼 취급하면 재구성 오차가 발생할 수 있다. 시간차가 허용 가능한지는 전류 변화율, 전기 주파수, PWM 상태 및 제어 오차 예산으로 판단한다.
+
+### 5.2 동시 표본화
+
+여러 sample-and-hold 경로가 같은 기준 이벤트에서 표본을 잡으면 채널 간 시간차를 줄일 수 있다. 그러나 “동시”의 실제 보장 범위, aperture skew, 각 ADC 모듈의 변환 처리 방식은 특정 MCU 문서로 확인해야 한다. 여러 채널이 같은 PWM 이벤트를 공유한다는 사실만으로 정확한 동시 표본화가 보장되지는 않는다.
+
+### 5.3 모터 전류 측정과의 연결
+
+3상 전류 \(i_a,i_b,i_c\)를 FOC에 사용한다면 각 값의 측정 시각과 부호 방향이 중요하다. 3선식 모터에서 이상적으로
+
+\[
+i_a+i_b+i_c=0
+\]
+
+를 이용할 수 있지만, 서로 다른 시각의 표본, offset, gain mismatch, 전류 경로 및 센서 대역폭 차이가 있으면 합이 0에서 벗어날 수 있다. 이 식을 사용하기 전에 시스템의 전류 경로와 표본 시점 가정을 검증해야 한다.
+
+## 6. PWM 이벤트에서 제어 계산까지: 시간축 구분
+
+ADC 기반 제어는 하나의 “샘플 시점”으로 뭉뚱그릴 수 없다. 적어도 다음 시점을 구분한다.
+
+1. **PWM trigger event:** 타이머/주변장치가 표본 요청을 발생시키는 시점
+2. **Acquisition start:** S/H가 입력을 추적하기 시작하는 시점
+3. **Aperture / hold instant:** 입력값이 샘플 커패시터에 고정되는 유효 시점
+4. **Conversion complete:** 디지털 변환 결과가 준비되는 시점
+5. **Data available / transfer:** CPU 또는 DMA가 결과를 읽을 수 있는 시점
+6. **Control calculation complete:** FOC 계산 결과가 준비되는 시점
+7. **PWM shadow-load boundary:** 새 비교값이 실제 PWM 동작에 반영되는 경계
+
+trigger event가 곧 aperture instant인 것은 아니다. conversion complete가 곧 PWM update 완료인 것도 아니다. 각 지연과 변동은 정확한 주변장치 문서와 스케줄 분석으로 확인한다.
+
+## 7. ADC 측정 오차 예산
+
+실제 측정 오차는 한 가지 원인만으로 설명되지 않는다.
+
+| 오차 원인 | 의미 | 검토 방법 |
+|---|---|---|
+| Offset error | 입력 0 근처의 일정한 편차 | calibration 범위와 온도 변화 |
+| Gain error | 변환 기울기의 차이 | 기준점 여러 개에서 비교 |
+| INL / DNL | 이상적 코드 전이에서의 비선형성 | 데이터시트 보장 조건 |
+| Quantization | 유한한 코드 단계 | LSB와 signal range |
+| Reference error | 기준전압 오차·잡음 | reference 정확도·부하·decoupling |
+| Input settling | acquisition 중 충분히 정착하지 못함 | source impedance·RC·채널 step |
+| Noise | 표본마다 변하는 잡음 | 대역폭·필터·레이아웃·측정 조건 |
+| Timing jitter | 표본 시점 흔들림 | aperture 사양·trigger jitter |
+| Aliasing | 대역 밖 신호가 관심 대역으로 접힘 | anti-alias filter와 sampling plan |
+
+오차 항목을 단순히 모두 더하거나 RSS로 합산하기 전에 오차의 성격을 구분해야 한다. 독립 랜덤 오차, 상관 오차, 보정 가능한 편차, 최악값 한계는 서로 다르다. 불확도 예산에는 계산식과 가정, 입력 근거를 함께 기록한다.
+
+## 8. 연습문제
+
+### 문제 1 — LSB 계산
+
+0~2.5 V 범위를 10-bit 이상적 ADC로 변환한다. LSB 크기와 이상적 반 LSB를 계산하라.
+
+**풀이**
+
+\[
+V_{LSB}=\frac{2.5}{2^{10}}=\frac{2.5}{1024}
+=2.44140625\,mV
+\]
+
+반 LSB는 약 1.221 mV다. 실제 ADC 정확도 보장값은 아니다.
+
+### 문제 2 — RC 정착
+
+교육용 1차 모델에서 \(R_{eq}=2\,k\Omega\), \(C_{eq}=20\,pF\)라 가정한다. 1% 잔류 오차까지 정착하는 데 필요한 최소 시간을 구하라.
+
+\[
+t=-RC\ln(0.01)
+\]
+
+\[
+RC=(2000)(20\times10^{-12})=40\,ns
+\]
+
+\[
+t=40\,ns\times4.60517\approx184.2\,ns
+\]
+
+이는 가상 회로의 수학적 결과일 뿐 실제 MCU acquisition 설정값이 아니다.
+
+### 문제 3 — 채널 시간차
+
+두 채널의 aperture 차가 1 μs이고 신호 주파수가 5 kHz라면 위상차는 얼마인가?
+
+\[
+\Delta\phi=2\pi(5000)(1\times10^{-6})
+=0.031416\,rad\approx1.8^\circ
+\]
+
+### 문제 4 — Nyquist 조건
+
+관심 신호 대역이 8 kHz까지라고 가정할 때 이상적 최소 표본화 조건은 무엇인가? 실제 설계에서 이 값만으로 충분한가?
+
+**답:** 이상적 이론 조건은 16 kHz 초과다. 실제 설계에서는 필터 전이대역, 감쇠, 잡음, PWM ripple, 허용 alias error를 추가로 정의해야 한다.
+
+### 문제 5 — 설계 근거 분류
+
+다음 중 특정 TMS320F28003x 레지스터 설정을 확정할 근거가 되는 것은 무엇인가?
+- A. 다른 C2000 제품군의 예제 코드
+- B. 검색 결과에 표시된 표 제목과 페이지 번호
+- C. 해당 제품군·문서 개정의 공식 TRM 필드 설명과 데이터시트 조건
+- D. 임의의 계산 예제
+
+**답:** C만이 해당 레지스터 의미를 확인하는 1차 근거가 될 수 있다. 실제 설계값은 주변 회로·타이밍 요구사항까지 함께 검토해야 한다.
+
+## 9. AEL-002 적용 상태
+
+| 항목 | 상태 |
+|---|---|
+| IA=A0, IB=B0, IC=C0 | 후보 매핑, 미확정 |
+| VBUS=A1 | 후보 매핑, 미확정 |
+| SOC allocation | TBD |
+| ADC module clock / prescaler | TBD |
+| Resolution / signal mode | TBD |
+| Acquisition window | TBD |
+| Trigger source / phase | TBD |
+| Priority / arbitration | TBD |
+| Interrupt / overflow handling | TBD |
+| DMA / ISR ownership | TBD |
+| VBUS sampling cadence | TBD |
+| PWM deadline / sample aperture | TBD |
+| TI SPRUIW9C Rev.C Chapter 16 evidence | OPEN / NOT RETRIEVED |
+| Physical verification | 금지 — NO POWER |
+
+이 보충 강의는 Chapter 10의 실시간 시간축과 Chapter 15의 전류센싱·AFE 설계를 연결한다. 위의 일반 원리는 특정 F28003x 레지스터 필드나 ADC 설정을 대신하지 않는다.
+
+## 용어 정리
+
+- 표본화(sampling): 연속 신호를 정해진 시점에서 읽는 과정
+- 양자화(quantization): 연속 값을 유한한 단계로 근사하는 과정
+- 부호화(encoding): 양자화된 단계에 디지털 코드를 부여하는 과정
+- 표본/유지(sample-and-hold): 입력을 샘플링하고 변환 중 일정하게 유지하는 회로
+- 획득 시간(acquisition time): S/H 입력이 요구 정확도로 정착하도록 허용하는 시간
+- 에일리어싱(aliasing): 표본화 때문에 서로 다른 주파수가 구분되지 않는 현상
+- 에일리어싱 방지 필터(anti-alias filter): 표본화 전 대역 밖 신호를 감쇠하는 필터
+- aperture: ADC가 입력을 유효하게 고정하는 시간적 순간/구간
+- source impedance: 신호원이 ADC 입력에 제공하는 등가 출력 임피던스
+- LSB: ADC 코드 한 단계의 이상적 전압 폭
+
+## 완료 기준
+
+- [ ] 표본화·양자화·부호화를 구분해 설명할 수 있다.
+- [ ] LSB, RC settling, 채널 시간차를 단위와 함께 계산할 수 있다.
+- [ ] 이상적 Nyquist 조건과 실제 anti-alias 설계의 차이를 설명할 수 있다.
+- [ ] trigger, aperture, conversion complete, PWM update를 구분할 수 있다.
+- [ ] 일반 원리와 특정 MCU의 사실을 혼동하지 않는다.
+- [ ] 미확인 F28003x ADC 설정을 TBD로 유지한다.
