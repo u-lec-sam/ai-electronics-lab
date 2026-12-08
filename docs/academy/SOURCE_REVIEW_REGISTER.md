@@ -2172,3 +2172,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official HTML output remains outline-only; actual Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. No nonofficial or other-MCU substitution.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; TRM OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — SPRUIW9C Rev.C Chapter 16 delivery recheck
+
+- Official TI PDF extraction and indexes: turn303023view0, turn451048view0, turn451048view1 and turn451048view2; no Chapter 16 body, register rows or figure artwork exposed.
+- Official TI HTML viewer route https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 returns outline-only Chapter 16 entries (turn995993view0, turn137860view0).
+- Fresh TI searches turn196762search0 through turn196762search3 remain TOC/index excerpts. Direct PDF page opens at pp.1876 and 1916 failed (turn303023view1, turn303023view2).
+- Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows not retrieved. TRM OPEN / NOT SIGNED OFF. Do not infer register settings.
