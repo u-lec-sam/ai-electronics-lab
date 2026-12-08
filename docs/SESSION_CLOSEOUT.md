@@ -536,3 +536,11 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 2. Review retrieved pages claim-by-claim and reconcile the ADC proposal/source register before approving any settings.
 3. If official content remains inaccessible, retain the explicit blocker and all ADC TBDs; do not substitute TOC, unofficial sources or another MCU family.
 4. Re-fetch every edited file, verify Blob SHAs and branch/PR HEADs, then inspect each exact-head Push/PR run and jobs once; no polling.
+
+
+## 2026-12-08 — final post-update exact-head CI snapshot (single inspection; no polling)
+
+- Project-memory update HEAD: `c32809bf07b1d451aa4c71530d1768270f347879`; PR #4 remains Open / Draft / Unmerged.
+- Push run `47976448153`: completed success, 2/2 jobs. Scaffold success. KiCad job success, but Install KiCad CLI, ERC and DRC steps were explicitly skipped because no KiCad files changed; this is not CAD validation.
+- PR run `47976453624`: queued at the one-time run inspection. Job inspection: scaffold queued; KiCad job completed success with CLI install/ERC/DRC steps skipped. Do not call PR CI complete.
+- Combined status contexts empty. No polling. This status applies only to this exact SHA.
