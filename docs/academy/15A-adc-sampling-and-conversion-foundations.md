@@ -414,3 +414,19 @@ TI 공식 SPRUIW9C Rev.C PDF의 목차에서 ADC 장(Chapter 16)이 인쇄 p.184
 > **장치별 설정 금지선:** 위 원리는 학습용 일반 설명이다. 이 문서만으로 F280039C의 ADC clock, resolution, SOC, trigger, ACQPS, priority, interrupt, DMA/ISR 설정을 선택하지 않는다. IA=A0, IB=B0, IC=C0, VBUS=A1은 후보만 유지하고 나머지는 TBD다. TRM OPEN / NOT SIGNED OFF.
 
 공식 출처: TI, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, SPRUIW9C Rev.C, https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (목차/페이지 인덱스 확인만; Chapter 16 본문 증거로 사용하지 않음).
+
+
+## 2026-12-08 공식 TI HTML 문서 뷰어 확인
+
+TI의 F280039C 제품 페이지에서 SPRUIW9C Rev.C 문서가 PDF와 HTML 두 형식으로 제공되는 것을 확인했다. HTML 뷰어는 Chapter 16의 목차 구조를 노출하며, 16.1–16.15와 함께 16.3.3 ADC Acquisition (Sample and Hold) Window, 16.12 ADC Timings, 16.15 ADC Registers 등의 절 제목을 확인할 수 있다.
+
+그러나 현재 확인 가능한 HTML 추출은 목차/개요에 한정된다. TI가 제공한 관찰 가능한 section GUID 경로를 열어도 본문이 노출되지 않았고, `ADCCTL1` 문자열 검색도 일치 결과가 없다. 따라서 이 경로는 공식 문서 제공 경로의 존재를 확인한 것이지, Chapter 16 본문·레지스터 정의를 확보한 것은 아니다.
+
+- Chapter 16 실제 본문: NOT RETRIEVED
+- Figures 16-12–16-18 artwork: NOT RETRIEVED
+- Tables 16-35–16-69 필드/접근/리셋 행: NOT RETRIEVED
+- TRM: OPEN / NOT SIGNED OFF
+
+공식 링크: [TI F280039C 제품 페이지](https://www.ti.com/product/TMS320F280039C), [TI SPRUIW9C HTML 뷰어](https://www.ti.com/document-viewer/lit/html/SPRUIW9), [관찰된 TI section route](https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1). HTML 뷰어의 목차는 본문 근거로 간주하지 않는다.
+
+장치별 설정 제한은 그대로 유지한다. IA=A0, IB=B0, IC=C0, VBUS=A1은 후보 전용이며 나머지 ADC 설정은 TBD다. 이 학습 문서는 F280039C ADC 설정을 승인하지 않는다.
