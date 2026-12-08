@@ -397,3 +397,20 @@ t=40\,ns\times4.60517\approx184.2\,ns
 
 ### Next action
 Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level content. If the official artifact remains inaccessible, keep the blocker explicit and proceed only with Korean general ADC fundamentals, never device-specific bitfields or settings inferred from TOC or adjacent MCU documents.
+
+
+## 공식 TRM 증거 상태와 ADC 기초 원리 보충 — 2026-12-08
+
+### 이번 공식 문서 재확인 결과
+TI 공식 SPRUIW9C Rev.C PDF의 목차에서 ADC 장(Chapter 16)이 인쇄 p.1849부터 시작하는 것과 관련 표·그림의 제목 및 페이지 위치는 확인했다. 그러나 목차의 제목은 본문 설명이나 레지스터 비트 정의가 아니다. PDF 텍스트 추출은 해당 장의 실제 본문까지 도달하지 못했고, 해당 페이지 열기/이미지 추출도 실패했다. 따라서 Figure 16-12–16-18 그림 자체와 Table 16-35–16-69의 필드, 접근 권한, 리셋값은 아직 검증되지 않았다.
+
+### 장치와 무관한 일반 원리
+- **샘플링(sampling)**은 연속적으로 변하는 아날로그 전압을 특정 시점의 값으로 취하는 과정이다. 샘플 시점이 달라지면 같은 파형이라도 얻는 숫자가 달라질 수 있다.
+- **샘플 앤드 홀드(sample-and-hold)**는 입력 전압을 짧은 획득 구간 동안 내부 커패시터에 따라가게 한 다음, 변환이 진행되는 동안 그 전압을 유지하는 개념이다. 획득 구간과 변환 구간은 같은 뜻이 아니다.
+- 입력 소스의 출력 임피던스, 외부 RC 필터, 배선/기생 성분, ADC 입력 구조는 내부 샘플 커패시터가 목표 전압에 충분히 가까워지는 데 영향을 줄 수 있다. 그러므로 획득 시간을 임의로 짧게 정하면 측정 오차가 커질 수 있다.
+- 여러 입력을 순서대로 측정할 때 각 측정은 서로 다른 시점에 이루어진다. 빠르게 변하는 신호에서는 채널 간 시간차가 제어 알고리즘의 오차로 나타날 수 있다.
+- 변환 완료(EOC), 인터럽트 발생 시점, CPU가 결과를 읽는 시점은 서로 구분해서 이해해야 한다. 이 개념 설명은 특정 F28003x 레지스터 비트나 설정값을 뜻하지 않는다.
+
+> **장치별 설정 금지선:** 위 원리는 학습용 일반 설명이다. 이 문서만으로 F280039C의 ADC clock, resolution, SOC, trigger, ACQPS, priority, interrupt, DMA/ISR 설정을 선택하지 않는다. IA=A0, IB=B0, IC=C0, VBUS=A1은 후보만 유지하고 나머지는 TBD다. TRM OPEN / NOT SIGNED OFF.
+
+공식 출처: TI, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, SPRUIW9C Rev.C, https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (목차/페이지 인덱스 확인만; Chapter 16 본문 증거로 사용하지 않음).

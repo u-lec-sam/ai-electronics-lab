@@ -359,3 +359,16 @@ This is the pre-write snapshot. The documentation commits created after this not
 
 ### Next action
 Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level content. If the official artifact remains inaccessible, keep the blocker explicit and proceed only with Korean general ADC fundamentals, never device-specific bitfields or settings inferred from TOC or adjacent MCU documents.
+
+
+## 2026-12-08 live refresh and official TI delivery re-audit
+
+- Live repository snapshot: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 branch `agent/ael-002-48v-modular-servo-brief` parent HEAD `d4b7131f67a0533731be9559b8e8d5d8e5e01593`; PR #4 branch `agent/mandatory-session-closeout` HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`. Both PRs remain Open / Draft / Unmerged. No merge or rebase was performed.
+- Branch inventory: 11 branches; none reports branch protection enabled. PR #3 compare against main: 1,912 ahead / 2 behind. PR #4 compare against main: 150 ahead / 3 behind.
+- Exact-head Actions snapshot before this documentation commit: main Push run 47047728894 SUCCESS (kicad, scaffold); PR #3 Push 48016463377 SUCCESS (9/9 jobs) and PR 48016471156 SUCCESS (9/9 jobs); PR #4 Push 48004195004 SUCCESS (2/2) and PR 48004204452 SUCCESS (2/2). Each run was inspected once; no polling. Combined commit-status contexts were empty for all three SHAs; this is separate from Actions.
+- Official TI source route rechecked: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (SPRUIW9C, October 2021, revised March 2024). TI-hosted PDF indexing exposes a 13,287-line parsed document view and its complete table of contents. The TOC confirms Chapter 16 starts at printed p.1849; Figure 16-12/16-13 captions at pp.1876/1877 and Figures 16-14–16-18 at pp.1878–1881; Table 16-35 ADCCTL1 at p.1916, Table 16-36 ADCCTL2 at p.1918, and Table 16-69 ADCEVTSEL at p.1988. This is TOC/caption metadata only, not body or register field data.
+- TI PDF extraction still does not expose Chapter 16 body prose or register field tables. Search for `ACQPS` in the indexed PDF returned no match. Direct TI PDF page opens at pages 1849, 1876 and 1916 and PDF screenshots for zero-based pages 1875 and 1915 failed as inaccessible. No endpoint/GUID was guessed and no non-TI or other-MCU source was substituted.
+- Therefore Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. Official Driverlib `sampleWindow` SYSCLK-cycle guidance remains collateral only; it is not the TRM table and does not authorize an ADC configuration. TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 as candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+- Next: continue official TI-hosted page-level retrieval if a verifiable delivery route becomes available; otherwise develop only Korean general ADC fundamentals while retaining the device-specific evidence blocker.
