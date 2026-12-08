@@ -514,3 +514,12 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 
 ### Closeout status
 - This record is a documentation/memory update on PR #4 only; it does not alter `main` or PR #3. Re-fetch all changed files, verify their Blob SHAs and resulting branch/PR HEAD, then inspect exact-head Push/PR CI once each. Do not poll and do not inherit older-head CI.
+
+
+## 2026-12-08 — post-write exact-head CI snapshot (no polling)
+
+- Documentation update HEAD: `f4eb302b55f773ddbf42d214833d636d5562f7c5`; PR #4 still Open / Draft / Unmerged.
+- Exact-head Push run `47975547479`: run status **in_progress** at the single inspection. Both listed jobs had completed: scaffold success; KiCad job success, with KiCad CLI install, ERC and DRC steps **skipped** because no KiCad files changed.
+- Exact-head PR run `47975554263`: run status **pending** at the single inspection. Scaffold job success; KiCad job in progress, with CLI install/ERC/DRC steps skipped and only post-checkout still running at inspection. Do not call this PR CI complete or successful.
+- Combined status contexts were empty. Each run and job list was inspected once; no polling. This is the state of `f4eb302...` only; any further documentation commit needs its own exact-head inspection.
+- Next action remains official TI-only retrieval of SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions. TRM remains OPEN / NOT SIGNED OFF; no TOC-only inference.
