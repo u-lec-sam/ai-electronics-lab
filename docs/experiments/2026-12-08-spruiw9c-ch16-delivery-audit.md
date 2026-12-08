@@ -543,3 +543,20 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - The TI index confirms Tables 16-35–16-69 names and pages 1916–1988, but searching the actual field-table title resolves only to the index. No field/access/reset/description row content surfaced. ACQPS string search also returned no match in the exposed PDF body.
 - The official HTML viewer remains a navigation outline. The TI product page confirms the Rev.C TRM listing. No nonofficial source, guessed GUID or other MCU family used.
 - Status remains actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+
+
+## 2026-12-09 — official TI PDF TOC re-open and no-body confirmation
+
+- Reopened the official TI-hosted SPRUIW9C Rev.C PDF at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. The reader confirms literature number SPRUIW9C and October 2021–Revised March 2024 (official PDF reader lines 0–8).
+- The newly visible Chapter 16 TOC lines locate Chapter 16 at printed p.1849, §16.3.3 ADC Acquisition (Sample and Hold) Window at p.1857, and §§16.12–16.15 timing/additional information/registers at pp.1875–2026 (official PDF reader lines 573–649).
+- TI-hosted PDF search/index continues to list Tables 16-35–16-69 by title and printed page only. It does not return their bit/field/access/reset/description rows. The figure index lists Figure 16-12–16-18 captions and pages but not artwork.
+- The opened PDF's available text remains front matter/TOC/index material; this attempt did not expose Chapter 16 body prose, the requested timing artwork, or register-field rows. No section GUID, split-PDF URL, page-image URL or other endpoint was guessed.
+- Official evidence URLs: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf and https://www.ti.com/product/TMS320F280039C. Current web evidence refs for this inspection: turn484704view0 (document identity), turn755226view0 (Chapter 16 TOC), turn867876search0 (Table 16-35..69 index).
+- Disposition unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset/description rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+
+## 2026-12-09 — device-independent multichannel sampling-skew education
+
+- Academy Section 15 distinguishes trigger time, sample aperture and result-ready time. A shared trigger is not proof of simultaneous aperture.
+- Added the first-order timing-error relation Δi ≈ (di/dt)Δt and a clearly hypothetical numerical example, plus a checklist for cross-module skew, same-module sequential conversions and result-consumption timing.
+- AEL-002 mapping review retains IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. ADC-A0 and ADC-A1 are not assumed simultaneous because they share the ADC-A candidate module. All SOC/trigger/priority/aperture settings remain TBD.
+- No device-specific ADC values inferred and no CAD/firmware/SysConfig changes.
