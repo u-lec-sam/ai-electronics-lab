@@ -1138,3 +1138,158 @@ The correct next calculation is not to copy that fraction into an accuracy claim
 - Keep any unknown device parameter or unverified timing setting explicitly TBD.
 
 **AEL-002 hold:** This section selects no R, C, amplifier, cutoff, filter order/Q, ADC acquisition duration, SOC sequence, trigger phase or sampling rate. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All other ADC settings remain TBD.
+
+
+## 7. 표본 시각 오차와 sampling jitter
+
+ADC가 읽는 값은 단순히 "해당 PWM 주기의 전류"가 아니라 실제 aperture 시각의 입력값이다. 트리거 경로 지터, 타이머/클록 지터, ADC aperture 불확도, 동기화 오차를 구분한다.
+
+입력이 (v(t)), 명목 표본 시각이 (t_s), 실제 시각 오차가 (delta t)이면 작은 시간 오차에 대한 1차 근사는 다음과 같다.
+
+[
+delta v approx left.rac{dv}{dt}ight|_{t_s}delta t
+]
+
+따라서 시간 오차의 표준불확도가 (u_t)일 때, 해당 시점의 기울기를 알고 있는 조건부 전압 표준불확도는
+
+[
+u_{v,jitter}approx left|rac{dv}{dt}ight|u_t
+]
+
+이다. 기울기가 큰 스위칭 에지 근처에서 같은 지터가 더 큰 전압 오차를 만든다. 반대로 ripple이 작고 기울기가 완만한 구간을 표본화하면 시간 지터 민감도가 줄어든다. 단, 스위칭 과도구간을 피하는 것만으로 입력 settling이나 aliasing 문제가 해결되는 것은 아니다.
+
+정현파 (v(t)=Asin(2pi f_{in}t))의 최대 기울기는 (2pi f_{in}A)이다. 작은 무작위 RMS aperture jitter (sigma_t)만 존재한다고 가정한 이상적 jitter-limited SNR 근사는
+
+[
+SNR_{jitter}=-20log_{10}(2pi f_{in}sigma_t)
+]
+
+이다. 이는 입력이 단일 정현파이고 지터가 독립적인 작은 무작위 시간 오차라는 가정의 한계식이다. PWM 트리거의 결정적 위상 오차, 주기적 지터, 클록 위상잡음, 다중 톤 입력에는 그대로 적용하지 않는다.
+
+여러 시간 오차가 서로 독립이고 표준불확도로 표현될 수 있을 때만
+
+[
+u_t=sqrt{u_{trigger}^2+u_{clock}^2+u_{aperture}^2+u_{sync}^2}
+]
+
+로 결합한다. 공통 클록에서 유래한 상관 오차는 공분산 항을 포함해야 한다. 고정 지연 또는 알려진 PWM 위상 편차는 무작위 지터와 합쳐 RSS 처리하지 말고 별도의 보정/최악조건 항목으로 관리한다.
+
+## 8. 필터 차수, Q, 진폭 응답과 group delay
+
+필터는 단지 "차단 주파수" 하나로 설명할 수 없다. 적어도 통과대역 이득, 차단대역 감쇠, 위상, group delay, 과도응답, 부품 공차 및 소스/부하 임피던스를 함께 본다.
+
+### 8.1 차수와 감쇠 기울기
+
+서로 독립적으로 버퍼링되어 상호 부하가 무시되는 이상적 1차 pole (n)개를 직렬 연결한 경우, 충분히 높은 주파수에서 점근 감쇠 기울기는 약 (20n) dB/decade이다. 실제 passive RC ladder는 각 단이 서로 로딩하므로 각 단의 독립 전달함수를 단순 곱한 값과 달라질 수 있다.
+
+- 1차: 완만한 감쇠, 낮은 복잡도와 비교적 단순한 위상.
+- 2차 이상: 더 가파른 stopband 감쇠가 가능하지만 위상 회전, group-delay 변화, 부품 민감도와 과도응답을 검토해야 한다.
+- 차수를 올리는 목적은 alias 대역 감쇠 요구를 만족시키는 것이지, 높은 차수가 언제나 더 좋은 측정이라는 뜻은 아니다.
+
+### 8.2 2차 표준 저역통과와 Q
+
+대표적인 2차 저역통과 전달함수는
+
+[
+H(s)=rac{omega_0^2}{s^2+rac{omega_0}{Q}s+omega_0^2}
+]
+
+이다. 여기서 (omega_0=2pi f_0), (Q)는 감쇠 정도를 나타내는 무차원 품질계수다. 동일한 (f_0)라도 Q가 달라지면 차단 부근의 peak, 감쇠 속도, 위상 및 step 응답이 달라진다.
+
+- Butterworth: 통과대역 진폭이 최대 평탄(maximally flat). 2차의 Q는 (1/sqrt{2}approx0.707).
+- Bessel: 통과대역 group delay의 평탄성과 파형 보존을 중시한다. 같은 차수의 Butterworth보다 차단대역 감쇠가 완만할 수 있다.
+- Chebyshev: 허용 ripple을 대가로 더 가파른 전이대역을 얻는다. ripple과 위상/과도응답을 수용할 수 있는지 검토한다.
+
+Q가 큰 공진형 응답은 차단 주파수 부근의 peak와 ringing을 만들 수 있다. 따라서 ADC anti-alias filter를 선택할 때 차단대역 감쇠만 비교하지 말고 step settling 및 control phase budget을 함께 확인한다.
+
+### 8.3 위상과 group delay
+
+주파수 응답을 (H(jomega)=|H(jomega)|e^{jphi(omega)})로 쓰면 group delay는
+
+[
+	au_g(omega)=-rac{dphi(omega)}{domega}
+]
+
+이다. group delay는 특정 주파수 부근의 신호 포락선/좁은 대역 성분이 지연되는 정도를 나타낸다. 순수 시간 지연 (T)는 (phi=-omega T), (	au_g=T)로 일정하다.
+
+단일 1차 RC 저역통과의 시간상수를 (	au=RC)라 하면
+
+[
+	au_g(omega)=rac{	au}{1+(omega	au)^2}
+]
+
+이다. 즉 지연은 주파수에 따라 달라진다. 여러 stage가 이상적으로 cascade되면 위상과 group delay는 각 stage의 값을 더하지만, 실제 회로의 상호 로딩·증폭기 feedback·기생성분을 포함한 전체 전달함수로 계산해야 한다.
+
+제어 루프에서 필터 위상은 전류 피드백의 유효 위상을 늦춘다. 특정 제어 대역 (f_c)에서 필터 위상 (phi(f_c))와 group delay를 확인하고, 센서/절연 증폭기/ADC aperture/계산/ PWM update 지연을 포함한 전체 지연 예산에 반영한다. group delay 하나만으로 임의의 비정현파 파형의 모든 지연을 대체하지 않는다.
+
+## 9. 완전한 측정 불확도 예산
+
+불확도 예산은 "오차 항목을 모두 더한 숫자"가 아니다. 각 항목의 정의, 입력 근거, 확률 모델, 감도계수, 상관관계, 온도/주파수/진폭 조건을 기록한다.
+
+측정 결과 (y=f(x_1,ldots,x_m))에 대해 각 입력의 표준불확도를 (u(x_i)), 감도계수를 (c_i=partial f/partial x_i)라 하면 1차 불확도 전파는
+
+[
+u_c^2(y)=sum_i c_i^2u^2(x_i)+2sum_{i<j}c_ic_j,cov(x_i,x_j)
+]
+
+이다. 독립 항목이라는 근거가 있을 때만 공분산 항을 0으로 놓고 RSS(root-sum-square)로 계산한다. 확장불확도는 (U=k u_c)로 표현하며, (kapprox2)를 약 95% 포함구간으로 해석하는 것은 분포·자유도·모델 가정이 적절할 때뿐이다.
+
+| 예산 항목 | 대표 입력 | 확인할 조건·주의 |
+|---|---|---|
+| 센서/절연 증폭기 gain | gain error, drift, nonlinearity | 온도, 입력 범위, common-mode, 주파수 |
+| 센서/증폭기 offset | initial offset, offset drift | startup, 온도, 교정 후 잔차 |
+| Shunt / divider | tolerance, TCR, self-heating | Kelvin 연결, 전력, 열구배, 장기 drift |
+| 저항비 / bias | ratio tolerance, tracking, bias accuracy | 절대 공차만으로 CMRR을 추정하지 않기 |
+| ADC reference | initial accuracy, drift, noise | 내부/외부 기준, 부하와 온도 |
+| ADC transfer | offset, gain, INL, DNL | 데이터시트 보증 범위와 코드 의존성 |
+| 양자화 | ideal code width | 이상적 uniform quantization이면 (u_q=LSB/sqrt{12}); 실제 ADC noise와 중복 계산 주의 |
+| ADC noise | input-referred RMS noise 또는 PSD | bandwidth, sample rate, averaging, correlation |
+| Analog filter | gain/phase tolerance, component drift | 주파수별 전달함수, loading, group delay |
+| Acquisition settling | residual settling error | source impedance, full-scale channel step, acquisition window |
+| Sampling time | trigger/clock/aperture uncertainty | 입력 기울기에 따른 (u_{v,jitter}), deterministic skew 별도 |
+| Aliasing | out-of-band interference | 입력 스펙트럼과 필터 stopband attenuation |
+| Digital processing | coefficient quantization, rounding, scaling | fixed-point/float, overflow, numerical noise |
+| Calibration | reference uncertainty, fit residual | 교정 범위, 추적성, 보정 이후 drift |
+
+실무 예산은 다음 순서로 만든다.
+
+1. 측정량과 기준 시각, 부호, 대역폭, 온도 범위를 정의한다.
+2. 오차 원인을 sensor → analog front-end → filter → ADC aperture/acquisition → conversion → digital processing 순서로 나눈다.
+3. 각 항목을 datasheet limit, model-derived, calibration-derived, measured로 구분한다. 실제 측정하지 않은 값을 measured로 기록하지 않는다.
+4. 무작위 표준불확도와 결정적 worst-case limit을 분리한다. 보증 최대오차를 근거 없이 Gaussian 표준편차로 바꾸지 않는다.
+5. 상관 항목의 covariance를 검토하고, 독립성이 입증된 항목만 RSS 결합한다.
+6. 입력 크기/주파수/온도/채널 전환에 따른 감도계수를 계산한다.
+7. 시스템 허용오차를 센서·AFE·필터·정착·ADC·시간·연산 블록에 할당하고 잔여 예산을 확인한다.
+8. 보정 전/후, nominal/corner, random/deterministic 결과를 별도 표로 보존한다.
+
+## 10. 학습용 계산 예제 — 지터와 group delay
+
+**예제 A — sampling jitter**
+
+단일 정현파 입력 주파수를 10 kHz, RMS aperture jitter를 10 ns라고 가정한다. 이 값은 계산 연습용이다.
+
+[
+2pi fsigma_t=2pi(10^4)(10^{-8})approx6.283	imes10^{-4}
+]
+
+[
+SNR_{jitter}approx64.0 dB
+]
+
+입력 주파수가 100 kHz로 10배 증가하고 jitter가 같으면 이론상 jitter-limited SNR은 약 20 dB 감소한다. 이는 입력 주파수가 높아질수록 같은 시간 불확도가 더 큰 오차를 만든다는 뜻이다.
+
+**예제 B — 1차 RC group delay**
+
+(R=1,kOmega), (C=10,nF)라는 교육용 회로라면 (	au=10,mu s), (f_0approx15.9,kHz)다. DC 부근 group delay는 약 10 µs이고, (f=f_0)에서 위 식의 group delay는 약 5 µs다. 단순 RC조차 주파수에 따라 지연이 다르다.
+
+## 11. AEL-002 적용 경계
+
+이 강의의 식은 device-independent 원리와 교육용 근사다. AEL-002의 ADC register field, ADC clock, SOC trigger, ACQPS, sample order 또는 PWM phase를 확정하지 않는다.
+
+- IA=A0, IB=B0, IC=C0, VBUS=A1: candidate-only.
+- 그 밖의 ADC 설정: TBD.
+- SPRUIW9C Rev.C Chapter 16 본문/그림/필드 표: OPEN / NOT RETRIEVED.
+- OPAx320 SBOM437G Rev.G: BLOCKED / NOT RUN.
+- 실제 ADC/AFE 측정, 전원 인가, 모터 구동, flashing, HIL: 금지.
+
+**NO-CHARGE / NO STACK / NO POWER.**
