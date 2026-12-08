@@ -866,3 +866,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Preserve ADC candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local device, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Final tip and final Blob SHAs are recorded in `memory/SESSION_2026-12-08_LIVE_REFRESH_15.md` after sequential writes and re-fetch verification.
+
+
+## Live refresh #16 — 2026-12-08
+
+- Live refs: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 f3d119416f80f859886dd3b2165b45a29e4ab421; PR #4 e24134876728467a15a8d512511eb3c2ee1813e5. All 11 branch refs refreshed.
+- PR #3 Open/Draft/Unmerged, 1,956 ahead / 2 behind. PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind. No merge/rebase.
+- Exact-head CI: PR #3 Push 48031477946 SUCCESS 9/9; PR #3 PR 48031486199 SUCCESS 9/9; PR #4 Push 48004195004 SUCCESS 2/2; PR #4 PR 48004204452 SUCCESS 2/2. Each surfaced run's jobs inspected once; no polling.
+- Academy lesson adds generic sampling-jitter derivation and timing-uncertainty budgeting, distinguishing random jitter, deterministic spurs and bounded/correlated terms. Synthetic example only.
+- Official TI-only retry: Chapter 16 actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 actual field/access/reset rows remain NOT RETRIEVED. TI extraction exposes only TOC/index; page-specific opens at 1876/1881/1916 inaccessible. TRM OPEN / NOT SIGNED OFF.
+- ADC mapping candidates IA=A0, IB=B0, IC=C0, VBUS=A1 only; all other settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no physical or local-device actions.
+- Final tip and final Blob SHAs are recorded in memory/SESSION_2026-12-08_LIVE_REFRESH_16.md after sequential writes and final re-fetch.
