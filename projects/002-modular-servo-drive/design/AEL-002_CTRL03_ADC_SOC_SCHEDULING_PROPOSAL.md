@@ -439,3 +439,9 @@ Each run and its job list were inspected once; no polling.
 - A fresh open of the official TI PDF extraction at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823#page=70` confirms the extraction contains 13,148 lines, but the final readable technical content ends at printed page 200, still within Chapter 3. The PDF TOC points to ADC Chapter 16 beginning at printed page 1849. Thus the extraction is incomplete by roughly 1,649 printed pages relative to the requested chapter; the chapter's actual text, figures, and field tables are absent from the extracted body.
 - The TI product-folder index confirms that the Rev.C TRM has PDF and HTML formats, but the available reader did not expose a usable HTML chapter URL. This is an access/extraction limitation, not evidence that TI does not publish the HTML version.
 - TRM review remains **OPEN / NOT SIGNED OFF**. No actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or register field semantics have been reviewed. Candidate channel mappings and all unresolved configuration constraints remain unchanged.
+
+
+
+## 2026-12-08 — official TI TOC check (no scheduling sign-off)
+
+Official SPRUIW9C Rev.C TOC metadata locates Figures 16-12/13 at pp.1876/1877 and Figures 16-14–18 at pp.1878–1881. It locates `ADCSOCPRICTL` field descriptions in Table 16-44 at p.1930 and `ADCSOC0CTL` field descriptions in Table 16-51 at p.1951. The accessible TI PDF extraction still ends at printed p.200 (Chapter 3); the ADC body and requested diagrams/tables remain inaccessible. No SOC schedule, priority, acquisition window, trigger, clock, cadence, DMA/ISR or deadline decision is made from TOC metadata. Keep `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` as candidate mappings only. **OPEN / NOT SIGNED OFF.**
