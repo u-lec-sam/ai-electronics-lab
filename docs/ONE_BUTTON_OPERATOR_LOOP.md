@@ -399,3 +399,13 @@ Continue AI Electronics Lab from the latest actual GitHub state. Refresh main, P
 - TI official product page confirms SPRUIW9C Rev.C PDF/HTML, dated 2024-03-28. TI-hosted PDF extraction still exposes only the TOC and technical content through printed p.200; Chapter 16 body, Figures 16-12–16-18 artwork and ADC register field semantics remain unavailable. Direct TI HTML viewer, direct HTML path and regional TI PDF path returned access/internal errors. No unofficial source or other MCU family substituted.
 - TRM review stays **OPEN / NOT SIGNED OFF**. Preserve candidate-only ADC mappings and all clock/SOC/priority/ACQPS/trigger/data-path/deadline TBDs. OPAx320 `SBOM437G Rev.G` unavailable, transient **BLOCKED / NOT RUN**. Preserve SPRSP61C Rev.C and Figure 6-45 preconditions.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — official TI PDF extraction retry and exact-head CI refresh
+
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `01be20a0a40899c00a79b6c1743a1444f6a73cc6` (1,816 ahead / 2 behind); PR #4 HEAD `ee7929d074fa84fa2d453c02fe6ed47fd4fe8a0c` (95 ahead / 3 behind). Both PRs Open/Draft/Unmerged. No merge/rebase.
+- Exact-head PR #3 Push `47964189789` pending with no jobs surfaced; PR `47964198547` in progress, no failures observed. KiCad netlist/ERC/DRC and C11 disposable-copy diagnostics passed; remaining listed jobs were in progress. No polling.
+- Exact-head PR #4 Push `47964214922` pending with no jobs surfaced; PR `47964219166` success. KiCad install/ERC/DRC skipped due no KiCad changes; this is not AEL-002 CAD validation.
+- TI official PDF endpoint now yields an indexed PDF response but extraction ends at printed p.173 / Chapter 3. Direct access to requested PDF page 1876 fails. Official TI search-indexed material exposes only Chapter 16 TOC locators, not body/figure artwork/field semantics. Nonofficial, community-mirror, older-generation and other-MCU results excluded.
+- ADC TRM review remains **OPEN / NOT SIGNED OFF**. Preserve candidate-only mappings, all TBD clock/SOC/priority/ACQPS/trigger/data-path/deadline items, SPRSP61C Rev.C / Figure 6-45 preconditions, and OPAx320 SBOM437G Rev.G unavailable / transient BLOCKED / NOT RUN.
+- **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device activity.
