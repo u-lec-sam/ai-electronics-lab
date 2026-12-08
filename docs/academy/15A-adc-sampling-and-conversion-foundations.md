@@ -625,3 +625,81 @@ u(V_ADC) = sqrt[(k · u(V_IN))^2 + (V_IN · u(k))^2]
 모든 항목에 대해 provenance class와 출처·revision·page/table·조건을 연결한다. DATASHEET_MAX를 표준불확도로 변환하려면 분포 가정이 필요하며, 그 가정을 문서화한다.
 
 **AEL-002 설정 보류:** 본 절의 저항 예시는 교육용이다. IA=A0, IB=B0, IC=C0, VBUS=A1은 후보만 유지하고 모든 ADC·AFE 실부품값 및 설정은 승인된 근거가 확보될 때까지 TBD다.
+
+## 15. 표본 시각 오차와 clock jitter — 장치 독립 모델
+
+ADC가 입력을 샘플링하는 순간에 아주 작은 시간 오차가 있으면, 입력 신호의 기울기가 큰 순간일수록 전압 오차도 커진다. 이를 이해하려면 먼저 입력을 시간의 함수로 쓴다.
+
+\[
+v(t)=V_{pk}\sin(2\pi f_{in}t)
+\]
+
+실제 표본 시각이 이상적인 시각에서 \(\Delta t\)만큼 어긋났다면, 작은 시간 오차에 대한 1차 근사는 다음과 같다.
+
+\[
+\Delta v \approx \frac{dv}{dt}\Delta t
+=2\pi f_{in}V_{pk}\cos(2\pi f_{in}t)\Delta t
+\]
+
+따라서 같은 시간 오차라도 입력 주파수 \(f_{in}\)가 높거나 파형의 순간 기울기가 클수록 전압 오차가 커진다. 사인파의 영점 부근은 기울기가 크고, 꼭대기 부근은 기울기가 0에 가까워진다.
+
+### 15.1 RMS jitter와 이상적인 jitter-limited SNR
+
+표본 시각 오차가 평균 0인 작은 랜덤 오차이고 RMS 값이 \(\sigma_t\)라고 하자. 이상적인 단일 사인파에서 jitter만 고려한 근사 SNR은 다음과 같다.
+
+\[
+\mathrm{SNR}_{jitter}\approx -20\log_{10}(2\pi f_{in}\sigma_t)\;\mathrm{dB}
+\]
+
+이 식은 입력이 사인파이고, 작은 랜덤 시간 오차가 신호와 독립이며, 다른 오차원이 없다는 이상 모델이다. ADC의 양자화·열잡음·왜곡·reference 오차·AFE 잡음·샘플 정착 오차를 포함한 실제 시스템 SNR로 해석하면 안 된다.
+
+**교육용 예:** 입력 주파수 20 kHz, 총 RMS 표본 시간 불확도 1 ns라면
+
+\[
+2\pi f_{in}\sigma_t
+=2\pi(20\,000)(1\times10^{-9})
+\approx1.2566\times10^{-4}
+\]
+
+\[
+\mathrm{SNR}_{jitter}\approx78.0\;\mathrm{dB}
+\]
+
+이는 특정 MCU나 AEL-002의 clock 성능 수치가 아니다. 단지 입력 주파수가 높아지거나 시간 불확도가 커지면 jitter 한계가 빠르게 나빠진다는 계산 예다.
+
+### 15.2 여러 jitter 원인의 결합
+
+서로 독립인 랜덤 시간 오차만 RSS로 결합할 수 있다.
+
+\[
+\sigma_{t,total}=\sqrt{\sigma_{clock}^2+\sigma_{aperture}^2+\sigma_{distribution}^2}
+\]
+
+clock source, clock distribution, ADC aperture 등 항목의 정의와 측정 대역폭이 같아야 하며, 상관관계가 있으면 공분산 항을 포함해야 한다. 데이터시트의 peak-to-peak jitter, cycle-to-cycle jitter, period jitter, RMS phase jitter는 서로 다른 측정 정의이므로 단위를 시간으로 바꿨다는 이유만으로 같은 값처럼 합산하지 않는다.
+
+### 15.3 anti-alias filter와 jitter를 혼동하지 않기
+
+- Anti-alias filter는 Nyquist 대역 밖의 아날로그 성분이 표본화 후 대역 안으로 접혀 들어오는 것을 줄인다.
+- Clock jitter는 표본 시각의 불확도로, 이미 대역 안에 있는 신호에도 기울기에 비례하는 오차를 만든다.
+- 필터의 차수와 차단 주파수는 alias 억제, 통과대역 진폭/위상, 잡음 대역폭, 과도응답, 소스 임피던스 및 ADC acquisition 정착을 함께 고려해 정한다.
+- 디지털 평균이나 oversampling은 이미 alias된 성분을 원래 주파수로 되돌리지 못한다.
+
+### 15.4 설계 검토 기록
+
+| 항목 | 기록할 내용 |
+|---|---|
+| 입력 대역 | 관심 신호의 최대 주파수와 진폭 |
+| 샘플 시각 | 트리거 기준 시각, 실제 aperture 정의, 시간 변동 |
+| clock jitter | RMS/peak-to-peak 등 원래 정의, 적분 대역폭, 출처 |
+| ADC aperture jitter | 데이터시트 정의와 조건 |
+| 결합 | 독립성 가정 또는 공분산 근거 |
+| 필터 | 통과대역 오차, stopband 감쇠, 위상/과도응답 |
+| 전체 오차 | jitter, alias, noise, settling, gain/offset을 분리 |
+
+**적용 보류:** 이 절은 일반적인 신호처리·계측 모델이다. F280039C의 aperture jitter나 ADC clock 경로 사양을 대신하지 않는다. 해당 수치는 SPRUIW9C Rev.C 및 정확한 부품 문서에서 확인되기 전까지 TBD다.
+
+### 연습문제 6 — 시간 jitter의 영향
+
+20 kHz 사인파를 RMS jitter 2 ns로 표본화한다고 가정한다. 다른 잡음이 없는 이상적인 jitter-only 모델의 SNR을 구하라.
+
+**풀이:** \(2\pi f\sigma_t=2\pi(20\,000)(2\times10^{-9})\approx2.5133\times10^{-4}\). 따라서 \(\mathrm{SNR}_{jitter}\approx72.0\,\mathrm{dB}\). 이는 실제 ADC의 보장 성능이 아니라 시간 오차의 영향만 분리한 교육용 상한 모델이다.
