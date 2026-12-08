@@ -1657,3 +1657,15 @@ Each run and its job list were inspected once; no polling.
 - The GitHub connector refreshed PR metadata and ahead/behind counts but did not expose current branch head SHA directly. The above CI results are therefore attributed only to the recorded SHAs, not asserted as newly verified current branch heads.
 - Preserve candidate-only mappings `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`; keep SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline TBD. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+
+## 2026-12-08 — latest branch-head CI completion and TI delivery re-check
+
+- Refreshed PR #3 metadata and branch compare. Exact current branch HEAD: `da2f1730901c05f82a359281d8f0e16ad21243db`; Open / Draft / Unmerged; 1,804 ahead / 2 behind `main` (`3d9c08d701631d4adb2892d56fb4308d08659c0b`). No merge or rebase.
+- Exact-head Push run `47956929278` and PR run `47956936112` are now both **completed / success**. Each run's job list was inspected once: all nine jobs succeeded, including MNA comparison, resistive zero-event probe, Qrr runtime, post-Qrr slice, RK4 cross-check, scaffold, Lian regression and KiCad. No polling.
+- Re-opened official TI SPRUIW9C Rev.C PDF routes. TI's official PDF index extraction exposes the full TOC but only the early technical body through Chapter 3 / printed p.200; ADC Chapter 16 starts p.1849. TI product page lists both PDF and HTML formats (Rev.C dated 2024-03-28), but the official HTML/document-viewer routes return internal errors here. Direct open at ADC page 1876 and screenshot of PDF page index 1875 also fail. Direct official PDF download from this execution environment fails DNS/network resolution.
+- TOC-only facts: Figures 16-12/13 pp.1876/1877; Figures 16-14–18 pp.1878–1881; Figure 16-50 / Table 16-44 (`ADCSOCPRICTL`) p.1930; Figure 16-57 / Table 16-51 (`ADCSOC0CTL`) p.1951. This is location metadata, not figure artwork or field semantics.
+- Actual ADC Chapter 16 body, Figures 16-12–16-18 artwork, and register field descriptions remain **not retrieved**. **TRM review remains OPEN / NOT SIGNED OFF**. No other MCU family or nonofficial copy used.
+- Preserve `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` as candidate mappings only. SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline remain TBD. OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
+- Preserve independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
