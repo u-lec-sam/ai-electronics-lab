@@ -490,3 +490,45 @@ u_y\approx\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}u_{x_i}\right)^2}
 각 오차 항목에 (1) 근거 문서와 조건, (2) 단위, (3) 최대값인지 표준불확도인지, (4) 상관관계, (5) 보정 가능 여부, (6) 최종 물리량 환산 민감도를 기록한다. ADC reference, offset/gain, INL/DNL, quantization, source settling, AFE gain/offset, sensor accuracy를 하나의 숫자로 뭉개지 않는다.
 
 이 절은 장치 독립 교육 내용이다. AEL-002의 IA/IB/IC/VBUS 후보 핀, SOC, ADC clock, resolution/mode, acquisition window, trigger, priority, interrupt 또는 DMA/ISR 설정은 승인하지 않는다.
+
+
+## 12. ADC 입력 정착시간 — 장치 독립 1차 RC 모델
+
+ADC의 샘플링 스위치가 켜지는 동안 내부 샘플 커패시터는 입력 신호를 따라 충전되어야 한다. 센서 출력 저항, 직렬 저항, 외부 필터와 내부 샘플 커패시터의 조합이 충분히 빠르지 않으면 변환 결과에 정착 오차가 남는다.
+
+### 12.1 단일 시정수의 개념 모델
+
+입력 변화량을 \(\Delta V\), 등가 저항을 \(R_{eq}\), 등가 커패시턴스를 \(C_{eq}\)로 단순화하면 \(\tau=R_{eq}C_{eq}\)이고, 이상적인 1차 응답의 잔류 오차 크기는
+
+\[
+|e(t)|=|\Delta V|e^{-t/\tau}
+\]
+
+이다. 이는 입력이 계단 형태로 변하고, 선형·시간불변 단일 RC만 존재한다고 가정한 교육용 근사다. 실제 SAR ADC 입력은 스위치 저항, 샘플 커패시터, charge injection, 킥백, 입력 버퍼와 시간에 따라 달라지는 등가 회로를 포함할 수 있으므로 데이터시트의 입력 모델과 settling 조건을 우선해야 한다.
+
+### 12.2 반 LSB 기준의 예시 유도
+
+N비트 ADC의 이상적 전체 입력 범위를 \(V_{FS}\)라 하고, full-scale step을 반 LSB 이하로 정착시키려는 단순 모델이라면
+
+\[
+V_{FS}e^{-t_{acq}/\tau}\leq\frac{V_{FS}}{2^{N+1}}
+\]
+
+이므로
+
+\[
+t_{acq}\geq (N+1)\ln(2)\,\tau
+\]
+
+가 된다. 이 관계는 단일 RC full-scale step의 교육용 경계식이지, 특정 MCU의 권장 acquisition window나 실제 ADC 성능 보증식이 아니다. 다중 pole, 불완전한 입력 step, 잡음·오프셋·INL, 기준전압 오차, 샘플링 스위치 동작은 별도 분석 대상이다.
+
+### 12.3 설계 검토 순서
+
+1. 센서의 출력 임피던스와 최대 신호 변화량을 정의한다.
+2. 외부 직렬 저항·필터 커패시터·버퍼를 포함한 AFE 전달함수를 정리한다.
+3. ADC 공식 입력 모델의 조건과 acquisition-time 제한을 확인한다.
+4. 채널 전환 직후의 worst-case 입력 차이와 다중 SOC 스케줄을 평가한다.
+5. 오차 예산에서 정착 오차를 quantization·noise·gain/offset 오차와 분리한다.
+6. 요구 정착시간이 PWM/제어 주기와 양립하는지 검토하되, 실제 장치 레지스터 값은 공식 근거가 확보될 때까지 TBD로 둔다.
+
+**AEL-002 결정 보류:** IA=A0, IB=B0, IC=C0, VBUS=A1은 후보일 뿐이다. SOC 수, 채널 순서, ADC clock, resolution/mode, trigger, acquisition window, interrupt/DMA는 본 절로 승인하지 않는다.
