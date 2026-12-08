@@ -1634,3 +1634,12 @@ Next: obtain actual TI TRM Chapter 16 body/figures through a verifiable primary-
 - Preserve SPRSP61C Rev.C verified facts and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only. SYSCLK, PRESCALE, SOC assignments, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline remain TBD.
 - OPAx320 SBOM437G Rev.G remains unavailable: BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live continuation: exact-head CI and official TI index recheck
+
+- Live refs re-fetched: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `bbe868ca6dba568e42646447903f03bcfa1bf348` (Open/Draft/Unmerged); PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` (Open/Draft/Unmerged). All 10 repository branches enumerated; no merge/rebase.
+- Exact-head CI: PR #3 Push `47985395945` SUCCESS (9/9 jobs); PR #3 PR `47985401360` SUCCESS (9/9); PR #4 Push `47985440667` SUCCESS (2/2); PR #4 PR `47985447504` SUCCESS (2/2). Each run's jobs list inspected exactly once; no polling. PR #3 KiCad CLI, netlist export, hierarchical ERC, DRC and disposable-copy C11 diagnostics all succeeded. PR #4 KiCad install/ERC/DRC steps were skipped, so this is not KiCad validation for PR #4.
+- Official TI-only recheck: TI-hosted SPRUIW9C Rev.C PDF search result exposes TOC/index metadata. Figure 16-12–16-18 captions and printed-page locators are visible; the indexed register-table sequence begins at Table 16-35 (p.1916) and continues through the listed Chapter 16 register tables. Direct official PDF page opens for printed pp.1849, 1876 and 1916 remain inaccessible. No Chapter 16 body, actual figure artwork or register field rows were retrieved. No alternate endpoint/GUID was guessed; no unofficial source or other MCU family used.
+- Evidence boundary: TOC captions/page numbers are locators only, not ADC behavior or register definitions. SPRUIW9C Rev.C remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings remain TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
