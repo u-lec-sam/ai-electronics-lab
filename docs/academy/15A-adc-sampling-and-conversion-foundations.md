@@ -982,3 +982,77 @@ The report should state both the stochastic/standard uncertainty result and any 
 8. Keep unknown contributions visible as TBD rather than setting them to zero.
 
 **AEL-002 application hold:** This example is not an AEL-002 error budget. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. Sensor transfer functions, divider values, AFE, reference, ADC mode/resolution, sample timing, bandwidth, temperature range and calibration process are not approved. All device-specific values remain TBD.
+
+
+## 20. Sampling jitter and timing uncertainty
+
+Sampling jitter is uncertainty in the instant at which the ADC captures the input. It differs from quantization error: quantization changes the reported amplitude code, while timing error samples the waveform slightly early or late.
+
+### 20.1 Convert time error into voltage error
+
+For a small sampling-time displacement Δt, a first-order Taylor approximation gives
+
+\[
+\Delta v \approx \frac{dv}{dt}\Delta t
+\]
+
+If timing error is zero-mean random jitter with standard deviation σ_t, and the local signal slope is effectively fixed over the jitter interval,
+
+\[
+u_{v,\mathrm{jitter}}\approx\left|\frac{dv}{dt}\right|\sigma_t
+\]
+
+For a sine wave v(t)=Vp sin(2π f_in t), the maximum slope magnitude is 2π f_in Vp. The approximate random-jitter-limited SNR for a full-scale sine is
+
+\[
+\mathrm{SNR}_{jitter}\approx-20\log_{10}(2\pi f_{in}\sigma_t)\;\mathrm{dB}
+\]
+
+This random-jitter model does not describe deterministic periodic timing modulation as broadband noise; deterministic jitter can create discrete sidebands/spurs and must be analyzed separately.
+
+### 20.2 Synthetic numerical example
+
+Assume only for illustration: f_in=10 kHz and RMS random sampling jitter σ_t=1 ns, with an ideal full-scale sine and no other noise or distortion.
+
+\[
+2\pi f_{in}\sigma_t=2\pi(10^4)(10^{-9})\approx6.28\times10^{-5}
+\]
+
+\[
+\mathrm{SNR}_{jitter}\approx84.0\;\mathrm{dB}
+\]
+
+At 100 kHz with the same 1 ns jitter, the estimate falls by 20 dB to approximately 64.0 dB. These are synthetic teaching values, not ADC performance or timing specifications.
+
+### 20.3 Identify timing contributors without double counting
+
+Potential contributors include reference-clock phase noise and distribution jitter; timer/PWM event quantization; trigger-path propagation variation; ADC aperture uncertainty; and supply/substrate coupling that modulates clock or trigger thresholds.
+
+Do not blindly RSS every item. Determine whether each is random, deterministic, bounded, periodic, independent or correlated. Check whether a published aperture-jitter number already includes internal clock contributions; avoid counting the same clock path twice.
+
+For independent zero-mean random timing terms:
+
+\[
+\sigma_{t,total}=\sqrt{\sigma_{t,1}^2+\sigma_{t,2}^2+\cdots+\sigma_{t,n}^2}
+\]
+
+For correlated terms, include covariance. For deterministic bounded timing errors without a justified probability model, preserve a separate worst-case bound rather than silently converting it into RMS jitter.
+
+### 20.4 Add jitter to the measurement uncertainty budget
+
+Translate timing uncertainty to input-referred voltage using the maximum or appropriately evaluated local signal slope. For PWM-synchronous sampling, distinguish commanded trigger-time uncertainty, physical ADC-aperture uncertainty relative to that trigger, and actual waveform movement caused by switching and analog settling. The last item is not necessarily clock jitter; it may be deterministic signal disturbance or model error and deserves its own term.
+
+A complete budget should include random aperture/clock/trigger jitter (standard uncertainty in seconds, then input-referred volts using signal slope) and a separate row for deterministic trigger-phase or switching-coupling bounds. State bandwidth, waveform slope, trigger relationship, distribution, correlation and evidence source.
+
+### 20.5 Device-independent verification checklist
+
+1. Define the measurand and exact physical sampling instant.
+2. Specify input bandwidth and maximum signal slope.
+3. Separate random phase noise/jitter from deterministic periodic modulation and bounded trigger displacement.
+4. Obtain clock, trigger and aperture specifications from the exact target-device documentation; do not substitute generic family values.
+5. Check common-clock correlations across simultaneously sampled channels.
+6. Translate time uncertainty into volts or the measurand using the sensitivity derivative.
+7. Combine independent standard uncertainties with RSS, correlated terms with covariance, and unsupported bounded errors with conservative arithmetic bounds.
+8. Verify that signal settling and switching transients are not mislabeled as jitter.
+
+**AEL-002 hold:** No SYSCLK, ADCCLK, PWM period, trigger phase, ADC aperture uncertainty, SOC assignment or sampling-jitter limit is selected. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. Every other ADC setting remains TBD.
