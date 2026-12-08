@@ -930,3 +930,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Parent SHA ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48 had Push 48185507236 and pull_request 48185520434, both SUCCESS with 9/9 jobs each. This is parent-only evidence, not final-tip CI.
 - PR #3 current head before this note: 247dae149aab153ca1bbab8f4f692af361bb6507; Open/Draft/Unmerged; 1,995 ahead / 2 behind main. PR #4: e24134876728467a15a8d512511eb3c2ee1813e5; Open/Draft/Unmerged; 150 ahead / 3 behind main. Live branch enumeration: 10 refs (9 agent + main).
 - No merge/rebase. NO-CHARGE / NO STACK / NO POWER.
+
+## Live refresh — 2026-12-09
+
+- main: 3d9c08d701631d4adb2892d56fb4308d08659c0b; 11 refs total (10 agent + main).
+- PR #3 HEAD b0ef06b7ec299ea765e7cf07550b46f5b9094172, Open/Draft/Unmerged, 1,996 ahead / 2 behind main.
+- PR #4 HEAD e24134876728467a15a8d512511eb3c2ee1813e5, Open/Draft/Unmerged, 150 ahead / 3 behind main.
+- Exact-head Push 48186734130 and pull_request 48186745335 surfaced on PR #3 SHA. Jobs inspected once each; both runs were in progress. Push: six completed successful, three in progress. PR: six completed successful, three in progress. Combined status contexts empty; 18 check-runs total.
+- TI official PDF web-reader now exposes TOC/index but body extraction only through page 147, not Chapter 16. Actual requested body/artwork/register rows remain unavailable.
+- No merge/rebase. Safety constraints unchanged.
