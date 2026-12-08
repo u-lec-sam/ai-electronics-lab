@@ -498,3 +498,12 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field rows/access/reset/description were retrieved. Do not claim otherwise; no GUIDs, asset URLs or page-specific endpoints were guessed. No nonofficial sources or other MCU families used.
 - Official index evidence: https://www.ti.com.cn/lit/ug/spruiw9c/spruiw9c.pdf ; TI product page: https://www.ti.com/product/TMS320F280039C.
 - Disposition remains **OPEN / NOT SIGNED OFF**. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+
+## 2026-12-08 — verified official HTML viewer route
+
+- The official TI TMS320F280039C product page exposes the SPRUIW9C Rev.C Technical Reference Manual as PDF and HTML (product-page lines 289–293). Following the actual HTML link opened TI's official document viewer: `https://www.ti.com/document-viewer/lit/html/SPRUIW9`.
+- The viewer identifies the document as **SPRUIW9C October 2021 – March 2024** and its TOC includes Chapter 16 sections 16.1–16.15, including SOC operation, acquisition window, priority, EOC/interrupt, timing, synchronous operation, simultaneous sampling and ADC registers.
+- The viewer response currently exposes the TOC/navigation text (1775 lines) but not the requested Chapter 16 prose, timing figure artwork or register field-description tables. Searching this viewer for “ADCCTL1 Register Field Descriptions” and “Table 16-35” returns no match. A surfaced link ID was ambiguous/reused across TOC entries and resolved only to another TOC page; it was not treated as a verified Chapter 16 section locator.
+- This is a newly verified official HTML delivery route, but the target body is still **NOT RETRIEVED**. Do not guess a GUID or page asset URL. Continue only by following a uniquely surfaced TI link that demonstrably resolves to the requested Chapter 16 section.
+- Current official sources: product page https://www.ti.com/product/TMS320F280039C ; HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; canonical PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
