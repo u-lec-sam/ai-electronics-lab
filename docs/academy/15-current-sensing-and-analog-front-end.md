@@ -1280,3 +1280,9 @@ No actual ADC prose, Figures 16-12–16-18 artwork, or field descriptions have b
 - Therefore actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork and ADC register field semantics remain unavailable. TRM review **OPEN / NOT SIGNED OFF**.
 - Preserve SPRSP61C Rev.C facts and Figure 6-45 preconditions. Candidate mappings only: `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`. SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline remain TBD. OPAx320 `SBOM437G Rev.G` unavailable, transient **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — correction to PDF extraction endpoint pagination note
+
+- Correction: the preceding session note says the accessible PDF extraction ends at printed p.173. That page number was incorrect. Reopening the tail of the same official TI PDF extraction shows its last parsed content is Chapter 3, Section 3.16.3.11 / Table 3-53, with printed page footer **p.200** (TI PDF extraction lines 10110–10114). The document is still truncated before Chapter 4 and far before ADC Chapter 16 (p.1849). This correction changes no ADC evidence status: no Chapter 16 body, Figures 16-12–16-18 artwork or ADC register field descriptions are available. TRM remains OPEN / NOT SIGNED OFF.
+- Source is the official TI SPRUIW9C Rev.C PDF endpoint only. Do not infer any ADC semantics from the TOC. No nonofficial or other-MCU source used.
