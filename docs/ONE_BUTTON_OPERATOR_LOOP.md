@@ -524,3 +524,22 @@ Continue AI Electronics Lab from the latest actual GitHub state. Refresh main, P
 - Push run `47976448153`: completed success, 2/2 jobs. Scaffold success. KiCad job success, but Install KiCad CLI, ERC and DRC steps were explicitly skipped because no KiCad files changed; this is not CAD validation.
 - PR run `47976453624`: queued at the one-time run inspection. Job inspection: scaffold queued; KiCad job completed success with CLI install/ERC/DRC steps skipped. Do not call PR CI complete.
 - Combined status contexts empty. No polling. This status applies only to this exact SHA.
+
+
+## 2026-12-08 — current continuation checkpoint
+
+Current verified baseline before this documentation update: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `089b5cecf777a001058428d4c6bc4b617dc12090`; PR #4 `b97aa5a2ff3a3c5241dcc20d60777e8a06fe9437`. Both PRs remain Open/Draft/Unmerged. Ten branches refreshed; no merge/rebase.
+
+### Canonical next task
+1. Begin by refreshing live main, PR #3/#4, every branch HEAD, PR metadata, and exact-head Push/PR CI. Inspect each surfaced run and job list once only; never poll. The previous CI snapshot is not evidence for commits made after it.
+2. Continue only official TI-hosted retrieval of SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field descriptions. Use verified TI URLs only. Do not invent GUIDs, page endpoints or split assets. Exclude unofficial copies and other MCU families.
+3. Keep TRM **OPEN / NOT SIGNED OFF** until actual pages are retrieved and reviewed. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+4. Update source register, ADC proposal, experiment log, PROJECT_STATE and SESSION_CLOSEOUT with verified evidence only. Re-fetch every changed file and verify Blob SHA plus final branch/PR HEAD. Then inspect exact-head Push/PR CI once; report pending, skipped, unavailable and failed steps accurately.
+5. No merge or rebase. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+### CI snapshot at prior baseline (not inherited by new commits)
+- PR #3 Push `47976521294`: pending, jobs unavailable; PR `47976524414`: in progress, eight successful jobs and MNA comparison in progress.
+- PR #4 Push `47976543867` and PR `47976552747`: success, 2/2; KiCad CLI/ERC/DRC steps skipped because no KiCad files changed.
+- Main Push `47047728894`: success, 2/2; KiCad install/ERC/DRC skipped.
+
+When starting a new chat, do not trust these stored SHAs as current. Re-fetch live GitHub state first and continue from the actual refs.
