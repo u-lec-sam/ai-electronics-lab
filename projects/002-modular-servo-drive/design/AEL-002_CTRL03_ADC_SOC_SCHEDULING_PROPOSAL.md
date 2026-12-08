@@ -682,3 +682,10 @@ Official TI PDF search/index retrieval for the requested ADC register descriptio
 **No engineering setting is inferred from TOC metadata.** Keep SPRUIW9C Rev.C **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 conditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets flag on SOC0 EOC (CPU propagation depends on PIE configuration). IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC configuration remains TBD, including SOC numbers, priority, SYSCLK, PRESCALE, ACQPS, trigger source/phase, interrupt pulse/selection/overflow, DMA/ISR ownership and PWM deadline. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access or hardware activity.
+## 2026-12-08 — Rev.C source access retry #4; no ADC configuration promoted
+
+Official TI search-index results for SPRUIW9C Rev.C again expose only TOC metadata: Figure 16-12–16-18 captions and printed pages 1876–1881; Table 16-35–16-69 titles and printed pages 1916–1988. Exact TI-domain searches for ADCCTL1/ADCPWDNZ/ADCSOC0CTL did not return the actual field rows. Direct TI PDF opens at pp.1876, 1916, 1930 and 1951 returned internal errors. No verified alternate TI delivery route/GUID was found.
+
+**Disposition unchanged:** TRM **OPEN / NOT SIGNED OFF**. No SOC allocation, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt pulse/selection/overflow, DMA/ISR ownership, VBUS cadence or PWM deadline is approved. Preserve SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets flag at SOC0 EOC (CPU propagation depends on PIE). IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+No unofficial source or other MCU family used. **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device action.
