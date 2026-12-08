@@ -527,3 +527,11 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - A TI search result from SPRUI33H is another device-family manual and is explicitly excluded. No other MCU family was used to fill the requested evidence gap.
 - Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Keep TRM OPEN / NOT SIGNED OFF.
 - Official TI evidence paths: product page https://www.ti.com/product/TMS320F280039C ; HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; official PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+
+## 2026-12-09 — official TI Chapter 16 delivery retry
+
+- Re-opened the verified official HTML viewer and official Rev.C PDF only. HTML viewer confirms SPRUIW9C Rev.C / March 2024 and the device-family list, but the accessible viewer body is a navigation outline.
+- Official PDF text extraction exposes Chapter 16 TOC: Chapter 16 p.1849; 16.3.3 p.1857; Figures 16-12–16-18 captions and printed-page locators; Tables 16-35–16-69 titles and page locators. Search for ADCCTL1 and Figure 16-12 returns TOC/index entries only.
+- Direct official PDF opens at printed pages 1857, 1876 and 1916 fail with access errors. The previously observed HTML chapter GUID route also fails. No guessed endpoint/GUID, unofficial mirror or other MCU family used.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
+- Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC setting TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
