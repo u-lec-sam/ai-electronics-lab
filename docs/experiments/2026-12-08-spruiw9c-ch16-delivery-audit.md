@@ -194,3 +194,17 @@ This is the pre-write snapshot. The documentation commits created after this not
 - PR #4 exact-head Push `47985440667` and PR `47985447504` SUCCESS 2/2; main Push `47047728894` SUCCESS 2/2.
 - Other branch CI was inspected once; historical auxiliary failures/cancellations remain on six older branches, while one-button and recursive-bootstrap branches passed 2/2 Push and PR. No merge/rebase.
 - Retain SPRSP61C Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, TBD schedule and OPAx320 BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — third TI-only retrieval retry and final exact-head CI refresh
+
+### TI retrieval
+- Repeated official-domain search for the exact SPRUIW9C Rev.C ADCCTL1 / ADCSOC0CTL / Chapter 16 terms and the TI HTML viewer route. The only relevant Rev.C result again exposed TOC/register-figure captions and page locators, not the chapter body.
+- Results from other TI MCU families were explicitly excluded. No nonofficial copy, guessed GUID or unverified endpoint was used.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+
+### Current exact-head CI
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `3c63c18aea5a6c4e517eb870ea759e357ecf7121`; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`. Both PRs Open/Draft/Unmerged; 11 branches refreshed; no merge/rebase.
+- PR #3 Push `47989609232` and PR `47989617538`: SUCCESS 9/9 jobs each. PR #4 Push `47985440667` and PR `47985447504`: SUCCESS 2/2 each. main Push `47047728894`: SUCCESS 2/2.
+- All returned auxiliary runs and jobs were inspected once; historical failure/cancelled states are itemized in `docs/SESSION_CLOSEOUT.md`. No polling.
+- Preserve Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, all other ADC settings TBD, OPAx320 BLOCKED / NOT RUN, and NO-CHARGE / NO STACK / NO POWER.
