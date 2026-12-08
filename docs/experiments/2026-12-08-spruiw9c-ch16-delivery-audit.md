@@ -417,3 +417,10 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - 공식 뷰어의 목차에서 실제 클릭 가능한 항목을 따라가도 관찰된 URL은 이전과 동일한 https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 로 돌아왔으며, 결과는 문서 목차 전체였다. 새 section GUID나 본문 페이지는 노출되지 않았다.
 - 따라서 이번 재탐색에서도 Chapter 16 prose NOT RETRIEVED, Figures 16-12–16-18 artwork NOT RETRIEVED, Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. 목차 제목만으로 본문 내용이나 register field를 추론하지 않는다. TRM OPEN / NOT SIGNED OFF.
 - TI 공식 출처: https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; 관찰된 section route: https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 .
+## 2026-12-08 live refresh #12 — official TI route recheck
+
+- Reopened the official TI SPRUIW9 landing page and the previously observed official route GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1. Both render the complete table of contents rather than Chapter 16 body content.
+- TI HTML outline confirms Chapter 16 heading structure: 16.3.3 ADC Acquisition (Sample and Hold) Window; 16.3.4 ADC Input Models; 16.13.2 Choosing an Acquisition Window Duration; 16.13.3 Achieving Simultaneous Sampling; 16.15.2 ADC_RESULT_REGS Registers; 16.15.3 ADC_REGS Registers. This is TOC evidence only, not register field content.
+- Clicking the surfaced TOC link id 162 returned the same observed official GUID route and same TOC. No new section GUID or body route was exposed. No speculative URL was constructed.
+- Official TI references observed in this refresh: https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 .
+- Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. No ADC configuration inferred.
