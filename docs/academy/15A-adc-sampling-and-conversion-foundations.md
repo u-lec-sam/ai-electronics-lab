@@ -1056,3 +1056,85 @@ A complete budget should include random aperture/clock/trigger jitter (standard 
 8. Verify that signal settling and switching transients are not mislabeled as jitter.
 
 **AEL-002 hold:** No SYSCLK, ADCCLK, PWM period, trigger phase, ADC aperture uncertainty, SOC assignment or sampling-jitter limit is selected. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. Every other ADC setting remains TBD.
+
+
+## 21. ADC source, filter and acquisition co-design
+
+The analog front end and the ADC sample-and-hold circuit are one coupled system. Designing the external low-pass filter in isolation can produce a clean-looking Bode plot while still allowing acquisition kickback, channel memory or amplifier recovery error at the sampling instant.
+
+### 21.1 A useful generic equivalent circuit
+
+Model the sensor and its output impedance as a Thevenin source. Add any divider and series filter resistance, the amplifier's closed-loop output impedance, the ADC sampling switch resistance, and the effective sampling capacitance. An external capacitor at the ADC pin may act as a local charge reservoir. The exact values and topology are device- and circuit-specific; this equivalent is a reasoning aid, not an ADC input model for a named MCU.
+
+For a first-order external RC section,
+
+\[
+f_c=\frac{1}{2\pi R_f C_f}
+\]
+
+Reducing the cutoff can improve out-of-band attenuation, but increasing R_f also increases source impedance and can make the acquisition transient harder to settle. Increasing C_f can reduce the immediate voltage disturbance from a sampling event, but increases the time needed for the sensor or amplifier to restore the node after a disturbance. The filter, buffer and acquisition window therefore need a joint error-and-timing budget.
+
+### 21.2 Charge sharing intuition and its limits
+
+A simplified charge-sharing picture is useful: if an external capacitor C_f at voltage V_in is suddenly connected to a sampling capacitor C_s initially at V_prev, the idealized immediate shared voltage is
+
+\[
+V_{share}=\frac{C_fV_{in}+C_sV_{prev}}{C_f+C_s}
+\]
+
+and the initial disturbance from V_in is
+
+\[
+|\Delta V|=\frac{C_s}{C_f+C_s}|V_{in}-V_{prev}|
+\]
+
+This deliberately simplified relation ignores switch charge injection, nonlinear capacitance, amplifier dynamics, parasitics and the actual ADC input network. It explains why a larger local reservoir can reduce the instantaneous kick, but it does not prove that a selected capacitor is stable, accurate or suitable. The amplifier must recover before the next relevant sample, and the external capacitor must not destabilize its output stage.
+
+### 21.3 Channel-to-channel memory
+
+A multiplexed ADC may sample a new channel after the sampling capacitor held charge from the previous channel. If the channel voltage step is large, residual memory can appear as a code error on the next channel. A simple single-pole model gives a decaying residual:
+
+\[
+e(t)=e_0e^{-t/\tau}
+\]
+
+The worst case is not necessarily a steady reading on one channel; it may be a full-scale transition from the preceding channel, combined with the highest source impedance and the shortest available acquisition interval. Evaluate the largest plausible channel-to-channel step, not only each channel's own small-signal bandwidth.
+
+A dummy conversion, channel reordering, a stronger buffer or a longer acquisition interval may be possible remedies in some architectures. None is universal. Select a remedy only after the exact converter's input model, conversion scheduling and timing rules are confirmed.
+
+### 21.4 Filter delay versus the physical sampling instant
+
+An analog filter changes both amplitude and phase. Group delay is frequency-dependent for many practical filters, so a filtered phase-current waveform may represent an earlier physical instant than an unfiltered or differently filtered voltage waveform. In a control system, this mismatch can look like a sensor timing error even when the ADC trigger itself is perfectly repeatable.
+
+Keep three effects separate:
+
+1. **Analog path delay:** sensor, amplifier and filter phase/group delay.
+2. **Acquisition settling:** residual error while the sampling network acquires the instantaneous input.
+3. **Sampling-time uncertainty:** random aperture/clock/trigger jitter and bounded trigger displacement.
+
+Do not correct one category by silently changing another. For multi-channel comparisons, evaluate differential group delay and channel mismatch across the useful signal band, not only the nominal cutoff frequency.
+
+### 21.5 PWM-synchronous measurement and disturbance separation
+
+In a switching converter, the input may contain repeatable switching ripple and edge-related transients. Sampling at a repeatable PWM phase can make some disturbance deterministic and phase-locked; it does not make that disturbance disappear. Random timing jitter instead changes the sampling instant from cycle to cycle. A fixed trigger offset, edge-coupled spike, filter recovery tail and random aperture jitter are different error mechanisms and should occupy separate rows in the analysis.
+
+A conceptual timing review should identify the switching edges, sensor/AFE response, quiet measurement interval, ADC acquisition interval and the physical instant represented by the filtered signal. Do not assign a PWM trigger phase or ADC SOC schedule from this generic discussion; the target device's verified timing documentation and the actual power-stage constraints are prerequisites.
+
+### 21.6 Worked generic design review (hypothetical values only)
+
+Suppose an imaginary sensor path uses R_f=1 kΩ and C_f=1 nF. Its one-pole corner is approximately 159 kHz. This number alone says nothing about whether the ADC acquisition will settle. If a hypothetical 20 pF sampling capacitor at a different initial voltage is connected to the 1 nF reservoir, the ideal charge-sharing fraction is about 1.96% of the channel-to-channel voltage step. The real result can differ because the ADC switch, amplifier, pin parasitics and layout are not represented.
+
+The correct next calculation is not to copy that fraction into an accuracy claim. Instead, build a time-domain source-recovery model, include the actual worst-case channel step, check amplifier stability with the external capacitance, and compare the residual at the end of the real acquisition interval with the allocated input-referred error. Until the exact converter model and timing are known, this example remains a teaching illustration only.
+
+### 21.7 Integrated review checklist
+
+- Draw the sensor/divider/filter/buffer/ADC input equivalent circuit and mark every impedance and capacitance source.
+- Check passband magnitude, stopband attenuation, filter order/Q, group delay and component corners.
+- Check amplifier noise, bandwidth, slew rate, output swing, settling and capacitive-load stability.
+- Model the ADC's actual sampling network and worst preceding-channel voltage.
+- Check acquisition settling at worst source impedance, temperature and component tolerance.
+- Separate deterministic switching disturbance, analog delay, acquisition residual and random timing jitter.
+- Translate each contribution to the same input-referred measurand before building the uncertainty budget; include covariance for shared references, clocks and thermal effects.
+- Keep any unknown device parameter or unverified timing setting explicitly TBD.
+
+**AEL-002 hold:** This section selects no R, C, amplifier, cutoff, filter order/Q, ADC acquisition duration, SOC sequence, trigger phase or sampling rate. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All other ADC settings remain TBD.
