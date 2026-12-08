@@ -1910,3 +1910,24 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets ADCINT flag on SOC0 EOC (CPU propagation depends on PIE configuration). IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - This snapshot precedes this documentation update. New resulting HEAD requires its own exact-head Push/PR run and one-time job inspection; do not inherit this CI evidence.
+
+
+## 2026-12-08 — live refresh #3: exact-head branch CI and TI-only ADC retry
+
+### Live repository state
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `bc63321026b83eef3d356126654bd7431626b5a1`; PR #4 `d3b2a484a3cf0e1f62fa3048d9f05662ba300ce5`. PRs #3/#4 Open/Draft/Unmerged. Eleven branches enumerated. No merge/rebase.
+
+### Exact-head CI (each run and job list inspected once; no polling)
+- main Push `47047728894`: completed success, 2/2 jobs. KiCad job success, but Install KiCad CLI, ERC and DRC steps skipped.
+- PR #3 Push `47977834704`: run list In Progress; job list 8 success, MNA compare In Progress. PR `47977839179`: run list In Progress; job list 7 success, MNA compare and scaffold In Progress. Do not mark complete.
+- PR #4 Push `47977855733` and PR `47977863095`: both completed success, 2/2 jobs each. KiCad CLI install/ERC/DRC steps skipped on both; no CAD validation.
+- one-button branch Push `45949196745` and PR `45949202860`: completed success, 2/2 each; KiCad install/ERC/DRC skipped. recursive-bootstrap Push `45942875998` and PR `45942880235`: completed success, 2/2 each; KiCad install/ERC/DRC skipped.
+- Historical failures/cancellations at current auxiliary branch heads: ch07 Push `46806347239` failed at resistive-zero-event-probe; scaffold cancelled. ci-closeout Push `46806234061` and `46806176324` failed at probe; scaffold cancelled; `46806185439` cancelled/no jobs. ci-diagnostic Push `46806146515`, `46806067031`, `46806047218` failed at probe; scaffold cancelled. ci-fixes2 Push `46811550556` failed at probe and KiCad DRC; scaffold/post-QRR cancelled; `46811874874` Push and `46811881708` PR cancelled/no jobs. ci-fixes Push `46808740059` and `46808619024` failed at scaffold contract/probe; KiCad cancelled in second run; `46808664345` cancelled/no jobs; PR `46808670972` failed at scaffold contract/probe. mna-event-heartbeat Push `46807779810` failed at scaffold contract, KiCad netlist export and probe; `46807833101` cancelled/no jobs. Empty job lists are unavailable, not passes. Historical PR lookups returned no run for some branches.
+
+### TI official delivery retry
+- TI official PDF index returned only TOC page 70 for the requested ADC tables. It lists Tables 16-35–16-69 names and page locators: 16-35 ADCCTL1 p.1916; 16-36 ADCCTL2 p.1918; 16-37 ADCBURSTCTL p.1919; 16-38–16-43 interrupt registers pp.1921–1928; 16-44 ADCSOCPRICTL p.1930; 16-45–16-50 SOC interrupt/status/overflow pp.1932–1948; 16-51–16-66 ADCSOC0CTL–ADCSOC15CTL pp.1951–1981; 16-67–16-69 ADC event registers pp.1983–1988. This is TOC metadata, not field rows.
+- Official TI PDF searches for `ADCCTL1 Register Field Descriptions`, `ADCINTSEL1N2`, `ADCSOCPRICTL`, `ADCSOC0CTL` surfaced only the same TOC page. Figures 16-12–16-18 likewise surfaced captions/page locators only; no artwork. Actual Chapter 16 prose and table field names/bit positions/access/reset/descriptions remain unavailable.
+- Direct opens of official TI PDF at pp.1876 and 1916 failed with internal access errors; official HTML document-viewer URL also failed. No verified alternate TI endpoint/GUID. No unofficial sources or other MCU families used. See official product landing page and PDF: https://www.ti.com/product/TMS320F280039C and https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+- TRM remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- This entry precedes the resulting documentation commits; the new final HEADs require separate exact-head Push/PR inspection.
