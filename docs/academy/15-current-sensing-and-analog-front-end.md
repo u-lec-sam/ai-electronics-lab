@@ -1235,3 +1235,13 @@ Each run and its job list were inspected once; no polling.
 ## 2026-12-08 — SPRUIW9C Rev.C ADC evidence boundary
 
 The official TI PDF TOC locates the requested timing/synchronous-operation figures (Figures 16-12 through 16-18, printed pp.1876–1881), `ADCSOCPRICTL` (Figure 16-50 / Table 16-44, p.1930), and `ADCSOC0CTL` (Figure 16-57 / Table 16-51, p.1951). These entries identify where evidence should be reviewed; they do not disclose the register field definitions or figure content. The accessible official PDF extraction stops at Chapter 3 / printed p.200, while Chapter 16 begins at p.1849. Direct ADC-page open and official PDF download attempts failed. Accordingly, this chapter does not claim that the ADC timing diagrams or field semantics have been reviewed. Candidate channel mappings remain candidates only and all scheduling/register values remain TBD. **TRM review: OPEN / NOT SIGNED OFF.**
+
+
+
+## 2026-12-08 — exact-head CI and TI ADC evidence access
+
+PR #3 current branch HEAD `da2f1730901c05f82a359281d8f0e16ad21243db` has exact-head Push `47956929278` and PR `47956936112` completed successfully; all nine jobs in each run passed. The MNA and resistive zero-event probes, Qrr tests, RK4 cross-check, scaffold, regression and KiCad jobs all passed.
+
+The official TI SPRUIW9C Rev.C PDF TOC confirms the location of Figures 16-12–16-18 (pp.1876–1881), `ADCSOCPRICTL` Table 16-44 (p.1930), and `ADCSOC0CTL` Table 16-51 (p.1951). The accessible PDF text extraction still stops at Chapter 3 / printed p.200. Official HTML viewer, ADC page direct-open, PDF screenshot at page index 1875, and direct PDF download did not provide the actual ADC body. TI product metadata confirms the PDF and HTML formats are published; the failure is the current access path, not absence of the HTML edition.
+
+No actual ADC prose, Figures 16-12–16-18 artwork, or field descriptions have been reviewed. **TRM review remains OPEN / NOT SIGNED OFF.** Keep candidate mappings only and all ADC schedule/register values TBD. No substitution with other MCU families or unofficial documents.
