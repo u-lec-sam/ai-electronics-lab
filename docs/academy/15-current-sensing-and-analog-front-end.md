@@ -1229,3 +1229,9 @@ Each run and its job list were inspected once; no polling.
 - A fresh open of the official TI PDF extraction at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823#page=70` confirms the extraction contains 13,148 lines, but the final readable technical content ends at printed page 200, still within Chapter 3. The PDF TOC points to ADC Chapter 16 beginning at printed page 1849. Thus the extraction is incomplete by roughly 1,649 printed pages relative to the requested chapter; the chapter's actual text, figures, and field tables are absent from the extracted body.
 - The TI product-folder index confirms that the Rev.C TRM has PDF and HTML formats, but the available reader did not expose a usable HTML chapter URL. This is an access/extraction limitation, not evidence that TI does not publish the HTML version.
 - TRM review remains **OPEN / NOT SIGNED OFF**. No actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or register field semantics have been reviewed. Candidate channel mappings and all unresolved configuration constraints remain unchanged.
+
+
+
+## 2026-12-08 — SPRUIW9C Rev.C ADC evidence boundary
+
+The official TI PDF TOC locates the requested timing/synchronous-operation figures (Figures 16-12 through 16-18, printed pp.1876–1881), `ADCSOCPRICTL` (Figure 16-50 / Table 16-44, p.1930), and `ADCSOC0CTL` (Figure 16-57 / Table 16-51, p.1951). These entries identify where evidence should be reviewed; they do not disclose the register field definitions or figure content. The accessible official PDF extraction stops at Chapter 3 / printed p.200, while Chapter 16 begins at p.1849. Direct ADC-page open and official PDF download attempts failed. Accordingly, this chapter does not claim that the ADC timing diagrams or field semantics have been reviewed. Candidate channel mappings remain candidates only and all scheduling/register values remain TBD. **TRM review: OPEN / NOT SIGNED OFF.**
