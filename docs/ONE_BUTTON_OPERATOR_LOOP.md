@@ -333,3 +333,13 @@ This is a documentation-only update. Previous exact-head CI does not validate th
 
 ### Completion gate and safety
 No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. This documentation update requires new exact-head Push/PR CI inspection once each; no polling.
+
+
+## 2026-12-08 — session refresh: TI product-folder route and exact-head CI
+
+- Refreshed `main` at `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `68087309c6fcb6946e287314e9114750a0aecbee` (Open/Draft/Unmerged, 1,792 ahead / 2 behind); PR #4 HEAD `64fa69e63240418999a22b836902fcb251751a68` (Open/Draft/Unmerged, 77 ahead / 3 behind). No merge/rebase.
+- Exact-head PR #3 Push `47955543050` and PR `47955553612` were each inspected once: 8/9 jobs succeeded, MNA compare still in progress, no failures observed.
+- Exact-head PR #4 Push `47955665560` pending with no jobs returned; PR `47955671076` successful, but KiCad install/ERC/DRC skipped because no KiCad files changed. No polling.
+- Tried the official TI TMS320F280037 product-folder documentation index and the official standard/Japan HTML viewer paths. Product page confirms the Rev.C TRM document listing, but did not yield a usable chapter link through the available reader. The official PDF TOC remains extractable; Chapter 16 body and requested figure artwork remain inaccessible. No field semantics were obtained.
+- ADC technical sign-off remains **OPEN / NOT SIGNED OFF**. Candidate mappings and TBD timing/priority/register constraints are unchanged. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
+- Safety remains **NO-CHARGE / NO STACK / NO POWER**; no local device, external contact or physical/hardware activity.
