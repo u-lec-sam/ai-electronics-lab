@@ -737,3 +737,11 @@ Official TI search index now confirms the Figure 16-12–16-18 captions/page loc
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions exactly.
 - OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no physical/hardware action.
+
+
+## 2026-12-08 — refreshed evidence gate and CI checkpoint
+- Official TI-only Chapter 16 retry returned TOC/index metadata only. The actual SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions remain NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
+- No ADC setting is promoted by this retrieval attempt. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. SOC allocation, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt/overflow behavior, DMA/ISR ownership, VBUS cadence and PWM deadline remain TBD.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. No SysConfig, firmware, schematic, PCB or BOM changes.
+- Live exact-head CI on PR #3 HEAD `3c63c18aea5a6c4e517eb870ea759e357ecf7121`: Push `47989609232` SUCCESS 9/9; pull_request `47989617538` SUCCESS 9/9. These workflow passes do not constitute ADC or physical-hardware sign-off.
+- NO-CHARGE / NO STACK / NO POWER. No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
