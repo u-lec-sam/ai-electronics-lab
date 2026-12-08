@@ -4082,3 +4082,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI-only retrieval on 2026-12-09 confirms SPRUIW9C Rev.C identity and Chapter 16 TOC locators, including 16.3.3 at p.1857 and Table 16-35 at p.1916 through Table 16-69 at p.1988. Actual chapter prose, Figures 16-12–16-18 artwork and all requested register field/access/reset rows remain NOT RETRIEVED; direct official PDF page access fails. A separate MCU-family manual and datasheet content were not used as substitutes.
 - Next: continue official TI-only retrieval, then inspect exact-head CI for the final branch tip once. Do not poll. Keep all ADC settings TBD except candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge/rebase.
+
+## 2026-12-09 live session checkpoint
+
+- Live main HEAD: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 branch HEAD before this checkpoint: ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48; Open/Draft/Unmerged; compare main: 1,988 ahead / 2 behind.
+- PR #4 branch HEAD: e24134876728467a15a8d512511eb3c2ee1813e5; Open/Draft/Unmerged; compare main: 150 ahead / 3 behind.
+- GitHub REST branch enumeration returned 10 refs total (9 agent branches + main), not 11. Do not invent a missing branch.
+- Exact PR #3 HEAD CI: Push run 48185507236 SUCCESS; pull_request run 48185520434 SUCCESS. Each run's jobs inspected once: 9/9 successful in each (18/18 total). Jobs include scaffold, KiCad CLI/netlist/ERC/DRC, PWR model validation, Qrr/RK4/Lian and resistive-zero-event/MNA probes. Combined status endpoint returned no status contexts; workflow run results are the evidence. No polling.
+- Added Academy Sections 11–14 for jitter, filter order/Q/group delay, acquisition interaction and uncertainty budgets; official TI retrieval remains blocked at body/artwork/field-row level.
+- No merge/rebase. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Next: continue official TI-only document delivery investigation without guessed endpoints; in parallel complete source-backed generic ADC uncertainty examples and review Academy consistency.
