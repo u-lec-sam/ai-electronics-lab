@@ -329,3 +329,28 @@ This is a documentation-only update. Previous exact-head CI does not validate th
 ### Safety
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Any commits made for this note require new exact-head Push/PR CI inspection once each, with job lists once and no polling.
+
+
+## 2026-12-08 — verified session closeout: latest exact-head CI and TI source boundary
+
+### GitHub state at session start
+- `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 HEAD `fa1a60d2dde4bfa481264e39adb34a3d5826d642`, Open/Draft/Unmerged, 1,788 ahead / 2 behind.
+- PR #4 HEAD `8f699cd83ed73d601fb0ae3fbcb50f27559a1957`, Open/Draft/Unmerged, 72 ahead / 3 behind.
+- No merge or rebase. Both PRs remain unmerged.
+
+### Exact-head CI — inspected once, no polling
+- PR #3 Push run `47953054444`: success; 9/9 jobs successful.
+- PR #3 PR run `47953063284`: success; 9/9 jobs successful.
+- PR #4 Push run `47953085006`: success; scaffold passed; KiCad install/ERC/DRC skipped because no KiCad files changed.
+- PR #4 PR run `47953092367`: success; scaffold passed; KiCad install/ERC/DRC skipped because no KiCad files changed.
+- PR #4 skips do not constitute KiCad validation. Combined status contexts were empty; the workflow runs are the recorded CI evidence.
+
+### TI SPRUIW9C Rev.C retrieval status
+- Rechecked standard and official Japan regional TI PDF delivery URLs. The regional extraction exposes the full TOC but readable body only through printed p.188, not Chapter 16 (pp.1849 onward). Figure 16-12–16-18 titles and page locations, plus Figure/Table numbering distinctions, are confirmed from the official TOC only.
+- Official PDF short URL, direct Chapter 16 page anchors, and TI HTML viewer did not yield the actual requested material. Direct PDF download also failed.
+- No Chapter 16 narrative, requested figure artwork, or ADC register field descriptions/semantics were obtained. TRM review remains **OPEN / NOT SIGNED OFF**; no nonofficial or other-family substitution.
+- Preserve SPRSP61C Rev.C verified facts and Figure 6-45 preconditions. Candidate mappings only: `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`. All timing, SOC, priority, ACQPS and transfer-path details remain unassigned. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
+
+### Completion gate and safety
+No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. This documentation update requires new exact-head Push/PR CI inspection once each; no polling.
