@@ -1644,3 +1644,16 @@ Each run and its job list were inspected once; no polling.
 - A fresh open of the official TI PDF extraction at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823#page=70` confirms the extraction contains 13,148 lines, but the final readable technical content ends at printed page 200, still within Chapter 3. The PDF TOC points to ADC Chapter 16 beginning at printed page 1849. Thus the extraction is incomplete by roughly 1,649 printed pages relative to the requested chapter; the chapter's actual text, figures, and field tables are absent from the extracted body.
 - The TI product-folder index confirms that the Rev.C TRM has PDF and HTML formats, but the available reader did not expose a usable HTML chapter URL. This is an access/extraction limitation, not evidence that TI does not publish the HTML version.
 - TRM review remains **OPEN / NOT SIGNED OFF**. No actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or register field semantics have been reviewed. Candidate channel mappings and all unresolved configuration constraints remain unchanged.
+
+
+
+## 2026-12-08 — official TI ADC TOC re-check and exact-head CI
+
+- Re-opened the official TI Japan PDF route for **SPRUIW9C Rev.C**: `https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ts=1781643365273`. The accessible extraction has 13,456 lines and its readable technical body ends at printed page 200 (Chapter 3); ADC Chapter 16 starts at printed page 1849. Direct opening at the ADC pages fails in the current reader, and direct PDF download from the official TI URL failed in the current execution environment.
+- The official PDF TOC confirms Figures 16-12/16-13 at pp.1876/1877; Figures 16-14 through 16-18 at pp.1878–1881; Figure 16-50 / Table 16-44 (`ADCSOCPRICTL`) at p.1930; Figure 16-57 / Table 16-51 (`ADCSOC0CTL`) at p.1951. This is TOC metadata only, not the figures or field semantics.
+- No ADC Chapter 16 prose, requested figure artwork, or register field descriptions were retrieved. **TRM review remains OPEN / NOT SIGNED OFF**. No field meanings or ADC settings are inferred from the TOC.
+- Exact previously recorded PR #3 head `3258fe44d0a44ad8bacd5f7e7bfaa085aa22b98c`: Push run `47956250574` and PR run `47956258141`; each was inspected once. Eight of nine jobs succeeded in each; `resistive-zero-event-mna-compare` remained in progress. No polling.
+- Exact previously recorded PR #4 head `4a6cb69fab1f0b8acf8030795042a8f65a9af8aa`: Push `47956274367` and PR `47956284746` both succeeded. KiCad install/ERC/DRC steps were skipped because no KiCad files changed; this is not an AEL-002 ERC/DRC validation.
+- The GitHub connector refreshed PR metadata and ahead/behind counts but did not expose current branch head SHA directly. The above CI results are therefore attributed only to the recorded SHAs, not asserted as newly verified current branch heads.
+- Preserve candidate-only mappings `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`; keep SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline TBD. OPAx320 SBOM437G Rev.G remains unavailable, transient **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
