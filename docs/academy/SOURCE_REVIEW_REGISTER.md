@@ -2187,3 +2187,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Expanded docs/academy/15A-adc-sampling-and-conversion-foundations.md with a first-order source-impedance/sample-capacitor settling model, full-scale step and half-LSB educational bound, channel-to-channel memory effect, external RC filter/acquisition interaction, driver amplifier large-signal settling, and an integrated filter/acquisition/timing workflow.
 - Clearly separated filter group delay, acquisition residual settling error and aperture timing jitter as distinct effects and budget items.
 - All numerical examples are explicitly educational models, not F280039C specifications. No ADC clock, sample capacitor, switch resistance, ACQPS, SOC priority or trigger timing was inferred. Official SPRUIW9C Rev.C evidence gate remains open.
+
+
+## 2026-12-09 — SPRUIW9C Rev.C official TI index-only retrieval
+
+- TI official product page identifies the TMS320F28003x Technical Reference Manual Rev.C, HTML/PDF, dated March 28, 2024: https://www.ti.com/product/TMS320F280039C.
+- Official HTML viewer identifies SPRUIW9C (October 2021–March 2024) and displays Chapter 16 TOC sections 16.1–16.15, including 16.3.3 ADC Acquisition (Sample and Hold) Window, 16.12 ADC Timings and 16.15 ADC Registers. Viewer currently returns outline/navigation only.
+- Official PDF search index confirms TOC locators: Chapter 16 p.1849; 16.3.3 p.1857; Table 16-35 ADCCTL1 Register Field Descriptions p.1916; Table 16-69 ADCEVTSEL Register Field Descriptions p.1988. It also exposes table names/pages but not field rows.
+- Direct official PDF opens for pp.1857, 1876 and 1916 fail. No actual Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field/access/reset rows retrieved. Index hits must not be cited as register content.
+- TI search result SPRUI33H is another MCU family and excluded. TI product datasheet SPRSP61C is a different document and is not a substitute for the requested TRM chapter.
+- Disposition: OPEN / NOT RETRIEVED / NOT SIGNED OFF. No device-specific ADC settings promoted.
