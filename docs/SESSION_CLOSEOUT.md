@@ -914,3 +914,19 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Branch enumeration at refresh: 10 refs total (9 agent + main). PR #3 1,988 ahead / 2 behind; PR #4 150 ahead / 3 behind. Both Open/Draft/Unmerged; no merge/rebase.
 - All design gates remain: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
 - Exact resulting HEAD and CI are recorded after final re-fetch; no polling.
+
+
+## Exact final-tip verification — 2026-12-09
+
+- Documentation tip before this verification note: 247dae149aab153ca1bbab8f4f692af361bb6507.
+- Re-fetched at that exact tip and confirmed Blob SHAs:
+  - docs/academy/15A-adc-sampling-and-conversion-foundations.md — 5483d2256024abe61f93dad67a4c40f9632d4be2
+  - docs/academy/SOURCE_REVIEW_REGISTER.md — bed5ebfd3ebb9a084a39835bdbd7594f82948679
+  - docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md — 26808205f317fbda43d638e9cbb0827a8e4afe45
+  - memory/PROJECT_STATE.md — 142169dc20265bba3ad15ba67a9cd6eaff3f54b3
+  - docs/ONE_BUTTON_OPERATOR_LOOP.md — 66a076549ca5e9643369924bd93412cb0667a90c
+  - docs/SESSION_CLOSEOUT.md — 3b60bf2af2efc2fa26bda9b93fe54c2407580f52
+- Exact-tip Actions workflow-run lookup returned no Push run and no pull_request run. Exact-tip check-runs endpoint returned total_count=0; combined status contexts empty. No jobs were available to inspect. Do not transfer parent SHA CI results to this documentation tip.
+- Parent SHA ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48 had Push 48185507236 and pull_request 48185520434, both SUCCESS with 9/9 jobs each. This is parent-only evidence, not final-tip CI.
+- PR #3 current head before this note: 247dae149aab153ca1bbab8f4f692af361bb6507; Open/Draft/Unmerged; 1,995 ahead / 2 behind main. PR #4: e24134876728467a15a8d512511eb3c2ee1813e5; Open/Draft/Unmerged; 150 ahead / 3 behind main. Live branch enumeration: 10 refs (9 agent + main).
+- No merge/rebase. NO-CHARGE / NO STACK / NO POWER.
