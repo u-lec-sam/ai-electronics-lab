@@ -939,3 +939,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head Push 48186734130 and pull_request 48186745335 surfaced on PR #3 SHA. Jobs inspected once each; both runs were in progress. Push: six completed successful, three in progress. PR: six completed successful, three in progress. Combined status contexts empty; 18 check-runs total.
 - TI official PDF web-reader now exposes TOC/index but body extraction only through page 147, not Chapter 16. Actual requested body/artwork/register rows remain unavailable.
 - No merge/rebase. Safety constraints unchanged.
+
+## Final exact-head CI inspection — 2026-12-09
+
+- On SHA b70f53df21ba171b4da7aa75df46f33a35255284, GitHub check-runs returned 9 entries. Workflow-run listing filters returned no rows, but check-run details identify workflow run 48187156754. Jobs endpoint was inspected once.
+- Jobs at inspection: 7 IN_PROGRESS and 2 QUEUED; none completed. Specifically: resistive-zero-event-probe, scaffold, post-qrr-test-slice, kicad, qrr-runtime-probe, rk4-crosscheck-probe and resistive-zero-event-mna-compare IN_PROGRESS; lian-regression and pwr-model-validation QUEUED.
+- No polling. Do not claim CI success or failure. This SHA is the documentation tip before this checkpoint commit.
