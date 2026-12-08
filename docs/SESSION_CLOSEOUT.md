@@ -797,3 +797,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official pages reopened: `https://www.ti.com/document-viewer/lit/html/SPRUIW9` and observed `https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1`. Current extraction exposes Chapter 16 outline in detail: 16.1–16.15 including configurability, SOC operation, acquisition/sample-and-hold, ADC input models, trigger, timing, synchronous operation, acquisition-window selection, simultaneous sampling, software examples and registers. It still does not expose the actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset rows. All remain NOT RETRIEVED. Do not infer register settings from the outline.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; TRM OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Next: continue official TI HTML navigation only from observed links/responses; if body remains inaccessible, extend device-independent ADC theory. Re-fetch each changed Blob SHA and exact-head Push/PR Actions once after writes; no polling.
+
+## 2026-12-08 live refresh #11 — verified closeout
+
+- Live refresh: 11 branches; PR #3 and PR #4 Open/Draft/Unmerged; no merge/rebase.
+- main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 compare 1,924 ahead / 2 behind; PR #4 compare 150 ahead / 3 behind.
+- PR #3 SHA 09b19bd34bb58367d72a0a9ac492343530ba3d2e: Push 48026902501 SUCCESS 9/9; PR 48026917579 SUCCESS 9/9. All jobs completed successfully, including KiCad. Job lists inspected once per run; no polling.
+- PR #4 SHA e24134876728467a15a8d512511eb3c2ee1813e5: Push 48004195004 SUCCESS 2/2; PR 48004204452 SUCCESS 2/2. main SHA 3d9c08d701631d4adb2892d56fb4308d08659c0b: Push 47047728894 SUCCESS 2/2; main PR event not surfaced. main/PR #4 KiCad stages skipped for no changed CAD files.
+- Official TI HTML re-navigation still returns Chapter 16 TOC only. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Updated 15A lesson with general source impedance, sample-capacitor loading, channel memory and AFE trade-off fundamentals; no F280039C settings inferred.
+- Candidate-only mapping IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Safety boundaries remain NO-CHARGE / NO STACK / NO POWER; no local device, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware tests.
