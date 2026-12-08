@@ -408,3 +408,8 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - TI official PDF endpoint now yields an indexed PDF response but extraction ends at printed p.173 / Chapter 3. Direct access to requested PDF page 1876 fails. Official TI search-indexed material exposes only Chapter 16 TOC locators, not body/figure artwork/field semantics. Nonofficial, community-mirror, older-generation and other-MCU results excluded.
 - ADC TRM review remains **OPEN / NOT SIGNED OFF**. Preserve candidate-only mappings, all TBD clock/SOC/priority/ACQPS/trigger/data-path/deadline items, SPRSP61C Rev.C / Figure 6-45 preconditions, and OPAx320 SBOM437G Rev.G unavailable / transient BLOCKED / NOT RUN.
 - **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device activity.
+
+
+## 2026-12-08 — correction to PDF extraction endpoint pagination note
+
+- Correction: prior note's printed p.173 endpoint was inaccurate. The last parsed content from the official TI SPRUIW9C Rev.C PDF is Chapter 3, Section 3.16.3.11 / Table 3-53, footer printed p.200 (extraction lines 10110–10114). Extraction remains truncated before Chapter 4, well before ADC Chapter 16 p.1849. No ADC body, requested figure artwork or field semantics retrieved; TRM remains OPEN / NOT SIGNED OFF.
