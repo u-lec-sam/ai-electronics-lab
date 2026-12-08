@@ -255,3 +255,9 @@ The native KiCad root project now links CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CU
 The current hierarchical native KiCad capture includes CTRL-01, CTRL-02_PWM_TRIP and CTRL-03_CURRENT_VOLTAGE_AFE: 3 sheets, 59 components and 141 nets (KiCad 9.0.8 netlist evidence). These sheets are functional candidate captures, not approved BOM/footprints or complete external interfaces. External gate-driver fault sources, isolated supplies/returns, phase reference, VBUS divider and connector contracts remain TBD.
 
 The exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` reports DRC 0 violations / 40 unconnected pads / 0 footprint errors, C11 mismatch 0, and `FootprintNeedsUpdate=false`; hierarchical ERC remains 8 errors / 130 warnings. The 40 unrouted pads are a placement-only checkpoint. The exact-head Push/PR pair failed in scaffold and a stale C11 experiment precondition; helper/test corrections are at `e014efc8ea2da4670df6eb835cf34ab20c1ebfb0`, whose exact-head CI was pending at last inspection. No pass is claimed for that correction. **NO STACK / NO POWER**.
+
+
+## 보충 강의 — ADC 표본화·변환 기초
+
+- [ADC 표본화·변환의 기초와 설계 검토법](15A-adc-sampling-and-conversion-foundations.md): Chapter 10의 실시간 시간축과 Chapter 15의 전류센싱·AFE를 연결한다. 표본화·양자화·S/H 정착·RC 모델·aliasing·순차/동시 표본화·PWM/ADC 시간축을 다룬다.
+- 이 보충 강의의 수치 예제는 모두 교육용 가정이다. F28003x의 레지스터 필드나 ADC 설정값으로 사용하지 않는다. 실제 AEL-002 ADC 설정은 공식 SPRUIW9C Rev.C 근거 확보 전까지 TBD다.
