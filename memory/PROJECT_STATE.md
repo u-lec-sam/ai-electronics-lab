@@ -651,3 +651,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Ten branches were listed; all reported unprotected. Six dated diagnostic/experiment branches remain historical and include prior CI failures/cancellations. No branch deletion, protection change, merge or rebase performed.
 - Exact-head CI on the baseline SHAs: main Push 47047728894 success 2/2 (KiCad skipped); PR #3 Push 48000951256 and PR 48000962031 success 9/9 each, including netlist/ERC/DRC; PR #4 Push 48000287355 and PR 48000296043 success 2/2 each (KiCad skipped). These validate only the exact listed SHAs.
 - New governance change is committed to PR #4 branch; it is not integrated into main. See `docs/BRANCH_STATE_AND_PERSISTENCE.md`. **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live refresh #7: exact-head CI and branch inventory
+
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `4f68239070418df720bb3aa97a2d65c374e9599b`; PR #4 baseline `6a5964340a3d62d5c65d98637aa4b35251c0f910`. Both PRs Open/Draft/Unmerged. Eleven branches enumerated, all unprotected in the returned branch listing. This is 11 total: main, two active PR branches, two older named agent branches, and six dated AEL-002 diagnostic/experiment branches.
+- Live compare against main: PR #3 diverged 1,905 ahead / 2 behind / 199 files; PR #4 diverged 148 ahead / 3 behind / 11 files. No merge/rebase or branch deletion.
+- Exact-head Actions workflow runs and their jobs were each inspected once; no polling. main Push `47047728894` SUCCESS 2/2; PR #3 Push `48000951256` and PR `48000962031` SUCCESS 9/9 each; PR #4 Push `48002060420` and PR `48002069854` SUCCESS 2/2 each. PR #3 includes successful netlist export, hierarchical ERC, DRC and C11 disposable-copy diagnostics. PR #4 and main KiCad install/ERC/DRC steps were skipped because no KiCad files changed.
+- **Status API discrepancy:** GitHub combined commit-status endpoint returned `pending` with zero status contexts for main, PR #3 and PR #4, while the Actions workflow-run endpoint returned completed/success for the exact same SHAs. Report the exact Actions runs as successful and separately disclose the empty combined-status response; do not collapse these distinct interfaces into one status.
+- These runs validate only the exact SHAs above. PR #4 has no KiCad artifact validation, and PR #3's CAD checks do not prove electrical pin-type sign-off, completed PCB layout, hardware behavior or safety.
+- PR #4 governance changes remain **PR-BRANCH PERSISTED / MAIN NOT INTEGRATED**. The main ref remains unchanged. NO merge/rebase.

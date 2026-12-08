@@ -728,3 +728,14 @@ PR #3 successful stages include F280039C symbol electrical pin types, 100PZ pack
 - The new commit's exact-head Push/PR CI must be inspected after the branch update. Do not inherit the baseline CI results.
 - Required final status: distinguish **PR-BRANCH PERSISTED** from **MAIN INTEGRATED**; report the exact commit, verified blobs, and exact-head CI. If CI is pending or unavailable, mark validation pending.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — exact-head CI refresh #7
+
+- Current baseline main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3: `4f68239070418df720bb3aa97a2d65c374e9599b`; PR #4: `6a5964340a3d62d5c65d98637aa4b35251c0f910` before this update. Both PRs Open/Draft/Unmerged. Eleven branches; all returned unprotected.
+- Compare: PR #3 1,905 ahead / 2 behind / 199 files; PR #4 148 ahead / 3 behind / 11 files. No merge/rebase.
+- Exact-head CI: main Push `47047728894` success 2/2; PR #3 Push `48000951256` and PR `48000962031` success 9/9 each, including KiCad netlist/ERC/DRC; PR #4 Push `48002060420` and PR `48002069854` success 2/2 each, KiCad steps skipped. Each run/jobs endpoint inspected once; no polling.
+- Combined commit status API for each SHA returned pending/zero contexts while Actions runs were completed/success. Record this discrepancy explicitly; do not mislabel successful Actions as pending.
+- PR #3 new documentation commit `0843d005e8969268ac655eaf9153ab61d0509ef9`: exact-head Push `48002738397` and PR `48002745263` are in progress at one-time inspection. Jobs endpoint inspected once for each run; several jobs remain in progress. No polling; do not claim CI success.
+- Next PR #4 documentation commit must be checked against its own exact-head CI; no parent result transfers.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

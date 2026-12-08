@@ -202,5 +202,20 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(text=required):
                 self.assertIn(required, document)
 
+
+    def test_ci_reporting_distinguishes_actions_runs_from_commit_status(self):
+        branch_map = (ROOT / "docs/BRANCH_STATE_AND_PERSISTENCE.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        for required in (
+            "status api discrepancy",
+            "actions workflow-run endpoint",
+            "zero status contexts",
+            "exact-head actions ci",
+        ):
+            with self.subTest(text=required):
+                self.assertIn(required, branch_map)
+
+
 if __name__ == "__main__":
     unittest.main()
