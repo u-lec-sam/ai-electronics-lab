@@ -1612,3 +1612,26 @@ Each run and its job list were inspected once; no polling.
 
 ### Safety
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — refreshed GitHub CI and official TI product-folder route attempt
+
+### Live repository and CI refresh
+- `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `agent/ael-002-48v-modular-servo-brief`, HEAD `68087309c6fcb6946e287314e9114750a0aecbee`, Open/Draft/Unmerged, 1,792 ahead / 2 behind.
+- PR #4: `agent/mandatory-session-closeout`, HEAD `64fa69e63240418999a22b836902fcb251751a68`, Open/Draft/Unmerged, 77 ahead / 3 behind.
+- No merge or rebase.
+- PR #3 Push `47955543050` and PR `47955553612`: each queried once; 8/9 jobs succeeded and `resistive-zero-event-mna-compare` remained in progress. No failure was reported at inspection.
+- PR #4 Push `47955665560`: pending with no jobs yet returned. PR #4 PR `47955671076`: completed success; scaffold passed; KiCad CLI install/ERC/DRC were skipped because no KiCad files changed. This is not an ERC/DRC validation pass.
+- No polling.
+
+### Additional official TI route investigation
+- Opened the TI TMS320F280037 product folder. Its official documentation index explicitly lists the TMS320F28003x Technical Reference Manual (Rev.C), PDF and HTML, dated March 28, 2024.
+- TI product-folder route: `https://www.ti.com/product/TMS320F280037`. The indexed page provides the document listing, but the available link extraction did not yield a usable HTML chapter target.
+- Re-opened the official TI PDF with a cache timestamp query. The extraction has 13,148 lines and exposes a substantial TOC, including Chapter 16 and table/figure indices. However, the readable technical body remains limited to early chapters (the latest inspected body section was still Chapter 3, printed p.190); the Chapter 16 body itself is not exposed by this route.
+- Official TI HTML document-viewer paths at `/document-viewer/lit/html/SPRUIW9C` and the Japan regional equivalent returned internal errors. Direct page opens for pp.1876 and the official short PDF route also returned internal errors.
+- Therefore this attempt still did not retrieve ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or actual register field definitions. TOC titles and page numbers are not treated as technical evidence. TRM review remains **OPEN / NOT SIGNED OFF**.
+- No unofficial copy or other MCU family used. Maintain all previous ADC candidate-only and TBD constraints; OPAx320 `SBOM437G Rev.G` remains unavailable and transient **BLOCKED / NOT RUN**.
+
+### Safety
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
