@@ -3890,3 +3890,26 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Academy 15A extended with device-independent source impedance, sample-capacitor loading, channel-to-channel charge-sharing intuition, AFE trade-offs and measurement error budget. No device-specific ADC setting approved.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+## 2026-12-08 live refresh #12
+
+- All 11 branch refs were resolved to commit SHAs using the GitHub commit endpoint with each branch name as the commit ref:
+- main: 3d9c08d701631d4adb2892d56fb4308d08659c0b
+- agent/ael-002-48v-modular-servo-brief: 13f95c9ff02c03601ff0286e7025700a8792beb9
+- agent/ael-002-ch07-regeneration-exercise-20261202: dc72d8c1d3f626fb28b303845f7c8e6355bc22f1
+- agent/ael-002-ci-closeout-20261202: 0c50c282c03764f99cd58bf3c2481e846b3f221a
+- agent/ael-002-ci-diagnostic-20261202: 9ace4635a2d06342aae4f9f231ecd66034dc73c4
+- agent/ael-002-ci-fixes2-20261202: d31dccc67241b75c342a78262ec01ecf9b7d3584
+- agent/ael-002-ci-fixes-20261202: 0dd9c49f46c0244023503c7f8b80c5c7482904b9
+- agent/ael-002-mna-event-heartbeat-20261202: 72c7e217c896f919fbdaca9e10bdfae1e4e8acad
+- agent/mandatory-session-closeout: e24134876728467a15a8d512511eb3c2ee1813e5
+- agent/one-button-operator-loop: 2c5d27655a848e5d86d4ef4da486dd7a662ecd1d
+- agent/recursive-evaluation-bootstrap: ec2845ae7623f53ddba8d70fa2d138dda625c9e2
+- PR #3 and PR #4 remain Open / Draft / Unmerged. No merge/rebase.
+- Fresh compare: PR #3 is 1,929 ahead / 2 behind; PR #4 is 150 ahead / 3 behind. PR #3 ahead count increased from 1,924 because this session's commits are on the PR branch.
+- PR #3 SHA 13f95c9ff02c03601ff0286e7025700a8792beb9: Push run 48028129905 and pull_request run 48028134800 were both in_progress at run lookup. Jobs inspected once each: Push had 8/9 success and resistive-zero-event-mna-compare in_progress; PR had 6/9 success and scaffold, resistive-zero-event-mna-compare, resistive-zero-event-probe in_progress. No polling; not a final CI pass.
+- Prior PR #3 SHA 09b19bd34bb58367d72a0a9ac492343530ba3d2e Push 48026902501 and PR 48026917579 were SUCCESS 9/9 each; those results do not transfer to current or later SHAs.
+- PR #4 SHA e24134876728467a15a8d512511eb3c2ee1813e5 Push 48004195004 and PR 48004204452 SUCCESS 2/2 each. main SHA 3d9c08d701631d4adb2892d56fb4308d08659c0b Push 47047728894 SUCCESS 2/2; main PR event not surfaced. main/PR #4 KiCad steps skipped because no applicable CAD files changed.
+- Re-fetched active docs before this update: 15A lesson f5883c33a59a365b2501883d7e5cf8f0ab4459e4; TI audit e012cdd6395334bbcfe273a3a4b31db46a8e027b; PROJECT_STATE 7cac3dd8cbd2c2964ff3583ef8f94f2ef4c678ec; SESSION_CLOSEOUT ee9e4f202ae7882d4bfabed591cb605af78e421e.
+- Academy 15A extended with an explicit distinction between tolerance limits, standard uncertainty and worst-case bounds, plus a fully labelled educational divider example and an AEL-002 error-budget template. No real component selection or ADC setting approved.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
