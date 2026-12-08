@@ -703,3 +703,85 @@ clock source, clock distribution, ADC aperture 등 항목의 정의와 측정 �
 20 kHz 사인파를 RMS jitter 2 ns로 표본화한다고 가정한다. 다른 잡음이 없는 이상적인 jitter-only 모델의 SNR을 구하라.
 
 **풀이:** \(2\pi f\sigma_t=2\pi(20\,000)(2\times10^{-9})\approx2.5133\times10^{-4}\). 따라서 \(\mathrm{SNR}_{jitter}\approx72.0\,\mathrm{dB}\). 이는 실제 ADC의 보장 성능이 아니라 시간 오차의 영향만 분리한 교육용 상한 모델이다.
+
+
+## 16. 아날로그 anti-alias filter 설계의 균형
+
+### 16.1 왜 디지털 필터보다 먼저 아날로그 필터인가?
+
+ADC는 연속 신호를 표본으로 바꾸는 순간, Nyquist 주파수 \(f_N=f_s/2\)보다 높은 아날로그 성분을 낮은 주파수 위치로 접어 넣을 수 있다. 이를 aliasing이라고 한다. 일단 서로 다른 아날로그 주파수가 같은 디지털 주파수로 겹치면, 변환 뒤의 디지털 필터만으로 원래 주파수를 구별해 복원할 수 없다.
+
+따라서 anti-alias filter는 ADC 앞의 아날로그 경로에서 불필요한 고주파 에너지를 줄이는 역할을 한다. 단, "Nyquist보다 높은 모든 성분을 완전히 제거"하는 이상적인 벽돌벽 필터는 실제로 구현할 수 없다. 실제 설계는 관심 신호 대역, 샘플링 주파수, 허용 passband 오차, 필요한 stopband 감쇠, 필터 차수와 부품/증폭기 한계를 함께 정하는 절충이다.
+
+### 16.2 1차 RC 저역통과의 기본식
+
+이상적인 소스 저항 \(R\)과 커패시터 \(C\)로 구성된 1차 RC 저역통과를 생각하자.
+
+\[
+f_c=\frac{1}{2\pi RC},\qquad
+|H(f)|=\frac{1}{\sqrt{1+(f/f_c)^2}}
+\]
+
+진폭 응답을 dB로 나타내면
+
+\[
+A_{dB}(f)=20\log_{10}|H(f)|
+=-10\log_{10}(1+(f/f_c)^2)
+\]
+
+이다. 차단 주파수 \(f_c\)에서 크기는 \(1/\sqrt{2}\), 즉 약 -3.01 dB다. 1차 필터의 고주파 감쇠 기울기는 충분히 높은 주파수에서 약 -20 dB/decade다.
+
+### 16.3 수치 예제 — 단일 RC가 모든 요구를 해결하지 못하는 이유
+
+교육용 가정을 둔다.
+
+- 표본화 주파수 \(f_s=20\,\mathrm{kHz}\), 따라서 \(f_N=10\,\mathrm{kHz}\)
+- 관심 신호 대역: DC–2 kHz
+- 단일 RC의 \(f_c=5\,\mathrm{kHz}\)
+
+그러면
+
+| 주파수 | 의미 | 1차 RC 진폭 응답 |
+|---:|---|---:|
+| 2 kHz | 관심 대역 끝 | 약 -0.64 dB |
+| 5 kHz | 차단 주파수 | 약 -3.01 dB |
+| 10 kHz | Nyquist | 약 -6.99 dB |
+| 100 kHz | 고주파 간섭 예 | 약 -26.03 dB |
+
+이 예제는 관심 대역 끝에서 이미 약 0.64 dB가 줄고, Nyquist에서 약 7 dB만 줄인다. 특정 시스템이 요구하는 alias 억제량이 40 dB 또는 60 dB라면 단일 1차 RC만으로는 충분하지 않다. 또한 100 kHz 성분은 20 kHz 표본화에서 낮은 주파수로 접혀 들어갈 수 있으므로, Nyquist 바로 위만 검사해서는 안 된다.
+
+**핵심:** 차단 주파수를 낮추면 고주파 감쇠는 좋아지지만 관심 대역의 진폭/위상 오차가 커진다. 차단 주파수를 높이면 통과대역은 평탄해지지만 alias 억제는 약해진다.
+
+### 16.4 차수를 높일 때 생기는 새로운 비용
+
+이상적인 독립 1차 stage를 \(n\)개 cascade하면 크기 응답은 각 stage 크기의 곱이고 dB 감쇠는 합산된다. 하지만 실제 회로에서는 다음 사항이 중요하다.
+
+- 각 RC stage의 로딩 때문에 단순히 각 차단 주파수를 곱셈/합산한 응답이 되지 않을 수 있다. 버퍼 또는 정확한 다단 전달함수 해석이 필요하다.
+- 2차 이상 필터는 더 가파른 stopband 감쇠를 얻을 수 있지만, Q에 따라 passband peaking과 step overshoot가 생길 수 있다.
+- 차수가 높아질수록 위상 지연과 group delay가 커질 수 있다. 시간 정렬이 중요한 전류/전압 채널 사이에서는 진폭 응답만으로 판단하면 안 된다.
+- 저항 열잡음, 증폭기 전압/전류 잡음, 바이어스 전류 오차 및 부품 공차가 추가된다.
+- 증폭기 기반 active filter는 GBW, slew rate, 출력 구동 능력, capacitive-load 안정성, common-mode/output swing 및 전원 범위를 확인해야 한다.
+- ADC의 sample-and-hold 입력은 샘플 순간에 동적 부하가 된다. 필터 출력 임피던스가 높으면 acquisition settling이 나빠질 수 있으므로 필터 설계와 ADC 입력 구동을 따로 최적화하면 안 된다.
+
+### 16.5 필터 사양을 먼저 문장으로 쓰기
+
+필터 차수나 부품값을 먼저 정하지 말고 다음을 요구사항으로 기록한다.
+
+| 요구 항목 | 설계 질문 |
+|---|---|
+| Passband | 실제 측정하려는 최대 신호 주파수는 얼마인가? 허용 진폭/위상 오차는? |
+| Sampling | 표본화 주파수와 변동 범위는? 동기 표본화인가? |
+| Stopband | 어떤 주파수 성분이 alias 위험을 만드는가? 각 간섭 대역의 최소 감쇠는? |
+| Dynamic range | 최대 신호와 간섭이 합쳐져도 AFE/ADC 입력이 포화되지 않는가? |
+| Noise | 저항·증폭기·reference 잡음이 목표 입력 환산 잡음보다 작은가? |
+| Settling | 입력 step 또는 채널 전환 후 acquisition 시점까지 필요한 정확도로 정착하는가? |
+| Timing | 필터 group delay와 채널 간 delay mismatch가 제어/계측에 허용되는가? |
+| Tolerance | R/C 공차와 온도 계수에 따른 차단 주파수 및 Q 변화를 계산했는가? |
+
+### 연습문제 7 — 단일 RC의 감쇠 계산
+
+\(f_c=4\,\mathrm{kHz}\)인 이상적인 1차 RC에서 \(f=12\,\mathrm{kHz}\)의 진폭 감쇠를 dB로 구하라.
+
+**풀이:** \(f/f_c=3\)이므로 \(A_{dB}=-10\log_{10}(1+3^2)=-10\log_{10}(10)=-10\,\mathrm{dB}\). 이는 해당 주파수의 진폭이 입력의 약 0.316배가 된다는 뜻이다. 필터 하나의 이 수치만으로 실제 anti-alias 성능을 승인할 수는 없다.
+
+**AEL-002 적용 보류:** 실제 current/voltage sensor bandwidth, PWM ripple spectrum, control-loop phase budget, sample rate, source impedance, ADC acquisition time 및 allowable alias energy가 검증되기 전까지 filter order, R/C, op amp 및 cutoff는 모두 TBD다.
