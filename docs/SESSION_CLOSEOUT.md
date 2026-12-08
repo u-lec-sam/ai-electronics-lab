@@ -544,3 +544,22 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Push run `47976448153`: completed success, 2/2 jobs. Scaffold success. KiCad job success, but Install KiCad CLI, ERC and DRC steps were explicitly skipped because no KiCad files changed; this is not CAD validation.
 - PR run `47976453624`: queued at the one-time run inspection. Job inspection: scaffold queued; KiCad job completed success with CLI install/ERC/DRC steps skipped. Do not call PR CI complete.
 - Combined status contexts empty. No polling. This status applies only to this exact SHA.
+
+
+## 2026-12-08 — session closeout: current TI retrieval boundary and CI audit
+
+### Repository and CI
+- Main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `089b5cecf777a001058428d4c6bc4b617dc12090`; PR #4 `b97aa5a2ff3a3c5241dcc20d60777e8a06fe9437`. PRs Open/Draft/Unmerged; no merge/rebase. Ten branches enumerated.
+- PR #3 exact-head Push `47976521294` pending with no jobs available; PR `47976524414` in progress, 8 jobs success and MNA comparison in progress. This is not a completed CI pass.
+- PR #4 exact-head Push `47976543867` and PR `47976552747` completed success, 2/2 jobs. KiCad CLI install/ERC/DRC were skipped because no KiCad files changed. Main Push `47047728894` success, 2/2, with KiCad steps skipped. Historical auxiliary failures/cancellations remain distinct from active PR heads.
+- All run/job lists were inspected once; no polling. Empty job lists are unavailable, not success. Any commits made after this snapshot require their own exact-head inspection.
+
+### TI source status
+- TI product page lists SPRUIW9C Rev.C in PDF and HTML formats. Official indexed PDF TOC confirms Chapter 16 p.1849, Figures 16-12–16-18 pp.1876–1881, Tables 16-35–16-69 pp.1916–1988.
+- Direct TI PDF page opens at pp.1876/1916 and the attempted TI HTML viewer route failed. Search results show only TOC locators; no actual Chapter 16 prose, figure artwork or register field descriptions retrieved. No guessed endpoint/GUID, unofficial copy or other MCU family used.
+- TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+### Safety and next action
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Continue official TI-only acquisition; only actual reviewed Chapter 16 pages can unblock ADC register decisions. If unavailable, keep the blocker and do not sign off.
+- Re-fetch every changed file, verify Blob SHAs and final branch/PR HEADs, then inspect exact-head Push/PR CI once. No polling; no merge/rebase.
