@@ -517,3 +517,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - The official product page confirms the HTML and PDF document entries, but the viewer has not delivered the Chapter 16 body or image assets. Previously surfaced GUID route GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 remains inaccessible on this attempt; no new GUID or asset URL was guessed.
 - Result unchanged: Chapter 16 actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. No nonofficial source or other MCU family substituted. Keep TRM OPEN / NOT SIGNED OFF.
 - Next permissible route: only a uniquely surfaced TI viewer navigation target that resolves to the required section or a successfully opened official HTML/PDF page. If TI's viewer continues to expose only outline text, retain the blocker rather than infer values.
+
+
+## 2026-12-09 — official TI search-index evidence, content still blocked
+
+- TI-only search results for the canonical SPRUIW9C PDF expose additional TOC rows: Chapter 16 starts at printed p.1849; section 16.3.3 “ADC Acquisition (Sample and Hold) Window” is listed at p.1857; Table 16-35 “ADCCTL1 Register Field Descriptions” at p.1916; Tables 16-36 through 16-69 are listed through p.1988. The TOC includes Table 16-34 “ADC_REGS Access Type Codes” at p.1914. These are index locators, not the requested field data.
+- Official TI search results include a PDF TOC excerpt listing all Table 16-35–16-69 names/pages, but the underlying PDF cannot be opened by the current retrieval path. Direct opens for printed pages 1857, 1876 and 1916 fail. No PDF screenshot/artwork is available.
+- A separate TI search result for SPRSP61C Rev.C (device datasheet) surfaced ADC timing descriptions, but it is not SPRUIW9C Chapter 16. It is not used as a substitute for the requested TRM material or to infer ADC settings.
+- A TI search result from SPRUI33H is another device-family manual and is explicitly excluded. No other MCU family was used to fill the requested evidence gap.
+- Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Keep TRM OPEN / NOT SIGNED OFF.
+- Official TI evidence paths: product page https://www.ti.com/product/TMS320F280039C ; HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; official PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
