@@ -1220,3 +1220,12 @@ Each run and its job list were inspected once; no polling.
 
 ### Safety
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — latest exact-head CI after documentation writes; precise TI PDF extraction boundary
+
+- After the seven-file documentation update, exact current PR #3 HEAD was `2e7ec56e4665c1399804d582da7eb0b6d62ff78e` (1,796 ahead / 2 behind main). Push run `47956125112` was queued and PR run `47956127739` in progress when inspected once each. Their job lists were also inspected once: Push had only PWR model validation completed successfully and eight jobs in progress; PR run had PWR model validation successful and eight jobs in progress. No failure reported; no polling.
+- Exact current PR #4 HEAD was `5e4bb87f37ea332cd2ff376fb6715155f402f213` (80 ahead / 3 behind main). Push run `47956146512` was pending with no jobs returned; PR run `47956156033` was queued with KiCad and scaffold jobs in progress. No failure reported; no polling.
+- A fresh open of the official TI PDF extraction at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823#page=70` confirms the extraction contains 13,148 lines, but the final readable technical content ends at printed page 200, still within Chapter 3. The PDF TOC points to ADC Chapter 16 beginning at printed page 1849. Thus the extraction is incomplete by roughly 1,649 printed pages relative to the requested chapter; the chapter's actual text, figures, and field tables are absent from the extracted body.
+- The TI product-folder index confirms that the Rev.C TRM has PDF and HTML formats, but the available reader did not expose a usable HTML chapter URL. This is an access/extraction limitation, not evidence that TI does not publish the HTML version.
+- TRM review remains **OPEN / NOT SIGNED OFF**. No actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or register field semantics have been reviewed. Candidate channel mappings and all unresolved configuration constraints remain unchanged.
