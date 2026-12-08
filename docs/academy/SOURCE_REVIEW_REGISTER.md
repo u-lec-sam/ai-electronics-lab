@@ -2197,3 +2197,10 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Direct official PDF opens for pp.1857, 1876 and 1916 fail. No actual Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field/access/reset rows retrieved. Index hits must not be cited as register content.
 - TI search result SPRUI33H is another MCU family and excluded. TI product datasheet SPRSP61C is a different document and is not a substitute for the requested TRM chapter.
 - Disposition: OPEN / NOT RETRIEVED / NOT SIGNED OFF. No device-specific ADC settings promoted.
+
+## 2026-12-09 — ADC sampling, filter dynamics and uncertainty review
+
+- Added device-independent Korean Academy Sections 11–14: aperture-jitter error and sine-wave jitter-limited SNR; filter order/Q and group delay; interaction between external RC and ADC acquisition settling; complete measurement uncertainty budgeting.
+- Equations state assumptions and units. RSS is restricted to independent standard uncertainties; covariance is required for correlated inputs. Worst-case limits, calibration residuals, datasheet guaranteed maxima, typical values and measured distributions remain distinct.
+- No MCU-specific clock, ADC jitter, sample capacitor, switch resistance, acquisition window, filter value or SOC setting inferred. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only; all other ADC settings TBD.
+- Education only; no physical measurement, energization, motor drive, flashing or HIL.
