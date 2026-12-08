@@ -1867,3 +1867,11 @@ Each run and its job list were inspected once; no polling.
 
 ### Next action
 Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapter 16 text, figures and register-field tables; review all requested material against the Rev.C source before updating the ADC proposal or approving any configuration. If access remains unavailable, retain this blocker and keep all settings TBD.
+
+
+## 2026-12-08 — post-update exact-head CI snapshot (single inspection; no polling)
+
+- ADC documentation update HEAD: `5553465a479895798a9612b6076cd543ea663d51`; PR #3 remains Open / Draft / Unmerged.
+- Push run `47976389710`: run pending; job list returned empty at the one-time inspection. No job result can be inferred.
+- PR run `47976400790`: run in progress. Job inspection: pwr-model-validation success; qrr-runtime-probe success; post-qrr-test-slice, resistive-zero-event-probe, KiCad, scaffold, Lian, resistive-zero-event-MNA compare and RK4 jobs in progress. No failures observed at this snapshot; do not call the run successful.
+- Combined status contexts empty. No polling. This status applies only to this exact SHA.
