@@ -410,3 +410,10 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 ## 2026-12-08 refresh #10
 
 Official TI HTML navigation exposes the full Chapter 16 table of contents, including 16.1–16.15 subsections. It does not expose the chapter prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset rows. These remain NOT RETRIEVED. No GUID or alternate source was invented. TRM OPEN / NOT SIGNED OFF.
+
+## 2026-12-08 live refresh #11 — official HTML route result
+
+- TI 공식 HTML 뷰어를 다시 열어 Chapter 16 목차를 확인했다. 실제 목차 범위는 16.1 Introduction부터 16.15 ADC Registers까지이며, 16.3.3 ADC Acquisition (Sample and Hold) Window, 16.3.4 ADC Input Models, 16.13.2 Choosing an Acquisition Window Duration, 16.13.3 Achieving Simultaneous Sampling 등의 제목이 확인된다.
+- 공식 뷰어의 목차에서 실제 클릭 가능한 항목을 따라가도 관찰된 URL은 이전과 동일한 https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 로 돌아왔으며, 결과는 문서 목차 전체였다. 새 section GUID나 본문 페이지는 노출되지 않았다.
+- 따라서 이번 재탐색에서도 Chapter 16 prose NOT RETRIEVED, Figures 16-12–16-18 artwork NOT RETRIEVED, Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. 목차 제목만으로 본문 내용이나 register field를 추론하지 않는다. TRM OPEN / NOT SIGNED OFF.
+- TI 공식 출처: https://www.ti.com/document-viewer/lit/html/SPRUIW9 ; 관찰된 section route: https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 .
