@@ -3975,3 +3975,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI SPRUIW9C Rev.C refresh exposed TOC/table/figure indexes only. Chapter 16 prose, Figures 16-12–16-18 artwork, Tables 16-35–16-69 actual field/access/reset rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - ADC candidate mapping remains IA=A0, IB=B0, IC=C0, VBUS=A1 only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 live refresh #16 — exact CI and jitter lesson
+
+- Live branch inventory: all 11 refs resolved. main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 branch f3d119416f80f859886dd3b2165b45a29e4ab421; PR #4 branch e24134876728467a15a8d512511eb3c2ee1813e5.
+- PR #3 Open/Draft/Unmerged, 1,956 ahead / 2 behind. PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind. No merge or rebase.
+- Exact-head CI, queried once per event: PR #3 Push run 48031477946 success 9/9; PR #3 pull_request run 48031486199 success 9/9; PR #4 Push run 48004195004 success 2/2; PR #4 pull_request run 48004204452 success 2/2. Each surfaced run's jobs inspected once. No polling.
+- Academy 15A extended with random sampling-jitter slope relation, sine-wave jitter-limited SNR, random versus deterministic jitter distinction, correlated timing-source handling and uncertainty-budget insertion checklist. Numeric example is synthetic; no ADC timing setting chosen.
+- TI SPRUIW9C Rev.C extraction remains TOC/index only for Chapter 16. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. Direct TI PDF page opens at pp.1876, 1881 and 1916 inaccessible. TRM OPEN / NOT SIGNED OFF.
+- Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
