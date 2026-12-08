@@ -322,3 +322,17 @@ Each run and its job list were inspected once; no polling.
 - A fresh open of the official TI PDF extraction at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823#page=70` confirms the extraction contains 13,148 lines, but the final readable technical content ends at printed page 200, still within Chapter 3. The PDF TOC points to ADC Chapter 16 beginning at printed page 1849. Thus the extraction is incomplete by roughly 1,649 printed pages relative to the requested chapter; the chapter's actual text, figures, and field tables are absent from the extracted body.
 - The TI product-folder index confirms that the Rev.C TRM has PDF and HTML formats, but the available reader did not expose a usable HTML chapter URL. This is an access/extraction limitation, not evidence that TI does not publish the HTML version.
 - TRM review remains **OPEN / NOT SIGNED OFF**. No actual ADC Chapter 16 prose, Figures 16-12–16-18 artwork, or register field semantics have been reviewed. Candidate channel mappings and all unresolved configuration constraints remain unchanged.
+
+
+
+## 2026-12-08 — TI ADC chapter retrieval attempt
+
+**Method:** Re-opened TI's official Japan regional PDF URL for SPRUIW9C Rev.C, inspected the extracted document and its TOC, attempted a direct open at the ADC chapter pages, and attempted direct official-PDF download.
+
+**Observed:** The extracted document has 13,456 lines but its final readable technical body is Chapter 3 through printed page 200. The official TOC places ADC Chapter 16 at p.1849; Figures 16-12–16-18 at pp.1876–1881; `ADCSOCPRICTL` Table 16-44 at p.1930; and `ADCSOC0CTL` Table 16-51 at p.1951. Direct page open and download did not succeed.
+
+**Conclusion:** TOC metadata is confirmed, but ADC chapter body, diagrams and register field semantics are not. No non-TI source or other MCU family was substituted. TRM review stays OPEN / NOT SIGNED OFF; candidate mappings and TBD configuration constraints are unchanged.
+
+**CI snapshot:** PR #3 recorded head `3258fe44d0a44ad8bacd5f7e7bfaa085aa22b98c` Push `47956250574` / PR `47956258141` each had the MNA comparison in progress with other jobs successful at the single inspection. PR #4 recorded head `4a6cb69fab1f0b8acf8030795042a8f65a9af8aa` Push `47956274367` / PR `47956284746` both succeeded; KiCad checks skipped due no CAD changes. No polling. Connector did not expose a fresh branch head SHA, so do not label these runs as newly confirmed current-head CI.
+
+**Safety:** NO-CHARGE / NO STACK / NO POWER. No physical or local-device activity.
