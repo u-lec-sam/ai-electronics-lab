@@ -392,3 +392,14 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - GitHub connector returned ahead/behind counts but no current branch head SHA. Do not represent the above remembered SHA/run pairs as a fresh current-ref match. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase.
 - Preserve `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` as candidates only; keep all timing, SOC, priority, ACQPS and data-path choices TBD. OPAx320 SBOM437G Rev.G remains unavailable, transient BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
+
+
+
+## 2026-12-08 — latest branch-head refresh, final CI and TI retrieval boundary
+
+- Refreshed current refs: `main` `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #4 branch HEAD `756e397184505533df6524f93a48c27413cfe6ec`, Open/Draft/Unmerged, 86 ahead / 3 behind. PR #3 current HEAD `da2f1730901c05f82a359281d8f0e16ad21243db`, Open/Draft/Unmerged, 1,804 ahead / 2 behind. No merge or rebase.
+- PR #3 exact-head Push `47956929278` and PR `47956936112`: both completed successfully, all nine jobs passed. PR #4 exact-head Push `47956955707` and `47956968793`: both success; scaffold passed, but KiCad install/ERC/DRC skipped due no KiCad file changes. Each run and job list inspected once, no polling.
+- TI official SPRUIW9C Rev.C PDF TOC confirms ADC Chapter 16 p.1849, Figures 16-12/13 pp.1876/1877, Figures 16-14–18 pp.1878–1881, `ADCSOCPRICTL` Table 16-44 p.1930, and `ADCSOC0CTL` Table 16-51 p.1951. The accessible PDF text extraction stops at Chapter 3 / p.200. Official HTML/document-viewer and direct ADC-page access failed; screenshot of PDF page index 1875 failed; direct PDF download failed DNS/network resolution. TI product metadata lists PDF and HTML (Rev.C, 2024-03-28), but the actual ADC body is not accessible through current routes.
+- No actual ADC prose, Figures 16-12–18 artwork, or register field semantics retrieved. TRM review remains **OPEN / NOT SIGNED OFF**. No unofficial sources or other MCU families used.
+- Candidate-only mappings `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1`; all clock/SOC/priority/ACQPS/PWM phase/cadence/DMA/ISR/deadline values remain TBD. Preserve SPRSP61C Rev.C facts and Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
