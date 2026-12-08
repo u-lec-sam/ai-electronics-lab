@@ -372,3 +372,20 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Official TI SPRUIW9C Rev.C TOC locates Chapter 16 p.1849, Figures 16-12–18 pp.1876–1881, `ADCSOCPRICTL` Table 16-44 p.1930, `ADCSOC0CTL` Table 16-51 p.1951. The accessible PDF body stops at p.200 / Chapter 3; official HTML and direct ADC-page/screenshot/download attempts failed. Actual ADC prose, artwork and field definitions remain unavailable; review OPEN / NOT SIGNED OFF.
 - Preserve SPRSP61C Rev.C and Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidates only; all SYSCLK/PRESCALE/SOC/priority/ACQPS/PWM phase/VBUS cadence/DMA-ISR/deadline TBD. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access or external contact; no physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — exact-head CI refresh and TI ADC retrieval boundary
+
+- Live GitHub refs before this note: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `3c08b7e15b1b448fcdb69f0729c9e4fc135d5d00` (1,808 ahead / 2 behind); PR #4 HEAD `ff75cface95fa8d1851eef65b00a266346f2208f` (89 ahead / 3 behind). Both PRs Open/Draft/Unmerged. No merge/rebase.
+- PR #4 exact-head PR run `47960638318`: completed success. Scaffold checks passed. KiCad job succeeded, but Install KiCad CLI, ERC and DRC steps were explicitly **skipped** because this PR had no KiCad file changes; this is not AEL-002 CAD validation.
+- PR #4 exact-head Push run `47960626913`: pending; the one jobs lookup returned an empty job list. Do not claim Push success.
+- TI-only route retry confirms the official product page lists SPRUIW9C Rev.C PDF and HTML, while the PDF and HTML reader routes did not expose Chapter 16. Only TOC locators were available; actual ADC prose, Figures 16-12–16-18 artwork and field descriptions remain unreviewed. No nonofficial source or other MCU family was substituted.
+- Keep TRM review **OPEN / NOT SIGNED OFF**; preserve ADC candidate-only mappings and all timing/register TBDs; OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+Canonical continuation prompt (unchanged; the Run next task and Copy for new chat controls must use this exact text):
+
+```text
+Continue AI Electronics Lab from the latest actual GitHub state. Refresh main, PR #3/#4, branch HEADs and exact-head CI; inspect each current run once without polling. Do not merge or rebase either PR. Continue retrieving the actual official TI SPRUIW9C Rev.C ADC Chapter 16 body, Figures 16-12 through 16-18, and ADC register field definitions using official TI delivery routes only. Do not substitute other MCU families or nonofficial copies; keep the TRM review OPEN until the actual evidence is retrieved and reviewed. Preserve independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. Keep IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. Do not invent SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline. Keep OPAx320 SBOM437G Rev.G unavailable and transient BLOCKED / NOT RUN. Update the Academy, source register, ADC proposal, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and ONE_BUTTON_OPERATOR_LOOP with verified findings. Re-fetch every changed file, verify commit and branch HEAD, and inspect exact-head Push/PR CI once each. Report failures and pending checks honestly. NO-CHARGE / NO STACK / NO POWER. No local-device access or external contact. No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+```
