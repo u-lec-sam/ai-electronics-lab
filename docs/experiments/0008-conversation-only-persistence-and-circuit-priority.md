@@ -336,3 +336,15 @@ Each run and its job list were inspected once; no polling.
 **CI snapshot:** PR #3 recorded head `3258fe44d0a44ad8bacd5f7e7bfaa085aa22b98c` Push `47956250574` / PR `47956258141` each had the MNA comparison in progress with other jobs successful at the single inspection. PR #4 recorded head `4a6cb69fab1f0b8acf8030795042a8f65a9af8aa` Push `47956274367` / PR `47956284746` both succeeded; KiCad checks skipped due no CAD changes. No polling. Connector did not expose a fresh branch head SHA, so do not label these runs as newly confirmed current-head CI.
 
 **Safety:** NO-CHARGE / NO STACK / NO POWER. No physical or local-device activity.
+
+
+
+## 2026-12-08 — exact-head CI completion and official TI delivery-route experiment
+
+**GitHub verification:** PR #3 HEAD `da2f1730901c05f82a359281d8f0e16ad21243db`, Push `47956929278` and PR `47956936112`, both completed successfully; all nine jobs in each run passed. PR #4 results are recorded in session closeout. No polling.
+
+**TI-only retrieval attempts:** Re-opened TI's official PDF endpoint using standard and Japan-region URLs; inspected the extracted PDF, the official product page and its PDF/HTML documentation listing; attempted the official HTML/document-viewer URLs, direct PDF opening at printed p.1876, PDF screenshot at zero-based page 1875, and direct PDF download. The product page lists SPRUIW9C Rev.C PDF and HTML (dated 2024-03-28). The PDF extraction exposes Chapter 16 TOC page locations but only early technical body through Chapter 3 / p.200. HTML viewer and direct ADC page open fail; direct download fails due to execution-environment DNS/network resolution.
+
+**Evidence boundary:** TOC lists Figures 16-12–18 at pp.1876–1881, `ADCSOCPRICTL` Table 16-44 p.1930, and `ADCSOC0CTL` Table 16-51 p.1951. These are page locators only. Actual chapter text, diagram artwork and field definitions were not retrieved. TRM review remains OPEN / NOT SIGNED OFF; candidate-only ADC mappings and all timing/configuration TBDs remain unchanged. No other MCU family or unofficial copy was used.
+
+**Safety:** NO-CHARGE / NO STACK / NO POWER; no local-device or physical/hardware activity.
