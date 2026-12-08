@@ -2026,3 +2026,9 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Exact-head GitHub refresh: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `3c63c18aea5a6c4e517eb870ea759e357ecf7121`; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; both PRs Open/Draft/Unmerged; 11 branches.
 - PR #3 Push `47989609232` and PR `47989617538` SUCCESS 9/9 each; PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each; main Push `47047728894` SUCCESS 2/2. Auxiliary historical failures/cancellations and job-level diagnoses are recorded in `docs/SESSION_CLOSEOUT.md`. Each run and jobs list inspected once; no polling.
 - TRM OPEN / NOT SIGNED OFF. Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — ADC fundamentals companion scope
+- Added `docs/academy/15A-adc-sampling-and-conversion-foundations.md` as an original Korean teaching supplement for general ADC concepts: sampling, quantization, ideal LSB, first-order RC settling derivation, aliasing, sequential/simultaneous sampling and event timing.
+- The equations are explicitly identified as idealized educational models with assumptions and limitations. The document does not assert F28003x register semantics, ADC timing values, ACQPS, channel mappings or configuration.
+- TI SPRUIW9C Rev.C remains the only accepted device-specific ADC primary source for the active AEL-002 task. Its Chapter 16 prose, figure artwork and register field rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
