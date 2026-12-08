@@ -543,3 +543,21 @@ Current verified baseline before this documentation update: main `3d9c08d701631d
 - Main Push `47047728894`: success, 2/2; KiCad install/ERC/DRC skipped.
 
 When starting a new chat, do not trust these stored SHAs as current. Re-fetch live GitHub state first and continue from the actual refs.
+
+
+## 2026-12-08 — current continuation checkpoint (live refresh)
+
+Current live baseline at start of this task: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `e9a444befa60a400a893b2a8eb479b8c70d6d6db`; PR #4 `fa1b14895af60f9eb7db62fdd91e0bb40847989b`. Both PRs Open/Draft/Unmerged. Ten branches enumerated. No merge/rebase.
+
+### Next task
+1. Refresh main, PR #3/#4, all branches and exact-head Push/PR CI. Inspect each surfaced run and jobs once only; never poll.
+2. Continue only official TI-hosted retrieval of actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows. The official product page confirms PDF/HTML options; the TI PDF search index currently yields TOC page 70 only. Direct page anchors 1876/1881/1916 and localized PDF open failed; cloud PDF download failed. Do not invent endpoints/GUIDs or use unofficial copies/other MCU families.
+3. Keep TRM **OPEN / NOT SIGNED OFF** until actual source pages are retrieved and reviewed. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0 and VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+4. Update source register, ADC proposal, experiment log, PROJECT_STATE and SESSION_CLOSEOUT only with verified evidence. Re-fetch every changed file, verify Blob SHAs and final branch/PR HEADs, then inspect exact-head Push/PR CI once. Report pending/skipped/unavailable/failed accurately.
+5. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Do not merge/rebase either PR.
+
+### CI snapshot before these documentation writes (not inherited by resulting commits)
+- PR #3 Push `47977214127`: In Progress; 8 jobs success, MNA comparison in progress. PR `47977217665`: In Progress; 8 jobs success, scaffold in progress.
+- PR #4 Push `47977236486` and PR `47977245247`: job lists 2/2 success each; KiCad CLI/ERC/DRC skipped. Main Push `47047728894`: success 2/2, KiCad steps skipped.
+
+When starting a new session, re-fetch live state; do not assume these refs remain current.
