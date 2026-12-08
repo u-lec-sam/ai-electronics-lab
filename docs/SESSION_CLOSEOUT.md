@@ -808,3 +808,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Updated 15A lesson with general source impedance, sample-capacitor loading, channel memory and AFE trade-off fundamentals; no F280039C settings inferred.
 - Candidate-only mapping IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety boundaries remain NO-CHARGE / NO STACK / NO POWER; no local device, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware tests.
+## 2026-12-08 live refresh #12 — closeout
+
+- Resolved all 11 branch HEAD SHAs using GitHub commit lookup; full inventory and exact SHAs are in memory/PROJECT_STATE.md and memory/SESSION_2026-12-08_LIVE_REFRESH_12.md.
+- PR #3 / #4 remain Open, Draft, Unmerged. PR #3 now 1,929 ahead / 2 behind; PR #4 150 ahead / 3 behind. No merge/rebase.
+- Current PR #3 SHA 13f95c9ff02c03601ff0286e7025700a8792beb9 has Push run 48028129905 and PR run 48028134800 in_progress at the single run snapshot. Jobs inspected once each; Push 8/9 success with MNA comparison in progress; PR 6/9 success with scaffold, MNA comparison and resistive-zero-event probe in progress. No polling; final CI not yet known.
+- TI official HTML route still resolves only to TOC; chapter prose, figures 16-12–16-18 and tables 16-35–16-69 remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+- Academy 15A now includes tolerance-vs-uncertainty-vs-worst-case distinctions, a generic divider uncertainty example and an ADC error-budget template. Device-specific values not selected.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
