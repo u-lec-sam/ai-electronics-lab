@@ -69,3 +69,16 @@
   - docs/SESSION_CLOSEOUT.md — blob 547ac6842de466eb133ae257cd1183513dcc3c0c
   - memory/SESSION_2026-12-08_LIVE_REFRESH_14.md — blob ca930183ed30c09852e0971bfae38952854b6440
 - The next sequential commit is this final verification note. Its resulting commit SHA and resulting session-log Blob SHA are taken from the GitHub write response and then re-fetched at the branch tip. Exact-head Push and pull_request runs are inspected once only after that final SHA is known.
+
+
+## Terminal checkpoint recorded in this log
+- Pre-terminal checkpoint HEAD: bbae42bf953554efbe1b9233b429d6f9b9405143.
+- At that checkpoint PR #3 compare was 1,948 ahead / 2 behind main.
+- Exact checkpoint SHA bbae42bf953554efbe1b9233b429d6f9b9405143 had no Push or pull_request workflow runs returned by either one-time lookup. No polling and no CI conclusion.
+- Five files re-fetched at that checkpoint:
+  - 15A lesson blob 7ea6af640605be5ad3a0f52649b3d8cf3a15bf55
+  - TI delivery audit blob 14f7c01dd8f7355ba7663cfaca0289edbae4f174
+  - PROJECT_STATE blob 22a6b3ba82ac5b6df6ff3e21c7910490b59e9cf9
+  - SESSION_CLOSEOUT blob 547ac6842de466eb133ae257cd1183513dcc3c0c
+  - This session log blob e61b1cf2f38fe08ce4a0af14757656b837452a46
+- This log update records the pre-terminal checkpoint and is the final sequential repository write for this session. Its resulting commit SHA and Blob SHA are verified separately at the branch tip; exact-head Push/PR CI is queried once for that resulting SHA.
