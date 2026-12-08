@@ -205,3 +205,9 @@ Both runs failed the same parameterized assertion: test_cross_chat_continuation_
 Remediation: update the canonical prompt to explicitly say “No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing”; keep that exact same prompt for both Run and Copy controls. Re-run exact-head CI on the resulting new commit; do not claim this remediation is validated until those runs complete.
 
 PR #3 at HEAD 3ad4117e4ed2fa70644185a1e1bcd3b3c6f22f0a: Push 47780389173 and PR 47780395576 both completed **success** across scaffold, QRR, PWR model, RK4, resistive zero-event, MNA comparison, KiCad, Lian regression and post-QRR test slice. These results apply only to that PR #3 SHA.
+
+## Branch topology and integration audit
+
+A GitHub write and integration into the default branch are different states. At every substantive session start, refresh the live default-branch SHA, every open PR's base/head SHA, and all branch refs. Compare each PR head against the current default-branch SHA and record ahead/behind/diverged counts. Explicitly identify which improvements exist only on a feature branch.
+
+Never describe a PR-branch commit as “in main” or as the repository-wide integrated baseline. If merge/rebase is prohibited, do not perform it; report **PR-BRANCH PERSISTED / MAIN NOT INTEGRATED**. Do not silently update a stale PR base, delete historical branches, or change branch protection. Before any later integration, review branch history size, base drift, changed-file overlap, exact-head CI, and the user's explicit integration constraints. See [Branch State and Persistence Boundary](BRANCH_STATE_AND_PERSISTENCE.md).

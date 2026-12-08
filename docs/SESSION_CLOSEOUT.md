@@ -704,3 +704,27 @@ PR #3 successful stages include F280039C symbol electrical pin types, 100PZ pack
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
 - Continue official TI-only retrieval of actual Chapter 16 content. Do not infer ADC register values from TOC captions or table names. Continue Korean-first Academy and safe documentary AEL-002 engineering in parallel.
 - Re-fetch every changed file, verify Blob SHAs and final refs, then inspect resulting exact-head Push/PR CI once; no polling. Do not merge/rebase either PR.
+
+## 2026-12-08 — branch persistence / main integration root-cause audit
+
+### Baseline refs and PR state
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `4f68239070418df720bb3aa97a2d65c374e9599b`, Open/Draft/Unmerged.
+- PR #4: `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf`, Open/Draft/Unmerged.
+- Live compare against main: PR #3 diverged 1,905 ahead / 2 behind (199 files); PR #4 diverged 146 ahead / 3 behind (10 files). Both PRs retain older recorded base snapshots. No merge/rebase.
+
+### Root cause and evidence
+- Feature-branch commits are persisted on GitHub, but are not integrated into main because both PRs remain unmerged and merge/rebase is explicitly prohibited.
+- Main still has the older 2026-11-27 PROJECT_STATE snapshot and single-button operator wording; SESSION_CLOSEOUT.md is absent on main. PR #3 carries the current AEL-002/ADC artifacts; PR #4 carries mandatory persistence closeout and paired Run/Copy controls.
+- The two PR branches are independent; a change on one does not appear on the other. Ten branches are listed; all report unprotected. Six auxiliary dated branches are historical diagnostic/experiment branches with prior failures/cancellations.
+
+### Governance repair
+- Added `docs/BRANCH_STATE_AND_PERSISTENCE.md`, updated README, recursive-improvement protocol, engineering rules, operator loop, and project state.
+- Added regression test `test_branch_persistence_is_distinguished_from_main_integration`.
+- This change is intended for PR #4 only; it does not update main or PR #3. No branch was merged, rebased, deleted, or protected.
+
+### Validation and closeout
+- Baseline exact-head CI was successful: main Push 47047728894 (2/2, KiCad skipped); PR #3 Push 48000951256 and PR 48000962031 (9/9 each, including KiCad netlist/ERC/DRC); PR #4 Push 48000287355 and PR 48000296043 (2/2 each, KiCad skipped).
+- The new commit's exact-head Push/PR CI must be inspected after the branch update. Do not inherit the baseline CI results.
+- Required final status: distinguish **PR-BRANCH PERSISTED** from **MAIN INTEGRATED**; report the exact commit, verified blobs, and exact-head CI. If CI is pending or unavailable, mark validation pending.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

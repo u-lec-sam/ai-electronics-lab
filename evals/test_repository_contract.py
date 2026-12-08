@@ -178,3 +178,29 @@ class RepositoryContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_branch_persistence_is_distinguished_from_main_integration(self):
+        protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        operator = (ROOT / "docs/ONE_BUTTON_OPERATOR_LOOP.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        rules = (ROOT / "docs/ENGINEERING_RULES.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        branch_map = (ROOT / "docs/BRANCH_STATE_AND_PERSISTENCE.md").read_text(
+            encoding="utf-8"
+        ).lower()
+        for document, required in (
+            (protocol, "branch topology and integration audit"),
+            (protocol, "pr-branch persisted / main not integrated"),
+            (operator, "live main"),
+            (operator, "ahead/behind"),
+            (rules, "distinguish persistence from integration"),
+            (branch_map, "not integrated"),
+            (branch_map, "ahead"),
+            (branch_map, "behind"),
+        ):
+            with self.subTest(text=required):
+                self.assertIn(required, document)

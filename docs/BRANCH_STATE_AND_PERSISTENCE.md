@@ -1,0 +1,67 @@
+# Branch state and persistence boundary — 2026-12-08
+
+## Executive finding
+
+The repository is not losing every change. The changes are being committed to two separate feature branches, while `main` remains unchanged because neither pull request has been merged. This is a **branch-integration boundary**, not evidence that GitHub rejected the writes.
+
+A file is durably persisted when its commit and content are present on a Git ref. It is **not integrated into the default project baseline** until the change reaches `main`. Reports must state which of those two conditions is true.
+
+## Live refs at inspection
+
+| Ref | Exact HEAD | State |
+|---|---|---|
+| `main` | `3d9c08d701631d4adb2892d56fb4308d08659c0b` | Default branch |
+| PR #3 `agent/ael-002-48v-modular-servo-brief` | `4f68239070418df720bb3aa97a2d65c374e9599b` | Open / Draft / Unmerged |
+| PR #4 `agent/mandatory-session-closeout` | `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf` | Open / Draft / Unmerged |
+
+No merge or rebase was performed. Both PRs target `main`.
+
+## Measured divergence from current main
+
+GitHub's compare endpoint, using the exact current main SHA and each PR head SHA, returned:
+
+| PR | Comparison | Ahead | Behind | Changed files | Additions | Deletions |
+|---|---|---:|---:|---:|---:|---:|
+| #3 | diverged | 1,905 | 2 | 199 | 55,486 | 422 |
+| #4 | diverged | 146 | 3 | 10 | 2,123 | 24 |
+
+The PR metadata's recorded base snapshots are older than live main: PR #3 base SHA `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #4 base SHA `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. Do not silently update either branch. The user's no-merge/no-rebase constraint remains in force.
+
+## Direct content evidence
+
+- `main/memory/PROJECT_STATE.md` is a 2026-11-27 baseline snapshot; the PR #3 version contains later December project checkpoints.
+- `main/docs/ONE_BUTTON_OPERATOR_LOOP.md` still has the older single-button contract. PR #4 contains the mandatory persistence closeout and paired Run/Copy controls.
+- `main/docs/SESSION_CLOSEOUT.md` does not exist (GitHub contents lookup returned 404); it exists on PR #4.
+- PR #3 contains the current Korean-first portal, ADC delivery audit, and AEL-002 engineering updates. Those are not in `main`.
+- PR #4 contains the process-governance corrections. Those are not in `main` or automatically present on PR #3.
+
+Therefore, “written to GitHub” and “present on main” must never be used interchangeably.
+
+## Branch inventory and hygiene signal
+
+Ten branches were returned by the live branch listing: `main`, the two active PR branches, `agent/one-button-operator-loop`, `agent/recursive-evaluation-bootstrap`, and six dated AEL-002 experiment/diagnostic branches. The six dated branches include historical CI failures/cancellations recorded elsewhere. All listed branches reported `protected: false`.
+
+This is a maintainability risk: there are several historical candidate branches, two large long-lived PRs with different baselines, and no branch protection visible in the branch listing. It is not by itself proof of data loss. Do not delete branches, change protection, or merge/rebase without an explicit approved change plan.
+
+## Required operating rules
+
+1. At session start, refresh default branch, all open PR base/head refs, all branches, and exact-head CI.
+2. For every PR, compare the **live** `main` SHA with the PR head; report ahead/behind and divergence.
+3. Label each outcome as `PR-BRANCH PERSISTED`, `MAIN INTEGRATED`, or `NOT PERSISTED`. A successful commit on a feature branch is not a main integration.
+4. Keep process-governance changes, project engineering changes, and session state traceable to their owning PR; do not assume separate PR branches share commits.
+5. When merge/rebase is prohibited, leave the refs untouched, retain the changes on their current branches, and explicitly state that `main` remains behind.
+6. Before any future integration proposal, review PR size/history, base drift, overlapping files, and CI; propose a minimal safe integration strategy rather than performing it implicitly.
+
+## CI snapshot at baseline HEADs
+
+- main Push run `47047728894`: success, 2/2 jobs; KiCad install/ERC/DRC steps skipped because no KiCad files changed.
+- PR #3 Push `48000951256`: success, 9/9 jobs, including netlist export, hierarchical ERC, DRC and disposable-copy C11 diagnostics.
+- PR #3 pull_request `48000962031`: success, 9/9 jobs, same key CAD and regression stages.
+- PR #4 Push `48000287355`: success, 2/2 jobs; KiCad install/ERC/DRC skipped.
+- PR #4 pull_request `48000296043`: success, 2/2 jobs; KiCad install/ERC/DRC skipped.
+
+These results validate only the exact SHAs listed above. Green PR CI does not move changes to `main`.
+
+## Next action
+
+Continue the official TI-only SPRUIW9C Rev.C Chapter 16 retrieval on PR #3. Keep PR #3/#4 unmerged and unre-based. Separately prepare a reviewable integration map for the user when the no-merge constraint is lifted; do not execute integration preemptively.

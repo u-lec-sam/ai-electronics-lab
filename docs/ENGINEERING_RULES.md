@@ -18,3 +18,6 @@
 15. **Capture durable conversational feedback:** questions, complaints, corrections, and observations that reveal reusable project decisions or process improvements must be recorded in GitHub during the same session; explicit write-this-down wording is not required.
 16. **Separate work from waiting:** do not equate wall-clock elapsed time with active work. Measure active analysis/development, necessary external wait, and avoidable idle wait separately; if timing evidence is unavailable, say so.
 17. **No unproductive waiting:** investigate stalled CI/tool operations, report material delays, and continue independent safe work. Long evidence-producing analysis is acceptable; idle waiting without progress or diagnosis is not.
+
+18. **Distinguish persistence from integration:** a verified feature-branch commit is persisted on that ref, but is not part of `main` until integrated. State the exact ref and SHA in every completion report.
+19. **Audit branch topology:** refresh live `main`, PR base/head refs, all branches and exact-head CI; report ahead/behind divergence. Never merge, rebase, delete branches, or change protection when prohibited.

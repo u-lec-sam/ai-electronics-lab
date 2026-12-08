@@ -640,3 +640,14 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Official TI product page lists SPRUIW9C Rev.C PDF/HTML formats, but the exact HTML href/GUID is not exposed in the extracted page. Official TI PDF TOC index provides figure captions/page locators for Figures 16-12–16-18 and table names/page locators for Tables 16-35–16-69. This is navigation metadata only; actual prose, figure artwork and register field definitions remain NOT RETRIEVED. No guessed URL/GUID, unofficial source or other MCU family used.
 - TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - Continue Korean-first Academy and safe AEL-002 documentary engineering in parallel. **NO-CHARGE / NO STACK / NO POWER**; no local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+## 2026-12-08 — branch persistence vs main integration audit
+
+- Live main HEAD: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 HEAD: `4f68239070418df720bb3aa97a2d65c374e9599b`, Open/Draft/Unmerged; exact compare to live main: diverged, 1,905 ahead / 2 behind, 199 changed files.
+- PR #4 HEAD: `e8ffd3e00d33e9dc2f19937aaaa3329e0dff1bcf`, Open/Draft/Unmerged; exact compare to live main: diverged, 146 ahead / 3 behind, 10 changed files.
+- Main still contains the older 2026-11-27 project-state snapshot and single-button operator-loop wording; main has no `docs/SESSION_CLOSEOUT.md`. PR #3 contains current AEL-002/ADC work; PR #4 contains mandatory closeout and paired Run/Copy governance. These branches do not automatically share commits.
+- Root cause of “GitHub did not reflect it” reports: verified changes were being written to feature branches while merge/rebase into main was prohibited. The changes were branch-persisted but not main-integrated. Future reports must state both states explicitly.
+- Ten branches were listed; all reported unprotected. Six dated diagnostic/experiment branches remain historical and include prior CI failures/cancellations. No branch deletion, protection change, merge or rebase performed.
+- Exact-head CI on the baseline SHAs: main Push 47047728894 success 2/2 (KiCad skipped); PR #3 Push 48000951256 and PR 48000962031 success 9/9 each, including netlist/ERC/DRC; PR #4 Push 48000287355 and PR 48000296043 success 2/2 each (KiCad skipped). These validate only the exact listed SHAs.
+- New governance change is committed to PR #4 branch; it is not integrated into main. See `docs/BRANCH_STATE_AND_PERSISTENCE.md`. **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

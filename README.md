@@ -44,3 +44,7 @@ Minimize user effort. The agent should perform repository research, file editing
 ## Public repository warning
 
 All committed files and history are public. Never commit credentials, private data, or proprietary material without redistribution permission.
+
+## Branch state and persistence
+
+A verified feature-branch commit is durable on that branch; it is not part of `main` until integrated. See [Branch State and Persistence Boundary](docs/BRANCH_STATE_AND_PERSISTENCE.md) for live-ref comparison, PR divergence, and the integration constraints.
