@@ -653,3 +653,12 @@ Do not derive register semantics or scheduling decisions from TOC metadata. Keep
 
 ### Next action
 Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapter 16 text, figures and register-field tables; review all requested material against the Rev.C source before updating the ADC proposal or approving any configuration. If access remains unavailable, retain this blocker and keep all settings TBD.
+
+
+## 2026-12-08 — source access recheck; no scheduling settings promoted
+
+The TI product page again confirms the exact SPRUIW9C Rev.C document is listed with PDF and HTML formats. The official PDF/index yields Chapter 16 TOC locations only: Chapter 16 p.1849; Figures 16-12–16-18 pp.1876–1881; Tables 16-35–16-69 pp.1916–1988. Direct TI PDF page opens at pp.1876 and 1916 failed; the attempted TI HTML viewer route also failed. No actual Chapter 16 prose, figure artwork or register-field rows were retrieved. TOC labels are not a basis for selecting register values.
+
+**Disposition remains unchanged:** TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions (SOC0 and SOC1 same trigger; no other SOC pending/converting at trigger; round-robin pointer state causes SOC0 first; ADCINTSEL sets ADCINT flag on SOC0 EOC, with CPU propagation dependent on PIE configuration). Candidate channel map only: IA=A0, IB=B0, IC=C0, VBUS=A1. All other ADC settings remain TBD: ADC clock/source/prescale, resolution/signal mode, SOC numbers, trigger source/phase, priority/arbitration, ACQPS, interrupt mode/selection, overflow handling, DMA/ISR ownership, VBUS sampling cadence and PWM deadline. No schedule or timing is signed off. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+
+No unofficial source, mirror or other MCU family used. **NO-CHARGE / NO STACK / NO POWER**; no local-device or hardware action.
