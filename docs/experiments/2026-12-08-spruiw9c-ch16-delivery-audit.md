@@ -477,3 +477,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No guessed split PDF, asset URL, GUID, or non-TI copy used. No other MCU family substituted. Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
 - Official evidence: TI PDF extraction ref turn884463view0; TOC table locator ref turn609083search24; figure-index locator ref turn609083search25. These support document identity and index locators only.
 - Do not infer ADC configuration from these indexes. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## 2026-12-08 live refresh #17 — official TI PDF and HTML recheck
+
+- Reopened the exact official TI-hosted PDF through search result turn732078search24; the opened PDF extraction (turn303023view0) identifies SPRUIW9C, October 2021 / revised March 2024, and exposes 10,361 extracted lines. Its searchable content includes the full document TOC and table/figure indexes, not the Chapter 16 body at the requested printed pages.
+- Official TI PDF search locates Chapter 16 headings and the ADC acquisition-window section (turn451048view0), Table 16-35..69 titles/page locators (turn451048view1), and Figure 16-12..18 captions/page locators (turn451048view2). These are index records only.
+- The exact official HTML viewer route already observed in prior work was reopened: https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1 (turn995993view0). It now returns 1,774 lines, but the ADC chapter portion at lines 706..789 is still a table-of-contents outline, not section body prose or register-field tables (turn137860view0).
+- Fresh official TI searches for the exact acquisition-window heading and register-table titles returned PDF TOC/index snippets only (turn196762search0, turn196762search1, turn196762search2, turn196762search3). Direct PDF page opens at printed pp.1876 and 1916 remain inaccessible (turn303023view1, turn303023view2).
+- No newly observed section-body link, asset URL, split PDF or GUID was exposed. No URL/GUID was guessed. No non-TI copy or other MCU family was used.
+- Result unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. Do not infer ADC register semantics or settings from the TOC.
+- Continue preserving IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
