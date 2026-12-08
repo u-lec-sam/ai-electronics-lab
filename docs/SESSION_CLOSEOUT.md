@@ -597,3 +597,28 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 ### Safety / next step
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
 - Continue official TI-only source retrieval; review actual pages before ADC decisions. After writes, re-fetch changed files, verify Blob SHA and final branch/PR HEADs, then inspect exact-head Push/PR once; no polling. Do not merge/rebase.
+## 2026-12-08 — session closeout #4: live GitHub and TI source retry
+
+### Repository / branches
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 `69f05fff53e4e6ff6b5c478c7fc16f58c9420797`, Open/Draft/Unmerged.
+- PR #4 `906b8c6dc985d21cd297812cf448abbab1d2809c`, Open/Draft/Unmerged.
+- All 11 branches enumerated and each ref refreshed. No merge/rebase.
+
+### Exact-head CI (one inspection per run and job list; no polling)
+- main Push `47047728894`: success, 2/2; KiCad CLI/ERC/DRC skipped.
+- PR #3 Push `47978315012`: success, 9/9. Netlist export, hierarchical ERC, DRC and disposable C11 diagnostics passed along with scaffold/model/probe jobs.
+- PR #3 PR `47978321950`: In Progress; 8/9 jobs succeeded; MNA comparison was still running. No completion claim.
+- PR #4 Push `47978336114` and PR `47978344273`: success, 2/2 each; KiCad CLI/ERC/DRC skipped because no KiCad files changed.
+- one-button and recursive-bootstrap Push/PR pairs success, 2/2 each; KiCad steps skipped. Historical auxiliary failures/cancellations and empty-job unavailable runs are detailed in SOURCE_REVIEW_REGISTER.
+- No polling. Results apply only to the exact SHAs inspected before this closeout write.
+
+### TI Rev.C retrieval
+- Official TI PDF search results return TOC page 70 for Tables 16-35–16-69 and TOC page 35 for Figure 16-12–16-18 captions/page locators. Actual field rows and artwork were not exposed.
+- Exact TI searches for ADCCTL1/ADCPWDNZ/ADCSOC0CTL did not retrieve Chapter 16 field descriptions. Direct official PDF page opens at pp.1876, 1916, 1930 and 1951 returned internal errors. No verified alternate TI endpoint/GUID.
+- Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. No unofficial source or other MCU family used. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+### Safety / next task
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Continue verified TI-only retrieval. No ADC settings may be approved from TOC metadata. After this write, re-fetch all six changed files, verify Blob SHAs and branch/PR HEADs, then inspect resulting exact-head Push/PR CI once. Do not poll or merge/rebase.
