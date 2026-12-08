@@ -1956,3 +1956,26 @@ Continue only through verifiable TI-hosted delivery routes. Obtain actual Chapte
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - This is a pre-write snapshot. Resulting branch HEADs require their own exact-head Push/PR inspection after the documentation updates.
+## 2026-12-08 — live refresh #5: CI completion and official TI retry
+
+### Live refs
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 `735737a331e6853cc4e8d482bfe05541634ab700`, Open/Draft/Unmerged.
+- PR #4 `ea906cfb2517e72d4c4b5bc0103ae32c15383ff1`, Open/Draft/Unmerged.
+- All 11 branch refs refreshed; all match the previous branch snapshot. No merge/rebase.
+
+### Final exact-head CI
+- main Push `47047728894`: success, scaffold + KiCad jobs. KiCad install/ERC/DRC skipped.
+- PR #3 Push `47978969883`: **success, 9/9**. Includes Qrr, resistive zero-event probe, independent MNA compare, post-Qrr slice, scaffold/parameter host tests, PWR-01/02 model tests, RK4/Lian regressions, KiCad netlist export, hierarchical ERC, DRC, C11 disposable-copy refresh/FootprintNeedsUpdate and pad-orientation diagnostics.
+- PR #3 PR `47978973616`: **success, 9/9**, same validation stages including KiCad.
+- PR #4 Push `47978988817` and PR `47978998321`: **success, 2/2** each. Scaffold passed; KiCad job passed but CLI install/ERC/DRC skipped (no KiCad files changed), so this is not CAD validation.
+- one-button Push/PR `45949196745`/`45949202860` and recursive-bootstrap Push/PR `45942875998`/`45942880235`: success, 2/2 each; KiCad install/ERC/DRC skipped.
+- Historical auxiliary failures/cancellations remain distinct: ch07 `46806347239` failed at resistive zero-event probe (scaffold cancelled); ci-closeout `46806234061`/`46806176324` failed at probe and `46806185439` cancelled/no jobs; ci-diagnostic `46806146515`, `46806067031`, `46806047218` failed at probe; ci-fixes2 `46811550556` failed at probe and DRC, `46811874874`/`46811881708` cancelled/no jobs; ci-fixes `46808740059`/`46808619024` failed at scaffold/probe, `46808664345` cancelled/no jobs, PR `46808670972` failed at scaffold/probe; mna-event-heartbeat `46807779810` failed at scaffold/netlist/probe, `46807833101` cancelled/no jobs. Every surfaced run and jobs endpoint inspected once only; no polling.
+
+### TI official delivery retry
+- Official TI PDF search result `turn411508search12` exposes TOC page 35: Figure 16-12–16-18 captions and page locators 1876–1881, plus register figure index.
+- Official TI PDF search result `turn411508search13` exposes TOC page 70: Table 16-35–16-69 names and page locators 1916–1988.
+- Direct official TI PDF opens at pp.1876, 1916 and 1951 returned internal errors; official PDF download attempt failed. Exact TI searches did not expose field rows. No verified alternative TI HTML/chapter route or GUID.
+- Chapter 16 prose NOT RETRIEVED; figure artwork NOT RETRIEVED; field rows NOT RETRIEVED. Do not substitute other TI MCU families or unofficial sources. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device or hardware activity.
