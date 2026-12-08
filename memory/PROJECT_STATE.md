@@ -4108,3 +4108,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Final re-fetch and exact-head Push/PR CI must be performed on the resulting final SHA before claiming closeout.
+
+## 2026-12-09 live refresh — exact-head CI and TI PDF boundary
+
+- Live branch enumeration: 11 refs total (10 agent + main). main HEAD 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 / work branch HEAD at refresh: b0ef06b7ec299ea765e7cf07550b46f5b9094172; Open/Draft/Unmerged; compare main: 1,996 ahead / 2 behind.
+- PR #4 HEAD e24134876728467a15a8d512511eb3c2ee1813e5; Open/Draft/Unmerged; compare main: 150 ahead / 3 behind. No merge/rebase.
+- Exact-head Push run 48186734130 and pull_request run 48186745335 both surfaced for b0ef06b7... Each jobs list inspected once. At inspection both runs IN_PROGRESS. Push jobs: KiCad, Lian, QRR, post-QRR, RK4, PWR completed success; resistive-zero-event probe, MNA compare and scaffold in progress. PR jobs: KiCad, Lian, QRR, RK4, resistive-zero-event probe and PWR success; post-QRR slice, scaffold and MNA compare in progress. No polling.
+- Check-runs endpoint returned 18 checks (9 per workflow); combined status contexts empty. Run results supersede earlier zero-run snapshot; those earlier lookups predated newly surfaced workflow runs.
+- Official TI PDF web reader now exposes metadata and TOC/index, but extraction body stops at printed page 147 (Chapter 3), not ADC Chapter 16. Figure captions and Table 16-35–16-69 locators remain index-only; actual prose, figure artwork and field/access/reset rows not retrieved.
+- Academy Sections 11–14 remain generic theory; no F280039C clock, jitter, sample capacitor, switch resistance, ACQPS, SOC or filter values inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
