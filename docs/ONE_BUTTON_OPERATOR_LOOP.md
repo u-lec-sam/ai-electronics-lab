@@ -414,3 +414,12 @@ Continue AI Electronics Lab from the latest actual GitHub state. Refresh main, P
 ## 2026-12-08 — correction to PDF extraction endpoint pagination note
 
 - Correction: prior note's printed p.173 endpoint was inaccurate. The last parsed content from the official TI SPRUIW9C Rev.C PDF is Chapter 3, Section 3.16.3.11 / Table 3-53, footer printed p.200 (extraction lines 10110–10114). Extraction remains truncated before Chapter 4, well before ADC Chapter 16 p.1849. No ADC body, requested figure artwork or field semantics retrieved; TRM remains OPEN / NOT SIGNED OFF.
+
+
+## 2026-12-08 — exact-head CI completion check and TI official-route retry
+
+- At session refresh, main was `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #4 HEAD before this update `c92264d7cc4c81c3e9918e7b217ff975907406ec`, Open/Draft/Unmerged, 101 ahead / 3 behind. No merge/rebase.
+- PR #4 exact-head Push `47964740926` and PR `47964749389` both completed success. Scaffold passed. KiCad CLI install/ERC/DRC steps were skipped because no KiCad files changed; these runs do not validate AEL-002 CAD.
+- Official TI document-viewer, direct HTML, PDF page 1876 and PDF query-string URL attempts all failed to open. TI-domain searches did not expose the target Rev.C ADC Chapter 16 body, figures or register field descriptions. Results for other C2000 families and E2E/community mirrors excluded. Official PDF extraction still ends at Chapter 3 / printed p.200. TRM remains **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C / Figure 6-45 preconditions; candidate-only ADC mappings and all TBD timing/configuration/data-path items; OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device activity.
