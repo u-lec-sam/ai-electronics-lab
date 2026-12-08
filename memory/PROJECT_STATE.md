@@ -4125,3 +4125,8 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head check-runs endpoint surfaced 9 checks, associated with workflow run 48187156754. Workflow-run listing filters returned no Push or pull_request rows at the final lookup, but the check-run URLs identify this single run. Jobs endpoint was inspected once.
 - All 9 jobs were nonterminal at inspection: resistive-zero-event-probe IN_PROGRESS; lian-regression QUEUED; scaffold IN_PROGRESS; post-qrr-test-slice IN_PROGRESS; pwr-model-validation QUEUED; kicad IN_PROGRESS; qrr-runtime-probe IN_PROGRESS; rk4-crosscheck-probe IN_PROGRESS; resistive-zero-event-mna-compare IN_PROGRESS. No conclusion available; no polling.
 - Earlier SHA b0ef06b7ec299ea765e7cf07550b46f5b9094172 had separate Push run 48186734130 and pull_request run 48186745335, each inspected once with six successful and three in-progress jobs. Those runs do not validate later documentation commits.
+
+## Exact final-tip CI observation — 2026-12-09
+
+- Documentation tip d222b0e9e276e94631e9ea1e3445cf378d2a80fb: exact-head Push run 48187231916 surfaced as pending; its Jobs endpoint was inspected once and returned an empty list. Exact-head pull_request workflow-run lookup returned no run. Check-runs endpoint returned zero; combined status contexts empty. No polling.
+- The preceding SHA b70f53df21ba171b4da7aa75df46f33a35255284 had one check-suite run 48187156754 with 9 jobs; at one-time job inspection, 7 were in progress and 2 queued. This is parent SHA evidence only.
