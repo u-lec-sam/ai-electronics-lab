@@ -4093,3 +4093,18 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Added Academy Sections 11–14 for jitter, filter order/Q/group delay, acquisition interaction and uncertainty budgets; official TI retrieval remains blocked at body/artwork/field-row level.
 - No merge/rebase. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Next: continue official TI-only document delivery investigation without guessed endpoints; in parallel complete source-backed generic ADC uncertainty examples and review Academy consistency.
+
+
+## 2026-12-09 final session closeout — documentation checkpoint
+
+- Work branch advanced through verified documentation commits; current parent before this checkpoint: 0a8a49d2c64f31dc4f0a993c7d78cf6119c77ee6.
+- main: 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 Open/Draft/Unmerged; prior live head ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48; compare main 1,988 ahead / 2 behind.
+- PR #4 Open/Draft/Unmerged; head e24134876728467a15a8d512511eb3c2ee1813e5; compare main 150 ahead / 3 behind.
+- Branch enumeration returned 10 refs (9 agent + main), not 11.
+- Exact-head CI on parent ea9c40329a2ffb6a2230bbd533b2fe8c03b22e48: Push run 48185507236 SUCCESS 9/9; pull_request run 48185520434 SUCCESS 9/9. Jobs inspected once each; no polling. These results do not validate subsequent documentation commits.
+- Academy 15A now includes Sections 11–14: aperture jitter, sine-wave jitter SNR approximation, filter order/Q, group delay, acquisition interaction, and correlated/independent uncertainty propagation. Source register and TI delivery audit were updated. Canonical operator continuation prompt was refreshed.
+- TI official retrieval remains blocked: HTML viewer outline only; official PDF extraction provides TOC/index locators only; direct opens at pages 1857/1876/1916 and the observed chapter GUID route fail. Chapter 16 body, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Final re-fetch and exact-head Push/PR CI must be performed on the resulting final SHA before claiming closeout.
