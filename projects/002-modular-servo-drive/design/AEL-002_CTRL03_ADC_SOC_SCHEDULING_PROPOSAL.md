@@ -745,3 +745,10 @@ Official TI search index now confirms the Figure 16-12–16-18 captions/page loc
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. No SysConfig, firmware, schematic, PCB or BOM changes.
 - Live exact-head CI on PR #3 HEAD `3c63c18aea5a6c4e517eb870ea759e357ecf7121`: Push `47989609232` SUCCESS 9/9; pull_request `47989617538` SUCCESS 9/9. These workflow passes do not constitute ADC or physical-hardware sign-off.
 - NO-CHARGE / NO STACK / NO POWER. No physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — current exact-head refresh and education link
+- At PR #3 HEAD `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0`, Push `47990655098` is SUCCESS 9/9; PR `47990662933` is IN PROGRESS (8/9 jobs completed success; MNA compare in progress at one-time inspection). This is workflow status only, not ADC/hardware sign-off.
+- Official TI-only retry did not retrieve actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field rows. TRM remains OPEN / NOT SIGNED OFF.
+- A new Korean general-principles teaching companion `docs/academy/15A-adc-sampling-and-conversion-foundations.md` explains sampling, quantization, S/H settling, aliasing and timing without asserting F28003x-specific register semantics. All device-specific ADC settings remain TBD.
+- Preserve Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, OPAx320 BLOCKED / NOT RUN, and NO-CHARGE / NO STACK / NO POWER.
