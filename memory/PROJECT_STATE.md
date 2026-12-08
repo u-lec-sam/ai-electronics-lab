@@ -4036,3 +4036,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - Next action: continue from the verified TI HTML viewer using only uniquely surfaced Chapter 16 navigation links; acquire actual prose, seven figures and all 35 field-description tables. If unavailable, keep the TRM gate open and do not sign off ADC settings.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge or rebase.
+
+
+## Exact-head validation note — 2026-12-08
+
+- Before this note, the verified work-branch HEAD was \`df88d914947f58666a8d697544feba31f8d467ae\`; PR #3 remained Open/Draft/Unmerged, with 1,979 ahead / 2 behind main. PR #4 remained Open/Draft/Unmerged, with 150 ahead / 3 behind main.
+- The exact-head Push and pull_request workflow-run listing for \`df88d914947f58666a8d697544feba31f8d467ae\` returned no workflow-run objects in the one-shot query. The direct exact-commit check-runs endpoint did surface 9 GitHub Actions checks, all **queued**, with combined status **pending**; no conclusions are reported and no polling was performed. No workflow-run ID was surfaced for a jobs-list request.
+- Baseline PR #3/PR #4 CI remains as previously recorded: all four baseline runs completed successfully and their jobs lists were inspected once. These baseline successes do not apply to the newer PR #3 HEAD.
+- Final re-fetch at \`df88d914947f58666a8d697544feba31f8d467ae\` confirmed:
+  - \`docs/academy/15A-adc-sampling-and-conversion-foundations.md\` Blob \`0d0d848af2a795e008f5dfbc740e7bfc2d320739\` (LaTeX \`\\sigma_t\` and \`\\tau_g\` preserved).
+  - \`docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md\` Blob \`3694320488c304577e3e3823bb1ea2b9b06e0ad0\`.
+  - \`memory/PROJECT_STATE.md\` Blob before this note \`279933cfac7851db1152dd426adef6de92b3599f\`.
+- This note is committed as the next work-branch update. The final branch tip and its own exact-head CI must be read once after this commit; do not infer completion from queued checks.
