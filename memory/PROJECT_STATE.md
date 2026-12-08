@@ -3743,3 +3743,11 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Actual Chapter 16 prose, actual Figure 16-12–16-18 artwork, and Tables 16-35–16-69 field/bit/access/reset descriptions remain **NOT RETRIEVED**. No non-TI copy or other MCU family substituted. TRM **OPEN / NOT SIGNED OFF**.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — official HTML link target recovered; chapter body still not exposed
+
+- Opened TI product page `https://www.ti.com/product/TMS320F280039` and followed its actual HTML link for the SPRUIW9C Rev.C Technical Reference Manual. Verified destination: `https://www.ti.com/document-viewer/lit/html/SPRUIW9`. This is a TI-hosted document-viewer URL discovered by following the page's link, not a guessed GUID or route.
+- The viewer header identifies `SPRUIW9C`, October 2021–March 2024, and the TMS320F28003x family including TMS320F280039C. Its extracted 1,775-line content exposes the manual's complete table of contents, including ADC Chapter 16 and detailed subsections (16.1–16.15; acquisition window; input models; synchronous operation; choosing acquisition duration; simultaneous sampling; result-register mapping; software examples; ADC registers). It does **not** expose the Chapter 16 prose, figure artwork or register tables in the current extraction; the page is currently parsed as the manual TOC.
+- Official source route and viewer identity are now VERIFIED; actual Chapter 16 technical content remains **NOT RETRIEVED**. Continue navigating from the verified HTML entry without synthesizing undocumented subpaths or GUIDs. Do not treat the newly recovered HTML link as sign-off.
+- TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**. **NO-CHARGE / NO STACK / NO POWER**.
