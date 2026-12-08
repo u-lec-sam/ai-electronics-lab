@@ -4009,3 +4009,17 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
   - memory/SESSION_2026-12-08_LIVE_REFRESH_17.md — 65057f3075771e6b1e4c541fc3ee4c750105be9e
 - Exact-head Actions lookup for 5174593faa53cbdec477b6ccaa2ffb2f4a2193f0: Push run 48033611673 was queued at run lookup; one jobs inspection returned 9 jobs, several in progress, with PWR-model-validation completed successfully. The pull_request lookup returned no run. No polling and no final CI success claim.
 - The following closeout-only commit is intended to record this checkpoint. Its own exact-head Push/PR CI must be looked up once after commit and reported separately; do not transfer the 5174593 CI state to it.
+
+
+## 2026-12-08 — live continuation closeout checkpoint
+
+- Live main HEAD: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 branch `agent/ael-002-48v-modular-servo-brief` HEAD at baseline: `2d662a0a74f3c79247d0fb6b8502542ed374c252`; PR #3 Open/Draft/Unmerged; compare to main: 1,973 ahead / 2 behind.
+- PR #4 branch `agent/mandatory-session-closeout` HEAD: `e24134876728467a15a8d512511eb3c2ee1813e5`; PR #4 Open/Draft/Unmerged; compare to main: 150 ahead / 3 behind.
+- Enumerated all 11 branch refs. No merge, rebase or PR state mutation.
+- Exact-head Actions pairs, each run and each jobs list inspected once only (no polling): PR #3 Push `48033718180` success and pull_request `48033727870` success; both target exact SHA `2d662a0a74f3c79247d0fb6b8502542ed374c252`. PR #4 Push `48004195004` success and pull_request `48004204452` success; both target exact SHA `e24134876728467a15a8d512511eb3c2ee1813e5`. PR #3 ran KiCad netlist/ERC/DRC and C11 diagnostics; PR #4 KiCad CLI/ERC/DRC steps were skipped due to no KiCad changes.
+- New official TI regional PDF text extraction confirmed the SPRUIW9C Rev.C identity and Chapter 16 TOC locators but truncates at printed p.181. Requested Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. Screenshot page access and canonical ti.com PDF open failed. No guessed endpoint or nonofficial source used.
+- Expanded device-independent Academy Chapter 15A with sampling jitter, jitter-limited SNR, timing-error decomposition, filter order/Q/Butterworth/Bessel/Chebyshev tradeoffs, group delay, and a structured uncertainty budget. Educational content does not define MCU register settings.
+- AEL-002 constraints unchanged: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Next: continue official TI-only retrieval from verified delivery routes; if Chapter 16 body/artwork/field rows remain inaccessible, preserve explicit blocker. Then extend source register/ADC education and validate the exact final branch SHA with one-shot CI.
+- **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
