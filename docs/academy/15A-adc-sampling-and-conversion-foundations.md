@@ -1294,3 +1294,108 @@ SNR_{jitter}\approx64.0\ dB
 - 실제 ADC/AFE 측정, 전원 인가, 모터 구동, flashing, HIL: 금지.
 
 **NO-CHARGE / NO STACK / NO POWER.**
+
+
+## 12. ADC acquisition settling: source impedance와 sample capacitor
+
+ADC 입력을 이상적인 무한 입력저항으로 보면 안 된다. 많은 SAR ADC 입력은 acquisition 구간에 내부 sampling switch를 통해 sample-and-hold capacitor \(C_{SH}\)를 외부 신호원에 연결한다. 이때 신호원은 센서 출력저항, divider 저항의 Thevenin 등가, 증폭기 출력 임피던스, 직렬 저항, 외부 필터와 배선/기생 성분을 포함한다.
+
+단순화한 1차 모델에서 총 유효 저항을 \(R_{EQ}\), 샘플 커패시터를 \(C_{SH}\)라 두면
+
+\[
+\tau=R_{EQ}C_{SH}
+\]
+
+이고, acquisition 시작 시 전압 차이가 \(\Delta V_0\)인 경우 남은 settling 오차는
+
+\[
+|e(t)|=|\Delta V_0|e^{-t/\tau}
+\]
+
+이다. 목표 잔류 오차 \(E_{max}\)를 만족시키려면
+
+\[
+t_{acq}\ge R_{EQ}C_{SH}\ln\left(\frac{|\Delta V_0|}{E_{max}}\right)
+\]
+
+가 필요하다. 이 식은 단일 선형 RC, 일정한 입력, 충분히 단순화된 스위치 저항 모델에서만 성립한다. 실제 ADC는 switch resistance, 입력 kickback, 내부 buffer, parasitic capacitance, 비선형 입력 구조와 데이터시트 조건을 확인해야 한다.
+
+### 12.1 N-bit, half-LSB 기준의 교육용 근사
+
+Full-scale step이 \(V_{FS}\)이고 이상적인 N-bit ADC의 1 LSB가 \(V_{FS}/2^N\)이면 half-LSB settling target은
+
+\[
+E_{max}=\frac{V_{FS}}{2^{N+1}}
+\]
+
+이다. \(\Delta V_0=V_{FS}\)인 최악 full-scale step을 가정하면
+
+\[
+t_{acq}\ge (N+1)\ln(2)R_{EQ}C_{SH}
+\]
+
+가 된다. 즉 필요한 시간상수 개수는 \(N\)에 따라 증가한다. 이것은 acquisition 시간을 정하는 보편 공식이 아니라 단순 1-pole 모델의 교육용 출발점이다. ADC의 실제 보증 조건과 입력 모델이 우선한다.
+
+예를 들어 12-bit 모델이면 계수는 \(13\ln 2\approx9.01\) time constants다. 이 수치는 예시 모델의 결과이며 특정 MCU의 acquisition window 설정값이 아니다.
+
+### 12.2 채널 전환과 memory effect
+
+멀티플렉서가 다른 채널을 선택하면 \(C_{SH}\)는 이전 채널의 전압을 일부 기억할 수 있다. 다음 채널의 입력이 이전 채널과 크게 다를수록 \(|\Delta V_0|\)가 커지고 필요한 settling time도 증가한다.
+
+- 큰 전압 step 뒤의 채널이 더 불리할 수 있다.
+- 고임피던스 divider나 센서는 낮은 임피던스 버퍼보다 settling이 느릴 수 있다.
+- 채널 순서를 바꾸면 worst-case step이 달라질 수 있으나, 순서 변경만으로 충분한 정착을 보장하지 않는다.
+- dummy conversion, 반복 샘플, 채널 grouping은 가능한 기법이지만 ADC 아키텍처와 공식 문서가 허용하는 경우에만 적용한다.
+- 여러 SOC를 연속 배치하면 acquisition window뿐 아니라 conversion scheduling과 trigger queue도 검토해야 한다.
+
+### 12.3 외부 RC 필터와 acquisition 입력의 상호작용
+
+ADC 핀 앞의 series resistor \(R_S\)와 shunt capacitor \(C_F\)는 외부 저역통과 필터를 만든다. 하지만 acquisition 순간 ADC 내부 capacitor가 연결되면 입력에서 순간적인 전하를 요구한다. 따라서 외부 필터는 noise/aliasing을 줄이는 동시에 acquisition settling을 느리게 만들 수 있다.
+
+실제 source network는 단일 \(R_SC_F\)만으로 끝나지 않는다. 다음을 포함한 전체 임피던스를 검토한다.
+
+- 센서/분압기의 Thevenin source impedance
+- series isolation resistor
+- shunt capacitor와 capacitor ESR/ESL
+- amplifier open-loop output impedance와 closed-loop bandwidth
+- amplifier capacitive-load stability와 settling
+- ADC sampling switch 및 \(C_{SH}\)
+- trace, connector, protection device의 기생 성분
+
+외부 필터의 cutoff frequency가 충분히 낮다는 사실만으로 ADC acquisition settling이 보장되지 않는다. 필터 응답과 acquisition charge transient는 서로 다른 검증 항목이다.
+
+## 13. ADC 드라이버 증폭기와 settling
+
+증폭기를 ADC 앞에 둔다고 source impedance 문제가 자동으로 사라지지는 않는다. 증폭기는 ADC의 동적 입력 부하를 구동해야 하며, 큰 입력 step 이후 충분히 빨리 정착해야 한다.
+
+검토 항목:
+
+1. Closed-loop bandwidth와 gain 설정에서의 small-signal settling.
+2. Large-signal slew rate 및 overload recovery.
+3. 출력 전류와 capacitive load 구동 능력.
+4. ADC acquisition kickback에 대한 출력 회복.
+5. Noise density, integrated noise와 noise gain.
+6. 입력 common-mode/output swing, offset, bias current, drift.
+7. RC isolation network가 증폭기 안정도와 phase margin에 미치는 영향.
+8. 데이터시트 settling 조건의 step 크기, 허용 오차, 부하, 공급전압과 온도.
+
+Small-signal bandwidth만으로 large-signal settling을 추정하지 않는다. Slew-rate 제한 구간과 최종 선형 settling 구간을 구분한다. 출력에 series resistor를 추가하면 안정성이 좋아질 수 있지만 ADC의 acquisition time과 divider ratio/thermal noise에 새로운 영향을 주므로 양쪽을 함께 검토한다.
+
+## 14. 통합 설계 절차 — filter, acquisition, timing
+
+ADC 입력 경로를 설계할 때 다음 순서를 사용한다.
+
+1. 측정 대역, 최대 입력 slew rate, full-scale step, 허용 alias 성분과 제어 위상 예산을 정의한다.
+2. 센서/분압기의 Thevenin source impedance와 공차·온도 변화를 구한다.
+3. anti-alias filter의 order, passband ripple, stopband attenuation, phase/group delay를 정한다.
+4. ADC acquisition 순간의 입력 부하 모델과 sample capacitor 조건을 공식 데이터시트/TRM에서 확보한다.
+5. 최악 채널 간 전압 step과 source impedance를 사용해 acquisition settling 오차를 계산한다.
+6. 필요하면 buffer amplifier를 검토하고 large-signal 및 capacitive-load settling 조건을 확인한다.
+7. trigger timing, aperture jitter, conversion completion, interrupt/DMA latency와 PWM update timing을 분리해 시간 예산을 만든다.
+8. gain/offset/noise/INL/reference/filter/settling/jitter 항목의 uncertainty budget에 중복 없이 반영한다.
+9. nominal과 worst-case corner, 온도, 채널 순서, 입력 주파수, step amplitude를 구분해 문서화한다.
+10. 근거 문서가 없거나 모델이 단순화된 항목은 TBD/assumption으로 표시한다.
+
+**중요한 분리:** analog filter의 group delay는 주파수별 위상 기울기이고, acquisition settling은 표본 순간의 잔류 오차이며, aperture jitter는 표본 시각 불확도다. 셋은 서로 영향을 줄 수 있지만 같은 현상이나 같은 예산 항목이 아니다.
+
+이 장의 모델은 device-independent 교육용이다. F280039C ADC의 \(C_{SH}\), switch resistance, ACQPS, clock divider, SOC priority, trigger latency 및 timing 값을 확정하지 않는다. 해당 값은 SPRUIW9C Rev.C의 실제 본문·그림·필드 정의를 회수하고 조건을 확인하기 전까지 TBD다.
