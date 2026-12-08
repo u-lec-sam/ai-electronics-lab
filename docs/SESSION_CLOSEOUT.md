@@ -632,3 +632,14 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Added Korean Academy companion `docs/academy/15A-adc-sampling-and-conversion-foundations.md` covering general sampling, quantization, S/H settling, first-order RC derivation, aliasing, sequential/simultaneous sampling and PWM-to-control timing. It explicitly does not define F28003x register semantics or configuration. Linked from Academy README and Chapter 15.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — Academy supplement and final exact-head handoff
+
+- Added `docs/academy/15A-adc-sampling-and-conversion-foundations.md` (Korean original teaching content). It covers general sampling/quantization, ideal LSB, first-order RC settling derivation, aliasing, sequential versus simultaneous sampling, PWM/ADC event timing, error budget and exercises. It explicitly prohibits treating educational equations/examples as F28003x register or timing facts.
+- Linked the supplement from Academy README and Chapter 15; updated root README, source review register, recursive improvement guidance and engineering rule 30. The AEL-002 SOC proposal retains all device-specific ADC settings as TBD.
+- Previous exact PR #3 HEAD `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0`: Push `47990655098` SUCCESS 9/9; PR `47990662933` was IN PROGRESS (8/9 success, MNA compare running) at its one-time inspection. No polling.
+- After the Academy/documentation changes, intermediate HEAD `81b4b993bc2d32044435a3e18eb744bbc3b71139` had Push `47991525071` PENDING/no jobs and PR `47991532275` IN PROGRESS with one job success and eight in progress at one-time inspection. No polling.
+- TI-only search still provides TOC metadata only. Direct PDF page opens at printed pages 1849 and 1916 returned access errors; actual Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. No cross-family or unofficial substitution, no guessed endpoint/GUID. TRM OPEN / NOT SIGNED OFF.
+- Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- This closeout commit creates a new exact HEAD; inspect its Push/PR runs and jobs once, without polling, then leave the result pending/in-progress if applicable.
