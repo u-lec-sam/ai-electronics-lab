@@ -4130,3 +4130,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 
 - Documentation tip d222b0e9e276e94631e9ea1e3445cf378d2a80fb: exact-head Push run 48187231916 surfaced as pending; its Jobs endpoint was inspected once and returned an empty list. Exact-head pull_request workflow-run lookup returned no run. Check-runs endpoint returned zero; combined status contexts empty. No polling.
 - The preceding SHA b70f53df21ba171b4da7aa75df46f33a35255284 had one check-suite run 48187156754 with 9 jobs; at one-time job inspection, 7 were in progress and 2 queued. This is parent SHA evidence only.
+
+
+## 2026-12-09 live refresh #18 — exact-head CI and ADC aperture-skew review
+
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3/work branch `405848163c031dbaed08d52af0d34c9a984e7782`; PR #4 `e24134876728467a15a8d512511eb3c2ee1813e5`. 11 branch refs total (10 agent + main); full list in `memory/SESSION_2026-12-09_LIVE_REFRESH_18.md`.
+- PR #3 Open/Draft/Unmerged, 2,004 ahead / 2 behind main. PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind main. No merge/rebase.
+- Exact PR #3 HEAD Push run 48187318468 SUCCESS (9/9 jobs); pull_request run 48187329486 SUCCESS (9/9 jobs). Exact SHA check-runs 18/18 SUCCESS. Combined status contexts empty. Jobs inspected once per run; no polling.
+- Official TI SPRUIW9C Rev.C PDF re-opened; Chapter 16 TOC locators confirmed, but actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Academy Section 15 now explains multichannel sampling aperture skew. AEL-002 ADC channel mapping review records trigger/aperture/result-ready distinctions and Δi ≈ (di/dt)Δt without inventing F280039C timing.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local device, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
