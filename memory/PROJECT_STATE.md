@@ -4023,3 +4023,16 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - AEL-002 constraints unchanged: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Next: continue official TI-only retrieval from verified delivery routes; if Chapter 16 body/artwork/field rows remain inaccessible, preserve explicit blocker. Then extend source register/ADC education and validate the exact final branch SHA with one-shot CI.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final closeout — 2026-12-08 — ADC continuation and official TI route
+
+- Work branch before this closeout append: \`81bc8ef137ca3a5082fcbd90e13790a480d5289e\`; the next commit records this final state.
+- Verified baseline PR #3 HEAD \`2d662a0a74f3c79247d0fb6b8502542ed374c252\`, main \`3d9c08d701631d4adb2892d56fb4308d08659c0b\`; PR #3 Open/Draft/Unmerged, 1,973 ahead / 2 behind at baseline. PR #4 HEAD \`e24134876728467a15a8d512511eb3c2ee1813e5\`, Open/Draft/Unmerged, 150 ahead / 3 behind. All 11 branch refs enumerated.
+- Baseline exact-head CI: PR #3 Push run \`48033718180\` and pull_request run \`48033727870\` both success on exact SHA \`2d662a0a74f3c79247d0fb6b8502542ed374c252\`; PR #4 Push \`48004195004\` and pull_request \`48004204452\` both success on exact SHA \`e24134876728467a15a8d512511eb3c2ee1813e5\`. Each run and jobs list inspected once. PR #4 KiCad steps skipped due to no KiCad file changes.
+- Updated Academy \`docs/academy/15A-adc-sampling-and-conversion-foundations.md\` with jitter sensitivity and jitter-limited SNR, deterministic timing skew vs random jitter, filter order/Q and Butterworth/Bessel/Chebyshev tradeoffs, group delay, and a complete uncertainty-budget method. Equations were corrected and re-fetched with LaTeX backslashes preserved. Current expected blob after final refetch: \`0d0d848af2a795e008f5dfbc740e7bfc2d320739\`.
+- Updated TI audit \`docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md\` with official regional PDF extraction boundary and the newly verified official HTML viewer route. Current expected blob after final refetch: \`3694320488c304577e3e3823bb1ea2b9b06e0ad0\`.
+- SPRUIW9C Rev.C HTML viewer is now verified through the TI product page's actual HTML link. It exposes Chapter 16 TOC/navigation, but not Chapter 16 body/figures/register rows in the current retrieval. Official regional PDF text extraction truncates before Chapter 16; page screenshots fail. Actual prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 access/reset/field-description rows remain **NOT RETRIEVED**. No guessed GUID or asset URL, nonofficial source or other MCU family used.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- Next action: continue from the verified TI HTML viewer using only uniquely surfaced Chapter 16 navigation links; acquire actual prose, seven figures and all 35 field-description tables. If unavailable, keep the TRM gate open and do not sign off ADC settings.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge or rebase.
