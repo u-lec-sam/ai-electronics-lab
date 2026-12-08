@@ -4060,3 +4060,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Next: continue only official TI delivery paths to obtain actual Chapter 16 body, Figures 16-12–16-18 and Tables 16-35–16-69. Then review ADC acquisition source model against the exact F280039C specifications, update source register, and run one-shot exact-head CI for any new commit.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-09 — TI index recheck and education update closeout
+
+- Official TI product page and HTML viewer rechecked. SPRUIW9C Rev.C viewer continues to expose Chapter 16 TOC only. TI search index provides TOC locators (Chapter 16 p.1849, ADC acquisition subsection p.1857, Table 16-35 p.1916, Table 16-69 p.1988) but not body, figure artwork or register field rows. Direct official PDF page opens failed. Another MCU-family manual surfaced in search and was explicitly excluded; no substitution used.
+- Updated ADC Academy Chapter 15A with source impedance/sample capacitor acquisition settling, half-LSB educational bound, channel-to-channel memory, filter loading, driver amplifier settling and integrated design workflow. These are generic models, not F280039C configuration.
+- At the beginning of this continuation, exact PR #3 HEAD 880f57c956487bdef01ee57fe8e105a122723a4c Push run 48035410150 and PR run 48035422526 were both SUCCESS, with 9/9 jobs each; job lists inspected once.
+- PR #3 remains Open/Draft/Unmerged (1,980 ahead / 2 behind main); PR #4 remains Open/Draft/Unmerged (150 ahead / 3 behind). Main 3d9c08d701631d4adb2892d56fb4308d08659c0b. All 11 branch refs refreshed. No merge/rebase.
+- Next: continue official TI-only retrieval for actual Chapter 16 text, Figures 16-12–16-18 and Tables 16-35–16-69. Do not use datasheet timing tables as a replacement for TRM field rows. Continue generic ADC education only where device-independent.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
