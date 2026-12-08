@@ -352,3 +352,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Each run and job list was inspected once; no polling. No failure reported at inspection. These are pre-closeout documentation-update heads; subsequent writes require new exact-head CI inspection.
 - Official TI PDF extraction contains 13,148 lines but readable technical content ends at printed page 200 in Chapter 3; ADC Chapter 16 starts at printed page 1849 per the same official TOC. The requested ADC chapter text, figures and field descriptions remain absent. Product-folder metadata lists both PDF and HTML, but the available HTML reader route did not expose a usable chapter URL.
 - TRM review remains **OPEN / NOT SIGNED OFF**. Preserve ADC candidate-only mappings, TBD timing/configuration values, unavailable OPAx320 source status and **NO-CHARGE / NO STACK / NO POWER**.
+
+
+
+## 2026-12-08 — verified continuation state
+
+- Main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase. Ahead/behind: PR #3 1,800/2; PR #4 83/3.
+- Last recorded PR #3 CI pair: Push `47956250574`, PR `47956258141`; each 8/9 jobs successful, MNA compare still in progress at one inspection. Last recorded PR #4 pair: Push `47956274367`, PR `47956284746`; both success, with KiCad steps skipped for no CAD changes. The connector did not return current branch head SHA, so re-establish ref identity before claiming exact-current-head CI.
+- TI official SPRUIW9C Rev.C TOC page locations verified: ADC Chapter 16 p.1849; Figures 16-12–18 pp.1876–1881; ADCSOCPRICTL Table 16-44 p.1930; ADCSOC0CTL Table 16-51 p.1951. The accessible body ends p.200; direct ADC-page open and official PDF download failed. Actual chapter, figures and field descriptions remain unverified; review OPEN / NOT SIGNED OFF.
+- Keep candidate-only mappings IA=A0, IB=B0, IC=C0, VBUS=A1; all timing, SOC, priority, ACQPS and DMA/ISR decisions TBD. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access or external contact; no physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
