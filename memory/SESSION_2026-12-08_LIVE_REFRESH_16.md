@@ -42,3 +42,18 @@ Each surfaced run's jobs were inspected exactly once. No polling. These statuses
 
 ## Final verification
 The six modified project artifacts and this session log are re-fetched at final branch tip. Exact final Blob SHAs are provided in the final closeout.
+
+
+## Pre-final checkpoint verification
+
+- Branch tip before this final log append: 9cef215b9db820cc58a4d18fbc6279459497b884. Branch ref was re-fetched and matched.
+- Compare to main at that tip: 1,962 ahead / 2 behind; main 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- Exact-head Push lookup for that tip returned run 48032739692, status pending; its jobs endpoint was inspected once and returned an empty list. Exact-head pull_request lookup returned no runs. No polling.
+- Six files re-fetched at that tip; Blob SHAs:
+  - Academy 15A: 985b0c3f3539f27ba0ae52aac5b10cb9bd537723
+  - TI audit: 89c553503d1a16571cc6b0163dfbec198f30a459
+  - PROJECT_STATE: 3abae5cd231da0e12b0ee7c039066e2946c71734
+  - SESSION_CLOSEOUT: d8700d5e46b47ffd1b0c4ed08131b89ba712483a
+  - ONE_BUTTON_OPERATOR_LOOP: 8e5874ac660320c3f7966801e9a0a8e943ef93cd
+  - This session log before append: 9cef215b9db820cc58a4d18fbc6279459497b884 tree version; final log Blob SHA is returned by this update.
+- The final log append creates a new branch HEAD; its exact-head CI is checked once after the write and reported separately. No polling.
