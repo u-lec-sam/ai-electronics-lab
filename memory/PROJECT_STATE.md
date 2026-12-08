@@ -581,3 +581,14 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - TRM remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - Next action: continue official TI-only retrieval through a verifiable TI route. If actual pages remain unavailable, preserve the blocker and do not infer configuration from TOC. After any documentation write, re-fetch each file/Blob SHA, verify branch and PR HEAD, then inspect exact-head Push/PR CI once.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live continuation checkpoint: TI index-only retrieval and CI
+
+- Live main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3: `e9a444befa60a400a893b2a8eb479b8c70d6d6db`; PR #4: `fa1b14895af60f9eb7db62fdd91e0bb40847989b`. Both PRs Open/Draft/Unmerged. Ten branches enumerated; no merge/rebase.
+- PR #3 Push `47977214127`: run-list In Progress; 8 jobs success and MNA compare still In Progress at job inspection. PR `47977217665`: run-list In Progress; 8 jobs success and scaffold still In Progress. No polling.
+- PR #4 Push `47977236486` and PR `47977245247`: run-list In Progress; job inspection returned 2/2 success each. KiCad CLI install/ERC/DRC skipped. Main Push `47047728894`: success 2/2; KiCad steps skipped. One-button and recursive-bootstrap branch Push/PR pairs succeeded 2/2, with KiCad steps skipped. Auxiliary branch failures/cancellations and no-job runs documented in SOURCE_REVIEW_REGISTER.
+- TI product page confirms SPRUIW9C Rev.C PDF and HTML options. Official TI PDF search index returns TOC page 70 with exact Table 16-35–16-69 names and printed page locators, and Figure 16-12–16-18 captions/pages. It does not return actual Chapter 16 body, artwork or field descriptions. Direct TI PDF page anchors and localized PDF open failed; cloud download failed. No verified alternate HTML chapter/GUID route. No invented endpoint, non-TI source or other MCU family.
+- TRM remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- Next: pursue only verifiable TI-hosted page delivery; if actual Chapter 16 still unavailable, retain blocker and do not infer settings. Re-fetch all docs after writes, verify Blob SHAs/branch/PR HEADs, then inspect exact-head Push/PR CI once.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
