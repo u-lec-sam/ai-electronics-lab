@@ -569,3 +569,15 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Push run `47976448153`: completed success, 2/2 jobs. Scaffold success. KiCad job success, but Install KiCad CLI, ERC and DRC steps were explicitly skipped because no KiCad files changed; this is not CAD validation.
 - PR run `47976453624`: queued at the one-time run inspection. Job inspection: scaffold queued; KiCad job completed success with CLI install/ERC/DRC steps skipped. Do not call PR CI complete.
 - Combined status contexts empty. No polling. This status applies only to this exact SHA.
+
+
+## 2026-12-08 — current session refresh: TI ADC source blocker and branch CI
+
+- Live main HEAD: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 branch `agent/ael-002-48v-modular-servo-brief`: `089b5cecf777a001058428d4c6bc4b617dc12090`, Open/Draft/Unmerged.
+- PR #4 branch `agent/mandatory-session-closeout`: `b97aa5a2ff3a3c5241dcc20d60777e8a06fe9437`, Open/Draft/Unmerged.
+- All 10 branches refreshed; no merge/rebase. PR #3 Push `47976521294` pending/no jobs; PR `47976524414` in progress (8 jobs successful, MNA compare still in progress at single inspection). PR #4 Push `47976543867` and PR `47976552747` success, 2/2; KiCad install/ERC/DRC skipped because no KiCad files changed. Main Push `47047728894` success, 2/2; KiCad steps skipped. Auxiliary branch failures/cancellations are recorded in SOURCE_REVIEW_REGISTER; all run/job inspections were one-shot, no polling.
+- TI product page confirms SPRUIW9C Rev.C PDF and HTML options, but actual Chapter 16 body, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions remain inaccessible. TOC locators only: chapter p.1849, figures pp.1876–1881, tables pp.1916–1988. Direct official PDF page opens and the attempted TI HTML viewer route failed. No endpoint/GUID invented; no non-TI source or other MCU family used.
+- TRM remains **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C and Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- Next action: continue official TI-only retrieval through a verifiable TI route. If actual pages remain unavailable, preserve the blocker and do not infer configuration from TOC. After any documentation write, re-fetch each file/Blob SHA, verify branch and PR HEAD, then inspect exact-head Push/PR CI once.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
