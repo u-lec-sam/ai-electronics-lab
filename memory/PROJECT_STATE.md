@@ -354,3 +354,11 @@ This is a documentation-only update. Previous exact-head CI does not validate th
 
 ### Completion gate and safety
 No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. This documentation update requires new exact-head Push/PR CI inspection once each; no polling.
+
+
+## 2026-12-08 — post-update exact-head CI result
+
+- PR #3 final documentation-update HEAD before this closeout record: `68087309c6fcb6946e287314e9114750a0aecbee` (Open/Draft/Unmerged; 1,792 ahead / 2 behind main). Exact-head Push run `47955543050` and PR run `47955553612` were each queried once and their job lists inspected once. Both remained **in progress** at inspection. Push had Qrr runtime and Lian completed successfully; PWR model passed; MNA, KiCad, scaffold, RK4, post-Qrr and resistive-zero-event jobs remained in progress. PR run had PWR model success; remaining jobs were in progress. No polling and no final success claim.
+- PR #4 final documentation-update HEAD before this closeout record: `aab94f8db2ec8806352441a83c704e443902c9a1` (Open/Draft/Unmerged; 75 ahead / 3 behind main). Exact-head Push `47955568852` and PR `47955575280` both completed success; scaffold passed. KiCad install/ERC/DRC were skipped because no KiCad files changed. Do not call this a KiCad ERC/DRC pass.
+- The seven edited files were re-fetched from their respective PR branches. All seven returned the new expected blob SHAs and contained the current-session marker and NO-CHARGE / NO STACK / NO POWER safety boundary.
+- This note is a documentation-only closeout addition. Its own new PR #4 HEAD requires a fresh exact-head CI lookup; no polling.
