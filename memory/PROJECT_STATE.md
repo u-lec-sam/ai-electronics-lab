@@ -3668,3 +3668,14 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - PR #3 now points to the correction commit and remains Open/Draft/Unmerged. PR #4 remains Open/Draft/Unmerged. No merge/rebase.
 - Exact-head Push and pull_request workflow lookups for the documentation commit returned no runs. CI is **NOT OBSERVED / NOT VERIFIED** for this docs-only head; do not transfer prior-head success.
 - Actual response implementation must call `GenUI.issueNewTurn(prompt)` for Run next task and `GenUI.copy(prompt)` for Copy for new chat, with one identical canonical prompt string.
+
+
+## 2026-12-08 — live AEL checkpoint: HEAD 40777f45
+
+- Live refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `40777f45e1f802245615f020ae0edd83c8a08c13` (Open/Draft/Unmerged); PR #4 HEAD `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` (Open/Draft/Unmerged); 11 branches enumerated. No merge/rebase.
+- Exact-head CI: PR #3 PR `47988864212` SUCCESS 9/9; Push `47988857391` in progress at one-time inspection (8/9 jobs successful, MNA compare still running). PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each. main Push `47047728894` SUCCESS 2/2. No polling.
+- Other branch CI inspected once: historical failure/cancelled states remain on six auxiliary experiment branches; one-button and recursive-bootstrap branch Push/PR runs passed 2/2. No action taken on old branches.
+- TI official index confirms figure captions/pages 16-12–16-18 and table names/pages 16-35–16-69, but not actual ADC chapter prose, artwork or field rows. Direct TI page opens/download unavailable; extraction stops at p.200. TRM OPEN / NOT SIGNED OFF.
+- Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every ADC timing/configuration value TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Next: continue official TI-only delivery retrieval without guessed URLs/GUIDs; meanwhile improve Korean-first ADC sampling/AFE learning material and safe design traceability without promoting unverified device settings.
+- User interaction contract: always render both separate adjacent controls, Run next task and Copy for new chat, with identical canonical prompt.
