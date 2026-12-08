@@ -3708,3 +3708,9 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - TI official retrieval remains blocked by document delivery/extraction: Rev.C PDF index metadata is available, but the Chapter 16 body and requested figure/table contents are not. Canonical/localized page-anchor access fails at p.1916; direct PDF download failed. Keep TRM OPEN / NOT SIGNED OFF; no guessed ADC semantics.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 as candidate-only; all other ADC settings TBD; Figure 6-45 preconditions preserved. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Next: continue official TI-only retrieval through a verifiable delivery path; in parallel maintain Korean-first ADC learning and safe AEL-002 documentation. No local access, physical assembly, copper, energization, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — TI product-page HTML route
+
+- Official TI product page confirms the SPRUIW9C Rev.C Technical Reference Manual has a PDF | HTML format option. The extracted product page does not expose the HTML anchor destination; exact TI-domain searches did not locate a Chapter 16 HTML URL. Do not infer or guess a document-viewer path/GUID.
+- Treat the HTML destination as the next official retrieval lead, not as retrieved evidence. Actual Chapter 16 prose, figures 16-12–16-18 and table field rows 16-35–16-69 remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.

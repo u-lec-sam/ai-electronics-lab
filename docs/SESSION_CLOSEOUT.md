@@ -653,3 +653,10 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Korean Academy supplement remains linked and verified; its general ADC theory is explicitly not F28003x register/configuration evidence.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - This record update creates a new PR #3 HEAD; exact-head Push/PR CI must be inspected once after the ref update, without polling. Do not transfer the pre-commit CI results to the new SHA.
+
+
+## 2026-12-08 — TI HTML documentation route discovery
+
+- The official TI TMS320F280039C product page lists the exact TMS320F28003x Technical Reference Manual Rev.C as a User guide and shows PDF | HTML in the document-format table. However, the page extraction did not expose the HTML link target; exact TI-domain searches for SPRUIW9C HTML did not reveal the target chapter page.
+- This is a concrete next retrieval route, not retrieved content. Do not guess a document-viewer URL or GUID. Until the actual link href is recovered, Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+- No change to ADC candidates/TBDs or safety holds. NO-CHARGE / NO STACK / NO POWER.

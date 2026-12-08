@@ -228,3 +228,10 @@ This is the pre-write snapshot. The documentation commits created after this not
 - PR #3 exact-head pull_request run 47991598351 SUCCESS, 9/9 jobs. Exact-head Push run 47991591743 IN_PROGRESS at one-time inspection: eight jobs SUCCESS, resistive-zero-event-mna-compare IN_PROGRESS. No polling.
 - PR #4 exact-head Push 47985440667 and PR 47985447504: SUCCESS, 2/2 jobs each. main Push 47047728894: SUCCESS, 2/2 jobs. main pull_request lookup returned no run.
 - No merge/rebase. Keep Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC configuration TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — official product-page HTML route identified, target URL not exposed
+
+- TI product page https://www.ti.com/product/TMS320F280039C explicitly lists the exact TMS320F28003x Technical Reference Manual Rev.C as a User guide and the document table lists PDF | HTML (page lines 289–293 in the retrieved TI page).
+- The page extraction did not expose the HTML anchor href or document-viewer target. Exact TI-domain searches for SPRUIW9C HTML did not surface a Chapter 16 HTML page; only the PDF and unrelated/early-page results appeared. Do not synthesize a document-viewer URL from another TI document pattern. The HTML option is now a concrete official route to resolve by extracting its actual product-page link target, but its target remains NOT LOCATED.
+- Current retrieval status therefore remains: Rev.C Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
