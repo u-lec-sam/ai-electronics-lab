@@ -621,3 +621,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Official TI TOC results: page 35 lists Figure 16-12–16-18 captions/pages; page 70 lists Table 16-35–16-69 titles/pages. Direct TI PDF page opens and download failed. Actual Chapter 16 prose, artwork and field rows remain NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live refresh and ADC delivery audit
+
+- Live baseline: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `1812c72d47a110b9ef43de4ad3361bdadb4b12ca`; PR #4 `3c21e1f12f9c70c317e3e4421483803a3b1a9fac`. Both PRs Open/Draft/Unmerged. All 11 branch refs were refreshed; no merge/rebase.
+- Exact-head CI before this memory write: PR #3 Push `47979659072` and PR `47979668178` completed success. Push job list: 9/9 success, including KiCad netlist/ERC/DRC and C11 disposable-copy diagnostics. PR run completed success. PR #4 Push `47979678673` and PR `47979685890` completed success, 2 jobs each; KiCad install/ERC/DRC steps skipped. main Push `47047728894` success, 2 jobs; KiCad install/ERC/DRC skipped.
+- Auxiliary branch CI was inspected once per surfaced run/job list, no polling. Failures remain isolated to historical refs: resistive-zero-event-probe and/or scaffold failures on ch07, ci-closeout, ci-diagnostic, ci-fixes2, ci-fixes, mna-heartbeat; ci-fixes2 also had DRC failure. Cancelled runs with empty job lists are unavailable, not passes. one-button and recursive-bootstrap branch Push/PR runs succeeded, but KiCad CLI/ERC/DRC steps were skipped.
+- Official TI SPRUIW9C Rev.C PDF opened from TI-hosted search result, but extraction is truncated at printed p.196 / Chapter 3. TOC only confirms Chapter 16 p.1849, Figures 16-12–16-18 pp.1876–1881 and Tables 16-35–16-69 pp.1916–1988. Actual Chapter 16 prose, figure artwork and register field rows remain NOT RETRIEVED. Direct page opens and official HTML viewer remain inaccessible. No guessed endpoint/GUID, unofficial copy or other MCU family used. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC setting TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
