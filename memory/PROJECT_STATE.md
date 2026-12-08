@@ -3986,3 +3986,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI SPRUIW9C Rev.C extraction remains TOC/index only for Chapter 16. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. Direct TI PDF page opens at pp.1876, 1881 and 1916 inaccessible. TRM OPEN / NOT SIGNED OFF.
 - Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 live refresh #17 — source/filter/acquisition co-design and TI re-audit
+
+- Live state and exact-head CI are recorded in memory/SESSION_2026-12-08_LIVE_REFRESH_17.md.
+- Academy 15A adds Section 21 integrating source/filter/ADC acquisition, sample-capacitor charge-sharing intuition, multiplexed-channel memory, amplifier recovery, analog group delay, PWM-synchronous disturbances and uncertainty classification. Numeric examples are generic/hypothetical; no device setting selected.
+- TI official PDF and observed HTML viewer were re-opened. Both expose TOC/index for Chapter 16 but not the requested body, artwork or field/access/reset rows. Exact routes and retrieval limitations are recorded in docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md. TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
