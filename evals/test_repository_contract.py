@@ -176,10 +176,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(required, document)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-def test_branch_persistence_is_distinguished_from_main_integration(self):
+    def test_branch_persistence_is_distinguished_from_main_integration(self):
         protocol = (ROOT / "docs/RECURSIVE_IMPROVEMENT.md").read_text(
             encoding="utf-8"
         ).lower()
@@ -204,3 +201,6 @@ def test_branch_persistence_is_distinguished_from_main_integration(self):
         ):
             with self.subTest(text=required):
                 self.assertIn(required, document)
+
+if __name__ == "__main__":
+    unittest.main()
