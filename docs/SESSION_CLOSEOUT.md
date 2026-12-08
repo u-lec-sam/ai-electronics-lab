@@ -613,3 +613,11 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions remain NOT RETRIEVED. No endpoint/GUID guessed and no unofficial copy used. TRM remains OPEN / NOT SIGNED OFF.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — post-documentation exact-head CI handoff
+
+- After the five evidence/state files were updated and re-fetched, branch/PR #3 HEAD was `994d5acebbee1b3c948b41c6257b6b9db5d0599f`; PR #3 remained Open/Draft/Unmerged and PR #4 remained Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`.
+- Exact HEAD `994d5ace...` Push run `47990591479`: IN PROGRESS at its one-time job inspection (qrr runtime and power-model jobs succeeded; remaining seven jobs in progress). PR run `47990594720`: QUEUED at its one-time run inspection; eight jobs in progress and power-model job succeeded. No polling; no success claimed for this SHA.
+- This note itself is a documentation-only commit. Its resulting new HEAD requires its own exact-head Push/PR CI inspection; results from `994d5ace...` must not be transferred to that new SHA.
+- TI Chapter 16 delivery boundary and all ADC safety holds above remain unchanged. NO-CHARGE / NO STACK / NO POWER.
