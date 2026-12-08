@@ -1168,3 +1168,32 @@ This is a documentation-only update. Previous exact-head CI does not validate th
 ### Safety
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Any commits made for this note require new exact-head Push/PR CI inspection once each, with job lists once and no polling.
+
+
+## 2026-12-08 — exact-head refresh, TI regional-PDF route and ADC evidence boundary (current session)
+
+### GitHub state at session start
+- `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 `agent/ael-002-48v-modular-servo-brief`: `fa1a60d2dde4bfa481264e39adb34a3d5826d642`, Open/Draft/Unmerged, 1,788 ahead / 2 behind.
+- PR #4 `agent/mandatory-session-closeout`: `8f699cd83ed73d601fb0ae3fbcb50f27559a1957`, Open/Draft/Unmerged, 72 ahead / 3 behind.
+- PR metadata and compare counts were refreshed. No merge or rebase.
+
+### Exact-head CI at session start
+Each run and its job list were inspected once; no polling.
+- PR #3 Push `47953054444`: completed success; all nine jobs passed, including KiCad netlist export, hierarchical ERC, DRC-if-board, C11 disposable-copy comparisons/diagnostics, scaffold, PWR models, Lian, Qrr, RK4, resistive-zero-event and MNA comparison.
+- PR #3 PR `47953063284`: completed success; all nine jobs passed, including KiCad and the same regression/model families.
+- PR #4 Push `47953085006`: completed success; scaffold passed. KiCad job succeeded but Install KiCad CLI, ERC and DRC were skipped because no KiCad files changed.
+- PR #4 PR `47953092367`: completed success; scaffold passed. KiCad install/ERC/DRC were skipped because no KiCad files changed. These PR #4 results are not KiCad validation claims.
+- Combined commit-status contexts were empty for both heads; workflow-run conclusions above are the exact-head CI evidence.
+
+### Official TI SPRUIW9C Rev.C regional delivery-route recheck
+- In addition to the standard official PDF URL `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`, the official TI Japan regional URL `https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf` was indexed and opened. It identifies the same TI document: TMS320F28003x Real-Time Microcontrollers TRM, SPRUIW9C, revised March 2024.
+- This regional route exposes a 12,865-line PDF extraction and full table of contents. It does not expose the requested ADC chapter body: the readable document body reaches only printed page 188 (System Control and Interrupts, Chapter 3), while ADC Chapter 16 begins at printed page 1849. Searches within this extracted document for `SOC0` and `ACQPS` returned no matching text. The extracted TOC remains navigational metadata only.
+- Official TOC evidence confirms Figures 16-12/13 (12-bit early/late interrupt timing) at pp.1876–1877 and Figures 16-14–18 (basic synchronous, multiple trigger sources, uneven SOC numbering, asynchronous trigger overflow, and non-overlapping synchronous-equivalent operation) at pp.1878–1881.
+- The TOC separately identifies Figure 16-50 as the `ADCSOCPRICTL` register diagram and Table 16-44 as its field-description table (p.1930); Figure 16-57 as the `ADCSOC0CTL` diagram and Table 16-51 as its field-description table (p.1951). Table 16-57 describes `ADCSOC6CTL` (p.1963). No field semantics, bit positions, access types or reset values were retrieved.
+- Direct standard and regional PDF page opens at printed p.1876, official PDF short route `https://www.ti.com/lit/pdf/SPRUIW9C`, and official TI HTML viewer route remain inaccessible through the available reader. The container's direct official-PDF download attempt also failed. No unofficial copy or other MCU family was used.
+- **No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or ADC register field definitions have been retrieved.** TRM review remains **OPEN / NOT SIGNED OFF**.
+- Preserve independently verified SPRSP61C Rev.C facts and Figure 6-45 preconditions. `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` remain candidate mappings only. Do not invent SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path or PWM deadline. OPAx320 SBOM437G Rev.G remains unavailable and transient **BLOCKED / NOT RUN**. No ADC schedule or register-setting decision is authorized by TOC-only evidence.
+
+### Safety
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
