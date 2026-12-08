@@ -381,3 +381,14 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Each run and job list was inspected once; no polling. No failure reported at inspection. These are pre-closeout documentation-update heads; subsequent writes require new exact-head CI inspection.
 - Official TI PDF extraction contains 13,148 lines but readable technical content ends at printed page 200 in Chapter 3; ADC Chapter 16 starts at printed page 1849 per the same official TOC. The requested ADC chapter text, figures and field descriptions remain absent. Product-folder metadata lists both PDF and HTML, but the available HTML reader route did not expose a usable chapter URL.
 - TRM review remains **OPEN / NOT SIGNED OFF**. Preserve ADC candidate-only mappings, TBD timing/configuration values, unavailable OPAx320 source status and **NO-CHARGE / NO STACK / NO POWER**.
+
+
+
+## 2026-12-08 — TI ADC TOC retrieval and CI closeout
+
+- Official TI SPRUIW9C Rev.C PDF TOC metadata confirms ADC Chapter 16 starts p.1849; Figures 16-12/13 are pp.1876/1877; Figures 16-14–18 are pp.1878–1881; `ADCSOCPRICTL` Table 16-44 is p.1930; `ADCSOC0CTL` Table 16-51 is p.1951. These are page locators only.
+- The official PDF extraction has 13,456 lines but ends in Chapter 3 at printed p.200. Direct open of the ADC pages and direct official PDF download failed. ADC chapter body, figures and field semantics remain unreviewed. **TRM review OPEN / NOT SIGNED OFF.**
+- Recorded PR #3 head `3258fe44d0a44ad8bacd5f7e7bfaa085aa22b98c`: Push `47956250574` and PR `47956258141`, each with 8/9 jobs successful and only MNA compare in progress at one inspection. Recorded PR #4 head `4a6cb69fab1f0b8acf8030795042a8f65a9af8aa`: Push `47956274367` and PR `47956284746` successful; KiCad install/ERC/DRC skipped because no CAD changes.
+- GitHub connector returned ahead/behind counts but no current branch head SHA. Do not represent the above remembered SHA/run pairs as a fresh current-ref match. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase.
+- Preserve `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` as candidates only; keep all timing, SOC, priority, ACQPS and data-path choices TBD. OPAx320 SBOM437G Rev.G remains unavailable, transient BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
