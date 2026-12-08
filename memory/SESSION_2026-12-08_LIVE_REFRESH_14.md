@@ -58,3 +58,14 @@
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC settings TBD.
 - OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final file re-fetch checkpoint before terminal closeout
+- Session-log creation commit: 69d7c791238fd38ad08a03f8305f3bb7279126e1.
+- All five updated paths were fetched again at that branch tip:
+  - docs/academy/15A-adc-sampling-and-conversion-foundations.md — blob 7ea6af640605be5ad3a0f52649b3d8cf3a15bf55
+  - docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md — blob 14f7c01dd8f7355ba7663cfaca0289edbae4f174
+  - memory/PROJECT_STATE.md — blob 22a6b3ba82ac5b6df6ff3e21c7910490b59e9cf9
+  - docs/SESSION_CLOSEOUT.md — blob 547ac6842de466eb133ae257cd1183513dcc3c0c
+  - memory/SESSION_2026-12-08_LIVE_REFRESH_14.md — blob ca930183ed30c09852e0971bfae38952854b6440
+- The next sequential commit is this final verification note. Its resulting commit SHA and resulting session-log Blob SHA are taken from the GitHub write response and then re-fetched at the branch tip. Exact-head Push and pull_request runs are inspected once only after that final SHA is known.
