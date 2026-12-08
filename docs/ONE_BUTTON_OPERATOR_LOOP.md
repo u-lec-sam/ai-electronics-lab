@@ -362,3 +362,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - TI official SPRUIW9C Rev.C TOC page locations verified: ADC Chapter 16 p.1849; Figures 16-12–18 pp.1876–1881; ADCSOCPRICTL Table 16-44 p.1930; ADCSOC0CTL Table 16-51 p.1951. The accessible body ends p.200; direct ADC-page open and official PDF download failed. Actual chapter, figures and field descriptions remain unverified; review OPEN / NOT SIGNED OFF.
 - Keep candidate-only mappings IA=A0, IB=B0, IC=C0, VBUS=A1; all timing, SOC, priority, ACQPS and DMA/ISR decisions TBD. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access or external contact; no physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+
+## 2026-12-08 — current verified continuation state
+
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `da2f1730901c05f82a359281d8f0e16ad21243db`, Open/Draft/Unmerged, 1,804 ahead / 2 behind; PR #4 HEAD `756e397184505533df6524f93a48c27413cfe6ec`, Open/Draft/Unmerged, 86 ahead / 3 behind. No merge or rebase.
+- PR #3 exact-head Push `47956929278` and PR `47956936112`: both success, 9/9 jobs each. PR #4 Push `47956955707` and PR `47956968793`: both success; KiCad install/ERC/DRC skipped due no CAD file changes. Inspected each run/jobs once; no polling.
+- Official TI SPRUIW9C Rev.C TOC locates Chapter 16 p.1849, Figures 16-12–18 pp.1876–1881, `ADCSOCPRICTL` Table 16-44 p.1930, `ADCSOC0CTL` Table 16-51 p.1951. The accessible PDF body stops at p.200 / Chapter 3; official HTML and direct ADC-page/screenshot/download attempts failed. Actual ADC prose, artwork and field definitions remain unavailable; review OPEN / NOT SIGNED OFF.
+- Preserve SPRSP61C Rev.C and Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidates only; all SYSCLK/PRESCALE/SOC/priority/ACQPS/PWM phase/VBUS cadence/DMA-ISR/deadline TBD. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access or external contact; no physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
