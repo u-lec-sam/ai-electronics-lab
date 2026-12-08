@@ -689,3 +689,10 @@ Official TI search-index results for SPRUIW9C Rev.C again expose only TOC metada
 **Disposition unchanged:** TRM **OPEN / NOT SIGNED OFF**. No SOC allocation, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt pulse/selection/overflow, DMA/ISR ownership, VBUS cadence or PWM deadline is approved. Preserve SPRSP61C Rev.C Figure 6-45 preconditions: SOC0/SOC1 same trigger; no other SOC converting or pending at trigger; round-robin pointer state selects SOC0 first; ADCINTSEL sets flag at SOC0 EOC (CPU propagation depends on PIE). IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 
 No unofficial source or other MCU family used. **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device action.
+## 2026-12-08 — live refresh #5: exact-head CI completed; TI source still blocked
+
+Exact PR #3 HEAD `735737a331e6853cc4e8d482bfe05541634ab700` now has completed Push CI `47978969883` and PR CI `47978973616`, both **success 9/9**. Both include KiCad netlist export, hierarchical ERC, DRC and disposable-copy C11 diagnostics. These results validate CI jobs only; they do not approve ADC configuration or hardware readiness.
+
+TI official PDF TOC page 35 lists Figure 16-12–16-18 captions/pages (1876–1881); TOC page 70 lists Table 16-35–16-69 names/pages (1916–1988). Actual prose, figure artwork and register field rows remain unavailable. Direct TI PDF page opens and download failed; no alternate verified TI route. TRM remains **OPEN / NOT SIGNED OFF**.
+
+No ADC settings promoted: IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. SOC assignment, ADC clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt pulse/selection/overflow, DMA/ISR ownership, VBUS cadence and PWM deadline remain TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**. **NO-CHARGE / NO STACK / NO POWER**.
