@@ -445,3 +445,13 @@ Each run and its job list were inspected once; no polling.
 ## 2026-12-08 — official TI TOC check (no scheduling sign-off)
 
 Official SPRUIW9C Rev.C TOC metadata locates Figures 16-12/13 at pp.1876/1877 and Figures 16-14–18 at pp.1878–1881. It locates `ADCSOCPRICTL` field descriptions in Table 16-44 at p.1930 and `ADCSOC0CTL` field descriptions in Table 16-51 at p.1951. The accessible TI PDF extraction still ends at printed p.200 (Chapter 3); the ADC body and requested diagrams/tables remain inaccessible. No SOC schedule, priority, acquisition window, trigger, clock, cadence, DMA/ISR or deadline decision is made from TOC metadata. Keep `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` as candidate mappings only. **OPEN / NOT SIGNED OFF.**
+
+
+
+## 2026-12-08 — TI official route retry; no ADC schedule sign-off
+
+The current PR #3 exact HEAD is `da2f1730901c05f82a359281d8f0e16ad21243db`; exact-head Push `47956929278` and PR `47956936112` both completed successfully with all nine jobs passing.
+
+TI's official SPRUIW9C Rev.C TOC confirms the requested figure and table page locations: Figures 16-12/13 at pp.1876/1877, Figures 16-14–18 at pp.1878–1881, `ADCSOCPRICTL` Table 16-44 at p.1930, and `ADCSOC0CTL` Table 16-51 at p.1951. The PDF text extraction exposes the TOC but the technical body stops at Chapter 3 / p.200. The TI HTML viewer and direct PDF ADC-page access fail in this environment; a direct official download also fails at network/DNS resolution. Therefore the actual diagrams and field semantics remain unavailable.
+
+Do not derive register semantics or scheduling decisions from TOC metadata. Keep `IA=A0`, `IB=B0`, `IC=C0`, `VBUS=A1` candidate-only; SYSCLK, PRESCALE, SOC numbering, priority, ACQPS, PWM phase, VBUS cadence, DMA/ISR path and PWM deadline TBD. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. **TRM review OPEN / NOT SIGNED OFF.**
