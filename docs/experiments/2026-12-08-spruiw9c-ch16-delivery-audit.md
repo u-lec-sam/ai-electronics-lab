@@ -58,3 +58,26 @@ Continue official TI-only acquisition through verified product/document delivery
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 
 This is the pre-write snapshot. The documentation commits created after this note need their own exact-head CI inspection; no polling and no inherited CI claims.
+
+
+## 2026-12-08 — TI index retry and refreshed exact-head CI (one-shot)
+
+### TI official sources
+- TI product page: `https://www.ti.com/product/TMS320F280039C`, retrieved lines 285–293; confirms SPRUIW9C Rev.C as a User Guide with PDF and HTML options (dated 2024-03-28).
+- Official PDF index: `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`. Search-indexed page 70 exposes TOC only. It lists Tables 16-35–16-69 names and page numbers: ADCCTL1 p.1916; ADCCTL2 p.1918; ADCBURSTCTL p.1919; ADC interrupt registers pp.1921–1928; ADCSOCPRICTL p.1930; ADC SOC interrupt/status/overflow registers pp.1932–1948; ADCSOC0CTL–ADCSOC15CTL pp.1951–1981; ADC event registers pp.1983–1988. This is not the register field body.
+- TI PDF TOC search index also lists Figures 16-12–16-18 captions and pages 1876–1881. Actual artwork not retrieved. Actual Chapter 16 narrative prose not retrieved. Table field rows/bit fields/access codes/reset values/descriptions not retrieved.
+- Targeted TI-hosted PDF searches for ADCCTL1, ADCINTSEL1N2, ADCSOCPRICTL, ADCSOC0CTL and Figure 16-12 returned TOC/index text only. Direct canonical PDF opens at page anchors 1876, 1881 and 1916 failed. Localized TI PDF open failed; canonical PDF cloud download failed. No verified TI HTML chapter route or GUID was found. No guessed endpoint, unofficial source, mirror or other MCU family used.
+- Result: TRM remains **OPEN / NOT SIGNED OFF**.
+
+### Refreshed GitHub/CI baseline
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `e9a444befa60a400a893b2a8eb479b8c70d6d6db`; PR #4 `fa1b14895af60f9eb7db62fdd91e0bb40847989b`. Both PRs Open/Draft/Unmerged. Ten branches enumerated; no merge/rebase.
+- PR #3 Push `47977214127`: run-list status In Progress; one-time jobs: 8 success, MNA compare In Progress. PR `47977217665`: run-list In Progress; one-time jobs: 8 success, scaffold In Progress.
+- PR #4 Push `47977236486` and PR `47977245247`: run-list status In Progress; one-time jobs subsequently showed 2/2 jobs success. KiCad CLI install/ERC/DRC skipped on both. Run status not re-queried.
+- Main Push `47047728894`: success 2/2, KiCad install/ERC/DRC skipped. One-button and recursive-bootstrap Push/PR pairs success 2/2; KiCad CLI/ERC/DRC skipped.
+- Historical auxiliary failures/cancellations and unavailable jobs are itemized in SOURCE_REVIEW_REGISTER. Every surfaced run and jobs list inspected once; no polling.
+
+### Engineering and safety state
+- Preserve SPRSP61C Rev.C / Figure 6-45 assumptions: SOC0/SOC1 same trigger; no other SOC pending/converting at trigger; round-robin pointer selects SOC0 first; ADCINTSEL sets flag at SOC0 EOC (CPU propagation depends on PIE).
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- This record is pre-write. Re-fetch updated docs and verify Blob SHAs/branch HEADs; inspect exact-head Push/PR CI once after last writes. No polling.
