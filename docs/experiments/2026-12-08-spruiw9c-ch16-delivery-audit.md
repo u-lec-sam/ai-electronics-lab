@@ -488,3 +488,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No newly observed section-body link, asset URL, split PDF or GUID was exposed. No URL/GUID was guessed. No non-TI copy or other MCU family was used.
 - Result unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 actual field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF. Do not infer ADC register semantics or settings from the TOC.
 - Continue preserving IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## 2026-12-08 — official TI PDF index breakthrough and extraction boundary
+
+- A TI-hosted regional product document route returned the exact title and literature number SPRUIW9C, Revision C, revised March 2024: `https://www.ti.com.cn/lit/ug/spruiw9c/spruiw9c.pdf`. This is an official TI domain and the document identity matches the canonical TI product page.
+- The opened PDF text index exposes the complete table-of-contents metadata for Chapter 16. Chapter 16 starts at printed p.1849; Figures 16-12–16-18 are indexed at pp.1876–1881; Tables 16-35–16-69 are indexed as ADCCTL1, ADCCTL2, ADCBURSTCTL, ADC interrupt/priority/status/overflow registers, ADCSOC0CTL–ADCSOC15CTL and ADCEVTSTAT/CLR/SEL. This confirms locators and titles only.
+- **Extraction boundary:** the opened regional PDF text extraction ends at printed page 181 (line stream ends before Chapter 16). It does not contain the requested Chapter 16 body or register tables. PDF screenshots for zero-based pages 1875, 1876 and 1915 return internal access errors. Canonical ti.com and ti.com/jp direct PDF opens also return access errors.
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field rows/access/reset/description were retrieved. Do not claim otherwise; no GUIDs, asset URLs or page-specific endpoints were guessed. No nonofficial sources or other MCU families used.
+- Official index evidence: https://www.ti.com.cn/lit/ug/spruiw9c/spruiw9c.pdf ; TI product page: https://www.ti.com/product/TMS320F280039C.
+- Disposition remains **OPEN / NOT SIGNED OFF**. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
