@@ -405,3 +405,8 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official HTML output remains outline-only; actual Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. No nonofficial or other-MCU substitution.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; TRM OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 refresh #10
+
+Official TI HTML navigation exposes the full Chapter 16 table of contents, including 16.1–16.15 subsections. It does not expose the chapter prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset rows. These remain NOT RETRIEVED. No GUID or alternate source was invented. TRM OPEN / NOT SIGNED OFF.
