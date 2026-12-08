@@ -622,3 +622,24 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 ### Safety / next task
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Continue verified TI-only retrieval. No ADC settings may be approved from TOC metadata. After this write, re-fetch all six changed files, verify Blob SHAs and branch/PR HEADs, then inspect resulting exact-head Push/PR CI once. Do not poll or merge/rebase.
+## 2026-12-08 — session closeout #5: exact-head CI completion
+
+### Live refs
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `735737a331e6853cc4e8d482bfe05541634ab700`; PR #4 `ea906cfb2517e72d4c4b5bc0103ae32c15383ff1`.
+- PR #3/#4 remain Open/Draft/Unmerged. All 11 branches refreshed. No merge/rebase.
+
+### CI — exact current HEADs, one inspection each
+- PR #3 Push `47978969883`: success 9/9, including KiCad netlist export, hierarchical ERC, DRC, C11 disposable-copy comparison and pad-orientation diagnostics.
+- PR #3 PR `47978973616`: success 9/9, same stages.
+- PR #4 Push `47978988817` and PR `47978998321`: success 2/2 each; KiCad install/ERC/DRC skipped.
+- main Push `47047728894`: success 2/2; KiCad steps skipped.
+- one-button and recursive-bootstrap Push/PR runs success 2/2 each. Historical auxiliary branch failures/cancellations remain itemized in SOURCE_REVIEW_REGISTER. No polling.
+
+### TI Rev.C retrieval
+- Official TI PDF TOC page 35 exposes Figure 16-12–16-18 captions/page locators; TOC page 70 exposes Table 16-35–16-69 names/page locators.
+- Direct TI PDF opens and direct PDF download failed. Actual Chapter 16 prose, figure artwork and field rows remain NOT RETRIEVED. No alternate verified TI endpoint/GUID, no unofficial source, no other MCU family. TRM **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+
+### Safety / next task
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Continue official TI retrieval only. No ADC settings approved from TOC metadata.
