@@ -588,3 +588,28 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - TI-only search index confirms Figure 16-12–16-18 captions/pages 1876–1881 and Table 16-35–16-69 titles/pages 1916–1988. Direct TI PDF page opens and download did not provide Chapter 16 content; extracted body stops at p.200. No field rows, figure artwork or chapter prose retrieved. TRM OPEN / NOT SIGNED OFF.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Two-button requirement remains mandatory: Run next task submits the canonical prompt; Copy for new chat copies the exact same prompt. Both separate adjacent controls are required in every substantive progress response.
+
+
+## 2026-12-08 — refreshed live state and exact-head CI closeout
+
+### Live refs (one-shot refresh)
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `3c63c18aea5a6c4e517eb870ea759e357ecf7121`, Open / Draft / Unmerged.
+- PR #4: `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`, Open / Draft / Unmerged.
+- All 11 branch heads were refreshed. No merge or rebase was performed.
+
+### Exact-head CI inspected once; no polling
+- main Push `47047728894`: SUCCESS, 2/2 jobs (scaffold, KiCad).
+- PR #3 Push `47989609232`: SUCCESS, 9/9 jobs.
+- PR #3 pull_request `47989617538`: SUCCESS, 9/9 jobs.
+- PR #4 Push `47985440667` and pull_request `47985447504`: SUCCESS, 2/2 jobs each.
+- one-button branch Push/PR `45949196745` / `45949202860`: SUCCESS, 2/2 each.
+- recursive-bootstrap branch Push/PR `45942875998` / `45942880235`: SUCCESS, 2/2 each.
+- Historical auxiliary branch failures/cancellations were inspected with their jobs: ch07 `46806347239` (resistive-zero-event probe failed; scaffold cancelled); ci-closeout `46806234061`, `46806176324` (probe failed; scaffold cancelled), `46806185439` cancelled/no jobs; ci-diagnostic `46806146515`, `46806067031`, `46806047218` (probe failed; scaffold cancelled); ci-fixes2 `46811550556` (probe and KiCad DRC step failed; some jobs cancelled), `46811874874` and PR `46811881708` cancelled/no jobs; mna-event-heartbeat `46807779810` (scaffold, KiCad netlist export and probe failed; other listed jobs passed), `46807833101` cancelled/no jobs. The current ci-fixes branch tip had no Push/PR run returned. Empty job lists on cancelled runs are unavailable, not successful.
+- Every returned run and its jobs were inspected once. No polling. No historical CI result was transferred to another SHA.
+
+### TI ADC Chapter 16 delivery boundary
+- A new official TI-only search retry returned the canonical TI-hosted SPRUIW9C Rev.C PDF index/TOC, including register-figure captions/page locators, but no Chapter 16 prose, figure artwork or register field rows. Search hits from other MCU families were excluded.
+- Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field descriptions remain NOT RETRIEVED. No endpoint/GUID guessed and no unofficial copy used. TRM remains OPEN / NOT SIGNED OFF.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
