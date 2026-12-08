@@ -4119,3 +4119,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI PDF web reader now exposes metadata and TOC/index, but extraction body stops at printed page 147 (Chapter 3), not ADC Chapter 16. Figure captions and Table 16-35–16-69 locators remain index-only; actual prose, figure artwork and field/access/reset rows not retrieved.
 - Academy Sections 11–14 remain generic theory; no F280039C clock, jitter, sample capacitor, switch resistance, ACQPS, SOC or filter values inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+## 2026-12-09 CI checkpoint on b70f53df21ba171b4da7aa75df46f33a35255284
+
+- Exact-head check-runs endpoint surfaced 9 checks, associated with workflow run 48187156754. Workflow-run listing filters returned no Push or pull_request rows at the final lookup, but the check-run URLs identify this single run. Jobs endpoint was inspected once.
+- All 9 jobs were nonterminal at inspection: resistive-zero-event-probe IN_PROGRESS; lian-regression QUEUED; scaffold IN_PROGRESS; post-qrr-test-slice IN_PROGRESS; pwr-model-validation QUEUED; kicad IN_PROGRESS; qrr-runtime-probe IN_PROGRESS; rk4-crosscheck-probe IN_PROGRESS; resistive-zero-event-mna-compare IN_PROGRESS. No conclusion available; no polling.
+- Earlier SHA b0ef06b7ec299ea765e7cf07550b46f5b9094172 had separate Push run 48186734130 and pull_request run 48186745335, each inspected once with six successful and three in-progress jobs. Those runs do not validate later documentation commits.
