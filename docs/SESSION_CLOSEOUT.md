@@ -854,3 +854,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI document retrieval added verified TOC captions and table names but not Chapter 16 prose, figure artwork, or register field/access/reset rows. TRM OPEN / NOT SIGNED OFF.
 - ADC candidate mapping and safety constraints remain unchanged.
 - Final commit and Blob SHA verification is recorded in the live refresh #14 session log.
+
+
+## Live refresh #15 — 2026-12-08
+
+- Start HEAD PR #3 `fb367d694e28f49fb7461f7af1e4ff816c43f33a`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #4 `e24134876728467a15a8d512511eb3c2ee1813e5`.
+- All 11 branch refs refreshed; inventory unchanged from refresh #14. PR #3 Open/Draft/Unmerged, 1,949 ahead / 2 behind. PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind. No merge or rebase.
+- Exact-head Push and pull_request runs queried once each. PR #3 Push 48030561462 pending/no jobs surfaced; PR #3 PR 48030573298 8/9 successful with resistive-zero-event-mna-compare in progress. PR #4 Push 48004195004 success 2/2; PR #4 PR 48004204452 success 2/2. Every surfaced run's jobs queried once. No polling.
+- Added generic Korean lesson content on filter order/Q/prototype/group delay, sample-and-hold acquisition settling, and a full uncertainty budget example including Type A/Type B, covariance, RSS, expanded uncertainty and separate bounded systematic limits. Synthetic values only.
+- TI-only refresh confirmed TOC index names/page locators only. Actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve ADC candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local device, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Final tip and final Blob SHAs are recorded in `memory/SESSION_2026-12-08_LIVE_REFRESH_15.md` after sequential writes and re-fetch verification.
