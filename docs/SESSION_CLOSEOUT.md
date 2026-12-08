@@ -352,3 +352,16 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Each run and job list was inspected once; no polling. No failure reported at inspection. These are pre-closeout documentation-update heads; subsequent writes require new exact-head CI inspection.
 - Official TI PDF extraction contains 13,148 lines but readable technical content ends at printed page 200 in Chapter 3; ADC Chapter 16 starts at printed page 1849 per the same official TOC. The requested ADC chapter text, figures and field descriptions remain absent. Product-folder metadata lists both PDF and HTML, but the available HTML reader route did not expose a usable chapter URL.
 - TRM review remains **OPEN / NOT SIGNED OFF**. Preserve ADC candidate-only mappings, TBD timing/configuration values, unavailable OPAx320 source status and **NO-CHARGE / NO STACK / NO POWER**.
+
+
+
+## 2026-12-08 — current-session closeout
+
+- Refreshed main and PR metadata: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 Open/Draft/Unmerged, 1,800 ahead / 2 behind; PR #4 Open/Draft/Unmerged, 83 ahead / 3 behind. No merge or rebase.
+- Exact-head CI inspected once for the previously recorded SHA/run pairs: PR #3 Push `47956250574` and PR `47956258141` each had 8/9 jobs successful with `resistive-zero-event-mna-compare` still in progress. PR #4 Push `47956274367` and PR `47956284746` succeeded; KiCad install/ERC/DRC steps were skipped because there were no CAD file changes.
+- Important limitation: the GitHub connector did not expose the current PR branch head SHA, so current branch-to-CI exact-head identity could not be freshly established. The run outcomes above apply only to their recorded SHAs.
+- TI official SPRUIW9C Rev.C TOC confirms ADC chapter and figure/table page locations, but the extracted body stops at Chapter 3 / printed p.200 while ADC begins p.1849. Direct ADC-page open and official PDF download failed. No actual ADC chapter body, Figures 16-12–18 artwork, or field semantics retrieved; TRM review remains OPEN / NOT SIGNED OFF.
+- Candidate ADC mappings remain candidates only; all unspecified timing/SOC/priority/ACQPS/data-path settings remain TBD. OPAx320 SBOM437G Rev.G unavailable, BLOCKED / NOT RUN.
+- Safety boundary maintained: NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, physical assembly/routing, energization, motor drive, flashing, HIL or hardware testing.
+
+**Next:** obtain a usable official TI delivery path for the actual ADC Chapter 16 pages, then retrieve current branch HEAD SHAs through a GitHub API action that returns refs before attributing CI results to current heads.
