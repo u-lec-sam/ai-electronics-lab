@@ -4048,3 +4048,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
   - \`docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md\` Blob \`3694320488c304577e3e3823bb1ea2b9b06e0ad0\`.
   - \`memory/PROJECT_STATE.md\` Blob before this note \`279933cfac7851db1152dd426adef6de92b3599f\`.
 - This note is committed as the next work-branch update. The final branch tip and its own exact-head CI must be read once after this commit; do not infer completion from queued checks.
+
+
+## 2026-12-09 — live continuation: exact-head CI and acquisition education
+
+- Re-read all 11 live branch refs, PR #3/#4 and active documentation. main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b.
+- PR #3 head 880f57c956487bdef01ee57fe8e105a122723a4c is Open/Draft/Unmerged, 1,980 ahead / 2 behind main. PR #4 head e24134876728467a15a8d512511eb3c2ee1813e5 is Open/Draft/Unmerged, 150 ahead / 3 behind. No merge or rebase.
+- Exact-head PR #3 Push run 48035410150 and pull_request run 48035422526 both completed SUCCESS; each jobs list was inspected once only, 9/9 jobs successful in each run. KiCad CLI, netlist export, ERC and DRC steps succeeded in both.
+- Official TI viewer was reopened. It still exposes only the Chapter 16 TOC/navigation and no requested Chapter 16 body, ADC timing artwork or register field rows. Exact table-field searches did not match; no new GUID or asset URL guessed. TRM remains OPEN / NOT RETRIEVED.
+- Expanded Korean device-independent ADC Academy with source impedance/sample-capacitor settling, half-LSB educational bound, channel memory, filter loading, buffer amplifier settling and integrated design workflow. New equations are generic and not MCU-specific.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Next: continue only official TI delivery paths to obtain actual Chapter 16 body, Figures 16-12–16-18 and Tables 16-35–16-69. Then review ADC acquisition source model against the exact F280039C specifications, update source register, and run one-shot exact-head CI for any new commit.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
