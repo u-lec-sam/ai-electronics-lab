@@ -434,3 +434,24 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - The official HTML viewer root and observed GUID routes still render the TOC. No page-specific Chapter 16 HTML route or asset link was observed. No GUID or URL was guessed.
 - Current status remains: actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Next retrieval route: continue only from a TI product/document link or a verified TI-hosted page/asset surfaced by the official product page or document itself. Do not treat search-indexed TOC excerpts as source body.
+
+
+## 2026-12-08 live refresh #14 — TI PDF index and delivery recheck
+
+### Official TI source path and newly verified TOC metadata
+- Re-opened the official canonical TI PDF URL: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794035242648#page=10 . TI identifies the document as SPRUIW9C, revised March 2024. The PDF text extraction exposes 13,172 lines but the available extracted body still terminates around printed p.198 / Chapter 3; opening the PDF directly at printed p.1876 returned an internal access error.
+- Official TI product page remains https://www.ti.com/product/TMS320F280039C and lists SPRUIW9C Rev.C as the device Technical Reference Manual.
+- TI PDF's official figure index now confirms exact captions and locators (TOC only):
+  - Figure 16-12: ADC Timings for 12-bit Mode in Early Interrupt Mode — p.1876.
+  - Figure 16-13: ADC Timings for 12-bit Mode in Late Interrupt Mode — p.1877.
+  - Figure 16-14: Example: Basic Synchronous Operation — p.1878.
+  - Figure 16-15: Example: Synchronous Operation with Multiple Trigger Sources — p.1879.
+  - Figure 16-16: Example: Synchronous Operation with Uneven SOC Numbers — p.1880.
+  - Figure 16-17: Example: Asynchronous Operation with Uneven SOC Numbers – Trigger Overflow — p.1880.
+  - Figure 16-18: Example: Synchronous Equivalent Operation with Non-Overlapping Conversions — p.1881.
+- The official table index confirms Table 16-35 ADCCTL1, 16-36 ADCCTL2, 16-37 ADCBURSTCTL, 16-38..43 ADC interrupt flags/selectors, 16-44 ADCSOCPRICTL, 16-45..50 ADCINTSOCSEL/SOC flags and overflow, 16-51..66 ADCSOC0CTL..ADCSOC15CTL, and 16-67..69 ADCEVTSTAT/ADCEVTCLR/ADCEVTSEL. These are table names and page locators only, not register field content.
+- The official PDF TOC/table index remains the only new content surfaced. Actual Chapter 16 body prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. No GUID, split-PDF URL, image asset or page endpoint was guessed. No non-TI or other-MCU source used to fill the gap.
+- Exact evidence refs from the current research pass: official TI PDF turn921347view0; figure index turn898445view0; register section locator turn898445view1; Table 16-35..69 index turn898445view2; TI product page turn470762search0. All index evidence is explicitly TOC-only.
+
+### Retrieval status
+**TRM OPEN / NOT SIGNED OFF.** Next retrieval attempt must use a newly surfaced, verifiable TI-owned page or asset; otherwise preserve the blocker. Do not infer field semantics, reset values or bit access codes from table titles.
