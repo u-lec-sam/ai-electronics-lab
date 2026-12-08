@@ -817,3 +817,16 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Academy 15A now includes tolerance-vs-uncertainty-vs-worst-case distinctions, a generic divider uncertainty example and an ADC error-budget template. Device-specific values not selected.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+## 2026-12-08 live refresh #13 — verified closeout
+
+- Starting PR #3 HEAD c475a275dd8c6eb1c4e7e3d00cdd43cfa0deb2ab; main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #4 e24134876728467a15a8d512511eb3c2ee1813e5.
+- All 11 branch refs were freshly resolved; exact inventory is recorded in memory/PROJECT_STATE.md and memory/SESSION_2026-12-08_LIVE_REFRESH_13.md.
+- PR #3/#4 remain Open/Draft/Unmerged; compare counts are #3 1,934 ahead / 2 behind and #4 150 ahead / 3 behind. No merge/rebase.
+- Exact PR #3 SHA c475a275... Push 48028647180 and PR 48028657472 each had 8/9 completed-success jobs and MNA comparison in progress at one-time inspection. No polling; no final CI success claimed.
+- Exact PR #4 SHA e241348... Push 48004195004 and PR 48004204452 both success 2/2; KiCad skipped because no CAD files changed.
+- TI official PDF is accessible only through an extraction that ends at printed p.198. Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset rows remain NOT RETRIEVED. TOC page locators are confirmed; TRM OPEN / NOT SIGNED OFF.
+- Academy 15A now includes a generic RMS sampling-jitter and jitter-limited SNR lesson; no F280039C or AEL-002 timing value is inferred.
+- ADC candidates remain IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local device, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+- Exact final commit and Blob SHAs are in memory/SESSION_2026-12-08_LIVE_REFRESH_13.md after final verification.
