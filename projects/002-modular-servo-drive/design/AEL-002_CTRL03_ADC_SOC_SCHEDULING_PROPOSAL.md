@@ -724,3 +724,16 @@ No ADC settings promoted: IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. SO
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live TI Rev.C retrieval boundary and CI checkpoint
+
+Official TI search index now confirms the Figure 16-12–16-18 captions/page locations and Table 16-35–16-69 names/page locations. It does not expose the actual waveforms or field rows. Direct TI PDF page opens fail, and the available PDF extraction ends at printed p.200 / Chapter 3, before Chapter 16 (p.1849). Exact TI-only searches for ADCCTL1/ADCPWDNZ, ADCSOC0CTL and acquisition-window terms did not return Rev.C Chapter 16 body text. No alternative verified page endpoint/GUID exists; no guessed route or cross-family substitution was used.
+
+**No design parameter is promoted by this search.** Preserve the current evidence boundary:
+- TRM OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 are candidate mappings only.
+- SOC allocation, module clock/prescale, resolution/signal mode, ACQPS, trigger source/phase, priority/arbitration, interrupt/overflow handling, DMA/ISR ownership, VBUS cadence and PWM deadline remain TBD.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions exactly.
+- OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no physical/hardware action.
