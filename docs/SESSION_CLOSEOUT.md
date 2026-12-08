@@ -981,3 +981,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 ### Safety and next action
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Next: continue TI-only retrieval from newly surfaced, verifiable TI-owned section bodies/assets; if still unavailable, retain the blocker. Continue source-based AEL-002 ADC error/timing budget without promoting candidate settings.
+
+
+## 2026-12-09 — post-index commit exact-head CI checkpoint
+
+- Documentation/index commit SHA: `49213ab82560b4619e923a2984d95be440e1994b`.
+- Exact-head Push run `48188916210` was pending at the one-time inspection; its Jobs endpoint was inspected once and returned 9 jobs, all `in_progress`.
+- Exact-head check-runs endpoint returned 18 checks, all `in_progress`, each attached to SHA `49213ab82560b4619e923a2984d95be440e1994b`.
+- Exact-head pull_request workflow-run lookup returned no run. Combined commit-status contexts empty.
+- No polling. This pending result is not success/failure; no CI outcome is transferred from parent SHA `405848163c031dbaed08d52af0d34c9a984e7782`, whose separate Push and pull_request runs both succeeded 9/9.
