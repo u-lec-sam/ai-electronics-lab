@@ -54,3 +54,6 @@
 
 
 29. **Isolator enable is not system safe-off:** inspect exact-head netlist pin-to-net mapping for each EN pin and local reference. EN LOW means Hi-Z, not logic LOW; an unpowered/undetermined output domain and a Hi-Z gate-driver input require separate analysis. Never infer gate-safe state from an EN=LOW net label or an F-suffix default alone. Record exact run/artifact SHA and keep gate-driver MPN, independent disable, supplies/returns, fault polarity and shutdown latency TBD until source-backed.
+
+
+30. **일반 ADC 이론과 MCU별 사실의 분리:** 샘플링·양자화·RC 정착·Nyquist 식 등 일반 원리를 설명할 때는 이상 모델과 가정을 명시한다. 이를 특정 MCU의 ADC 레지스터 의미, acquisition 설정, trigger timing 또는 성능으로 전용하지 않는다. 해당 제품군·문서 개정의 공식 TRM 필드 표와 데이터시트 조건을 확보하지 못하면 관련 설계값은 TBD / NOT VERIFIED로 유지한다.
