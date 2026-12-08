@@ -604,3 +604,14 @@ Continue official TI-only retrieval of actual SPRUIW9C Rev.C ADC Chapter 16 pros
 Update source register, ADC proposal, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop only with verified findings. Re-fetch every changed file and verify Blob SHAs and final branch/PR HEADs. Inspect resulting exact-head Push/PR CI once; report pending/skipped/unavailable/failed honestly. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 
 **Run next task** and **Copy for new chat** must remain paired and contain this same canonical prompt.
+
+
+## Canonical continuation prompt — 2026-12-08 live refresh #6
+
+Continue AI Electronics Lab autonomously from live GitHub state. Last verified main HEAD `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; PR #4 HEAD before the current closeout documentation commit `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`. Both PRs are Open/Draft/Unmerged. Refresh main, PR #3/#4, all branch heads, active docs and exact-head Push/PR CI once; inspect each run and jobs once only, no polling. Do not merge or rebase either PR.
+
+Previously inspected exact-head CI: main Push `47047728894` success 2/2; PR #3 Push `47994660822` and PR `47994667680` success 9/9 each, including KiCad netlist export/ERC/DRC; PR #4 Push `47985440667` and PR `47985447504` success 2/2 each, with KiCad steps skipped. These results do not validate any later commit.
+
+Continue official TI-only retrieval of actual TMS320F28003x SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 register field definitions. TI product page lists PDF/HTML options but the extracted page does not expose the HTML href. Official PDF search index exposes figure captions and table names/page locators only; actual technical content remains NOT RETRIEVED. Recover a verifiable TI-hosted link target without guessing URL/GUID. Keep TRM OPEN / NOT SIGNED OFF. Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+Continue Korean-first Engineering Academy and safe AEL-002 engineering/documentation in parallel. Re-fetch changed files and verify Blob SHAs, refs and exact-head CI before claiming completion. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing. After any write, verify it in GitHub and record the exact commit and CI state.

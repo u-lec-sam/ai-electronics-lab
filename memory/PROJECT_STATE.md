@@ -631,3 +631,12 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Official TI SPRUIW9C Rev.C PDF opened from TI-hosted search result, but extraction is truncated at printed p.196 / Chapter 3. TOC only confirms Chapter 16 p.1849, Figures 16-12–16-18 pp.1876–1881 and Tables 16-35–16-69 pp.1916–1988. Actual Chapter 16 prose, figure artwork and register field rows remain NOT RETRIEVED. Direct page opens and official HTML viewer remain inaccessible. No guessed endpoint/GUID, unofficial copy or other MCU family used. TRM **OPEN / NOT SIGNED OFF**.
 - Preserve Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC setting TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — live exact-head refresh and TI index-only discovery
+
+- main HEAD `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; PR #4 pre-closeout HEAD `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`. Both PRs Open/Draft/Unmerged; ten branches enumerated. No merge/rebase.
+- Exact-head CI, one run/jobs inspection each, no polling: main Push `47047728894` success 2/2; PR #3 Push `47994660822` and PR `47994667680` success 9/9 each; PR #4 Push `47985440667` and PR `47985447504` success 2/2 each. PR #3 ran netlist export, hierarchical ERC and DRC plus symbol/pinmap, parameter/codec, PWR model, MNA and probe jobs. PR #4/main KiCad install/ERC/DRC steps skipped because no KiCad files changed.
+- Official TI product page lists SPRUIW9C Rev.C PDF/HTML formats, but the exact HTML href/GUID is not exposed in the extracted page. Official TI PDF TOC index provides figure captions/page locators for Figures 16-12–16-18 and table names/page locators for Tables 16-35–16-69. This is navigation metadata only; actual prose, figure artwork and register field definitions remain NOT RETRIEVED. No guessed URL/GUID, unofficial source or other MCU family used.
+- TRM **OPEN / NOT SIGNED OFF**. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- Continue Korean-first Academy and safe AEL-002 documentary engineering in parallel. **NO-CHARGE / NO STACK / NO POWER**; no local access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.

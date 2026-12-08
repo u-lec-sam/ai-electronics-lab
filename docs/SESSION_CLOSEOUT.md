@@ -670,3 +670,37 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 
 ### Next task
 - Continue official TI-only delivery acquisition and review of the actual ADC Chapter 16 pages. If inaccessible, preserve the blocker; do not promote candidate mappings or infer register settings. Re-fetch all changed files, verify Blob SHAs/branch HEADs and inspect exact-head CI once after final writes; no polling.
+
+
+## 2026-12-08 — session closeout #6: live exact-head CI and official TI index retry
+
+### Live repository state
+- Repository: `u-lec-sam/ai-electronics-lab`, default branch `main`.
+- main HEAD: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3: `agent/ael-002-48v-modular-servo-brief`, HEAD `828f0b86304aaf3c643d8d8acd256cdc4d04015a`, Open / Draft / Unmerged.
+- PR #4: `agent/mandatory-session-closeout`, HEAD before this closeout commit `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`, Open / Draft / Unmerged.
+- Ten branches enumerated: `agent/ael-002-48v-modular-servo-brief` `828f0b86304aaf3c643d8d8acd256cdc4d04015a`; `agent/ael-002-ch07-regeneration-exercise-20261202` `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; `agent/ael-002-ci-closeout-20261202` `0c50c282c03764f99cd58bf3c2481e846b3f221a`; `agent/ael-002-ci-diagnostic-20261202` `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; `agent/ael-002-ci-fixes2-20261202` `d31dccc67241b75c342a78262ec01ecf9b7d3584`; `agent/ael-002-ci-fixes-20261202` `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; `agent/ael-002-mna-event-heartbeat-20261202` `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; `agent/mandatory-session-closeout` `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; `agent/one-button-operator-loop` `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; `agent/recursive-evaluation-bootstrap` `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`.
+- No merge or rebase was performed.
+
+### Exact-head CI — each run and jobs endpoint inspected once; no polling
+| Target | Event | Run ID | Result | Jobs |
+|---|---|---:|---|---:|
+| main `3d9c08d...` | push | `47047728894` | success | 2/2 |
+| PR #3 `828f0b8...` | push | `47994660822` | success | 9/9 |
+| PR #3 `828f0b8...` | pull_request | `47994667680` | success | 9/9 |
+| PR #4 `4ba1d34...` | push | `47985440667` | success | 2/2 |
+| PR #4 `4ba1d34...` | pull_request | `47985447504` | success | 2/2 |
+
+PR #3 successful stages include F280039C symbol electrical pin types, 100PZ package pin allocation, repository contracts, parameter schema/provenance, parameter-store and 62-byte codec host tests, PWR-01/PWR-02 model validation, independent resistive-zero-event MNA comparison, netlist export, hierarchical ERC, DRC and disposable-copy C11 footprint diagnostics. PR #3's KiCad job ran actual CLI/netlist/ERC/DRC stages successfully. This does not establish completed-board electrical correctness or hardware validation. PR #4 and main KiCad jobs had Install/ERC/DRC steps skipped because no KiCad files changed; their CI success is not AEL-002 CAD validation.
+
+### Official TI SPRUIW9C Rev.C delivery audit
+- TI product page `https://www.ti.com/product/TMS320F280039` lists the F28003x Technical Reference Manual Rev.C with PDF and HTML format options. The extracted page does not expose the HTML anchor href. Exact HTML delivery target/GUID remains unverified; no URL/GUID was guessed.
+- Official TI PDF search index exposes TOC page 70 with Table 16-35–16-69 titles and printed page locators: 16-35 ADCCTL1 p.1916; 16-36 ADCCTL2 p.1918; 16-37 ADCBURSTCTL p.1919; 16-38..16-43 ADC interrupt flags/select registers pp.1921–1928; 16-44 ADCSOCPRICTL p.1930; 16-45/46 ADCINTSOCSEL pp.1932/1934; 16-47..16-50 SOC flags/force/overflow pp.1936–1948; 16-51..16-66 ADCSOC0CTL..ADCSOC15CTL pp.1951–1981; 16-67 ADCEVTSTAT p.1983; 16-68 ADCEVTCLR p.1986; 16-69 ADCEVTSEL p.1988. These are names/page locators only, not field definitions.
+- Official TI PDF search index page 35 exposes captions/page locators: Figure 16-12 early-interrupt ADC timing p.1876; 16-13 late-interrupt timing p.1877; 16-14 basic synchronous operation p.1878; 16-15 multiple trigger sources p.1879; 16-16 uneven SOC numbers synchronous p.1880; 16-17 asynchronous operation/trigger overflow p.1880; 16-18 synchronous equivalent with non-overlapping conversions p.1881. Captions are not actual figure artwork or timing data.
+- Searches and direct page-open attempts still did not retrieve actual Chapter 16 body, figure artwork or register field rows. Official PDF parser output remains limited to earlier chapters plus TOC/index metadata. TRM remains **OPEN / NOT SIGNED OFF**.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+
+### Safety and next work
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+- Continue official TI-only retrieval of actual Chapter 16 content. Do not infer ADC register values from TOC captions or table names. Continue Korean-first Academy and safe documentary AEL-002 engineering in parallel.
+- Re-fetch every changed file, verify Blob SHAs and final refs, then inspect resulting exact-head Push/PR CI once; no polling. Do not merge/rebase either PR.
