@@ -121,3 +121,21 @@ This is the pre-write snapshot. The documentation commits created after this not
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - This entry is pre-write; the resulting PR #3 HEAD requires a fresh exact-head Push/PR run lookup and one-time job inspection.
+## 2026-12-08 — live refresh #5: exact-head CI completion and TI retrieval attempt
+
+### TI official-only evidence
+- Official TI SPRUIW9C Rev.C search result `turn411508search12`: TOC page 35 lists Figure 16-12–16-18 captions and printed pages 1876–1881.
+- Official TI result `turn411508search13`: TOC page 70 lists Table 16-35–16-69 titles and printed pages 1916–1988.
+- These are index/TOC pages, not the referenced figures or table contents. Direct official PDF opens at pp.1876/1916/1951 returned internal errors; direct TI PDF download failed. Exact searches did not retrieve actual Chapter 16 text/field rows. No verified alternate TI HTML route or GUID.
+- Actual Chapter 16 prose, figure artwork and register field rows remain NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**. No unofficial sources or other MCU families used.
+
+### Current exact-head CI
+- PR #3 Push `47978969883`: success 9/9; includes KiCad netlist/ERC/DRC and C11 disposable-copy diagnostics.
+- PR #3 PR `47978973616`: success 9/9; same.
+- PR #4 Push `47978988817` and PR `47978998321`: success 2/2 each; KiCad install/ERC/DRC skipped.
+- main Push `47047728894`: success 2/2; KiCad install/ERC/DRC skipped.
+- Every surfaced run/job list inspected once; no polling. Historical auxiliary failures/cancellations remain recorded in SOURCE_REVIEW_REGISTER.
+
+### Engineering / safety
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
