@@ -178,3 +178,19 @@ This is the pre-write snapshot. The documentation commits created after this not
 - PR #3 remains Open/Draft/Unmerged; PR #4 remains Open/Draft/Unmerged at `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b`; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. No merge/rebase.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-08 — official TI index retry and live CI snapshot
+
+### Verified TI index metadata
+- TI-hosted SPRUIW9C Rev.C PDF search result identifies Figures 16-12–16-18: early/late 12-bit interrupt timing (pp.1876–1877); basic synchronous operation (p.1878); multiple trigger sources (p.1879); uneven SOC numbering and asynchronous trigger overflow (p.1880); synchronous-equivalent non-overlapping conversions (p.1881).
+- TI index lists Table 16-35 ADCCTL1 (p.1916), 16-36 ADCCTL2 (p.1918), 16-37 ADCBURSTCTL (p.1919), 16-38–16-43 interrupt flags/selection (pp.1921–1928), 16-44 ADCSOCPRICTL (p.1930), 16-45/46 ADCINTSOCSEL1/2 (pp.1932/1934), 16-47–16-50 SOC flags/force/overflow (pp.1936–1948), 16-51–16-66 ADCSOC0CTL–ADCSOC15CTL (pp.1951–1981), and 16-67–16-69 ADC event registers (pp.1983–1988).
+- These are TOC/index captions and page locators only. Targeted TI-only search did not return the actual Chapter 16 prose, figure artwork or field-description rows. Direct page-open attempts returned internal/access errors; official PDF extraction ends at printed p.200 / Chapter 3. Direct PDF download failed. No endpoint/GUID guessed.
+- Disposition: prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+
+### Live GitHub / CI snapshot
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `40777f45e1f802245615f020ae0edd83c8a08c13` Open/Draft/Unmerged; PR #4 `4ba1d340052c6d4ca6127b98cf149ac85bd57a4b` Open/Draft/Unmerged; 11 branches enumerated.
+- PR #3 exact-head PR CI `47988864212` SUCCESS 9/9. Push `47988857391` was in progress with 8/9 completed jobs successful and one MNA compare job still in progress. No polling.
+- PR #4 exact-head Push `47985440667` and PR `47985447504` SUCCESS 2/2; main Push `47047728894` SUCCESS 2/2.
+- Other branch CI was inspected once; historical auxiliary failures/cancellations remain on six older branches, while one-button and recursive-bootstrap branches passed 2/2 Push and PR. No merge/rebase.
+- Retain SPRSP61C Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, TBD schedule and OPAx320 BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
