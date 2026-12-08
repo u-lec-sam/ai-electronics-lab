@@ -422,3 +422,24 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Official TI document-viewer, direct HTML, PDF page 1876 and PDF query-string URL attempts all failed to open. TI-domain searches did not expose the target Rev.C ADC Chapter 16 body, figures or register field descriptions. Results for other C2000 families and E2E/community mirrors excluded. Official PDF extraction still ends at Chapter 3 / printed p.200. TRM remains **OPEN / NOT SIGNED OFF**.
 - Preserve SPRSP61C Rev.C / Figure 6-45 preconditions; candidate-only ADC mappings and all TBD timing/configuration/data-path items; OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**; no physical or local-device activity.
+
+
+## 2026-12-08 — live HEAD refresh, one-shot CI inspection, and TI ADC retrieval boundary
+
+- Live repository refresh: `main` = `3d9c08d701631d4adb2892d56fb4308d08659c0b`. All 11 current branch heads were resolved directly:
+  - `agent/ael-002-48v-modular-servo-brief`: `6b88061d171a69b123dc68657e3b832cf505b7c5` (PR #3)
+  - `agent/ael-002-ch07-regeneration-exercise-20261202`: `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+  - `agent/ael-002-ci-closeout-20261202`: `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+  - `agent/ael-002-ci-diagnostic-20261202`: `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+  - `agent/ael-002-ci-fixes2-20261202`: `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+  - `agent/ael-002-ci-fixes-20261202`: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+  - `agent/ael-002-mna-event-heartbeat-20261202`: `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+  - `agent/mandatory-session-closeout`: `0d6990b0b9e3a92f5b1094215d821e745b9f943b` (PR #4)
+  - `agent/one-button-operator-loop`: `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+  - `agent/recursive-evaluation-bootstrap`: `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+  - `main`: `3d9c08d701631d4adb2892d56fb4308d08659c0b`
+- PR #3 remains Open/Draft/Unmerged at exact HEAD `6b88061d171a69b123dc68657e3b832cf505b7c5`. Exact-head Push `47972700908` and PR `47972709765` were each inspected once. Each had 6 completed-success jobs and 3 in-progress jobs; no failures observed. No polling.
+- PR #4 remains Open/Draft/Unmerged at exact HEAD `0d6990b0b9e3a92f5b1094215d821e745b9f943b`. Exact-head Push `47965447343` and PR `47965454111` both completed success; scaffold and KiCad jobs succeeded in each. This is CI evidence only; do not infer new AEL-002 CAD work beyond the actual changed-file scope. No merge/rebase.
+- TI official route recheck: the TI product page confirms the Rev.C TRM is offered in PDF and HTML formats (2024-03-28), but no usable HTML destination was exposed by the page/search result. Official PDF extraction returns 13,287 lines only through printed p.200 / Chapter 3. The TI PDF TOC/index confirms ADC Chapter 16 starts p.1849; Figures 16-12–16-18 are indexed at pp.1876–1881; Tables 16-35–16-69 are indexed at pp.1916–1988. These are locator metadata only. Direct open of the official PDF page 1876 returns an internal access error; no figure artwork, Chapter 16 prose or table field definitions were retrieved. Do not use TOC entries as technical evidence or invent a TI endpoint.
+- Keep TRM **OPEN / NOT SIGNED OFF**. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 as candidate-only mappings; every other ADC setting remains TBD. Preserve SPRSP61C Rev.C facts and Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G remains unavailable, **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device or hardware action, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
