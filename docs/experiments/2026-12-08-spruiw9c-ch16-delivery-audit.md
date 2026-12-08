@@ -215,3 +215,16 @@ This is the pre-write snapshot. The documentation commits created after this not
 - PR #3 HEAD `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0`: Push run `47990655098` SUCCESS 9/9; PR run `47990662933` IN PROGRESS, 8/9 jobs completed successfully and MNA compare in progress. Inspected once; no polling.
 - PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each; main Push `47047728894` SUCCESS 2/2.
 - TRM OPEN / NOT SIGNED OFF; candidate-only IA/IB/IC/VBUS; all other ADC settings TBD; OPAx320 BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — fourth official TI delivery attempt and refreshed live state
+
+- Re-opened the TI-hosted SPRUIW9C Rev.C PDF through the official TI Japan product-linked route. The PDF extractor exposes 10,102 lines but the extracted body ends in early Chapter 3 / printed p.200; Chapter 16 begins at printed p.1849. Opening the canonical ti.com PDF at the requested p.1916 anchor and the localized TI-hosted PDF at the same anchor returned access/internal errors. A direct download of the canonical TI PDF also failed in the available retrieval environment.
+- TI PDF search/index confirms Chapter 16 structure and locators only: Figures 16-12–16-18 at pp.1876–1881; Tables 16-35–16-69 at pp.1916–1988. Exact queries for ADCCTL1, ADCCTL2, ADCSOC0CTL and synchronous-operation figures did not expose the actual register field rows or artwork. The official index does not establish register semantics.
+- Disposition unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED. No alternate MCU family, nonofficial copy, guessed URL/GUID or inferred semantics used. TRM OPEN / NOT SIGNED OFF.
+
+### Live repository and exact-head CI — 2026-12-08
+- main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 1cce278df151c5b67ce871ddc76740125aad023b Open/Draft/Unmerged; PR #4 4ba1d340052c6d4ca6127b98cf149ac85bd57a4b Open/Draft/Unmerged; all 11 branches refreshed.
+- PR #3 exact-head pull_request run 47991598351 SUCCESS, 9/9 jobs. Exact-head Push run 47991591743 IN_PROGRESS at one-time inspection: eight jobs SUCCESS, resistive-zero-event-mna-compare IN_PROGRESS. No polling.
+- PR #4 exact-head Push 47985440667 and PR 47985447504: SUCCESS, 2/2 jobs each. main Push 47047728894: SUCCESS, 2/2 jobs. main pull_request lookup returned no run.
+- No merge/rebase. Keep Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; every other ADC configuration TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.

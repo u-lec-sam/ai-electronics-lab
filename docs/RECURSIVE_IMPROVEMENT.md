@@ -265,3 +265,8 @@ A second improvement is to resolve analog pin aliases at the actual ADC channel 
 
 ## 2026-12-08 — ADC education separated from MCU-specific evidence
 A recurring documentation risk is allowing a correct general ADC equation to become an implied device-specific setting. The new Korean supplement `docs/academy/15A-adc-sampling-and-conversion-foundations.md` separates ideal sampling/quantization/RC-settling theory from F28003x register behavior. All examples are labelled educational assumptions; no ADC clock, SOC, ACQPS, trigger or timing value is promoted. Keep this boundary in future Academy and engineering updates.
+
+
+## 2026-12-08 — retrieval failure is a first-class engineering result
+
+For source-critical MCU configuration, distinguish an official index hit from access to the referenced technical content. A PDF TOC caption/page locator is not evidence for prose, diagrams, register bit fields or operational semantics. If the official PDF extractor truncates before the target chapter, page-anchor access fails and direct download fails, record each delivery path and the exact missing content; do not fill gaps from a sibling MCU family, unofficial mirrors or guessed URLs/GUIDs. Keep affected design settings OPEN/TBD until primary evidence is retrievable. CI success does not override a source-review blocker.

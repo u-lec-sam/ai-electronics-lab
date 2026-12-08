@@ -643,3 +643,13 @@ At parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84, one-time exact-commit P
 - TI-only search still provides TOC metadata only. Direct PDF page opens at printed pages 1849 and 1916 returned access errors; actual Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. No cross-family or unofficial substitution, no guessed endpoint/GUID. TRM OPEN / NOT SIGNED OFF.
 - Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - This closeout commit creates a new exact HEAD; inspect its Push/PR runs and jobs once, without polling, then leave the result pending/in-progress if applicable.
+
+
+## 2026-12-08 — live refresh and official TI retrieval boundary (before this record commit)
+
+- Live refs: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 1cce278df151c5b67ce871ddc76740125aad023b Open/Draft/Unmerged; PR #4 4ba1d340052c6d4ca6127b98cf149ac85bd57a4b Open/Draft/Unmerged; all 11 branches enumerated.
+- Exact-head PR #3 pull_request 47991598351 SUCCESS 9/9. Push 47991591743 IN_PROGRESS with 8/9 jobs successful and resistive-zero-event-mna-compare still running at one-time inspection. PR #4 Push/PR 47985440667/47985447504 SUCCESS 2/2 each; main Push 47047728894 SUCCESS 2/2. No polling.
+- Official TI SPRUIW9C Rev.C delivery retry: TI-hosted PDF extraction ends around printed p.200 / early Chapter 3; Chapter 16 begins p.1849. Canonical and localized TI PDF opens at p.1916 returned access/internal errors; direct canonical PDF download failed. Official search exposed TOC captions/page locators only, not prose, figure artwork or table field rows. No unofficial or cross-family substitution and no guessed endpoint/GUID. TRM OPEN / NOT SIGNED OFF.
+- Korean Academy supplement remains linked and verified; its general ADC theory is explicitly not F28003x register/configuration evidence.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- This record update creates a new PR #3 HEAD; exact-head Push/PR CI must be inspected once after the ref update, without polling. Do not transfer the pre-commit CI results to the new SHA.

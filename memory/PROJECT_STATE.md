@@ -3699,3 +3699,12 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Added Korean Academy supplement `docs/academy/15A-adc-sampling-and-conversion-foundations.md`, with general ADC principles and explicit separation from F28003x-specific settings. Linked from Academy README and Chapter 15.
 - Preserve Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Always render adjacent Run next task and Copy for new chat controls with identical canonical prompt.
+
+
+## 2026-12-08 — verified live state and TI delivery blocker
+
+- Before this checkpoint commit: main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 1cce278df151c5b67ce871ddc76740125aad023b; PR #4 4ba1d340052c6d4ca6127b98cf149ac85bd57a4b. Both PRs Open/Draft/Unmerged; 11 branches enumerated.
+- PR #3 exact-head PR CI 47991598351 SUCCESS 9/9. Push 47991591743 was IN_PROGRESS at one-time job inspection (8/9 success; MNA compare still running). PR #4 Push/PR success 2/2 each; main Push success 2/2. No polling, merge or rebase.
+- TI official retrieval remains blocked by document delivery/extraction: Rev.C PDF index metadata is available, but the Chapter 16 body and requested figure/table contents are not. Canonical/localized page-anchor access fails at p.1916; direct PDF download failed. Keep TRM OPEN / NOT SIGNED OFF; no guessed ADC semantics.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 as candidate-only; all other ADC settings TBD; Figure 6-45 preconditions preserved. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Next: continue official TI-only retrieval through a verifiable delivery path; in parallel maintain Korean-first ADC learning and safe AEL-002 documentation. No local access, physical assembly, copper, energization, flashing, HIL or hardware testing.
