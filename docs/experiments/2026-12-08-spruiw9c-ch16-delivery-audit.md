@@ -208,3 +208,10 @@ This is the pre-write snapshot. The documentation commits created after this not
 - PR #3 Push `47989609232` and PR `47989617538`: SUCCESS 9/9 jobs each. PR #4 Push `47985440667` and PR `47985447504`: SUCCESS 2/2 each. main Push `47047728894`: SUCCESS 2/2.
 - All returned auxiliary runs and jobs were inspected once; historical failure/cancelled states are itemized in `docs/SESSION_CLOSEOUT.md`. No polling.
 - Preserve Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, all other ADC settings TBD, OPAx320 BLOCKED / NOT RUN, and NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — official TI retry and latest PR #3 run state
+- TI-only targeted searches for exact Rev.C ADC Chapter 16 terms again returned only the official PDF TOC/index. Direct official PDF opens at page anchors 1849 and 1916 returned access errors. No actual chapter body, figure artwork or register field rows retrieved. Excluded results from other MCU families; no endpoint/GUID guess.
+- PR #3 HEAD `7d5b3b828a3bfc0a16cbca4daaafd3620b6c9ce0`: Push run `47990655098` SUCCESS 9/9; PR run `47990662933` IN PROGRESS, 8/9 jobs completed successfully and MNA compare in progress. Inspected once; no polling.
+- PR #4 Push/PR `47985440667`/`47985447504` SUCCESS 2/2 each; main Push `47047728894` SUCCESS 2/2.
+- TRM OPEN / NOT SIGNED OFF; candidate-only IA/IB/IC/VBUS; all other ADC settings TBD; OPAx320 BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
