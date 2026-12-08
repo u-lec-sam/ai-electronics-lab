@@ -2210,3 +2210,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official PDF web-reader access improved: PDF metadata and TOC/index lines are readable, but the exposed extracted body stops at printed page 147, before Chapter 16 (starts p.1849). Figure 16-12–16-18 and Table 16-35–16-69 references are index-only. This is not actual technical-content retrieval.
 - Do not infer register field semantics, reset values, access type or ADC configuration from table names or captions. Preserve TRM OPEN / NOT SIGNED OFF.
 - Device-independent ADC theory in Academy Sections 11–14 remains educational, not an F280039C setting source.
+
+
+## 2026-12-09 — SPRUIW9C Rev.C delivery boundary and ADC aperture-skew lesson
+
+- Official TI PDF reader confirms SPRUIW9C identity/revision and Chapter 16 TOC locators. The current reader response still does not expose the actual Chapter 16 body, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field/access/reset/description rows. Index metadata is not accepted as technical content.
+- Evidence: official TI PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (reader refs turn484704view0 and turn755226view0); official TI index result turn867876search0. These refs support identity and locators only.
+- Academy Section 15 adds device-independent aperture-skew reasoning: Δi ≈ (di/dt)Δt; it explicitly does not assign an F280039C skew, trigger, SOC or timing value.
+- Keep TRM OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
