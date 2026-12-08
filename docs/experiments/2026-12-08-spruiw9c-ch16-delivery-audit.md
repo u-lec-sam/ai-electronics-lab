@@ -26,3 +26,11 @@ Retrieve and review the actual official TI SPRUIW9C Rev.C ADC Chapter 16 prose, 
 
 ## Next step
 Continue official TI-only acquisition through verified product/document delivery. If a TI-hosted HTML or page-specific delivery link becomes verifiably available, retrieve the actual source pages and review them. Otherwise preserve the blocker and do not approve SOC, clock, prescale, ACQPS, trigger, priority, interrupt or DMA settings.
+
+
+## 2026-12-08 — post-update exact-head CI snapshot (single inspection; no polling)
+
+- ADC documentation update HEAD: `5553465a479895798a9612b6076cd543ea663d51`; PR #3 remains Open / Draft / Unmerged.
+- Push run `47976389710`: run pending; job list returned empty at the one-time inspection. No job result can be inferred.
+- PR run `47976400790`: run in progress. Job inspection: pwr-model-validation success; qrr-runtime-probe success; post-qrr-test-slice, resistive-zero-event-probe, KiCad, scaffold, Lian, resistive-zero-event-MNA compare and RK4 jobs in progress. No failures observed at this snapshot; do not call the run successful.
+- Combined status contexts empty. No polling. This status applies only to this exact SHA.
