@@ -378,3 +378,13 @@ No ADC schedule/register decision is approved. **NO-CHARGE / NO STACK / NO POWER
 - Safety boundary maintained: NO-CHARGE / NO STACK / NO POWER; no local device, external contact or physical/hardware activity.
 
 **Next:** continue only TI-official delivery routes for actual Chapter 16 content; keep review open unless primary evidence is retrieved and checked. Maintain exact-head CI checks once per session, no polling.
+
+
+## 2026-12-08 — exact-head CI refresh and TI ADC retrieval boundary
+
+- Live GitHub refs before this note: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 HEAD `3c08b7e15b1b448fcdb69f0729c9e4fc135d5d00` (1,808 ahead / 2 behind); PR #4 HEAD `ff75cface95fa8d1851eef65b00a266346f2208f` (89 ahead / 3 behind). Both PRs Open/Draft/Unmerged. No merge/rebase.
+- PR #4 exact-head PR run `47960638318`: completed success. Scaffold checks passed. KiCad job succeeded, but Install KiCad CLI, ERC and DRC steps were explicitly **skipped** because this PR had no KiCad file changes; this is not AEL-002 CAD validation.
+- PR #4 exact-head Push run `47960626913`: pending; the one jobs lookup returned an empty job list. Do not claim Push success.
+- TI-only route retry confirms the official product page lists SPRUIW9C Rev.C PDF and HTML, while the PDF and HTML reader routes did not expose Chapter 16. Only TOC locators were available; actual ADC prose, Figures 16-12–16-18 artwork and field descriptions remain unreviewed. No nonofficial source or other MCU family was substituted.
+- Keep TRM review **OPEN / NOT SIGNED OFF**; preserve ADC candidate-only mappings and all timing/register TBDs; OPAx320 SBOM437G Rev.G unavailable, transient **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
