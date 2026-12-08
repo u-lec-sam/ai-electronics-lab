@@ -3771,3 +3771,15 @@ Parent HEAD 25f33ce5c248cbb7b094bb60e875a11eab9d2b84 had no exact-head Push/PR r
 - Direct bare-PDF open and direct `#page=1876` / `#page=1916` opens remain inaccessible. No undocumented URL path or GUID was inferred. Official HTML viewer still exposes TOC only.
 - **Conclusion unchanged:** actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/bit/access/reset rows remain **NOT RETRIEVED**. Continue investigating official TI-supported document navigation/download; do not use other MCU families or nonofficial copies to fill gaps.
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. TRM **OPEN / NOT SIGNED OFF**. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-08 — live refresh, exact-head CI completion, and closeout
+
+- Live GitHub API refresh: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 branch `agent/ael-002-48v-modular-servo-brief` HEAD `68080eb846cfb425b8ca4177e01040ff87187b9c`; PR #4 branch `agent/mandatory-session-closeout` HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`. Both PRs remain Open/Draft/Unmerged. No merge or rebase.
+- All 11 branch refs enumerated with current HEADs; all report `protected=false`. PR #3 compare: 1,909 ahead / 2 behind / 199 files. PR #4 compare: 150 ahead / 3 behind / 11 files.
+- Exact-head GitHub Actions, each surfaced run and job list inspected once only: main Push `47047728894` SUCCESS 2/2; PR #3 Push `48012132595` SUCCESS 9/9 and PR `48012138894` SUCCESS 9/9; PR #4 Push `48004195004` SUCCESS 2/2 and PR `48004204452` SUCCESS 2/2. No polling. PR #3 KiCad-related workflow tasks completed successfully. PR #4 KiCad install/ERC/DRC tasks were skipped; its workflow success is not KiCad validation.
+- GitHub combined commit-status API returned zero contexts for main, PR #3 and PR #4. This is recorded separately and does not override the Actions run/job conclusions.
+- Official TI-only retrieval boundary unchanged: SPRUIW9C Rev.C PDF and HTML viewer are verified official entry routes, but Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/bit/access/reset rows remain NOT RETRIEVED. Do not infer undocumented endpoints/GUIDs or substitute other MCU families/nonofficial copies.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; every other ADC setting TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Next action: continue official TI-supported navigation/delivery only; if no verifiable chapter artifact is exposed, retain the explicit retrieval blocker and proceed with Korean-first general ADC fundamentals without claiming device-specific register semantics.
+- Safety: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
