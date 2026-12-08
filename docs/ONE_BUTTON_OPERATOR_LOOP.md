@@ -561,3 +561,17 @@ Current live baseline at start of this task: main `3d9c08d701631d4adb2892d56fb43
 - PR #4 Push `47977236486` and PR `47977245247`: job lists 2/2 success each; KiCad CLI/ERC/DRC skipped. Main Push `47047728894`: success 2/2, KiCad steps skipped.
 
 When starting a new session, re-fetch live state; do not assume these refs remain current.
+
+
+## 2026-12-08 — live continuation #3
+
+1. Refresh live main, PR #3/#4, all branch HEADs and exact-head Push/PR CI. Inspect each surfaced run and jobs once only; no polling.
+2. Current last baseline: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `bc63321026b83eef3d356126654bd7431626b5a1`; PR #4 `d3b2a484a3cf0e1f62fa3048d9f05662ba300ce5`. Re-fetch live before relying on these values.
+3. Continue official TI-only retrieval of actual SPRUIW9C Rev.C ADC Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows. TI PDF search currently exposes TOC page 70 only. Direct PDF opens at pp.1876/1916 and the official HTML viewer failed. Do not invent endpoints/GUIDs; exclude unofficial sources and other MCU families.
+4. Keep TRM **OPEN / NOT SIGNED OFF** until actual pages are retrieved and reviewed. Preserve SPRSP61C Rev.C / Figure 6-45 preconditions. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+5. Update source register, ADC proposal, experiment log, PROJECT_STATE, SESSION_CLOSEOUT and this operator loop with verified facts. Re-fetch all changed files, verify Blob SHAs and final branch/PR HEADs, then inspect exact-head Push/PR CI once. Report pending/skipped/unavailable/failed honestly.
+6. **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing. Do not merge/rebase.
+
+### Pre-write CI snapshot (not inherited by resulting commits)
+- PR #3 Push `47977834704`: 8 jobs success, MNA comparison in progress; PR `47977839179`: 7 jobs success, MNA comparison/scaffold in progress.
+- PR #4 Push/PR `47977855733`/`47977863095`: 2/2 success each; KiCad CLI/ERC/DRC skipped. Main Push `47047728894`: success 2/2; KiCad steps skipped.
