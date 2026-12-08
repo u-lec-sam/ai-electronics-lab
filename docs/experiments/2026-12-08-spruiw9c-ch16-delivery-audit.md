@@ -81,3 +81,24 @@ This is the pre-write snapshot. The documentation commits created after this not
 - IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
 - **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - This record is pre-write. Re-fetch updated docs and verify Blob SHAs/branch HEADs; inspect exact-head Push/PR CI once after last writes. No polling.
+
+
+## 2026-12-08 — live refresh #3: TI delivery attempts and branch-wide CI
+
+### TI-only retrieval evidence
+- Official TI PDF search result `turn719169search12` / `turn719169search13` resolves to TI-hosted `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf`, TOC page 70. It lists the exact table names and printed page positions for Tables 16-35–16-69 (pp.1916–1988), but no field-row data.
+- TI-hosted exact-term searches for ADCCTL1, ADCINTSEL1N2, ADCSOCPRICTL and ADCSOC0CTL returned TOC/index text only. Figure 16-12–16-18 searches surfaced captions/locators only, not artwork. No Chapter 16 body text retrieved.
+- Official TI PDF direct opens at #page=1876 and #page=1916 failed (refs `turn633672view0`, `turn633672view1`). Official HTML viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9C` failed (ref `turn633672view2`). No verified alternate endpoint or GUID found; none invented. Excluded all unofficial sources and other MCU families.
+- Result: actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows/descriptions NOT RETRIEVED. TRM **OPEN / NOT SIGNED OFF**.
+
+### Live GitHub and one-shot CI
+- main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `bc63321026b83eef3d356126654bd7431626b5a1`; PR #4 `d3b2a484a3cf0e1f62fa3048d9f05662ba300ce5`. Both PRs Open/Draft/Unmerged. Eleven branches enumerated; no merge/rebase.
+- main Push `47047728894`: success 2/2, but KiCad CLI/ERC/DRC skipped.
+- PR #3 Push `47977834704`: run In Progress; 8 jobs success, MNA compare in progress. PR `47977839179`: run In Progress; 7 jobs success, MNA compare and scaffold in progress.
+- PR #4 Push `47977855733` and PR `47977863095`: completed success 2/2 each; KiCad CLI/ERC/DRC skipped.
+- one-button Push/PR `45949196745`/`45949202860` and recursive-bootstrap Push/PR `45942875998`/`45942880235`: completed success 2/2 each; KiCad CLI/ERC/DRC skipped.
+- Historical auxiliary failures/cancellations are itemized in SOURCE_REVIEW_REGISTER. Each surfaced run and job list was inspected once. No polling. Empty jobs on cancelled runs are unavailable, not successful. This CI snapshot predates the present documentation writes.
+
+### Engineering and safety
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; OPAx320 SBOM437G Rev.G **BLOCKED / NOT RUN**.
+- **NO-CHARGE / NO STACK / NO POWER**. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
