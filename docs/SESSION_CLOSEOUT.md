@@ -945,3 +945,39 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - On SHA b70f53df21ba171b4da7aa75df46f33a35255284, GitHub check-runs returned 9 entries. Workflow-run listing filters returned no rows, but check-run details identify workflow run 48187156754. Jobs endpoint was inspected once.
 - Jobs at inspection: 7 IN_PROGRESS and 2 QUEUED; none completed. Specifically: resistive-zero-event-probe, scaffold, post-qrr-test-slice, kicad, qrr-runtime-probe, rk4-crosscheck-probe and resistive-zero-event-mna-compare IN_PROGRESS; lian-regression and pwr-model-validation QUEUED.
 - No polling. Do not claim CI success or failure. This SHA is the documentation tip before this checkpoint commit.
+
+
+## 2026-12-09 — live refresh #18 closeout
+
+### Live GitHub state
+- Repository: u-lec-sam/ai-electronics-lab.
+- main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3/work branch `agent/ael-002-48v-modular-servo-brief`: `405848163c031dbaed08d52af0d34c9a984e7782`.
+- PR #4 branch `agent/mandatory-session-closeout`: `e24134876728467a15a8d512511eb3c2ee1813e5`.
+- Branch enumeration: 11 refs total (10 agent + main); full list and SHAs recorded in the companion session note.
+- PR #3 Open/Draft/Unmerged; compare main: 2,004 ahead / 2 behind.
+- PR #4 Open/Draft/Unmerged; compare main: 150 ahead / 3 behind.
+- No merge or rebase.
+
+### Exact final HEAD CI — PR #3 branch
+- Exact SHA: `405848163c031dbaed08d52af0d34c9a984e7782`.
+- Push run `48187318468`: completed SUCCESS; its Jobs endpoint was inspected once; all 9 jobs SUCCESS.
+- pull_request run `48187329486`: completed SUCCESS; its Jobs endpoint was inspected once; all 9 jobs SUCCESS.
+- Exact SHA check-runs endpoint: 18 checks, all completed SUCCESS and all carry this exact head SHA.
+- Combined status contexts: empty. This is distinct from Actions check-runs.
+- No parent SHA result was transferred to the final SHA.
+
+### TI-only Chapter 16 retrieval
+- Reopened official TI SPRUIW9C Rev.C PDF and confirmed TOC locators: Chapter 16 p.1849; §16.3.3 p.1857; timing sections pp.1875 onward; register section §16.15 begins p.1891.
+- The opened content still does not expose Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field/access/reset/description rows. Index entries are locator metadata only.
+- No guessed URL/GUID, unofficial copy or other MCU family used. TRM OPEN / NOT SIGNED OFF.
+
+### ADC education and design review
+- Added Academy Section 15 on multichannel sample-aperture skew, distinguishing trigger time, sampling aperture and result-ready time; includes Δi ≈ (di/dt)Δt, limitations and a hypothetical example.
+- Updated the AEL-002 ADC candidate mapping and source review records. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- No SysConfig, firmware, schematic, PCB, component selection or physical work performed.
+
+### Safety and next action
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Next: continue TI-only retrieval from newly surfaced, verifiable TI-owned section bodies/assets; if still unavailable, retain the blocker. Continue source-based AEL-002 ADC error/timing budget without promoting candidate settings.
