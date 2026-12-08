@@ -785,3 +785,200 @@ A_{dB}(f)=20\log_{10}|H(f)|
 **풀이:** \(f/f_c=3\)이므로 \(A_{dB}=-10\log_{10}(1+3^2)=-10\log_{10}(10)=-10\,\mathrm{dB}\). 이는 해당 주파수의 진폭이 입력의 약 0.316배가 된다는 뜻이다. 필터 하나의 이 수치만으로 실제 anti-alias 성능을 승인할 수는 없다.
 
 **AEL-002 적용 보류:** 실제 current/voltage sensor bandwidth, PWM ripple spectrum, control-loop phase budget, sample rate, source impedance, ADC acquisition time 및 allowable alias energy가 검증되기 전까지 filter order, R/C, op amp 및 cutoff는 모두 TBD다.
+
+
+## 17. Filter order, Q, phase and group-delay tradeoffs
+
+A filter is not described completely by its cutoff frequency. Its magnitude response, phase response, transient behavior, component sensitivity and source/load interaction all matter.
+
+### 17.1 What filter order changes
+
+For an ideal low-pass filter whose asymptotic poles are all first-order, each pole contributes approximately -20 dB/decade after its corner region. An idealized n-pole response therefore approaches -20n dB/decade. This is a slope, not a guarantee of a particular attenuation at every stopband frequency.
+
+Increasing order can improve rejection of high-frequency interferers, but it also adds:
+- more phase rotation and potentially more group delay;
+- more components and tolerance accumulation;
+- additional amplifier noise, bias and stability constraints in active implementations;
+- more sensitivity to loading and parasitic capacitance;
+- possible passband peaking or time-domain overshoot if damping is inadequate.
+
+### 17.2 Second-order low-pass model and Q
+
+A normalized second-order low-pass can be written as
+
+\[
+H(s)=\frac{\omega_0^2}{s^2+(\omega_0/Q)s+\omega_0^2}
+\]
+
+where \(\omega_0=2\pi f_0\) is the natural angular frequency and Q is the quality factor. Q describes damping: a higher Q means less damping and can create a resonant bump near the corner; a lower Q gives a more heavily damped response.
+
+For common textbook prototypes:
+- Butterworth: maximally flat magnitude in the passband; a second-order section has \(Q=1/\sqrt{2}\approx0.707\).
+- Bessel: prioritizes a smooth, nearly constant group delay in the passband and a well-behaved time response; its magnitude rolls off more gently for a comparable order.
+- Chebyshev: obtains a steeper transition for a given order by accepting passband or stopband ripple, depending on the type.
+
+These are prototype families, not a universal ranking. Choose the response from the signal's amplitude-error, timing and alias-rejection requirements.
+
+### 17.3 Phase and group delay
+
+The phase response is \(\phi(\omega)\). Group delay is
+
+\[
+\tau_g(\omega)=-\frac{d\phi(\omega)}{d\omega}
+\]
+
+A constant group delay across the useful band mostly shifts a waveform in time. A frequency-varying group delay distorts waveform shape because different frequency components are delayed by different amounts.
+
+For multiple measurement channels, the important quantity may be channel-to-channel delay mismatch, not only each channel's absolute delay. A matched filter topology and component tolerance analysis are needed when phase-current or voltage channels are compared at a common control instant. A filter can meet a magnitude mask and still fail a timing requirement.
+
+### 17.4 A practical comparison sequence
+
+1. Define the useful signal band and maximum allowed magnitude error.
+2. List out-of-band interferers and their amplitudes; derive the required attenuation before they can alias into the band of interest.
+3. Compare Butterworth, Bessel and Chebyshev responses against both magnitude and group-delay limits.
+4. Evaluate Q tolerance, passband peaking, step overshoot and settling.
+5. Include loading, source impedance, amplifier GBW/slew rate/noise and ADC acquisition loading.
+6. Recalculate worst component corners and channel mismatch; do not select an order or Q from the nominal curve alone.
+
+## 18. Sample-and-hold acquisition settling — device-independent model
+
+An ADC input often behaves like a switched capacitor: during the acquisition interval, an internal sampling capacitor is connected to the external signal path. The source must transfer enough charge before the sampling switch opens. A high source impedance, large filter resistance, large sampling capacitance, short acquisition interval or large channel-to-channel voltage step can leave a residual error.
+
+### 18.1 Single-pole settling approximation
+
+For a simple first-order equivalent with time constant \(\tau=R_{eq}C_{eq}\), the residual error after a step is
+
+\[
+e(t)=e_0e^{-t/\tau}
+\]
+
+To reduce a full-scale step residual below half an LSB for an ideal N-bit converter,
+
+\[
+\frac{|e(t)|}{V_{FS}}\leq\frac{1}{2^{N+1}}
+\quad\Rightarrow\quad
+t_{acq}\geq (N+1)\ln(2)\,R_{eq}C_{eq}
+\]
+
+This idealized model gives about 9.01 time constants for 12 bits and 11.78 time constants for 16 bits. It is a teaching bound, not a device-specific acquisition-time recommendation.
+
+### 18.2 Why the real path is more complicated
+
+The effective resistance may include sensor output resistance, divider resistance, filter resistance, amplifier output impedance and switch resistance. The effective capacitance may include the ADC sample capacitor, external capacitor, pin parasitics and amplifier/load capacitance. The ADC's switched-capacitor input can also disturb the amplifier output; amplifier recovery and stability must be checked.
+
+When scanning channels, a large voltage difference between consecutive channels can make the previous sample's residual charge visible in the next conversion. A dummy conversion or longer acquisition window can sometimes help, but the correct remedy depends on the actual ADC architecture and timing rules. Do not assume such a remedy without the target device's official documentation.
+
+### 18.3 Settling verification checklist
+
+- State the maximum source impedance across signal and temperature range.
+- Obtain the target ADC's sample-capacitance, switch-resistance and acquisition specifications from the exact device manual/datasheet.
+- Calculate the worst channel step, including full-scale transitions.
+- Include external filter impedance and amplifier closed-loop output impedance.
+- Check amplifier settling, slew rate, output swing, capacitive-load stability and recovery.
+- Allocate a residual-error budget in input-referred volts or LSB.
+- Verify channel order and acquisition timing only after the device-specific register documentation is available.
+
+**AEL-002 hold:** F280039C acquisition window, ADC clock, SOC order, trigger, resolution and mode remain TBD. The equation above must not be used to invent a register value.
+
+## 19. Complete measurement uncertainty budget — worked generic example
+
+An uncertainty budget is a structured accounting of how imperfect knowledge and measurement variation affect a reported result. It is not the same as a list of worst-case component tolerances. Every term needs a definition, unit, input-referred value, evaluation method, distribution or limit, temperature/bandwidth condition, correlation assessment and evidence source.
+
+### 19.1 Separate error, uncertainty and tolerance
+
+- Error is the difference between a measured value and a reference value.
+- A tolerance or maximum error limit is a specification boundary; it is not automatically a one-standard-deviation uncertainty.
+- Standard uncertainty \(u_i\) is expressed like a standard deviation. A rectangular bound \(\pm a\) may be converted to \(u=a/\sqrt{3}\) only when a uniform distribution is justified.
+- Type A evaluation uses statistical analysis of repeated observations.
+- Type B evaluation uses other information such as calibration certificates, data sheets, resolution, environmental bounds or engineering models.
+
+Keep known correction terms separate from the uncertainty remaining after correction. Do not count the same source twice.
+
+### 19.2 Combine independent standard uncertainties
+
+If input-referred terms are independent, the combined standard uncertainty is
+
+\[
+u_c=\sqrt{\sum_i u_i^2}
+\]
+
+If terms are correlated, use the covariance form
+
+\[
+u_c^2=\sum_i c_i^2u_i^2+
+2\sum_{i<j}c_ic_j\,\mathrm{cov}(x_i,x_j)
+\]
+
+where \(c_i\) is the sensitivity coefficient mapping input quantity \(x_i\) into the reported result. For a directly input-referred voltage contribution, the sensitivity coefficient is already included in the listed value.
+
+A conservative bounded-error calculation is different: if independent sign and probability information is unavailable, add the applicable absolute bounds arithmetically. Do not RSS worst-case limits merely because the RSS result is smaller.
+
+### 19.3 Synthetic worked example (not a product specification)
+
+Assume an imaginary instrument reports a voltage near 5 V. The following values are deliberately synthetic, already referred to the input, and are used only to demonstrate arithmetic.
+
+| Contribution | Evaluation class | Standard uncertainty (mV) | Comment |
+|---|---|---:|---|
+| Sensor calibration residual | Type B | 1.50 | After applying the calibration correction |
+| Divider ratio | Type B | 0.80 | Includes the stated ratio uncertainty |
+| Amplifier offset/drift | Type B | 0.60 | Integrated over the assumed temperature range |
+| Reference uncertainty | Type B | 0.50 | Input-referred contribution |
+| ADC quantization | Type B | 0.289 | Uniform quantization model with 1 mV LSB: LSB/√12 |
+| Analog noise | Type A | 0.70 | RMS estimate over the defined measurement bandwidth |
+| Repeatability | Type A | 0.90 | Standard error of the reported mean, not raw sample standard deviation |
+| Residual temperature effect | Type B | 0.40 | After correction and within the assumed range |
+| Residual acquisition settling | Type B | 0.50 | Verified residual bound converted under an explicit distribution assumption |
+
+If, and only if, these standard uncertainties are independent and the listed definitions do not overlap,
+
+\[
+u_c=\sqrt{1.50^2+0.80^2+0.60^2+0.50^2+0.289^2+
+0.70^2+0.90^2+0.40^2+0.50^2}
+\approx2.30\;\mathrm{mV}
+\]
+
+For an illustrative coverage factor \(k=2\),
+
+\[
+U=k u_c\approx4.60\;\mathrm{mV}
+\]
+
+The expanded uncertainty is therefore reported as approximately 4.6 mV only under the stated assumptions. The factor \(k=2\) is not automatically a guaranteed 95% interval for every distribution or small sample count; effective degrees of freedom and coverage probability may require a more careful treatment.
+
+### 19.4 Keep bounded systematic effects visible
+
+Suppose a separate review identifies uncorrected signed bias limits of ±0.8 mV for residual gain, ±0.6 mV for residual offset and ±0.4 mV for an environmental gradient. If their signs are unknown and no justified probability model exists, the conservative bound is ±1.8 mV by arithmetic addition. Do not silently mix this bound into the 2.30 mV RSS budget or count the same offset/drift terms again.
+
+The report should state both the stochastic/standard uncertainty result and any remaining bounded bias. If a defensible distribution is later assigned to a bounded term, document the rationale before converting it to standard uncertainty.
+
+### 19.5 Complete budget record template
+
+| Field | Required record |
+|---|---|
+| Measurand | Exact quantity, operating point and reference plane |
+| Measurement model | Equation mapping sensors, divider, AFE, reference and ADC code to the measurand |
+| Correction | Applied offset/gain/temperature/calibration corrections |
+| Contribution | Unique physical source; avoid duplicate accounting |
+| Sensitivity | Derivative of result with respect to the input contribution |
+| Evaluation | Type A or Type B and method |
+| Distribution | Normal, rectangular, triangular, measured distribution, or justified bound |
+| Standard uncertainty | Input-referred value and unit |
+| Correlation | Shared reference, common temperature, common clock, common calibration or other covariance |
+| Conditions | Temperature, supply, frequency, bandwidth, source impedance, sample timing |
+| Provenance | DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED or MEASURED, plus document revision/page/table |
+| Combination | RSS with covariance, Monte Carlo, or conservative bounded sum |
+| Coverage | Combined standard uncertainty, coverage factor, degrees of freedom and expanded uncertainty |
+| Residual risk | Unmodelled effects, excluded terms and validity range |
+
+### 19.6 Final review rules
+
+1. Convert every term to the same measurand and reference plane before combining.
+2. Apply sensitivity coefficients; do not add raw component tolerances directly when the circuit gain or transfer function scales them.
+3. Separate repeatability/noise from calibration bias, drift and maximum specification limits.
+4. Include covariance for common references, shared thermal effects, shared clock paths and correlated calibration terms.
+5. Use Monte Carlo or nonlinear propagation when linear sensitivity approximations are invalid.
+6. State bandwidth and averaging interval because noise and repeatability depend on them.
+7. Recompute at operating corners; a nominal-point budget is not a worst-case guarantee.
+8. Keep unknown contributions visible as TBD rather than setting them to zero.
+
+**AEL-002 application hold:** This example is not an AEL-002 error budget. IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. Sensor transfer functions, divider values, AFE, reference, ADC mode/resolution, sample timing, bandwidth, temperature range and calibration process are not approved. All device-specific values remain TBD.
