@@ -1399,3 +1399,122 @@ ADC 입력 경로를 설계할 때 다음 순서를 사용한다.
 **중요한 분리:** analog filter의 group delay는 주파수별 위상 기울기이고, acquisition settling은 표본 순간의 잔류 오차이며, aperture jitter는 표본 시각 불확도다. 셋은 서로 영향을 줄 수 있지만 같은 현상이나 같은 예산 항목이 아니다.
 
 이 장의 모델은 device-independent 교육용이다. F280039C ADC의 \(C_{SH}\), switch resistance, ACQPS, clock divider, SOC priority, trigger latency 및 timing 값을 확정하지 않는다. 해당 값은 SPRUIW9C Rev.C의 실제 본문·그림·필드 정의를 회수하고 조건을 확인하기 전까지 TBD다.
+
+## 11. 표본 지터: 시간 오차가 전압 오차가 되는 이유
+
+### 11.1 기울기와 시간 오차
+표본 시각이 기준 시각에서 Δt만큼 흔들리면 작은 오차 근사에서 Δv ≈ (dv/dt) × Δt다. 단위는 V/s × s = V다. 같은 지터라도 입력 파형의 기울기가 클수록 전압 오차가 커진다.
+
+### 11.2 사인파 입력의 지터 한계
+입력이 v(t)=A sin(2πf_in t)이고, 작은 무작위 aperture jitter가 입력과 독립이며 RMS 시간 지터가 σ_t라고 가정하면 지터 제한 SNR의 근사식은 다음과 같다.
+
+SNR_jitter ≈ −20 log10(2π f_in σ_t) dB
+
+f_in은 입력 사인파 주파수(Hz), σ_t는 RMS 시간 지터(s)다. 사인파·작은 무작위 지터·지터 지배 조건의 근사이며 ADC 전체 SNR이나 제어 시스템 오차를 뜻하지 않는다. 클록 위상잡음, 결정적 지연 변동, 입력 잡음과 ADC 자체 잡음은 스펙트럼 및 상관성을 따로 검토한다.
+
+**가상 예제:** f_in=20 kHz, σ_t=10 ns이면 2πfσ_t≈0.001257이고 SNR_jitter는 약 58.0 dB다. AEL-002 실제 클록/트리거 사양이 아니다.
+
+### 11.3 설계 검토
+- 입력 최대 관심 주파수와 최대 기울기를 정의한다.
+- PWM 타이머, trigger 경로, clock source의 지터/스큐 사양을 출처와 함께 확보한다.
+- 공통 클록에서 유래한 상관 지터와 독립 지터를 구분한다.
+- 아날로그 settling error와 aperture jitter error를 별도 예산으로 둔다.
+- MCU 문서에 없는 지터 수치를 확정하지 않는다.
+
+## 12. 필터 차수, Q, 위상 및 group delay
+
+### 12.1 차수와 감쇠 기울기
+이상적인 N차 저역통과 필터는 충분히 높은 주파수에서 점근 감쇠 기울기가 대략 −20N dB/decade다. 1차는 −20 dB/decade, 2차는 −40 dB/decade다. 이는 차단 주파수 근처의 실제 감쇠량이나 위상 응답을 대신하지 않는다. 차수를 높이면 대역 밖 성분을 더 가파르게 줄일 수 있지만 부품 오차, 안정도, 위상 변화, 과도응답 및 증폭기 구동 조건을 함께 검토해야 한다.
+
+### 12.2 2차 표준형과 Q
+대표적인 2차 저역통과 표준형은 다음과 같다.
+
+H(s)=ω₀² / (s² + (ω₀/Q)s + ω₀²)
+
+ω₀는 고유 각주파수(rad/s), Q는 무차원 품질계수다. Q는 pole 감쇠와 공진성/peaking에 영향을 준다. Q가 큰 경우 차단 부근 peaking 또는 ringing이 커질 수 있다. “2차 필터”라는 차수만으로 Butterworth, Bessel, Chebyshev 응답을 단정하지 않는다.
+
+### 12.3 Group delay
+위상 응답을 φ(ω)라 하면 group delay는 τ_g(ω)=−dφ(ω)/dω다. 위상은 rad, 각주파수는 rad/s이므로 단위는 s다. Group delay는 주파수에 따라 달라질 수 있다. 관심 대역에서 평탄하지 않으면 파형 모양과 채널 간 상대 시점에 영향을 줄 수 있다.
+
+ADC 제어에서 다음을 구분한다.
+1. 아날로그 필터의 주파수별 위상/group delay
+2. 센서·증폭기 자체 지연과 settling
+3. ADC acquisition/hold 시점과 변환 지연
+4. ISR/DMA 처리 지연 및 PWM 반영 경계
+
+이들을 하나의 ADC latency로 합치면 보상해야 할 지연과 주파수 의존 오차가 가려진다.
+
+### 12.4 필터와 acquisition settling의 상호작용
+ADC 핀 앞 커패시터는 외부 RC 필터의 일부이면서 내부 샘플 커패시터가 전하를 주고받는 순간의 저장소가 될 수 있다. 큰 커패시터만 추가한다고 모든 문제가 해결되지는 않는다. 직렬 저항, amplifier 안정도, charge kickback, 필터 pole, 채널 변경 step 및 acquisition time을 함께 모델링한다.
+
+| 항목 | 기록할 내용 |
+|---|---|
+| 신호 대역 | 관심 대역, 최대 입력 주파수, PWM ripple |
+| 필터 | 토폴로지, 차수, pole/zero, Q, 부품 공차 |
+| 진폭 | 통과대역 이득, 차단 주파수, alias 감쇠 |
+| 시간 | group delay, settling, 채널 간 skew |
+| ADC 인터페이스 | source impedance, kickback 모델, acquisition 요구 |
+| 구동기 | 출력 임피던스, slew rate, capacitive-load 안정도 |
+| 코너 | 온도, 공차, 전원, 입력 step, 부하 조건 |
+
+## 13. 완전한 측정 불확도 예산
+
+### 13.1 오차와 불확도
+오차(error)는 측정값과 기준값의 차이다. 불확도(uncertainty)는 측정 결과에 합리적으로 부여할 수 있는 정량적 분산/범위다. 알려진 offset이나 gain 편차를 보정하지 않은 채 무작위 잡음처럼 RSS에 섞지 않는다.
+
+### 13.2 독립 표준 불확도의 RSS
+측정 결과 y=f(x₁…xₙ)가 서로 독립인 입력량으로 구성되고 각 표준 불확도 uᵢ가 독립이라고 가정하면 1차 전파식은 다음과 같다.
+
+u_c(y)=sqrt(Σᵢ[(∂f/∂xᵢ)uᵢ]²)
+
+상관된 입력량이 있으면 공분산 항을 포함한다. 일반적인 행렬식은 u_c²(y)=J Σ Jᵀ다. J는 민감도 계수 Jacobian, Σ는 입력량 공분산 행렬이다. 강한 비선형성·비대칭 분포에서는 Monte Carlo 등 다른 전파 방법이 필요할 수 있다.
+
+### 13.3 ADC 측정 체인의 예산 항목
+전류 측정 체인이라면 다음을 각각 근거와 단위로 기록한다.
+- 션트 저항 초기 공차, 온도계수(TCR), 자기발열
+- 증폭기 gain error, offset, drift, input noise, CMRR 및 대역폭
+- 기준전압 초기 오차, 온도 drift, 잡음 및 부하 영향
+- ADC offset/gain, INL/DNL, 양자화 및 입력 잡음
+- 센서/필터 대역폭, group delay, settling 잔류 오차
+- aperture jitter와 채널 간 시간 skew
+- PCB 열 구배, 접지/리턴 경로, 공통모드 간섭 및 기생성분
+- calibration 기준기와 교정 절차의 불확도
+
+데이터시트 조건이 다르면 같은 온도·주파수·입력 범위로 환산 가능한지 확인한다. 보장 최대값, 전형값, 통계적 표준편차, 모델 추정값을 같은 종류의 수치처럼 섞지 않는다.
+
+### 13.4 RSS와 최악값 합산
+- 독립 랜덤 표준 불확도: RSS 전파 가능
+- 상관된 오차: 공분산/상관계수 반영
+- 부호를 모르는 최대 오차 한계: 요구 보증 방식에 따라 최악값 합산 고려
+- 보정 가능한 systematic error: 보정값과 잔여 불확도를 분리
+- 양자화: 이상적 uniform 분포 가정이 타당할 때만 u_q=LSB/sqrt(12) 사용
+- 측정 기준기: 교정 성적서 불확도와 추적성 포함
+
+RSS는 자동으로 더 작은 결과를 주는 합산법이 아니다. 독립성 가정이 성립하지 않으면 사용할 수 없다.
+
+### 13.5 예산표 템플릿
+| 항목 | 추정/보장값 | 분포·성격 | 민감도 | 표준 불확도 기여 | 상관 항목 |
+|---|---:|---|---:|---:|---|
+| Shunt tolerance | TBD | TBD | TBD | TBD | TCR |
+| Amplifier gain/offset | TBD | TBD | TBD | TBD | Temperature |
+| Reference | TBD | TBD | TBD | TBD | ADC gain |
+| ADC INL/noise | TBD | TBD | TBD | TBD | Reference |
+| Settling | TBD | TBD | TBD | TBD | Source/filter |
+| Jitter/skew | TBD | TBD | TBD | TBD | Clock tree |
+| Calibration chain | TBD | TBD | TBD | TBD | Reference |
+
+### 13.6 연습문제
+**문제 A — 지터 SNR:** 10 kHz 사인파와 5 ns RMS 무작위 aperture jitter가 주어졌다. 2πfσ_t≈3.142×10⁻⁴이므로 지터 제한 SNR은 약 70.1 dB다. 가정은 작은 무작위 지터 및 지터 지배 조건이다.
+
+**문제 B — 독립 불확도:** 두 독립 표준 불확도 기여가 3 mV와 4 mV라면 결합 표준 불확도는 sqrt(3²+4²)=5 mV다. 두 값이 상관되면 이 계산은 충분하지 않다.
+
+**문제 C — 필터 차수:** 1차와 3차 저역통과 필터의 고주파 점근 감쇠 기울기는 각각 −20 dB/decade와 −60 dB/decade다. 차단 부근 감쇠와 위상 지연은 별도로 계산한다.
+
+## 14. 설계 검토 완료 기준 추가
+- [ ] 지터의 시간-전압 변환과 사인파 지터 SNR 근사를 설명할 수 있다.
+- [ ] 필터 차수와 Q가 진폭·위상·과도응답에 미치는 영향을 구분한다.
+- [ ] group delay와 ADC conversion latency를 구분한다.
+- [ ] 외부 RC 필터와 acquisition settling의 상호작용을 설명한다.
+- [ ] 독립 RSS, 상관 불확도, 최악값 한계, 보정 가능한 편차를 구분한다.
+- [ ] 각 불확도 항목의 근거 개정·조건·단위·분포를 추적한다.
+- [ ] 특정 MCU 지터·필터·ADC 레지스터 값을 출처 없이 정하지 않는다.
