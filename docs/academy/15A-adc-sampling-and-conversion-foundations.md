@@ -441,3 +441,21 @@ TI의 F280039C 제품 페이지에서 SPRUIW9C Rev.C 문서가 PDF와 HTML 두 �
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
 - Next: continue TI-hosted HTML navigation only when an actual section link/body response is observable; otherwise maintain the evidence blocker and work only on device-independent Korean ADC fundamentals. Re-fetch changed blobs and inspect exact-head CI before claiming persistence.
+
+
+## 2026-12-08 — TI 공식 HTML 재탐색 및 장치 독립적 ADC 원리
+
+- TI 공식 HTML 뷰어 `https://www.ti.com/document-viewer/lit/html/SPRUIW9`와 실제로 관찰한 section URL `https://www.ti.com/document-viewer/lit/html/SPRUIW9C/GUID-B96F8D28-3802-4C3D-A4D8-5F7DEAC61AA1`를 다시 열었다. Chapter 16 목차 16.1–16.15는 보이나 본문 prose, figure artwork, register field rows는 반환되지 않았다. 추가 section GUID/URL은 관찰되지 않아 생성하거나 추측하지 않았다.
+- Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- 일반 학습 원리: 이상적 N-bit 단극성 ADC의 이상적 코드 간격은 (1\,LSB=V_{FS}/2^N)로 설명할 수 있다. 이상적 반올림 양자화 모델에서 양자화 오차는 ±0.5 LSB 이내로 모델링하지만, 실제 시스템 오차에는 reference, offset/gain, INL/DNL, noise, 입력 settling, 외부 AFE 오차 등이 추가된다. 실제 endpoint와 성능 보장은 대상 장치의 공식 문서로 확인해야 한다.
+- 기존 15A의 표본화, sample-and-hold, RC 정착, source impedance, aliasing, 순차/동시 표본화, PWM 시간축, 측정 오차 예산은 장치 독립적인 학습 내용으로 유지한다. 이 원리로 F280039C의 SOC, ADC clock, resolution/mode, ACQPS, trigger, priority, interrupt, DMA/ISR 또는 channel mapping을 결정하지 않는다.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; 나머지 ADC 설정 모두 TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-08 — live GitHub refresh and exact-head validation
+
+- Verified refs: main `3d9c08d701631d4adb2892d56fb4308d08659c0b`; PR #3 `f3172067392c349d6bb63160259d32f8ec3640c9` on `agent/ael-002-48v-modular-servo-brief`; PR #4 `e24134876728467a15a8d512511eb3c2ee1813e5` on `agent/mandatory-session-closeout`. Both PRs Open / Draft / Unmerged. Branch count 11; all `protected=false`. Compare: PR #3 1,915 ahead / 2 behind; PR #4 150 ahead / 3 behind. No merge/rebase.
+- Exact-head Actions: main Push `47047728894` SUCCESS 2/2; PR #3 Push `48020446871` SUCCESS 9/9; PR #3 PR `48020456249` SUCCESS 9/9; PR #4 Push `48004195004` SUCCESS 2/2; PR #4 PR `48004204452` SUCCESS 2/2. Every surfaced run's jobs inspected once; no polling. PR #3 KiCad job passed CLI setup, custom symbol/footprint checks, netlist export, hierarchical ERC and disposable-copy C11 checks. main and PR #4 KiCad install/ERC/DRC skipped because no applicable KiCad changes. Combined commit-status contexts empty; separate from Actions.
+- TI official HTML output remains outline-only; actual Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. No nonofficial or other-MCU substitution.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; TRM OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
