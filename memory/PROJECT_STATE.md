@@ -4171,3 +4171,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Academy 15C §13 continues to distinguish deterministic absolute-bound summation, RSS for zero-mean uncorrelated random RMS terms, covariance for correlated noise, and avoiding double-counting manufacturer aggregate metrics. No device-specific settings inferred.
 - Active ADC mapping remains IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Exact-head CI and TI viewer retry — 2026-12-09
+
+- Starting branch HEAD `be91c2ea1fe4f1cf4bc8693dbe03559c858b7e0e` was revalidated. Exact-head Push run `48255412065` and pull_request run `48255420863` both completed successfully; each Jobs endpoint was inspected exactly once and each run had all 9 jobs successful. Combined commit status returned zero status contexts; this remains separate from Actions success.
+- Official TI viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9` reopened as SPRUIW9C. It still yields 1,775 lines of extracted content with Chapter 16 only represented by TOC at lines 706–789. `Table 16-35` find: no match. `Figure 16-12` and `Figure 16-18` finds: TOC-only context. No actual Chapter 16 prose, figure artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. Do not infer or reconstruct missing content. TRM OPEN / NOT SIGNED OFF.
+- Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- No merge/rebase, no polling, no local access or physical work. NO-CHARGE / NO STACK / NO POWER.
