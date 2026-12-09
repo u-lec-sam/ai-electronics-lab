@@ -4316,3 +4316,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI-only searches for SPRUIW9C Tables 16-35/16-51 and Figure 16-12 returned TOC locator evidence only; actual Chapter 16 prose, artwork and register rows remain NOT RETRIEVED. Other-family results excluded; TRM OPEN / NOT SIGNED OFF.
 - Exact SHA `12671aa0e3165d22df64673826c7492f0a18c2b9`: Push run 48432479993 in progress at one-time inspection; PWR model validation and Qrr runtime probe success, remaining jobs in progress/pending. pull_request run 48432487927 pending with zero Jobs. Combined status contexts zero. No polling; no pass claimed.
 - Full session 48 log: `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
+
+
+## 2026-12-10 continuation verification
+- Live PR #3 HEAD remained `5739f2bcacfccc5a1dc88567b226829b8bed1697`; exact-head PR Jobs endpoint returned 9/9 success. Push Jobs endpoint returned 7/9 success and 2/9 in progress at the one-time inspection; top-level workflow runs still said in_progress. No polling or cross-SHA transfer.
+- Official TI SPRUIW9C Rev.C PDF targeted search returned TOC metadata only; actual Chapter 16 text, figures and register field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Full branch/PR/Blob SHA snapshot and retrieval notes: `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
