@@ -4302,3 +4302,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Rewrote 15B ADC aperture-skew workbook math notation for readable LaTeX, units and equations; all examples remain hypothetical and device-independent.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-10 — session 48
+
+- Exact current PR #3 HEAD remains `4d7859d43184f449f240e99c9d1d623064e0bdeb`; main `670d1aefef45288d979c5098a2c32565781b1bde`. PR #3 Open/Draft/Unmerged, 2,116 ahead / 4 behind, 240 files. PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind, 11 files.
+- Exact-head Push `48430137695` and pull_request `48430146507` both completed success, 9/9 jobs each; each Jobs endpoint inspected once; combined status contexts zero. Applies only to `4d7859d43184f449f240e99c9d1d623064e0bdeb`.
+- All 11 refs and 18 active document Blob SHAs are recorded in `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
+- TI Chapter 16 actual prose, figures and register rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF. ADC and safety constraints unchanged.
