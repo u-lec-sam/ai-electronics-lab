@@ -62,3 +62,15 @@ projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOS
 1. Continue official TI-only attempts to retrieve actual SPRUIW9C Rev.C Chapter 16 prose, figure artwork and register rows; only record exact content if the official page body is actually available.
 2. Continue Korean device-independent ADC lesson/source-traceability review; preserve all TBD and safety boundaries.
 3. At every closeout refresh all 11 refs, PR #3/#4, active document Blob SHAs, and exact-head Push/pull_request once each; inspect each surfaced Jobs endpoint once only; no polling or cross-SHA CI transfer.
+
+
+## Additional official TI search attempt — session 48
+- Repeated official-domain searches for SPRUIW9C Table 16-35 ADCCTL1, Table 16-51 ADCSOC0CTL and Figure 16-12 early-interrupt timing.
+- The TI PDF results exposed the same TOC page-70 listing of Tables 16-35–16-69, including names and page locators, but no actual register field rows or target Chapter 16 figure artwork/prose. Search results from other MCU families were excluded and not used as evidence.
+- Therefore the requested Chapter 16 actual content remains **NOT RETRIEVED**; **TRM OPEN / NOT SIGNED OFF**. No register values or semantics inferred.
+
+## Exact-head CI snapshot before final closeout commit — SHA `12671aa0e3165d22df64673826c7492f0a18c2b9`
+- Push run `48432479993` was in progress when inspected once. Jobs endpoint inspected once: PWR model validation and Qrr runtime probe completed success; scaffold, KiCad, resistive-zero-event, RK4, MNA compare, Lian regression and post-Qrr slice were still in progress or pending. No failure or final conclusion inferred.
+- pull_request run `48432487927` was pending; its Jobs endpoint was inspected once and returned zero jobs.
+- Combined status contexts: zero. No polling.
+- This status belongs only to `12671aa0e3165d22df64673826c7492f0a18c2b9`; it is not a completed CI pass.
