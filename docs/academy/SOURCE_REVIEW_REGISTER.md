@@ -2230,3 +2230,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 | SPRUIW9C Rev.C Chapter 16 locator information is confirmed, but actual body, artwork and register field rows are not. | TI-hosted PDF search-index results for SPRUIW9C: Chapter 16 p.1849; §16.3.3 p.1857; Figures 16-12–16-18 pp.1876–1881; Tables 16-35–16-69 pp.1916–1988. Product page lists PDF and HTML. | Index metadata is navigation evidence only. It does not establish field semantics, access types, reset values, timing bounds or register settings. | DATASHEET_NOMINAL (document identity/revision only; no technical ADC value extracted) |
 
 **Design disposition:** IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All ADC settings remain TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-09 — first-order ADC acquisition-settling derivation (device-independent)
+
+| Claim / method | Evidence basis | Applicability and limitation | Provenance |
+|---|---|---|---|
+| A single-pole source-to-sampling-capacitor model has \(\tau=(R_{src}+R_{sw})C_s\) and residual error \(|E|=|\Delta V_0|e^{-t_{acq}/\tau}\). | Explicit ideal RC model and algebraic derivation in Academy 15C §12. | Educational approximation only. Does not establish any F280039C switch resistance, sampling capacitance, acquisition time, nonlinear behavior or guaranteed accuracy. | MODEL_DERIVED |
+| For an allowed residual error, the ideal model requires \(t_{acq}\geq\tau\ln(|\Delta V_0|/E_{allow})\). | Solve the first-order exponential error inequality in Academy 15C §12. | Requires \(0<E_{allow}<|\Delta V_0|\); real designs must use the official device input model, timing definitions and operating conditions. | MODEL_DERIVED |
+| A full-span N-bit ideal unipolar step settling to half LSB requires \((N+1)\ln 2\,\tau\) in that model. | LSB definition plus the ideal RC inequality, Academy 15C §12.1. | This is not total ADC accuracy and is not a device ACQPS recommendation. Example values 9.01τ (12-bit) and 11.78τ (16-bit) are mathematical illustrations only. | MODEL_DERIVED |
+| Channel history can change the initial sampling-capacitor error \(\Delta V_0\). | Charge-storage interpretation of the initial condition in Academy 15C §12.2. | Actual mux/sampling-capacitor behavior must be established from the exact device's official input model. Do not prescribe channel ordering or dummy conversions from this generic model. | MODEL_DERIVED |
+
+**Disposition:** No F280039C analog input parameter or ADC setting is inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
