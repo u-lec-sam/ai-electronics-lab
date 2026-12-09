@@ -83,3 +83,34 @@ Each exact-head event lookup was made once; each surfaced Jobs endpoint was insp
 2. Continue official TI-only Chapter 16 actual body/figure/register row retrieval. Treat TOC evidence as locator metadata only.
 3. Continue Korean device-independent ADC lesson review and source traceability; preserve all TBD boundaries.
 4. For every exact SHA, query Push and pull_request once each and inspect each surfaced Jobs endpoint once; no polling or cross-SHA result transfer.
+
+
+## Pre-closeout verification snapshot after documentation writes
+
+- Pre-closeout branch HEAD: `3fa000411870f090a0e9e359edba8a3740a40a38`.
+- Final refreshed refs: main `670d1aefef45288d979c5098a2c32565781b1bde`; PR #3 branch `3fa000411870f090a0e9e359edba8a3740a40a38`; ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`.
+- PR #3 comparison after session changes: Open/Draft/Unmerged; 2,113 ahead / 4 behind; 240 changed files; diverged. PR #4 unchanged: Open/Draft/Unmerged; 150 ahead / 5 behind; 11 changed files; diverged. No merge/rebase.
+
+### Final changed-file Blob SHAs at pre-closeout SHA 3fa000411870f090a0e9e359edba8a3740a40a38
+| Path | Blob SHA |
+|---|---|
+| README.md | `1f25ca3043e7a4bf90aa267782c71c04a3441ba0` |
+| docs/ONE_BUTTON_OPERATOR_LOOP.md | `9dc24a43fa4f743d5e38f2b769683030e46f6517` |
+| memory/PROJECT_STATE.md | `f77139594d37ba59a147d3e860adc33e9cb00418` |
+| memory/SESSION_2026-12-10_LIVE_REFRESH_47.md | `b73a186d5dbfe0fbae66e10d2ada075ec17217b4` (prior to this append)
+| docs/SESSION_CLOSEOUT.md | `e771fb9d9da6892774a6e5ac9f5e2038fb16f8cc` |
+| docs/RECURSIVE_IMPROVEMENT.md | `8be926d6942f8167ebb7ace0b6b2450de86e7c1d` |
+| docs/ENGINEERING_RULES.md | `211a6dfec3aed6041cf28fc5a19f13b983b29c59` |
+| docs/RESEARCH_NOTES.md | `73b0eae3bcf8f0d9d0f0aaa97bed7a7f3b4809b5` |
+| docs/ARCHITECTURE.md | `bde0eeabb97b307ecf45444a85f177b4c4ffb792` |
+| docs/academy/15A-adc-sampling-and-conversion-foundations.md | `481903cad712039492ff15b1e9a4dc397cb6630e` |
+| docs/academy/15B-adc-aperture-skew-budget-workbook.md | `b3d686dab292cfe534013cb8fd89f219646dfd9c` |
+| docs/academy/15C-adc-source-settling-and-error-budget.md | `ef4fe1f88b1a767e6139bba66b34dd98bd78aabc` |
+| docs/academy/ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md | `a2cfe66619e74caf9ad47d8160eeff3d9f701ea0` |
+| docs/academy/README.md | `8f8151533733db22edbe7347912bffebf2ed49ce` |
+| docs/academy/SOURCE_REVIEW_REGISTER.md | `be31a2e57a2230daea92ed464415548725bdb657` |
+| docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md | `6f0cd60d61b6cb5e3d745203b473d7ef732fcadd` |
+| projects/002-modular-servo-drive/design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md | `74f1f265c4916b257c17354b660ce871a1f0b7a9` |
+| projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md | `c6e82dc8af54fecdd8a51b805deae84d3bb7dff6` |
+
+- Exact-head CI for `3fa000411870f090a0e9e359edba8a3740a40a38`: Push lookup once returned no runs; pull_request lookup once returned no runs; combined status contexts zero. No Jobs endpoints surfaced. This SHA is not CI-verified. The prior SHA `d1c41e...` retains its independently verified Push and PR success 9/9 each.
