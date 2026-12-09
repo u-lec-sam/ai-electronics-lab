@@ -763,3 +763,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No new official asset URL or GUID surfaced. No guessed URL/GUID, unofficial source, or other MCU family used. TRM OPEN / NOT SIGNED OFF.
 - Exact starting HEAD `be91c2ea1fe4f1cf4bc8693dbe03559c858b7e0e`: Push run `48255412065` and pull_request run `48255420863`, both completed success; 9/9 jobs each, Jobs endpoint inspected once each. Combined status had zero contexts. Results apply only to that SHA.
 - ADC settings unchanged: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## 2026-12-10 live retrieval addendum — official PDF located, content still blocked
+
+- Located TI-hosted official PDF: [SPRUIW9C Rev.C — TMS320F28003x Real-Time Microcontrollers Technical Reference Manual](https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823), revised March 2024. This is the exact F28003x family TRM, not a neighboring family (TI PDF refs: `turn167952search0`, `turn334752view0`, `turn118394view0`). Official HTML viewer continues to list TMS320F280039C in its device coverage.
+- PDF TOC confirms Chapter 16 starts at p.1849; Section 16.1 p.1850; 16.2 p.1853; 16.3 p.1856; 16.4 p.1859; 16.5 p.1861; 16.6 p.1864; 16.7 p.1866; 16.8 p.1868 (TI ref `turn402854search0`).
+- Figure pagination: Figure 16-12 p.1876; 16-13 p.1877; 16-14 p.1878; 16-15 p.1879; 16-16 and 16-17 p.1880; 16-18 p.1881 (refs `turn254094view2`, `turn254094view3`).
+- Table pagination: Table 16-35 ADCCTL1 p.1916 through Table 16-69 ADCEVTSEL p.1988. Intervening table register titles/pages appear in the PDF contents list (refs `turn254094view1`, `turn604757view2`).
+- Important limitation: available PDF text extraction only exposes the early part of the document, through printed page ~200. The requested pages 1849–1988 could not be opened or screenshotted through the available route. Thus actual Chapter 16 prose, Figure artwork and Table field/access/reset/description rows remain **NOT RETRIEVED**. This is pagination discovery only, not technical sign-off.
+- A search surfaced content from unrelated MCU-family documents; those results were explicitly rejected and are not used. No datasheet or other-family TRM is substituted. No guessed URLs/GUIDs.
+- Disposition remains **TRM OPEN / NOT SIGNED OFF**. Continue only through a verifiable official TI route.
