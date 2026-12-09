@@ -1625,3 +1625,86 @@ IA/IB/IC의 후보 채널을 비교할 때 다음을 별도로 기록한다.
 ### 16.4 AEL-002 적용 경계
 
 IA=A0, IB=B0, IC=C0 및 VBUS=A1은 계속 후보 매핑이다. ADCA 후보 모듈에서 A0와 A1의 실제 취득 관계는 TRM 근거 없이 동시라고 가정하지 않는다. SOC 번호, trigger, module clock, priority, ACQPS, aperture skew 및 result handling은 모두 TBD다. 이 교육 예제의 숫자는 설계 입력이나 승인값으로 전용하지 않는다.
+
+
+## 17. Aperture skew를 불확도 예산으로 관리하기
+
+앞 절에서는 두 채널의 aperture 차이가 전류 오차로 이어지는 1차 근사를 살펴봤다. 이번 절에서는 설계자가 그 시간차를 어떻게 **근거가 있는 상한값**으로 관리할지 연습한다. 아래 식은 특정 MCU의 내부 구조를 묘사하는 식이 아니라, 측정 시각 차이를 정리하기 위한 일반적인 시간 예산 모델이다.
+
+### 17.1 시간 기준점을 분리한다
+
+채널 (k)의 실제 aperture 시각을 다음처럼 기록할 수 있다.
+
+[
+t_{ap,k}=t_{trig,k}+delta_{sync,k}+delta_{path,k}+delta_{start,k}
+]
+
+- (t_{trig,k}): 해당 채널/변환 경로가 받은 외부 또는 내부 trigger 기준 시각
+- (delta_{sync,k}): trigger가 해당 경로에서 유효해지기까지의 동기화 지연
+- (delta_{path,k}): 경로별 전달·분배 차이를 나타내는 분석용 항
+- (delta_{start,k}): acquisition 시작 시각과 실제 aperture 기준점 사이의 차이를 나타내는 분석용 항
+
+이 항목들은 검토를 빠뜨리지 않기 위한 **회계용 분해**다. 실제 실리콘이 이 네 개의 독립 블록으로 구성됐다는 뜻이 아니다. 제조사 문서가 다른 정의를 사용하면 그 정의를 우선한다.
+
+두 채널 (i,j) 사이의 aperture skew는
+
+[
+Delta t_{ij}=t_{ap,i}-t_{ap,j}
+]
+
+이다. 공통 trigger를 사용했다는 사실만으로 (Delta t_{ij}=0)이라고 놓을 수 없다. 각 지연 항의 정의와 실제 경로가 확인돼야 한다.
+
+### 17.2 최악값 시간 예산을 만든다
+
+각 차이 항에 대해 근거가 있는 절대 상한 (B_m)을 확보했다면, 보수적인 최악값 예산은
+
+[
+|Delta t_{ij}|leq sum_m B_m
+]
+
+처럼 합산할 수 있다. 이 합은 항목 간 독립성이나 확률 분포를 가정하지 않는 상한 방식이다. 같은 오차 원인을 두 번 세지 않도록 항목 정의를 먼저 고정하고, 데이터시트의 min/typ/max 조건과 동작 온도·전압·클록 조건을 함께 기록한다.
+
+반대로 각 항목을 RMS로 RSS 합산하려면 오차가 서로 독립 또는 비상관이라는 근거와 확률 모델이 필요하다. 단지 숫자가 여러 개 있다는 이유로 RSS를 사용하지 않는다. 상관관계를 모르면 worst-case bound를 유지한다.
+
+### 17.3 시간 오차를 신호 오차로 환산한다
+
+신호 기울기의 검증된 상한이 (S_{max}=max|di/dt|)라면, 작은 시간차에서 전류 오차의 1차 상한은
+
+[
+|Delta i|lesssim S_{max},|Delta t_{ij}|
+]
+
+이다. 전압 신호라면 (S_{max}=max|dv/dt|)로 바꾼다. 이 근사는 aperture 주변에서 기울기 변화가 충분히 작다는 조건의 1차 모델이다. 큰 비선형 구간에서는 실제 파형 또는 더 높은 차수 모델로 확인한다.
+
+**가상 계산 예:** 시간 skew 상한이 8 ns이고 최대 전류 기울기가 2 A/µs라고 가정하면,
+
+[
+|Delta i|lesssim 2rac{A}{mu s}	imes0.008mu s=0.016 A
+]
+
+즉 16 mA의 1차 오차 상한이다. 두 입력은 교육용 가정이며 F280039C의 skew 또는 AEL-002 운전점 수치가 아니다.
+
+### 17.4 측정 시간 예산표
+
+| 항목 | 상한 또는 분포 | 필요한 근거 | 상태 |
+|---|---|---|---|
+| Trigger 간 차이 | TBD | 실제 trigger 배선/발생원 및 사양 | 미확인 |
+| 경로 동기화 차이 | TBD | 해당 MCU Rev.C 본문·그림·전기적 조건 | 미확인 |
+| 경로별 acquisition 시작 차이 | TBD | ADC timing 정의 및 관련 그림 | 미확인 |
+| Aperture 정의/위치 | TBD | 제조사 timing diagram의 기준점 | 미확인 |
+| 최대 (|di/dt|) | TBD | 실제 운전점·전류 파형 또는 검증 모델 | 미확인 |
+| 총 skew 및 전류 오차 | TBD | 위 항목의 근거 있는 조합 | 계산 보류 |
+
+각 값은 출처와 조건이 확인되기 전까지 빈칸 또는 TBD로 남긴다. DATASHEET_NOMINAL, MODEL_DERIVED, SIMULATED, MEASURED는 서로 다른 provenance다. 시뮬레이션 결과를 측정값으로, 일반 모델의 숫자를 데이터시트 보증값으로 승격하지 않는다.
+
+### 17.5 검토 질문
+
+1. 두 채널이 같은 PWM 이벤트에 연결되어 있다면 어떤 증거가 있어야 aperture 동시성을 주장할 수 있는가?
+2. 경로별 지연의 상한을 모르는 상태에서 RSS 합산이 왜 정당화되지 않는가?
+3. Result-ready 차이만으로 aperture skew를 계산할 수 없는 이유는 무엇인가?
+
+**정답 요지:** (1) 실제 trigger-to-aperture 관계와 채널/모듈 간 timing bound를 정의한 해당 장치의 공식 근거가 필요하다. (2) 독립성·분포 가정이 없고 미확인 상관관계가 최악 오차를 키울 수 있기 때문이다. (3) 변환 완료 및 결과 전달 지연은 aperture 이후의 별도 시간 성분이기 때문이다.
+
+### 17.6 AEL-002 적용 경계
+
+IA=A0, IB=B0, IC=C0, VBUS=A1은 후보 매핑만 유지한다. 모든 채널의 trigger, SOC, priority, clock/prescale, ACQPS, aperture 위치/skew, sample rate, PWM phase 및 result handling은 TBD다. 이 절의 분해식과 8 ns / 2 A/µs 예제는 device-independent 교육 모델이며 AEL-002 설정값이 아니다. SPRUIW9C Rev.C 실제 본문·그림·필드 표를 확보하기 전에는 설정을 승인하지 않는다.
