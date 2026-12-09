@@ -708,3 +708,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first beyond stated conditions.
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
+
+## 2026-12-09 — renewed official HTML viewer inspection
+
+- Re-opened the surfaced official TI HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9. The current reader exposes the document identity/revision and the Chapter 16 table of contents, including §§16.1–16.15, §16.3.3 ADC Acquisition (Sample and Hold) Window, §16.12 ADC Timings, §16.13 Additional Information and §16.15 ADC Registers. Official viewer retrieval references: TI page https://www.ti.com/document-viewer/lit/html/SPRUIW9; opened response turn549539view0 lines 0–1 and turn118416view0 lines 706–789.
+- This inspection again returned navigation/TOC only. It did not expose actual Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field/access/reset/description rows.
+- No section GUID, asset URL, alternate route or unverified endpoint was guessed. No non-TI source or other MCU family was used.
+- Disposition unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED; **TRM OPEN / NOT SIGNED OFF**.
+- Added Academy 15C §12, a device-independent first-order RC acquisition-settling derivation with a half-LSB illustration, channel-history explanation and review checklist. All numeric examples are explicitly hypothetical and do not set F280039C or AEL-002 values.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
