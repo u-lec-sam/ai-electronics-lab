@@ -4270,3 +4270,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head Push run `48426364848` was pending when queried once; its Jobs endpoint was inspected once and returned zero jobs. Exact-head pull_request lookup returned no run; combined status returned zero contexts. No polling. Do not infer completion or pass.
 - TI official PDF direct open remained inaccessible; all Chapter 16 body/figure/register-row content remains NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Safety and ADC constraints unchanged: candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
+
+
+## Live refresh 2026-12-10 — session 46
+
+- Starting live PR #3 HEAD `f449a760883b5fe4a44ef38e3f7618d00e4307cb`; main `670d1aefef45288d979c5098a2c32565781b1bde`. All 11 refs refreshed. PR #3 Open/Draft/Unmerged, 2,099 ahead / 4 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind. Full ref and active-document Blob list: `memory/SESSION_2026-12-10_LIVE_REFRESH_46.md`.
+- Exact SHA `f449a760883b5fe4a44ef38e3f7618d00e4307cb`: Push `48426445491` in progress (4/9 completed success, 5/9 in progress); pull_request `48426454463` in progress (3/9 success, 6/9 in progress). Both Jobs endpoints inspected once. Push KiCad job passed; PWR-01/PWR-02, Qrr and Lian passed in both. Combined status contexts zero. No polling and no cross-SHA transfer.
+- Added Korean device-independent ADC lesson `docs/academy/ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md` and linked it from README and Academy index. It distinguishes trigger/aperture/result-ready times, channel skew, aliasing and acquisition evidence; hypothetical values are not MCU configuration.
+- TI official indexed TOC now verifies section/figure/table locators, including Figures 16-12–16-18 and Tables 16-35–16-69. PDF extraction still ends at printed p.200 / Chapter 3 §3.16.3.11; Chapter 16 actual prose, figure artwork and register rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
