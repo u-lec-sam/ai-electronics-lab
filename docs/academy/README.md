@@ -261,3 +261,9 @@ The exact KiCad artifact on SHA `5990230b6925f4bf32b029b8278b3170f4d97453` repor
 
 - [ADC 표본화·변환의 기초와 설계 검토법](15A-adc-sampling-and-conversion-foundations.md): Chapter 10의 실시간 시간축과 Chapter 15의 전류센싱·AFE를 연결한다. 표본화·양자화·S/H 정착·RC 모델·aliasing·순차/동시 표본화·PWM/ADC 시간축을 다룬다.
 - 이 보충 강의의 수치 예제는 모두 교육용 가정이다. F28003x의 레지스터 필드나 ADC 설정값으로 사용하지 않는다. 실제 AEL-002 ADC 설정은 공식 SPRUIW9C Rev.C 근거 확보 전까지 TBD다.
+
+
+## ADC 보충 학습 — aperture와 aliasing
+
+- [ADC 학습 노트 02 — Aperture, aliasing, and measurement-time boundaries](ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md): trigger time, aperture/sample time, result-ready time, 채널 간 skew, Nyquist 경계와 아날로그 anti-alias filtering을 구분하는 한국어 장치 독립 학습 노트.
+- 가상 예제는 교육용이며 F28003x ADC 레지스터나 AEL-002 설정을 승인하지 않는다. IA=A0, IB=B0, IC=C0, VBUS=A1 후보 매핑만 유지하고 나머지는 TBD.
