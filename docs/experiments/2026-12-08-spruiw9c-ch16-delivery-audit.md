@@ -754,3 +754,12 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
 - Exact starting SHA 7ecd3f7eddd36bb9e00a087785d47a7f532294b3 separately had Push run 48250050350 and pull_request run 48250057171, both completed success with 9/9 jobs. These results apply only to that SHA, not subsequent documentation commits.
 - Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-09 official TI viewer retry and exact-head validation
+
+- Reopened official TI viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9`; it identifies SPRUIW9C and exposes 1,775 extracted lines. Chapter 16 remains TOC-only, lines 706–789.
+- `Table 16-35` search returned no matching text. `Figure 16-12` and `Figure 16-18` searches resolved only to TOC context. Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED.
+- No new official asset URL or GUID surfaced. No guessed URL/GUID, unofficial source, or other MCU family used. TRM OPEN / NOT SIGNED OFF.
+- Exact starting HEAD `be91c2ea1fe4f1cf4bc8693dbe03559c858b7e0e`: Push run `48255412065` and pull_request run `48255420863`, both completed success; 9/9 jobs each, Jobs endpoint inspected once each. Combined status had zero contexts. Results apply only to that SHA.
+- ADC settings unchanged: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
