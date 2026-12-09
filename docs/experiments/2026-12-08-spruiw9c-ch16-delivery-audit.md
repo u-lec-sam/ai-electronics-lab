@@ -745,3 +745,12 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No device-specific ADC setting or error value is inferred. Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-09 — official viewer retry
+
+- Reopened the exact official TI viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9. The extraction remains 1,775 lines and identifies SPRUIW9C Rev.C / TMS320F280039C, but Chapter 16 content remains TOC-only (sections 16.1–16.15, extracted lines 706–789).
+- Targeted find for Table 16-35 returned no match. Find for Figure 16-12 returned only the Chapter 16 TOC context; no figure caption or artwork. No new official source page, asset URL or document GUID was surfaced, so none was guessed.
+- Actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM remains OPEN / NOT SIGNED OFF.
+- Exact starting SHA 7ecd3f7eddd36bb9e00a087785d47a7f532294b3 separately had Push run 48250050350 and pull_request run 48250057171, both completed success with 9/9 jobs. These results apply only to that SHA, not subsequent documentation commits.
+- Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
