@@ -774,3 +774,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Important limitation: available PDF text extraction only exposes the early part of the document, through printed page ~200. The requested pages 1849–1988 could not be opened or screenshotted through the available route. Thus actual Chapter 16 prose, Figure artwork and Table field/access/reset/description rows remain **NOT RETRIEVED**. This is pagination discovery only, not technical sign-off.
 - A search surfaced content from unrelated MCU-family documents; those results were explicitly rejected and are not used. No datasheet or other-family TRM is substituted. No guessed URLs/GUIDs.
 - Disposition remains **TRM OPEN / NOT SIGNED OFF**. Continue only through a verifiable official TI route.
+
+
+## Official PDF extraction breakthrough and hard boundary — 2026-12-10 session 43
+
+- The official TI-hosted SPRUIW9C Rev.C PDF now opens as a parsed PDF reference. Its front matter identifies Literature Number SPRUIW9C, October 2021–Revised March 2024 (official PDF lines 0–8; web ref `turn293868view0`).
+- This is an improvement over the previously available HTML viewer: the PDF TOC for Chapter 16 is visible. Chapter 16 section map is in official PDF lines 573–649 (web ref `turn221946view0`). The ADC chapter includes configurability, SOC principle/trigger/acquisition/input model/channel selection, conversion priority, burst mode, EOC/interrupt, PPB, OSDETECT, power-up, calibration, timing, additional information and registers.
+- Figure titles and pagination for Figures 16-12–16-18 are verified from the official TOC (refs `turn860882view3`, `turn860882view4`): early/late interrupt timing; basic synchronous operation; multiple trigger sources; uneven SOC numbers; asynchronous trigger overflow; and synchronous non-overlapping conversions. Pages 1876–1881.
+- Table names and pagination for Tables 16-35–16-69 are verified from the official TOC (ref `turn860882view2` lines 5278 onward; `turn547780search16`): ADCCTL1/2, burst and interrupt/SOC controls, ADCSOC0CTL–ADCSOC15CTL, and ADC event registers; pages 1916–1988.
+- **Extraction limit:** PDF parsing returned 13,041 lines, but parsed body content ends at printed page 196 (section 3.16.3.9). The target Chapter 16 body (printed pages 1849–2026) is outside the extracted range. A screenshot request for the late PDF page range failed as inaccessible. Thus actual prose, figures' artwork and Table 16-35–16-69 field/access/reset/description rows are still **NOT RETRIEVED**.
+- Do not misstate TOC evidence as content evidence. Do not infer any register setting, ADC configuration, figure timing edge, or field semantics from titles alone. Keep **TRM OPEN / NOT SIGNED OFF** until the requested pages themselves are readable and cross-checked.
+- All results from other device families and community copies were rejected. Official TI only; no guessed URL/GUID.
