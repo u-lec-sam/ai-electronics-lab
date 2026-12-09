@@ -63,3 +63,13 @@
 
 ## Safety
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, physical assembly, PCB routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final closeout — post-documentation HEAD and CI
+- Final working-branch HEAD after all session 43 GitHub writes: `d9834de90021a40136646c959ec1b257aef17e9f`.
+- Final PR #3: Open/Draft/Unmerged, 2,085 ahead / 4 behind, 235 files. PR #4: Open/Draft/Unmerged, 150 ahead / 5 behind, 11 files. No merge/rebase.
+- Final exact-HEAD Push run `48424617105`: pending; Jobs endpoint checked once, returned 0 jobs.
+- Final exact-HEAD pull_request run `48424629984`: pending; Jobs endpoint checked once, returned 9 jobs, all queued.
+- Final combined status contexts: 0. No polling. Prior SHA CI results not transferred.
+- Final re-fetched Blob SHAs: session log `4e894ff7349a0528daa975d85bdf998f052e4af6`; project state `4cc2a435d081cef6bc155ae8eed5ee1468d26f67`; delivery audit `1ebdca4ad0ae0dbf2b3602cd16ee9ce5fe9a491c`; source register `9ac5243cf3a7df4bd451a10290765cc80871c402`; operator loop `eb71a0f140f9973bbecb861b8b2c7647bd5006d5`.
+- TI Chapter 16 actual content remains not retrieved; TOC metadata only. TRM OPEN / NOT SIGNED OFF.
