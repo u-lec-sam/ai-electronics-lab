@@ -4161,3 +4161,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Academy 15C §13 adds device-independent Korean error-budget aggregation rules: deterministic bounds sum conservatively; RSS only for zero-mean uncorrelated random terms; covariance for correlated noise; avoid double-counting aggregate manufacturer metrics. Examples are hypothetical.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live continuation checkpoint — 2026-12-09 — exact head 7ecd3f7eddd36bb9e00a087785d47a7f532294b3
+
+- Refreshed all 11 remote branches. Main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged at 7ecd3f7eddd36bb9e00a087785d47a7f532294b3, 2,053 ahead / 2 behind, 228 changed files; PR #4 Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 3 behind, 11 changed files. No merge/rebase.
+- Exact-head Push run 48250050350 and pull_request run 48250057171 both completed successfully. Each Jobs endpoint inspected once; both runs 9/9 jobs success. Combined status remains pending with zero contexts; keep the two status systems separate. No polling.
+- Reopened official TI SPRUIW9 viewer. It still exposes only Chapter 16 TOC at lines 706–789; Table 16-35 has no extracted match and Figure 16-12 find resolves only to TOC context. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Academy 15C §13 continues to distinguish deterministic absolute-bound summation, RSS for zero-mean uncorrelated random RMS terms, covariance for correlated noise, and avoiding double-counting manufacturer aggregate metrics. No device-specific settings inferred.
+- Active ADC mapping remains IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
