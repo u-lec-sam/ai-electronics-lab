@@ -296,3 +296,62 @@ Every input in this example is invented for teaching. It is not a TMS320F280039C
 IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All ADC clock/prescale, reference, resolution, signal mode, trigger, SOC assignment/order, priority, ACQPS, interrupt/DMA, sample rate, PWM phase, aperture and result handling remain TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. The SPRUIW9C Rev.C Chapter 16 body, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED; **TRM OPEN / NOT SIGNED OFF**. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
 
 **NO-CHARGE / NO STACK / NO POWER.** This is device-independent education and document review only; it authorizes no assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 13. 오차 예산을 합산할 때 지켜야 할 규칙
+
+ADC의 전체 오차를 하나의 숫자로 만들기 전에 각 오차의 성격과 통계적 의미를 구분한다. 서로 다른 오차를 근거 없이 RSS(root-sum-square)로 합치거나, 모든 항목을 무조건 최악값으로 더하면 실제 의미와 다른 결과가 나올 수 있다.
+
+### 13.1 결정론적 상한과 확률적 잡음
+
+각 오차 항목 \(e_i\)가 절댓값 상한 \(B_i\)로 보장되고, 그 상한들이 같은 조건에서 동시에 적용될 수 있다면 보수적인 최악값 경계는
+
+\[
+|e_{total}|\leq\sum_i B_i
+\]
+
+로 둘 수 있다. 이 합은 보수적이며, 항목 사이의 상관관계나 상쇄를 가정하지 않는다.
+
+반면 \(n_i\)가 영평균이고 서로 비상관인 확률적 잡음 항목이며 각 RMS 값이 \(\sigma_i\)라면,
+
+\[
+\sigma_{total}=\sqrt{\sum_i\sigma_i^2}
+\]
+
+라는 RSS 모델을 사용할 수 있다. 이 식은 비상관 조건에 의존한다. 상관 또는 공통 원인이 존재하면 공분산 항을 포함해야 한다.
+
+\[
+\sigma_{total}^2=\sum_i\sigma_i^2+2\sum_{i<j}\operatorname{Cov}(n_i,n_j)
+\]
+
+평균이 0이 아닌 오프셋, 최대 오차 한계, peak-to-peak noise, RMS noise를 하나의 단위처럼 섞지 않는다.
+
+### 13.2 항목별 예산표 템플릿
+
+| 항목 | 기입할 값 | 확인할 조건 |
+|---|---|---|
+| Quantization | LSB 또는 별도 양자화 모델 | 변환기 이상 모델과 코드 정의 |
+| Acquisition settling | 모델/보장 상한 | 입력 step, source impedance, acquisition window |
+| Offset / gain | 제조사 한계 또는 교정 후 잔여값 | 온도, 전원, 교정 조건 |
+| INL / DNL | 제조사 정의의 한계 | 코드 범위 및 시험 조건 |
+| Reference | 초기 오차, drift, noise를 분리 | reference topology와 온도/부하 |
+| Analog noise | RMS 또는 peak-to-peak 명시 | 대역폭, 필터, 측정 정의 |
+| Aperture / timing | 시간 오차와 입력 기울기 | 입력 파형과 표본 시점 |
+| Sensor / amplifier | 오프셋, 이득, 선형성, noise, settling | 입력 범위, 공통모드, 부하, 온도 |
+
+표의 항목은 체크리스트이지 특정 MCU의 오차 항목이 모두 독립이라는 뜻이 아니다. 데이터시트에서 이미 결합된 성능 지표(예: 특정 조건의 total unadjusted error)를 제공한다면 그 지표에 포함된 개별 항목을 다시 더해 이중 계산하지 않는다.
+
+### 13.3 가상 계산 예제
+
+가정한 결정론적 오차 상한이 각각 0.20 mV, 0.15 mV, 0.10 mV라면 보수적 합은 0.45 mV다. 이는 통계적 표준편차가 아니다.
+
+서로 비상관인 영평균 잡음의 RMS 값이 각각 0.20 mV, 0.15 mV, 0.10 mV라면 RSS는 약 0.269 mV RMS다. 이 수치는 peak bound가 아니며, 독립성/비상관 가정이 깨지면 그대로 사용할 수 없다.
+
+### 13.4 학습 점검
+
+1. 결정론적 최대 오차 세 항목을 RSS로 합산해도 되는가? — 각 항목이 확률적이고 비상관이라는 근거가 없다면 안 된다.
+2. RMS 잡음 합산에 비상관 가정이 필요한가? — 필요하다. 상관이 있으면 공분산을 고려한다.
+3. 제조사 total error 지표에 이미 포함된 항목을 다시 더해도 되는가? — 중복 계산 위험이 있으므로 정의를 먼저 확인한다.
+4. AEL-002의 실제 오차 예산을 이 예제 숫자로 채워도 되는가? — 안 된다. 모든 값은 교육용 가상값이다.
+
+**AEL-002 경계:** 이 절은 일반 오차 예산 방법론만 설명한다. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only, 나머지 ADC 설정 TBD, SPRSP61C Rev.C Figure 6-45 전제조건 유지, TRM OPEN / NOT SIGNED OFF, OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
