@@ -48,3 +48,12 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Re-fetch changed docs and active ADC design docs for exact Blob SHAs.
 - Query final-SHA Push and pull_request once each; inspect each surfaced Jobs endpoint once; no polling. Never transfer starting-SHA CI to final SHA.
 - Continue official TI-only retrieval through verified TI viewer navigation/assets; otherwise preserve TRM blocker and all ADC TBD settings.
+
+
+## Closeout refresh — 2026-12-09
+
+- Final refresh after the initial closeout writes found the branch at `bd36637043b6cca6ba487f7163b030584265f7a8`, main unchanged at `3d9c08d701631d4adb2892d56fb4308d08659c0b`, PR #3 Open/Draft/Unmerged at that branch head (2,057 ahead / 2 behind, 229 files), and PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5` (150 ahead / 3 behind, 11 files). All 11 refs were refreshed.
+- At that exact pre-closeout HEAD, Push run `48255323662` was pending; its Jobs endpoint was inspected once and returned an empty job list. pull_request lookup returned no run. Combined status contexts empty. No polling.
+- Re-fetched all changed documents and active ADC/Academy design documents at that HEAD. Blob SHAs are recorded in the session response; no further design-value changes were made.
+- This closeout amendment itself creates a new branch HEAD. Query exact-head Push/pull_request once each after the commit; report any resulting pending/no-run state without polling. The prior SHA's pending Push result is not transferable.
+- Next technical task remains official TI-only Chapter 16 acquisition; keep TRM OPEN / NOT SIGNED OFF and all ADC settings TBD until actual Rev.C source content is retrieved.
