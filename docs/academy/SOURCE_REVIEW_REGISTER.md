@@ -2218,3 +2218,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Evidence: official TI PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (reader refs turn484704view0 and turn755226view0); official TI index result turn867876search0. These refs support identity and locators only.
 - Academy Section 15 adds device-independent aperture-skew reasoning: Δi ≈ (di/dt)Δt; it explicitly does not assign an F280039C skew, trigger, SOC or timing value.
 - Keep TRM OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## 2026-12-09 — ADC aperture-skew uncertainty budget (device-independent Academy Section 17)
+
+| Claim / method | Evidence basis | Applicability and limitation | Provenance |
+|---|---|---|---|
+| Channel aperture time can be decomposed into trigger reference plus synchronization, path and acquisition-start timing terms for review bookkeeping. | Explicit analytical bookkeeping model in Academy 15A §17.1; terms are not asserted to map to physical silicon blocks. | Use the manufacturer's own definitions and timing diagrams when available. This decomposition is a checklist, not a F28003x microarchitecture claim. | MODEL_DERIVED |
+| A conservative skew bound can be formed by summing justified absolute bounds without assuming statistical independence. | Interval / worst-case arithmetic, Academy 15A §17.2. | Do not double-count correlated causes; each bound must carry its own source, conditions and reference point. RSS is not justified unless independence or covariance is established. | MODEL_DERIVED |
+| First-order signal error scales with maximum local signal slope and aperture-time difference. | Taylor first-order relation, Academy 15A §17.3; previously taught as Δv ≈ (dv/dt)Δt and Δi ≈ (di/dt)Δt. | Valid as a local first-order approximation; nonlinear regions require waveform evaluation or a higher-order model. | MODEL_DERIVED |
+| SPRUIW9C Rev.C Chapter 16 locator information is confirmed, but actual body, artwork and register field rows are not. | TI-hosted PDF search-index results for SPRUIW9C: Chapter 16 p.1849; §16.3.3 p.1857; Figures 16-12–16-18 pp.1876–1881; Tables 16-35–16-69 pp.1916–1988. Product page lists PDF and HTML. | Index metadata is navigation evidence only. It does not establish field semantics, access types, reset values, timing bounds or register settings. | DATASHEET_NOMINAL (document identity/revision only; no technical ADC value extracted) |
+
+**Design disposition:** IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All ADC settings remain TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
