@@ -718,3 +718,30 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Added Academy 15C §12, a device-independent first-order RC acquisition-settling derivation with a half-LSB illustration, channel-history explanation and review checklist. All numeric examples are explicitly hypothetical and do not set F280039C or AEL-002 values.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - **NO-CHARGE / NO STACK / NO POWER**; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-09 — subsequent exact official viewer and exact-head CI checkpoint
+
+### Official TI HTML viewer
+- Re-opened the exact surfaced official viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9. It now returns 1,775 extracted lines, but the Chapter 16 region is still navigation/TOC metadata, not section prose.
+- TI identifies SPRUIW9C, October 2021–March 2024, and lists TMS320F280039C and related F28003x devices at line 0 (viewer result turn234154view0).
+- Chapter 16 TOC at lines 706–789 lists ADC configuration, SOC, acquisition window, input models, channel selection, conversion priority, PPB, calibration, timings, synchronous operation, acquisition-window duration, simultaneous sampling, result mapping and ADC registers (turn765918view0).
+- A targeted find for “Table 16-35” returned no match (turn671698view0). A targeted find for “Figure 16-12” returned only TOC surroundings and no figure caption/artwork (turn301347view0).
+- The canonical TI PDF URL already recorded in earlier audit history was opened again, but the current retrieval tool returned an internal access error (turn650339view0). No alternate URL, section GUID or asset path was guessed.
+- Disposition: actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. **TRM OPEN / NOT SIGNED OFF**. TI-only constraint maintained; no unofficial sources or other MCU families used.
+
+### Exact-head GitHub Actions
+- Both exact-head workflow listings were queried once for 41d0be05a2d79235b4afc152d8d2ac6645868b3.
+- Push run 48246424967 completed successfully; Jobs endpoint inspected once: 9/9 jobs succeeded — lian-regression, kicad, qrr-runtime-probe, scaffold, pwr-model-validation, rk4-crosscheck-probe, resistive-zero-event-probe, post-qrr-test-slice, resistive-zero-event-mna-compare.
+- pull_request run 48246430834 completed successfully; Jobs endpoint inspected once: 9/9 jobs succeeded — pwr-model-validation, resistive-zero-event-mna-compare, qrr-runtime-probe, scaffold, resistive-zero-event-probe, lian-regression, post-qrr-test-slice, rk4-crosscheck-probe, kicad.
+- KiCad job included CLI verification, custom symbol/footprint library checks, AEL-002 schematic netlist export, hierarchical ERC, DRC-when-boards-exist and controlled C11 library diagnostics. Scaffold included repository contracts, F280039C symbol pin type and 100PZ allocation validation, C scaffold syntax, parameter schema, parameter-store host tests and payload-codec host tests.
+- PWR-01/PWR-02 model validations and all named numerical regression/probe jobs succeeded in both runs.
+- Combined commit status API still reports pending, total_count=0, statuses=0. Report Actions run conclusions separately; do not relabel combined status.
+- No polling; each run's Jobs endpoint inspected once.
+
+### Educational addition
+- Academy 15C §13 adds Korean-first device-independent distinction between deterministic bounded error sums and RSS for zero-mean uncorrelated random noise, covariance correction for correlated noise, a non-duplication rule for aggregate manufacturer metrics, and hypothetical arithmetic examples.
+- Source Review Register entries classify the derivations as MODEL_DERIVED and the anti-double-counting rule as ENGINEERING_RULE.
+- No device-specific ADC setting or error value is inferred. Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
