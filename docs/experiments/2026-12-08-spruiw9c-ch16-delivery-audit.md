@@ -623,3 +623,32 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - New educational work: Academy 15A Section 17 introduces a device-independent aperture-skew uncertainty-budget method, separates review bookkeeping terms from silicon architecture, distinguishes worst-case interval sum from statistically justified RSS, and translates time skew to first-order signal error. Its provenance and limitations were added to SOURCE_REVIEW_REGISTER. Example values are educational only, not device data.
 - No SysConfig, firmware, schematic, PCB, BOM, component-value or hardware changes.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-09 — live refresh #31: official TI index expansion and exact-head GitHub refresh
+
+### TI official retrieval (search-index evidence; no source-body promotion)
+- TI official PDF search result for SPRUIW9C Rev.C now exposes a detailed Chapter 16 contents/index extract. It confirms Chapter 16 p.1849, §16.3.3 ADC Acquisition (Sample and Hold) Window p.1857, and related sections through SOC operation, conversion priority, burst, EOC/interrupt, PPB, OSDETECT and calibration. Search ref: `turn265233search0`.
+- A second TI-hosted PDF index extract lists Tables 16-35–16-69 by exact title and printed page: ADCCTL1 p.1916; ADCCTL2 p.1918; ADCBURSTCTL p.1919; ADC interrupt/status/overflow/priority tables pp.1921–1948; ADCSOC0CTL–ADCSOC15CTL pp.1951–1981; ADC event tables pp.1983–1988. Search refs: `turn265233search1`, `turn265233search2`.
+- TI-hosted index result lists Figure 16-12 early-interrupt timing p.1876; Figure 16-13 late-interrupt timing p.1877; Figures 16-14–16-18 synchronous/asynchronous SOC operation examples pp.1878–1881. Search ref: `turn329977search4`.
+- Official product-page search result confirms the exact SPRUIW9C Rev.C technical reference manual has PDF and HTML format options dated 2024-03-28, but still does not expose the HTML href/target: `turn853990search0`.
+- Targeted TI-only searches for ADC acquisition prose, ADCCTL1 field rows, ADCSOC0CTL fields and Figure 16-12 again returned index/caption material, not actual Chapter 16 body, artwork, or field/access/reset/description rows. Direct PDF page-anchor opens remain inaccessible. No alternate HTML route/GUID was guessed. No non-TI source or other MCU family was used.
+- Disposition unchanged: Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field rows NOT RETRIEVED; **TRM OPEN / NOT SIGNED OFF**.
+
+### Exact-head CI for starting SHA
+- Starting PR #3 head: `090fdcf106cae624c4f62ba4b60a7f44a10a9e88`.
+- Push run `48239497391`: completed success; all 9 jobs individually completed success at the single Jobs inspection.
+- pull_request run `48239505018`: completed success; all 9 jobs individually completed success at the single Jobs inspection.
+- Combined status contexts: empty. No polling.
+
+### Live GitHub snapshot
+- All 11 refs refreshed. Main: `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 Open/Draft/Unmerged, head `090fdcf106cae624c4f62ba4b60a7f44a10a9e88`, 2,035 ahead / 2 behind, 223 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 Open/Draft/Unmerged, head `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 3 behind, 11 changed files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- No merge or rebase.
+
+### Engineering holds
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All ADC clock, prescale, resolution/mode, reference, trigger, trigger phase, SOC assignment/order/priority, ACQPS, interrupt/DMA, sampling rate and result handling remain TBD.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first outside its stated trigger/pending/converting/round-robin conditions.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
