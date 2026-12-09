@@ -2281,3 +2281,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - **Register table index:** Tables 16-35–16-69 titles and printed pages 1916–1988 verified from TI PDF TOC (web ref `turn860882view2` lines 5278 onward; `turn547780search16`).
 - **Hard limitation:** TI PDF extraction is 13,041 lines but its body currently ends at printed p.196 / section 3.16.3.9. Chapter 16 actual pages 1849 onward are not included; late-page screenshot is inaccessible. Actual Chapter 16 prose, original Figure 16-12–16-18 artwork and Table 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TOC titles/page numbers do not establish the technical details.
 - **Review disposition:** OPEN / NOT SIGNED OFF. Official TI only. Do not substitute other C2000 family documents or infer configuration.
+
+
+## 2026-12-10 — SPRUIW9C Rev.C official indexed TOC evidence (locator only)
+
+- Official TI indexed PDF source refs: `turn533059search13`, `turn533059search15`, `turn622613search12`, `turn622613search13`; opened extraction `turn234153view0` and end-of-extraction `turn425149view0`.
+- Verified Chapter 16 locator map: §16.3 SOC principle p.1856; acquisition window and ADC input models p.1857; ADC timings p.1875; Figures 16-12–16-18 pp.1876–1881; ADC registers §16.15 p.1891; Tables 16-35–16-69 pp.1916–1988.
+- Table-name locator details and figure captions are recorded in `docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md`.
+- Extraction boundary: 10,116 lines, ending at printed p.200 / §3.16.3.11. This is before Chapter 16 p.1849. Direct canonical PDF open is inaccessible. Search-index snippets only expose TOC; no register body rows or figure artwork.
+- Evidence classification: TOC locator verified; actual Chapter 16 prose, figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description remain **NOT RETRIEVED**. No MCU settings inferred.
+- Disposition: **OPEN / NOT SIGNED OFF**. Official TI only; no other MCU family substitution.
