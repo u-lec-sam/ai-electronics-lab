@@ -74,3 +74,44 @@ projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOS
 - pull_request run `48432487927` was pending; its Jobs endpoint was inspected once and returned zero jobs.
 - Combined status contexts: zero. No polling.
 - This status belongs only to `12671aa0e3165d22df64673826c7492f0a18c2b9`; it is not a completed CI pass.
+
+
+## Recheck continuation — 2026-12-10
+
+### Live refs and PR state
+- Re-fetched all 11 branch refs and PR metadata. All branch SHAs and PR counts remain unchanged from the session 48 initial table: PR #3 head `5739f2bcacfccc5a1dc88567b226829b8bed1697`; main `670d1aefef45288d979c5098a2c32565781b1bde`; PR #3 Open/Draft/Unmerged, 2,122 commits ahead / 4 behind, 241 changed files; PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind, 11 changed files.
+- No merge/rebase.
+
+### Exact-head CI reinspection — `5739f2bcacfccc5a1dc88567b226829b8bed1697`
+- Push run `48432617629` and pull_request run `48432622386` were each queried once. The workflow-run list still labelled both `in_progress` at that point; combined status contexts were zero.
+- Each Jobs endpoint was inspected exactly once. Both returned **9/9 jobs completed successfully**.
+- Push jobs: PWR model validation, Lian regression, KiCad, resistive-zero-event probe, Qrr runtime probe, post-Qrr slice, RK4 cross-check all completed success; scaffold and resistive-zero-event MNA comparison remained in progress at inspection. (Correction: these are 8 distinct job names; seven listed as completed and two still in progress means total 9.)
+- pull_request jobs: all nine completed success, including scaffold, KiCad, resistive-zero-event/MNA, PWR, Qrr, Lian, RK4 and post-Qrr slice.
+- Therefore PR-triggered Jobs are **9/9 success**; Push Jobs show **7/9 success, 2/9 in progress** at the one-time inspection. Workflow-run conclusion remains unconfirmed; no polling. No transfer to another SHA.
+
+### Official TI-only retrieval attempt
+- New searches constrained to the exact official TI SPRUIW9C Rev.C PDF surfaced the Table of Contents page (printed p.70) only. It confirms Table 16-35 ADCCTL1 (p.1916), Table 16-51 ADCSOC0CTL (p.1951), and Figure 16-12 title/page (p.1876); Figure 16-12–16-18 captions and table names/page locators remain metadata only.
+- Direct opening of the official PDF at printed p.1916 returned an internal/access error. Search snippets for actual ADCCTL1/ADCSOC0CTL field rows were not returned. Results from other TI MCU manuals were excluded.
+- Actual Chapter 16 prose, Figure 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain **NOT RETRIEVED**. **TRM OPEN / NOT SIGNED OFF**.
+
+### Active document Blob SHA refresh
+- README.md: `1f25ca3043e7a4bf90aa267782c71c04a3441ba0`
+- docs/ONE_BUTTON_OPERATOR_LOOP.md: `5a1e81f7ebb4fad5dea077072573250d63271668`
+- memory/PROJECT_STATE.md: `0feaf06fbb84be6bad4c01da0a676f56bcd38520`
+- memory/SESSION_2026-12-10_LIVE_REFRESH_48.md: `5bd9f0e94baa22bf670cde5b18e562d85a01a13a`
+- docs/SESSION_CLOSEOUT.md: `e771fb9d9da6892774a6e5ac9f5e2038fb16f8cc`
+- docs/RECURSIVE_IMPROVEMENT.md: `8be926d6942f8167ebb7ace0b6b2450de86e7c1d`
+- docs/ENGINEERING_RULES.md: `211a6dfec3aed6041cf28fc5a19f13b983b29c59`
+- docs/RESEARCH_NOTES.md: `73b0eae3bcf8f0d9d0f0aaa97bed7a7f3b4809b5`
+- docs/ARCHITECTURE.md: `bde0eeabb97b307ecf45444a85f177b4c4ffb792`
+- docs/academy/15A-adc-sampling-and-conversion-foundations.md: `481903cad712039492ff15b1e9a4dc397cb6630e`
+- docs/academy/15B-adc-aperture-skew-budget-workbook.md: `b3d686dab292cfe534013cb8fd89f219646dfd9c`
+- docs/academy/15C-adc-source-settling-and-error-budget.md: `ef4fe1f88b1a767e6139bba66b34dd98bd78aabc`
+- docs/academy/ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md: `a2cfe66619e74caf9ad47d8160eeff3d9f701ea0`
+- docs/academy/README.md: `8f8151533733db22edbe7347912bffebf2ed49ce`
+- docs/academy/SOURCE_REVIEW_REGISTER.md: `be31a2e57a2230daea92ed464415548725bdb657`
+- docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md: `6f0cd60d61b6cb5e3d745203b473d7ef732fcadd`
+- projects/002-modular-servo-drive/design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md: `74f1f265c4916b257c17354b660ce871a1f0b7a9`
+- projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md: `c6e82dc8af54fecdd8a51b805deae84d3bb7dff6`
+
+Safety boundaries unchanged: NO-CHARGE / NO STACK / NO POWER; no local access, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. ADC channel mapping and other TBD gates unchanged.
