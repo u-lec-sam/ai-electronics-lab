@@ -652,3 +652,34 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first outside its stated trigger/pending/converting/round-robin conditions.
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test.
+
+
+## 2026-12-09 — live refresh #32: TI indexed PDF expansion and completed exact-head CI
+
+### Official TI source observations
+- Re-opened TI product page for TMS320F280039C. It lists SPRUIW9C Rev.C as a User Guide; extracted page lines show title but no exposed document hyperlink target or HTML format link for this TRM. TI product page ref: `turn807303view0`, lines 14–16. The Korean TI product page search result lists PDF | HTML for the same TRM, dated 2024-03-28: `turn386907search1`.
+- Re-opened TI-hosted SPRUIW9C Rev.C PDF index extract. It identifies document number and revision (October 2021 – Revised March 2024): `turn807303view1`, lines 0–9.
+- TI PDF TOC index exposes §16.3.3 ADC Acquisition (Sample and Hold) Window at printed p.1857: `turn615994view0`, lines 579–590.
+- TI PDF index exposes Table 16-35 ADCCTL1 at p.1916, Table 16-36 ADCCTL2 at p.1918, and the remainder of Tables 16-37–16-69 by title/page. It remains an index extract, not the field rows: `turn615994view1`, lines 5276–5309.
+- TI PDF index exposes Table 16-51 ADCSOC0CTL at p.1951 and subsequent SOC table titles/pages: `turn615994view2`, lines 5294–5311.
+- TI PDF index exposes register figure captions (including ADCSOC0CTL figure) and page locators; these are register diagram index entries, not the requested Figures 16-12–16-18 timing artwork: `turn615994view3`, lines 2565–2575.
+- Direct open of the surfaced canonical TI PDF URL with page fragment `#page=1857` returned inaccessible via the reader (`turn676075view0`). This is an access failure, not evidence of document contents.
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows were obtained. Search results from other device families or E2E attachments were excluded. No URL/GUID guessed. **TRM OPEN / NOT SIGNED OFF**.
+
+### Exact-head CI
+- Current PR #3/working branch HEAD remains `a39fae2182fbd78ec615a83353d8df59b21106d6`.
+- Push run `48241314393`: completed success; all 9 jobs success, Jobs endpoint inspected once.
+- pull_request run `48241320664`: completed success; all 9 jobs success, Jobs endpoint inspected once.
+- Combined status contexts empty. No polling.
+
+### Live repository state
+- All 11 branches refreshed. Main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- PR #3 Open/Draft/Unmerged, head `a39fae2182fbd78ec615a83353d8df59b21106d6`, 2,037 ahead / 2 behind, 224 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 Open/Draft/Unmerged, head `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 3 behind, 11 changed files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Neither PR merged or rebased.
+
+### Engineering holds
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only. All ADC configuration fields and schedule details remain TBD.
+- Preserve SPRSP61C Rev.C Figure 6-45 conditions for SOC0-first interpretation.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
