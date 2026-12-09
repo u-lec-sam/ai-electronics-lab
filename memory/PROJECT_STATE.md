@@ -4236,3 +4236,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head Push `48424617105` pending with 0 jobs at one-time inspection; pull_request `48424629984` pending with 9 queued jobs. Combined status contexts 0. No polling. CI not successful yet.
 - Final TI PDF result: official Rev.C front matter and Chapter 16 TOC verified, but actual pages 1849 onward inaccessible in parsed extract. Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Detailed closeout and exact Blob SHAs: `memory/SESSION_2026-12-10_LIVE_REFRESH_43.md`.
+
+
+## Session 43 final branch-tip addendum
+- After closeout writes, live branch tip was `b6f6b5ef3fa72d376c8ee08a2b759a2d89a68f37`. Exact-head Push `48424764898`: queued, 9 jobs / 1 success / 8 in progress. pull_request `48424774783`: queued, 9 jobs / 9 pending. Combined contexts 0; no polling. These are not CI passes.
+- PR #3 2,088 ahead / 4 behind, 235 files; PR #4 150 ahead / 5 behind, 11 files. Both Open/Draft/Unmerged. No merge/rebase.
+- Session 43 final branch-tip addendum is in `memory/SESSION_2026-12-10_LIVE_REFRESH_43.md`.
