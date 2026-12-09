@@ -1756,3 +1756,12 @@ The documentation commit `49213ab82560b4619e923a2984d95be440e1994b` had Push run
 - Official TI SPRUIW9C Chapter 16 remains TOC-only (lines 706–789). Actual prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
 - Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access or physical work. Never merge/rebase; no polling.
+
+
+## Run next task — live refresh 2026-12-09 session 39
+
+- Refresh all 11 refs, main, PR #3/#4; never merge/rebase. Branch head `a86c8bcf27564d2aed3eb66300880382291ee027`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- Exact-head Push `48261892900` and pull_request `48261897198` completed success, 9/9 jobs each. Jobs inspected once each; combined status contexts 0; no polling.
+- TI official SPRUIW9C viewer still provides Chapter 16 TOC only (lines 706–789); actual prose, Figures 16-12–16-18 artwork, Tables 16-35–16-69 field rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access or physical work. No merge/rebase, no polling.
