@@ -4188,3 +4188,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI SPRUIW9C viewer remains 1,775 lines with Chapter 16 TOC only at lines 706–789. Table 16-35 absent; Figure 16-12/16-18 searches TOC only. Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 actual field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - ADC education remains device-independent. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-09 — session 39
+
+- Refreshed all 11 remote refs; main remains `3d9c08d701631d4adb2892d56fb4308d08659c0b`. PR #3 Open/Draft/Unmerged at `a86c8bcf27564d2aed3eb66300880382291ee027`, 2067 ahead / 2 behind, 231 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 3 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. No merge/rebase.
+- Exact-head SHA `a86c8bcf27564d2aed3eb66300880382291ee027`: Push run `48261892900` and pull_request run `48261897198` now both completed success, 9/9 jobs each. Each Jobs endpoint inspected once. Combined status contexts 0. No polling.
+- TI official SPRUIW9C viewer reopened; total 1775 lines, identifies TMS320F280039C at line 0. Chapter 16 TOC only, lines 706–789; headings include ADC configurability, SOC/trigger/acquisition/input model/channel selection, EOC/interrupts, PPB, OSDETECT, power-up, calibration, timing, synchronization, examples and registers. Search Table 16-35 no match; Figure 16-12 and Figure 16-18 searches return TOC-only context. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 actual register field/access/reset/description rows remain NOT RETRIEVED. No guessed URLs/GUIDs, unofficial sources or other MCU families. TRM OPEN / NOT SIGNED OFF.
+- Preserve Korean device-independent ADC education. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
