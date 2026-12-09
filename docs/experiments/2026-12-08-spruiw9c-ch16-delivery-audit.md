@@ -683,3 +683,28 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Preserve SPRSP61C Rev.C Figure 6-45 conditions for SOC0-first interpretation.
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
+
+## 2026-12-09 — surfaced official TI HTML viewer and exact-head CI refresh
+
+### Official TI HTML delivery route (newly exposed; body still not retrieved)
+- Opened the Korean TI product page for TMS320F280039C and inspected the actual document links. The Rev.C Technical Reference Manual row explicitly exposes an HTML link (document date 2024-03-28); the previously hidden target is now surfaced as the official TI viewer: https://www.ti.com/document-viewer/lit/html/SPRUIW9.
+- The viewer identifies the document as SPRUIW9C, October 2021–March 2024, and lists the supported F28003x devices including TMS320F280039C. Its extracted page currently contains the document navigation/TOC only, not the Chapter 16 body. The TOC confirms Chapter 16 sections 16.1–16.15, including §16.3.3 ADC Acquisition (Sample and Hold) Window, §16.12 ADC Timings, §16.13 Additional Information, and §16.15 ADC Registers. This is primary-source navigation evidence, not technical content or register field data.
+- TI page navigation refs: product page https://www.ti.com/product/ko-kr/TMS320F280039C; HTML link target https://www.ti.com/document-viewer/lit/html/SPRUIW9; opened viewer identifies SPRUIW9C at lines 0–1 and ADC Chapter 16 TOC at lines 706–789. The PDF product-page index also lists PDF | HTML dated 2024-03-28.
+- The HTML viewer currently returns only TOC/navigation content in this retrieval interface; no actual §16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows were recovered. Do not infer a section GUID or alternate route. No URL/GUID guessed.
+- The official TI-hosted PDF/index references still establish only printed page locators: Chapter 16 p.1849; §16.3.3 p.1857; Figures 16-12–16-18 pp.1876–1881; Tables 16-35–16-69 pp.1916–1988. Index/captions are not the requested body/artwork/field rows.
+- Disposition: actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED; **TRM OPEN / NOT SIGNED OFF**.
+
+### Exact-head CI checkpoint
+- PR #3 / working branch exact HEAD: 15b8d9b96f83342c4d96deffd8545843d599239e.
+- Push run 48242436539: completed SUCCESS, 9/9 jobs; Jobs endpoint inspected once.
+- pull_request run 48242445307: completed SUCCESS, 9/9 jobs; Jobs endpoint inspected once.
+- The successful KiCad job included schematic netlist export, hierarchical ERC, DRC conditional stage, C11 library refresh comparison, C11 FootprintNeedsUpdate diagnosis and pad-orientation normalization. No hardware activity is implied.
+- Combined commit status endpoint returned zero status contexts for this SHA. No polling.
+- PR #4 exact HEAD e24134876728467a15a8d512511eb3c2ee1813e5: Push 48004195004 and pull_request 48004204452 completed SUCCESS. Jobs inspected once each; KiCad install/ERC/DRC steps were skipped due no native KiCad file changes. Do not interpret skipped KiCad steps as a KiCad validation pass. Combined status contexts empty.
+
+### Engineering holds unchanged
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only.
+- ADC clock/prescale/reference/resolution/mode/trigger/SOC assignment and order/priority/ACQPS/interrupt/DMA/sample rate/PWM phase/aperture/result handling remain TBD.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first beyond stated conditions.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware tests.
