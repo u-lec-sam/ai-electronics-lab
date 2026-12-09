@@ -4179,3 +4179,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9` reopened as SPRUIW9C. It still yields 1,775 lines of extracted content with Chapter 16 only represented by TOC at lines 706–789. `Table 16-35` find: no match. `Figure 16-12` and `Figure 16-18` finds: TOC-only context. No actual Chapter 16 prose, figure artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. Do not infer or reconstruct missing content. TRM OPEN / NOT SIGNED OFF.
 - Keep IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - No merge/rebase, no polling, no local access or physical work. NO-CHARGE / NO STACK / NO POWER.
+
+
+## Live refresh 2026-12-09 — session 38
+
+- Previous exact HEAD `4deb0a205e43ec7b1770693624ac9685029ea3d3`: Push run `48258265462` and pull_request run `48258273820` both completed success; each had 9/9 successful jobs. Combined status contexts: 0. Starting SHA `be91c2ea1fe4f1cf4bc8693dbe03559c858b7e0e` also had 9/9 success for Push `48255412065` and pull_request `48255420863`. Intermediate Push `48258209403` is now completed/cancelled with zero Jobs; no PR run. No polling.
+- Refreshed 11 refs, PR #3/#4 and exact comparisons; PR #3 2064 ahead/2 behind/230 files, PR #4 150 ahead/3 behind/11 files. Both Open/Draft/Unmerged. No merge/rebase.
+- Official TI SPRUIW9C viewer remains 1,775 lines with Chapter 16 TOC only at lines 706–789. Table 16-35 absent; Figure 16-12/16-18 searches TOC only. Chapter 16 prose, Figures 16-12–16-18 and Tables 16-35–16-69 actual field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- ADC education remains device-independent. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
