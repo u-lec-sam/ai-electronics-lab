@@ -43,3 +43,10 @@ Active starting-HEAD Blob SHAs:
 - docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md 274c4126ed9917a9614b16b52009ff2df7f9a2f4
 
 SAFETY: NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Repository write-path correction
+
+- The first create-file request omitted its branch selector and created the session log on the repository default branch (main) at commit `3e54a322e8b492dc908cad7d1903a056ce56a44e`. This was unintended.
+- The duplicate file was deleted from main at cleanup commit `670d1aefef45288d979c5098a2c32565781b1bde`. The canonical session log was then created explicitly on `agent/ael-002-48v-modular-servo-brief` at `547b55d1ab202cd05dd65c7e6b29d25e8ff9acc6`.
+- Main therefore advanced through the accidental create/delete pair; no merge or rebase occurred. Do not interpret these as a project feature change. All subsequent writes in this session explicitly target the working branch.
