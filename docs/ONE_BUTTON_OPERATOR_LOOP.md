@@ -1747,3 +1747,12 @@ The documentation commit `49213ab82560b4619e923a2984d95be440e1994b` had Push run
 - Exact-head Push run `48255412065` and pull_request run `48255420863` both completed success; Jobs inspected once each, 9/9 successful. Combined status API had zero contexts; report separately.
 - TI official SPRUIW9C viewer remains TOC-only for Chapter 16 (extracted lines 706–789). Table 16-35 not found; Figure 16-12 and 16-18 searches returned TOC only. Actual prose, artwork, and Tables 16-35–16-69 field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Continue official TI-only retrieval without guessed URLs/GUIDs or unofficial sources. Keep ADC channel candidates and all TBD settings unchanged. Preserve NO-CHARGE / NO STACK / NO POWER. Never merge/rebase; no polling.
+
+
+## Run next task — live refresh 2026-12-09 session 38
+
+- Refresh all 11 refs, main and PR #3/#4; do not merge/rebase. Current branch HEAD before this note: `4deb0a205e43ec7b1770693624ac9685029ea3d3`; main `3d9c08d701631d4adb2892d56fb4308d08659c0b`.
+- Exact-head Push `48258265462` and pull_request `48258273820`: success, 9/9 jobs each; combined status contexts 0. Jobs inspected once each; no polling.
+- Official TI SPRUIW9C Chapter 16 remains TOC-only (lines 706–789). Actual prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+- Preserve candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access or physical work. Never merge/rebase; no polling.
