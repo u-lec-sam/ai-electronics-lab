@@ -2254,3 +2254,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 | Do not double-count component errors already included in a manufacturer aggregate metric. | Measurement-definition review rule in Academy 15C §13.2. | The exact definition, bandwidth, operating conditions and included terms must be read from the applicable official source. | ENGINEERING_RULE |
 
 **Disposition:** Educational only. All example values are hypothetical; no F280039C accuracy or ADC setting is inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## Source access limitation — TI SPRUIW9C Chapter 16 extraction retry (2026-12-09)
+
+- Source: Texas Instruments, SPRUIW9C, official viewer `https://www.ti.com/document-viewer/lit/html/SPRUIW9`, TMS320F280039C family listing.
+- Observed: viewer extraction exposes 1,775 lines; Chapter 16 is represented by its table of contents only (viewer lines 706–789). Targeted search for Table 16-35 returns no match. Figure 16-12 and Figure 16-18 searches return TOC context, not caption/artwork.
+- Evidence classification: OFFICIAL_SOURCE_METADATA_AND_TOC_ONLY. This is not evidence for Chapter 16 prose, figure contents, or register-field data.
+- Not retrieved: Chapter 16 body prose; Figures 16-12–16-18 artwork; Tables 16-35–16-69 bit/field, access, reset, and description rows.
+- Engineering disposition: TRM OPEN / NOT SIGNED OFF. Do not fill missing facts from inference, unofficial sources, or other MCU families. All device-specific ADC settings remain TBD except existing channel mapping candidates.
