@@ -4252,3 +4252,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI SPRUIW9C Rev.C PDF front matter and Chapter 16 TOC were verified. Chapter 16 starts p.1849; Figures 16-12–16-18 are listed pp.1876–1881; Tables 16-35–16-69 are listed pp.1916–1988. The parsed PDF still ends around printed p.196; late-page screenshot access failed. Actual prose, figure artwork and register field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Korean device-independent ADC education continues. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-10 — session 45
+
+- Starting live PR #3 HEAD `e9b7269329e69f6cc8f8d57c6a11412e95d92b53`; main `670d1aefef45288d979c5098a2c32565781b1bde`. Refreshed all 11 branches and PR #3/#4. PR #3 Open/Draft/Unmerged, 2,093 ahead / 4 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind. Exact refs and active-document Blob SHAs in `memory/SESSION_2026-12-10_LIVE_REFRESH_45.md`.
+- Exact starting SHA Push run `48425448453` and pull_request run `48425457442`: both completed success, 9/9 jobs. Both include successful KiCad netlist/ERC workflow, scaffold contracts and host tests, resistive zero-event probe, independent MNA comparison, RK4, Qrr, Lian and PWR model validation. Combined status contexts zero; Actions success remains explicit. No polling or cross-SHA transfer.
+- Official TI PDF direct open was inaccessible in this attempt. Actual SPRUIW9C Rev.C Chapter 16 prose, figures 16-12–16-18 artwork and tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve Korean device-independent ADC education; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
