@@ -70,3 +70,12 @@ Fetched at exact SHA e9b7269329e69f6cc8f8d57c6a11412e95d92b53:
 2. Continue Korean device-independent ADC curriculum and source traceability without inventing F280039C configuration.
 3. Preserve candidate-only ADC assignments and all blocked states.
 4. For every new final SHA, query Push and pull_request once each and inspect each surfaced Jobs endpoint once; no polling and no cross-SHA result transfer.
+
+
+## Final closeout addendum — 2026-12-10
+
+- After recording the session-45 results, the branch advanced to final closeout candidate `7b33f0b4098bc5a581b1f2a7fd826e85cd551f69`. PR #3 now reports 2,096 ahead / 4 behind main, 237 changed files; PR #4 remains 150 ahead / 5 behind, 11 files. Both Open/Draft/Unmerged.
+- Re-fetched and verified at `7b33f0b4098bc5a581b1f2a7fd826e85cd551f69`: `memory/SESSION_2026-12-10_LIVE_REFRESH_45.md` Blob `5e9449b7e940c71033f2c0d26d3fa2c5d688cf0f`; `memory/PROJECT_STATE.md` Blob `b517b32527872f9b145fe5f4f27bf87db49806b2`; `docs/ONE_BUTTON_OPERATOR_LOOP.md` Blob `8fc4a83e54ff8d1bb20fb33d3212a2e91d131743`.
+- Exact-head Push run `48426364848` was pending when queried once; its Jobs endpoint was inspected once and returned zero jobs. Exact-head pull_request lookup returned no run; combined status returned zero contexts. No polling. Do not infer completion or pass.
+- TI official PDF direct open remained inaccessible; all Chapter 16 body/figure/register-row content remains NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Safety and ADC constraints unchanged: candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; NO-CHARGE / NO STACK / NO POWER.
