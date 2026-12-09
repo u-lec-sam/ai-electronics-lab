@@ -74,7 +74,7 @@
 | 18 | 모터·부하 파라미터 식별·커미셔닝 | [18장](docs/academy/18-motor-load-parameter-identification-and-commissioning.md) |
 | 19 | 파라미터 저장·무결성·롤백 검증 | [19장](docs/academy/19-parameter-store-schema-integrity-and-rollback-verification.md) |
 
-강의의 기술 품질은 [강의 검토 체크리스트](docs/academy/LESSON_REVIEW_CHECKLIST.md)로 확인하고, 외부 근거는 [출처 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md)에서 추적합니다. 전체 한국어화 진행 상태는 [언어 감사표](docs/LANGUAGE_AUDIT.md)에서 확인합니다.
+강의의 기술 품질은 [강의 검토 체크리스트](docs/academy/LESSON_REVIEW_CHECKLIST.md)로 확인하고, 외부 근거는 [출처 기록부](docs/academy/SOURCE_REVIEW_REGISTER.md)에서 추적합니다. 전체 한국어화 진행 상태는 [언어 감사표](docs/LANGUAGE_AUDIT.md)에서 확인합니다. ADC 보충 학습은 [aperture·aliasing·측정 시각 경계 노트](docs/academy/ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md)에서 이어집니다.
 
 ## 4. 프로젝트 현황과 설계 산출물
 
