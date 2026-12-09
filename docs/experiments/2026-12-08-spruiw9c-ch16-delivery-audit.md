@@ -584,3 +584,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first beyond same-trigger, no-other-pending/converting-SOC and round-robin-pointer-selects-SOC0 conditions.
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. No SysConfig, firmware, schematic, PCB, BOM or component-value changes.
 
+
+
+## 2026-12-09 official PDF indexed-reader recovery attempt
+
+- The TI-hosted canonical PDF became readable through the official indexed PDF result opened in the web document reader: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (the surfaced URL carried a TI product-page ref_url parameter; no alternative viewer GUID or HTML route was inferred).
+- The opened document identifies itself as TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C, October 2021–Revised March 2024. Its extracted text has 13,454 lines in this retrieval session.
+- The official reader's extracted text at lines around 12,639–13,454 still reaches only printed pp.188–195, in Chapter 3 System Control and Interrupts. It does not contain the actual Chapter 16 body. Therefore this is an improved retrieval route for the early manual, not recovery of Chapter 16.
+- Official TI TOC search result confirms Chapter 16 begins p.1849; §16.3.3 ADC Acquisition (Sample and Hold) Window p.1857. The figure index confirms Figures 16-12–16-18 captions and page locators p.1876–1881. The table index confirms Tables 16-35–16-69 titles and page locators p.1916–1988. These are indexes only, not the actual figure artwork or field-description tables.
+- Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 bit/field/access/reset/description rows remain NOT RETRIEVED. The TI product page lists PDF | HTML for Rev.C but the actual HTML href/target remains hidden in extracted page content. No URL/GUID guessed.
+- Search references for this attempt: official TI product page documentation listing; TI-hosted SPRUIW9C PDF reader; official TI PDF search-index TOC and figure/table indexes. Do not use search results for similarly named older TMS320x2802x/2803x, F2837x, or AM263x manuals as substitutes.
+- TRM remains OPEN / NOT SIGNED OFF.
