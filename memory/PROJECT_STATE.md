@@ -4291,3 +4291,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Corrected malformed equation rendering in `docs/academy/15B-adc-aperture-skew-budget-workbook.md` to proper LaTeX notation while preserving its device-independent assumptions and hypothetical examples.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Session 47 final closeout — 2026-12-10
+
+- Final pre-closeout ref refresh: main `670d1aefef45288d979c5098a2c32565781b1bde`; PR #3 branch `3fa000411870f090a0e9e359edba8a3740a40a38`; PR #3 Open/Draft/Unmerged, 2,113 ahead / 4 behind, 240 changed files; PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind, 11 changed files. Full all-11-ref list and changed Blob SHAs are in `memory/SESSION_2026-12-10_LIVE_REFRESH_47.md`.
+- Exact SHA `d1c41e602a3b09ac021d479d784c3d1c02eff6d9`: Push run `48427002393` success 9/9 and pull_request run `48427015804` success 9/9. Both Jobs endpoints inspected once. This is the latest SHA with confirmed exact-head CI success.
+- Later documentation-only SHA `3fa000411870f090a0e9e359edba8a3740a40a38`: Push and pull_request each queried once; no runs returned; combined status contexts zero; no Jobs endpoints. **CI unverified for this SHA.** No polling and no cross-SHA transfer.
+- Updated TI official retrieval audit: official search-mediated PDF open now succeeds, but parser extraction ends at printed p.200 / Chapter 3 §3.16.3.11. Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Figure captions and TOC locator details corrected. TRM OPEN / NOT SIGNED OFF.
+- Rewrote 15B ADC aperture-skew workbook math notation for readable LaTeX, units and equations; all examples remain hypothetical and device-independent.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
