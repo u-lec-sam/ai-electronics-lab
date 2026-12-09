@@ -4218,3 +4218,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Reject all other-family TRMs, datasheets and community-hosted copies as substitutes. No guessed URLs/GUIDs.
 - Preserve Korean device-independent ADC education: deterministic bounded error by conservative absolute-sum; RSS only for zero-mean uncorrelated random RMS; covariance for correlated noise; avoid aggregate metric double counting. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-10 — session 43
+
+- Live HEAD at session start: `07434d4467e63e4e2c12d47d751d3158d6f6408f`; all 11 branch refs, main, PRs and active document Blob SHAs refreshed. Full exact state in `memory/SESSION_2026-12-10_LIVE_REFRESH_43.md`.
+- PR #3 Open/Draft/Unmerged: 2,080 ahead / 4 behind, 234 files. PR #4 Open/Draft/Unmerged: 150 ahead / 5 behind, 11 files. No merge/rebase.
+- Exact starting SHA Push `48424005796` and pull_request `48424017735` both in progress at one-time check. Push jobs 6/9 success, 3 in progress; pull_request 7/9 success, 2 in progress. Jobs endpoints each inspected once; combined status contexts 0; no polling.
+- Official TI-hosted SPRUIW9C Rev.C PDF now opens in parsed form. Front matter identifies the exact manual/revision. Chapter 16 TOC map, figure names/page numbers and register-table names/page numbers are now verified. However, extraction stops at printed page 196; actual Chapter 16 pages 1849 onward remain unavailable. Actual prose, Figure artwork and Table 16-35–16-69 field rows remain NOT RETRIEVED. Details and source refs are in the session 43 log and experiment audit. TRM OPEN / NOT SIGNED OFF.
+- Continue Korean device-independent ADC education and claim-level traceability. Preserve deterministic bounded error absolute-sum; RSS only for zero-mean uncorrelated random RMS; covariance for correlated terms; no aggregate metric double-counting. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
