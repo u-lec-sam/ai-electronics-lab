@@ -1730,3 +1730,13 @@ The documentation commit `49213ab82560b4619e923a2984d95be440e1994b` had Push run
 - TI official SPRUIW9C Rev.C HTML viewer was re-opened; extracted page contains TOC only for Chapter 16. Actual prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Academy 15C §13 and Source Review Register now explain deterministic bounds, uncorrelated RMS RSS, covariance for correlated noise and avoidance of aggregate-metric double counting.
 - Preserve all engineering and safety holds: candidate-only current/voltage channel map, all other ADC settings TBD, Figure 6-45 preconditions, OPAx320 BLOCKED / NOT RUN, NO-CHARGE / NO STACK / NO POWER.
+
+
+## Latest continuation checkpoint — 2026-12-09 — starting HEAD 7ecd3f7eddd36bb9e00a087785d47a7f532294b3
+
+- All 11 remote branch refs, main, PR #3/#4 and active ADC documents were refreshed. Main: 3d9c08d701631d4adb2892d56fb4308d08659c0b. PR #3 Open/Draft/Unmerged, 2,053 ahead / 2 behind, 228 files. PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind, 11 files. No merge/rebase.
+- Exact starting-HEAD Push run 48250050350 and pull_request run 48250057171 both completed successfully; each Jobs endpoint inspected once, 9/9 jobs passed. Combined status pending with zero contexts. No polling; do not transfer CI evidence to a later commit.
+- Official TI SPRUIW9 viewer remains TOC-only for Chapter 16. Actual prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Continue Korean device-independent ADC education; preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only, all other settings TBD, SPRSP61C Rev.C Figure 6-45 preconditions, OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- Re-fetch every changed file and inspect exact-head Push/pull_request once each; inspect surfaced Jobs once; never poll. Do not merge/rebase PR #3/#4.
