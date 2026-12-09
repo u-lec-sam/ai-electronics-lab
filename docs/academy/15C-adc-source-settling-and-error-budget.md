@@ -220,3 +220,79 @@ E=1\cdot e^{-100/25}=e^{-4}\approx18.3\,mV
 - 이 문서의 수치 예제는 가상이며 AEL-002 부품값, 성능 보증 또는 ADC 설정으로 전용하지 않는다.
 
 **NO-CHARGE / NO STACK / NO POWER.** 문서 기반 계산·검토만 수행한다. 실물 조립, PCB 라우팅, 전원 인가, 모터 구동, 펌웨어 플래싱, HIL 또는 하드웨어 시험을 허가하지 않는다.
+
+
+## 12. Acquisition settling: derive the time requirement, do not guess it
+
+A useful first-order teaching model is a source resistance driving a sampling capacitor through an effective switch resistance. Define:
+
+- \(R_{src}\): sensor, amplifier and external series resistance as seen by the ADC input
+- \(R_{sw}\): effective sampling-switch resistance in the simplified model
+- \(C_s\): sampling capacitor in the simplified model
+- \(\Delta V_0\): initial difference between the capacitor voltage and the new input voltage
+- \(t_{acq}\): time available for acquisition
+
+For a single-pole linear RC model,
+
+\[
+\tau=(R_{src}+R_{sw})C_s
+\]
+
+and the residual settling error is
+
+\[
+|E(t_{acq})|=|\Delta V_0|e^{-t_{acq}/\tau}.
+\]
+
+If the permitted settling error is \(E_{allow}\), solving the inequality gives
+
+\[
+t_{acq}\geq \tau\ln\left(\frac{|\Delta V_0|}{E_{allow}}\right),
+\qquad 0<E_{allow}<|\Delta V_0|.
+\]
+
+This equation is a derivation from an ideal first-order model, not an ADC manufacturer's guaranteed acquisition-time formula. It omits nonlinear switch behavior, charge injection, parasitic capacitance, amplifier slew and recovery, frequency-dependent output impedance, reference disturbance and any device-specific sampling topology. Replace it with the manufacturer's input model and timing limits before using it for a real device.
+
+### 12.1 Half-LSB illustration
+
+For an ideal N-bit unipolar converter with input span \(V_{FS}\), one LSB is \(V_{FS}/2^N\). If a full-span step is the initial error and the settling allocation is half an LSB,
+
+\[
+E_{allow}=\frac{V_{FS}}{2^{N+1}},
+\qquad
+t_{acq}\geq (N+1)\ln(2)\,\tau.
+\]
+
+Thus the idealized illustration gives approximately \(9.01\tau\) for 12 bits and \(11.78\tau\) for 16 bits. These are not F280039C ACQPS recommendations, not measured performance, and not proof of N-bit total accuracy. The half-LSB allocation covers only this simplified settling term; offset, gain, INL/DNL, noise, reference error and sampling-time error need separate budget entries.
+
+### 12.2 Why channel history matters
+
+When a multiplexed input changes from one channel to another, the sampling capacitor may begin near the previous channel's voltage. In the simple model, that history appears as \(\Delta V_0\). A larger channel-to-channel voltage step increases the required settling time logarithmically for a fixed \(\tau\) and error allocation. A larger effective source resistance or capacitance increases \(\tau\) linearly.
+
+An external capacitor can act as a local charge reservoir, but it is not a free improvement: it changes the network poles, transient charge sharing and amplifier load. A multi-pole network cannot generally be certified by substituting a single guessed RC constant. Model the complete source/filter/input network and verify amplifier stability before selecting component values.
+
+### 12.3 Worked example (hypothetical only)
+
+Assume, solely for arithmetic practice, \(R_{src}+R_{sw}=2\,k\Omega\) and \(C_s=10\,pF\). Then \(\tau=20\,ns\). For a hypothetical 12-bit full-span step and half-LSB settling allocation,
+
+\[
+t_{acq}\geq 9.01\times20\,ns\approx180.2\,ns.
+\]
+
+Every input in this example is invented for teaching. It is not a TMS320F280039C electrical parameter, not a sensor/amplifier selection, and not an AEL-002 design value.
+
+### 12.4 Review checklist
+
+- [ ] Use the exact MCU revision's official input model, switch/capacitor limits and acquisition timing definition.
+- [ ] Identify source impedance over the relevant frequency and operating range, not only its DC value.
+- [ ] Evaluate the worst channel-to-channel voltage step and sampling history.
+- [ ] Include external RC poles, charge sharing, amplifier capacitive-load stability and recovery.
+- [ ] Allocate settling error separately from quantization, noise, reference, offset/gain, linearity and aperture-time error.
+- [ ] Keep peak bounds, RMS noise and statistical assumptions in separate fields.
+- [ ] Mark every assumed or model-derived value with provenance; never promote an example to a device guarantee.
+
+### 12.5 AEL-002 boundary
+
+IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. All ADC clock/prescale, reference, resolution, signal mode, trigger, SOC assignment/order, priority, ACQPS, interrupt/DMA, sample rate, PWM phase, aperture and result handling remain TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. The SPRUIW9C Rev.C Chapter 16 body, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED; **TRM OPEN / NOT SIGNED OFF**. OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**.
+
+**NO-CHARGE / NO STACK / NO POWER.** This is device-independent education and document review only; it authorizes no assembly, routing, energization, motor drive, flashing, HIL or hardware test.
