@@ -2291,3 +2291,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Extraction boundary: 10,116 lines, ending at printed p.200 / §3.16.3.11. This is before Chapter 16 p.1849. Direct canonical PDF open is inaccessible. Search-index snippets only expose TOC; no register body rows or figure artwork.
 - Evidence classification: TOC locator verified; actual Chapter 16 prose, figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description remain **NOT RETRIEVED**. No MCU settings inferred.
 - Disposition: **OPEN / NOT SIGNED OFF**. Official TI only; no other MCU family substitution.
+
+
+## 2026-12-10 — Official TI PDF parser re-open, TOC caption correction, and retrieval boundary
+
+- Official source: TI TMS320F28003x Technical Reference Manual SPRUIW9C Rev.C, October 2021–Revised March 2024, canonical PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+- The official PDF is now accessible through a search-mediated open (`turn280752view0`), reporting 13,041 extracted lines. This is an improvement over the earlier direct-open failure, but the returned extraction still stops at printed p.200 / §3.16.3.11, lines 13013–13039. It does not include Chapter 16.
+- Official TOC locator evidence: `turn586749view0` lines 573–649; figures caption index `turn805707view2` lines 2520–2523; table locator rows `turn805707view1` lines 5278–5312; extraction cutoff `turn607891view0` lines 13013–13039.
+- Correct Figure captions: 16-12 12-bit early interrupt timing; 16-13 12-bit late interrupt timing; 16-14 basic synchronous operation; 16-15 synchronous operation with multiple trigger sources; 16-16 synchronous operation with uneven SOC numbers; 16-17 asynchronous uneven SOC numbers—trigger overflow; 16-18 synchronous equivalent non-overlapping conversions. Page locators pp.1876–1881.
+- Chapter 16 section locators include §16.3 SOC principle p.1856; trigger, acquisition window and input models p.1857; §16.12 ADC timings p.1875; §16.13 additional information p.1878; simultaneous sampling §16.13.3 p.1883; §16.15 ADC registers p.1891.
+- Evidence classification: TOC and captions are verified locator evidence only. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain **NOT RETRIEVED**. A direct p.1849 open and screenshot attempt both failed. Do not treat the TOC as register semantics or configuration guidance.
+- Status: **TRM OPEN / NOT SIGNED OFF**. Official TI only; no unofficial source, guessed URL/GUID, or other MCU family used.
