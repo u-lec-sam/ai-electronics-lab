@@ -4207,3 +4207,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official SPRUIW9C viewer remains Chapter 16 TOC-only (lines 706–789). Table 16-35 and ADCCTL1 finds have no match; Figure 16-12/16-18 finds are TOC-only. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. No guessed URL/GUID, unofficial source or other family. TRM OPEN / NOT SIGNED OFF.
 - Korean device-independent ADC rules reviewed: deterministic bounded errors use conservative absolute-sum; RSS only for zero-mean uncorrelated random RMS; correlated terms require covariance; do not double-count aggregate manufacturer metrics. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-10 — session 42
+
+- Refreshed all 11 refs and PR #3/#4. Exact branch heads, merge bases and starting-HEAD document Blob SHAs are in `memory/SESSION_2026-12-10_LIVE_REFRESH_42.md`.
+- PR #3 Open/Draft/Unmerged, 2,075 ahead / 4 behind, 233 files. PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind, 11 files. No merge/rebase. Main remains at `670d1aefef45288d979c5098a2c32565781b1bde` after the previously disclosed accidental create/delete pair; no history rewrite.
+- Exact starting SHA `40a09d409eafbe4e29d3cabe471492790d27c6eb`: Push `48286570493` and pull_request `48286580446` both SUCCESS, 9/9 jobs each; Jobs endpoints inspected once per run; combined status contexts zero; no polling.
+- Official TI SPRUIW9C Rev.C PDF located. Chapter 16 begins p.1849; Figures 16-12–16-18 are listed pp.1876–1881; Tables 16-35–16-69 are listed pp.1916–1988. The actual later PDF pages cannot currently be retrieved through the available text/screenshot route. Actual prose, artwork and field/access/reset/description rows remain NOT RETRIEVED. This pagination discovery is recorded in the experiment audit and SOURCE_REVIEW_REGISTER. TRM OPEN / NOT SIGNED OFF.
+- Reject all other-family TRMs, datasheets and community-hosted copies as substitutes. No guessed URLs/GUIDs.
+- Preserve Korean device-independent ADC education: deterministic bounded error by conservative absolute-sum; RSS only for zero-mean uncorrelated random RMS; covariance for correlated noise; avoid aggregate metric double counting. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
