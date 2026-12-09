@@ -4228,3 +4228,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Official TI-hosted SPRUIW9C Rev.C PDF now opens in parsed form. Front matter identifies the exact manual/revision. Chapter 16 TOC map, figure names/page numbers and register-table names/page numbers are now verified. However, extraction stops at printed page 196; actual Chapter 16 pages 1849 onward remain unavailable. Actual prose, Figure artwork and Table 16-35–16-69 field rows remain NOT RETRIEVED. Details and source refs are in the session 43 log and experiment audit. TRM OPEN / NOT SIGNED OFF.
 - Continue Korean device-independent ADC education and claim-level traceability. Preserve deterministic bounded error absolute-sum; RSS only for zero-mean uncorrelated random RMS; covariance for correlated terms; no aggregate metric double-counting. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Session 43 final closeout — 2026-12-10
+
+- Final session 43 branch HEAD before this closeout update: `d9834de90021a40136646c959ec1b257aef17e9f`; all 11 branch refs refreshed. Final PR #3 Open/Draft/Unmerged 2,085 ahead / 4 behind, 235 files; PR #4 Open/Draft/Unmerged 150 ahead / 5 behind, 11 files. No merge/rebase.
+- Exact-head Push `48424617105` pending with 0 jobs at one-time inspection; pull_request `48424629984` pending with 9 queued jobs. Combined status contexts 0. No polling. CI not successful yet.
+- Final TI PDF result: official Rev.C front matter and Chapter 16 TOC verified, but actual pages 1849 onward inaccessible in parsed extract. Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Detailed closeout and exact Blob SHAs: `memory/SESSION_2026-12-10_LIVE_REFRESH_43.md`.
