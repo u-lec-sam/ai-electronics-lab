@@ -43,3 +43,9 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 
 ## Next
 Continue official TI-only Chapter 16 retrieval. If source remains inaccessible, preserve TRM blocker and do not infer ADC configuration. Then update exact-head status and re-fetch docs.
+
+
+## Final pre-closeout exact-head observation
+
+- Pre-closeout HEAD `c46332be84e720724d9c64c4d586e31e6fd19189`: Push run `48258209403` pending; Jobs endpoint inspected once and returned zero jobs. pull_request lookup returned no run; combined status returned zero contexts. No polling.
+- This note is committed as the final closeout record. The resulting new HEAD requires its own exact-SHA Push/pull_request lookup; do not transfer this pending/no-run state to that new SHA.
