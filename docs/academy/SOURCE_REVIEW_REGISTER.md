@@ -2263,3 +2263,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Evidence classification: OFFICIAL_SOURCE_METADATA_AND_TOC_ONLY. This is not evidence for Chapter 16 prose, figure contents, or register-field data.
 - Not retrieved: Chapter 16 body prose; Figures 16-12–16-18 artwork; Tables 16-35–16-69 bit/field, access, reset, and description rows.
 - Engineering disposition: TRM OPEN / NOT SIGNED OFF. Do not fill missing facts from inference, unofficial sources, or other MCU families. All device-specific ADC settings remain TBD except existing channel mapping candidates.
+
+
+## SPRUIW9C Rev.C — official PDF retrieval update (2026-12-10)
+
+- **Source:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, Literature No. SPRUIW9C, October 2021 – Revised March 2024. Official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf?ts=1794210538823. Official HTML viewer: https://www.ti.com/document-viewer/lit/html/SPRUIW9. PDF identity/revision confirmed from TI document front matter; official HTML coverage lists TMS320F280039C.
+- **Verified navigation only:** Chapter 16 begins p.1849. Figures 16-12–16-18 are listed on pp.1876–1881. Tables 16-35–16-69 are listed on pp.1916–1988. See the dated delivery audit for the exact per-item page mapping and TI search evidence.
+- **Evidence boundary:** PDF extraction currently returns only early document pages and cannot retrieve the requested later Chapter 16 body pages. The listed pages are navigation metadata, not evidence of field definitions or diagram details. Actual Chapter 16 prose, Figure artwork, and Table 16-35–16-69 bit/field/access/reset/description rows remain NOT RETRIEVED.
+- **Review status:** OPEN / NOT SIGNED OFF. Do not use other C2000 family TRMs, datasheets, community-hosted files or search snippets as substitutes. Do not infer ADC settings from page titles or table names.
