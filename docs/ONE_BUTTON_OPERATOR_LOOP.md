@@ -1721,3 +1721,12 @@ Continue AI Electronics Lab autonomously from live GitHub. Refresh all 11 branch
 ## Latest exact-tip CI checkpoint — 2026-12-09
 
 The documentation commit `49213ab82560b4619e923a2984d95be440e1994b` had Push run `48188916210` pending; its Jobs endpoint was inspected once and all 9 jobs were in progress. Check-runs endpoint showed 18/18 in progress on that exact SHA. No pull_request workflow run surfaced and combined status contexts were empty. No polling. Parent SHA `405848163c031dbaed08d52af0d34c9a984e7782` separately had successful Push/PR runs (9/9 each); do not transfer those results to the later commit.
+
+
+## Live continuation checkpoint — 2026-12-09 — exact head 41d0be05a2d79235b4afc152d8d2ac6645868b3
+
+- Remote branch refs (11), main, PR #3/#4 and ahead/behind were refreshed. PR #3 Open/Draft/Unmerged 2,047 ahead / 2 behind; PR #4 Open/Draft/Unmerged 150 ahead / 3 behind. No merge/rebase.
+- Exact-head Push run 48246424967 and pull_request run 48246430834 completed successfully; each Jobs endpoint inspected once, 9/9 jobs succeeded. Combined status pending with zero contexts is separate. No polling.
+- TI official SPRUIW9C Rev.C HTML viewer was re-opened; extracted page contains TOC only for Chapter 16. Actual prose, Figures 16-12–16-18 and Tables 16-35–16-69 remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Academy 15C §13 and Source Review Register now explain deterministic bounds, uncorrelated RMS RSS, covariance for correlated noise and avoidance of aggregate-metric double counting.
+- Preserve all engineering and safety holds: candidate-only current/voltage channel map, all other ADC settings TBD, Figure 6-45 preconditions, OPAx320 BLOCKED / NOT RUN, NO-CHARGE / NO STACK / NO POWER.
