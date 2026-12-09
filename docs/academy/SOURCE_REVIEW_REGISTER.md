@@ -2242,3 +2242,15 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 | Channel history can change the initial sampling-capacitor error \(\Delta V_0\). | Charge-storage interpretation of the initial condition in Academy 15C §12.2. | Actual mux/sampling-capacitor behavior must be established from the exact device's official input model. Do not prescribe channel ordering or dummy conversions from this generic model. | MODEL_DERIVED |
 
 **Disposition:** No F280039C analog input parameter or ADC setting is inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-09 — ADC error-budget aggregation (device-independent)
+
+| Claim / method | Evidence basis | Applicability and limitation | Provenance |
+|---|---|---|---|
+| Deterministic simultaneous absolute bounds may be conservatively summed: \(|e_{total}|\leq\sum_i B_i\). | Triangle inequality applied to bounded error terms in Academy 15C §13.1. | Conservative bound only; requires each bound valid under the same operating conditions. No cancellation is assumed. | MODEL_DERIVED |
+| Zero-mean mutually uncorrelated random-noise RMS terms combine by RSS: \(\sigma_{total}=\sqrt{\sum_i\sigma_i^2}\). | Variance addition for uncorrelated random variables in Academy 15C §13.1. | Not valid as an unconditional worst-case or peak bound. Correlated terms require covariance terms. | MODEL_DERIVED |
+| Correlated noise requires covariance terms: \(\sigma^2_{total}=\sum_i\sigma_i^2+2\sum_{i<j}\operatorname{Cov}(n_i,n_j)\). | Variance of a sum, Academy 15C §13.1. | Requires a meaningful stochastic model and covariance information; not a device-specific noise claim. | MODEL_DERIVED |
+| Do not double-count component errors already included in a manufacturer aggregate metric. | Measurement-definition review rule in Academy 15C §13.2. | The exact definition, bandwidth, operating conditions and included terms must be read from the applicable official source. | ENGINEERING_RULE |
+
+**Disposition:** Educational only. All example values are hypothetical; no F280039C accuracy or ADC setting is inferred. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD. TRM OPEN / NOT SIGNED OFF. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
