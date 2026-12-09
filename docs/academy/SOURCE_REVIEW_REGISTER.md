@@ -2271,3 +2271,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - **Verified navigation only:** Chapter 16 begins p.1849. Figures 16-12–16-18 are listed on pp.1876–1881. Tables 16-35–16-69 are listed on pp.1916–1988. See the dated delivery audit for the exact per-item page mapping and TI search evidence.
 - **Evidence boundary:** PDF extraction currently returns only early document pages and cannot retrieve the requested later Chapter 16 body pages. The listed pages are navigation metadata, not evidence of field definitions or diagram details. Actual Chapter 16 prose, Figure artwork, and Table 16-35–16-69 bit/field/access/reset/description rows remain NOT RETRIEVED.
 - **Review status:** OPEN / NOT SIGNED OFF. Do not use other C2000 family TRMs, datasheets, community-hosted files or search snippets as substitutes. Do not infer ADC settings from page titles or table names.
+
+
+## TI SPRUIW9C Rev.C ADC Chapter 16 — extraction status update (2026-12-10)
+
+- **Primary source identity verified:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, Literature Number SPRUIW9C, October 2021–Revised March 2024. Official PDF URL: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. PDF front matter is visible in TI-hosted parsed document (web ref `turn293868view0`, lines 0–8).
+- **TOC evidence retrieved:** Chapter 16 ADC section map is visible in the official PDF TOC (web ref `turn221946view0`, lines 573–649). It confirms 16.2 configurability; 16.3 SOC/trigger/acquisition/input-model/channel selection; 16.4 examples; 16.5 priority; 16.6 burst; 16.7 EOC/interrupt; 16.8 PPB; 16.9 OSDETECT; 16.10 power-up; 16.11 calibration; 16.12 timings; 16.13 additional information; 16.14 software; and 16.15 registers.
+- **Figure index:** Figures 16-12–16-18 titles and printed pages 1876–1881 verified from TI PDF TOC (web refs `turn860882view3`, `turn860882view4`).
+- **Register table index:** Tables 16-35–16-69 titles and printed pages 1916–1988 verified from TI PDF TOC (web ref `turn860882view2` lines 5278 onward; `turn547780search16`).
+- **Hard limitation:** TI PDF extraction is 13,041 lines but its body currently ends at printed p.196 / section 3.16.3.9. Chapter 16 actual pages 1849 onward are not included; late-page screenshot is inaccessible. Actual Chapter 16 prose, original Figure 16-12–16-18 artwork and Table 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TOC titles/page numbers do not establish the technical details.
+- **Review disposition:** OPEN / NOT SIGNED OFF. Official TI only. Do not substitute other C2000 family documents or infer configuration.
