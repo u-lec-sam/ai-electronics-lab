@@ -73,3 +73,10 @@
 - Final combined status contexts: 0. No polling. Prior SHA CI results not transferred.
 - Final re-fetched Blob SHAs: session log `4e894ff7349a0528daa975d85bdf998f052e4af6`; project state `4cc2a435d081cef6bc155ae8eed5ee1468d26f67`; delivery audit `1ebdca4ad0ae0dbf2b3602cd16ee9ce5fe9a491c`; source register `9ac5243cf3a7df4bd451a10290765cc80871c402`; operator loop `eb71a0f140f9973bbecb861b8b2c7647bd5006d5`.
 - TI Chapter 16 actual content remains not retrieved; TOC metadata only. TRM OPEN / NOT SIGNED OFF.
+
+
+## Final branch-tip verification addendum
+- After the session closeout docs were updated, final live branch tip became `b6f6b5ef3fa72d376c8ee08a2b759a2d89a68f37`. All 11 refs were refreshed again; exact values are in the final chat closeout and match session 43's unchanged non-working refs.
+- PR #3 Open/Draft/Unmerged: 2,088 ahead / 4 behind, 235 files; PR #4 Open/Draft/Unmerged: 150 ahead / 5 behind, 11 files. No merge/rebase.
+- Exact final tip CI runs: Push `48424764898` queued; Jobs endpoint once: 9 jobs, 1 success / 8 in progress. pull_request `48424774783` queued; Jobs endpoint once: 9 jobs, 9 in progress/queued. Combined status contexts 0. No polling.
+- Re-fetched final-tip Blob SHAs before this addendum: PROJECT_STATE `7245d6142f3b66037a6220f3325a672d7d67bd2c`; audit `1ebdca4ad0ae0dbf2b3602cd16ee9ce5fe9a491c`; source register `9ac5243cf3a7df4bd451a10290765cc80871c402`; operator loop `5c859319ca92116415db2966cd5839f059f785ea`.
