@@ -4280,3 +4280,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official indexed TOC now verifies section/figure/table locators, including Figures 16-12–16-18 and Tables 16-35–16-69. PDF extraction still ends at printed p.200 / Chapter 3 §3.16.3.11; Chapter 16 actual prose, figure artwork and register rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-10 — session 47
+
+- First live refresh confirmed PR #3 head `d1c41e602a3b09ac021d479d784c3d1c02eff6d9`, matching the prior session's final SHA. Main `670d1aefef45288d979c5098a2c32565781b1bde`. All 11 branch refs refreshed; PR #3 Open/Draft/Unmerged, 2,107 ahead / 4 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind. Full ref list in `memory/SESSION_2026-12-10_LIVE_REFRESH_47.md`.
+- Exact SHA `d1c41e602a3b09ac021d479d784c3d1c02eff6d9`: Push run `48427002393` completed success, all 9/9 jobs success; pull_request run `48427015804` completed success, all 9/9 jobs success. Both Jobs endpoints inspected once. Combined status contexts zero. This validates this exact SHA only.
+- Added detailed CI job outcomes, official TI retrieval boundary, and changed Blob SHA list in session 47 record. No merge/rebase.
+- Official TI PDF is now reachable through search-mediated open, but extracted text is 13,041 lines and ends at printed p.200 / Chapter 3 §3.16.3.11. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Corrected Figure 16-12–16-18 TOC captions and recorded precise TOC locators. TRM OPEN / NOT SIGNED OFF.
+- Corrected malformed equation rendering in `docs/academy/15B-adc-aperture-skew-budget-workbook.md` to proper LaTeX notation while preserving its device-independent assumptions and hypothetical examples.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
