@@ -1740,3 +1740,10 @@ The documentation commit `49213ab82560b4619e923a2984d95be440e1994b` had Push run
 - Continue Korean device-independent ADC education; preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only, all other settings TBD, SPRSP61C Rev.C Figure 6-45 preconditions, OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
 - Re-fetch every changed file and inspect exact-head Push/pull_request once each; inspect surfaced Jobs once; never poll. Do not merge/rebase PR #3/#4.
+
+
+## Exact-head checkpoint — 2026-12-09 — starting HEAD be91c2ea1fe4f1cf4bc8693dbe03559c858b7e0e
+
+- Exact-head Push run `48255412065` and pull_request run `48255420863` both completed success; Jobs inspected once each, 9/9 successful. Combined status API had zero contexts; report separately.
+- TI official SPRUIW9C viewer remains TOC-only for Chapter 16 (extracted lines 706–789). Table 16-35 not found; Figure 16-12 and 16-18 searches returned TOC only. Actual prose, artwork, and Tables 16-35–16-69 field rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Continue official TI-only retrieval without guessed URLs/GUIDs or unofficial sources. Keep ADC channel candidates and all TBD settings unchanged. Preserve NO-CHARGE / NO STACK / NO POWER. Never merge/rebase; no polling.
