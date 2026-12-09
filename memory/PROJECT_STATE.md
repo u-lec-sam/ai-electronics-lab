@@ -4310,3 +4310,9 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head Push `48430137695` and pull_request `48430146507` both completed success, 9/9 jobs each; each Jobs endpoint inspected once; combined status contexts zero. Applies only to `4d7859d43184f449f240e99c9d1d623064e0bdeb`.
 - All 11 refs and 18 active document Blob SHAs are recorded in `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
 - TI Chapter 16 actual prose, figures and register rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF. ADC and safety constraints unchanged.
+
+
+## Session 48 additional evidence and CI snapshot
+- Official TI-only searches for SPRUIW9C Tables 16-35/16-51 and Figure 16-12 returned TOC locator evidence only; actual Chapter 16 prose, artwork and register rows remain NOT RETRIEVED. Other-family results excluded; TRM OPEN / NOT SIGNED OFF.
+- Exact SHA `12671aa0e3165d22df64673826c7492f0a18c2b9`: Push run 48432479993 in progress at one-time inspection; PWR model validation and Qrr runtime probe success, remaining jobs in progress/pending. pull_request run 48432487927 pending with zero Jobs. Combined status contexts zero. No polling; no pass claimed.
+- Full session 48 log: `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
