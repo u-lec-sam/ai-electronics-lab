@@ -78,3 +78,14 @@
 - Appended the official TI HTML-viewer discovery, exact-head CI and unchanged engineering holds to docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md.
 - Audit document update commit: 3fe37f3dd4b036d8d025111168ed6f37dcf372de; new blob SHA: 9cdd0a9009363ad05432f1b04fb96169145a0989.
 - Next action: create this session record, then verify the resulting final HEAD, re-fetch both changed files and all active doc Blob SHAs, compare PR #3/#4 to main again, and check exact-head Push/pull_request CI once each with one Jobs inspection per surfaced run. No polling.
+
+## Closeout refresh after repository writes
+
+- Audit update was committed as 3fe37f3dd4b036d8d025111168ed6f37dcf372de; its new Blob SHA is 9cdd0a9009363ad05432f1b04fb96169145a0989.
+- This session record was created in commit 423efc99f0842b89db0457fab45ceaad16415dea; its re-fetched Blob SHA at that commit is ba31246379a9e696aceb451015f000b9ea58ab15.
+- After both writes, all 11 branch heads were refreshed. The working branch now points at 423efc99f0842b89db0457fab45ceaad16415dea; main remains 3d9c08d701631d4adb2892d56fb4308d08659c0b. The other 9 non-main refs are unchanged from the table above.
+- PR #3 now points at 423efc99f0842b89db0457fab45ceaad16415dea and remains Open/Draft/Unmerged; compare to main is 2,041 ahead / 2 behind / 226 files, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #4 remains Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5; compare to main remains 150 ahead / 3 behind / 11 files, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
+- Exact-head CI for 423efc99f0842b89db0457fab45ceaad16415dea: Push run 48245389252 pending at one-time lookup, Jobs inspected once with all 9 jobs queued; pull_request run 48245398847 pending at one-time lookup, Jobs inspected once with zero jobs returned. Combined status contexts empty. No polling and no success claim.
+- Active documents were re-fetched at 423efc99f0842b89db0457fab45ceaad16415dea. Audit document Blob SHA 9cdd0a9009363ad05432f1b04fb96169145a0989 and this session record Blob SHA ba31246379a9e696aceb451015f000b9ea58ab15 matched. The 17 other active-document Blob SHAs matched the values in the prior section; PROJECT_STATE remains b8ce0936233d6eecadabb410ad57c57bfa7f0efc.
+- Next: inspect the exact-head Push and pull_request workflows once each for the new final commit produced by this closeout append; inspect each surfaced Jobs endpoint once, no polling. Continue from the official TI HTML viewer URL already surfaced, but keep TRM OPEN / NOT SIGNED OFF until actual Chapter 16 body, artwork and register field rows are obtained.
