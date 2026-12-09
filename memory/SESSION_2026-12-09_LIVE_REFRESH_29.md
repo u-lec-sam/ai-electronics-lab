@@ -74,3 +74,10 @@ Starting verified HEAD: `d40fc0f77d666c35843409b2a782009aed428ff9`
 2. If HTML remains hidden, continue official TI-hosted delivery/search routes and seek actual printed pp.1850–1988 body, figures and field rows. Keep the TRM unsigned until all evidence is reviewed.
 3. Continue Korean device-independent ADC education and source traceability; no device-specific claims without actual Rev.C evidence.
 4. Re-fetch all modified files, record exact Blob SHAs, refresh all branch refs and PR comparisons, and check exact final-head CI once without polling.
+
+
+## Post-write verification addendum
+- The audit document was updated in commit `6d314df7cfd0dd578843bbac7ecba0915f8d3275`; re-fetch at that commit verified Blob SHA `7855b2e96bcda2fd74a2b21488b623a4ed471044`. The earlier Blob SHA `b232cb94f26af9ef4bb61d1ce5814f8d81350011` in the starting-HEAD inventory is historical, not the updated Blob.
+- Session record initial creation commit: `2497eba04edb9e3d2d630924dc5779b0854c1aa8`; re-fetched Blob SHA at that commit: `3346b1a6d4766fa9fbd251ece2145d96212bf76d`.
+- At post-write refresh, branch `agent/ael-002-48v-modular-servo-brief` was `2497eba04edb9e3d2d630924dc5779b0854c1aa8`; PR #3 compare moved to 2,030 ahead / 2 behind; PR #4 remained 150 ahead / 3 behind. All 11 refs were refreshed and unchanged except the active PR #3 branch advancing to this session commit.
+- Exact final-at-that-refresh SHA `2497eba04edb9e3d2d630924dc5779b0854c1aa8`: Push run `48234987356` was queued; Jobs inspected once showed 9 jobs in progress (no conclusion yet). pull_request run lookup surfaced no run. Combined status contexts empty. No polling and no success claim for this newer SHA.
