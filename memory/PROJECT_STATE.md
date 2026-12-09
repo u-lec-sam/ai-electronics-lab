@@ -4197,3 +4197,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - TI official SPRUIW9C viewer reopened; total 1775 lines, identifies TMS320F280039C at line 0. Chapter 16 TOC only, lines 706–789; headings include ADC configurability, SOC/trigger/acquisition/input model/channel selection, EOC/interrupts, PPB, OSDETECT, power-up, calibration, timing, synchronization, examples and registers. Search Table 16-35 no match; Figure 16-12 and Figure 16-18 searches return TOC-only context. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 actual register field/access/reset/description rows remain NOT RETRIEVED. No guessed URLs/GUIDs, unofficial sources or other MCU families. TRM OPEN / NOT SIGNED OFF.
 - Preserve Korean device-independent ADC education. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live refresh 2026-12-09 — session 41
+
+- Starting PR #3 branch HEAD `70cc49f51d869338a255a67d53e40079e6f92266`; refreshed all 11 refs and PRs. Detailed refs, merge bases, Blob SHAs and evidence are in `memory/SESSION_2026-12-09_LIVE_REFRESH_41.md`.
+- PR #3 Open/Draft/Unmerged, 2,070 ahead / 2 behind, 232 files; PR #4 Open/Draft/Unmerged, 150 ahead / 3 behind, 11 files. No merge/rebase.
+- Starting exact-head Push `48269651088` and pull_request `48269659383` both completed SUCCESS, 9/9 jobs each; Jobs inspected once per run; combined status contexts 0; no polling.
+- TI official SPRUIW9C viewer remains Chapter 16 TOC-only (lines 706–789). Table 16-35 and ADCCTL1 finds have no match; Figure 16-12/16-18 finds are TOC-only. Actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. No guessed URL/GUID, unofficial source or other family. TRM OPEN / NOT SIGNED OFF.
+- Korean device-independent ADC rules reviewed: deterministic bounded errors use conservative absolute-sum; RSS only for zero-mean uncorrelated random RMS; correlated terms require covariance; do not double-count aggregate manufacturer metrics. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
