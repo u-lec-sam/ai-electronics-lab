@@ -4150,3 +4150,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact-head check-runs endpoint returned 18 checks, all `in_progress`, each attached to SHA `49213ab82560b4619e923a2984d95be440e1994b`.
 - Exact-head pull_request workflow-run lookup returned no run. Combined commit-status contexts empty.
 - No polling. This pending result is not success/failure; no CI outcome is transferred from parent SHA `405848163c031dbaed08d52af0d34c9a984e7782`, whose separate Push and pull_request runs both succeeded 9/9.
+
+
+## Live continuation checkpoint — 2026-12-09 — exact head 41d0be05a2d79235b4afc152d8d2ac6645868b3
+
+- All 11 remote branch refs refreshed. Main 3d9c08d701631d4adb2892d56fb4308d08659c0b; PR #3 Open/Draft/Unmerged at 41d0be05a2d79235b4afc152d8d2ac6645868b3, 2,047 ahead / 2 behind, 227 files; PR #4 Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 3 behind, 11 files. No merge/rebase.
+- Exact-head Push run 48246424967 and pull_request run 48246430834 both completed successfully. Each Jobs endpoint inspected once: 9/9 jobs succeeded in each run. No polling.
+- Combined commit status remains pending with zero contexts; keep separate from Actions run conclusions.
+- TI official HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9 now yields 1,775 extracted lines, but Chapter 16 content remains TOC only. Table 16-35 and Figure 16-12 targeted finds did not retrieve rows/artwork. Canonical PDF open returned internal access error. Actual prose, Figures 16-12–16-18, Tables 16-35–16-69 remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Academy 15C §13 adds device-independent Korean error-budget aggregation rules: deterministic bounds sum conservatively; RSS only for zero-mean uncorrelated random terms; covariance for correlated noise; avoid double-counting aggregate manufacturer metrics. Examples are hypothetical.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
