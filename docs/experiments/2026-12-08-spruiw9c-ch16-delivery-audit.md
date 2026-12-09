@@ -560,3 +560,27 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Added the first-order timing-error relation Δi ≈ (di/dt)Δt and a clearly hypothetical numerical example, plus a checklist for cross-module skew, same-module sequential conversions and result-consumption timing.
 - AEL-002 mapping review retains IA=A0, IB=B0, IC=C0 and VBUS=A1 as candidates only. ADC-A0 and ADC-A1 are not assumed simultaneous because they share the ADC-A candidate module. All SOC/trigger/priority/aperture settings remain TBD.
 - No device-specific ADC values inferred and no CAD/firmware/SysConfig changes.
+
+
+## 2026-12-09 — exact-head CI completion and official PDF reader boundary
+
+### Exact HEAD and CI
+- At the beginning of this refresh, PR #3 branch HEAD was 6b0cdc052e79b2c95b24d874c26e27f855ef47d2; it matched the supplied previous final commit. PR #3 was Open/Draft/Unmerged.
+- Exact-head Push run 48192688617 and pull_request run 48192697912 both subsequently reported completed SUCCESS. Each jobs endpoint was inspected once; both runs had all 9/9 jobs successful. The 18 check-runs all reference the exact SHA and all concluded success. Combined status contexts remained empty.
+- The successful KiCad job includes netlist export, hierarchical ERC, conditional DRC when boards exist, disposable-copy C11 library/metadata diagnostics and report upload. Job success is not a claim of physical board validation or zero unconnected pads; use the uploaded reports for those scoped details.
+- No polling; no parent-SHA results inherited.
+
+### Further official TI-only retrieval
+- Reopened the canonical TI PDF in the official document reader: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. The reader now exposes 13,148 extracted lines. Inspection near its end reaches printed pages 177–186 (Chapter 3), not Chapter 16 page 1849. This corrects the older observation that the available extraction stopped around printed page 147; the retrieval boundary moved forward, but still remains far before Chapter 16.
+- Official PDF TOC lines confirm Chapter 16 starts at printed p.1849; §16.3.3 is indexed at p.1857; §16.13.1–16.13.3 at pp.1878–1883; §16.15 ADC registers at p.1891. Official TOC lists Figures 16-12–16-18 at pp.1876–1881 and Tables 16-35–16-69 at pp.1916–1988.
+- TI-only exact searches for ADCCTL1 field rows, ADCSOC0CTL/ACQPS, simultaneous sampling and acquisition-window duration returned TOC/index material, not actual prose or field tables.
+- Screenshot attempts at zero-based PDF pages 1848, 1875 and 1915 returned access errors. Direct page opens at printed pp.1850, 1876 and 1916 likewise failed. No guessed URL/GUID, non-TI source or other MCU family used.
+- Chapter 16 prose, Figure 16-12–16-18 artwork and Table 16-35–16-69 actual field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+
+### Device-independent Academy and AEL-002 review
+- Academy 15A already includes trigger/aperture/result-ready distinctions, Δi ≈ (di/dt)Δt, sequential versus multi-module sampling, and candidate-specific hold points. Added a further explicitly hypothetical timing table and worked example: common trigger receipt at 0 ns, illustrative apertures 40/55/60 ns, A-to-C skew 20 ns; at a purely illustrative 1.5 A/µs slope the first-order mismatch is 30 mA. No example number is an MCU specification or AEL-002 setting.
+- Mapping review: IA=A0, IB=B0, IC=C0 and VBUS=A1 remain candidate-only. VBUS/A1 and IA/A0 share the ADCA candidate module; no simultaneous aperture assumption.
+- All other ADC settings remain TBD: SOC, trigger, priority, module clock/prescale, ACQPS, reference, resolution/mode, interrupt/DMA strategy, sample rate, PWM phase and aperture skew.
+- Preserve SPRSP61C Rev.C Figure 6-45 preconditions; do not generalize SOC0-first beyond same-trigger, no-other-pending/converting-SOC and round-robin-pointer-selects-SOC0 conditions.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN. No SysConfig, firmware, schematic, PCB, BOM or component-value changes.
+
