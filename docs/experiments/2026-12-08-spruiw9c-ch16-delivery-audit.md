@@ -917,3 +917,4 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Therefore no actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. **TRM OPEN / NOT SIGNED OFF.** No register semantics inferred and no non-target MCU source substituted.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge, rebase, force-push or branch deletion.
+undefined
