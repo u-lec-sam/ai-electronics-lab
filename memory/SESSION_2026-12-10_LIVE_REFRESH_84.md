@@ -86,3 +86,11 @@ Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69
 ## Terminal closeout
 
 This file is created on the PR #3 work branch. Append final audit result and next prompt in separate commits, then refresh actual final refs/PRs and exact-head Push/pull_request once each. Inspect each surfaced Jobs endpoint once only; do not poll. Re-fetch all changed files at the final SHA and report their Blob SHAs.
+
+
+## Documentation closeout before continuation prompt
+
+- TI audit append commit: `cdaf6ac5b212305142fdc1857470f68143dae84b`.
+- TI audit appended Blob: `3282b1f5139da6e460ec7d404be7fa1383efebaf`.
+- Session 84 record Blob before this closeout update: `d83ee6368c15bbc3064b0d5fd376f25a1e3606b4`.
+- Exact-head CI evidence in this record applies only to the starting SHA `367c2d89228547d6265bfa8f9c5773f17ac158fe`. Later documentation commits require fresh exact-head CI inspection; no polling.
