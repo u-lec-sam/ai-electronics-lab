@@ -78,3 +78,12 @@ Continue official TI-only retrieval through verified TI delivery routes. If targ
 ## Final verification
 
 Re-fetch this ledger and the operator-loop document at the resulting commit, verify exact Blob SHAs, inspect exact-tip Push and pull_request runs once each, and inspect each surfaced Jobs endpoint once. No polling.
+
+
+## Session 68 persistence and finalization checkpoint
+
+- Session 68 ledger was created in commit `4b22afdc45a7a3ed4a67ca5d917b14341a292f03`; Blob SHA at that checkpoint: `5b92792f4b45c9376d3382b748c48965469077ab`.
+- `docs/ONE_BUTTON_OPERATOR_LOOP.md` was updated in commit `f2ed923dbe6280bb0fabcd7641ed7db0ff307475`; its new Blob SHA: `2710beb1be05e1799ce989c7e94ac0462621f49c`.
+- PR #3 then pointed to `f2ed923dbe6280bb0fabcd7641ed7db0ff307475`; comparison against main: 2,156 ahead / 4 behind, 256 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. All 11 branch refs were refreshed; other branch heads and main unchanged.
+- Exact-tip Push run `48475364365` was pending at one-time lookup; its one Jobs inspection returned zero jobs. Exact-tip pull_request lookup returned no workflow run. Combined status returned no status contexts. No polling; no CI success claim for this SHA.
+- This checkpoint is not the final closeout tip: operator-loop prompt and this ledger closeout are being finalized in a subsequent commit. Recheck exact-tip workflows for the resulting final SHA.
