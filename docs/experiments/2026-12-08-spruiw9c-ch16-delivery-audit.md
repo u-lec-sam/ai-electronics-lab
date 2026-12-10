@@ -830,3 +830,10 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - A direct PDF screenshot request for PDF page index 1875 returned Internal Error / inaccessible (web ref `turn420272view0`).
 - Therefore actual Chapter 16 prose remains NOT RETRIEVED; Figures 16-12–16-18 artwork remains NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TOC/caption metadata is locator evidence only, not technical evidence.
 - No other MCU family, unofficial mirror, guessed GUID/URL, datasheet or Driverlib substitute used. No register semantics inferred. **TRM OPEN / NOT SIGNED OFF.**
+
+## Session 70 — TI regional-host retry (2026-12-10)
+
+- Re-opened the official TI regional PDF URL for the same document/revision: https://www.ti.com.cn/cn/lit/ug/spruiw9c/spruiw9c.pdf. TI parser reports SPRUIW9C, October 2021–Revised March 2024, but returns 10,116 extracted lines whose body remains before Chapter 16.
+- Direct official TI regional PDF open with printed page 1916 anchor returned an access/internal error. The TI search result turn596829search1 exposes Table 16-35–16-69 names and page locators only; it does not expose the field rows.
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows were retrieved. This retry adds no technical ADC evidence and does not change the engineering disposition.
+- Status remains TRM OPEN / NOT SIGNED OFF. No register semantics, reset values, access types, trigger selections, ACQPS values, or ADC timings inferred. Official TI sources only; no other MCU family or unofficial copy substituted.
