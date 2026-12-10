@@ -2003,3 +2003,8 @@ Continue AI Electronics Lab autonomously from actual live GitHub HEAD 7b3d5812fa
 - 상세 절차와 한계: [Operator response preflight](OPERATOR_RESPONSE_PREFLIGHT.md).
 
 - **회귀 테스트의 정확한 문구:** 실제 동작하는 별도 대화형 컨트롤을 제공하며, 일반 텍스트, 마크다운 링크로 대체하지 않는다. 캡처 응답의 사전 검증 절차는 `docs/OPERATOR_RESPONSE_PREFLIGHT.md`를 따른다.
+
+
+## Response control source-contract hardening — 2026-12-11
+
+The response preflight now scopes `const` prompt declarations to the same balanced `{@body}` directive rather than accepting a declaration found after an earlier body opener. One new negative fixture rejects a prompt variable declared only in a different body directive. The self-test now covers one valid and six invalid cases. This is a static-source safeguard only; it cannot inspect the ChatGPT host renderer or prove that a mobile click was delivered. Preserve actual adjacent Run next task / Copy for new chat controls in every substantive response.
