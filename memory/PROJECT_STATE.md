@@ -4322,3 +4322,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Live PR #3 HEAD remained `5739f2bcacfccc5a1dc88567b226829b8bed1697`; exact-head PR Jobs endpoint returned 9/9 success. Push Jobs endpoint returned 7/9 success and 2/9 in progress at the one-time inspection; top-level workflow runs still said in_progress. No polling or cross-SHA transfer.
 - Official TI SPRUIW9C Rev.C PDF targeted search returned TOC metadata only; actual Chapter 16 text, figures and register field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Full branch/PR/Blob SHA snapshot and retrieval notes: `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`.
+
+
+## Live GitHub closeout — 2026-12-10 session 49
+
+- PR #3 live HEAD at refresh: `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`; main `670d1aefef45288d979c5098a2c32565781b1bde`; PR #3 Open/Draft/Unmerged, 2,126 ahead / 4 behind, 241 changed files. PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind, 11 files. All 11 branch refs and 18 active Blob SHAs are in `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md` (session 49 addendum).
+- Exact SHA `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`: Push run 48433278083 success 9/9; pull_request run 48433286448 success 9/9; each Jobs endpoint inspected once; combined status contexts zero; no polling. This evidence is not transferable to later documentation commits.
+- Official TI SPRUIW9C Rev.C retrieval still yields only TOC metadata for Chapter 16; direct p.1916 open and screenshot p.1848 failed. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, Tables 16-35–16-69 register field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
