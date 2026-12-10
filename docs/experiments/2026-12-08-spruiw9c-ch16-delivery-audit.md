@@ -979,3 +979,12 @@ undefined
 - Session 84 record: `memory/SESSION_2026-12-10_LIVE_REFRESH_84.md`.
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-10 — verified TI HTML document-viewer route (content still incomplete)
+
+- Opened the official TMS320F280039 product page: https://www.ti.com/product/TMS320F280039. Its Technical documentation table identifies the exact *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (Rev. C)* as a User guide dated 2024-03-28 and exposes an HTML link (web evidence: turn102639view0, lines 276–284).
+- Followed the actual HTML link (link 42) rather than guessing a document slug. The verified official route is https://www.ti.com/document-viewer/lit/html/SPRUIW9 (web evidence: turn525292view0). The viewer identifies SPRUIW9C, October 2021–March 2024, and the F28003x device family.
+- The HTML text extraction exposes the Chapter 16 table of contents, including sections 16.1–16.15 and page locators 1849 onward (turn942992view0, lines 706–789; also turn461021view0, lines 745–789). It does not expose actual Chapter 16 body text, figure artwork, or register tables in the retrieved text. Find for “Table 16-35” returned no matching text (turn461021view2); “Figure 16-12” only surfaced the TOC context (turn461021view3).
+- This is a real improvement in source-route discovery, but it is not delivery of the required content. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 complete field/access/reset/description rows remain **NOT RETRIEVED**. **TRM OPEN / NOT SIGNED OFF.** Do not infer register semantics or substitute Driverlib/datasheet content.
+- Next retrieval attempt: use only the verified TI viewer and its actual document navigation/resources to obtain chapter-specific body content; do not fabricate query parameters, GUIDs, or alternate endpoints. Keep all ADC candidates and safety holds unchanged.
