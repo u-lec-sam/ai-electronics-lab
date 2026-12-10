@@ -61,7 +61,9 @@
 - 개선 사항이 없으면 위 세 문구와 개선하기 버튼을 생략한다.
 - 정상 이어가기 동작은 `Run next task`와 `Copy for new chat`으로 유지한다. 두 버튼은 동일한 canonical continuation prompt를 사용한다.
 - 개선하기 동작은 바로 위에 표시한 개선 범위만 현재 대화에 제출한다.
-- **응답 렌더링 합격 조건:** 모든 실질적 응답의 마지막에는 `Run next task`와 `Copy for new chat`을 실제 동작하는 별도 대화형 컨트롤로 렌더링한다. 두 컨트롤을 설명 문장, 일반 텍스트, 마크다운 링크로 대체하지 않는다. 첫 컨트롤은 canonical prompt를 현재 대화에 제출하고, 두 번째는 바이트 단위로 동일한 prompt 문자열을 복사한다. 최종 응답을 보내기 전에 두 컨트롤의 존재와 각 동작을 점검한다.
+- **개선 버튼의 조건부 렌더링도 사전 검사한다. `개선 필요:`, `개선 효과:`, `영향 범위:`를 제시했다면 같은 최상위 `{@body}`에서 선언한 개선 전용 prompt를 사용하는 실제 `개선하기` 버튼이 있어야 한다. 개선 버튼만 단독으로 있거나 설명만 있고 버튼이 없는 응답은 실패다. 검증기 self-test와 repository contract는 개선 없음/개선 있음의 정상 fixture 및 버튼 누락·설명 누락·미선언 prompt·잘못된 action 부정 fixture를 모두 실행한다.
+
+응답 렌더링 합격 조건:** 모든 실질적 응답의 마지막에는 `Run next task`와 `Copy for new chat`을 실제 동작하는 별도 대화형 컨트롤로 렌더링한다. 두 컨트롤을 설명 문장, 일반 텍스트, 마크다운 링크로 대체하지 않는다. 첫 컨트롤은 canonical prompt를 현재 대화에 제출하고, 두 번째는 바이트 단위로 동일한 prompt 문자열을 복사한다. 최종 응답을 보내기 전에 두 컨트롤의 존재와 각 동작을 점검한다.
 
 - **기계 사전 검사:** `docs/OPERATOR_RESPONSE_PREFLIGHT.md`의 계약을 따른다. 최상위 `{@body}`에 canonical prompt 변수를 하나 정의하고, 두 버튼 action이 같은 변수를 사용해야 한다. 캡처한 DIL 원문은 `python scripts/validate_operator_response.py <response.dil>`로 검사할 수 있으며 CI는 검증기 self-test의 정상 1개/부정 5개 fixture를 실행한다.
 - **증거 수준 구분:** 검증기 self-test 통과는 검증기 동작만 증명한다. 캡처한 응답의 source 검사 통과는 그 응답 원문만 증명한다. 실제 ChatGPT 호스트 렌더링과 클릭 성공은 별도 증거 없이는 주장하지 않는다. GitHub CI가 실시간 ChatGPT 메시지 UI를 직접 관찰한다고 가장하지 않는다.
