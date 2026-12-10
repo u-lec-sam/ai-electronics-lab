@@ -283,3 +283,14 @@ The initial response validator used a broad regular expression beginning at any 
 The validator now scans each individual `{@body ...}` directive with balanced-brace tracking and ignores braces inside quoted strings and comments before collecting its `const` declarations. A new negative fixture places the prompt declaration in a separate body directive and must be rejected. The self-test now has one positive and six negative fixtures; the repository contract unittest carries the same regression.
 
 This remains static source validation, not a complete DIL/JavaScript parser and not host-renderer evidence. CI success establishes the tested contract and fixtures only. Keep the separate evidence levels: CI fixture PASS, captured-response source PASS, and directly observed host rendering/click delivery.
+
+
+## 2026-12-11 follow-up — enforce a single response body directive
+
+The first balanced-body parser still accepted the new negative fixture because it collected declarations from every separate `{@body}` directive into one set. The test correctly exposed that the validator did not distinguish a single canonical prompt scope from multiple independent body directives.
+
+The response source contract is now deliberately stricter: exactly one top-level `{@body}` directive is permitted for the dual-control response, and the canonical prompt const must be declared inside it. Multiple body directives are rejected as ambiguous. The original cross-body negative fixture now exercises this rule without weakening its assertion.
+
+CI diagnosis: the earlier commit-filtered workflow-run query returned no runs, but the repository-wide Actions runs collection did contain both exact-SHA runs. Push `48673816370` and pull_request `48673823725` both failed in the repository unittest step, before the response self-test. The failing assertion was the new cross-body negative case being accepted. Use the Actions runs collection as a cross-check when the commit-filter endpoint yields an empty result; an empty filtered response is not proof that no run exists.
+
+Do not mark the fix complete until a new exact-SHA Push and pull_request run executes the repository regression and response self-test.
