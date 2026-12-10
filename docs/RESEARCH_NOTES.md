@@ -138,3 +138,13 @@ DGM 벤치마크 동작에 대한 후속 비판 분석은 벤치마크 점수만
 - Therefore no actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. **TRM OPEN / NOT SIGNED OFF.** No register semantics inferred and no non-target MCU source substituted.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge, rebase, force-push or branch deletion.
+
+
+## 2026-12-10 Session 79 — TI official-source retry
+
+- Re-ran targeted searches restricted to the official `ti.com` SPRUIW9C Rev.C PDF. Search results `turn350620search1` and `turn350620search2` reproduce only the Chapter 16 table-of-contents index: Table 16-35 ADCCTL1 (printed p.1916) through Table 16-69 ADCEVTSEL (printed p.1988), with intervening table titles/page locators. They do not expose field rows, access codes, reset values or descriptions.
+- Official result `turn350620search3` exposes only figure-index captions and printed page locators for Figures 16-12–16-18 (pp.1876–1881); no artwork or timing traces. Direct page opens against the official PDF at printed pages 1916, 1876 and 1988 failed (`turn185797view0/1/2`).
+- Queries for ADCCTL1/ADCCTL2/ADCSOC0CTL/ADCEVTSEL did not return target-family register tables. Results from F2837xD/S, F280015x, F280013x or any other family were explicitly excluded; no cross-family substitution.
+- Delivery status unchanged: actual Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain **NOT RETRIEVED**. **TRM OPEN / NOT SIGNED OFF**; no register semantics inferred. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only and all remaining ADC configuration TBD.
+- Exact PR #3 HEAD `a9cac5d3912c7951804ce5d82dd23f84345df280`: Push run `48489550014` completed 9/9 success; pull_request run `48489557667` had 8 success and `resistive-zero-event-mna-compare` in progress at its one Jobs inspection. No polling.
+- **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge, rebase, force-push or branch deletion.
