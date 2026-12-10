@@ -4330,3 +4330,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact SHA `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`: Push run 48433278083 success 9/9; pull_request run 48433286448 success 9/9; each Jobs endpoint inspected once; combined status contexts zero; no polling. This evidence is not transferable to later documentation commits.
 - Official TI SPRUIW9C Rev.C retrieval still yields only TOC metadata for Chapter 16; direct p.1916 open and screenshot p.1848 failed. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, Tables 16-35–16-69 register field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Live GitHub closeout — 2026-12-10 session 50
+
+- PR #3 live HEAD: `339226a3df1ccb06bda12cd8e454f9dcb2d8ac04`; main `670d1aefef45288d979c5098a2c32565781b1bde`; PR #3 Open/Draft/Unmerged, 2,129 ahead / 4 behind. PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind.
+- Requested prior SHA `b018f32f5a134f7749383e7a6c744cda43137972`: Push 48433148746 and pull_request 48433159269 now completed cancelled; one Jobs inspection each, Push 4/9 success and 5/9 cancelled; PR 4/9 success and 5/9 cancelled. Combined status contexts zero.
+- Actual live SHA `339226a3df1ccb06bda12cd8e454f9dcb2d8ac04`: Push 48438548481 and pull_request 48438558735 completed success; one Jobs inspection each, 9/9 jobs success for both. Combined status contexts zero. No polling; no cross-SHA transfer.
+- All 11 refs, active document Blob SHAs, and TI retrieval evidence: `memory/SESSION_2026-12-10_LIVE_REFRESH_50.md`.
+- TI Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 register rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF. ADC and safety constraints unchanged.
