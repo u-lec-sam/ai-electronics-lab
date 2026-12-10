@@ -39,7 +39,7 @@ cat path/to/response.dil | python scripts/validate_operator_response.py -
 - 두 버튼 중 하나가 없거나 중복됨
 - 버튼 라벨만 있고 해당 Host action이 없음
 - Run과 Copy가 서로 다른 prompt 변수를 사용함
-- prompt 변수가 해당 버튼 action과 무관한 다른 `{@body}` 블록에만 선언됨
+- prompt 변수가 여러 `{@body}` 블록이 존재하거나, prompt 변수가 버튼 action과 무관한 다른 블록에만 선언됨
 - prompt 변수가 어떤 `{@body}` 블록에도 선언되지 않음
 
 검증기 자체는 정상 fixture 하나와 누락·잘못된 동작·prompt 불일치·미선언·중복·다른 `{@body}` 블록 선언의 여섯 부정 fixture를 실행한다.
