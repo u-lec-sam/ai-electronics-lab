@@ -806,3 +806,17 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Tables 16-35–16-69 remain TOC-confirmed locator metadata only, not field contents: lines 5278–5312 in `turn805707view1`.
 - Actual Chapter 16 prose, actual artwork for Figures 16-12–16-18, and the field/access/reset/description rows of Tables 16-35–16-69 remain **NOT RETRIEVED**. The PDF parser's truncation boundary is before Chapter 16. No claims from other MCU families or unofficial mirrors are imported.
 - Disposition remains **TRM OPEN / NOT SIGNED OFF**. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+
+
+## 2026-12-10 — TI HTML viewer re-open and exact-content search (Session 64)
+
+- Re-opened the exact official TI HTML viewer: https://www.ti.com/document-viewer/lit/html/SPRUIW9. The page identifies SPRUIW9C, October 2021–March 2024, and includes TMS320F280039C in the supported-device list (official TI viewer extraction, web ref `turn317547view0`, line 0).
+- The same official viewer extraction has 1,775 lines. Chapter 16 appears only as navigation entries at lines 706–789: §16.3.3 ADC Acquisition (Sample and Hold) Window, §16.3.4 ADC Input Models, §16.12 ADC Timings, §16.13 Additional Information, and §16.15 ADC Registers (web ref `turn317547view0`). These are TOC entries, not section body text.
+- Targeted exact-text find on the official viewer:
+  - `ADCCTL1 Register Field Descriptions`: no matching text (web ref `turn153907view0`).
+  - `ADCSOC0CTL Register Field Descriptions`: no matching text (web ref `turn153907view1`).
+  - `Figure 16-12`: result only showed TOC surroundings, no artwork or caption/body (web ref `turn153907view2`).
+- Official TI-domain PDF searches for ADCCTL1/ADCSOC0CTL field descriptions returned no matching SPRUIW9C Chapter 16 register rows. Search results from different TI MCU-family manuals and other non-target documents were rejected and not used. The official F28003x Driverlib API guide and F28003x datasheet are not substitutes for the requested TRM pages.
+- No undocumented viewer GUID, section URL, asset path or query token was guessed. No other MCU family or unofficial source was used.
+- **Evidence disposition:** official document identity/revision and Chapter 16 TOC metadata verified; actual Chapter 16 prose NOT RETRIEVED; Figures 16-12–16-18 artwork NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows NOT RETRIEVED. **TRM OPEN / NOT SIGNED OFF.**
+- Engineering state unchanged: IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
