@@ -79,3 +79,14 @@ At exact SHA `5d21fcbfaffdac9ccc81d8604ec384d57e00263f`:
 - Exact-head CI for `9d224735427f7ed14b8c3a5327cf340fc51b5658`: Push run `48495656450` queued at run lookup; one Jobs inspection showed all 9 jobs in_progress. pull_request run `48495664851` pending; one Jobs inspection showed all 9 jobs in_progress. No polling; final SHA CI pass not established yet.
 - The previous exact SHA `5d21fcbfaffdac9ccc81d8604ec384d57e00263f` did complete Push `48493078309` and pull_request `48493085324` successfully, with 9/9 jobs in each. This result does not transfer to final SHA.
 - Session 82 audit append commit `28507b5c11e8cfeaeb7cb65f670be460586d71d1`; Session 82 record creation commit `19eba9c5ba6d201d2e40880af57d1042a01e7629`; next prompt creation commit `9d224735427f7ed14b8c3a5327cf340fc51b5658`. This closeout update will create another HEAD; refresh the prompt and exact-head CI after the update.
+
+
+## Final closeout after Session 82 prompt update
+
+- Final closeout HEAD before this addendum: `253756a9b33dcde29f5c9faf1a30295093f3519f`; main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- All 11 refs rechecked: PR #3 `253756a9b33dcde29f5c9faf1a30295093f3519f`; ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`; main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- PR #3 Open/Draft/Unmerged: 2,224 ahead / 4 behind, 284 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged: HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact-head CI for `253756a9b33dcde29f5c9faf1a30295093f3519f`: Push `48495740215` queued; one Jobs inspection showed 5 in_progress / 4 queued. pull_request `48495748210` queued; one Jobs inspection showed all 9 jobs in_progress. No polling; final SHA CI pass not established.
+- Previous SHA `5d21fcbfaffdac9ccc81d8604ec384d57e00263f` Push `48493078309` and pull_request `48493085324` both completed success, 9/9 jobs each; no transfer to newer commits.
+- Session 82 record Blob before this update: `5f38ce12c49f17295422dc5b17e85cea71064f85`; next prompt Blob before update: `696b31161a261f1dc05e566386f25424513519ec`; TI audit final Blob: `b618a5f8483b6372ccee00ef60e0fe9c0d1055a0`.
+- This session-record addendum creates a new commit; update the next-task prompt and refresh exact-head CI one final time after that prompt update.
