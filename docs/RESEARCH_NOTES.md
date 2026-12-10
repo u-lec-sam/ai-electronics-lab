@@ -59,3 +59,13 @@ DGM 벤치마크 동작에 대한 후속 비판 분석은 벤치마크 점수만
 - TI-only retry: official regional TI-hosted PDF URL for SPRUIW9C Rev.C (ti.com.cn) was opened; parser returned 10,116 lines but its extracted body remains in early chapters and not Chapter 16. Direct open at printed p.1916 failed. Official TI search result still exposes Table 16-35–16-69 names/page locators only. No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or register field/access/reset/description rows retrieved. Keep TRM OPEN / NOT SIGNED OFF; no settings inferred.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety unchanged: NO-CHARGE / NO STACK / NO POWER. No assembly, routing, energization, motor drive, flashing, HIL, hardware tests, local-device access or external contact.
+
+## 2026-12-10 — Session 71 exact-head CI and TI PDF parser-boundary check
+
+- Live PR #3 branch and main were re-read: PR #3 head f47babadbf55ba4021f2a0b0ca522faaab6ffdc1; main 670d1aefef45288d979c5098a2c32565781b1bde. All 11 branch refs and active document Blob SHAs were refreshed.
+- Exact-head Push run 48482446666 and pull_request run 48482449732 now both report completed SUCCESS on the exact same SHA f47babadbf55ba4021f2a0b0ca522faaab6ffdc1. Each Jobs endpoint inspected once: 9/9 jobs SUCCESS for both workflows. This closes the pending status reported in Session 70; no polling.
+- Official TI SPRUIW9C Rev.C primary PDF now opens in the web document parser as ref turn435605view0 with 13,041 extracted lines. However, opening at parser line 12,880 (turn509465view0) shows printed pages 193–200 and Chapter 3 §3.16.3.11 CLBCLKCTL. The parser output ends at printed page 200; it still does not include Chapter 16 printed pages 1849–2026. This is a parser coverage limit, not new ADC evidence.
+- TI TOC still locates Table 16-35 at printed p.1916 and Table 16-51 at p.1951 (turn195175view0 and turn195175view3); these remain TOC rows only. A direct official PDF open with #page=1916 returned an access/internal error (turn446724view0).
+- Therefore actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Keep TRM OPEN / NOT SIGNED OFF; do not infer register semantics, reset values, access types, triggers, ACQPS or timings.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. No assembly, routing, energization, motor drive, flashing, HIL, hardware tests, local-device access or external contact.
