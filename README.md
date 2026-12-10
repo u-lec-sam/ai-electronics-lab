@@ -8,7 +8,7 @@ At the start of every substantive lab session, ChatGPT refreshes and reads the c
 
 The improvement target includes both engineering artifacts and the agent scaffold that produces them: retrieval, memory, procedures, tools, CI, and evaluation. This does not modify the hosted ChatGPT model weights.
 
-**Low-effort operation:** ChatGPT chooses and performs the next safe task, maintains one prioritized next action, and ends substantive progress reports with one **Run next task** button. The button resumes work only when pressed; it is not a background daemon. See [One-Button Operator Loop](docs/ONE_BUTTON_OPERATOR_LOOP.md).
+**Low-effort operation:** ChatGPT chooses and performs the next safe task, maintains one prioritized next action, and ends substantive progress reports with both a **Run next task** button and a **Copy for new chat** button. The first resumes work only when pressed; the second copies the same continuation prompt for use in a new conversation. See [One-Button Operator Loop](docs/ONE_BUTTON_OPERATOR_LOOP.md).
 
 See:
 - [Architecture](docs/ARCHITECTURE.md)
@@ -44,3 +44,7 @@ Minimize user effort. The agent should perform repository research, file editing
 ## Public repository warning
 
 All committed files and history are public. Never commit credentials, private data, or proprietary material without redistribution permission.
+
+## Branch state and persistence
+
+A verified feature-branch commit is durable on that branch; it is not part of `main` until integrated. See [Branch State and Persistence Boundary](docs/BRANCH_STATE_AND_PERSISTENCE.md) for live-ref comparison, PR divergence, and the integration constraints.
