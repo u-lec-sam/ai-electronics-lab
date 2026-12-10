@@ -69,3 +69,12 @@ At exact SHA `97972cd60731ee428ec86189d76d160cdbdbd34f`:
 ## Safety
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. No merge, rebase, force-push or branch deletion.
+
+
+## Final closeout after Session 80 writes
+
+- Final PR #3 branch HEAD: `6cab4918b2d5a7f1e83ca89d077bdbda7c317510`; `main` remains `670d1aefef45288d979c5098a2c32565781b1bde`.
+- All 11 refs refreshed after writes: PR #3 branch `6cab4918b2d5a7f1e83ca89d077bdbda7c317510`; ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`; main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- Final PR #3 comparison: 2,212 ahead / 4 behind, 280 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #3 Open/Draft/Unmerged. PR #4: 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; Open/Draft/Unmerged.
+- Exact final-head CI lookup at `6cab4918b2d5a7f1e83ca89d077bdbda7c317510`: Push run `48492299472` pending; its one Jobs inspection returned an empty list. No pull_request run surfaced. No polling. CI pass is NOT established for final SHA.
+- Final-head verified Blob SHAs: research notes `b9e175cc5d32ead8c10ab64e0d3ab766860745c5`; TI delivery audit `c4fe6d4ac90881a8433c3e249e990151b568bbb6`; this session record Blob will be refreshed after this addendum; next prompt Blob will be refreshed after its update.
