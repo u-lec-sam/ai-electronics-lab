@@ -69,3 +69,13 @@ At exact SHA `5d21fcbfaffdac9ccc81d8604ec384d57e00263f`:
 ## Safety
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Final closeout after Session 82 prompt commit
+
+- Final verified PR #3 HEAD at closeout: `9d224735427f7ed14b8c3a5327cf340fc51b5658`; main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- All 11 refs re-refreshed: PR #3 branch `9d224735427f7ed14b8c3a5327cf340fc51b5658`; ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`; main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- PR #3 Open/Draft/Unmerged: 2,222 ahead / 4 behind, 284 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged: HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact-head CI for `9d224735427f7ed14b8c3a5327cf340fc51b5658`: Push run `48495656450` queued at run lookup; one Jobs inspection showed all 9 jobs in_progress. pull_request run `48495664851` pending; one Jobs inspection showed all 9 jobs in_progress. No polling; final SHA CI pass not established yet.
+- The previous exact SHA `5d21fcbfaffdac9ccc81d8604ec384d57e00263f` did complete Push `48493078309` and pull_request `48493085324` successfully, with 9/9 jobs in each. This result does not transfer to final SHA.
+- Session 82 audit append commit `28507b5c11e8cfeaeb7cb65f670be460586d71d1`; Session 82 record creation commit `19eba9c5ba6d201d2e40880af57d1042a01e7629`; next prompt creation commit `9d224735427f7ed14b8c3a5327cf340fc51b5658`. This closeout update will create another HEAD; refresh the prompt and exact-head CI after the update.
