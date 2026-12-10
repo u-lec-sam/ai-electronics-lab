@@ -69,3 +69,13 @@ DGM 벤치마크 동작에 대한 후속 비판 분석은 벤치마크 점수만
 - Therefore actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Keep TRM OPEN / NOT SIGNED OFF; do not infer register semantics, reset values, access types, triggers, ACQPS or timings.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - NO-CHARGE / NO STACK / NO POWER. No assembly, routing, energization, motor drive, flashing, HIL, hardware tests, local-device access or external contact.
+
+
+## 2026-12-10 — Session 72 live refresh and TI parser re-check
+
+- Live PR #3 head remained `054fc47711279d15705bc52ffc38f18df10eb48f`; main remained `670d1aefef45288d979c5098a2c32565781b1bde`. All 11 refs, PR #3/#4, and active document Blob SHAs were refreshed.
+- PR #3 remains Open/Draft/Unmerged (2,174 ahead / 4 behind, 262 files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`). PR #4 remains Open/Draft/Unmerged (150 ahead / 5 behind, 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`).
+- Exact-head Push run `48483667903` and pull_request run `48483670698` both target `054fc477...` and run metadata reports completed SUCCESS. Each Jobs endpoint was inspected once: Push 9/9 SUCCESS; PR run returned 9 jobs but one (`pwr-model-validation`) still showed `in_progress` while the run metadata was completed SUCCESS. Preserve this API snapshot inconsistency; no polling.
+- Re-opened the canonical TI SPRUIW9C Rev.C PDF. The parser now exposes 13,287 total lines; exact find locates the Table 16-35–16-69 and Figure 16-12–16-18 TOC/caption entries (web refs `turn911874view0`, `turn299873view0`, `turn299873view1`, `turn299873view2`). These are locator-only entries. Screenshot request for PDF page index 1918 returned inaccessible/internal error (`turn500507view0`).
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. The PDF parser's larger extracted line count does not prove target page coverage. Keep **TRM OPEN / NOT SIGNED OFF**; infer no register semantics, reset/access values, trigger sources, ACQPS or ADC timing.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
