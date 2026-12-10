@@ -847,3 +847,12 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 register field/access/reset/description rows were retrieved. This is an extraction coverage limitation, not a technical conclusion.
 - Status remains **TRM OPEN / NOT SIGNED OFF**. No register semantics, reset values, access types, trigger selections, ACQPS values, or ADC timings inferred. Official TI source only.
 - Exact final repository SHA f47babadbf55ba4021f2a0b0ca522faaab6ffdc1 Push CI run 48482446666 and pull_request run 48482449732 are now completed SUCCESS, 9/9 jobs each. This supersedes Session 70's pending observation for that same SHA.
+
+
+## Session 72 — Official TI PDF parser re-check (2026-12-10)
+
+- Re-opened canonical official TI PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (web ref `turn911874view0`). Parser reported 13,287 total lines.
+- Exact finds expose TOC/caption locators for Table 16-35–16-69 and Figures 16-12–16-18 (refs `turn299873view0`, `turn299873view1`, `turn299873view2`). They remain TOC metadata only; no target register-field rows or figure artwork were surfaced.
+- A screenshot request for PDF page index 1918 failed with an inaccessible/internal error (ref `turn500507view0`). The larger line count is not evidence that printed pages 1849–2026 were extracted.
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. No alternate MCU family, unofficial source, guessed URL/GUID, or inferred register setting used.
+- **Disposition unchanged: TRM OPEN / NOT SIGNED OFF.** IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
