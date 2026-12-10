@@ -2313,3 +2313,13 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - **Evidence classification:** OFFICIAL_SOURCE_IDENTITY_AND_TOC_ONLY. No target Chapter 16 prose, figure artwork or register field rows retrieved. TOC is not evidence of bit positions, access types, reset values, descriptions or timing semantics.
 - **Rejected:** Search results from other MCU families, unofficial copies, and adjacent F28003x datasheet/Driverlib collateral as substitutes for TRM body pages. No guessed section GUID, asset URL or viewer route.
 - **Disposition:** **TRM OPEN / NOT SIGNED OFF**. Preserve candidate-only channel mapping and all existing engineering holds. No device-specific ADC configuration inferred.
+
+
+## 2026-12-10 — Session 65 official PDF extraction retry
+
+- Re-opened the canonical TI official PDF from TI's own search result: `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` (web ref `turn742371view0`). Document identity is SPRUIW9C, revised March 2024; extracted PDF has 10,361 lines.
+- This extraction exposes Chapter 16 TOC locator entries (including ADC acquisition, input models, ADC timings, and register table titles) at lines 577–588 and 2,420–2,477. Exact find results for `ADCCTL1 Register Field Descriptions` and `ADCSOC0CTL Register Field Descriptions` still land only on TOC rows (web refs `turn381340view0`, `turn381340view1`); Figure 16-12 find returns caption-index rows only (web ref `turn381340view2`).
+- Opened the end of the extraction: it stops at printed page 200 / Chapter 3 §3.16.3.11 CLBCLKCTL (web ref `turn439371view0`, lines 10292–10360). It does not include Chapter 16 body pages.
+- A direct PDF screenshot request for PDF page index 1875 returned Internal Error / inaccessible (web ref `turn420272view0`).
+- Therefore actual Chapter 16 prose remains NOT RETRIEVED; Figures 16-12–16-18 artwork remains NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TOC/caption metadata is locator evidence only, not technical evidence.
+- No other MCU family, unofficial mirror, guessed GUID/URL, datasheet or Driverlib substitute used. No register semantics inferred. **TRM OPEN / NOT SIGNED OFF.**
