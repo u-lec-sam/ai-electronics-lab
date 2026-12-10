@@ -867,3 +867,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Direct official regional PDF open at #page=1916 failed (ref `turn891959view0`); screenshot of PDF page index 1915 also failed (ref `turn319851view0`). Parser extraction remains incomplete despite the larger line count; Chapter 16 body is not present.
 - Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. **TRM OPEN / NOT SIGNED OFF.** No register semantics, reset/access values, trigger sources, ACQPS or ADC timing inferred. No other MCU family or unofficial source used.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER.**
+
+
+## Session 74 — Canonical TI PDF TOC and exact-head CI refresh (2026-12-10)
+
+- Canonical TI result for SPRUIW9C Rev.C (web ref `turn704074search24`) exposes Figure 16-12–16-18 captions and page locators: early interrupt p.1876; late interrupt p.1877; basic synchronous operation p.1878; multiple trigger sources p.1879; uneven SOC synchronous and asynchronous trigger-overflow p.1880; synchronous non-overlapping conversions p.1881. Captions only; artwork not retrieved.
+- Canonical TI result `turn704074search25` exposes Table 16-35–16-69 names and page locators. It identifies ADCCTL1 at p.1916, ADCCTL2 p.1918, ADCBURSTCTL p.1919, interrupt/SOC control tables through ADCEVTSEL p.1988; this is TOC content only, not actual register field rows.
+- Canonical parser ref `turn139139view0` reports 13,287 lines, beginning with the Table of Contents. Exact finds `turn643415view0`, `turn643415view2`, `turn643415view3` surfaced TOC entries only. Direct page-1916 open failed (`turn629885view0`). Actual Chapter 16 prose, figures, and register field/access/reset/description rows remain NOT RETRIEVED.
+- **TRM OPEN / NOT SIGNED OFF.** Do not infer register semantics, reset/access values, trigger sources, ACQPS or timing. Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Exact live SHA `45f857c257e85480a5ff5b1d4d703c7f91620133`: Push run `48486562302` pending; its one Jobs inspection returned zero jobs. pull_request run `48486569486` in_progress; one Jobs inspection returned 9 jobs, 7 completed SUCCESS and `scaffold` + `resistive-zero-event-mna-compare` in_progress. No polling.
+- **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
