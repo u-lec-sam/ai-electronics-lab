@@ -2008,3 +2008,8 @@ Continue AI Electronics Lab autonomously from actual live GitHub HEAD 7b3d5812fa
 ## Response control source-contract hardening — 2026-12-11
 
 The response preflight now scopes `const` prompt declarations to the same balanced `{@body}` directive rather than accepting a declaration found after an earlier body opener. One new negative fixture rejects a prompt variable declared only in a different body directive. The self-test now covers one valid and six invalid cases. This is a static-source safeguard only; it cannot inspect the ChatGPT host renderer or prove that a mobile click was delivered. Preserve actual adjacent Run next task / Copy for new chat controls in every substantive response.
+
+
+## CI false-negative diagnosis and single-body source contract — 2026-12-11
+
+The commit-filtered Actions lookup returned an empty list for the latest response commit, but the repository-wide Actions run list showed exact-SHA Push `48673816370` and pull_request `48673823725`; both failed. Their scaffold jobs failed in the repository unittest before the response validator self-test. The failing negative fixture was accepted because declarations from multiple `{@body}` blocks were combined. The validator now requires exactly one top-level `{@body}` directive for the dual-control response. Verify the new exact SHA with both event types; do not interpret an empty commit-filtered result as proof that no workflow ran.
