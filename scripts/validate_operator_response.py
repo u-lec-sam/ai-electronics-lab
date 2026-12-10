@@ -24,18 +24,20 @@ BODY_START = "{@body"
 CONST_DECLARATION = re.compile(r"\bconst\s+([A-Za-z_]\w*)\s*=")
 
 
-def _body_declarations(source: str) -> set[str]:
+def _body_declarations(source: str) -> tuple[set[str], int]:
     """Collect const names declared inside each individual DIL @body directive.
 
     Scan balanced braces while ignoring quoted strings and comments so a closing
     brace inside prompt text cannot join separate @body directives.
     """
     declarations = set()
+    body_count = 0
     cursor = 0
     while True:
         start = source.find(BODY_START, cursor)
         if start < 0:
             break
+        body_count += 1
         index = start + len(BODY_START)
         body_start = index
         depth = 1
@@ -78,7 +80,7 @@ def _body_declarations(source: str) -> set[str]:
             cursor = index
         else:
             break
-    return declarations
+    return declarations, body_count
 
 
 def _button_blocks(source: str) -> list[str]:
@@ -102,7 +104,11 @@ def validate_response(source: str) -> list[str]:
     """Return contract violations; an empty list means the source passes."""
     errors = []
     blocks = _button_blocks(source)
-    declarations = _body_declarations(source)
+    declarations, body_count = _body_declarations(source)
+    if body_count != 1:
+        errors.append(
+            f"expected exactly one top-level {{@body}} directive for the canonical prompt; found {body_count}"
+        )
 
     for label, action_pattern in ACTION.items():
         matching = [block for block in blocks if label in block]
