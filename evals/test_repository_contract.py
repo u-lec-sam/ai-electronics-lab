@@ -695,6 +695,8 @@ class RepositoryContractTests(unittest.TestCase):
             "개선 사항이 없으면",
             "Run next task",
             "Copy for new chat",
+            "실제 동작하는 별도 대화형 컨트롤",
+            "일반 텍스트, 마크다운 링크로 대체하지 않는다",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, operator)
