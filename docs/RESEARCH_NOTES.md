@@ -79,3 +79,11 @@ DGM 벤치마크 동작에 대한 후속 비판 분석은 벤치마크 점수만
 - Re-opened the canonical TI SPRUIW9C Rev.C PDF. The parser now exposes 13,287 total lines; exact find locates the Table 16-35–16-69 and Figure 16-12–16-18 TOC/caption entries (web refs `turn911874view0`, `turn299873view0`, `turn299873view1`, `turn299873view2`). These are locator-only entries. Screenshot request for PDF page index 1918 returned inaccessible/internal error (`turn500507view0`).
 - No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. The PDF parser's larger extracted line count does not prove target page coverage. Keep **TRM OPEN / NOT SIGNED OFF**; infer no register semantics, reset/access values, trigger sources, ACQPS or ADC timing.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER**.
+
+
+## 2026-12-10 — Session 73 official TI regional PDF retry
+
+- Live PR #3 baseline before this session's documentation writes: `99ce47e8159499e03c4915a590e6ebffb84bdc4e`; main `670d1aefef45288d979c5098a2c32565781b1bde`. All 11 refs, PR #3/#4, and 17 active document Blob SHAs were refreshed. PR #3 Open/Draft/Unmerged 2,178 ahead / 4 behind, 264 files; PR #4 Open/Draft/Unmerged 150 ahead / 5 behind, 11 files.
+- Exact-head pull_request run `48485874058`: completed SUCCESS; one Jobs inspection returned 9/9 successful jobs. Exact-head Push run `48485864773`: in progress; one Jobs inspection returned 8 completed SUCCESS, `resistive-zero-event-mna-compare` in_progress. No polling.
+- Official TI regional PDF opened as `turn990441view0`, 13,175 extracted lines. Exact finds `turn210311view0`, `turn210311view2`, `turn210311view3` expose TOC/caption locator rows only. Direct page open and screenshot attempts failed (`turn891959view0`, `turn319851view0`). Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. Keep TRM OPEN / NOT SIGNED OFF; no inferred settings.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
