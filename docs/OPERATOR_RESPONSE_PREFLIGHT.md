@@ -54,15 +54,18 @@ python scripts/validate_operator_response.py --self-test
 
 ## 검증 경계 — 중요한 한계
 
-이 검증기는 **캡처한 DIL 응답 원문**을 검사한다. GitHub Actions는 ChatGPT 호스트 UI가 생성·렌더링한 현재 대화 메시지에 접근할 수 없으므로, CI가 모든 실시간 응답의 실제 렌더링이나 모바일 화면의 클릭 성공을 보증할 수는 없다.
+이 검증기는 **캡처한 DIL 응답 원문**을 검사한다. GitHub Actions는 ChatGPT 호스트 UI의 렌더 트리, 모바일 hit target, 터치 이벤트 또는 호스트 action telemetry에 접근하지 못한다. 따라서 CI가 실제 렌더링이나 모바일 클릭 성공을 보증할 수는 없다.
 
-따라서 검증 수준을 분리한다.
+증거 단계를 다음과 같이 구분하고, 상세 절차는 [HOST_UI_INTERACTION_EVIDENCE.md](HOST_UI_INTERACTION_EVIDENCE.md)에 기록한다.
 
-- **CI PASS:** 검증기와 정상/부정 fixture가 예상대로 동작함.
-- **Response-source PASS:** 해당 응답 원문을 검증기에 넣어 두 컨트롤과 동작 연결을 확인함.
-- **Host interaction verified:** 실제 ChatGPT 화면에서 두 컨트롤이 표시되고 각각 올바른 동작을 하는 것을 직접 확인함. 자동화 증거가 없으면 이 상태를 주장하지 않는다.
+- **L1 — Repository/CI PASS:** 저장소 검증기와 회귀 fixture의 실행 결과만 증명한다.
+- **L2 — Response-source PASS:** 캡처한 특정 응답 원문이 source validator를 통과했음을 증명한다.
+- **L3 — Host visual check:** 실제 ChatGPT 클라이언트의 사용자 제공 스크린샷이 해당 응답의 버튼 렌더링을 보여준다.
+- **L4 — Host interaction check:** 실제 클라이언트의 사용자 제공 화면 녹화 또는 전후 증거가 탭과 기대한 결과를 보여준다.
 
-응답 원문 캡처·검증이 불가능한 경우에는 CI PASS를 개별 응답 검증으로 둔갑시키지 않는다. 최종 응답을 작성하는 에이전트가 버튼을 직접 렌더링하고 전송 전 두 action과 동일 prompt 변수 사용을 확인해야 한다.
+L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 클릭 성공을 주장하지 않는다. Android 앱과 모바일 브라우저는 서로 다른 클라이언트이므로 각각 별도 증거가 필요하다.
+
+실제 기기 화면·터치 입력은 사용자가 제공한 증거가 있어야 검증할 수 있다. 증거가 없으면 Host rendering/interaction은 **NOT VERIFIED**로 보고한다.
 
 ## 보안 및 부작용
 
