@@ -862,6 +862,12 @@ class RepositoryContractTests(unittest.TestCase):
             "duplicate run control": valid + (
                 '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
             ),
+            "prompt declared only in a different body": (
+                '{@body const unrelated = "first";}\\n'
+                '{@body const nextPrompt = "second";}\\n'
+                '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\\n'
+                '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
+            ),
         }
         for case, source in invalid_cases.items():
             with self.subTest(case=case):
