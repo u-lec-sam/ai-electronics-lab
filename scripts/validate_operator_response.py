@@ -158,9 +158,9 @@ def self_test() -> int:
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
         ),
         "prompt declared only in a different body": (
-            '{@body const unrelated = "first";}\\n'
-            '{@body const nextPrompt = "second";}\\n'
-            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\\n'
+            '{@body const unrelated = "first";}\n'
+            '{@body const nextPrompt = "second";}\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
     }
