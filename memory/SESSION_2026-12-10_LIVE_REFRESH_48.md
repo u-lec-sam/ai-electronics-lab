@@ -115,3 +115,64 @@ projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOS
 - projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md: `c6e82dc8af54fecdd8a51b805deae84d3bb7dff6`
 
 Safety boundaries unchanged: NO-CHARGE / NO STACK / NO POWER; no local access, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. ADC channel mapping and other TBD gates unchanged.
+
+
+## Live refresh and exact-head closeout — 2026-12-10 (session 49)
+
+### Live refs (fetched by branch name)
+- `main`: `670d1aefef45288d979c5098a2c32565781b1bde`
+- `agent/ael-002-48v-modular-servo-brief`: `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`
+- `agent/ael-002-ch07-regeneration-exercise-20261202`: `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+- `agent/ael-002-ci-closeout-20261202`: `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+- `agent/ael-002-ci-diagnostic-20261202`: `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+- `agent/ael-002-ci-fixes2-20261202`: `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+- `agent/ael-002-ci-fixes-20261202`: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+- `agent/ael-002-mna-event-heartbeat-20261202`: `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+- `agent/mandatory-session-closeout`: `e24134876728467a15a8d512511eb3c2ee1813e5`
+- `agent/one-button-operator-loop`: `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+- `agent/recursive-evaluation-bootstrap`: `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+
+### PR state and divergence
+- PR #3: Open / Draft / Unmerged; head `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`; 2,126 ahead / 4 behind main; 241 changed files; compare status diverged.
+- PR #4: Open / Draft / Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 5 behind main; 11 changed files; compare status diverged.
+- No merge or rebase.
+
+### Exact-head CI — `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`
+- Push run `48433278083`: completed success; Jobs endpoint inspected once; **9/9 jobs success**.
+- pull_request run `48433286448`: completed success; Jobs endpoint inspected once; **9/9 jobs success**.
+- Both include successful scaffold/repository contracts, KiCad export + hierarchical ERC + DRC job, independent MNA comparison, resistive zero-event probe, Qrr, Lian, RK4, post-Qrr and PWR-01/PWR-02 model validation. Job success is CI evidence only, not physical hardware verification.
+- Combined commit status contexts: zero. No polling; results apply only to this exact SHA.
+
+### Official TI SPRUIW9C Rev.C retrieval — refreshed attempt
+- Official TI PDF search/open is reachable at the official document URL. Search-mediated PDF extraction exposes 13,041 lines but ends at printed page 200 / Chapter 3 §3.16.3.11; it does not reach Chapter 16 (starting p.1849).
+- Official TOC page 35 metadata confirms Figure 16-12 early-interrupt 12-bit timing p.1876; 16-13 late-interrupt p.1877; 16-14 basic synchronous p.1878; 16-15 multiple trigger sources p.1879; 16-16 uneven SOC numbers p.1880; 16-17 asynchronous uneven SOC / trigger overflow p.1880; 16-18 synchronous equivalent non-overlapping conversions p.1881.
+- Official TOC page 70 metadata confirms Tables 16-35–16-69 names and page locators, including ADCCTL1 p.1916 and ADCSOC0CTL p.1951. These are index locators only, not register field contents.
+- Direct official PDF open at p.1916 failed; screenshot page index 1848 also failed. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain **NOT RETRIEVED**. Keep **TRM OPEN / NOT SIGNED OFF**. No inference from TOC metadata, sibling MCU manuals or unofficial sources.
+
+### Active document Blob SHA snapshot at starting HEAD `220da0e98a4c560b780e841cb5b01b62ebdbcb4b`
+- `README.md`: `1f25ca3043e7a4bf90aa267782c71c04a3441ba0`
+- `docs/ONE_BUTTON_OPERATOR_LOOP.md`: `aa87e7a10d6ac6dfd0968f71d2169017a1b84012`
+- `memory/PROJECT_STATE.md`: `3177ff31243b52fd8b307ce906cb0bef78129228`
+- `memory/SESSION_2026-12-10_LIVE_REFRESH_48.md`: `861a8ba8064ad741c3fdd55f3f730f08ba2b0171`
+- `docs/SESSION_CLOSEOUT.md`: `e771fb9d9da6892774a6e5ac9f5e2038fb16f8cc`
+- `docs/RECURSIVE_IMPROVEMENT.md`: `8be926d6942f8167ebb7ace0b6b2450de86e7c1d`
+- `docs/ENGINEERING_RULES.md`: `211a6dfec3aed6041cf28fc5a19f13b983b29c59`
+- `docs/RESEARCH_NOTES.md`: `73b0eae3bcf8f0d9d0f0aaa97bed7a7f3b4809b5`
+- `docs/ARCHITECTURE.md`: `bde0eeabb97b307ecf45444a85f177b4c4ffb792`
+- `docs/academy/15A-adc-sampling-and-conversion-foundations.md`: `481903cad712039492ff15b1e9a4dc397cb6630e`
+- `docs/academy/15B-adc-aperture-skew-budget-workbook.md`: `b3d686dab292cfe534013cb8fd89f219646dfd9c`
+- `docs/academy/15C-adc-source-settling-and-error-budget.md`: `ef4fe1f88b1a767e6139bba66b34dd98bd78aabc`
+- `docs/academy/ADC_LESSON_02_APERTURE_ALIASING_AND_SPECTRAL_BOUNDARIES.md`: `a2cfe66619e74caf9ad47d8160eeff3d9f701ea0`
+- `docs/academy/README.md`: `8f8151533733db22edbe7347912bffebf2ed49ce`
+- `docs/academy/SOURCE_REVIEW_REGISTER.md`: `be31a2e57a2230daea92ed464415548725bdb657`
+- `docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md`: `6f0cd60d61b6cb5e3d745203b473d7ef732fcadd`
+- `projects/002-modular-servo-drive/design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`: `74f1f265c4916b257c17354b660ce871a1f0b7a9`
+- `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md`: `c6e82dc8af54fecdd8a51b805deae84d3bb7dff6`
+
+### Engineering and safety boundaries
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD. Preserve SPRSP61C Rev.C Figure 6-45 preconditions. OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+- The connected GitHub branch lookup and commit-fetch calls successfully returned all 11 exact branch HEAD SHAs; no branch SHA was inferred from a file blob.
+
+### Next task
+Continue official TI-only retrieval of the missing Chapter 16 body/figures/register rows; otherwise proceed with source-backed Korean ADC learning material and traceability while preserving all TBD and safety gates. Refresh actual live refs and exact-head CI before further substantive work.
