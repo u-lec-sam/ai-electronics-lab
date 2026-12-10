@@ -70,3 +70,12 @@ Continue official TI-only retrieval through verified TI delivery routes only. If
 
 ## Final-tip verification
 This file is created on the PR #3 feature branch. Re-fetch it at the resulting commit, then inspect that resulting exact SHA's Push and pull_request workflow listings once each; inspect each surfaced Jobs endpoint once only. No polling and no cross-SHA CI transfer.
+
+
+## Verification of session-ledger commit `e998c58114aef3cde3fb0ac56495b7ecd1336850`
+- Re-fetched the session ledger at this exact commit; Blob SHA: `19bb164bc4fa461e6413999d8a52832a444e5b9a`.
+- Re-enumerated all 11 branch refs. PR #3 feature branch points to `e998c58114aef3cde3fb0ac56495b7ecd1336850`; main remains `670d1aefef45288d979c5098a2c32565781b1bde`; other ten refs are unchanged and listed above.
+- PR #3 remains Open/Draft/Unmerged; compare main...head: 2,153 ahead / 4 behind, 255 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains Open/Draft/Unmerged, 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact-tip Push run `48473848363`: queued at listing; one Jobs inspection returned nine jobs (six in progress, three queued).
+- Exact-tip pull_request run `48473853545`: queued at listing; one Jobs inspection returned nine jobs (all in progress).
+- No polling. These are one-time observations for this exact commit; the next final closeout commit must receive its own exact-SHA workflow lookups and one Jobs inspection per surfaced run.
