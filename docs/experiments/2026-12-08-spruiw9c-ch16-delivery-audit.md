@@ -856,3 +856,14 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - A screenshot request for PDF page index 1918 failed with an inaccessible/internal error (ref `turn500507view0`). The larger line count is not evidence that printed pages 1849–2026 were extracted.
 - No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows retrieved. No alternate MCU family, unofficial source, guessed URL/GUID, or inferred register setting used.
 - **Disposition unchanged: TRM OPEN / NOT SIGNED OFF.** IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD; preserve SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+## Session 73 — Official TI regional PDF index retry (2026-12-10)
+
+- Opened TI's official regional-hosted SPRUIW9C Rev.C PDF through TI's search result: `https://www.ti.com.cn/cn/lit/ug/spruiw9c/spruiw9c.pdf?ref_url=...` (web ref `turn990441view0`). Parser identifies TMS320F28003x Technical Reference Manual, literature SPRUIW9C, revised March 2024; extraction has 13,175 lines.
+- Exact find for Table 16-35 returned only TOC rows at lines 5218–5252 (ref `turn210311view0`), including Table 16-35 ADCCTL1 p.1916 through Table 16-69 ADCEVTSEL p.1988. No table field rows were returned.
+- Exact find for Figure 16-12 / Figure 16-18 returned only the figure index at lines 2504–2515 (refs `turn210311view2`, `turn210311view3`): 16-12 early-interrupt timing p.1876; 16-13 late-interrupt timing p.1877; 16-14 basic synchronous operation p.1878; 16-15 multiple trigger sources p.1879; 16-16 uneven SOC synchronous p.1880; 16-17 asynchronous uneven SOC / trigger overflow p.1880; 16-18 synchronous non-overlapping conversions p.1881. Artwork not retrieved.
+- Exact search for a purported ADCCTL1 register section matched an unrelated Chapter 3 §3.16.3.1 CLKCFGLOCK1 location, not Chapter 16 (ref `turn210311view1`). Do not interpret that as ADC evidence.
+- Direct official regional PDF open at #page=1916 failed (ref `turn891959view0`); screenshot of PDF page index 1915 also failed (ref `turn319851view0`). Parser extraction remains incomplete despite the larger line count; Chapter 16 body is not present.
+- Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. **TRM OPEN / NOT SIGNED OFF.** No register semantics, reset/access values, trigger sources, ACQPS or ADC timing inferred. No other MCU family or unofficial source used.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. **NO-CHARGE / NO STACK / NO POWER.**
