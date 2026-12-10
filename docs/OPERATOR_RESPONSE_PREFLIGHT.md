@@ -7,7 +7,7 @@
 - **Run next task** — `GenUI.issueNewTurn(canonicalPrompt)` 호출
 - **Copy for new chat** — `GenUI.copy(canonicalPrompt)` 호출
 
-두 컨트롤은 반드시 동일한 canonical prompt 변수를 사용한다. 단순 라벨, Markdown 링크, 설명 문장, 복사 가능한 코드 블록은 버튼을 대체하지 않는다.
+두 컨트롤은 반드시 동일한 canonical prompt 변수를 사용한다. 개선 제안이 있을 때는 `개선 필요:`, `개선 효과:`, `영향 범위:`를 각각 한 번 표시하고, 같은 최상위 `{@body}`에서 선언한 개선 전용 prompt 변수에 연결된 `개선하기` 버튼을 반드시 제공한다. 개선 설명만 있고 버튼이 없거나, 버튼만 있고 세 설명이 없거나, action/prompt가 누락되면 실패다. 단순 라벨, Markdown 링크, 설명 문장, 복사 가능한 코드 블록은 버튼을 대체하지 않는다.
 
 ## 응답 작성 규칙
 
@@ -16,7 +16,7 @@
 3. Run 버튼의 onClick은 `GenUI.issueNewTurn(nextPrompt)`를 직접 호출한다.
 4. Copy 버튼의 onClick은 `GenUI.copy(nextPrompt)`를 직접 호출한다.
 5. 두 버튼의 표시 라벨은 정확히 `Run next task`, `Copy for new chat`으로 한다.
-6. 버튼은 응답의 마지막 작업 동작으로 제시한다. 개선 제안이 필요한 경우 개선 이유·효과·영향 범위와 개선하기 동작을 그 아래에 추가하되, 두 이어가기 버튼은 그대로 유지한다.
+6. 두 이어가기 버튼은 항상 함께 제공한다. 개선 제안이 실제로 있을 때만 세 설명(`개선 필요:`, `개선 효과:`, `영향 범위:`)과 `GenUI.issueNewTurn(improvementPrompt)`에 연결된 `개선하기` 버튼을 추가한다. 개선 설명과 버튼은 선택 사항이지만, 둘 중 하나만 제시하는 것은 금지한다.
 
 ## 기계 검증
 
@@ -36,13 +36,15 @@ cat path/to/response.dil | python scripts/validate_operator_response.py -
 
 검증기는 다음을 거부한다.
 
-- 두 버튼 중 하나가 없거나 중복됨
+- 두 이어가기 버튼 중 하나가 없거나 중복됨
+- 개선 설명이 제시됐지만 `개선하기` 버튼이 없거나, 개선 버튼이 있지만 세 가지 개선 설명이 모두 없음
+- `개선하기` action이 없거나 최상위 `{@body}`에서 선언되지 않은 prompt 변수를 사용함
 - 버튼 라벨만 있고 해당 Host action이 없음
 - Run과 Copy가 서로 다른 prompt 변수를 사용함
 - prompt 변수가 여러 `{@body}` 블록이 존재하거나, prompt 변수가 버튼 action과 무관한 다른 블록에만 선언됨
 - prompt 변수가 어떤 `{@body}` 블록에도 선언되지 않음
 
-검증기 자체는 정상 fixture 하나와 누락·잘못된 동작·prompt 불일치·미선언·중복·다른 `{@body}` 블록 선언의 여섯 부정 fixture를 실행한다.
+검증기 자체는 개선 제안이 없는 정상 fixture와 개선 버튼이 포함된 정상 fixture를 모두 검사한다. 또한 누락·잘못된 동작·prompt 불일치·미선언·중복·다른 `{@body}` 블록 선언 및 개선 버튼의 누락·설명 누락·미선언 prompt·잘못된 action을 포함한 부정 fixture를 실행한다.
 
 ```sh
 python scripts/validate_operator_response.py --self-test
