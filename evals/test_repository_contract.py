@@ -1,5 +1,6 @@
 """Guard critical AI Electronics Lab repository and operating contracts."""
 from pathlib import Path
+import importlib.util
 import csv
 
 import unittest
@@ -829,6 +830,49 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertTrue("no-charge" in text or "과금 금지" in text)
                 self.assertTrue("명시" in text and "승인" in text)
                 self.assertTrue("무료" in text)
+
+    def test_operator_response_validator_accepts_only_wired_dual_controls(self):
+        validator_path = ROOT / "scripts/validate_operator_response.py"
+        self.assertTrue(validator_path.is_file())
+        spec = importlib.util.spec_from_file_location(
+            "validate_operator_response", validator_path
+        )
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+
+        valid = """{@body const nextPrompt = "continue";}
+<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>
+<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>
+"""
+        self.assertEqual(validator.validate_response(valid), [])
+
+        invalid_cases = {
+            "missing copy control": valid.replace(
+                '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>', ""
+            ),
+            "wrong host action": valid.replace(
+                "GenUI.copy(nextPrompt)", "GenUI.openUrl(nextPrompt)"
+            ),
+            "different prompt variable": valid.replace(
+                "GenUI.copy(nextPrompt)", "GenUI.copy(otherPrompt)"
+            ),
+            "undeclared prompt": valid.replace(
+                '{@body const nextPrompt = "continue";}', ""
+            ),
+            "duplicate run control": valid + (
+                '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
+            ),
+        }
+        for case, source in invalid_cases.items():
+            with self.subTest(case=case):
+                self.assertTrue(validator.validate_response(source))
+
+    def test_operator_response_validator_is_in_ci(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("python scripts/validate_operator_response.py --self-test", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
