@@ -11,17 +11,17 @@ import re
 import sys
 
 
-BUTTON_START = re.compile(r"<button\\b")
+BUTTON_START = re.compile(r"<button\b")
 ACTION = {
     "Run next task": re.compile(
-        r"GenUI\\.issueNewTurn\\(\\s*([A-Za-z_]\\w*)\\s*\\)"
+        r"GenUI\.issueNewTurn\(\s*([A-Za-z_]\w*)\s*\)"
     ),
     "Copy for new chat": re.compile(
-        r"GenUI\\.copy\\(\\s*([A-Za-z_]\\w*)\\s*\\)"
+        r"GenUI\.copy\(\s*([A-Za-z_]\w*)\s*\)"
     ),
 }
 BODY_DECLARATION = re.compile(
-    r"\\{@body\\b[\\s\\S]*?\\bconst\\s+([A-Za-z_]\\w*)\\s*="
+    r"\{@body\b[\s\S]*?\bconst\s+([A-Za-z_]\w*)\s*="
 )
 
 
@@ -59,12 +59,14 @@ def validate_response(source: str) -> list[str]:
         if action_match is None:
             errors.append(f"{label!r} button is missing its required host action")
             continue
+        label_index = matching[0].find(label)
+        if action_match.start() > label_index:
+            errors.append(f"{label!r} host action must be on its button, not in its label text")
         prompt_variable = action_match.group(1)
         if prompt_variable not in declarations:
             errors.append(
                 f"{label!r} action uses {prompt_variable!r}, not declared in a top-level {{@body}}"
             )
-        # The other button must use this same canonical prompt variable.
         other_label = (
             "Copy for new chat" if label == "Run next task" else "Run next task"
         )
