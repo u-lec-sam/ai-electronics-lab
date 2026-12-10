@@ -951,3 +951,17 @@ undefined
 - New evidence refs: `turn993340view0` (official TI product documentation list); `turn423354view0` (official TI-hosted SPRUIW9C PDF extraction, 13,148 lines, TOC); `turn235521view0` (official TOC table locators); `turn775271view0` (target table find); `turn165420search2` (official TI Japanese-hosted TOC captions/page locators); `turn491002view0` (target page fragment failed).
 
 **Safety:** NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-10 — Session 83 live-head refresh and official TI search retry
+
+- Live PR #3 HEAD at Session 83 start: `270bb12f6bdfb7335ecd0a173437b10c7b20dd7a`; `main` `670d1aefef45288d979c5098a2c32565781b1bde`. The prior prompt's `42341bd68a317c292d6fa8d03393c0830c17fef4` was stale and was not treated as current.
+- PR #3 remained Open/Draft/Unmerged: 2,226 ahead / 4 behind, 284 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remained Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact-head Push run `48495829219` and pull_request run `48495836289` both completed success on `270bb12f6bdfb7335ecd0a173437b10c7b20dd7a`; each one-time Jobs inspection showed 9/9 jobs successful. No polling.
+- TI product page `turn878147view0` lines 276–284 again lists the exact SPRUIW9C Rev.C manual and PDF/HTML formats, but does not expose a verified chapter-specific HTML route or identifier.
+- Official TI search refs `turn465849search24/25` expose Chapter 16 TOC only; `turn465849search26` and `turn391140search0` expose register-table names/page locators only; `turn373795search0` exposes figure captions/page locators only. Official Driverlib ADC API page `turn465849search0` is collateral, not a substitute for the requested TRM.
+- Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. **TRM OPEN / NOT SIGNED OFF.** No guessed route, unofficial source, other MCU family, or inferred register semantics used.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Session record: `memory/SESSION_2026-12-10_LIVE_REFRESH_83.md`. Detailed all-ref and 19-file Blob inventory is in that record.
+
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
