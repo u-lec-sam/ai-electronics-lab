@@ -965,3 +965,17 @@ undefined
 - Session record: `memory/SESSION_2026-12-10_LIVE_REFRESH_83.md`. Detailed all-ref and 19-file Blob inventory is in that record.
 
 **NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-10 — Session 84 official TI Chapter 16 extraction investigation
+
+- Live PR #3 starting SHA: `367c2d89228547d6265bfa8f9c5773f17ac158fe`; `main` `670d1aefef45288d979c5098a2c32565781b1bde`.
+- Official TI product page opened as `turn125936view0`; lines 276–284 list the exact SPRUIW9C Rev.C PDF and HTML formats and date 2024-03-28.
+- Official TI PDF opened as `turn666889view0`; its extracted text view has 13,268 lines but the readable document portion reaches only printed page 164 (Chapter 3 register material). Chapter 16 pages 1849–2026 are not present in that extracted span. PDF page 1916 open and page-index 1915 screenshot attempts failed (`turn665686view0`, `turn279710view0`).
+- The opened TOC `turn340886view0` lines 588–670 identifies Chapter 16 sections/page locators only. Search result `turn833923search15` identifies some Table 16-35–16-69 names and page locators but not their field/access/reset/description rows. Search result `turn886826search6` identifies Figure 16-12–16-18 captions/page locators but not original artwork.
+- Product page offers an HTML format, but no verified chapter-specific HTML route or document-viewer identifier has been found. Do not guess a route or GUID. TI Driverlib API `turn833923search3`, device datasheet `turn224595search11`, other MCU family TRMs, and unofficial hosting are not substitutes for the requested Chapter 16 evidence.
+- **Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TRM OPEN / NOT SIGNED OFF.** No register semantics inferred.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Session 84 record: `memory/SESSION_2026-12-10_LIVE_REFRESH_84.md`.
+
+**NO-CHARGE / NO STACK / NO POWER.** No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
