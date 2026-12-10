@@ -82,3 +82,14 @@ All paths below were fetched from starting HEAD `1e55f3fbfa5a42c43299c6f78fa01c8
 ## Change discipline
 - No merge, rebase, force-push, branch deletion, hardware operation or local-device access.
 - This session record is the only intended repository change.
+
+
+## Final verified closeout — Session 63
+- Session record commit before closeout: `34f857ef079d562f7ae6aeba8600c3ff28061202`; its re-fetched Blob was `bdbefc887a9ac5fb463a1948d7c0156068398e40`.
+- PR #3 comment `7573116508` was posted and re-fetched from the issue comments endpoint; exact body verified.
+- PR #3 after the session record commit: Open / Draft / Unmerged; head `34f857ef079d562f7ae6aeba8600c3ff28061202`; 2,143 ahead / 4 behind; 251 files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 remains Open / Draft / Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 5 behind; 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- The exact-head Push and pull_request workflow-run lookups for `34f857ef079d562f7ae6aeba8600c3ff28061202` each returned zero runs. There were no Jobs endpoints to inspect. No polling and no CI success claim.
+- Final branch refs after the record commit: active branch `34f857ef079d562f7ae6aeba8600c3ff28061202`; all other 10 refs unchanged from the table above, with main `670d1aefef45288d979c5098a2c32565781b1bde`.
+- The 22 active-document Blob SHAs listed above were verified at the starting HEAD; the only new path is this session record. The new record must be re-fetched at the final closeout SHA.
+- This closeout append itself is a documentation-only update. Exact-head CI for the resulting final SHA must be queried once per event, with no polling.
