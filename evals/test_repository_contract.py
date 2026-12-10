@@ -895,6 +895,23 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(case=case):
                 self.assertTrue(validator.validate_response(source))
 
+    def test_host_ui_evidence_levels_are_separate_from_ci(self):
+        protocol = (ROOT / "docs/HOST_UI_INTERACTION_EVIDENCE.md").read_text(
+            encoding="utf-8"
+        )
+        preflight = (ROOT / "docs/OPERATOR_RESPONSE_PREFLIGHT.md").read_text(
+            encoding="utf-8"
+        )
+        for level in ("L1", "L2", "L3", "L4"):
+            with self.subTest(level=level):
+                self.assertIn(level, protocol)
+                self.assertIn(level, preflight)
+        self.assertIn("NOT VERIFIED", protocol)
+        self.assertIn("Android app", protocol)
+        self.assertIn("mobile browser", protocol)
+        self.assertIn("screen recording", protocol)
+        self.assertIn("host action telemetry", preflight)
+
     def test_operator_response_validator_is_in_ci(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
             encoding="utf-8"
