@@ -57,3 +57,35 @@ Investigate whether there is a supported way to verify that the AI Electronics L
 - Continue the official TI-only retrieval for SPRUIW9C Rev.C Chapter 16 as recorded in `memory/NEXT_TASK_PROMPT_90.md`: locate the real TI-provided HTML link, retrieve actual Chapter 16 prose, Figures 16-12–16-18, and Tables 16-35–16-69. Do not infer content from TOC locators. Keep TRM OPEN / NOT SIGNED OFF.
 - PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase/force-push/branch deletion.
 - NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Closeout snapshot before this record update
+- Working branch after the next-task pointer update: `ba343831e3bd38891f90f1e569f05530e27dea64`.
+- main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- PR #3 Open/Draft/Unmerged, 2,295 ahead / 6 behind, 305 files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 Open/Draft/Unmerged, head `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- All 11 refs refreshed at this snapshot:
+  - agent/ael-002-48v-modular-servo-brief: `ba343831e3bd38891f90f1e569f05530e27dea64`
+  - agent/ael-002-ch07-regeneration-exercise-20261202: `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+  - agent/ael-002-ci-closeout-20261202: `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+  - agent/ael-002-ci-diagnostic-20261202: `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+  - agent/ael-002-ci-fixes-20261202: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+  - agent/ael-002-ci-fixes2-20261202: `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+  - agent/ael-002-mna-event-heartbeat-20261202: `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+  - agent/mandatory-session-closeout: `e24134876728467a15a8d512511eb3c2ee1813e5`
+  - agent/one-button-operator-loop: `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+  - agent/recursive-evaluation-bootstrap: `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+  - main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`
+
+### Exact-head CI at `907dcccd1ebfc31417aaad986b7307445bb501bd`
+- Push run `48677292974` was pending; its one Jobs inspection returned zero jobs.
+- Commit-filtered pull_request lookup returned no run, but the repository-wide Actions list found exact-head pull_request run `48677302027`, pending; its one Jobs inspection returned zero jobs.
+- No polling. Exact-head CI is **PENDING / NOT VERIFIED**. The earlier c0225b... runs are in progress and do not validate this newer tip.
+
+### Re-fetched Blob SHAs at `907dcccd1ebfc31417aaad986b7307445bb501bd`
+- `docs/HOST_UI_INTERACTION_EVIDENCE.md`: `07e74deaad2c008c05246f1e54a2a06c2fedb2bf`
+- `docs/OPERATOR_RESPONSE_PREFLIGHT.md`: `2d7e761d4d3c8d9d4d5349374c4c7740adf522fd`
+- `evals/test_repository_contract.py`: `9c3c3a7810b58d4cb31e9654156bc716576c9c66`
+- `scripts/validate_operator_response.py` (unchanged): `d21ab28e17c05ab2f9004c8cae41529c289f6a73`
+- `memory/SESSION_2026-12-11_HOST_UI_EVIDENCE_91.md` before this closeout update: `552d5b4097862b9a252c4907fa5bb7449bb544af`
+- `memory/NEXT_TASK_PROMPT_91.md` before this closeout update: `d42c428b66a572d382a6899472ef51b6e4e0765d`
