@@ -882,7 +882,7 @@ class RepositoryContractTests(unittest.TestCase):
                 '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
             ),
             "improvement button without explanation": valid_with_improvement.replace(
-                "개선 필요: improvement contract coverage\\n개선 효과: missing action is detected before sending\\n영향 범위: response validator and repository tests\\n", ""
+                "개선 필요:", "요청:", ""
             ),
             "undeclared improvement prompt": valid_with_improvement.replace(
                 'const improvementPrompt = "improve only the stated gap"; ', ""
