@@ -30,6 +30,8 @@ jobs:
         run: python scripts/validate_f280039c_100pz_pinmap.py
       - name: Test repository and recursive-improvement contracts with per-test heartbeat
         run: python -u scripts/run_unittest_with_heartbeat.py
+      - name: Validate interactive continuation controls against positive and negative fixtures
+        run: python scripts/validate_operator_response.py --self-test
       - name: Check C scaffold syntax
         run: gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only projects/001-stm32g0b1-sensor-io/firmware/src/main.c
       - name: Validate AEL-002 parameter schemas and provenance template
