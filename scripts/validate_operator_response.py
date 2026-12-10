@@ -164,6 +164,14 @@ def self_test() -> int:
 <button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>
 <button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>
 """
+    valid_with_improvement = """{@body const nextPrompt = "continue"; const improvementPrompt = "improve only the stated gap";}
+<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>
+<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>
+개선 필요: improvement contract coverage
+개선 효과: missing action is detected before sending
+영향 범위: response validator and repository tests
+<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>
+"""
     invalid_cases = {
         "missing copy control": valid.replace(
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>', ""
@@ -186,15 +194,30 @@ def self_test() -> int:
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
+        "improvement explanation without button": valid_with_improvement.replace(
+            '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
+        ),
+        "improvement button without explanation": valid_with_improvement.replace(
+            "개선 필요: improvement contract coverage\\n개선 효과: missing action is detected before sending\\n영향 범위: response validator and repository tests\\n", ""
+        ),
+        "undeclared improvement prompt": valid_with_improvement.replace(
+            'const improvementPrompt = "improve only the stated gap"; ', ""
+        ),
+        "wrong improvement action": valid_with_improvement.replace(
+            "GenUI.issueNewTurn(improvementPrompt)", "GenUI.copy(improvementPrompt)"
+        ),
     }
     if validate_response(valid):
         print("FAIL: valid fixture rejected", file=sys.stderr)
+        return 1
+    if validate_response(valid_with_improvement):
+        print("FAIL: valid improvement fixture rejected", file=sys.stderr)
         return 1
     for name, source in invalid_cases.items():
         if not validate_response(source):
             print(f"FAIL: invalid fixture accepted: {name}", file=sys.stderr)
             return 1
-    print(f"PASS: valid fixture accepted; {len(invalid_cases)} invalid fixtures rejected")
+    print(f"PASS: 2 valid fixtures accepted; {len(invalid_cases)} invalid fixtures rejected")
     return 0
 
 
