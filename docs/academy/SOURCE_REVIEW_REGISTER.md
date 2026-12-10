@@ -2302,3 +2302,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Chapter 16 section locators include §16.3 SOC principle p.1856; trigger, acquisition window and input models p.1857; §16.12 ADC timings p.1875; §16.13 additional information p.1878; simultaneous sampling §16.13.3 p.1883; §16.15 ADC registers p.1891.
 - Evidence classification: TOC and captions are verified locator evidence only. Actual Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain **NOT RETRIEVED**. A direct p.1849 open and screenshot attempt both failed. Do not treat the TOC as register semantics or configuration guidance.
 - Status: **TRM OPEN / NOT SIGNED OFF**. Official TI only; no unofficial source, guessed URL/GUID, or other MCU family used.
+
+
+## TI-ADC-TRM-CH16-HTML-RETRY-2026-12-10 (Session 64)
+
+- **Source:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, SPRUIW9C, October 2021–March 2024; official HTML viewer https://www.ti.com/document-viewer/lit/html/SPRUIW9.
+- **Scope requested:** Chapter 16 prose; Figures 16-12–16-18 artwork; Tables 16-35–16-69 register field, access, reset and description rows.
+- **Verified:** TI viewer document identity/revision and device coverage include TMS320F280039C (official viewer extraction, lines 0–1; web ref `turn317547view0`). Chapter 16 table of contents is exposed at lines 706–789, including SOC acquisition window/input models, ADC timings and ADC registers.
+- **Targeted retrieval:** Exact viewer find for `ADCCTL1 Register Field Descriptions` and `ADCSOC0CTL Register Field Descriptions` returned no matching text (web refs `turn153907view0`, `turn153907view1`). Find for `Figure 16-12` exposed only TOC surroundings, not figure artwork (web ref `turn153907view2`).
+- **Evidence classification:** OFFICIAL_SOURCE_IDENTITY_AND_TOC_ONLY. No target Chapter 16 prose, figure artwork or register field rows retrieved. TOC is not evidence of bit positions, access types, reset values, descriptions or timing semantics.
+- **Rejected:** Search results from other MCU families, unofficial copies, and adjacent F28003x datasheet/Driverlib collateral as substitutes for TRM body pages. No guessed section GUID, asset URL or viewer route.
+- **Disposition:** **TRM OPEN / NOT SIGNED OFF**. Preserve candidate-only channel mapping and all existing engineering holds. No device-specific ADC configuration inferred.
