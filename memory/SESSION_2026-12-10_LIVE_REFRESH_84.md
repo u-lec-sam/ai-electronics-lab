@@ -94,3 +94,26 @@ This file is created on the PR #3 work branch. Append final audit result and nex
 - TI audit appended Blob: `3282b1f5139da6e460ec7d404be7fa1383efebaf`.
 - Session 84 record Blob before this closeout update: `d83ee6368c15bbc3064b0d5fd376f25a1e3606b4`.
 - Exact-head CI evidence in this record applies only to the starting SHA `367c2d89228547d6265bfa8f9c5773f17ac158fe`. Later documentation commits require fresh exact-head CI inspection; no polling.
+
+
+## Terminal snapshot before final prompt refresh
+
+- Terminal pre-closeout SHA observed: `1a5c4a3eb7de3ce14b524124ae5c0dc34fe32c09`; `main`: `670d1aefef45288d979c5098a2c32565781b1bde`.
+- PR #3 Open / Draft / Unmerged: 2,234 ahead / 4 behind, 288 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 Open / Draft / Unmerged: HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- All 11 branch refs at this snapshot:
+- `agent/ael-002-48v-modular-servo-brief`: `1a5c4a3eb7de3ce14b524124ae5c0dc34fe32c09`
+- `agent/ael-002-ch07-regeneration-exercise-20261202`: `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+- `agent/ael-002-ci-closeout-20261202`: `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+- `agent/ael-002-ci-diagnostic-20261202`: `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+- `agent/ael-002-ci-fixes-20261202`: `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+- `agent/ael-002-ci-fixes2-20261202`: `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+- `agent/ael-002-mna-event-heartbeat-20261202`: `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+- `agent/mandatory-session-closeout`: `e24134876728467a15a8d512511eb3c2ee1813e5`
+- `agent/one-button-operator-loop`: `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+- `agent/recursive-evaluation-bootstrap`: `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+- `main`: `670d1aefef45288d979c5098a2c32565781b1bde`
+- Exact SHA `1a5c4a3eb7de3ce14b524124ae5c0dc34fe32c09` Push run `48503282009`: queued; one Jobs inspection showed 8 in_progress and 1 queued. No pull_request run was found for this exact SHA. No polling. **Final SHA CI NOT ESTABLISHED.**
+- Earlier starting SHA `367c2d89228547d6265bfa8f9c5773f17ac158fe` Push `48499676258` and pull_request `48499684695` both completed success with 9/9 jobs; those results do not transfer to later commits.
+- Session 84 record Blob before this terminal append: `3c100568c02fb10238610478ac8af942fe81e1c0`.
+- TI audit Blob: `3282b1f5139da6e460ec7d404be7fa1383efebaf`.
