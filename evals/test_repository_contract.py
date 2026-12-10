@@ -282,7 +282,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(invariant, chapter)
         self.assertIn("실제 부품을 선택할 때는 정확한 부품 번호의 데이터시트", chapter)
         self.assertIn("이 장은 해당 시험을 승인하거나 수행하지 않는다.", chapter)
-        self.assertNotIn("undefined\\n", chapter)
+        self.assertNotIn("undefined\n", chapter)
         self.assertNotIn("현재 확정된 실측 사실", chapter)
 
     def test_chapter15_korean_first_current_sensing_contract(self):
@@ -863,9 +863,9 @@ class RepositoryContractTests(unittest.TestCase):
                 '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
             ),
             "prompt declared only in a different body": (
-                '{@body const unrelated = "first";}\\n'
-                '{@body const nextPrompt = "second";}\\n'
-                '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\\n'
+                '{@body const unrelated = "first";}\n'
+                '{@body const nextPrompt = "second";}\n'
+                '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
                 '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
             ),
         }
