@@ -846,6 +846,16 @@ class RepositoryContractTests(unittest.TestCase):
 """
         self.assertEqual(validator.validate_response(valid), [])
 
+        valid_with_improvement = """{@body const nextPrompt = "continue"; const improvementPrompt = "improve only the stated gap";}
+<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>
+<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>
+개선 필요: improvement contract coverage
+개선 효과: missing action is detected before sending
+영향 범위: response validator and repository tests
+<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>
+"""
+        self.assertEqual(validator.validate_response(valid_with_improvement), [])
+
         invalid_cases = {
             "missing copy control": valid.replace(
                 '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>', ""
@@ -867,6 +877,18 @@ class RepositoryContractTests(unittest.TestCase):
                 '{@body const nextPrompt = "second";}\n'
                 '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
                 '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
+            ),
+            "improvement explanation without button": valid_with_improvement.replace(
+                '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
+            ),
+            "improvement button without explanation": valid_with_improvement.replace(
+                "개선 필요: improvement contract coverage\\n개선 효과: missing action is detected before sending\\n영향 범위: response validator and repository tests\\n", ""
+            ),
+            "undeclared improvement prompt": valid_with_improvement.replace(
+                'const improvementPrompt = "improve only the stated gap"; ', ""
+            ),
+            "wrong improvement action": valid_with_improvement.replace(
+                "GenUI.issueNewTurn(improvementPrompt)", "GenUI.copy(improvementPrompt)"
             ),
         }
         for case, source in invalid_cases.items():
