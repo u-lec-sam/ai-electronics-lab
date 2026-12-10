@@ -1,8 +1,6 @@
-Continue AI Electronics Lab autonomously from actual live GitHub HEAD. Last verified pre-prompt PR #3 branch HEAD: d8d6d17c0f22de28f9e27aaa83327db18c8c25b2; main last verified: 670d1aefef45288d979c5098a2c32565781b1bde. The prompt commit itself advances the branch, so refresh actual HEAD before any work.
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD. Last verified pre-prompt PR #3 branch HEAD: fe88825dcda9fa442d328c0ba9bb2af15342e623; main last verified: 670d1aefef45288d979c5098a2c32565781b1bde. The prompt commit itself advances the branch, so refresh actual HEAD before any work.
 
-Session 84 record: memory/SESSION_2026-12-10_LIVE_REFRESH_84.md, terminal append Blob 4aee197782b33248e0212cb58bbf7312063c8681. TI audit: docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md, appended Blob 3282b1f5139da6e460ec7d404be7fa1383efebaf. Session 84 starting exact SHA 367c2d89228547d6265bfa8f9c5773f17ac158fe had Push 48499676258 and pull_request 48499684695 both successful 9/9. Those results apply only to that SHA.
-
-Last terminal pre-closeout snapshot SHA 1a5c4a3eb7de3ce14b524124ae5c0dc34fe32c09: Push run 48503282009 queued; one Jobs inspection showed 8 in_progress / 1 queued. No pull_request run found. No polling. This status applies only to that SHA; refresh exact-final-head CI once each and Jobs once only.
+Session 84 record: memory/SESSION_2026-12-10_LIVE_REFRESH_84.md, latest terminal snapshot append Blob 0959c5be91c746a107b06940ffd0d18d9fc00767. TI audit: docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md, appended Blob 3282b1f5139da6e460ec7d404be7fa1383efebaf. Last verified pre-prompt snapshot SHA ba4148d1718fafb8189a43db8af831b565dd34e6; Push run 48503364412 was pending and one Jobs inspection returned zero jobs; no pull_request run found. No polling. Refresh exact-final-head CI once each and Jobs once only.
 
 Refresh all 11 branch refs, main, PR #3/#4, active docs and exact Blob SHAs. PR #3 must remain Open/Draft/Unmerged; do not merge/rebase/force-push/delete. Report final exact SHA and all refs.
 
