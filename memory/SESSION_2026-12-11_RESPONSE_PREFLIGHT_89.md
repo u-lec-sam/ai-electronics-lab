@@ -44,3 +44,22 @@ Both scaffold logs fetched once:
 - If the remaining two long-running MNA/event jobs have no final result at one-time inspection, report pending; do not wait or poll.
 - Preserve PR #3/#4 Open/Draft/Unmerged; no merge, rebase, force-push, deletion.
 - Preserve NO-CHARGE / NO STACK / NO POWER and no local device or hardware operations.
+
+
+## Final pointer checkpoint
+
+After creating this session record and its next-task pointer, branch HEAD reached `1e94781ad3bef0748bd4c2596e9fcf99909592f0`; main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. All 11 refs refreshed. PR #3 Open/Draft/Unmerged, 2,279 ahead / 6 behind, 300 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+
+At exact SHA `1e94781ad3bef0748bd4c2596e9fcf99909592f0`, commit-filtered Push and pull_request lookups returned empty. Repository-wide Actions list showed Push `48675803038` pending; no pull_request run surfaced. Push Jobs endpoint inspected once and returned zero jobs. No polling. This SHA's exact-head CI is pending/unverified. Do not transfer scaffold success from previous SHA `a31837d...`.
+
+Final file Blob SHAs re-fetched at `1e94781ad3bef0748bd4c2596e9fcf99909592f0`:
+- validator `5c23a23eed69999fb2195cec0c21ff32711db84f`
+- repository tests `fb81169662a2d9b63a9ef582c091669082dde717`
+- CI workflow `e93206f317603065da9edc122e120de0720b7992`
+- preflight `ee3befac6d2fda536193825f318463b67bd6e990`
+- recursive improvement `e64a0b013329ad1812d5fea946b047b99f671d13`
+- operator loop `9de6b20291f0320e059fc70ab205a14fe1c58278`
+- session record before this append `34a220f64eaa021c497f3dfb1ce2d371934b1d75`
+- next-task prompt `8d0603419dbb08a1a3e05249b68e09093bac9fe3`
+
+This session append advances the branch. Refresh the new tip and perform exact-SHA Push/PR checks once, using both commit-filtered and repository-wide Actions sources.
