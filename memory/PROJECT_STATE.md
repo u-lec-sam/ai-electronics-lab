@@ -4339,3 +4339,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Actual live SHA `339226a3df1ccb06bda12cd8e454f9dcb2d8ac04`: Push 48438548481 and pull_request 48438558735 completed success; one Jobs inspection each, 9/9 jobs success for both. Combined status contexts zero. No polling; no cross-SHA transfer.
 - All 11 refs, active document Blob SHAs, and TI retrieval evidence: `memory/SESSION_2026-12-10_LIVE_REFRESH_50.md`.
 - TI Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 register rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF. ADC and safety constraints unchanged.
+
+
+## Live GitHub continuation — 2026-12-10 session 51
+
+- Current PR #3 branch HEAD at session start: `a8f25d9ffa5433dd0c80f7522fedf058b56dd45c`; main `670d1aefef45288d979c5098a2c32565781b1bde`. All 11 branch HEADs and 19 active document Blob SHAs were re-fetched; complete ledger: `memory/SESSION_2026-12-10_LIVE_REFRESH_51.md`.
+- PR #3 Open/Draft/Unmerged, 2,130 ahead / 4 behind, 242 changed files. PR #4 Open/Draft/Unmerged, 150 ahead / 5 behind, 11 changed files. No merge/rebase.
+- Exact-head Push and pull_request lookups were each issued once for `a8f25d9ffa5433dd0c80f7522fedf058b56dd45c`, but the combined tool output was truncated before run IDs/status could be retained. No Jobs endpoint was called because exact run IDs could not be reliably selected. Exact-head CI and combined status contexts remain NOT VERIFIED; do not claim no runs or zero contexts, and do not transfer results from another SHA. Next time, issue the two lookups in separate compact calls, capture run IDs, then inspect each surfaced Jobs endpoint once; no polling.
+- Official TI-only search reconfirmed TOC locators only. Canonical PDF direct page opens for pp.1876 and 1916 failed. Actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
+- Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER; no local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
