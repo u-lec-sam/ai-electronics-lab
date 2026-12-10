@@ -274,3 +274,12 @@ A recurring documentation risk is allowing a correct general ADC equation to bec
 ## 2026-12-08 — retrieval failure is a first-class engineering result
 
 For source-critical MCU configuration, distinguish an official index hit from access to the referenced technical content. A PDF TOC caption/page locator is not evidence for prose, diagrams, register bit fields or operational semantics. If the official PDF extractor truncates before the target chapter, page-anchor access fails and direct download fails, record each delivery path and the exact missing content; do not fill gaps from a sibling MCU family, unofficial mirrors or guessed URLs/GUIDs. Keep affected design settings OPEN/TBD until primary evidence is retrievable. CI success does not override a source-review blocker.
+
+
+## 2026-12-11 — response preflight must bind declarations to one body directive
+
+The initial response validator used a broad regular expression beginning at any `{@body` token and could continue searching past that directive's closing brace. A prompt variable declared only in a later, unrelated `{@body}` could therefore be accepted. This was a source-parser false positive: the test established a declaration somewhere after a body opener, not within the same balanced body directive.
+
+The validator now scans each individual `{@body ...}` directive with balanced-brace tracking and ignores braces inside quoted strings and comments before collecting its `const` declarations. A new negative fixture places the prompt declaration in a separate body directive and must be rejected. The self-test now has one positive and six negative fixtures; the repository contract unittest carries the same regression.
+
+This remains static source validation, not a complete DIL/JavaScript parser and not host-renderer evidence. CI success establishes the tested contract and fixtures only. Keep the separate evidence levels: CI fixture PASS, captured-response source PASS, and directly observed host rendering/click delivery.
