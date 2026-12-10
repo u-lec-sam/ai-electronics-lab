@@ -20,9 +20,65 @@ ACTION = {
         r"GenUI\.copy\(\s*([A-Za-z_]\w*)\s*\)"
     ),
 }
-BODY_DECLARATION = re.compile(
-    r"\{@body\b[\s\S]*?\bconst\s+([A-Za-z_]\w*)\s*="
-)
+BODY_START = "{@body"
+CONST_DECLARATION = re.compile(r"\bconst\s+([A-Za-z_]\w*)\s*=")
+
+
+def _body_declarations(source: str) -> set[str]:
+    """Collect const names declared inside each individual DIL @body directive.
+
+    Scan balanced braces while ignoring quoted strings and comments so a closing
+    brace inside prompt text cannot join separate @body directives.
+    """
+    declarations = set()
+    cursor = 0
+    while True:
+        start = source.find(BODY_START, cursor)
+        if start < 0:
+            break
+        index = start + len(BODY_START)
+        body_start = index
+        depth = 1
+        quote = None
+        escaped = False
+        line_comment = False
+        block_comment = False
+        while index < len(source) and depth:
+            char = source[index]
+            nxt = source[index + 1] if index + 1 < len(source) else ""
+            if line_comment:
+                if char == "\n":
+                    line_comment = False
+            elif block_comment:
+                if char == "*" and nxt == "/":
+                    block_comment = False
+                    index += 1
+            elif quote:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == quote:
+                    quote = None
+            elif char == "/" and nxt == "/":
+                line_comment = True
+                index += 1
+            elif char == "/" and nxt == "*":
+                block_comment = True
+                index += 1
+            elif char in ('"', "'") or ord(char) == 96:
+                quote = char
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            index += 1
+        if depth == 0:
+            declarations.update(CONST_DECLARATION.findall(source[body_start:index - 1]))
+            cursor = index
+        else:
+            break
+    return declarations
 
 
 def _button_blocks(source: str) -> list[str]:
@@ -46,7 +102,7 @@ def validate_response(source: str) -> list[str]:
     """Return contract violations; an empty list means the source passes."""
     errors = []
     blocks = _button_blocks(source)
-    declarations = set(BODY_DECLARATION.findall(source))
+    declarations = _body_declarations(source)
 
     for label, action_pattern in ACTION.items():
         matching = [block for block in blocks if label in block]
@@ -100,6 +156,12 @@ def self_test() -> int:
         ),
         "duplicate run control": valid + (
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
+        ),
+        "prompt declared only in a different body": (
+            '{@body const unrelated = "first";}\\n'
+            '{@body const nextPrompt = "second";}\\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\\n'
+            '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
     }
     if validate_response(valid):
