@@ -42,5 +42,14 @@ Official TI PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf
 
 ## Files updated in Session 71
 
-- docs/RESEARCH_NOTES.md — update commit 501097971237a4ec768dde2bad9b83a8cc420ff3; resulting Blob SHA TO_BE_REFETCHED.
-- docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md — update commit b5a184a3978575d07e9df23f42dea1020bd28451; resulting Blob SHA TO_BE_REFETCHED.
+- docs/RESEARCH_NOTES.md — resulting Blob SHA e48720d350a11ffe7014b97828538922110b27b7; update commit 501097971237a4ec768dde2bad9b83a8cc420ff3; resulting Blob SHA TO_BE_REFETCHED.
+- docs/experiments/2026-12-08-spruiw9c-ch16-delivery-audit.md — resulting Blob SHA 46f9f260ed6f93ace4fe312f387509ae4cfa990e; update commit b5a184a3978575d07e9df23f42dea1020bd28451; resulting Blob SHA TO_BE_REFETCHED.
+
+## Final closeout refresh after documentation updates
+
+- Re-read all 11 refs. PR #3 head at this refresh: 051d76b8b92e5e161f31f9fd576f884c90e810a0; main unchanged 670d1aefef45288d979c5098a2c32565781b1bde.
+- PR #3 Open/Draft/Unmerged; 2,172 ahead / 4 behind; 262 changed files; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #4 Open/Draft/Unmerged; head e24134876728467a15a8d512511eb3c2ee1813e5; 150 ahead / 5 behind; 11 changed files; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
+- At exact SHA f47babadbf55ba4021f2a0b0ca522faaab6ffdc1, Push 48482446666 and pull_request 48482449732 both completed SUCCESS, 9/9 jobs each.
+- New SHA 051d76b8b92e5e161f31f9fd576f884c90e810a0 Push run 48483609931 was pending at one-time lookup; its Jobs endpoint returned zero jobs. Exact-head pull_request lookup returned no run. No polling.
+- Session 71 updated document Blobs: docs/RESEARCH_NOTES.md e48720d350a11ffe7014b97828538922110b27b7; TI delivery audit 46f9f260ed6f93ace4fe312f387509ae4cfa990e.
