@@ -837,3 +837,13 @@ Official TI HTML navigation exposes the full Chapter 16 table of contents, inclu
 - Direct official TI regional PDF open with printed page 1916 anchor returned an access/internal error. The TI search result turn596829search1 exposes Table 16-35–16-69 names and page locators only; it does not expose the field rows.
 - No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 field/access/reset/description rows were retrieved. This retry adds no technical ADC evidence and does not change the engineering disposition.
 - Status remains TRM OPEN / NOT SIGNED OFF. No register semantics, reset values, access types, trigger selections, ACQPS values, or ADC timings inferred. Official TI sources only; no other MCU family or unofficial copy substituted.
+
+## Session 71 — Official TI parser coverage and exact-head CI (2026-12-10)
+
+- Primary official TI PDF opened successfully in the document parser: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf (web ref turn435605view0), literature number SPRUIW9C, October 2021–Revised March 2024, 13,041 extracted lines.
+- The end of the extracted content was inspected at parser line 12,880 (web ref turn509465view0). It reaches only printed page 200 / Chapter 3 §3.16.3.11 CLBCLKCTL; Chapter 16 printed pages 1849–2026 are outside the parser's extracted coverage.
+- TOC-only evidence: Table 16-35 ADCCTL1 field descriptions at p.1916 and Table 16-51 ADCSOC0CTL field descriptions at p.1951 are listed in refs turn195175view0 / turn195175view3. Those references do not expose actual table rows.
+- Direct official PDF open with printed page anchor #page=1916 failed (web ref turn446724view0).
+- No actual Chapter 16 prose, Figures 16-12–16-18 artwork, or Tables 16-35–16-69 register field/access/reset/description rows were retrieved. This is an extraction coverage limitation, not a technical conclusion.
+- Status remains **TRM OPEN / NOT SIGNED OFF**. No register semantics, reset values, access types, trigger selections, ACQPS values, or ADC timings inferred. Official TI source only.
+- Exact final repository SHA f47babadbf55ba4021f2a0b0ca522faaab6ffdc1 Push CI run 48482446666 and pull_request run 48482449732 are now completed SUCCESS, 9/9 jobs each. This supersedes Session 70's pending observation for that same SHA.
