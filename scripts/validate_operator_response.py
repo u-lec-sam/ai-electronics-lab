@@ -139,6 +139,23 @@ def validate_response(source: str) -> list[str]:
                 errors.append(
                     "Run next task and Copy for new chat must use the same canonical prompt variable"
                 )
+    improvement_markers = ("개선 필요:", "개선 효과:", "영향 범위:")
+    marker_count = sum(source.count(marker) for marker in improvement_markers)
+    improvement_blocks = [block for block in blocks if "개선하기" in block]
+    if marker_count or improvement_blocks:
+        if any(source.count(marker) != 1 for marker in improvement_markers):
+            errors.append("an improvement action requires each improvement marker exactly once")
+        if len(improvement_blocks) != 1:
+            errors.append(f"an improvement proposal requires exactly one 개선하기 button; found {len(improvement_blocks)}")
+        else:
+            action_match = re.search(r"GenUI\.issueNewTurn\(\s*([A-Za-z_]\w*)\s*\)", improvement_blocks[0])
+            if action_match is None:
+                errors.append("개선하기 button is missing its GenUI.issueNewTurn(prompt) host action")
+            else:
+                if action_match.start() > improvement_blocks[0].find("개선하기"):
+                    errors.append("개선하기 host action must be on its button, not in its label text")
+                if action_match.group(1) not in declarations:
+                    errors.append("개선하기 action prompt must be declared in the same top-level {@body}")
     return sorted(set(errors))
 
 
