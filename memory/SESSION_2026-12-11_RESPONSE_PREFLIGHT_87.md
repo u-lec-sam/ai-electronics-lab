@@ -49,3 +49,23 @@ All writes explicitly targeted `agent/ael-002-48v-modular-servo-brief`. No main-
 - Re-fetch every changed file and record exact Blob SHAs.
 - Keep PR #3/#4 Open/Draft/Unmerged; no merge, rebase, force-push or branch deletion.
 - Preserve NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physical assembly, copper routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## One-time CI and final-ref checkpoint — 2026-12-11
+
+At PR #3 HEAD `7cfeb1e68e4fae0053dd924c9fc10fc67b9ec0ef` (before this closeout-record update):
+- All 11 refs refreshed. PR #3 branch was `7cfeb1e68e4fae0053dd924c9fc10fc67b9ec0ef`; other refs remained: ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`, ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`, ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`, ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`, ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`, mna-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`, mandatory-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`, one-button `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`, recursive-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`, main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- PR #3 remained Open/Draft/Unmerged, 2,265 ahead / 6 behind, 296 files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 remained Open/Draft/Unmerged, HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact SHA Push run `48673687963` and pull_request run `48673696213` were pending at one-time lookup. Each Jobs endpoint was inspected once and returned zero jobs. No polling. Exact-head CI is not established at this checkpoint.
+
+Re-fetched changed files at `7cfeb1e68e4fae0053dd924c9fc10fc67b9ec0ef`:
+- `scripts/validate_operator_response.py`: `1b61544f0024d0525ba4f2751ef5ff59078cf3c2`
+- `evals/test_repository_contract.py`: `fb81169662a2d9b63a9ef582c091669082dde717`
+- `docs/OPERATOR_RESPONSE_PREFLIGHT.md`: `b99e558fe7bdd12f78fbf89167b716c441e1aa94`
+- `docs/RECURSIVE_IMPROVEMENT.md`: `73dbd449ae26aa4efa91ff806b7c602bed9c5987`
+- `docs/ONE_BUTTON_OPERATOR_LOOP.md`: `b2f3560038c0435f1cb579213a8f95c668ca1171`
+- `memory/SESSION_2026-12-11_RESPONSE_PREFLIGHT_87.md` before this update: `dec56139592f3885cb68b3702172761aa260f9b8`
+- `memory/NEXT_TASK_PROMPT_87.md`: `63982d6233018745cac316572967442b38898e20`
+
+The closeout update and refreshed next-task prompt below advance the branch again. They require their own exact-final-SHA Push and pull_request one-time lookups. Do not transfer the pending status above to the final prompt commit.
