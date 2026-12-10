@@ -2001,3 +2001,5 @@ Continue AI Electronics Lab autonomously from actual live GitHub HEAD 7b3d5812fa
 - 가능하면 캡처한 응답 DIL 원문을 `python scripts/validate_operator_response.py <response.dil>`로 검사한다. 검증기는 누락·중복·action 오류·prompt 변수 불일치를 거부한다.
 - CI의 `--self-test`는 검증기의 positive/negative fixture를 검사한다. 이는 ChatGPT 호스트 UI 자체를 관찰하거나 모바일 클릭을 시험하는 것이 아니다. 검증 수준은 CI PASS, 개별 응답 source PASS, 실제 host interaction verified로 구분한다.
 - 상세 절차와 한계: [Operator response preflight](OPERATOR_RESPONSE_PREFLIGHT.md).
+
+- **회귀 테스트의 정확한 문구:** 실제 동작하는 별도 대화형 컨트롤을 제공하며, 일반 텍스트, 마크다운 링크로 대체하지 않는다. 캡처 응답의 사전 검증 절차는 `docs/OPERATOR_RESPONSE_PREFLIGHT.md`를 따른다.
