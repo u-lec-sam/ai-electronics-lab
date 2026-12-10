@@ -85,3 +85,14 @@ Continue retrieval from official TI delivery paths only. Seek the actual Chapter
 ## Closeout requirements
 
 Re-fetch this ledger and operator-loop file at final SHA, record exact Blob SHAs, refresh all 11 refs and PR comparisons, inspect exact-tip Push/pull_request once each and each surfaced Jobs endpoint once. No polling.
+
+
+## Session 69 persistence checkpoint
+
+- Ledger created in commit `9bf67e15dfcfad8a7c9f95d01ec91b34509a32a4`; Blob at creation: `ee3ee793f27ed83157fcc79fc0f72e41c8d2daa9`.
+- Operator-loop continuation prompt updated in commit `f8eea7dd59e6d32af66f744d6497173b2ed059ae`; operator-loop Blob at that commit: `2562a9af53575e812975d7e32c7a7bc780d49e65`.
+- At this finalization checkpoint, PR #3 head is `f8eea7dd59e6d32af66f744d6497173b2ed059ae`; comparison against main is 2,160 ahead / 4 behind, 257 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains 150 ahead / 5 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- All 11 refs were refreshed at this checkpoint; main remains `670d1aefef45288d979c5098a2c32565781b1bde`.
+- Exact-tip Push and pull_request workflow lookups for `f8eea7dd59e6d32af66f744d6497173b2ed059ae` both returned no workflow runs. No Jobs endpoint was available. No polling and no CI success claim for this SHA.
+- The Session 69 starting SHA `53d944ab796be4ac71961b197fcae99b6ef73362` had Push `48475435365` and pull_request `48475440875` SUCCESS, 9/9 Jobs each. Do not transfer those results to this final SHA.
+- No merge, rebase, force-push, branch deletion, or PR state change.
