@@ -112,15 +112,18 @@ def _mask_fenced_code(source: str) -> tuple[str, bool]:
     fence_char = None
     fence_length = 0
     for line in source.splitlines(keepends=True):
-        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        marker = re.match(r"^ {0,3}(\`{3,}|~{3,})", line)
         if fence_char is None and marker:
             fence_char = marker.group(1)[0]
             fence_length = len(marker.group(1))
-            output.append(re.sub(r"[^\\r\\n]", " ", line))
+            output.append(re.sub(r"[^\r\n]", " ", line))
             continue
         if fence_char is not None:
-            closing = re.match(r"^ {0,3}(" + re.escape(fence_char) + r"{" + str(fence_length) + r",})[ \\t]*(?:\\r?\\n)?$", line)
-            output.append(re.sub(r"[^\\r\\n]", " ", line))
+            closing = re.match(
+                r"^ {0,3}(" + re.escape(fence_char) + r"{" + str(fence_length) + r",})[ \t]*(?:\r?\n)?$",
+                line,
+            )
+            output.append(re.sub(r"[^\r\n]", " ", line))
             if closing:
                 fence_char = None
                 fence_length = 0
