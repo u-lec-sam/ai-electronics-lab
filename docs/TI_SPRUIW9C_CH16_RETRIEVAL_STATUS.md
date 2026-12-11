@@ -161,3 +161,19 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC configuration and timing remain TBD.
 - SPRSP61C Rev.C datasheet architecture facts and Figure 6-45 preconditions remain separate datasheet evidence only. No TRM semantics inferred; no firmware or schematic setting changed.
 - OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+
+
+## Session 111 — full-document extraction boundary retry (2026-12-11)
+
+### Official TI PDF extraction observation
+
+- Re-opened the official Rev.C PDF at `https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf` through the document viewer. The viewer exposes the table of contents, including Chapter 16 at printed p.1849, §16.1 at p.1850, §16.12 timing diagrams at p.1875, §16.13 additional information at p.1878, and §16.15 register tables beginning p.1891; Table 16-35 is still listed at p.1916 and Table 16-69 at p.1988 (official TI PDF extraction: web refs `turn187042view0`, `turn193943view0`).
+- The same PDF extraction's last available parsed lines are printed p.200 and still contain Chapter 3 System Control and Interrupts, not Chapter 16. Its extracted text therefore terminates far before the ADC chapter despite the TOC being present. This is an extraction-coverage boundary, not evidence that the official PDF lacks Chapter 16 (web ref `turn140863view0`, lines 13033–13040).
+- A direct viewer page request at the ADC register-table locator p.1916 has not yielded the table body in prior attempts. No actual Chapter 16 narrative, timing-diagram artwork, ADC register field/access/reset/description rows, or ADC-specific software examples were retrieved in this retry.
+
+### Disposition
+
+- The new evidence narrows the failure mode: the official PDF TOC is extractable, but the available PDF text extraction stops at printed p.200. The requested Chapter 16 content is outside the extracted range. Do not treat the TOC locators as retrieved technical content.
+- Chapter 16 remains **NOT RETRIEVED / OPEN / NOT SIGNED OFF**. Do not infer register semantics, field values, timing, reset/access behavior, or firmware settings from titles, page locators, or another MCU family.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other channel/SOC/trigger/acquisition/clock/interrupt/DMA/aperture/timing settings remain TBD. SPRSP61C Rev.C architecture evidence and Figure 6-45 preconditions remain separate datasheet evidence.
+- No schematic, PCB, firmware, or hardware state was changed.
