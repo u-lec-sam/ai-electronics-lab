@@ -154,7 +154,7 @@ class TestAcademyEquationReadability(unittest.TestCase):
     def test_chapter_05_preserves_ix7_product_and_boostxl_boundary(self):
         text = CHAPTER_05.read_text(encoding="utf-8")
         for token in ("LS메카피온 iX7 series", "단상 220 VAC", "삼상 380 VAC",
-                      "BOOSTXL-3PHGANINV", "별도 저전압 평가 경로", "단일 SKU",
+                      "BOOSTXL-3PHGANINV", "별도 저전압 평가 경로", "한 SKU가 두 입력을 모두 지원한다고 가정하면 안 된다",
                       "12–60 VDC", "24–48 VDC", "SLUUBP1A Rev. A"):
             self.assertIn(token, text)
         self.assertNotIn("첫 AEL-002 프로토타입은 외부 **24~48 VDC**", text)
