@@ -136,9 +136,6 @@ class TestAcademyEquationReadability(unittest.TestCase):
             self.assertIn(unit, text)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
     def test_chapter_05_has_no_latex_and_all_display_equations_are_readable(self):
         text = CHAPTER_05.read_text(encoding="utf-8")
@@ -181,3 +178,6 @@ if __name__ == "__main__":
         self.assertEqual(text.count("### 16번"), 1)
         self.assertIn("f_r = s × f_s", text)
         self.assertIn("f_r=s×f_s=0.03×60=1.8 Hz", text)
+
+if __name__ == "__main__":
+    unittest.main()
