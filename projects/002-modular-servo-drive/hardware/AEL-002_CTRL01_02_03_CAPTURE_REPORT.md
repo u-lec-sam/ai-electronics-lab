@@ -450,3 +450,11 @@ Both artifacts agree:
 - C11 disposable normalization: mismatch 0, FootprintNeedsUpdate=false; original board/library hashes unchanged, local pad geometry and all 11 graphics equal. Library refresh on a disposable copy worsens mismatch 0→1, so no tracked refresh.
 
 Native source blobs re-fetched at the same candidate: root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. This is a candidate schematic and placement-only board, not a completed electrical interface or fabrication release. The 40 pads remain unrouted. **NO STACK / NO POWER**.
+
+
+## 2026-12-11 — source-backed CTRL-02 bypass-capacitor capture
+
+- Added six 100-nF schematic-only capacitors to the three ISO7741F devices, one from VCC1 to GND1 and one from VCC2 to GND2 per device, following TI ISO774x Rev.K §8.2.1 Table 8-1.
+- TI Figure 8-2 requires each bypass capacitor within 2 mm maximum of its corresponding VCC pin. That physical placement is not yet implemented or verified; all six footprints remain blank and instances remain not-on-board.
+- Exact source and mapping are recorded in AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md and AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md. The strict netlist validator and physical-sheet regression now require all six capacitors and their separate supply/return domains.
+- This is schematic capture only. It does not approve capacitor MPN/package/voltage rating, isolated supply, creepage/clearance, gate-driver interface, PCB placement, fabrication, or hardware operation. **NO STACK / NO POWER**.

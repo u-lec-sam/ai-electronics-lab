@@ -2323,3 +2323,16 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - A direct PDF screenshot request for PDF page index 1875 returned Internal Error / inaccessible (web ref `turn420272view0`).
 - Therefore actual Chapter 16 prose remains NOT RETRIEVED; Figures 16-12–16-18 artwork remains NOT RETRIEVED; Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED. TOC/caption metadata is locator evidence only, not technical evidence.
 - No other MCU family, unofficial mirror, guessed GUID/URL, datasheet or Driverlib substitute used. No register semantics inferred. **TRM OPEN / NOT SIGNED OFF.**
+
+
+## 2026-12-11 — TI ISO774x bypass requirement applied to CTRL-02
+
+**Source record**
+- Manufacturer: Texas Instruments
+- Document: ISO774x High-Speed, Robust-EMC Reinforced and Basic Quad-Channel Digital Isolators
+- Document ID / revision: SLLSEP4K Rev.K, August 2026
+- Sections: §8.2.1, Table 8-1 (design requirements); §8.2.2, Figure 8-2 (typical circuit hook-up and placement)
+- Official URL: https://www.ti.com/lit/ds/symlink/iso7741.pdf
+- Retrieved facts: 0.1 µF between VCC1/GND1 and 0.1 µF between VCC2/GND2; each capacitor within 2 mm maximum of the corresponding VCC pin.
+- Application: six schematic-only generic 100-nF capacitors C201–C206, two per ISO7741F U201–U203. MCU-side and isolated-side supply/return labels remain separate.
+- Limitations: no capacitor MPN/package/voltage rating, footprint, PCB placement, isolated supply, isolation-layout approval or hardware validation. The 2-mm placement requirement remains OPEN.

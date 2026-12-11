@@ -296,3 +296,10 @@ The response source contract is now deliberately stricter: exactly one top-level
 CI diagnosis: the earlier commit-filtered workflow-run query returned no runs, but the repository-wide Actions runs collection did contain both exact-SHA runs. Push `48673816370` and pull_request `48673823725` both failed in the repository unittest step, before the response self-test. The failing assertion was the new cross-body negative case being accepted. Use the Actions runs collection as a cross-check when the commit-filter endpoint yields an empty result; an empty filtered response is not proof that no run exists.
 
 Do not mark the fix complete until a new exact-SHA Push and pull_request run executes the repository regression and response self-test.
+
+
+## 2026-12-11 — source-backed bypass capture is not placement sign-off
+
+A review of the native CTRL-02 sheet found that the three ISO7741F devices had their VCC/GND pins assigned to separate MCU-side and isolated-side rails, but no local bypass capacitors were captured. TI ISO774x Rev.K (SLLSEP4K) §8.2.1 Table 8-1 requires 0.1-µF bypass capacitors on both supply domains; Figure 8-2 requires each capacitor within 2 mm of its VCC pin.
+
+The six generic capacitors C201–C206 are now captured in the native schematic, with a strict netlist contract and physical-sheet regression checking the exact per-domain pin mapping. This closes the schematic omission only. The capacitor MPN/package/voltage rating, footprint and 2-mm PCB placement remain open. Keep supply/return domains separate and do not infer the gate-driver safe-off state. CI validation is required before treating the change as repository-verified.

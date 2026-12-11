@@ -104,6 +104,11 @@ def main():
             pins(ref, [number], net)
     pins("R201", [1], "GATE_EN_ISO")
     pins("R201", [2], "GND_GATE_ISO_TBD")
+    # TI ISO774x Rev.K Table 8-1: one 100-nF bypass per supply domain per isolator.
+    for ref in ("C201", "C203", "C205"):
+        pins(ref, [1], "+3V3_MCU"); pins(ref, [2], "GND")
+    for ref in ("C202", "C204", "C206"):
+        pins(ref, [1], "+3V3_GATE_ISO_TBD"); pins(ref, [2], "GND_GATE_ISO_TBD")
 
     # CTRL-03: four-terminal Kelvin shunts. Pins 1/2 carry phase current;
     # pins 3/4 are the differential Kelvin sense taps.
@@ -175,7 +180,7 @@ def main():
 
     expected_refs = {
         "U1", *[f"C{i}" for i in range(1,12)], *[f"R{i}" for i in range(1,8)], "J201",
-        "U201","U202","U203","R201","RSH_U","RSH_V","RSH_W",
+        "U201","U202","U203","R201","C201","C202","C203","C204","C205","C206","RSH_U","RSH_V","RSH_W",
         "U3U","U3V","U3W","U3VBUS","U4U","U4V","U4W","U4VBUS",
         *[f"R{i}" for i in (311,312,313,314,321,322,323,324,331,332,333,334,341,342,343,344)],
         "R301","R302","R303","R304","C301","C302","C303","C304",

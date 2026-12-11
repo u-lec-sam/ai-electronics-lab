@@ -190,6 +190,31 @@ class Ctrl02PhysicalSheetTests(unittest.TestCase):
         self.assertIn("GND_GATE_ISO_TBD", self.labels[(round(cx + 15.24, 2), round(cy + 3.81, 2))])
         self.assertNotIn("AEL_CTRL:ISO_3F1R", self.source)
 
+
+    def test_three_iso7741_devices_have_source_backed_local_bypass_capacitors(self) -> None:
+        caps = {ref_of(x): x for x in instance_blocks(self.source, "AEL_CTRL:C")}
+        expected = {
+            "C201": (150.0, 65.0, "+3V3_MCU", "GND"),
+            "C202": (185.0, 65.0, "+3V3_GATE_ISO_TBD", "GND_GATE_ISO_TBD"),
+            "C203": (150.0, 120.0, "+3V3_MCU", "GND"),
+            "C204": (185.0, 120.0, "+3V3_GATE_ISO_TBD", "GND_GATE_ISO_TBD"),
+            "C205": (150.0, 175.0, "+3V3_MCU", "GND"),
+            "C206": (185.0, 175.0, "+3V3_GATE_ISO_TBD", "GND_GATE_ISO_TBD"),
+        }
+        self.assertEqual(set(caps), set(expected))
+        for ref, (cx, cy, supply, ground) in expected.items():
+            instance = caps[ref]
+            self.assertEqual(at_of(instance), (cx, cy), ref)
+            self.assertEqual(pin_numbers(instance), {1, 2}, ref)
+            self.assertIn("100nF", instance, ref)
+            self.assertIn('(property "Footprint" ""', instance, ref)
+            self.assertIn('(on_board no)', instance, ref)
+            top = (round(cx, 2), round(cy - 3.81, 2))
+            bottom = (round(cx, 2), round(cy + 3.81, 2))
+            self.assertIn(supply, self.labels.get(top, set()), ref)
+            self.assertIn(ground, self.labels.get(bottom, set()), ref)
+        self.assertIn("within 2mm max of its VCC pin", self.source)
+
     def test_ctrl02_item_uuids_are_unique_and_orphan_wires_are_removed(self) -> None:
         uuids = re.findall(r'\(uuid "([^"]+)"\)', self.source)
         self.assertEqual(len(uuids), len(set(uuids)), "duplicate UUIDs can corrupt annotation/export")

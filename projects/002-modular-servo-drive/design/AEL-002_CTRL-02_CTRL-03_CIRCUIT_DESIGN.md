@@ -426,3 +426,13 @@ Added [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](AEL-002_CTRL03_ADC_FILTER_DESI
 - Larger C_F reduces the ideal previous-channel sample-memory disturbance (about 22.8–24.5 mV at 1 nF to about 1.65–3.0 mV at 8.2–15 nF), but the external full-scale-to-0.5-LSB RC settling estimate grows to about 7.4–13.5 µs.
 - These are MODEL_DERIVED comparisons, not component choices, ACQPS values, or a full OPA320/ADC transient. OPA320 Rev.G model remains unavailable; pin-20 B10 C_P remains TBD.
 - No schematic, PCB, net, value, supply, bias or footprint changed. **NO STACK / NO POWER**.
+
+
+## 2026-12-11 — ISO7741F per-domain bypass capacitors captured
+
+**Primary source:** Texas Instruments, *ISO774x High-Speed, Robust-EMC Reinforced and Basic Quad-Channel Digital Isolators*, Rev.K (SLLSEP4K, August 2026), §8.2.1 Table 8-1 and §8.2.2 Figure 8-2. Official PDF: https://www.ti.com/lit/ds/symlink/iso7741.pdf.
+
+- TI specifies 0.1 µF from VCC1 to GND1 and 0.1 µF from VCC2 to GND2 for each ISO774x device. Figure 8-2 specifies a maximum 2-mm distance from each corresponding VCC pin.
+- Added six generic 100-nF schematic-only capacitors: C201/C203/C205 on the MCU-side +3V3_MCU–GND domain, and C202/C204/C206 on the isolated-side +3V3_GATE_ISO_TBD–GND_GATE_ISO_TBD domain. Each ISO7741F has one bypass capacitor on each side.
+- The capacitor instances intentionally have no footprint and are marked not-on-board pending exact capacitor MPN, package, voltage rating, placement and isolation-layout review. The 2-mm requirement is a PCB placement constraint, not proven by schematic capture.
+- The isolated-side supply and return remain TBD. No supply source, ground tie, isolation rating, or gate-driver safe-off behavior is inferred. **NO STACK / NO POWER**.

@@ -124,3 +124,10 @@ The physical package-mapped symbol capture described above was re-fetched at can
 - C11 diagnostic: FootprintNeedsUpdate in DRC compare mode false; pads 1/2 and relative pad angles agree; orientation-normalization disposable copy preserves pad geometry and 11 graphics, mismatch 0, and 40 unconnected pads. Separate disposable library refresh changes mismatch 0 -> 1 and remains INCONCLUSIVE. Original board SHA-256 b267d6f247b3d587fb77933366099b8fa8e481aebefc8612883206bb99815063 and library SHA-256 40fe6e8be24f3e05986206d14d217a87e039fb2ff806a27155c47bc5275fed27 are unchanged. No tracked C11 refresh/orientation edit.
 - Native CAD blob SHAs re-fetched at this HEAD: root schematic e5e20988baa8b3299ce3f2c768c663b5d2c270a5; CTRL-02 866e2fe0af6741bea2ddefd99115b23367d1c1bb; CTRL-03 6f7abf612f607ce4e3a7a677f1550e196cdf900b; PCB 829e1ad6262d2393179ed3f40c51d44f942d8375. All unchanged.
 - Artifact is exact to this docs-only HEAD. The metrics above are not evidence of completed routing, physical assembly, or electrical safety.
+
+
+## 2026-12-11 — ISO7741FDWR bypass-capacitor requirement
+
+TI ISO774x Rev.K (SLLSEP4K, August 2026), §8.2.1 Table 8-1 specifies a 0.1-µF bypass capacitor between VCC1/GND1 and another 0.1-µF bypass capacitor between VCC2/GND2. Figure 8-2 specifies each capacitor within 2 mm maximum of its corresponding VCC pin. Official source: https://www.ti.com/lit/ds/symlink/iso7741.pdf.
+
+The CTRL-02 native sheet now contains six generic 100-nF schematic-only instances, two per ISO7741F (C201–C206). MCU-side capacitors return to GND; isolated-side capacitors return only to GND_GATE_ISO_TBD. No footprints or physical placement are approved. Supply rails remain TBD; this requirement does not select an isolated power source or prove isolation/safety compliance.
