@@ -386,9 +386,6 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
             self.assertIn(f'"{net}"', root)
         self.assertIn("NO STACK / NO POWER", self.source)
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ReturnDomainContractTests(unittest.TestCase):
     def test_mcu_ground_and_analog_ground_are_shared_across_hierarchy(self) -> None:
@@ -396,21 +393,9 @@ class ReturnDomainContractTests(unittest.TestCase):
         ctrl02 = CTRL02.read_text(encoding="utf-8")
         # The isolator input side is the same MCU ground as U1/JTAG.
         self.assertNotIn("GND_MCU", ctrl02)
-        self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
-        # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
-        # while AGND remains distinct from the unresolved AGND-to-GND tie.
-        self.assertNotRegex(root, r'\(label "AGND"')
-        self.assertEqual(root.count('(global_label "AGND"'), 6)
-        self.assertIn('(global_label "AGND" (shape passive)', root)
-
-
-class ReturnDomainContractTests(unittest.TestCase):
-    def test_mcu_ground_and_analog_ground_are_shared_across_hierarchy(self) -> None:
-        root = ROOT_SCH.read_text(encoding="utf-8")
-        ctrl02 = CTRL02.read_text(encoding="utf-8")
-        # The isolator input side is the same MCU ground as U1/JTAG.
-        self.assertNotIn("GND_MCU", ctrl02)
-        self.assertEqual(ctrl02.count('(global_label "GND"'), 10)
+        # Ten existing shared-return labels plus C201/C203/C205 MCU-side bypass returns.
+        # Their capacitor pin-to-net assignments are checked above.
+        self.assertEqual(ctrl02.count('(global_label "GND"'), 13)
         # AMC1300B/AMC1311B low-side GND2 must join MCU AGND/VSSA,
         # while AGND remains distinct from the unresolved AGND-to-GND tie.
         self.assertNotRegex(root, r'\(label "AGND"')
