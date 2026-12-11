@@ -87,3 +87,13 @@ Updated docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md with Session 110 retry observa
 ## Closeout plan
 
 After next-task prompt commit: re-fetch changed files and Blob SHAs; refresh all 11 refs, main, PR #3/#4; record compare-to-main ahead/behind; query final exact-head Push and pull_request once each; inspect Jobs once only for new run IDs; no polling. Keep PRs Open/Draft/Unmerged.
+
+
+## Final closeout — 2026-12-11
+
+- Session 110 continuation prompt created at memory/NEXT_TASK_PROMPT_111.md; commit 1fb5bf6249877a1f0bf31c6faff2bd925eb48fea, parent 3ed7eccd0e35901eca9b4f78daa289bf87b8b961, tree 7820c7f630c6e97a91f9b63e9cb6fdf4552946d9.
+- Exact final-head CI lookup for 1fb5bf6249877a1f0bf31c6faff2bd925eb48fea: Push no runs; pull_request no runs; combined status contexts empty. No Jobs endpoint call because no run IDs surfaced. No CI success is claimed for this final SHA.
+- Final all-11 refs at this snapshot: work branch 1fb5bf6249877a1f0bf31c6faff2bd925eb48fea; ch07 dc72d8c1d3f626fb28b303845f7c8e6355bc22f1; ci-closeout 0c50c282c03764f99cd58bf3c2481e846b3f221a; ci-diagnostic 9ace4635a2d06342aae4f9f231ecd66034dc73c4; ci-fixes 0dd9c49f46c0244023503c7f8b80c5c7482904b9; ci-fixes2 d31dccc67241b75c342a78262ec01ecf9b7d3584; mna-event-heartbeat 72c7e217c896f919fbdaca9e10bdfae1e4e8acad; mandatory-session-closeout e24134876728467a15a8d512511eb3c2ee1813e5; one-button-operator-loop 2c5d27655a848e5d86d4ef4da486dd7a662ecd1d; recursive-evaluation-bootstrap ec2845ae7623f53ddba8d70fa2d138dda625c9e2; main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- PR #3 remains Open/Draft/Unmerged; current head 1fb5bf6249877a1f0bf31c6faff2bd925eb48fea; final compare-to-main and PR metadata to be recorded after final refresh. PR #4 remains Open/Draft/Unmerged; head e24134876728467a15a8d512511eb3c2ee1813e5.
+- Changed-file Blob SHAs to re-fetch: SOURCE_REVIEW_REGISTER expected daf8d005dc6f7ce7b2928ceb18f0619ece4e8976; TI retrieval status expected 58a3dd236bdd51a3aaebe429de3fc720c186b5cb; Session 110 record before this append is to be refreshed; NEXT_TASK_PROMPT_111 is to be refreshed after this closeout reference update.
+- Starting-head CI f43ad36675949d59d1176fa18d86fc3ff6a9b115 passed both Push run 48716435393 and pull_request run 48716443971; each had 9/9 successful jobs. These results apply only to the starting SHA, not to subsequent commits.
