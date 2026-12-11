@@ -340,3 +340,12 @@ The validator now identifies bounded `{@body}` source spans first, respecting Ja
 Regression coverage retains all four fenced-code tests and adds six inline-code tests: inline-only fake controls/body opener rejected; inline decoys ignored beside real controls; longer delimiter with inner single ticks; template-literal braces and escaped backticks preserved; CRLF/source offsets unchanged; escaped backtick ignored.
 
 This is a deliberately bounded lexical preflight, not a complete CommonMark/JavaScript/DIL parser and not L3/L4 host-rendering evidence. Keep the UI verification state NOT VERIFIED until directly observed client evidence exists.
+### Session 120 follow-up — inline delimiter crossing a live template literal
+
+A further edge case was found during the live source audit: an unmatched prose backtick before a real {@body} could find its apparent closer at the opening tick of a JavaScript template literal. The earlier body scanner could then skip the entire real body as Markdown code.
+
+The bounded scanner now probes a body-like candidate located before that apparent Markdown close. If the candidate body's balanced closing brace lies beyond the apparent close, it retains the body span and lets the masking pass report an ambiguous cross-boundary delimiter. The body itself remains untouched. If the candidate body is fully contained within the inline code span, it remains an example and is skipped. This distinguishes complete inline examples from a delimiter that would consume live template-literal source, while failing closed on the ambiguous case.
+
+Regression suite: four fenced-code cases retained; seven inline-code cases now cover fake controls/body openers, decoys beside real controls, longer delimiters with inner ticks, template literal braces/escaped ticks, cross-boundary rejection without body corruption, CRLF/source offsets, and escaped backticks. GitHub Actions unittest discovery includes `evals/test_operator_response_validator.py`.
+
+This remains a bounded lexical preflight only. Do not claim full CommonMark/JavaScript/DIL parsing or L3/L4 host UI evidence.
