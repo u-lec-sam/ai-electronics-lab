@@ -4,6 +4,17 @@ from __future__ import annotations
 import math
 
 
+def _require_positive_finite(**values: float) -> None:
+    for name, value in values.items():
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be finite and positive")
+
+
+def _require_efficiency_pf(eta: float, pf: float) -> None:
+    if eta > 1.0 or pf > 1.0:
+        raise ValueError("efficiency eta and power factor pf must not exceed one")
+
+
 def clamp(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
 
@@ -15,8 +26,11 @@ def simulate_boost_pfc(
     f_sw: float = 65e3, samples_per_switch: int = 80,
 ) -> dict[str, float]:
     """Bridge + CCM boost ideal switch states, PI current shaping and bus energy."""
-    if min(vac_rms, f_line, p_out, eta, pf, v_bus0, c_bus, l_boost, f_sw) <= 0:
-        raise ValueError("all physical inputs must be positive")
+    _require_positive_finite(
+        vac_rms=vac_rms, f_line=f_line, p_out=p_out, eta=eta, pf=pf,
+        v_bus0=v_bus0, c_bus=c_bus, l_boost=l_boost, f_sw=f_sw,
+    )
+    _require_efficiency_pf(eta, pf)
     if samples_per_switch < 4:
         raise ValueError("samples_per_switch must be at least four")
     dt = 1.0 / (f_sw * samples_per_switch)
@@ -62,8 +76,13 @@ def simulate_three_phase_afe(
     samples_per_switch: int = 80, cycles: int = 3,
 ) -> dict[str, float]:
     """Ideal two-level AFE with min/max common-mode carrier SVPWM and L-R grid filter."""
-    if min(v_ll_rms, f_grid, p_out, eta, pf, v_bus, l_phase, f_sw) <= 0:
-        raise ValueError("all physical inputs must be positive")
+    _require_positive_finite(
+        v_ll_rms=v_ll_rms, f_grid=f_grid, p_out=p_out, eta=eta, pf=pf,
+        v_bus=v_bus, l_phase=l_phase, f_sw=f_sw,
+    )
+    _require_efficiency_pf(eta, pf)
+    if not math.isfinite(r_phase) or r_phase < 0:
+        raise ValueError("r_phase must be finite and nonnegative")
     if samples_per_switch < 4 or cycles < 1:
         raise ValueError("samples_per_switch must be >= 4 and cycles >= 1")
     dt = 1.0 / (f_sw * samples_per_switch)
