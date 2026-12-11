@@ -13,14 +13,14 @@ ADC_LESSONS = (
     ROOT / "docs/academy/15B-adc-aperture-skew-budget-workbook.md",
     ROOT / "docs/academy/15C-adc-source-settling-and-error-budget.md",
 )
+BACKTICK = chr(96)
 
 
 def scan_math_delimiters(source: str) -> list[str]:
     """Return line-numbered delimiter errors, ignoring fenced/inline code.
 
-    Supported math delimiters are Markdown \\( ... \\) and
-    \\[ ... \\]. A doubled backslash is treated as an escaped literal
-    backslash, not as the beginning of a math delimiter.
+    Supported delimiters are Markdown \( ... \) and \[ ... \].
+    A doubled backslash is a literal escaped backslash, not a math opener.
     """
     errors = []
     display_open_line = None
@@ -30,33 +30,25 @@ def scan_math_delimiters(source: str) -> list[str]:
 
     for line_number, line in enumerate(source.splitlines(), start=1):
         stripped = line.lstrip()
-        fence_run = 0
-        if stripped.startswith("```"):
-            fence_char = "`"
-            fence_run = len(stripped) - len(stripped.lstrip("`"))
-        elif stripped.startswith("~~~"):
-            fence_char = "~"
-            fence_run = len(stripped) - len(stripped.lstrip("~"))
-
         if fence_char is not None:
-            if fence_run >= fence_length and fence_run and stripped[0] == fence_char:
-                remainder = stripped[fence_run:]
-                if fence_length == 0:
-                    fence_length = fence_run
-                elif not remainder.strip():
-                    fence_char = None
-                    fence_length = 0
-            elif fence_length == 0:
-                fence_length = fence_run
+            marker_run = len(stripped) - len(stripped.lstrip(fence_char))
+            if marker_run >= fence_length and marker_run and not stripped[marker_run:].strip():
+                fence_char = None
+                fence_length = 0
+            continue
+
+        if stripped.startswith(BACKTICK * 3) or stripped.startswith("~~~"):
+            fence_char = stripped[0]
+            fence_length = len(stripped) - len(stripped.lstrip(fence_char))
             continue
 
         index = 0
         while index < len(line):
-            if line[index] == "`":
+            if line[index] == BACKTICK:
                 run_length = 1
-                while index + run_length < len(line) and line[index + run_length] == "`":
+                while index + run_length < len(line) and line[index + run_length] == BACKTICK:
                     run_length += 1
-                marker = "`" * run_length
+                marker = BACKTICK * run_length
                 closing = line.find(marker, index + run_length)
                 if closing >= 0:
                     index = closing + run_length
@@ -64,12 +56,12 @@ def scan_math_delimiters(source: str) -> list[str]:
                 index += run_length
                 continue
 
-            if line[index] != "\\\\" or index + 1 >= len(line):
+            if line[index] != "\\" or index + 1 >= len(line):
                 index += 1
                 continue
 
             following = line[index + 1]
-            if following == "\\\\":
+            if following == "\\":
                 index += 2
                 continue
             if following == "[":
@@ -121,7 +113,7 @@ class AcademyMathDelimiterTests(unittest.TestCase):
                 )
 
     def test_valid_inline_and_display_math(self):
-        self.assertEqual(scan_math_delimiters("Inline \\(x+y\\).\\n\\[x=y\\]"), [])
+        self.assertEqual(scan_math_delimiters("Inline \\(x+y\\).\n\\[x=y\\]"), [])
 
     def test_unclosed_inline_math_is_rejected(self):
         self.assertTrue(scan_math_delimiters("Value \\(x+y"))
@@ -136,11 +128,13 @@ class AcademyMathDelimiterTests(unittest.TestCase):
         self.assertTrue(scan_math_delimiters("\\[a\\[b\\]c\\]"))
 
     def test_code_fences_and_inline_code_are_ignored(self):
+        fence = BACKTICK * 3
+        tick = BACKTICK
         source = (
-            "```text\\n"
-            "broken \\( and \\[ delimiters\\n"
-            "```\\n"
-            "Literal token: `\\)`\\n"
+            fence + "text\n"
+            "broken \\( and \\[ delimiters\n"
+            + fence + "\n"
+            "Literal token: " + tick + "\\)" + tick + "\n"
             "Valid math: \\(x\\)"
         )
         self.assertEqual(scan_math_delimiters(source), [])
