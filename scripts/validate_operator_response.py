@@ -192,6 +192,97 @@ def _mask_inline_code(
     return "".join(output), ambiguous
 
 
+
+def _mask_body_literals(
+    source: str, body_spans: list[tuple[int, int]]
+) -> tuple[str, bool]:
+    """Blank bounded JS strings/comments inside @body while preserving offsets.
+
+    Template literals are treated as opaque through their next unescaped backtick.
+    If interpolation appears to contain another template boundary, fail closed:
+    this scanner does not parse nested template interpolation or JavaScript regexes.
+    """
+    output = list(source)
+    ambiguous = False
+
+    def blank(start: int, end: int) -> None:
+        for offset in range(start, end):
+            if source[offset] not in "\r\n":
+                output[offset] = " "
+
+    def unescaped_ticks(start: int, end: int) -> int:
+        count = 0
+        cursor = start
+        while cursor < end:
+            if source[cursor] == chr(96):
+                slashes = 0
+                back = cursor - 1
+                while back >= start and source[back] == "\\":
+                    slashes += 1
+                    back -= 1
+                if slashes % 2 == 0:
+                    count += 1
+            cursor += 1
+        return count
+
+    for body_start, body_end in body_spans:
+        cursor = body_start + len(BODY_START)
+        limit = max(cursor, body_end - 1)
+        while cursor < limit:
+            char = source[cursor]
+            nxt = source[cursor + 1] if cursor + 1 < limit else ""
+            if char == "/" and nxt == "/":
+                end = source.find("\n", cursor, limit)
+                if end < 0:
+                    end = limit
+                blank(cursor, end)
+                cursor = end
+                continue
+            if char == "/" and nxt == "*":
+                end_marker = source.find("*/", cursor + 2, limit)
+                if end_marker < 0:
+                    blank(cursor, limit)
+                    ambiguous = True
+                    break
+                end = end_marker + 2
+                blank(cursor, end)
+                cursor = end
+                continue
+            if char not in ("'", '"', chr(96)):
+                cursor += 1
+                continue
+
+            quote = char
+            literal_start = cursor
+            cursor += 1
+            escaped = False
+            interpolation = False
+            closed = False
+            while cursor < limit:
+                current = source[cursor]
+                following = source[cursor + 1] if cursor + 1 < limit else ""
+                if escaped:
+                    escaped = False
+                elif current == "\\":
+                    escaped = True
+                elif quote == chr(96) and current == "$" and following == "{":
+                    interpolation = True
+                elif current == quote:
+                    closed = True
+                    if quote == chr(96) and interpolation:
+                        # More than the outer close suggests a nested template
+                        # or another ambiguous template boundary in this body.
+                        if unescaped_ticks(cursor + 1, limit) > 1:
+                            ambiguous = True
+                    cursor += 1
+                    break
+                cursor += 1
+            blank(literal_start, cursor)
+            if not closed:
+                ambiguous = True
+                break
+    return "".join(output), ambiguous
+
 def _button_spans(source: str) -> list[tuple[int, int, str]]:
     """Return source offsets and text for each button block."""
     spans = []
@@ -251,6 +342,9 @@ def validate_response(source: str) -> list[str]:
     source, ambiguous_inline = _mask_inline_code(source, body_spans)
     if ambiguous_inline:
         errors.append("Markdown inline-code delimiter crosses a {@body} boundary; source is ambiguous")
+    source, ambiguous_body_literals = _mask_body_literals(source, body_spans)
+    if ambiguous_body_literals:
+        errors.append("JavaScript string/comment boundary inside {@body} is ambiguous; source is not validated")
     spans = _button_spans(source)
     blocks = [block for _, _, block in spans]
     if body_count != 1:
