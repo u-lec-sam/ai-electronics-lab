@@ -111,3 +111,7 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 인라인 backtick이 {@body} 시작보다 앞에 열리고, 같은 길이의 닫는 후보가 실제 JavaScript template literal 내부에 나타날 수 있다. 이 경우 body opener부터 닫는 brace까지 제한된 body scanner로 확인한다. 후보 body가 Markdown delimiter의 닫힘 후보보다 뒤에서 끝나면, inline span이 body 경계를 가로지르는 모호한 입력으로 판정하고 응답 검증을 실패시킨다. 해당 body span은 마스킹하지 않으므로 template literal과 원본 offset은 보존된다. 반대로 후보 body 전체가 inline span 안에서 끝나면 inline 예제 텍스트로 건너뛴다.
 
 이 경계 검사는 모호한 입력을 조용히 허용하지 않는 fail-closed 규칙이다. 일반적인 완전 파서 대체가 아니다.
+
+## Fixture ordering for terminal-control enforcement — 2026-12-11
+
+Positive fixtures that include fenced or inline-code decoys must place those examples before the real continuation controls. The validator intentionally rejects non-layout content after the Copy control; a fixture that places illustrative prose after the live controls is invalid even when its code span is correctly masked. Keep decoy-exclusion assertions and terminal-placement assertions simultaneously meaningful by ordering examples first and the canonical live controls last.
