@@ -1,0 +1,17 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD a7ef7d3991ea0fbec6ba9d0d695db0bf746dad94; main d273b9be56a63566d9a2f684760cdd34ed0b7da2. First refresh all 11 refs, main, PR #3/#4, active docs and exact Blob SHAs. Read memory/SESSION_2026-12-11_CI_REPAIR_AND_TI_RETRY_93.md and this next-task prompt. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase/force-push/branch deletion. Every write must specify branch and be followed immediately by branch-ref verification.
+
+Session 93 refreshed all refs and read Session 92 / Next Prompt 92. PR #3 Open/Draft/Unmerged, 2,303 ahead / 6 behind / 308 files; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind / 11 files; main d273b9be56a63566d9a2f684760cdd34ed0b7da2. Exact f0def857ab83bb0a6a07ebe78a801c708e1a748f Push run 48678703661 and pull_request run 48678710385 completed failure. Each Jobs endpoint was inspected once: 8 of 9 jobs succeeded; scaffold failed in test_repository_contract.py subcase undeclared improvement prompt because fixture did not remove declaration due whitespace mismatch.
+
+Repairs:
+- evals/test_repository_contract.py restored from exact f0def source after a malformed intermediate commit 2f2c63ad1489a3a6983327281ad645c2c6588487 accidentally wrote continuation prompt text into it. Restoration and exact fixture fix commit 92ccf329516532b7097b3baa20f31ed9c9d5aa5b.
+- scripts/validate_operator_response.py self-test had two analogous fixture defects: replace count passed as string instead of integer, and undeclared improvement prompt replacement string did not match. Fixed in commits 819d6b8457f3ed7c2ecaa9543fcb3dac2e67d3b6 and a0fb3b5fb26183247158be4c49c889b45912b036.
+- Session record commit a7ef7d3991ea0fbec6ba9d0d695db0bf746dad94. Bad intermediate commit remains in history but was restored; no force-push or history rewrite. Do not hide this incident.
+- No tests removed, weakened, skipped or relaxed. New exact-head CI must prove repairs.
+
+Next: recheck actual live tip and exact-head Push/PR once each via commit-filtered and repo-wide Actions sources; inspect each new Jobs endpoint once only, no polling. If failures, inspect logs and repair fixture/code defects without weakening tests. Do not transfer older SHA results.
+
+Continue TI official-only retrieval for SPRUIW9C Rev.C. Official product page https://www.ti.com/product/TMS320F280039 confirms the exact Rev.C manual has PDF/HTML choices but extraction does not expose HTML href. Official PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf extraction stops around printed p.181 / Ch.3; TOC only for Ch.16. Recent TI searches did not surface a valid HTML href. Do not guess viewer routes or GUIDs. Retrieve actual Ch.16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field rows from official TI only. Keep TRM OPEN / NOT SIGNED OFF.
+Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+NO-CHARGE / NO STACK / NO POWER; no local device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+Keep L1/L2 distinct from L3/L4 host UI evidence; actual host rendering/touch NOT VERIFIED without user-provided evidence.
+End with exact SHA, Blob SHAs, PR ahead/behind, exact-head CI, pending items and canonical Run next task / Copy for new chat controls.
