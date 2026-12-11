@@ -132,3 +132,8 @@ After next-task prompt commit: re-fetch changed files and Blob SHAs; refresh all
 
 - Latest final ref/PR refresh after the prompt-pointer commit reports PR #3 Open/Draft/Unmerged at head 0c393ff036e73b673b0db6c9ecf9295667b7b030; 2,382 commits / 344 changed files in PR metadata; compare API 2,382 ahead / 6 behind main, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819, 300 files returned. The earlier 2,380-commit snapshot above is superseded.
 - PR #4 remains Open/Draft/Unmerged, 150 ahead / 7 behind, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f, 11 files.
+
+
+### Last PR #3 count refresh
+
+- After the final prompt-pointer commit, PR #3 was re-fetched: Open/Draft/Unmerged; head 184f72609fe7cccf8024a9afd059534bbbab72b8; 2,384 commits / 344 changed files. Compare to main: 2,384 ahead / 6 behind; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819; 300 files returned. This supersedes the 2,382-commit snapshot above. PR #4 unchanged at 150 ahead / 7 behind, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f, 11 files.
