@@ -115,3 +115,15 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 ## Fixture ordering for terminal-control enforcement — 2026-12-11
 
 Positive fixtures that include fenced or inline-code decoys must place those examples before the real continuation controls. The validator intentionally rejects non-layout content after the Copy control; a fixture that places illustrative prose after the live controls is invalid even when its code span is correctly masked. Keep decoy-exclusion assertions and terminal-placement assertions simultaneously meaningful by ordering examples first and the canonical live controls last.
+
+
+## JavaScript literal decoys inside {@body} — 2026-12-11
+
+The button scan now uses an offset-preserving masked copy of the source for the contents of each detected {@body} span. Single-quoted strings, double-quoted strings, template-literal text, line comments and block comments are blanked in that scan copy before looking for DIL <button> tokens, while the original source remains the basis for body declaration discovery. Real response buttons outside {@body} remain visible to the button scanner.
+
+- Regression coverage demonstrates that a button-shaped Copy example inside a single-quoted JavaScript string previously duplicated the real Copy control and caused a false rejection.
+- A button-shaped Run example inside a template literal is also excluded from button discovery.
+- The mask preserves total source length and CR/LF positions, and leaves the real controls' source offsets unchanged.
+- If a template literal appears to contain a nested template boundary inside interpolation, the bounded scan reports ambiguity and fails closed instead of claiming to parse nested JavaScript template interpolation.
+- This is not a JavaScript parser. Regex literals are not tokenized; button-like text inside a regex literal remains outside the supported guarantee. Do not claim arbitrary template interpolation, regex-literal grammar, CommonMark completeness, DIL parsing, host rendering, or mobile touch verification.
+- The source is not executed. Masking affects only a disposable scan copy; it does not alter the response or the collected source offsets.
