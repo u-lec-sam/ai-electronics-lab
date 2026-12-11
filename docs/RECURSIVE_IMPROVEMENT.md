@@ -363,3 +363,10 @@ This remains a bounded lexical preflight only. Do not claim full CommonMark/Java
 - The original source is not mutated or executed; declarations are collected before literal masking.
 
 **Boundary:** this is a bounded lexical preflight, not a JavaScript parser. Nested template interpolation is not parsed; ambiguous nested-template boundaries fail closed. Regex literals are not tokenized and remain outside the guarantee. Do not broaden claims to arbitrary JavaScript grammar, CommonMark/DIL completeness, ChatGPT host rendering or mobile touch delivery.
+
+
+## Session 124 — regex-literal boundary deliberately left unsupported
+
+A minimal JavaScript regex literal inside `{@body}` containing button-shaped text remains visible to the bounded button scanner and can cause false duplicate detection. Added a regression test that demonstrates the raw duplicate count and expects the validator to reject the case; this is an explicit known limitation, not a passing behavior.
+
+No slash heuristic was introduced. Regex-vs-division classification depends on JavaScript lexical context and cannot be safely inferred by this bounded scanner. Guessing could mask real DIL controls or mishandle division and comment delimiters. Keep the source validator bounded; do not claim regex-literal support. Revisit only with parser-backed lexical handling, offset preservation, and positive/negative fixtures.
