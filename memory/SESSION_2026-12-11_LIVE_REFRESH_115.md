@@ -102,3 +102,59 @@ Exact SHA `e247801bbdeacaa7a46321cfab3b5500bd4c1bfa`:
 ## Session 115 closeout
 
 Final SHA, re-fetched changed-file Blobs, all 11 refs, PR ahead/behind and exact-final-HEAD Push/pull_request CI, combined status and one-time Jobs inspections are appended after terminal closeout operations. No polling.
+
+
+## Terminal closeout snapshot before record appendix update
+
+Continuation prompt `memory/NEXT_TASK_PROMPT_116.md` re-fetched at pre-append HEAD `d091573ad246fb209801fe9ff13f9a6ac9766bf4`; Blob `aaea673e1f652e155b188343499f055960adebed`.
+
+Pre-append work branch HEAD: `d091573ad246fb209801fe9ff13f9a6ac9766bf4`.
+Main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+
+PRs at pre-append HEAD:
+- PR #3 Open / Draft / Unmerged; head `d091573ad246fb209801fe9ff13f9a6ac9766bf4`; 2,418 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; compare API 300 files.
+- PR #4 Open / Draft / Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; 11 files.
+- PR #3 metadata/compare file-count discrepancy remains a tracked observation.
+
+All 11 refs refreshed at pre-append closeout:
+- work branch `d091573ad246fb209801fe9ff13f9a6ac9766bf4`
+- ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+- ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+- ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+- ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+- ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+- mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+- mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`
+- one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+- recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+- main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`
+
+All changed files re-fetched at pre-append HEAD:
+- `docs/academy/15A-adc-sampling-and-conversion-foundations.md`: Blob `609ad3230d5636e3bf68815a0273d1bfafd05b17`
+- `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md`: Blob `791a34f5a387f51994eafc2fb4b83f2201907533`
+- `memory/NEXT_TASK_PROMPT_116.md`: Blob `aaea673e1f652e155b188343499f055960adebed`
+- `memory/SESSION_2026-12-11_LIVE_REFRESH_115.md` before this appendix: Blob `5e618c3a4c0c447fcf46c18ec8d6f5abaa5e8ebd`
+- 15B unchanged Blob `562d44384328dd0a8d24f61b8bf1b3f425a81b02`
+- 15C unchanged Blob `ef4fe1f88b1a767e6139bba66b34dd98bd78aabc`
+
+Active documents re-fetched and unchanged:
+- PROJECT_STATE `d35a6404b98bbd0858e09d16f109b09bb2cc42cc`
+- ONE_BUTTON_OPERATOR_LOOP `9de6b20291f0320e059fc70ab205a14fe1c58278`
+- RECURSIVE_IMPROVEMENT `b9cf6656f32eb393ef4dc125cefe18d182d1dd6e`
+- SESSION_CLOSEOUT `e36c75f518f0afb130ec972a47589507bd28f143`
+- ENGINEERING_RULES `211a6dfec3aed6041cf28fc5a19f13b983b29c59`
+- RESEARCH_NOTES `118463c547a63517e5c7270ad94e6986e0bd69da`
+- PROJECT_DASHBOARD `a853b649dda8f3a00963645739da64cbf089fd73`
+- SOURCE_REVIEW_REGISTER `daf8d005dc6f7ce7b2928ceb18f0619ece4e8976`
+- LESSON_REVIEW_CHECKLIST `38a2badf7eef6e7ceb5072ff59ead3c7252664b4`
+- LANGUAGE_AUDIT `e4d5621af1532665c0e27f238212f373e2b52abc`
+- TI Chapter 16 retrieval status `d90663fd450b50b3b189de1615de1a67d457c845`
+
+Exact pre-append HEAD CI lookup:
+- Push run `48728587682` (#4235): pending at lookup.
+- pull_request run `48728594535` (#4236): pending at lookup.
+- Combined commit status: empty contexts.
+- Jobs queried exactly once for each new run ID. Push returned nine queued jobs (qrr-runtime-probe, post-qrr-test-slice, resistive-zero-event-mna-compare, scaffold, rk4-crosscheck-probe, pwr-model-validation, kicad, resistive-zero-event-probe, lian-regression); PR run returned an empty Jobs array.
+- No polling. These states apply to pre-append SHA `d091573...` only and are not transferred to the appendix commit.
+
+This appendix is now committed. Immediately verify the resulting branch ref, then query Push and pull_request for that exact new SHA once each and combined status once. Inspect Jobs once for each newly surfaced run ID. Do not poll.
