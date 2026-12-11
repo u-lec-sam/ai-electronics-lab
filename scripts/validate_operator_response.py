@@ -83,9 +83,9 @@ def _body_declarations(source: str) -> tuple[set[str], int]:
     return declarations, body_count
 
 
-def _button_blocks(source: str) -> list[str]:
-    """Return button blocks by pairing each opening token with its closing tag."""
-    blocks = []
+def _button_spans(source: str) -> list[tuple[int, int, str]]:
+    """Return source offsets and text for each button block."""
+    spans = []
     cursor = 0
     while True:
         match = BUTTON_START.search(source, cursor)
@@ -93,17 +93,24 @@ def _button_blocks(source: str) -> list[str]:
             break
         end = source.find("</button>", match.end())
         if end < 0:
-            blocks.append(source[match.start():])
+            spans.append((match.start(), len(source), source[match.start():]))
             break
-        blocks.append(source[match.start():end + len("</button>")])
-        cursor = end + len("</button>")
-    return blocks
+        end += len("</button>")
+        spans.append((match.start(), end, source[match.start():end]))
+        cursor = end
+    return spans
+
+
+def _button_blocks(source: str) -> list[str]:
+    """Return button blocks by pairing each opening token with its closing tag."""
+    return [block for _, _, block in _button_spans(source)]
 
 
 def validate_response(source: str) -> list[str]:
     """Return contract violations; an empty list means the source passes."""
     errors = []
-    blocks = _button_blocks(source)
+    spans = _button_spans(source)
+    blocks = [block for _, _, block in spans]
     declarations, body_count = _body_declarations(source)
     if body_count != 1:
         errors.append(
@@ -139,9 +146,21 @@ def validate_response(source: str) -> list[str]:
                 errors.append(
                     "Run next task and Copy for new chat must use the same canonical prompt variable"
                 )
+    run_spans = [span for span in spans if "Run next task" in span[2]]
+    copy_spans = [span for span in spans if "Copy for new chat" in span[2]]
+    if len(run_spans) == 1 and len(copy_spans) == 1:
+        run_start, run_end, _ = run_spans[0]
+        copy_start, copy_end, _ = copy_spans[0]
+        if run_start >= copy_start:
+            errors.append("Run next task must appear before Copy for new chat")
+        elif source[run_end:copy_start].strip():
+            errors.append("Run next task and Copy for new chat must be adjacent with no intervening content")
+
     improvement_markers = ("개선 필요:", "개선 효과:", "영향 범위:")
+    marker_positions = [source.find(marker) for marker in improvement_markers]
     marker_count = sum(source.count(marker) for marker in improvement_markers)
-    improvement_blocks = [block for block in blocks if "개선하기" in block]
+    improvement_spans = [span for span in spans if "개선하기" in span[2]]
+    improvement_blocks = [block for _, _, block in improvement_spans]
     if marker_count or improvement_blocks:
         if any(source.count(marker) != 1 for marker in improvement_markers):
             errors.append("an improvement action requires each improvement marker exactly once")
@@ -156,6 +175,21 @@ def validate_response(source: str) -> list[str]:
                     errors.append("개선하기 host action must be on its button, not in its label text")
                 if action_match.group(1) not in declarations:
                     errors.append("개선하기 action prompt must be declared in the same top-level {@body}")
+            if len(copy_spans) == 1:
+                copy_end = copy_spans[0][1]
+                if any(position < copy_end for position in marker_positions):
+                    errors.append("improvement explanations must follow the adjacent continuation controls")
+                if any(position >= improvement_spans[0][0] for position in marker_positions):
+                    errors.append("all improvement explanations must precede the 개선하기 button")
+    final_span = improvement_spans[0] if len(improvement_spans) == 1 else (
+        copy_spans[0] if len(copy_spans) == 1 else None
+    )
+    if final_span is not None:
+        trailing = source[final_span[1]:]
+        trailing = re.sub(r"</[A-Za-z][A-Za-z0-9_-]*\\s*>", "", trailing)
+        trailing = re.sub(r"</\\s*>", "", trailing)
+        if trailing.strip():
+            errors.append("continuation controls must be the final response content (apart from closing layout tags)")
     return sorted(set(errors))
 
 
@@ -194,6 +228,15 @@ def self_test() -> int:
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
+        "controls reversed": valid.replace(
+            "Run next task</button>\\n<button onClick={() => GenUI.copy",
+            "Copy for new chat</button>\\n<button onClick={() => GenUI.issueNewTurn",
+        ),
+        "controls separated by content": valid.replace(
+            "</button>\\n<button onClick={() => GenUI.copy",
+            "</button>\\nintervening text\\n<button onClick={() => GenUI.copy",
+        ),
+        "trailing content after copy": valid + "trailing prose\\n",
         "improvement explanation without button": valid_with_improvement.replace(
             '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
         ),
