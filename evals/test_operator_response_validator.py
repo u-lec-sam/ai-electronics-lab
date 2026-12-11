@@ -27,9 +27,9 @@ class FencedCodeExclusionTests(unittest.TestCase):
     def test_fenced_code_decoy_does_not_duplicate_real_controls(self):
         fence = chr(96) * 3
         source = (
-            VALID_CONTROLS
-            + "\nIllustrative source, not another control:\n\n"
+            "Illustrative source, not another control:\n\n"
             + fence + "dil\n" + VALID_CONTROLS + fence + "\n"
+            + VALID_CONTROLS
         )
         self.assertEqual([], VALIDATOR.validate_response(source))
 
@@ -67,10 +67,10 @@ class InlineCodeExclusionTests(unittest.TestCase):
     def test_inline_code_decoys_do_not_duplicate_real_controls(self):
         tick = chr(96)
         source = (
-            VALID_CONTROLS
-            + "\nExamples: "
+            "Examples: "
             + tick + "{@body const fakePrompt = 'not live';}" + tick + " "
             + tick + '<button onClick={() => GenUI.issueNewTurn(fakePrompt)}>Run next task</button>' + tick + "\n"
+            + VALID_CONTROLS
         )
         self.assertEqual([], VALIDATOR.validate_response(source))
 
