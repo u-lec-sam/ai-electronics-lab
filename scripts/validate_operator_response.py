@@ -228,9 +228,10 @@ def self_test() -> int:
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
-        "controls reversed": valid.replace(
-            "Run next task</button>\\n<button onClick={() => GenUI.copy",
-            "Copy for new chat</button>\\n<button onClick={() => GenUI.issueNewTurn",
+        "controls reversed": (
+            '{@body const nextPrompt = "continue";}\\n'
+            '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
         ),
         "controls separated by content": valid.replace(
             "</button>\\n<button onClick={() => GenUI.copy",
