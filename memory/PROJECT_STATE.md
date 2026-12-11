@@ -4357,3 +4357,14 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Starting SHA exact-head CI prior observation from session 51: Push run 48442307993 pending/9 queued; pull_request run 48442314244 pending/0 jobs; combined contexts 0. No polling or re-inspection of those runs in session 52.
 - Official TI indexed PDF record now provides extracted TOC metadata for Chapter 16, Figures 16-12–16-18 and Tables 16-35–16-69 page/title locators. It does not provide body prose, artwork or register rows. Canonical PDF open at page 1849 failed; targeted searches only returned TOC. Actual prose/artwork/register fields remain NOT RETRIEVED; TRM OPEN / NOT SIGNED OFF.
 - Preserve IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Rev.C Figure 6-45 preconditions; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## Session 101 — source-backed CTRL-02 bypass capture — 2026-12-11
+
+- Starting live HEAD c4a71138efbfa4755b006a66ebf2f9ccec696d50; main d273b9be56a63566d9a2f684760cdd34ed0b7da2. All 11 refs refreshed. PR #3 Open/Draft/Unmerged, 2,338 ahead / 6 behind / 324 files; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind / 11 files.
+- Starting SHA exact Push 48685896722 and PR 48685901991 both success, 9/9 jobs each; scaffold 203/203 passed including corrected Chapter 05 iX7/BOOSTXL test.
+- Engineering commit 4e3d253c56910a1fc2996ade54ae70028dd7eb51 adds six 100-nF schematic-only bypass capacitors C201–C206 for ISO7741F U201–U203 per TI ISO774x Rev.K SLLSEP4K §8.2.1 Table 8-1 and §8.2.2 Figure 8-2. Strict netlist validator and physical-sheet regression now require correct separate-domain pin mappings. No footprints, board placement, supply selection or routing.
+- Exact updated blobs are recorded in memory/SESSION_2026-12-11_LIVE_REFRESH_101.md. All nine updated files were re-fetched and matched their Blob SHAs.
+- Exact engineering SHA CI observation: Push 48688365141 in_progress with 9 jobs surfaced; PWR model test steps complete, other jobs still running. Commit-filtered and repo-wide pull_request queries returned no run at that one-time observation. No polling; no test pass claimed for the new circuit.
+- TI SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; actual prose, figure artwork and register field rows NOT RETRIEVED. ADC channel mapping candidate-only. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+- Next: exact-head CI/KiCad artifact inspection, then official TI-only decoupling review for AMC1300B/AMC1311B/OPA320 before further CTRL-03 native capture.
