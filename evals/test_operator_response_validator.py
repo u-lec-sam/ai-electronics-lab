@@ -161,5 +161,81 @@ class InlineCodeExclusionTests(unittest.TestCase):
         self.assertEqual(source, masked)
 
 
+class BodyJavaScriptLiteralExclusionTests(unittest.TestCase):
+    LIVE_BUTTONS = VALID_CONTROLS.split("\n", 1)[1]
+
+    def _source_with_example(self, example: str) -> str:
+        return (
+            '{@body const nextPrompt = "continue"; const example = '
+            + example
+            + ';}\n'
+            + self.LIVE_BUTTONS
+        )
+
+    def test_single_quoted_button_example_is_not_counted_as_live_control(self):
+        decoy = (
+            '<button onClick={() => GenUI.copy(nextPrompt)}>'
+            'Copy for new chat</button>'
+        )
+        source = self._source_with_example("'" + decoy + "'")
+        self.assertEqual([], VALIDATOR.validate_response(source))
+
+        _, _, body_spans = VALIDATOR._body_declarations(source)
+        masked, ambiguous = VALIDATOR._mask_body_literals(source, body_spans)
+        self.assertFalse(ambiguous)
+        self.assertNotIn("<button", masked[body_spans[0][0]:body_spans[0][1]])
+        actual = source.rindex("<button")
+        self.assertEqual(source[actual:actual + 20], masked[actual:actual + 20])
+
+    def test_template_literal_button_example_is_not_counted_as_live_control(self):
+        tick = chr(96)
+        decoy = (
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>'
+            'Run next task</button>'
+        )
+        source = self._source_with_example(tick + decoy + tick)
+        self.assertEqual([], VALIDATOR.validate_response(source))
+
+        _, _, body_spans = VALIDATOR._body_declarations(source)
+        masked, ambiguous = VALIDATOR._mask_body_literals(source, body_spans)
+        self.assertFalse(ambiguous)
+        self.assertNotIn("<button", masked[body_spans[0][0]:body_spans[0][1]])
+
+    def test_template_interpolation_with_nested_template_boundary_fails_closed(self):
+        tick = chr(96)
+        decoy = (
+            '<button onClick={() => GenUI.copy(nextPrompt)}>'
+            'Copy for new chat</button>'
+        )
+        nested = tick + "outer  + tick + decoy + tick + " + tick
+        source = self._source_with_example(nested)
+        _, _, body_spans = VALIDATOR._body_declarations(source)
+        masked, ambiguous = VALIDATOR._mask_body_literals(source, body_spans)
+        self.assertTrue(ambiguous)
+        self.assertEqual(len(source), len(masked))
+        errors = VALIDATOR.validate_response(source)
+        self.assertTrue(any("boundary inside {@body} is ambiguous" in item for item in errors))
+
+    def test_masking_preserves_crlf_and_real_button_offsets(self):
+        decoy = '<button>Copy for new chat</button>'
+        source = (
+            self._source_with_example("'" + decoy + "'")
+            .replace("\n", "\r\n")
+        )
+        _, _, body_spans = VALIDATOR._body_declarations(source)
+        masked, ambiguous = VALIDATOR._mask_body_literals(source, body_spans)
+        self.assertFalse(ambiguous)
+        self.assertEqual(len(source), len(masked))
+        self.assertEqual(
+            [i for i, char in enumerate(source) if char == "\n"],
+            [i for i, char in enumerate(masked) if char == "\n"],
+        )
+        actual = source.rindex("<button")
+        self.assertEqual(
+            source[actual:actual + 20],
+            masked[actual:actual + 20],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
