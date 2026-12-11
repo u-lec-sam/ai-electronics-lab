@@ -136,3 +136,12 @@ A minimal JavaScript regex-literal example such as `/<button>Copy for new chat<\
 No regex-literal masking was added. Distinguishing JavaScript regex literals from division operators requires lexical context (including expression-start rules, comments, strings, templates, and nested expressions) that this bounded scanner does not parse. A heuristic slash masker could silently hide actual DIL controls or mis-handle division/comment boundaries. Keep regex-literal content outside the supported guarantee until a parser-backed, offset-preserving strategy and positive/negative fixtures establish a safe boundary.
 
 This test intentionally demonstrates the unsupported case; it is not a passing validation case. Do not claim JavaScript regex support.
+
+## Parser-backed JavaScript boundary assessment — 2026-12-11
+
+- The current validator remains standard-library-only; scaffold CI uses Python 3.12 and has no dependency-install step.
+- Tree-sitter plus the official JavaScript grammar is the leading prototype candidate because it provides context-aware JavaScript lexing and syntax-tree source ranges. It is not yet adopted: exact package pins, Python 3.12/Linux wheel compatibility, DIL-body parse compatibility, error-recovery behavior and byte-offset conversion have not been tested in this repository.
+- Tree-sitter node offsets are UTF-8 byte offsets; the validator uses Python string indices. A byte-to-codepoint mapping and CRLF/Unicode offset-preservation tests are mandatory.
+- Parse only extracted JavaScript inside {@body}; never claim to parse DIL or Markdown. Any parser ERROR/missing node, timeout, unsupported syntax or extraction ambiguity must fail closed. No heuristic slash masking and no fallback to partial parser output.
+- Keep the regex-literal false-positive limitation active until a pinned parser prototype passes positive regex, negative division, escaped slash/character-class, comment adjacency, real-control non-masking, malformed-source and Unicode/CRLF tests plus exact-SHA Push and PR CI.
+- Full assessment: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.

@@ -2123,3 +2123,7 @@ Preserve all engineering and provenance gates: SPRUIW9C Rev.C Chapter 16 OPEN / 
 
 Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with the short work-status line above them. Never substitute Markdown labels or code examples. L3 host rendering and L4 touch remain NOT VERIFIED without client evidence.
 ```
+
+## Active next task — Session 125
+
+Assess and prototype (without adopting prematurely) a pinned Tree-sitter Python binding + JavaScript grammar for regex-literal token boundaries in the response validator. Parse only extracted {@body} JavaScript, fail closed on any syntax error/missing node, map UTF-8 byte offsets to Python string offsets, preserve CRLF, and prove regex-vs-division positive/negative coverage plus live-button non-masking. Do not use heuristic slash masking or partial parser recovery. Keep the current limitation until exact-SHA Push and PR CI validate the candidate. Detailed evidence and gates: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.

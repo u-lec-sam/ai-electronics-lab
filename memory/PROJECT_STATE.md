@@ -4391,3 +4391,12 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Preserve Session 93 malformed commit `2f2c63ad1489a3a6983327281ad645c2c6588487` and restoration `92ccf329516532b7097b3baa20f31ed9c9d5aa5b`. L1/L2 repository evidence remains separate from L3/L4 host UI evidence; actual ChatGPT rendering/touch NOT VERIFIED.
 
 NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+## Session 125 — response-validator parser assessment (2026-12-11)
+
+- Refreshed the live PR #3 work branch and all 11 refs; starting HEAD was `e919c006987cb81e69cb6e42c2794109e7cea3d1`, main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- Read Session 124 terminal closeout and NEXT_TASK_PROMPT_124 from the live branch; their recorded Blob SHAs matched.
+- Assessed parser candidates. Tree-sitter + official JavaScript grammar is the leading prototype candidate, not yet approved/adopted. Its context-aware lexing can distinguish regex from division in parser context; Python node offsets are UTF-8 bytes and require explicit mapping to Python string offsets.
+- Current CI uses Python 3.12, standard library only for the response validator, and no dependency installation step in the scaffold job. Exact dependency pins, wheels/ABI, parse compatibility and tests remain unverified.
+- No code or runtime dependency changed. Regex-literal false-positive remains an explicit known limitation. Full assessment: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.
+- Safety/provenance gates remain unchanged; L3 host rendering and L4 mobile touch remain NOT VERIFIED.
