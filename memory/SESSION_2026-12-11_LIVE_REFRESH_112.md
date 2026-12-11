@@ -106,3 +106,10 @@ Create `memory/NEXT_TASK_PROMPT_113.md` after final state inspection. Re-fetch a
 - Final re-fetched changed-file Blobs at terminal prompt SHA: `docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md` `d90663fd450b50b3b189de1615de1a67d457c845`; `projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md` `bf337763d9be814c2c29991b9258c7773fe1311c`; `memory/NEXT_TASK_PROMPT_113.md` `c3cf48fcbbdb730bd620be9f890e311c99761335`; this Session 112 record is now being updated for terminal closeout.
 - Exact starting SHA `4d79764b28c4bb77a2e4fca0e1d793c8238c808a` CI was not queried in this session because Session 111's terminal snapshot already documented no runs; prior CI results are not transferred.
 - Final record update commit and its exact-head CI must be checked after this write. No polling.
+
+
+## Final prompt pointer correction and final closeout
+
+- Updated `memory/NEXT_TASK_PROMPT_113.md` to pin first-read to the terminal Session 112 record commit `fe792840ec7595b65acff56e53dea533f0648a97` / Blob `8802458b8507b961010937a4c1e7fe5194838f9c`. Prompt update commit `7364e48b06f6c649e0b9748334aaceedc2027c61`; prompt Blob `98a898ec21cc968c66265c2a28c6aa5effcccd19`.
+- Exact prompt-update SHA CI: Push run `48720314181` pending; PR event no runs; combined status empty. Jobs inspected once and returned zero jobs. No polling; no CI pass claim.
+- This final Session 112 record update is the terminal write; verify its exact ref and exact-head CI separately. The final record's prompt pointer intentionally refers to the preceding terminal record commit so Session 113 can read that fully closed record before refreshing the live branch; this file then contains the prompt-pointer correction and all CI observations.
