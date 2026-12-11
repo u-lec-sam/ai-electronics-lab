@@ -1708,3 +1708,39 @@ Delta t_{ij}=t_{ap,i}-t_{ap,j}
 ### 17.6 AEL-002 적용 경계
 
 IA=A0, IB=B0, IC=C0, VBUS=A1은 후보 매핑만 유지한다. 모든 채널의 trigger, SOC, priority, clock/prescale, ACQPS, aperture 위치/skew, sample rate, PWM phase 및 result handling은 TBD다. 이 절의 분해식과 8 ns / 2 A/µs 예제는 device-independent 교육 모델이며 AEL-002 설정값이 아니다. SPRUIW9C Rev.C 실제 본문·그림·필드 표를 확보하기 전에는 설정을 승인하지 않는다.
+
+
+## 18. F28003x ADC의 모듈 공통 설정과 SOC별 설정 구분
+
+이 절은 F280039C가 포함된 TI SPRSP61C Rev.C 데이터시트의 ADC 아키텍처 설명을 학습용으로 정리한다. **SPRUIW9C Rev.C TRM Chapter 16의 레지스터 정의를 대체하지 않는다.**
+
+### 18.1 먼저 설정 소유 범위를 구분한다
+
+TI 데이터시트 §6.13.3.1 Table 6-12는 ADC 설정의 소유 범위를 다음과 같이 나눈다.
+
+| 항목 | 데이터시트가 명시한 범위 |
+|---|---|
+| ADC clock | ADC 모듈별 |
+| Resolution | 12-bit 고정 |
+| Signal mode | single-ended 고정 |
+| Reference source | 모든 모듈에 대해 external 또는 internal 선택 |
+| Trigger source | SOC별 |
+| Converted channel | SOC별 |
+| Acquisition window duration | SOC별 |
+| EOC location | ADC 모듈별 |
+| Burst mode | ADC 모듈별 |
+
+데이터시트의 주의사항은 모듈별 설정값을 서로 다르게 쓰면 ADC들이 비동기 동작할 수 있다는 것이다. 따라서 여러 SOC를 계획할 때는 SOC마다 독립적인 항목과 모듈 전체에 적용되는 항목을 먼저 분리해야 한다. 'SOC별 설정'이라는 이유만으로 모든 타이밍이 서로 독립적이라고 해석해서는 안 된다.
+
+### 18.2 단일 종단 입력의 기준점을 읽는다
+
+같은 데이터시트 §6.13.3.1.1은 ADCINx 한 핀으로 입력을 취득하고 VREFLO를 기준으로 삼는 single-ended 방식을 명시한다. 따라서 입력 전압을 기술할 때 ADCINx 자체의 절대 전압만 적지 말고, VREFLO 기준의 입력 범위와 VREFHI 상한 조건을 함께 추적해야 한다. 실제 허용 범위와 오차는 해당 데이터시트의 전기적 특성 및 운전 조건을 별도로 확인해야 한다.
+
+### 18.3 AEL-002 적용 경계
+
+- 이 데이터시트 근거로 확정할 수 있는 것은 ADC 설정의 모듈/SOC 소유 범위와 single-ended 입력 기준이다.
+- SOC 번호 배치, 우선순위, trigger 선택·위상, acquisition window 수치, ADC clock/prescale, EOC/interrupt/DMA 동작, aperture skew 및 샘플링 타이밍은 이 절에서 정하지 않는다.
+- IA=A0, IB=B0, IC=C0, VBUS=A1은 계속 후보 매핑이다. 특히 A0와 A1이 같은 ADCA 후보라는 이유로 동시에 취득된다고 가정하지 않는다.
+- 실제 레지스터 필드·접근 속성·reset 값·타이밍 그림은 SPRUIW9C Rev.C Chapter 16 원문 확인이 필요하다. 해당 장은 계속 **OPEN / NOT SIGNED OFF**다.
+
+**출처:** Texas Instruments, *TMS320F28003x Real-Time Microcontrollers Datasheet*, SPRSP61C Rev.C, §6.13.3.1 Table 6-12 및 §6.13.3.1.1, printed p.126. 공식 PDF: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf. 이 출처는 F280039C가 포함된 데이터시트이며 TRM SPRUIW9C와 별도 문서다.
