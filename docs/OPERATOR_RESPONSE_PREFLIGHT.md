@@ -82,7 +82,7 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 
 ## Academy 수식 구분자 정적 회귀 검사
 
-- evals/test_academy_math_delimiters.py는 ADC Academy 15A/15B/15C의 `\\(...\\)` 및 `\\[...\\]` 구분자를 CI에서 검사한다.
+- evals/test_academy_math_delimiters.py는 ADC Academy 15A/15B/15C의 `\(...\)` 및 `\[...\]` 구분자를 CI에서 검사한다.
 - fenced code block과 한 줄 inline-code span 안의 토큰은 수식 구분자로 취급하지 않는다. 중첩/고아/미종료 구분자와 닫히지 않은 fenced block은 실패다.
 - 이 검사는 Markdown 원문의 구분자 구조만 확인한다. 수식의 수학적 동등성, MathJax/KaTeX 렌더링, ChatGPT 호스트 UI 표시 또는 터치 동작을 증명하지 않는다.
 - 실행은 기존 scaffold의 unittest discovery에 포함되며, 결과는 L1 정적 소스 검사로만 보고한다.
