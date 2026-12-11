@@ -18,24 +18,25 @@ VALID_CONTROLS = """{@body const nextPrompt = "continue";}
 
 class FencedCodeExclusionTests(unittest.TestCase):
     def test_controls_only_in_fenced_code_are_rejected(self):
-        source = "Example only:\n\n```dil\n" + VALID_CONTROLS + "```\n"
+        fence = chr(96) * 3
+        source = "Example only:\n\n" + fence + "dil\n" + VALID_CONTROLS + fence + "\n"
         errors = VALIDATOR.validate_response(source)
         self.assertTrue(errors)
         self.assertTrue(any("expected exactly one top-level" in item for item in errors))
 
     def test_fenced_code_decoy_does_not_duplicate_real_controls(self):
+        fence = chr(96) * 3
         source = (
             VALID_CONTROLS
             + "\nIllustrative source, not another control:\n\n"
-            + "```dil\n"
-            + VALID_CONTROLS
-            + "```\n"
+            + fence + "dil\n" + VALID_CONTROLS + fence + "\n"
         )
         self.assertEqual([], VALIDATOR.validate_response(source))
 
     def test_fenced_body_declaration_cannot_authorize_real_buttons(self):
+        fence = chr(96) * 3
         source = (
-            "```dil\n{@body const nextPrompt = \"fake\";}\n```\n"
+            fence + "dil\n{@body const nextPrompt = \"fake\";}\n" + fence + "\n"
             + '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             + '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
         )
@@ -43,8 +44,9 @@ class FencedCodeExclusionTests(unittest.TestCase):
         self.assertTrue(any("expected exactly one top-level" in item for item in errors))
         self.assertTrue(any("not declared" in item for item in errors))
 
-    def test_unterminated_fence_masks_the_remaining_source(self):
-        source = VALID_CONTROLS + "\n```dil\n" + VALID_CONTROLS
+    def test_unterminated_fence_masks_remaining_source(self):
+        fence = chr(96) * 3
+        source = VALID_CONTROLS + "\n" + fence + "dil\n" + VALID_CONTROLS
         errors = VALIDATOR.validate_response(source)
         self.assertTrue(errors)
         self.assertTrue(any("unclosed Markdown fenced code block" in item for item in errors))
@@ -91,9 +93,7 @@ class InlineCodeExclusionTests(unittest.TestCase):
         tick = chr(96)
         template_body = (
             "{@body const nextPrompt = " + tick
-            + 'continue } and 
-    unittest.main()
- + '{"value"} with '
+            + "continue } and $" + "{" + '"value"} with '
             + chr(92) + tick + "literal tick" + chr(92) + tick + tick + ";}"
         )
         source = (
@@ -114,9 +114,7 @@ class InlineCodeExclusionTests(unittest.TestCase):
 
     def test_masking_preserves_crlf_and_source_offsets(self):
         tick = chr(96)
-        decoy = (
-            tick + '<button onClick={() => GenUI.copy(fake)}>Copy for new chat</button>' + tick
-        )
+        decoy = tick + '<button onClick={() => GenUI.copy(fake)}>Copy for new chat</button>' + tick
         source = decoy + "\r\n" + VALID_CONTROLS.replace("\n", "\r\n")
         masked_fences, _ = VALIDATOR._mask_fenced_code(source)
         _, _, body_spans = VALIDATOR._body_declarations(masked_fences)
