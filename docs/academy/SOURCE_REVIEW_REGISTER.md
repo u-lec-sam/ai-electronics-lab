@@ -2359,3 +2359,25 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Retrieved facts: 0.1-µF bypass capacitors close to supply pins; connect between supply pins and ground. AEL-002 single-supply implementation uses +3V3_MCU and AGND.
 
 Application: C401–C416 for four isolated amplifiers and C417–C420 for four OPA320 stages, all schematic-only with no footprints. Exact capacitor selection and placement remain OPEN.
+
+
+## 2026-12-11 — Session 103 OPA320 operating-range conditions and AMC1311 divider reference
+
+**OPA320 / OPAx320**
+- Manufacturer: Texas Instruments; official datasheet SBOS513F Rev.F, August 2010–revised December 2016.
+- Official URL: https://www.ti.com/lit/ds/symlink/opa320.pdf
+- §6.3 Recommended Operating Conditions: VS = 1.8 V to 5.5 V; TA = −40°C to +125°C.
+- §6.7 Electrical Characteristics (table precondition: VS = 1.8 V to 5.5 V, TA = 25°C, RL = 10 kΩ to VS/2, VCM = VOUT = VS/2 unless otherwise noted): VCM range = (V−)−0.1 V to (V+)+0.1 V. The table specifies output swing from both rails: RL=10 kΩ at 25°C, 10 mV minimum / 20 mV maximum; RL=2 kΩ at 25°C, 25 mV / 35 mV; RL=10 kΩ over −40°C to +125°C, 30 mV maximum; RL=2 kΩ over −40°C to +125°C, 45 mV maximum.
+- §3 Description's “typically within 10 mV” is typical wording, not the full-temperature maximum. Do not use it as a guaranteed limit.
+- Application: AEL-002 four OPA320 stages on +3V3_MCU/AGND. No output-range sign-off: actual amplifier load, differential input range, resistor tolerance, ADC input loading/acquisition and bias-source impedance/accuracy are not yet fully established. No output range or bias network is authorized by this record.
+- Evidence locator: TI PDF printed pp. 6–8; PDF extraction references in Session 103 (turn449984view0, turn895632view1).
+
+**AMC1311 high-side divider reference**
+- Manufacturer: Texas Instruments; AMC1311 SBAS786C Rev.C, June 2022; §10 and Figure 10-1; official URL https://www.ti.com/lit/ds/symlink/amc1311.pdf.
+- Retrieved facts: Figure 10-1 depicts the VDC resistive divider and RSNS input network referenced to GND1; §10 states VDD1 is supplied from a high-side ground-referenced 3.3-V/5-V rail or an isolated DC/DC supply, with decoupling referenced to GND1.
+- Design implication: the divider return and VDD1/GND1 supply reference must be treated as one defined high-side domain. The schematic's GND_FIELD_AFE_TBD remains a placeholder, not proof of connection to DC-link negative or any named node. Divider resistor values, DC-link reference, supply source and isolation arrangement remain unresolved. Do not wire by assumption.
+
+**Session 103 validation evidence (artifact from earlier SHA only)**
+- Artifact 16474149459 from failed PR run 48689102396 / SHA 511c345fc99c476749cc8827fbf8929749e9be9b was downloaded and inspected. Its exported hierarchical netlist contains 85 components and all 26 bypass capacitor references C201–C206/C401–C420; an independent replay of the validator's 312 explicit connected-pin contracts found 312/312 matches and no unexpected connected pins. This artifact is not a CI result for later commits.
+- Artifact ERC report: 8 errors, all eight exactly match the then-current documented allowlist in scripts/validate_ael002_erc.py; 156 warnings. DRC report: 0 hard DRC violations, 40 unconnected pads, 0 footprint errors; only unconnected_items category. This is a placement-only checkpoint, not fabrication readiness.
+- Artifact does not include PCB/netlist-comparison execution logs or the failed job log. Failed run's exact failing job/step remains unknown; do not guess the CI failure cause.
