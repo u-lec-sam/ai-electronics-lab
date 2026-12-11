@@ -1635,22 +1635,22 @@ IA=A0, IB=B0, IC=C0 및 VBUS=A1은 계속 후보 매핑이다. ADCA 후보 모�
 
 채널 (k)의 실제 aperture 시각을 다음처럼 기록할 수 있다.
 
-[
-t_{ap,k}=t_{trig,k}+delta_{sync,k}+delta_{path,k}+delta_{start,k}
-]
+\[
+t_{ap,k}=t_{trig,k}+\delta_{sync,k}+\delta_{path,k}+\delta_{start,k}
+\]
 
 - (t_{trig,k}): 해당 채널/변환 경로가 받은 외부 또는 내부 trigger 기준 시각
-- (delta_{sync,k}): trigger가 해당 경로에서 유효해지기까지의 동기화 지연
-- (delta_{path,k}): 경로별 전달·분배 차이를 나타내는 분석용 항
-- (delta_{start,k}): acquisition 시작 시각과 실제 aperture 기준점 사이의 차이를 나타내는 분석용 항
+- (\delta_{sync,k}): trigger가 해당 경로에서 유효해지기까지의 동기화 지연
+- (\delta_{path,k}): 경로별 전달·분배 차이를 나타내는 분석용 항
+- (\delta_{start,k}): acquisition 시작 시각과 실제 aperture 기준점 사이의 차이를 나타내는 분석용 항
 
 이 항목들은 검토를 빠뜨리지 않기 위한 **회계용 분해**다. 실제 실리콘이 이 네 개의 독립 블록으로 구성됐다는 뜻이 아니다. 제조사 문서가 다른 정의를 사용하면 그 정의를 우선한다.
 
 두 채널 (i,j) 사이의 aperture skew는
 
-[
-Delta t_{ij}=t_{ap,i}-t_{ap,j}
-]
+\[
+\Delta t_{ij}=t_{ap,i}-t_{ap,j}
+\]
 
 이다. 공통 trigger를 사용했다는 사실만으로 (Delta t_{ij}=0)이라고 놓을 수 없다. 각 지연 항의 정의와 실제 경로가 확인돼야 한다.
 
@@ -1658,9 +1658,9 @@ Delta t_{ij}=t_{ap,i}-t_{ap,j}
 
 각 차이 항에 대해 근거가 있는 절대 상한 (B_m)을 확보했다면, 보수적인 최악값 예산은
 
-[
-|Delta t_{ij}|leq sum_m B_m
-]
+\[
+|\Delta t_{ij}|\leq\sum_m B_m
+\]
 
 처럼 합산할 수 있다. 이 합은 항목 간 독립성이나 확률 분포를 가정하지 않는 상한 방식이다. 같은 오차 원인을 두 번 세지 않도록 항목 정의를 먼저 고정하고, 데이터시트의 min/typ/max 조건과 동작 온도·전압·클록 조건을 함께 기록한다.
 
@@ -1670,17 +1670,17 @@ Delta t_{ij}=t_{ap,i}-t_{ap,j}
 
 신호 기울기의 검증된 상한이 (S_{max}=max|di/dt|)라면, 작은 시간차에서 전류 오차의 1차 상한은
 
-[
-|Delta i|lesssim S_{max},|Delta t_{ij}|
-]
+\[
+|\Delta i|\lesssim S_{max}|\Delta t_{ij}|
+\]
 
 이다. 전압 신호라면 (S_{max}=max|dv/dt|)로 바꾼다. 이 근사는 aperture 주변에서 기울기 변화가 충분히 작다는 조건의 1차 모델이다. 큰 비선형 구간에서는 실제 파형 또는 더 높은 차수 모델로 확인한다.
 
 **가상 계산 예:** 시간 skew 상한이 8 ns이고 최대 전류 기울기가 2 A/µs라고 가정하면,
 
-[
-|Delta i|lesssim 2rac{A}{mu s}	imes0.008mu s=0.016 A
-]
+\[
+|\Delta i|\lesssim 2\,\frac{A}{\mu s}\times0.008\,\mu s=0.016\,A
+\]
 
 즉 16 mA의 1차 오차 상한이다. 두 입력은 교육용 가정이며 F280039C의 skew 또는 AEL-002 운전점 수치가 아니다.
 
