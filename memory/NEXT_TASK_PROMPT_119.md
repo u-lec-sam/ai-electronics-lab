@@ -1,0 +1,15 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-11_LIVE_REFRESH_119.md, including terminal closeout, then refresh the actual work-branch HEAD, all 11 refs, main, PR #3/#4, and active document Blob SHAs. Do not assume the recorded HEAD remains current.
+
+Session 119 added bounded Markdown inline-code masking to scripts/validate_operator_response.py. The scanner skips Markdown inline-code spans when locating {@body}, records body source spans while respecting single/double strings, template literals, escapes and comments, then masks inline-code spans only outside those spans. Exact-length backtick runs close spans; escaped backticks do not open them; longer delimiters can contain shorter runs. The mask preserves source length and CR/LF offsets. A code span crossing a {@body} boundary fails closed as ambiguous. Six inline-code regression tests were added while preserving all four fenced-code tests.
+
+Important limitation: this is bounded lexical source preflight, not a complete CommonMark, JavaScript or DIL parser. In particular, do not expand claims to arbitrary nested template interpolation or regex-literal grammar without a parser-backed boundary and tests. ChatGPT host rendering and mobile touch delivery remain NOT VERIFIED.
+
+Verify all Session 119 changes on the live branch. Run repository-targeted response validator tests and the normal CI checks only through GitHub Actions. Query exact-final-SHA Push and pull_request workflows once each, combined status separately, and inspect Jobs once per surfaced run. Do not poll. Record pending/no-run/empty honestly; never transfer CI from a parent SHA.
+
+Every branch write must explicitly target agent/ael-002-48v-modular-servo-brief and be followed immediately by live branch-ref verification matching the returned commit SHA. No merge, rebase, force-push or branch deletion. Keep PR #3/#4 Open/Draft/Unmerged.
+
+Preserve all engineering and provenance gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions remain separate evidence; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding and reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with the short work-status line above them. Never substitute Markdown labels or code examples. L3 host rendering and L4 touch remain NOT VERIFIED without client evidence.
