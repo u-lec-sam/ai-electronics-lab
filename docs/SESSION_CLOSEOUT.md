@@ -1064,3 +1064,43 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 ## Next task
 Continue official TI-only retrieval of actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork and Tables 16-35–16-69 field/access/reset/description rows. If unavailable, retain the blocker and continue source-backed educational/analysis work without promoting ADC settings. Refresh live refs and exact-head CI before substantive changes.
 
+
+
+## Canonical GitHub closeout gate — 2026-12-11
+
+This section defines the current closeout procedure. Older dated snapshots above are historical evidence and must not be treated as the current repository state.
+
+### 1. Establish the live baseline
+
+- Read the previous session record, including its terminal appendix, before refreshing the repository.
+- Then refresh the actual work-branch HEAD, all currently expected refs, main, PR #3/#4 metadata and both PR comparisons.
+- Re-fetch active operating, safety, Academy, source-register and project-state files; record their exact Blob SHAs.
+- Preserve the distinction between PR metadata counts and compare-endpoint file listings. If PR metadata reports more changed files than the compare response returns (for example, a 300-entry compare listing), report both raw values and treat the compare listing as potentially capped/incomplete.
+
+### 2. Enforce mutation boundaries
+
+- Every contents write must explicitly name `agent/ael-002-48v-modular-servo-brief` as its target branch.
+- Immediately after each write, fetch the live branch ref and confirm that it equals the returned commit SHA. If it does not, stop further writes and reconcile the actual branch state.
+- Do not merge, rebase, force-push or delete branches. PR #3/#4 remain Open / Draft / Unmerged.
+- After the last write, re-fetch every changed file from the live branch and record its exact Blob SHA. Do not assume a write response alone proves final file contents.
+
+### 3. Validate the exact final commit
+
+- Use the final live branch HEAD as the sole target SHA for final CI reporting.
+- Query the Push and `pull_request` workflow-run collections for that exact SHA once each. Do not transfer a result from a parent, earlier commit, other event or other PR.
+- Fetch the combined commit status separately. Empty status contexts are not a workflow pass and do not replace Actions evidence.
+- Inspect the Jobs endpoint exactly once for every newly surfaced run ID. Report the returned job states as observed; an empty Jobs array is not success.
+- If a workflow-run query returns no run, record **no run returned**. If the run is pending/queued/in progress, record that state. If check-runs or another exact-SHA source is used to discover a run omitted by a wrapper, verify the run's own `head_sha` and event before classifying it.
+- Do not poll. Continue independent work instead of waiting for CI.
+
+### 4. Keep evidence layers separate
+
+- Repository tests and response-validator self-tests establish only L1 repository evidence.
+- A captured response source passing the response validator establishes only L2 source evidence.
+- L3 host rendering and L4 host interaction require user-provided evidence from the actual ChatGPT client. GitHub Actions cannot inspect the live host render tree or mobile touch dispatch.
+- Documentation math-delimiter checks establish source syntax only; they do not prove equation semantics, MathJax/KaTeX rendering or host UI display.
+- CI success is not electrical sign-off, manufacturing readiness, physical safety evidence or hardware test evidence.
+
+### 5. Minimum closeout record
+
+Record the exact final HEAD and commit SHA; all refreshed refs; main; PR #3/#4 state, head, ahead/behind and merge base; every changed file's final Blob SHA; Push and pull_request run IDs/statuses for the exact final SHA; combined status contexts; one-time Jobs results; pending/no-run/empty states; preserved engineering/safety gates; unfinished work; and the next bounded task.
