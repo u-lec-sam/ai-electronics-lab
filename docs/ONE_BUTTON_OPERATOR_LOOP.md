@@ -2101,3 +2101,25 @@ Preserve all engineering and provenance gates: SPRUIW9C Rev.C Chapter 16 OPEN / 
 
 Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with the short work-status line above them. Never substitute Markdown labels or code examples. L3 host rendering and L4 touch remain NOT VERIFIED without client evidence.
 ```
+
+## Canonical continuation prompt — Session 120
+
+```text
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-11_LIVE_REFRESH_120.md, including terminal closeout, then refresh actual work-branch HEAD, all 11 refs, main, PR #3/#4, and active document Blob SHAs. Do not assume the recorded HEAD remains current.
+
+Session 120 audited and hardened the remaining inline-code/body-boundary case. A Markdown backtick opened before a real {@body} could previously find its apparent close at a JavaScript template-literal opening tick and swallow the body. The scanner now probes a body-like candidate before the apparent inline close: if the balanced body ends beyond that close, it retains the body span and the later masking pass rejects the cross-boundary delimiter as ambiguous, without modifying the body. If the candidate body is fully contained in the inline code span, it remains example text and is skipped.
+
+Current regression scope: preserve all four fenced-code tests; seven inline-code tests cover inline-only fake controls/body opener, decoys beside real controls, longer delimiter with inner single ticks, JavaScript template literal with braces and escaped backticks preserved, cross-boundary delimiter rejection without body corruption, CRLF/source offsets, and escaped backticks. GitHub Actions unittest discovery includes evals/test_operator_response_validator.py.
+
+Important limitation: bounded lexical preflight only, not a complete CommonMark, JavaScript or DIL parser. Do not expand claims to arbitrary nested template interpolation or regex-literal grammar without parser-backed tests. ChatGPT host rendering and mobile touch delivery remain NOT VERIFIED.
+
+Verify Session 120 files and exact Blob SHAs from live branch. Repository-targeted tests are part of the normal GitHub Actions unittest-discovery job; do not claim pass until exact final SHA CI confirms it. Query exact-final-SHA Push and pull_request workflows once each, combined status separately, and inspect Jobs once per surfaced run. Do not poll. Record pending/no-run/empty honestly; never transfer CI from a parent SHA.
+
+Every branch write must explicitly target agent/ael-002-48v-modular-servo-brief and be followed immediately by live branch-ref verification matching the returned commit SHA. No merge, rebase, force-push or branch deletion. Keep PR #3/#4 Open/Draft/Unmerged.
+
+Preserve all engineering and provenance gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions remain separate evidence; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding and reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b. NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with the short work-status line above them. Never substitute Markdown labels or code examples. L3 host rendering and L4 touch remain NOT VERIFIED without client evidence.
+```
