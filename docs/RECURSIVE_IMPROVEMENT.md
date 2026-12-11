@@ -325,3 +325,8 @@ The source review also exposed a separate important AMC1300 requirement: GND1 us
 - Preserve Session 93 malformed commit `2f2c63ad1489a3a6983327281ad645c2c6588487` and restoration `92ccf329516532b7097b3baa20f31ed9c9d5aa5b`. L1/L2 repository evidence remains separate from L3/L4 host UI evidence; actual ChatGPT rendering/touch NOT VERIFIED.
 
 NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
+
+
+## 2026-12-11 response-control false-positive hardening
+
+The response-source validator previously searched Markdown without excluding fenced code examples. A response containing only a copied DIL example could therefore be mistaken for emitted interactive controls. The validator now masks fenced code while preserving source offsets, rejects an unclosed fence, and has a dedicated unittest suite at `evals/test_operator_response_validator.py`. This closes the fenced-code false-positive only; inline-code edge cases, complete DIL parsing and host rendering remain outside its proof boundary.
