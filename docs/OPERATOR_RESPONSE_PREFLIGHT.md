@@ -127,3 +127,12 @@ The button scan now uses an offset-preserving masked copy of the source for the 
 - If a template literal appears to contain a nested template boundary inside interpolation, the bounded scan reports ambiguity and fails closed instead of claiming to parse nested JavaScript template interpolation.
 - This is not a JavaScript parser. Regex literals are not tokenized; button-like text inside a regex literal remains outside the supported guarantee. Do not claim arbitrary template interpolation, regex-literal grammar, CommonMark completeness, DIL parsing, host rendering, or mobile touch verification.
 - The source is not executed. Masking affects only a disposable scan copy; it does not alter the response or the collected source offsets.
+
+
+## Regex-literal boundary — 2026-12-11
+
+A minimal JavaScript regex-literal example such as `/<button>Copy for new chat<\\/button>/` inside `{@body}` remains visible to the bounded button scanner. The current validator can therefore count that regex source as a button-shaped token and reject an otherwise valid response. A regression test records this known limitation explicitly.
+
+No regex-literal masking was added. Distinguishing JavaScript regex literals from division operators requires lexical context (including expression-start rules, comments, strings, templates, and nested expressions) that this bounded scanner does not parse. A heuristic slash masker could silently hide actual DIL controls or mis-handle division/comment boundaries. Keep regex-literal content outside the supported guarantee until a parser-backed, offset-preserving strategy and positive/negative fixtures establish a safe boundary.
+
+This test intentionally demonstrates the unsupported case; it is not a passing validation case. Do not claim JavaScript regex support.
