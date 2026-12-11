@@ -186,8 +186,8 @@ def validate_response(source: str) -> list[str]:
     )
     if final_span is not None:
         trailing = source[final_span[1]:]
-        trailing = re.sub(r"</[A-Za-z][A-Za-z0-9_-]*\\s*>", "", trailing)
-        trailing = re.sub(r"</\\s*>", "", trailing)
+        trailing = re.sub(r"</[A-Za-z][A-Za-z0-9_-]*\s*>", "", trailing)
+        trailing = re.sub(r"</\s*>", "", trailing)
         if trailing.strip():
             errors.append("continuation controls must be the final response content (apart from closing layout tags)")
     return sorted(set(errors))
@@ -229,15 +229,15 @@ def self_test() -> int:
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>'
         ),
         "controls reversed": (
-            '{@body const nextPrompt = "continue";}\\n'
-            '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\\n'
+            '{@body const nextPrompt = "continue";}\n'
+            '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
         ),
         "controls separated by content": valid.replace(
-            "</button>\\n<button onClick={() => GenUI.copy",
-            "</button>\\nintervening text\\n<button onClick={() => GenUI.copy",
+            "</button>\n<button onClick={() => GenUI.copy",
+            "</button>\nintervening text\n<button onClick={() => GenUI.copy",
         ),
-        "trailing content after copy": valid + "trailing prose\\n",
+        "trailing content after copy": valid + "trailing prose\n",
         "improvement explanation without button": valid_with_improvement.replace(
             '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
         ),
