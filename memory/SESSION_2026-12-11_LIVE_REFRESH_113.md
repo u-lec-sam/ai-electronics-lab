@@ -89,3 +89,30 @@ The final closeout SHA's exact-head Push and pull_request checks must be queried
 ## Session 113 closeout placeholder
 
 The continuation prompt and final record-pointer appendix will be added after this initial record commit. Final exact HEAD, PR ahead/behind, active changed-file Blob SHAs and exact-head CI are pending terminal closeout. No polling.
+
+
+## Terminal closeout snapshot before final CI lookup
+
+- Continuation prompt `memory/NEXT_TASK_PROMPT_114.md` was created at commit `84b109e05775ca5213573c6cc6b44d0095e00970`, Blob `ef4e0b5e37aa24e93a35b9c03989ad97eeba757f`. It directs the next session to read this record's initial commit, then fetch this record's latest terminal appendix.
+- Current pre-record-update branch HEAD: `84b109e05775ca5213573c6cc6b44d0095e00970`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- PR #3: Open / Draft / Unmerged; head `84b109e05775ca5213573c6cc6b44d0095e00970`; 2,408 commits; metadata 350 changed files; compare 2,408 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; compare API 300 files. Metadata/compare discrepancy persists.
+- PR #4: Open / Draft / Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; 11 files.
+- All 11 refs were refreshed and matched:
+  - work branch `84b109e05775ca5213573c6cc6b44d0095e00970`
+  - ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+  - ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+  - ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+  - ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+  - ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+  - mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+  - mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`
+  - one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+  - recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+  - main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`
+- Changed-file Blob SHAs re-fetched at `84b109e...`:
+  - `docs/academy/15A-adc-sampling-and-conversion-foundations.md`: `f99fa10cff1f344032226413118c9035de3a7eda`
+  - `docs/academy/LESSON_REVIEW_CHECKLIST.md`: `38a2badf7eef6e7ceb5072ff59ead3c7252664b4`
+  - `memory/SESSION_2026-12-11_LIVE_REFRESH_113.md` (initial record version): `d4cebc1480f6fddacec55c6541da7a3ca829d646`
+  - `memory/NEXT_TASK_PROMPT_114.md`: `ef4e0b5e37aa24e93a35b9c03989ad97eeba757f`
+- Other active document Blobs were re-fetched and unchanged from the session-start snapshot; exact hashes are listed above.
+- Final record update commit and exact-head Push / pull_request / combined-status results are pending. After this update, query final SHA workflows once each and inspect Jobs once per newly surfaced run ID. No polling. Do not transfer CI from `2e8cfba...` or `84b109e...` to the final record SHA.
