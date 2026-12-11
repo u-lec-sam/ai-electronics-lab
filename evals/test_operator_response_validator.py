@@ -241,5 +241,29 @@ class BodyJavaScriptLiteralExclusionTests(unittest.TestCase):
         )
 
 
+class BodyJavaScriptRegexLiteralBoundaryTests(unittest.TestCase):
+    def test_regex_literal_button_text_is_outside_supported_masking(self):
+        regex_literal = (
+            "/<button>Copy for new chat<"
+            + chr(92)
+            + "/button>/"
+        )
+        source = BodyJavaScriptLiteralExclusionTests()._source_with_example(
+            regex_literal
+        )
+        raw_blocks = VALIDATOR._button_blocks(source)
+        self.assertEqual(
+            2, sum("Copy for new chat" in block for block in raw_blocks)
+        )
+        errors = VALIDATOR.validate_response(source)
+        self.assertTrue(
+            any(
+                "expected exactly one <button> containing 'Copy for new chat'"
+                in error
+                for error in errors
+            )
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
