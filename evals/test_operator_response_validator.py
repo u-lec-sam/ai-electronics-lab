@@ -112,6 +112,29 @@ class InlineCodeExclusionTests(unittest.TestCase):
         self.assertEqual(template_body, masked[:len(template_body)])
         self.assertEqual([], VALIDATOR.validate_response(source))
 
+    def test_inline_delimiter_crossing_into_template_literal_is_rejected_without_masking_body(self):
+        tick = chr(96)
+        template_body = (
+            "{@body const nextPrompt = " + tick
+            + "prompt body stays intact" + tick + ";}"
+        )
+        source = (
+            "An unmatched prose opener " + tick + " followed by live body:\n"
+            + template_body
+            + "\n"
+            + '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
+            + '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
+        )
+        masked_fences, _ = VALIDATOR._mask_fenced_code(source)
+        declarations, count, body_spans = VALIDATOR._body_declarations(masked_fences)
+        masked, ambiguous = VALIDATOR._mask_inline_code(masked_fences, body_spans)
+        self.assertEqual(1, count)
+        self.assertIn("nextPrompt", declarations)
+        self.assertTrue(ambiguous)
+        self.assertEqual(template_body, masked[masked.index("{@body"):masked.index("{@body") + len(template_body)])
+        errors = VALIDATOR.validate_response(source)
+        self.assertTrue(any("crosses a {@body} boundary" in item for item in errors))
+
     def test_masking_preserves_crlf_and_source_offsets(self):
         tick = chr(96)
         decoy = tick + '<button onClick={() => GenUI.copy(fake)}>Copy for new chat</button>' + tick
