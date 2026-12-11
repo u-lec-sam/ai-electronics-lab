@@ -1,0 +1,27 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD. Session 103 record: memory/SESSION_2026-12-11_LIVE_REFRESH_103.md, commit b2fb585307126be9c7d29d9d007ade3453c9d4ef. Session 103 source-review Blob: 1dccd3cce91bc9d67faae9a5b4ac511da803848a; research-notes Blob: 118463c547a63517e5c7270ad94e6986e0bd69da. Last verified branch HEAD after Session 103 record write: b2fb585307126be9c7d29d9d007ade3453c9d4ef. First refresh all 11 refs, main, PR #3/#4, active docs and exact Blob SHAs; do not assume this SHA remains current.
+
+Every branch-mutating write must explicitly target agent/ael-002-48v-modular-servo-brief and be followed immediately by live branch-ref verification. No merge, rebase, force-push or branch deletion. Keep PR #3/#4 Open/Draft/Unmerged.
+
+Session 103 key evidence:
+- At start: main d273b9be56a63566d9a2f684760cdd34ed0b7da2. PR #3 Open/Draft/Unmerged at 9304b48aac1f74a4b20f06c740099a6473f3a540, 2,344 ahead / 6 behind, 300 files, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 7 behind, 11 files, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
+- Exact starting HEAD Push run 48692346826 pending; pull_request run not observed; one Jobs inspection returned zero jobs. No polling. Previous failed run 48689102396 on SHA 511c345fc99c476749cc8827fbf8929749e9be9b remains failure, but exact failed job/step unknown. Do not repeat its Jobs inspection or guess cause.
+- Artifact 16474149459 from SHA 511c345... was downloaded. Exported KiCad 9.0.8 hierarchical netlist contains 85 components and C201–C206/C401–C420. Independent replay of strict validator's 312 connected pin-to-net contracts yielded 312/312 match, no mismatch, no unexpected pins; expected/actual component refs 85/85.
+- Exact capacitor mappings: C201/C203/C205 = +3V3_MCU/GND; C202/C204/C206 = +3V3_GATE_ISO_TBD/GND_GATE_ISO_TBD. C401/C402/C405/C406/C409/C410/C413/C414 = +3V3_FIELD_AFE_TBD/GND_FIELD_AFE_TBD. C403/C404/C407/C408/C411/C412/C415/C416 and C417–C420 = +3V3_MCU/AGND.
+- Artifact ERC: 8 errors + 156 warnings; all 8 exactly match documented allowlist. DRC: 0 hard violations, 40 unconnected pads, 0 footprint errors, only unconnected_items. This is an earlier SHA's report, not exact-head CI evidence. C11 diagnostics show read-only FootprintNeedsUpdate=false and normalized geometry equal; naive untransformed replacement remains diagnostic-only.
+- CI failure root cause unresolved because no job/log payload identified the failing step. Do not infer it from artifact. No test/KiCad pass claimed for any later SHA.
+- OPA320 SBOS513F Rev.F §6.3/§6.7: VS 1.8–5.5 V, TA −40..125°C; VCM V−−0.1 to V++0.1; output swing max 20mV at 10k/25°C, 35mV at 2k/25°C, max 30mV at 10k across full temp, max 45mV at 2k across full temp. “Typically within 10mV” is not guaranteed maximum. Actual AEL load/input/bias/ADC conditions remain TBD.
+- AMC1311 SBAS786C Rev.C §10/Fig.10-1: high-side divider return and VDD1/GND1 belong to a local high-side reference domain; VDD1 uses a ground-referenced 3.3/5V supply or isolated DC/DC. DC-link reference, divider values and supply topology unresolved. No wiring by assumption.
+- AMC1300 GND1 remains unwired until exact selected 4-terminal shunt pinout/geometry and supply reference verified. Preserve INN inner Kelvin path; GND1 separate outer INN-side lead. Do not tie to AGND or SHUNT_x_N by assumption.
+
+Next:
+1. Refresh live refs/docs and inspect current final HEAD CI exactly once per Push and pull_request using commit-filtered and repo-wide Actions sources. Inspect each surfaced Jobs endpoint once only; no polling; never transfer older SHA results.
+2. Continue CI root-cause diagnosis without repeating the prohibited prior Jobs inspection. Use existing artifact, workflow YAML and supported logs. If failure cannot be localized, state exact limitation.
+3. If necessary reproduce validator and PCB-netlist comparison in a supported environment. Repair only confirmed defects without weakening assertions. Every write only to agent/ael-002-48v-modular-servo-brief, immediately verify ref.
+4. For CTRL-03, obtain exact shunt candidate/official package drawing before connecting GND1; preserve separate INN Kelvin lead. Resolve AMC1311 divider return and isolated supply with explicit local reference.
+5. Continue OPA320 input/output, load, bias and ADC interface analysis only with official source evidence and actual circuit values; do not guess or sign off.
+6. Keep SPRUIW9C Rev.C Ch16 OPEN / NOT SIGNED OFF, figures/tables unretrieved, candidate-only ADC channels, and OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+7. Record exact final SHA, all changed-file Blob SHAs, PR deltas, exact-head Push/PR CI, job/artifact evidence, blockers and next prompt.
+
+Preserve Session 93 malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b. Keep L1/L2 repository evidence separate from L3/L4 host UI evidence; actual ChatGPT rendering/touch NOT VERIFIED without user evidence.
+
+NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing.
