@@ -57,12 +57,59 @@ def _matching_backtick_end(source: str, start: int, run_length: int) -> int | No
     return None
 
 
+def _scan_body_directive(
+    source: str, start: int
+) -> tuple[int | None, set[str]]:
+    """Return the end offset and const names for one bounded {@body} directive."""
+    index = start + len(BODY_START)
+    body_start = index
+    depth = 1
+    quote = None
+    escaped = False
+    line_comment = False
+    block_comment = False
+    while index < len(source) and depth:
+        char = source[index]
+        nxt = source[index + 1] if index + 1 < len(source) else ""
+        if line_comment:
+            if char == "\n":
+                line_comment = False
+        elif block_comment:
+            if char == "*" and nxt == "/":
+                block_comment = False
+                index += 1
+        elif quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+        elif char == "/" and nxt == "/":
+            line_comment = True
+            index += 1
+        elif char == "/" and nxt == "*":
+            block_comment = True
+            index += 1
+        elif char in ('"', "'") or ord(char) == 96:
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        index += 1
+    if depth:
+        return None, set()
+    return index, set(CONST_DECLARATION.findall(source[body_start:index - 1]))
+
+
 def _body_declarations(source: str) -> tuple[set[str], int, list[tuple[int, int]]]:
     """Collect const names and source spans for individual DIL @body directives.
 
-    Markdown inline-code spans outside a body are skipped. Inside a directive,
-    JavaScript quotes (including template literals), escapes and comments shield
-    braces. This is a bounded lexical scan, not a complete JavaScript or DIL parser.
+    Markdown inline-code spans outside a body are skipped. If an inline span
+    appears to close inside a candidate body but the body extends beyond that
+    delimiter, retain the body span so the later masking pass can reject the
+    crossing as ambiguous. This avoids swallowing a JavaScript template tick.
     """
     declarations = set()
     body_spans = []
@@ -72,57 +119,33 @@ def _body_declarations(source: str) -> tuple[set[str], int, list[tuple[int, int]
         run = _backtick_run(source, cursor)
         if run:
             code_end = _matching_backtick_end(source, cursor, run)
-            cursor = code_end if code_end is not None else cursor + run
+            if code_end is not None:
+                candidate = source.find(BODY_START, cursor + run, code_end)
+                if candidate >= 0:
+                    candidate_end, candidate_declarations = _scan_body_directive(
+                        source, candidate
+                    )
+                    if candidate_end is not None and candidate_end > code_end:
+                        body_count += 1
+                        declarations.update(candidate_declarations)
+                        body_spans.append((candidate, candidate_end))
+                        cursor = candidate_end
+                        continue
+                cursor = code_end
+                continue
+            cursor += run
             continue
         if not source.startswith(BODY_START, cursor):
             cursor += 1
             continue
         body_count += 1
-        start = cursor
-        index = start + len(BODY_START)
-        body_start = index
-        depth = 1
-        quote = None
-        escaped = False
-        line_comment = False
-        block_comment = False
-        while index < len(source) and depth:
-            char = source[index]
-            nxt = source[index + 1] if index + 1 < len(source) else ""
-            if line_comment:
-                if char == "\n":
-                    line_comment = False
-            elif block_comment:
-                if char == "*" and nxt == "/":
-                    block_comment = False
-                    index += 1
-            elif quote:
-                if escaped:
-                    escaped = False
-                elif char == "\\":
-                    escaped = True
-                elif char == quote:
-                    quote = None
-            elif char == "/" and nxt == "/":
-                line_comment = True
-                index += 1
-            elif char == "/" and nxt == "*":
-                block_comment = True
-                index += 1
-            elif char in ('"', "'") or ord(char) == 96:
-                quote = char
-            elif char == "{":
-                depth += 1
-            elif char == "}":
-                depth -= 1
-            index += 1
-        if depth == 0:
-            declarations.update(CONST_DECLARATION.findall(source[body_start:index - 1]))
-            body_spans.append((start, index))
-            cursor = index
-        else:
-            body_spans.append((start, len(source)))
+        body_end, found_declarations = _scan_body_directive(source, cursor)
+        if body_end is None:
+            body_spans.append((cursor, len(source)))
             break
+        declarations.update(found_declarations)
+        body_spans.append((cursor, body_end))
+        cursor = body_end
     return declarations, body_count, body_spans
 
 
