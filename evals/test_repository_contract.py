@@ -855,6 +855,13 @@ class RepositoryContractTests(unittest.TestCase):
 <button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>
 """
         self.assertEqual(validator.validate_response(valid_with_improvement), [])
+        valid_in_layout = """{@body const nextPrompt = "continue";}
+<box>
+<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>
+<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>
+</box>
+"""
+        self.assertEqual(validator.validate_response(valid_in_layout), [])
 
         invalid_cases = {
             "missing copy control": valid.replace(
@@ -890,6 +897,17 @@ class RepositoryContractTests(unittest.TestCase):
             "wrong improvement action": valid_with_improvement.replace(
                 "GenUI.issueNewTurn(improvementPrompt)", "GenUI.copy(improvementPrompt)"
             ),
+            "controls reversed": (
+                '{@body const nextPrompt = "continue";}\\n'
+                '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\\n'
+                '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
+            ),
+            "controls separated by content": valid.replace(
+                "</button>\\n<button onClick={() => GenUI.copy",
+                "</button>\\nintervening text\\n<button onClick={() => GenUI.copy",
+            ),
+            "trailing content after copy": valid + "trailing prose\\n",
+            "improvement button not terminal": valid_with_improvement + "trailing prose\\n",
         }
         for case, source in invalid_cases.items():
             with self.subTest(case=case):
@@ -917,6 +935,40 @@ class RepositoryContractTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("python scripts/validate_operator_response.py --self-test", workflow)
+
+
+    def test_adc_trm_provenance_and_candidate_gates_remain_explicit(self):
+        status = (ROOT / "docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md").read_text(
+            encoding="utf-8"
+        )
+        proposal = (
+            ROOT / "projects/002-modular-servo-drive/design/AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md"
+        ).read_text(encoding="utf-8")
+        source_register = (
+            ROOT / "docs/academy/SOURCE_REVIEW_REGISTER.md"
+        ).read_text(encoding="utf-8")
+        for invariant in (
+            "OPEN / NOT SIGNED OFF",
+            "NOT RETRIEVED",
+            "candidate-only",
+            "Every other ADC configuration/timing item remains TBD",
+            "SPRSP61C Rev.C Figure 6-45 preconditions",
+            "OPAx320 SBOM437G Rev.G remains **BLOCKED / NOT RUN**",
+        ):
+            with self.subTest(status_invariant=invariant):
+                self.assertIn(invariant, status)
+        for invariant in (
+            "Earlier historical paragraphs",
+            "TOC/index metadata only",
+            "IA=A0, IB=B0, IC=C0, VBUS=A1",
+            "No register semantics, reset/access values, ADC settings or timing may be inferred",
+            "TRM remains OPEN / NOT SIGNED OFF",
+        ):
+            with self.subTest(proposal_invariant=invariant):
+                self.assertIn(invariant, proposal)
+        self.assertIn("Academy 15C §12", source_register)
+        self.assertIn("MODEL_DERIVED", source_register)
+        self.assertIn("Educational approximation only", source_register)
 
 
 if __name__ == "__main__":
