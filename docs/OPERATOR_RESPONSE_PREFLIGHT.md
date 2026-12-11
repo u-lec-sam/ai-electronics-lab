@@ -15,8 +15,10 @@
 2. 두 개의 독립된 `<button>`을 렌더링한다.
 3. Run 버튼의 onClick은 `GenUI.issueNewTurn(nextPrompt)`를 직접 호출한다.
 4. Copy 버튼의 onClick은 `GenUI.copy(nextPrompt)`를 직접 호출한다.
-5. 두 버튼의 표시 라벨은 정확히 `Run next task`, `Copy for new chat`으로 한다.
-6. 두 이어가기 버튼은 항상 함께 제공한다. 개선 제안이 실제로 있을 때만 세 설명(`개선 필요:`, `개선 효과:`, `영향 범위:`)과 `GenUI.issueNewTurn(improvementPrompt)`에 연결된 `개선하기` 버튼을 추가한다. 개선 설명과 버튼은 선택 사항이지만, 둘 중 하나만 제시하는 것은 금지한다.
+5. Run 버튼을 Copy 버튼보다 먼저 작성하고, 두 버튼 사이에는 공백/줄바꿈 외의 내용이나 컨트롤을 두지 않는다.
+6. Copy 버튼은 개선 제안이 없을 때 응답의 마지막 콘텐츠여야 한다. 개선 제안이 있으면 세 설명과 개선하기 버튼이 그 아래에 오며, 개선하기 버튼 뒤에는 레이아웃 닫기 태그 외의 콘텐츠를 두지 않는다.
+7. 두 버튼의 표시 라벨은 정확히 `Run next task`, `Copy for new chat`으로 한다.
+8. 두 이어가기 버튼은 항상 함께 제공한다. 개선 제안이 실제로 있을 때만 세 설명(`개선 필요:`, `개선 효과:`, `영향 범위:`)과 `GenUI.issueNewTurn(improvementPrompt)`에 연결된 `개선하기` 버튼을 추가한다. 개선 설명과 버튼은 선택 사항이지만, 둘 중 하나만 제시하는 것은 금지한다.
 
 ## 기계 검증
 
@@ -41,10 +43,13 @@ cat path/to/response.dil | python scripts/validate_operator_response.py -
 - `개선하기` action이 없거나 최상위 `{@body}`에서 선언되지 않은 prompt 변수를 사용함
 - 버튼 라벨만 있고 해당 Host action이 없음
 - Run과 Copy가 서로 다른 prompt 변수를 사용함
+- Run이 Copy보다 뒤에 있거나, 두 버튼 사이에 설명/다른 콘텐츠가 있음
+- 마지막 컨트롤 뒤에 일반 텍스트나 다른 콘텐츠가 남아 있음
+- 개선 설명이 이어가기 버튼보다 앞서거나 개선하기 버튼 뒤에 콘텐츠가 남아 있음
 - prompt 변수가 여러 `{@body}` 블록이 존재하거나, prompt 변수가 버튼 action과 무관한 다른 블록에만 선언됨
 - prompt 변수가 어떤 `{@body}` 블록에도 선언되지 않음
 
-검증기 자체는 개선 제안이 없는 정상 fixture와 개선 버튼이 포함된 정상 fixture를 모두 검사한다. 또한 누락·잘못된 동작·prompt 불일치·미선언·중복·다른 `{@body}` 블록 선언 및 개선 버튼의 누락·설명 누락·미선언 prompt·잘못된 action을 포함한 부정 fixture를 실행한다.
+검증기 자체는 개선 제안이 없는 정상 fixture와 개선 버튼이 포함된 정상 fixture를 모두 검사한다. 또한 누락·잘못된 동작·prompt 불일치·미선언·중복·다른 `{@body}` 블록 선언, 버튼 순서 역전, 버튼 사이 콘텐츠, 버튼 뒤 잔여 콘텐츠 및 개선 버튼의 누락·설명 누락·미선언 prompt·잘못된 action을 포함한 부정 fixture를 실행한다.
 
 ```sh
 python scripts/validate_operator_response.py --self-test
@@ -73,3 +78,11 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 - 네트워크, 자격 증명, 외부 서비스, 사용자 로컬 장치에 접근하지 않는다.
 - 버튼 action은 실제 사용자 클릭 시에만 호출한다.
 - prompt 내용의 공학적 정확성이나 안전성을 검증하지 않는다. 이는 기존 프로젝트 검토·CI·안전 게이트의 책임이다.
+
+
+## Academy 수식 구분자 정적 회귀 검사
+
+- evals/test_academy_math_delimiters.py는 ADC Academy 15A/15B/15C의 `\\(...\\)` 및 `\\[...\\]` 구분자를 CI에서 검사한다.
+- fenced code block과 한 줄 inline-code span 안의 토큰은 수식 구분자로 취급하지 않는다. 중첩/고아/미종료 구분자와 닫히지 않은 fenced block은 실패다.
+- 이 검사는 Markdown 원문의 구분자 구조만 확인한다. 수식의 수학적 동등성, MathJax/KaTeX 렌더링, ChatGPT 호스트 UI 표시 또는 터치 동작을 증명하지 않는다.
+- 실행은 기존 scaffold의 unittest discovery에 포함되며, 결과는 L1 정적 소스 검사로만 보고한다.
