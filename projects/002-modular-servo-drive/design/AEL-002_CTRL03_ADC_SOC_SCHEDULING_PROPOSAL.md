@@ -121,7 +121,7 @@ Only that DMA read path is identified as stale-prone. TI states that ADCINT-trig
 
 ### 9.4 TRM retrieval and disposition
 
-TI's F28003x product documentation lists the TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9 Rev.C. Direct PDF retrieval was unsuccessful in this session. The accessible evidence used here is the device datasheet SPRSP61C Rev.C, the F28003x Driverlib API Guide, and silicon errata SPRZ496E Rev.E. Therefore this is a source-backed datasheet/API/errata review, **not a completed TRM register-level sign-off**. ADC trigger synchronizer details, arbitration corner cases and exact clock-domain alignment remain open until the official TRM text is obtained and checked.
+TI's F28003x product documentation lists the TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev.C. Direct PDF retrieval was unsuccessful in this session. The accessible evidence used here is the device datasheet SPRSP61C Rev.C, the F28003x Driverlib API Guide, and silicon errata SPRZ496E Rev.E. Therefore this is a source-backed datasheet/API/errata review, **not a completed TRM register-level sign-off**. ADC trigger synchronizer details, arbitration corner cases and exact clock-domain alignment remain open until the official TRM text is obtained and checked.
 
 ### 9.5 Current decision record
 
