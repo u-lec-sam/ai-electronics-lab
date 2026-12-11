@@ -177,3 +177,20 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - Chapter 16 remains **NOT RETRIEVED / OPEN / NOT SIGNED OFF**. Do not infer register semantics, field values, timing, reset/access behavior, or firmware settings from titles, page locators, or another MCU family.
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other channel/SOC/trigger/acquisition/clock/interrupt/DMA/aperture/timing settings remain TBD. SPRSP61C Rev.C architecture evidence and Figure 6-45 preconditions remain separate datasheet evidence.
 - No schematic, PCB, firmware, or hardware state was changed.
+
+
+## Session 112 — alternate official TI PDF endpoint and index coverage (2026-12-11)
+
+### Alternate endpoint examined
+
+- Opened the official TI Japanese-locale copy of the same document, `https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf`. The PDF identifies itself as **SPRUIW9C, revised March 2024**; it is the same Rev.C manual, not a different MCU-family source (web ref `turn565403view0`, lines 0–8).
+- This alternate endpoint exposes a more complete searchable TOC. It explicitly lists Chapter 16 sections: ADC configurability (clock, resolution, voltage reference, signal mode, expected results); SOC principle (configuration, trigger, acquisition window, input models, channel selection); conversion examples; priority; burst mode; EOC/interrupt; PPB; timing diagrams; and register chapters. This is TOC evidence only, not the section bodies (web refs `turn402517view1`, `turn402517view2`, `turn211988search13`, `turn211988search14`).
+- The TOC search result enumerates ADC register tables: Table 16-10 base address through Table 16-69 ADCEVTSEL; field-description tables include ADCCTL1/2, ADCBURSTCTL, interrupt, SOC priority/force/overflow, ADCSOC0CTL–ADCSOC15CTL, and ADC event registers. It also lists Figures 16-12–16-18 for ADC timing/synchronous and asynchronous examples. These names and page locators must not be treated as field semantics or as the missing figure artwork (web refs `turn211988search13`, `turn211988search14`).
+- Opening the PDF via this alternate endpoint yields a parsed document of 13,456 lines, but the extracted body still reaches only printed page 200 in Chapter 3. The TOC appears separately before the body. The attempted direct page open at the Chapter 16 start locator was inaccessible in the web viewer (`turn282398view0`); a local PDF download attempt was also unsuccessful. No Chapter 16 body text, timing diagram artwork, ADC register-field rows, or ADC software examples were retrieved.
+
+### Retrieval disposition
+
+- This is a genuinely new endpoint/index observation, but it does **not** cross the extraction boundary. The root cause remains the viewer/index exposing TOC metadata without the later body pages.
+- Chapter 16 remains **NOT RETRIEVED / OPEN / NOT SIGNED OFF**. Do not infer register semantics, access/reset values, clock settings, ADC channel assignments, timing or firmware configuration from the TOC.
+- Candidate mapping IA=A0, IB=B0, IC=C0, VBUS=A1 remains candidate-only. All SOC, trigger, priority, acquisition-window, clock, interrupt, DMA and aperture timing decisions remain TBD. Keep SPRSP61C Rev.C datasheet architecture and Figure 6-45 preconditions as separate evidence.
+- No schematic, PCB, firmware or hardware changes made.
