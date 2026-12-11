@@ -201,7 +201,7 @@ def self_test() -> int:
             "개선 필요:", "요청:", 1
         ),
         "undeclared improvement prompt": valid_with_improvement.replace(
-            'const improvementPrompt = "improve only the stated gap"; ', ""
+            ' const improvementPrompt = "improve only the stated gap";', ""
         ),
         "wrong improvement action": valid_with_improvement.replace(
             "GenUI.issueNewTurn(improvementPrompt)", "GenUI.copy(improvementPrompt)"
