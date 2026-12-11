@@ -761,3 +761,19 @@ A second official delivery route was examined: TI's Japanese-locale PDF endpoint
 The regional PDF extraction still terminates at printed page 200 in Chapter 3. Direct page access at the ADC chapter start fails, and a direct PDF download attempt did not succeed. No Chapter 16 prose, Figure 16-12–16-18 artwork, ADC register field descriptions, or software examples were retrieved. See `docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md` for the exact endpoint observations and retrieval references.
 
 **Decision impact: none.** This endpoint attempt does not authorize any new ADC design choice. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate mappings only. No SOC number, priority, trigger, acquisition window, clock/prescale, interrupt/DMA path, aperture timing, VBUS cadence or PWM deadline is selected. The SPRUIW9C Rev.C register-level review remains **OPEN / NOT SIGNED OFF**. Do not treat the TOC as register or timing evidence, and do not substitute another MCU-family TRM or a DriverLib API description for the missing manual body.
+
+
+## 12. Official TRM retrieval status clarification — 2026-12-11
+
+Earlier historical paragraphs in this proposal that say the SPRUIW9C manual was “located” or list Chapter 16 section/page locators refer to document identity and table-of-contents/index metadata only. They must not be read as evidence that the Chapter 16 technical body, timing-figure artwork, or register-field tables were retrieved.
+
+Current evidence boundary:
+- SPRUIW9C Rev.C document identity and TI-hosted entry routes are confirmed.
+- The accessible PDF/HTML extraction provides TOC/index metadata, not the Chapter 16 technical body.
+- Chapter 16 prose, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field/access/reset/description rows remain NOT RETRIEVED.
+- TRM remains OPEN / NOT SIGNED OFF. No register semantics, reset/access values, ADC settings or timing may be inferred from TOC captions or page locators.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 and any SOC/priority policy remain candidates only. SYSCLK, ADCCLK/prescaler, trigger phase, ACQPS, interrupt/DMA, aperture, VBUS cadence and PWM deadline remain TBD.
+- SPRSP61C Rev.C architecture and Figure 6-45 preconditions remain separate datasheet evidence, not a substitute for TRM register-level review.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+
+This clarification supersedes any ambiguous implication in older discovery notes without deleting their retrieval history or changing an engineering decision.
