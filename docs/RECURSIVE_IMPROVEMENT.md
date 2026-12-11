@@ -349,3 +349,17 @@ The bounded scanner now probes a body-like candidate located before that apparen
 Regression suite: four fenced-code cases retained; seven inline-code cases now cover fake controls/body openers, decoys beside real controls, longer delimiters with inner ticks, template literal braces/escaped ticks, cross-boundary rejection without body corruption, CRLF/source offsets, and escaped backticks. GitHub Actions unittest discovery includes `evals/test_operator_response_validator.py`.
 
 This remains a bounded lexical preflight only. Do not claim full CommonMark/JavaScript/DIL parsing or L3/L4 host UI evidence.
+
+
+## Session 123 — DIL button scanner must exclude JavaScript literal data
+
+**Observed defect:** `_button_spans()` searched the full response source, including JavaScript string/template data inside the single `{@body}`. A literal HTML-like example containing a continuation label was counted as another live DIL button, so a valid response could be rejected as a duplicate.
+
+**Reproduction and correction:**
+- A single-quoted JavaScript string containing a Copy-button example made the unmasked scanner count two Copy controls.
+- A template literal containing a Run-button example made the unmasked scanner count two Run controls.
+- Added an offset-preserving scan copy that blanks single/double-quoted strings, template-literal text, line comments and block comments only within detected `{@body}` spans before button discovery.
+- Added regression cases proving the raw scanner's duplicate counts, then verifying the masked validator accepts the real controls. Tests also check CRLF/source-offset preservation and fail-closed behavior when nested template boundaries are ambiguous.
+- The original source is not mutated or executed; declarations are collected before literal masking.
+
+**Boundary:** this is a bounded lexical preflight, not a JavaScript parser. Nested template interpolation is not parsed; ambiguous nested-template boundaries fail closed. Regex literals are not tokenized and remain outside the guarantee. Do not broaden claims to arbitrary JavaScript grammar, CommonMark/DIL completeness, ChatGPT host rendering or mobile touch delivery.
