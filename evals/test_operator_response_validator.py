@@ -178,6 +178,8 @@ class BodyJavaScriptLiteralExclusionTests(unittest.TestCase):
             'Copy for new chat</button>'
         )
         source = self._source_with_example("'" + decoy + "'")
+        raw_blocks = VALIDATOR._button_blocks(source)
+        self.assertEqual(2, sum("Copy for new chat" in block for block in raw_blocks))
         self.assertEqual([], VALIDATOR.validate_response(source))
 
         _, _, body_spans = VALIDATOR._body_declarations(source)
@@ -194,6 +196,8 @@ class BodyJavaScriptLiteralExclusionTests(unittest.TestCase):
             'Run next task</button>'
         )
         source = self._source_with_example(tick + decoy + tick)
+        raw_blocks = VALIDATOR._button_blocks(source)
+        self.assertEqual(2, sum("Run next task" in block for block in raw_blocks))
         self.assertEqual([], VALIDATOR.validate_response(source))
 
         _, _, body_spans = VALIDATOR._body_declarations(source)
@@ -207,7 +211,7 @@ class BodyJavaScriptLiteralExclusionTests(unittest.TestCase):
             '<button onClick={() => GenUI.copy(nextPrompt)}>'
             'Copy for new chat</button>'
         )
-        nested = tick + "outer  + tick + decoy + tick + " + tick
+        nested = tick + "outer $" + "{" + tick + decoy + tick + "}" + tick
         source = self._source_with_example(nested)
         _, _, body_spans = VALIDATOR._body_declarations(source)
         masked, ambiguous = VALIDATOR._mask_body_literals(source, body_spans)
