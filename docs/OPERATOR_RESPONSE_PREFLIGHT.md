@@ -86,3 +86,11 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 - fenced code block과 한 줄 inline-code span 안의 토큰은 수식 구분자로 취급하지 않는다. 중첩/고아/미종료 구분자와 닫히지 않은 fenced block은 실패다.
 - 이 검사는 Markdown 원문의 구분자 구조만 확인한다. 수식의 수학적 동등성, MathJax/KaTeX 렌더링, ChatGPT 호스트 UI 표시 또는 터치 동작을 증명하지 않는다.
 - 실행은 기존 scaffold의 unittest discovery에 포함되며, 결과는 L1 정적 소스 검사로만 보고한다.
+
+
+## Markdown code-example exclusion regression — 2026-12-11
+
+- The response validator blanks fenced Markdown code blocks before looking for `{@body}` declarations, button elements, actions, improvement markers or terminal placement. A code sample cannot satisfy the actual-response control contract or create a false duplicate.
+- An unclosed fenced code block is itself a source-validation failure.
+- Regression tests: `evals/test_operator_response_validator.py` (fenced-code-only controls rejected; fenced decoys ignored beside real controls; declarations inside code fences do not authorize real buttons; unterminated fences rejected).
+- This remains static source validation. Inline-code parsing, complete DIL parsing, ChatGPT host rendering and mobile touch delivery are not claimed.
