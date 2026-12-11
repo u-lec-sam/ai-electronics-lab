@@ -106,7 +106,7 @@ def _button_blocks(source: str) -> list[str]:
     return [block for _, _, block in _button_spans(source)]
 
 
-def _mask_fenced_code(source: str) -> str:
+def _mask_fenced_code(source: str) -> tuple[str, bool]:
     """Blank Markdown fenced code blocks while preserving line breaks and offsets."""
     output = []
     fence_char = None
@@ -126,13 +126,15 @@ def _mask_fenced_code(source: str) -> str:
                 fence_length = 0
             continue
         output.append(line)
-    return "".join(output)
+    return "".join(output), fence_char is not None
 
 
 def validate_response(source: str) -> list[str]:
     """Return contract violations; an empty list means the source passes."""
-    source = _mask_fenced_code(source)
+    source, unclosed_fence = _mask_fenced_code(source)
     errors = []
+    if unclosed_fence:
+        errors.append("response contains an unclosed Markdown fenced code block")
     spans = _button_spans(source)
     blocks = [block for _, _, block in spans]
     declarations, body_count = _body_declarations(source)
