@@ -106,3 +106,8 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 - {@body}처럼 보이는 토큰이 인라인 코드 스팬 안에 있으면 예제 텍스트로 취급하고, 실제 body opener로 인정하지 않는다.
 
 이 로직은 캡처 응답의 제한된 source preflight다. 완전한 CommonMark, JavaScript 또는 DIL 파서가 아니며, ChatGPT 호스트 렌더링이나 모바일 터치 전달을 검증하지 않는다. 복잡한 중첩 템플릿 표현식 등 지원 범위를 벗어난 문법은 정식 파서 검증으로 간주하지 않는다.
+### 추가 경계: 인라인 delimiter가 실제 {@body} 내부 템플릿 tick와 만나는 경우
+
+인라인 backtick이 {@body} 시작보다 앞에 열리고, 같은 길이의 닫는 후보가 실제 JavaScript template literal 내부에 나타날 수 있다. 이 경우 body opener부터 닫는 brace까지 제한된 body scanner로 확인한다. 후보 body가 Markdown delimiter의 닫힘 후보보다 뒤에서 끝나면, inline span이 body 경계를 가로지르는 모호한 입력으로 판정하고 응답 검증을 실패시킨다. 해당 body span은 마스킹하지 않으므로 template literal과 원본 offset은 보존된다. 반대로 후보 body 전체가 inline span 안에서 끝나면 inline 예제 텍스트로 건너뛴다.
+
+이 경계 검사는 모호한 입력을 조용히 허용하지 않는 fail-closed 규칙이다. 일반적인 완전 파서 대체가 아니다.
