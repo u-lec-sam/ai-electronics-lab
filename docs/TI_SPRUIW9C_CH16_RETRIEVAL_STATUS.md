@@ -78,3 +78,24 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. Every other ADC configuration/timing item remains TBD.
 - SPRSP61C Rev.C Figure 6-45 preconditions remain separate evidence. OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 - Do not import unrelated MCU/revision material or infer ADC fields, reset/access values, trigger selections, ACQPS or timing.
+
+
+## Session 106 retrieval retry — 2026-12-11
+
+### Verified TI HTML route and current extraction boundary
+
+- Re-opened the TI-hosted HTML document at the previously verified route: https://www.ti.com/document-viewer/lit/html/SPRUIW9. The live page identifies SPRUIW9C, October 2021–March 2024, and lists the TMS320F28003x family including TMS320F280039C (web evidence: turn578520view0, lines 0–1).
+- The current HTML extraction is now directly accessible and exposes the complete Chapter 16 table of contents at lines 706–789 (web evidence: turn132897view0). It explicitly enumerates §16.1–§16.15, including voltage reference, SOC operation, acquisition window, input models, channel selection, conversion priority, EOC/interrupt behavior, PPB, OSDETECT, power-up, calibration, timing, synchronous operation and ADC register sections.
+- The same live HTML extraction does not contain actual register table content: find for "ADCCTL1 Register Field Descriptions" returned no match (turn132897view1); find for "Table 16-35" returned no match (turn132897view2).
+- Official PDF index continues to provide only TOC locators: Figures 16-12–16-18 at printed pages 1876–1881 (turn549114view1); Tables 16-35–16-69 at printed pages 1916–1988, including Table 16-35 ADCCTL1 p.1916 and Table 16-69 ADCEVTSEL p.1988 (turn549114view0). The PDF parser extraction accessible in this run is still only front matter/TOC and does not expose those target pages.
+- This confirms the official HTML route is reachable and its Chapter 16 TOC is readable, but does not deliver body paragraphs, actual figure artwork, or register field rows. Do not downgrade the blocker based on navigation metadata.
+
+### Disposition unchanged
+
+- Actual Chapter 16 narrative body: NOT RETRIEVED.
+- Figures 16-12–16-18 artwork: NOT RETRIEVED.
+- Tables 16-35–16-69 bit/field/access/reset/description rows: NOT RETRIEVED.
+- TRM: OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD.
+- SPRSP61C Rev.C Figure 6-45 preconditions remain separate evidence; OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- No other MCU family, unofficial source, guessed endpoint/GUID, or inferred register semantics used.
