@@ -47,7 +47,7 @@ class FencedCodeExclusionTests(unittest.TestCase):
         source = VALID_CONTROLS + "\n```dil\n" + VALID_CONTROLS
         errors = VALIDATOR.validate_response(source)
         self.assertTrue(errors)
-        self.assertTrue(any("continuation controls must be the final" in item for item in errors))
+        self.assertTrue(any("unclosed Markdown fenced code block" in item for item in errors))
 
 
 if __name__ == "__main__":
