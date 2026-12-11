@@ -65,7 +65,7 @@
 
 응답 렌더링 합격 조건:** 모든 실질적 응답의 마지막에는 `Run next task`와 `Copy for new chat`을 실제 동작하는 별도 대화형 컨트롤로 렌더링한다. 두 컨트롤을 설명 문장, 일반 텍스트, 마크다운 링크로 대체하지 않는다. 첫 컨트롤은 canonical prompt를 현재 대화에 제출하고, 두 번째는 바이트 단위로 동일한 prompt 문자열을 복사한다. 최종 응답을 보내기 전에 두 컨트롤의 존재와 각 동작을 점검한다.
 
-- **기계 사전 검사:** `docs/OPERATOR_RESPONSE_PREFLIGHT.md`의 계약을 따른다. 최상위 `{@body}`에 canonical prompt 변수를 하나 정의하고, 두 버튼 action이 같은 변수를 사용해야 한다. 캡처한 DIL 원문은 `python scripts/validate_operator_response.py <response.dil>`로 검사할 수 있으며 CI는 검증기 self-test의 정상 1개/부정 5개 fixture를 실행한다.
+- **기계 사전 검사:** `docs/OPERATOR_RESPONSE_PREFLIGHT.md`의 계약을 따른다. 최상위 `{@body}`에 canonical prompt 변수를 하나 정의하고, 두 버튼 action이 같은 변수를 사용해야 한다. Run을 Copy보다 먼저 인접 배치하고, Copy(개선 제안이 있으면 개선하기)를 마지막 콘텐츠로 둔다. 캡처한 DIL 원문은 `python scripts/validate_operator_response.py <response.dil>`로 검사할 수 있으며 CI self-test는 정상 2개/부정 13개 fixture를 실행한다. ADC Academy 15A–15C의 math delimiter scan도 unittest discovery에서 실행한다.
 - **증거 수준 구분:** 검증기 self-test 통과는 검증기 동작만 증명한다. 캡처한 응답의 source 검사 통과는 그 응답 원문만 증명한다. 실제 ChatGPT 호스트 렌더링과 클릭 성공은 별도 증거 없이는 주장하지 않는다. GitHub CI가 실시간 ChatGPT 메시지 UI를 직접 관찰한다고 가장하지 않는다.
 
 ## 5. 평가기 조작 방지 규칙
