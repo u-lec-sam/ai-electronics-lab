@@ -752,3 +752,12 @@ Official TI search index now confirms the Figure 16-12–16-18 captions/page loc
 - Official TI-only retry did not retrieve actual SPRUIW9C Rev.C Chapter 16 prose, Figures 16-12–16-18 artwork or Tables 16-35–16-69 field rows. TRM remains OPEN / NOT SIGNED OFF.
 - A new Korean general-principles teaching companion `docs/academy/15A-adc-sampling-and-conversion-foundations.md` explains sampling, quantization, S/H settling, aliasing and timing without asserting F28003x-specific register semantics. All device-specific ADC settings remain TBD.
 - Preserve Figure 6-45 preconditions, candidate-only IA/IB/IC/VBUS mapping, OPAx320 BLOCKED / NOT RUN, and NO-CHARGE / NO STACK / NO POWER.
+
+
+## 2026-12-11/12 — alternate official TI endpoint retrieval boundary
+
+A second official delivery route was examined: TI's Japanese-locale PDF endpoint for the same SPRUIW9C Rev.C document. It identifies the same document revision and exposes a more extensive Chapter 16 table-of-contents index, including ADC configurability, SOC operation, conversion examples, priority, burst mode, EOC/interrupt, PPB, timing examples, and the register-table inventory. This is additional **index/locator evidence only**; it does not provide the body of those sections.
+
+The regional PDF extraction still terminates at printed page 200 in Chapter 3. Direct page access at the ADC chapter start fails, and a direct PDF download attempt did not succeed. No Chapter 16 prose, Figure 16-12–16-18 artwork, ADC register field descriptions, or software examples were retrieved. See `docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md` for the exact endpoint observations and retrieval references.
+
+**Decision impact: none.** This endpoint attempt does not authorize any new ADC design choice. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate mappings only. No SOC number, priority, trigger, acquisition window, clock/prescale, interrupt/DMA path, aperture timing, VBUS cadence or PWM deadline is selected. The SPRUIW9C Rev.C register-level review remains **OPEN / NOT SIGNED OFF**. Do not treat the TOC as register or timing evidence, and do not substitute another MCU-family TRM or a DriverLib API description for the missing manual body.
