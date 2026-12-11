@@ -50,5 +50,95 @@ class FencedCodeExclusionTests(unittest.TestCase):
         self.assertTrue(any("unclosed Markdown fenced code block" in item for item in errors))
 
 
+class InlineCodeExclusionTests(unittest.TestCase):
+    def test_controls_and_body_opener_only_inside_inline_code_are_rejected(self):
+        tick = chr(96)
+        source = (
+            "Example: " + tick + "{@body const nextPrompt = 'fake'; "
+            "<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>" + tick + "\n"
+            + tick + '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>' + tick + "\n"
+        )
+        errors = VALIDATOR.validate_response(source)
+        self.assertTrue(any("expected exactly one top-level" in item for item in errors))
+        self.assertTrue(any("expected exactly one <button>" in item for item in errors))
+
+    def test_inline_code_decoys_do_not_duplicate_real_controls(self):
+        tick = chr(96)
+        source = (
+            VALID_CONTROLS
+            + "\nExamples: "
+            + tick + "{@body const fakePrompt = 'not live';}" + tick + " "
+            + tick + '<button onClick={() => GenUI.issueNewTurn(fakePrompt)}>Run next task</button>' + tick + "\n"
+        )
+        self.assertEqual([], VALIDATOR.validate_response(source))
+
+    def test_longer_delimiter_protects_inner_single_backticks(self):
+        tick = chr(96)
+        decoy = (
+            tick * 2 + "an inline example containing " + tick + "inner ticks" + tick
+            + " and <button onClick={() => GenUI.copy(fake)}>Copy for new chat</button>" + tick * 2
+        )
+        masked_fences, unclosed = VALIDATOR._mask_fenced_code(decoy)
+        declarations, _, body_spans = VALIDATOR._body_declarations(masked_fences)
+        masked, ambiguous = VALIDATOR._mask_inline_code(masked_fences, body_spans)
+        self.assertFalse(unclosed)
+        self.assertFalse(declarations)
+        self.assertFalse(ambiguous)
+        self.assertNotIn("<button", masked)
+        self.assertEqual(len(masked_fences), len(masked))
+
+    def test_javascript_template_literal_inside_body_is_byte_for_byte_preserved(self):
+        tick = chr(96)
+        template_body = (
+            "{@body const nextPrompt = " + tick
+            + 'continue } and 
+    unittest.main()
+ + '{"value"} with '
+            + chr(92) + tick + "literal tick" + chr(92) + tick + tick + ";}"
+        )
+        source = (
+            template_body
+            + "\n"
+            + '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
+            + '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
+        )
+        masked_fences, unclosed = VALIDATOR._mask_fenced_code(source)
+        declarations, count, body_spans = VALIDATOR._body_declarations(masked_fences)
+        masked, ambiguous = VALIDATOR._mask_inline_code(masked_fences, body_spans)
+        self.assertFalse(unclosed)
+        self.assertEqual(1, count)
+        self.assertIn("nextPrompt", declarations)
+        self.assertFalse(ambiguous)
+        self.assertEqual(template_body, masked[:len(template_body)])
+        self.assertEqual([], VALIDATOR.validate_response(source))
+
+    def test_masking_preserves_crlf_and_source_offsets(self):
+        tick = chr(96)
+        decoy = (
+            tick + '<button onClick={() => GenUI.copy(fake)}>Copy for new chat</button>' + tick
+        )
+        source = decoy + "\r\n" + VALID_CONTROLS.replace("\n", "\r\n")
+        masked_fences, _ = VALIDATOR._mask_fenced_code(source)
+        _, _, body_spans = VALIDATOR._body_declarations(masked_fences)
+        masked, ambiguous = VALIDATOR._mask_inline_code(masked_fences, body_spans)
+        self.assertFalse(ambiguous)
+        self.assertEqual(len(source), len(masked))
+        self.assertEqual(
+            [i for i, char in enumerate(source) if char == "\n"],
+            [i for i, char in enumerate(masked) if char == "\n"],
+        )
+        actual_button = source.index('<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>')
+        self.assertEqual(
+            source[actual_button:actual_button + 20],
+            masked[actual_button:actual_button + 20],
+        )
+
+    def test_escaped_backtick_is_not_an_inline_code_opener(self):
+        source = "Escaped delimiter: " + chr(92) + chr(96) + " and ordinary prose."
+        masked, ambiguous = VALIDATOR._mask_inline_code(source, [])
+        self.assertFalse(ambiguous)
+        self.assertEqual(source, masked)
+
+
 if __name__ == "__main__":
     unittest.main()
