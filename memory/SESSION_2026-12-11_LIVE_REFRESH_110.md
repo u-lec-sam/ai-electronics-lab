@@ -126,3 +126,9 @@ After next-task prompt commit: re-fetch changed files and Blob SHAs; refresh all
 - PR #4: Open/Draft/Unmerged; 150 ahead / 7 behind; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f; 11 files.
 - Final all-11 refs unchanged except work branch d84a8c2f32316ad53f67719993b839d15e833a0c; main remains d273b9be56a63566d9a2f684760cdd34ed0b7da2.
 - Exact re-fetch Blob SHAs at terminal snapshot: SOURCE_REVIEW_REGISTER daf8d005dc6f7ce7b2928ceb18f0619ece4e8976; TI retrieval status 58a3dd236bdd51a3aaebe429de3fc720c186b5cb; NEXT_TASK_PROMPT_111 83bfa6a401a2ac907a5d451be88c485bf11c564a; Session 110 record Blob is this append's resulting Blob and will be re-fetched.
+
+
+### Terminal PR count correction
+
+- Latest final ref/PR refresh after the prompt-pointer commit reports PR #3 Open/Draft/Unmerged at head 0c393ff036e73b673b0db6c9ecf9295667b7b030; 2,382 commits / 344 changed files in PR metadata; compare API 2,382 ahead / 6 behind main, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819, 300 files returned. The earlier 2,380-commit snapshot above is superseded.
+- PR #4 remains Open/Draft/Unmerged, 150 ahead / 7 behind, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f, 11 files.
