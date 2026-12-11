@@ -198,7 +198,7 @@ def self_test() -> int:
             '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
         ),
         "improvement button without explanation": valid_with_improvement.replace(
-            "개선 필요:", "요청:", ""
+            "개선 필요:", "요청:", 1
         ),
         "undeclared improvement prompt": valid_with_improvement.replace(
             'const improvementPrompt = "improve only the stated gap"; ', ""
