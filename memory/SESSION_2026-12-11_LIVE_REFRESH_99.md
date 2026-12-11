@@ -92,3 +92,15 @@ SHA `3ec7bed2e7457c0efe9d5e785d2d954809edc108`:
 3. Confirm scaffold on the assertion-repair SHA executes the 201-test discovery suite and the corrected Chapter 05 test passes. If a new failure occurs, inspect exact failing test/log and fix only evidence-backed defects.
 4. Continue Academy and evidence-backed CTRL-01/02/03 work without weakening tests. Product circuit implementation remains priority; docs/CI must not substitute for native circuit progress.
 5. Continue TI official-only retrieval if actual TI HTML href or full Chapter 16 content becomes available.
+
+
+## Final closeout — final documentation HEAD
+
+- Final branch ref after Session 99 and NEXT_TASK_PROMPT_100 writes: `6cd4317cb4d80ad2725a31bb2da601ca714c220c`; main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- Final Session 99 record Blob before this closeout amendment: `107f3df521f4d2ccc01998e4c805ac49b67b048c`.
+- NEXT_TASK_PROMPT_100 Blob: `2ecd9ab1da9fd9496611ea421da756be3a969637`.
+- Final PR #3: Open / Draft / Unmerged, 2,330 ahead / 6 behind, 322 files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. Compare API returns 300 file entries (cap).
+- Final PR #4: Open / Draft / Unmerged, 150 ahead / 7 behind, 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Final documentation HEAD exact-SHA Push `48685208937` queued; pull_request `48685215931` pending. Repo-wide Actions confirms both exact SHA. Each Jobs endpoint inspected once: 9 jobs each; Push scaffold `149646083135` in_progress, PR scaffold `149646109458` in_progress. Other jobs queued/in_progress as returned. No polling; no CI success claim.
+- Session 99 code repair SHA `3ec7bed2e7457c0efe9d5e785d2d954809edc108` remains the latest code change; final commits after it only add session/prompt documentation.
+- Final active Blob set: TI status `7c8987c6062184ea0ec9ac156f6e9e9c8bf923c7`; test file `57905e2c4c4311cb1ec0989ebe97deadbaccf74e`; Chapter 05 lesson `257307cde7af6d8ed2bf969ab8b9f755b6c23477`; unittest runner `11a56b8c07649571abbbd56a53491447e6c1b78f`; CI workflow `e93206f317603065da9edc122e120de0720b7992`.
