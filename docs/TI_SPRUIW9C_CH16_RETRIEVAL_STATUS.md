@@ -118,3 +118,26 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - Tables 16-35–16-69 actual bit/field/access/reset/description rows: NOT RETRIEVED.
 - TRM remains OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; every other ADC configuration/timing item remains TBD.
 - No register semantics inferred; no other MCU family/revision or unofficial source used; no guessed endpoint/GUID used.
+
+
+## Session 108 — separate SPRSP61C Rev.C ADC evidence (not a TRM substitute)
+
+### Source identity and scope
+
+- Reopened the official TI-hosted TMS320F28003x datasheet PDF: https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf.
+- Source identity: SPRSP61C Rev.C, October 2021–December 2023; document device list explicitly includes TMS320F280039C. The datasheet's family scope includes multiple F28003x variants; only facts explicitly relevant to the F280039C family/package are retained here.
+- Official product page identifies F280039C as an active device and lists its datasheet and the SPRUIW9C Rev.C TRM separately (turn355276search0). Datasheet PDF evidence: turn943875view0 / turn915190view0.
+
+### Confirmed datasheet-level ADC facts
+
+- Printed p.124, §6.13.3: the ADC is 12-bit SAR; each ADC module has one sample-and-hold circuit; the ADC wrapper is SOC-based; there are 16 configurable SOCs and 16 individually addressable result registers per ADC; single-ended input mode; external reference via VREFHI/VREFLO or selectable internal 2.5-V / 3.3-V reference; multiple trigger source classes; and four PPBs per ADC. These are datasheet-level architecture/features, not a register programming recipe (turn915190view0).
+- Printed pp.125–126, Figure 6-42 / Table 6-12: ADC clock is configured per module; trigger, converted channel and acquisition-window duration are per SOC; EOC location and burst mode are per module. TI warns that writing module-scoped values differently across ADC modules could cause asynchronous operation. This is a design-review warning only; it does not establish AEL's required clock/SOC/acquisition values (turn915190view0).
+- Printed p.126, §6.13.3.1.1: the single-ended input is sampled at ADCINx and referenced to VREFLO. This is an architectural statement; it does not authorize grounding or analog-front-end topology changes in AEL schematics (turn915190view0).
+- Printed p.132, Figure 6-45: the depicted two-SOC timing example assumes SOC0 and SOC1 use the same trigger; no other SOC is converting or pending at trigger time; round-robin arbitration causes SOC0 to convert first; and ADCINTSEL sets an ADCINT flag at SOC0 EOC (CPU interrupt propagation additionally depends on PIE configuration). These assumptions are mandatory context whenever the figure is cited; do not treat it as a general timing guarantee (turn744282view2).
+- Printed pp.121–123, Table 6-10 / Table 6-11 provide package-specific analog pin/channel availability and analog signal definitions. They are a separate pinout source, not evidence that any particular AEL signal assignment or ADC SOC setup is approved (turn915190view0).
+
+### Explicit separation from SPRUIW9C Chapter 16
+
+- This datasheet evidence improves the device-family architectural and Figure 6-45 precondition record only. It does not fill the missing SPRUIW9C Rev.C Chapter 16 narrative, Figures 16-12–16-18, or Tables 16-35–16-69.
+- TRM remains OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC channel/SOC/trigger/acquisition/clock/interrupt/timing configuration remains TBD.
+- No register bitfields, reset values, access modes, ADC timing numeric values, firmware configuration or pin assignments were inferred or changed. No other MCU family/revision or unofficial source was used.
