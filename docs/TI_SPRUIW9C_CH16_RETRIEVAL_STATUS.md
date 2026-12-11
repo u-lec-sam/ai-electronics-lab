@@ -59,3 +59,22 @@ Continue only through TI-origin links or metadata. First obtain the HTML href fr
 ### Retrieval status unchanged
 
 Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16-69 field rows remain **NOT RETRIEVED**. TRM remains **OPEN / NOT SIGNED OFF**. The candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1 mapping and all TBD / blocked constraints above remain unchanged.
+
+
+## Session 97 retrieval retry — 2026-12-11
+
+### Official TI page and PDF index observations
+
+- Re-opened the TI product page https://www.ti.com/product/TMS320F280039. Its technical-documentation table identifies the TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (Rev. C) as a User guide and lists both PDF and HTML format options, dated March 28, 2024 (TI product page, extracted lines 284–292; web source `turn711399view1`). The extracted page still does not expose the HTML anchor target. The HTML href therefore remains NOT LOCATED; no viewer route or GUID was guessed.
+- The TI-hosted PDF URL is an actual official href: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. Direct open of this URL and direct page-fragment access remain inaccessible in the retrieval tool.
+- A TI-indexed PDF extraction was opened. One indexed rendering exposes 10,361 lines and another exposes 13,041 lines, but their accessible body text ends in earlier chapters / table-of-contents material; searching for `16.1 Introduction` and `ADCCTL1 Register Field Descriptions` in those opened extracts locates only TOC entries, not Chapter 16 prose or field rows (TI PDF sources `turn690931view0`, `turn690931view1`, find results `turn805226view0`, `turn805226view1`, `turn805226view2`).
+- TI PDF search-index output reconfirms the Chapter 16 TOC locator and figure captions, including Figures 16-12–16-18, but does not return their artwork or the actual register-table contents (TI PDF search result `turn574482search0`). A targeted search for the ADCCTL1 table and timing terminology did not surface relevant SPRUIW9C Rev.C field rows. Results from unrelated MCU families or older revisions are excluded.
+- The official product-page crawl and TI PDF index are evidence of document identity, format availability, and TOC locators only. They are not evidence for ADC register settings, field values, timing, or sign-off.
+
+### Status unchanged
+
+- Actual SPRUIW9C Rev.C Chapter 16 narrative, Figures 16-12–16-18 artwork, and Tables 16-35–16-69 field rows remain NOT RETRIEVED.
+- TRM remains OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. Every other ADC configuration/timing item remains TBD.
+- SPRSP61C Rev.C Figure 6-45 preconditions remain separate evidence. OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
+- Do not import unrelated MCU/revision material or infer ADC fields, reset/access values, trigger selections, ACQPS or timing.
