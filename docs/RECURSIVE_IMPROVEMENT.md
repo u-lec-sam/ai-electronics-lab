@@ -330,3 +330,13 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## 2026-12-11 response-control false-positive hardening
 
 The response-source validator previously searched Markdown without excluding fenced code examples. A response containing only a copied DIL example could therefore be mistaken for emitted interactive controls. The validator now masks fenced code while preserving source offsets, rejects an unclosed fence, and has a dedicated unittest suite at `evals/test_operator_response_validator.py`. This closes the fenced-code false-positive only; inline-code edge cases, complete DIL parsing and host rendering remain outside its proof boundary.
+
+### 2026-12-11 — inline Markdown code must not impersonate response controls
+
+The response preflight previously masked fenced Markdown code but still scanned inline-code examples as live DIL. A copied `<button>` or `{@body}` example inside backticks could therefore create a false positive.
+
+The validator now identifies bounded `{@body}` source spans first, respecting JavaScript single/double-quoted strings, template literals, escapes and comments. It then masks Markdown inline-code spans only outside those body spans. Exact-length backtick delimiters are required; escaped backticks are not openers; longer delimiters may contain shorter backtick runs. The mask preserves source length and CR/LF offsets. A code span that would have to cross a body boundary is rejected as ambiguous rather than consuming JavaScript template-literal content.
+
+Regression coverage retains all four fenced-code tests and adds six inline-code tests: inline-only fake controls/body opener rejected; inline decoys ignored beside real controls; longer delimiter with inner single ticks; template-literal braces and escaped backticks preserved; CRLF/source offsets unchanged; escaped backtick ignored.
+
+This is a deliberately bounded lexical preflight, not a complete CommonMark/JavaScript/DIL parser and not L3/L4 host-rendering evidence. Keep the UI verification state NOT VERIFIED until directly observed client evidence exists.
