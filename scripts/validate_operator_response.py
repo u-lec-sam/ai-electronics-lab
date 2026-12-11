@@ -24,20 +24,61 @@ BODY_START = "{@body"
 CONST_DECLARATION = re.compile(r"\bconst\s+([A-Za-z_]\w*)\s*=")
 
 
-def _body_declarations(source: str) -> tuple[set[str], int]:
-    """Collect const names declared inside each individual DIL @body directive.
+def _backtick_run(source: str, index: int) -> int:
+    """Return the length of an unescaped Markdown backtick run at index."""
+    tick = chr(96)
+    if index >= len(source) or source[index] != tick:
+        return 0
+    slashes = 0
+    cursor = index - 1
+    while cursor >= 0 and source[cursor] == "\\":
+        slashes += 1
+        cursor -= 1
+    if slashes % 2:
+        return 0
+    end = index
+    while end < len(source) and source[end] == tick:
+        end += 1
+    return end - index
 
-    Scan balanced braces while ignoring quoted strings and comments so a closing
-    brace inside prompt text cannot join separate @body directives.
+
+def _matching_backtick_end(source: str, start: int, run_length: int) -> int | None:
+    """Find the next exact-length Markdown code-span closing run."""
+    tick = chr(96)
+    cursor = start + run_length
+    while cursor < len(source):
+        run = _backtick_run(source, cursor)
+        if run:
+            if run == run_length:
+                return cursor + run
+            cursor += run
+        else:
+            cursor += 1
+    return None
+
+
+def _body_declarations(source: str) -> tuple[set[str], int, list[tuple[int, int]]]:
+    """Collect const names and source spans for individual DIL @body directives.
+
+    Markdown inline-code spans outside a body are skipped. Inside a directive,
+    JavaScript quotes (including template literals), escapes and comments shield
+    braces. This is a bounded lexical scan, not a complete JavaScript or DIL parser.
     """
     declarations = set()
+    body_spans = []
     body_count = 0
     cursor = 0
-    while True:
-        start = source.find(BODY_START, cursor)
-        if start < 0:
-            break
+    while cursor < len(source):
+        run = _backtick_run(source, cursor)
+        if run:
+            code_end = _matching_backtick_end(source, cursor, run)
+            cursor = code_end if code_end is not None else cursor + run
+            continue
+        if not source.startswith(BODY_START, cursor):
+            cursor += 1
+            continue
         body_count += 1
+        start = cursor
         index = start + len(BODY_START)
         body_start = index
         depth = 1
@@ -77,10 +118,55 @@ def _body_declarations(source: str) -> tuple[set[str], int]:
             index += 1
         if depth == 0:
             declarations.update(CONST_DECLARATION.findall(source[body_start:index - 1]))
+            body_spans.append((start, index))
             cursor = index
         else:
+            body_spans.append((start, len(source)))
             break
-    return declarations, body_count
+    return declarations, body_count, body_spans
+
+
+def _mask_inline_code(
+    source: str, body_spans: list[tuple[int, int]]
+) -> tuple[str, bool]:
+    """Blank Markdown inline-code spans outside @body while preserving offsets.
+
+    A code span whose closing delimiter would cross a @body boundary is left
+    untouched and reported ambiguous rather than masking JavaScript template text.
+    """
+    output = list(source)
+    ambiguous = False
+    cursor = 0
+    span_index = 0
+    while cursor < len(source):
+        while span_index < len(body_spans) and cursor >= body_spans[span_index][1]:
+            span_index += 1
+        if span_index < len(body_spans):
+            body_start, body_end = body_spans[span_index]
+            if body_start <= cursor < body_end:
+                cursor = body_end
+                continue
+        run = _backtick_run(source, cursor)
+        if not run:
+            cursor += 1
+            continue
+        code_end = _matching_backtick_end(source, cursor, run)
+        if code_end is None:
+            cursor += run
+            continue
+        crossing = any(
+            cursor < body_start < code_end or cursor < body_end < code_end
+            for body_start, body_end in body_spans
+        )
+        if crossing:
+            ambiguous = True
+            cursor += run
+            continue
+        for index in range(cursor, code_end):
+            if source[index] not in "\r\n":
+                output[index] = " "
+        cursor = code_end
+    return "".join(output), ambiguous
 
 
 def _button_spans(source: str) -> list[tuple[int, int, str]]:
@@ -138,9 +224,12 @@ def validate_response(source: str) -> list[str]:
     errors = []
     if unclosed_fence:
         errors.append("response contains an unclosed Markdown fenced code block")
+    declarations, body_count, body_spans = _body_declarations(source)
+    source, ambiguous_inline = _mask_inline_code(source, body_spans)
+    if ambiguous_inline:
+        errors.append("Markdown inline-code delimiter crosses a {@body} boundary; source is ambiguous")
     spans = _button_spans(source)
     blocks = [block for _, _, block in spans]
-    declarations, body_count = _body_declarations(source)
     if body_count != 1:
         errors.append(
             f"expected exactly one top-level {{@body}} directive for the canonical prompt; found {body_count}"
