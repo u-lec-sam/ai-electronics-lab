@@ -937,6 +937,19 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("python scripts/validate_operator_response.py --self-test", workflow)
 
 
+    def test_academy_math_delimiter_regression_is_in_scaffold_discovery(self):
+        test_file = ROOT / "evals/test_academy_math_delimiters.py"
+        runner = (ROOT / "scripts/run_unittest_with_heartbeat.py").read_text(
+            encoding="utf-8"
+        )
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertTrue(test_file.is_file())
+        self.assertIn('discover("evals", pattern="test_*.py")', runner)
+        self.assertIn("run_unittest_with_heartbeat.py", workflow)
+
+
     def test_closeout_gate_requires_exact_sha_and_nonpolling_evidence(self):
         closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
             encoding="utf-8"
