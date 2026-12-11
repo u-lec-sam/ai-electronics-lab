@@ -898,16 +898,16 @@ class RepositoryContractTests(unittest.TestCase):
                 "GenUI.issueNewTurn(improvementPrompt)", "GenUI.copy(improvementPrompt)"
             ),
             "controls reversed": (
-                '{@body const nextPrompt = "continue";}\\n'
-                '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\\n'
+                '{@body const nextPrompt = "continue";}\n'
+                '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
                 '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>'
             ),
             "controls separated by content": valid.replace(
-                "</button>\\n<button onClick={() => GenUI.copy",
-                "</button>\\nintervening text\\n<button onClick={() => GenUI.copy",
+                "</button>\n<button onClick={() => GenUI.copy",
+                "</button>\nintervening text\n<button onClick={() => GenUI.copy",
             ),
-            "trailing content after copy": valid + "trailing prose\\n",
-            "improvement button not terminal": valid_with_improvement + "trailing prose\\n",
+            "trailing content after copy": valid + "trailing prose\n",
+            "improvement button not terminal": valid_with_improvement + "trailing prose\n",
         }
         for case, source in invalid_cases.items():
             with self.subTest(case=case):
