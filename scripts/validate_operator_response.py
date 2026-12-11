@@ -106,8 +106,32 @@ def _button_blocks(source: str) -> list[str]:
     return [block for _, _, block in _button_spans(source)]
 
 
+def _mask_fenced_code(source: str) -> str:
+    """Blank Markdown fenced code blocks while preserving line breaks and offsets."""
+    output = []
+    fence_char = None
+    fence_length = 0
+    for line in source.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if fence_char is None and marker:
+            fence_char = marker.group(1)[0]
+            fence_length = len(marker.group(1))
+            output.append(re.sub(r"[^\\r\\n]", " ", line))
+            continue
+        if fence_char is not None:
+            closing = re.match(r"^ {0,3}(" + re.escape(fence_char) + r"{" + str(fence_length) + r",})[ \\t]*(?:\\r?\\n)?$", line)
+            output.append(re.sub(r"[^\\r\\n]", " ", line))
+            if closing:
+                fence_char = None
+                fence_length = 0
+            continue
+        output.append(line)
+    return "".join(output)
+
+
 def validate_response(source: str) -> list[str]:
     """Return contract violations; an empty list means the source passes."""
+    source = _mask_fenced_code(source)
     errors = []
     spans = _button_spans(source)
     blocks = [block for _, _, block in spans]
