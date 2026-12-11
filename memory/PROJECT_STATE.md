@@ -4368,3 +4368,11 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Exact engineering SHA CI observation: Push 48688365141 in_progress with 9 jobs surfaced; PWR model test steps complete, other jobs still running. Commit-filtered and repo-wide pull_request queries returned no run at that one-time observation. No polling; no test pass claimed for the new circuit.
 - TI SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; actual prose, figure artwork and register field rows NOT RETRIEVED. ADC channel mapping candidate-only. OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
 - Next: exact-head CI/KiCad artifact inspection, then official TI-only decoupling review for AMC1300B/AMC1311B/OPA320 before further CTRL-03 native capture.
+
+
+## Session 101 CTRL-03 extension — 2026-12-11
+
+- Engineering commit 92f4897074711819ab95d21e5deb94d613bad683 added 20 source-backed CTRL-03 bypass capacitors: AMC1300B/AMC1311B 100 nF || 1 µF on each isolated supply domain (C401–C416), and OPA320 100 nF from +3V3_MCU to AGND per amplifier (C417–C420).
+- Sources: TI AMC1300 Rev.D SBAS895D §10/Fig.10-1; AMC1311 Rev.C SBAS786C §10/Fig.10-1; OPA320 Rev.F SBOS513F §9–10/Fig.49. Exact MPN/package/voltage rating, ESR, effective capacitance under DC bias and close PCB placement remain TBD.
+- AMC1300 GND1 must eventually reference the shunt's INN-side outer lead by separate trace; INN uses the inner Kelvin lead. Current GND_FIELD_AFE_TBD remains unresolved; no AGND or Kelvin connection inferred. AMC1311 high-side divider reference remains TBD.
+- Strict netlist validator and physical-sheet regression updated. Exact-head CI at 92f489...: commit-filtered and repo-wide Push/PR queries all empty at one-time observation; no Jobs to inspect; no polling and no pass claimed.

@@ -96,3 +96,15 @@ All nine changed files were re-fetched at the engineering commit and the returne
 2. Inspect exact-head KiCad artifact and report sheet/component/net counts, ERC and DRC.
 3. Continue source-backed CTRL-01/02/03 native circuit work; investigate official TI bypass requirements for AMC1300B, AMC1311B and OPA320 before any additional capture.
 4. Keep all unknown supply/return, bias, footprint, isolation and ADC settings TBD.
+
+
+## Session 101 CTRL-03 extension — engineering commit 92f4897074711819ab95d21e5deb94d613bad683
+
+- Added 16 AMC isolation-amplifier bypass capacitors C401–C416: 100 nF || 1 µF on each VDD1/GND1 and VDD2/GND2 domain for U3U/U3V/U3W AMC1300B and U3VBUS AMC1311B. Sources: AMC1300 Rev.D SBAS895D §10/Fig.10-1 and AMC1311 Rev.C SBAS786C §10/Fig.10-1.
+- Added four OPA320 100-nF single-supply bypass capacitors C417–C420 from +3V3_MCU to AGND, per OPA320 Rev.F SBOS513F §9–10/Fig.49.
+- Updated CTRL-03 native schematic, strict hierarchical netlist validator, physical-sheet regression, design basis, exact-part review, capture report, TI source register and recursive-improvement record. 20 new capacitors are generic schematic-only parts, footprint blank, on_board=no.
+- Important open analog-reference condition: AMC1300 Rev.D §10/Fig.10-1 requires GND1 to use a separate trace to the shunt's INN-side outer lead, while INN uses the inner Kelvin lead. Current GND_FIELD_AFE_TBD is not tied to AGND or SHUNT_x_N. Exact outer-lead/high-side supply reference remains OPEN; no guessed connection was added. AMC1311 high-side divider return also TBD.
+- Commit: 92f4897074711819ab95d21e5deb94d613bad683; tree 72764a6c2b08eb20c0d74dc3cbc731d80aad9b1a. Branch ref update succeeded and immediate ref verification matched.
+- New Blob SHAs: CTRL-03 schematic 587145e424de7bc4075516bf0af03cb3151755d8; netlist validator ec6b5b48d2e822ea81cccbec1d8728576cdb3610; physical-sheet tests 72ddf3e2db1f18200e791115137ee225c5f2971c; circuit design 2abeca9e3feb102e005e09540cd33710d8e125b1; exact-part review f8978a3a3cf5fc353b7ad5e0caea572f931d1005; capture report d2175708392ed18b870dd2d582b96727985f3e10; source register 7064c64a5c91b1ad0cdcb1b95ce955f49d72e890; recursive-improvement d635dda1efa40c5fd5c319a0ce7333f62a15563a.
+- Exact-head CI at 92f489...: commit-filtered Push/PR and repo-wide Push/PR queries all returned empty once. No Jobs endpoint was surfaced; no polling. No tests/KiCad pass claimed for this SHA.
+- No PCB changes, footprints, routing, power-source selection, field-reference wiring, or hardware tests. **NO STACK / NO POWER**.
