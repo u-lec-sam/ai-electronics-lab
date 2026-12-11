@@ -42,3 +42,20 @@ Until all required content is retrieved and checked against the correct revision
 ## Next retrieval route
 
 Continue only through TI-origin links or metadata. First obtain the HTML href from the official product-page document controls or a TI document-detail endpoint that explicitly returns it. If that is not exposed to the available retrieval tools, record the access limitation and continue using the official PDF only if a complete source-backed page extraction becomes available. Do not treat TOC snippets or page locators as a substitute for Chapter 16 content.
+
+
+## Session 94 retrieval retry — 2026-12-11
+
+### Newly confirmed official TI evidence
+
+- The official TI product page is accessible at https://www.ti.com/product/TMS320F280039. Its document listing names the exact Rev.C TMS320F28003x TRM as a user guide, but the extracted HTML page lists only the document title and does not expose a clickable PDF/HTML anchor target (official product-page extraction, lines 15–18). A TI search-indexed rendering of the same product page explicitly lists both PDF and HTML format options for the Rev.C TRM, dated March 28, 2024. This confirms format availability, not the HTML URL.
+- The official PDF was opened as a TI-hosted PDF result: https://www.ti.com/jp/lit/ug/spruiw9c/spruiw9c.pdf?ts=1781643365273. Its extracted text is 13,456 lines and includes the front matter / table of contents plus Chapter 3 body. The extracted content does not include Chapter 16 narrative or register rows.
+- Official PDF TOC extraction confirms Chapter 16 begins on printed page 1849 and §16.1 on 1850. TOC locators confirm Figure 16-12 to Figure 16-18 at printed pages 1876–1881, and Tables 16-35 to 16-69 at pages 1916–1988. These remain only locators/captions.
+- The table-of-contents entries identify Table 16-35 as ADCCTL1 Register Field Descriptions (p.1916), Table 16-36 as ADCCTL2 (p.1918), and Table 16-51 as ADCSOC0CTL (p.1951); no actual table rows were returned.
+- Search operations on the opened PDF for “The ADC module”, “The ADC has”, “ADC clock”, “ADCSOC0CTL” and “Sample and Hold” returned only TOC/index material, not Chapter 16 body text.
+- Screenshot attempts for PDF page indices 1875 and 1915 failed because the PDF URL was not accessible to the screenshot tool. No artwork or table images were obtained.
+- Searches for an explicit TI HTML URL or the literal document ID under TI HTML routes returned no confirmed HTML route. No URL or GUID was synthesized.
+
+### Retrieval status unchanged
+
+Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16-69 field rows remain **NOT RETRIEVED**. TRM remains **OPEN / NOT SIGNED OFF**. The candidate-only IA=A0, IB=B0, IC=C0, VBUS=A1 mapping and all TBD / blocked constraints above remain unchanged.
