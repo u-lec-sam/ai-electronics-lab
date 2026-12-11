@@ -61,3 +61,13 @@ Unchanged active Blob SHAs at baseline:
 - memory/NEXT_TASK_PROMPT_92.md: 1f125f3dad6cc00f21a94b2740feef027bc5dfd6
 
 Exact-head CI for a0fb3b5... has not yet been looked up in this session. Do not infer or claim pass. Next action is exact-head Push and pull_request lookup once each via commit-filtered and repository-wide Actions sources, Jobs endpoint once per new surfaced run, no polling. Then retrieve final docs and commit metadata and close out with exact SHAs.
+
+
+## Final exact-tip snapshot after documentation commit
+- Final candidate HEAD at this snapshot: a653e8b79a307c707ec5b91c047f1dd7bd1a4846.
+- Exact-head Push run 48680365940: pending; the one Jobs inspection returned zero jobs.
+- Exact-head pull_request run: no run surfaced from either commit-filtered or repository-wide Actions lookup at this one-time check.
+- No polling. Exact-tip CI is PENDING / NOT VERIFIED. Do not transfer the completed failures on f0def857... to this later SHA.
+- PR #3 compare to main: 2,309 ahead / 6 behind; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #4 compare to main: 150 ahead / 7 behind; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
+- Blob SHAs at this SHA: evals/test_repository_contract.py 9c4937b2f1f03d988db25b7c645c4d8400db57cc; scripts/validate_operator_response.py 287949b1833b1d5829af561bd63ce4f057ecf377; session record c8b7726626906f441bb2cd516e99b6ba89814a5e; next prompt 425aba379d705237fe173eaf6a7a67ba21ddb873; TI retrieval status 2102e7b58a94a8ff65fdac05876537e8376b2a47; operator preflight 2d7e761d4d3c8d9d4d5349374c4c7740adf522fd; host UI evidence 07e74deaad2c008c05246f1e54a2a06c2fedb2bf.
