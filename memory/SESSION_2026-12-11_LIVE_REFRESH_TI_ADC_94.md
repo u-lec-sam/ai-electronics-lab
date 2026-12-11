@@ -54,3 +54,13 @@ PR #3/#4 remain Open/Draft/Unmerged. No merge/rebase/force-push/delete.
 2. If scaffold fails, inspect job logs and fix real fixture/code defects without weakening tests. Do not transfer prior SHA results.
 3. Continue official TI retrieval only if actual TI HTML href or complete official PDF pages become accessible. Do not infer ADC register/timing values from TOC.
 4. End with exact SHA, Blob SHAs, PR ahead/behind, exact-head CI, outstanding blockers, and two interactive continuation buttons.
+
+
+## Final snapshot before next-prompt refresh
+- PR #3 HEAD: 719b36e814f1316f008937d521335f4a9f52e1b3; main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- PR #3 Open/Draft/Unmerged, 2,315 ahead / 6 behind / 312 files; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819.
+- PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind / 11 files; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
+- Exact-head Push run 48680948528: pending; one Jobs inspection returned zero jobs.
+- Exact-head pull_request run 48680956460: pending; one Jobs inspection returned zero jobs.
+- Commit-filtered lookups found Push; repo-wide Actions list additionally surfaced exact-head pull_request. No polling. CI PENDING / NOT VERIFIED.
+- Final Blob SHAs at this SHA: TI retrieval status 68b90366899dfefee21f422d360a95df416586b7; Session 94 record 9a2a28a0f290dc394ccebe19ad637b171c9c9577; Next Prompt 94 4de36570407ff2fabc4dce6562d51861aa8c999d; test contract 9c4937b2f1f03d988db25b7c645c4d8400db57cc; response validator 287949b1833b1d5829af561bd63ce4f057ecf377; response preflight 2d7e761d4d3c8d9d4d5349374c4c7740adf522fd; host UI evidence 07e74deaad2c008c05246f1e54a2a06c2fedb2bf.
