@@ -94,3 +94,15 @@ L1/L2를 L3/L4로 보고하지 않는다. 화면에 보이는 버튼만으로 �
 - An unclosed fenced code block is itself a source-validation failure.
 - Regression tests: `evals/test_operator_response_validator.py` (fenced-code-only controls rejected; fenced decoys ignored beside real controls; declarations inside code fences do not authorize real buttons; unterminated fences rejected).
 - This remains static source validation. Inline-code parsing, complete DIL parsing, ChatGPT host rendering and mobile touch delivery are not claimed.
+
+## Markdown 인라인 코드와 {@body} 경계
+
+검증기는 fenced code를 먼저 마스킹한 뒤, 최상위 {@body} 지시문을 문자열/템플릿 리터럴/이스케이프/주석의 제한적 lexical scan으로 구분한다. 그 다음 {@body} 구간 밖의 Markdown 인라인 코드 스팬만 마스킹한다.
+
+- 백틱 delimiter 길이가 같은 경우에만 닫는 구분자로 인정한다. 더 긴 delimiter 안의 짧은 백틱은 내부 텍스트다.
+- 이스케이프된 백틱은 인라인 코드 시작으로 취급하지 않는다.
+- {@body} 내부의 JavaScript 문자열과 템플릿 리터럴은 변경하지 않는다. 템플릿 리터럴 안의 중괄호와 escaped backtick을 포함한 회귀 테스트가 이를 확인한다.
+- 인라인 코드 마스킹은 원본과 동일한 문자 길이를 유지하고 CR/LF 문자를 보존한다. 따라서 버튼 위치 및 원본 source offset이 이동하지 않는다.
+- Markdown 인라인 코드 구분자가 {@body} 경계를 가로질러야 닫히는 모호한 입력은 마스킹하지 않고 실패 처리한다.
+
+이 로직은 캡처 응답의 제한된 source preflight다. 완전한 CommonMark, JavaScript 또는 DIL 파서가 아니며, ChatGPT 호스트 렌더링이나 모바일 터치 전달을 검증하지 않는다. 복잡한 중첩 템플릿 표현식 등 지원 범위를 벗어난 문법은 정식 파서 검증으로 간주하지 않는다.
