@@ -937,6 +937,27 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("python scripts/validate_operator_response.py --self-test", workflow)
 
 
+    def test_closeout_gate_requires_exact_sha_and_nonpolling_evidence(self):
+        closeout = (ROOT / "docs/SESSION_CLOSEOUT.md").read_text(
+            encoding="utf-8"
+        )
+        for invariant in (
+            "Canonical GitHub closeout gate",
+            "explicitly name",
+            "Immediately after each write",
+            "exact final commit",
+            "pull_request",
+            "combined commit status",
+            "exactly once",
+            "Do not poll",
+            "no run returned",
+            "Blob SHA",
+            "L3 host rendering",
+            "L4 host interaction",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, closeout)
+
     def test_adc_trm_provenance_and_candidate_gates_remain_explicit(self):
         status = (ROOT / "docs/TI_SPRUIW9C_CH16_RETRIEVAL_STATUS.md").read_text(
             encoding="utf-8"
