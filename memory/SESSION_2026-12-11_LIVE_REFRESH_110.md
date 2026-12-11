@@ -116,3 +116,13 @@ After next-task prompt commit: re-fetch changed files and Blob SHAs; refresh all
 - The final continuation-prompt pointer update created commit 00591cc82b5d7b914dca4239164669a8e3c45984 (parent a97c9877eb74e5834c4404bd3f5ca1584d8959c8). Its exact-head Push and pull_request queries returned no runs; combined status contexts empty; no Jobs endpoint call. Do not claim CI success.
 - The prior snapshot at e5ef73937401e22164403b8b4af3eeb5c73a6aef was the pre-pointer-update prompt SHA; final live branch advanced to 00591cc82b5d7b914dca4239164669a8e3c45984.
 - Final prompt file Blob after pointer update: 30b04ae2c5eacd0cf5313d60545f6f2bab5a93c6. Final Session 110 record Blob is the result of this append and must be re-fetched.
+
+
+### Terminal snapshot correction (after final prompt commit)
+
+- Final live branch HEAD: d84a8c2f32316ad53f67719993b839d15e833a0c; parent 6382907b30930778a5489b5586db0b2fd93d3d1e; commit message “Point Session 111 prompt to final Session 110 record revision”.
+- Exact-head Push: no runs; pull_request: no runs; combined status: zero contexts; no Jobs call. No CI success claim.
+- Final PR #3 metadata: Open/Draft/Unmerged; head d84a8c2f32316ad53f67719993b839d15e833a0c; 2,380 commits / 344 changed files. Compare API: 2,380 ahead / 6 behind main; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819; returned 300 files. Metadata/compare file-count discrepancy persists.
+- PR #4: Open/Draft/Unmerged; 150 ahead / 7 behind; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f; 11 files.
+- Final all-11 refs unchanged except work branch d84a8c2f32316ad53f67719993b839d15e833a0c; main remains d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- Exact re-fetch Blob SHAs at terminal snapshot: SOURCE_REVIEW_REGISTER daf8d005dc6f7ce7b2928ceb18f0619ece4e8976; TI retrieval status 58a3dd236bdd51a3aaebe429de3fc720c186b5cb; NEXT_TASK_PROMPT_111 83bfa6a401a2ac907a5d451be88c485bf11c564a; Session 110 record Blob is this append's resulting Blob and will be re-fetched.
