@@ -436,3 +436,21 @@ Added [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](AEL-002_CTRL03_ADC_FILTER_DESI
 - Added six generic 100-nF schematic-only capacitors: C201/C203/C205 on the MCU-side +3V3_MCU–GND domain, and C202/C204/C206 on the isolated-side +3V3_GATE_ISO_TBD–GND_GATE_ISO_TBD domain. Each ISO7741F has one bypass capacitor on each side.
 - The capacitor instances intentionally have no footprint and are marked not-on-board pending exact capacitor MPN, package, voltage rating, placement and isolation-layout review. The 2-mm requirement is a PCB placement constraint, not proven by schematic capture.
 - The isolated-side supply and return remain TBD. No supply source, ground tie, isolation rating, or gate-driver safe-off behavior is inferred. **NO STACK / NO POWER**.
+
+
+## 2026-12-11 — CTRL-03 source-backed supply decoupling captured
+
+**Primary sources**
+- TI AMC1300 Rev.D (SBAS895D, revised May 2022), §10 Power Supply Recommendations and Figure 10-1: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- TI AMC1311 Rev.C (SBAS786C, revised June 2022), §10 Power Supply Recommendations and Figure 10-1: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+- TI OPA320 Rev.F (SBOS513F, revised December 2016), §9 Power Supply Recommendations, §10.1 Layout Guidelines and Figure 49: https://www.ti.com/lit/ds/symlink/opa320.pdf
+
+**Native capture**
+- For each of U3U/U3V/U3W (AMC1300B) and U3VBUS (AMC1311B), added a 100-nF and a 1-µF bypass capacitor in parallel on each supply domain: VDD1/+3V3_FIELD_AFE_TBD to GND_FIELD_AFE_TBD, and VDD2/+3V3_MCU to AGND. References C401–C416.
+- For U4U/U4V/U4W/U4VBUS (OPA320), added one 100-nF bypass capacitor across +3V3_MCU and AGND per amplifier, C417–C420. V− remains on AGND; no capacitor or new supply is introduced across the same ground net.
+- All 20 capacitors are schematic-only, have no footprint and are marked not-on-board. Their exact MPN/package/voltage rating, ESR, effective capacitance under DC bias, footprint and PCB placement remain TBD. TI specifically warns that MLCC effective capacitance can fall below nominal under DC bias for AMC1300/AMC1311.
+
+**Important unresolved analog-reference contract**
+- AMC1300 Rev.D §10 / Figure 10-1 says GND1 is referenced by a separate trace to the shunt's INN-side outer lead; INN itself uses the inner Kelvin lead. The current AEL shunt model distinguishes current-path PHASE_x_OUT_TBD from Kelvin SHUNT_x_N. Do not short GND_FIELD_AFE_TBD to AGND or to SHUNT_x_N at the IC. The exact outer-lead connection and isolated supply/reference architecture remain OPEN.
+- AMC1311 high-side reference and divider return also remain TBD. No supply source, divider ratio, phase reference, or isolation connection is inferred.
+- No PCB placement/routing, ground-plane tie, or physical test. **NO STACK / NO POWER**.

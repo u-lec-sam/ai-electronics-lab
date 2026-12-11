@@ -458,3 +458,12 @@ Native source blobs re-fetched at the same candidate: root schematic e5e20988baa
 - TI Figure 8-2 requires each bypass capacitor within 2 mm maximum of its corresponding VCC pin. That physical placement is not yet implemented or verified; all six footprints remain blank and instances remain not-on-board.
 - Exact source and mapping are recorded in AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md and AEL-002_CTRL-02_CTRL-03_EXACT_PART_REVIEW.md. The strict netlist validator and physical-sheet regression now require all six capacitors and their separate supply/return domains.
 - This is schematic capture only. It does not approve capacitor MPN/package/voltage rating, isolated supply, creepage/clearance, gate-driver interface, PCB placement, fabrication, or hardware operation. **NO STACK / NO POWER**.
+
+
+## 2026-12-11 — source-backed CTRL-03 decoupling capture and reference blocker
+
+- Added 16 generic schematic-only capacitors C401–C416 for three AMC1300B and one AMC1311B: 100 nF || 1 µF on each VDD1/GND1 and VDD2/GND2 domain per TI AMC1300 Rev.D §10 / Figure 10-1 and AMC1311 Rev.C §10 / Figure 10-1.
+- Added four generic 100-nF capacitors C417–C420 for four OPA320 stages across +3V3_MCU and AGND per TI OPA320 Rev.F §9–10 / Figure 49.
+- Strict netlist validation and physical-sheet regression now check all 20 capacitor refs, values and local supply/return nets. All are schematic-only, footprint blank and on_board=no.
+- AMC1300 Rev.D also requires GND1 to reference the shunt's INN-side outer lead using a separate trace, while INN connects to the inner Kelvin lead. The present field reference remains TBD; do not connect it to AGND or to the inner Kelvin net by assumption. AMC1311 high-side divider reference is also TBD.
+- Effective capacitance under DC bias, exact MPN/package/voltage rating, ESR, PCB placement and local reference routing remain open. No PCB routing or hardware operation. **NO STACK / NO POWER**.

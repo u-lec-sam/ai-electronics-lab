@@ -2336,3 +2336,26 @@ Continue only with verifiable TI-hosted Chapter 16 delivery routes or page-level
 - Retrieved facts: 0.1 µF between VCC1/GND1 and 0.1 µF between VCC2/GND2; each capacitor within 2 mm maximum of the corresponding VCC pin.
 - Application: six schematic-only generic 100-nF capacitors C201–C206, two per ISO7741F U201–U203. MCU-side and isolated-side supply/return labels remain separate.
 - Limitations: no capacitor MPN/package/voltage rating, footprint, PCB placement, isolated supply, isolation-layout approval or hardware validation. The 2-mm placement requirement remains OPEN.
+
+
+## 2026-12-11 — TI official supply-decoupling source records for CTRL-03
+
+**AMC1300**
+- Document: AMC1300 Precision, ±250-mV Input, Reinforced Isolated Amplifier, SBAS895D Rev.D (May 2022).
+- Sections: §10 Power Supply Recommendations; Figure 10-1.
+- Official URL: https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- Retrieved facts: VDD1 and VDD2 each require low-ESR 100-nF in parallel with low-ESR 1-µF; all four close to device. MLCC effective capacitance must be checked under DC bias. GND1 requires a separate trace to the shunt's INN-side outer lead; INN uses the inner Kelvin lead.
+
+**AMC1311**
+- Document: AMC1311x High-Impedance, 2-V Input, Reinforced Isolated Amplifiers, SBAS786C Rev.C (June 2022).
+- Sections: §10 Power Supply Recommendations; Figure 10-1.
+- Official URL: https://www.ti.com/lit/ds/symlink/amc1311.pdf
+- Retrieved facts: VDD1 and VDD2 each require low-ESR 100-nF in parallel with low-ESR 1-µF; all four close to device. MLCC effective capacitance must be checked under DC bias.
+
+**OPA320**
+- Document: OPAx320x Precision, 20-MHz, 0.9-pA, Low-Noise, RRIO CMOS Operational Amplifier With Shutdown, SBOS513F Rev.F (December 2016).
+- Sections: §9 Power Supply Recommendations; §10.1 Layout Guidelines; Figure 49.
+- Official URL: https://www.ti.com/lit/ds/symlink/opa320.pdf
+- Retrieved facts: 0.1-µF bypass capacitors close to supply pins; connect between supply pins and ground. AEL-002 single-supply implementation uses +3V3_MCU and AGND.
+
+Application: C401–C416 for four isolated amplifiers and C417–C420 for four OPA320 stages, all schematic-only with no footprints. Exact capacitor selection and placement remain OPEN.

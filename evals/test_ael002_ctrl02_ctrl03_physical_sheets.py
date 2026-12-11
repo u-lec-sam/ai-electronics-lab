@@ -350,6 +350,35 @@ class Ctrl03PhysicalSheetTests(unittest.TestCase):
             self.assertNotIn("GND_FIELD_AFE_TBD", self.labels[mcu_ground])
         assert_balanced(self, self.source)
 
+
+    def test_amc1300_amc1311_and_opa320_supply_bypass_contracts(self) -> None:
+        caps = {ref_of(x): x for x in instance_blocks(self.source, "AEL_CTRL:C")}
+        expected = {}
+        groups = [
+            (401, 48.0, 82.0, "AMC1300"),
+            (405, 103.0, 137.0, "AMC1300"),
+            (409, 158.0, 192.0, "AMC1300"),
+            (413, 203.0, 237.0, "AMC1311"),
+        ]
+        for first, field_y, mcu_y, source in groups:
+            expected[f"C{first}"] = (85.0, field_y, "100nF", "+3V3_FIELD_AFE_TBD", "GND_FIELD_AFE_TBD")
+            expected[f"C{first+1}"] = (100.0, field_y, "1uF", "+3V3_FIELD_AFE_TBD", "GND_FIELD_AFE_TBD")
+            expected[f"C{first+2}"] = (85.0, mcu_y, "100nF", "+3V3_MCU", "AGND")
+            expected[f"C{first+3}"] = (100.0, mcu_y, "1uF", "+3V3_MCU", "AGND")
+        for i, y in enumerate((86.27, 141.27, 196.27, 241.27)):
+            expected[f"C{417+i}"] = (230.0, y, "100nF", "+3V3_MCU", "AGND")
+        self.assertEqual(set(caps), set(expected))
+        for ref, (cx, cy, value, supply, ground) in expected.items():
+            instance = caps[ref]
+            self.assertEqual(at_of(instance), (cx, cy), ref)
+            self.assertEqual(pin_numbers(instance), {1, 2}, ref)
+            self.assertIn(value, instance, ref)
+            self.assertIn('(property "Footprint" ""', instance, ref)
+            self.assertIn('(on_board no)', instance, ref)
+            self.assertIn(supply, self.labels.get((round(cx, 2), round(cy - 3.81, 2)), set()), ref)
+            self.assertIn(ground, self.labels.get((round(cx, 2), round(cy + 3.81, 2)), set()), ref)
+        self.assertIn("Keep FIELD_AFE ground separate from AGND", self.source)
+
     def test_root_hierarchy_adc_nets_are_preserved(self) -> None:
         root = ROOT_SCH.read_text(encoding="utf-8")
         for net in ("IA_SENSE_ADC_MCU", "IB_SENSE_ADC_MCU",

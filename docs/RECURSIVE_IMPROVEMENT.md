@@ -303,3 +303,10 @@ Do not mark the fix complete until a new exact-SHA Push and pull_request run exe
 A review of the native CTRL-02 sheet found that the three ISO7741F devices had their VCC/GND pins assigned to separate MCU-side and isolated-side rails, but no local bypass capacitors were captured. TI ISO774x Rev.K (SLLSEP4K) §8.2.1 Table 8-1 requires 0.1-µF bypass capacitors on both supply domains; Figure 8-2 requires each capacitor within 2 mm of its VCC pin.
 
 The six generic capacitors C201–C206 are now captured in the native schematic, with a strict netlist contract and physical-sheet regression checking the exact per-domain pin mapping. This closes the schematic omission only. The capacitor MPN/package/voltage rating, footprint and 2-mm PCB placement remain open. Keep supply/return domains separate and do not infer the gate-driver safe-off state. CI validation is required before treating the change as repository-verified.
+
+
+## 2026-12-11 — CTRL-03 decoupling is not analog-reference sign-off
+
+TI official datasheets provide explicit local bypass requirements for AMC1300, AMC1311 and OPA320. The native CTRL-03 sheet now captures 16 AMC isolation-amplifier capacitors (100 nF || 1 µF on both sides of each device) and four OPA320 100-nF single-supply bypass capacitors. A strict netlist validator and physical-sheet regression cover the 20 new components and their separate local return nets.
+
+The source review also exposed a separate important AMC1300 requirement: GND1 uses a separate trace to the shunt's INN-side outer lead while INN connects to the inner Kelvin lead. Do not collapse GND_FIELD_AFE_TBD into AGND or connect it to the Kelvin sense node by assumption. The shunt outer-lead reference and isolated supply remain open. Schematic bypass capture does not prove the capacitors' DC-bias effective values, footprints, close placement, isolation spacing or hardware performance.

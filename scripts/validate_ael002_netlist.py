@@ -110,6 +110,16 @@ def main():
     for ref in ("C202", "C204", "C206"):
         pins(ref, [1], "+3V3_GATE_ISO_TBD"); pins(ref, [2], "GND_GATE_ISO_TBD")
 
+    # TI AMC1300 Rev.D / AMC1311 Rev.C §10: 100-nF || 1-uF per isolated supply domain.
+    for first in (401, 405, 409, 413):
+        for ref in (f"C{first}", f"C{first+1}"):
+            pins(ref, [1], "+3V3_FIELD_AFE_TBD"); pins(ref, [2], "GND_FIELD_AFE_TBD")
+        for ref in (f"C{first+2}", f"C{first+3}"):
+            pins(ref, [1], "+3V3_MCU"); pins(ref, [2], "AGND")
+    # TI OPA320 Rev.F §9: 100-nF bypass on the single +3V3_MCU/AGND supply.
+    for ref in ("C417", "C418", "C419", "C420"):
+        pins(ref, [1], "+3V3_MCU"); pins(ref, [2], "AGND")
+
     # CTRL-03: four-terminal Kelvin shunts. Pins 1/2 carry phase current;
     # pins 3/4 are the differential Kelvin sense taps.
     for phase in ("U", "V", "W"):
@@ -183,7 +193,7 @@ def main():
         "U201","U202","U203","R201","C201","C202","C203","C204","C205","C206","RSH_U","RSH_V","RSH_W",
         "U3U","U3V","U3W","U3VBUS","U4U","U4V","U4W","U4VBUS",
         *[f"R{i}" for i in (311,312,313,314,321,322,323,324,331,332,333,334,341,342,343,344)],
-        "R301","R302","R303","R304","C301","C302","C303","C304",
+        "R301","R302","R303","R304","C301","C302","C303","C304", *[f"C{i}" for i in range(401,421)],
     }
     actual = {}
     all_nodes = set()

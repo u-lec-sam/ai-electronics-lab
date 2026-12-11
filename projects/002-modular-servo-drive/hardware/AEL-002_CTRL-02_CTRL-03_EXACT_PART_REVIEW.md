@@ -131,3 +131,16 @@ The physical package-mapped symbol capture described above was re-fetched at can
 TI ISO774x Rev.K (SLLSEP4K, August 2026), §8.2.1 Table 8-1 specifies a 0.1-µF bypass capacitor between VCC1/GND1 and another 0.1-µF bypass capacitor between VCC2/GND2. Figure 8-2 specifies each capacitor within 2 mm maximum of its corresponding VCC pin. Official source: https://www.ti.com/lit/ds/symlink/iso7741.pdf.
 
 The CTRL-02 native sheet now contains six generic 100-nF schematic-only instances, two per ISO7741F (C201–C206). MCU-side capacitors return to GND; isolated-side capacitors return only to GND_GATE_ISO_TBD. No footprints or physical placement are approved. Supply rails remain TBD; this requirement does not select an isolated power source or prove isolation/safety compliance.
+
+
+## 2026-12-11 — CTRL-03 exact-part supply bypass requirements
+
+| Device | Official source | Source requirement | Schematic-only capture |
+|---|---|---|---|
+| AMC1300B U3U/U3V/U3W | AMC1300 Rev.D SBAS895D §10 / Fig.10-1 | Per VDD1 and VDD2: low-ESR 100 nF in parallel with low-ESR 1 µF; place all four close to device | C401–C412 |
+| AMC1311B U3VBUS | AMC1311 Rev.C SBAS786C §10 / Fig.10-1 | Per VDD1 and VDD2: low-ESR 100 nF in parallel with low-ESR 1 µF; place all four close to device | C413–C416 |
+| OPA320 U4U/U4V/U4W/U4VBUS | OPA320 Rev.F SBOS513F §9, §10.1 / Fig.49 | 0.1-µF bypass close to supply pins; single-supply circuit uses +3V3_MCU-to-AGND bypass | C417–C420 |
+
+All capacitors remain generic schematic-only parts without MPN, voltage rating or footprint. AMC1300/AMC1311 data sheets warn to account for MLCC DC-bias derating when selecting effective capacitance.
+
+**AMC1300 reference warning:** Rev.D §10 / Figure 10-1 requires GND1 to use a separate trace to the shunt's INN-side outer lead while INN uses the inner Kelvin lead. AEL-002 currently keeps GND_FIELD_AFE_TBD distinct from PHASE_x_OUT_TBD and SHUNT_x_N; do not merge these nets until the exact four-terminal shunt outer-lead topology and high-side supply/reference are explicitly resolved. The VBUS high-side divider reference is likewise TBD. No isolation-domain or AGND tie is approved.
