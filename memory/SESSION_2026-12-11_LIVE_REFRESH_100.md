@@ -115,3 +115,14 @@ SHA `853c8c9a5f38851a4ad038164711bb5366031c85`:
 - At code SHA 853c8c9..., Push 48685607519 Pending and pull_request 48685615318 Pending; each Jobs endpoint inspected once, zero jobs. No test pass claimed.
 - The next documentation-only commits do not alter code; nevertheless, next operator must query exact final HEAD CI once and inspect each surfaced Jobs endpoint once.
 - Session 100 code work is confined to the idealized PWR-01/PWR-02 simulation input contracts and host regression tests. No native schematic, PCB, firmware target build or physical hardware change was made. No hardware validation implied.
+
+
+## Terminal closeout — final verified repository state
+
+- Final verified HEAD after this closeout amendment: pending immediate ref verification at write time; next operator must refresh rather than assume.
+- At exact SHA `844d77cd54b04f4df2f383016c5495a22b570b83`, Push run `48685789403` Pending and pull_request run `48685797330` Pending (the PR run was surfaced by repo-wide Actions; commit-filtered PR query returned no run). Both Jobs endpoints inspected once and returned zero jobs. No polling.
+- At SHA 844d77c..., PR #3 Open/Draft/Unmerged, 2,336 ahead / 6 behind, 324 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Final verified code Blobs: `scripts/ael002_power_stage_switching_models.py` = `3d0662bb67699f910596a7a7d975d8bf9fb80e44`; `evals/test_ael002_power_stage_switching_models.py` = `550b775fc5a3c39aef2d6c1b47a50f3afb7a68bd`; Chapter 05 test = `57905e2c4c4311cb1ec0989ebe97deadbaccf74e`; TI status = `7c8987c6062184ea0ec9ac156f6e9e9c8bf923c7`.
+- Session 100 record Blob before this terminal amendment: `554d75fdb78caf50385d57908bd1b674b06e1864`; NEXT_TASK_PROMPT_101 Blob: `476d0a97a513f2ecd525626c158b8a1deef9d589`.
+- Code SHA 853c8c9... had its own exact-head Push/PR both pending with zero Jobs. This is not a test pass.
+- The code repair is committed and source-re-fetched; CI has not yet executed the new regression tests in an inspected scaffold job. Report validation as PENDING, not passed.
