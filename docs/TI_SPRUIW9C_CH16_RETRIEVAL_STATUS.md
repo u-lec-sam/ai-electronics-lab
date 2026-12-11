@@ -141,3 +141,23 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - This datasheet evidence improves the device-family architectural and Figure 6-45 precondition record only. It does not fill the missing SPRUIW9C Rev.C Chapter 16 narrative, Figures 16-12–16-18, or Tables 16-35–16-69.
 - TRM remains OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC channel/SOC/trigger/acquisition/clock/interrupt/timing configuration remains TBD.
 - No register bitfields, reset values, access modes, ADC timing numeric values, firmware configuration or pin assignments were inferred or changed. No other MCU family/revision or unofficial source was used.
+
+
+## Session 110 — targeted official TI PDF and HTML retry (2026-12-11)
+
+### New retrieval observations
+
+- Targeted official TI search for the exact SPRUIW9C Rev.C register-table title again returned the PDF table-of-contents index. The returned rows identify Table 16-35 ADCCTL1 at printed p.1916 through Table 16-69 ADCEVTSEL at p.1988, but they are table names and page locators only (web result turn867261search0).
+- A direct open of the official TI PDF with the printed p.1916 page fragment returned inaccessible/Internal Error (turn202866view0). No table rows, field bit positions, access types, reset values or descriptions were returned.
+- The official TI HTML route remains verified as a reachable navigation page with Chapter 16 TOC, but targeted body terms are not exposed in the current extraction. No new official section GUID or direct content route was observed.
+- A search result for an unrelated F2837xD manual exposes ADC field rows, but it is a different MCU family/revision and is explicitly excluded. No data from that source was imported.
+
+### Disposition unchanged
+
+- Chapter 16 narrative body: NOT RETRIEVED.
+- Figures 16-12–16-18 artwork: NOT RETRIEVED.
+- Tables 16-35–16-69 actual bit/field/access/reset/description rows: NOT RETRIEVED.
+- TRM remains OPEN / NOT SIGNED OFF.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only. All other ADC configuration and timing remain TBD.
+- SPRSP61C Rev.C datasheet architecture facts and Figure 6-45 preconditions remain separate datasheet evidence only. No TRM semantics inferred; no firmware or schematic setting changed.
+- OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
