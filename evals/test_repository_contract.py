@@ -882,7 +882,7 @@ class RepositoryContractTests(unittest.TestCase):
                 '<button onClick={() => GenUI.issueNewTurn(improvementPrompt)}>개선하기</button>', ""
             ),
             "improvement button without explanation": valid_with_improvement.replace(
-                "개선 필요:", "요청:", ""
+                "개선 필요:", "요청:", 1
             ),
             "undeclared improvement prompt": valid_with_improvement.replace(
                 'const improvementPrompt = "improve only the stated gap"; ', ""
@@ -910,7 +910,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("Android app", protocol)
         self.assertIn("mobile browser", protocol)
         self.assertIn("screen recording", protocol)
-        self.assertIn("host action telemetry", preflight)
+        self.assertIn("호스트 action telemetry", preflight)
 
     def test_operator_response_validator_is_in_ci(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(
