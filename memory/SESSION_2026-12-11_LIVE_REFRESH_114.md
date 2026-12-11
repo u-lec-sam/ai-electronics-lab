@@ -83,3 +83,38 @@ Exact-file static validation at the second commit:
 ## Session 114 closeout
 
 Final SHA, changed-file Blobs, all 11 refs, PR ahead/behind and exact-head CI are appended after the terminal closeout operations. No polling.
+
+
+## Terminal closeout snapshot before exact-final-HEAD CI lookup
+
+Continuation prompt `memory/NEXT_TASK_PROMPT_115.md` was created and re-fetched at pre-record-update HEAD `f831939f29205cada37129f6da95549a344a9162`; Blob `317728f7376458d3c5057ad97b4a6024fa134efd`.
+
+Pre-record-update work branch HEAD: `f831939f29205cada37129f6da95549a344a9162`.
+Main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+
+PRs:
+- PR #3 Open / Draft / Unmerged; head `f831939f29205cada37129f6da95549a344a9162`; 2,413 commits; metadata 352 changed files; compare 2,413 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; compare API 300 files.
+- PR #4 Open / Draft / Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; 11 files.
+- PR #3 metadata/compare discrepancy remains (352 vs 300).
+
+All 11 refs refreshed at closeout:
+- work branch `f831939f29205cada37129f6da95549a344a9162`
+- ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
+- ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`
+- ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`
+- ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`
+- ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`
+- mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`
+- mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`
+- one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`
+- recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`
+- main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`
+
+Changed-file Blobs re-fetched at `f831939...`:
+- `docs/academy/15B-adc-aperture-skew-budget-workbook.md`: `562d44384328dd0a8d24f61b8bf1b3f425a81b02`
+- `memory/SESSION_2026-12-11_LIVE_REFRESH_114.md` initial record: `6cf951a89151f3fc659b6a3e75aac5c35fb21a3f`
+- `memory/NEXT_TASK_PROMPT_115.md`: `317728f7376458d3c5057ad97b4a6024fa134efd`
+- `docs/academy/LESSON_REVIEW_CHECKLIST.md`: `38a2badf7eef6e7ceb5072ff59ead3c7252664b4`
+- Other active documents remained unchanged from the session-start snapshot; exact Blob SHAs are recorded above.
+
+The record is now being updated with this terminal snapshot. After the update, verify the new branch ref immediately, then query Push and pull_request for that exact final commit once each and combined status once. Inspect Jobs once for each newly returned run ID. Do not poll or transfer CI from prior SHAs.
