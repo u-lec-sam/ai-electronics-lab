@@ -99,3 +99,22 @@ Actual Chapter 16 narrative, Figures 16-12–16-18 artwork, and Table 16-35–16
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings TBD.
 - SPRSP61C Rev.C Figure 6-45 preconditions remain separate evidence; OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 - No other MCU family, unofficial source, guessed endpoint/GUID, or inferred register semantics used.
+
+
+## Session 107 retrieval retry — 2026-12-11
+
+### Additional official TI evidence and extraction boundary
+
+- Re-opened the official TI HTML route https://www.ti.com/document-viewer/lit/html/SPRUIW9. It identifies SPRUIW9C (October 2021–March 2024) and lists the F28003x family including TMS320F280039C. The current extraction exposes the Chapter 16 table of contents (sections 16.1–16.15, including SOC operation, trigger/acquisition, conversion priority, interrupt behavior, PPB, OSDETECT, calibration, timing, synchronous operation and register sections), but no chapter body.
+- Live HTML searches for "ADCCTL1 Register Field Descriptions" and "Table 16-35" returned no match. This route is verified as reachable, but the currently exposed content remains navigation/TOC only.
+- Re-opened the official TI-hosted SPRUIW9C PDF from TI's indexed search result: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. The extracted PDF identifies SPRUIW9C Rev.C, revised March 2024. Its current parsed text has 10,361 lines, but the extracted body stops in Chapter 3 / printed page 198; Chapter 16 appears only in TOC locators. Searches locate Table 16-35 as ADCCTL1 Register Field Descriptions at printed p.1916 and Figure 16-12 as the 12-bit early-interrupt timing figure at printed p.1876, but do not return their content or artwork.
+- The official TI search result's TOC enumerates Tables 16-35–16-69 and their page locators (pp.1916–1988); that is navigation evidence only, not register semantics. The separate HTML TOC also exposes section titles and locators. Neither extraction contains the requested ADC body, figures, or field rows.
+- Sources checked this session: TI HTML route (web evidence turn329413view0; Chapter 16 TOC turn576971view0; negative body searches turn576971view1 and turn576971view2); TI-hosted PDF identity/extraction turn787891view0; table locator turn194921view1; figure locator turn194921view2; Chapter 16 start locator turn402687view3. The PDF find result for the ADCCTL1 register body did not surface Chapter 16 content (turn402687view0).
+
+### Disposition unchanged
+
+- Actual Chapter 16 narrative body: NOT RETRIEVED.
+- Figures 16-12–16-18 artwork: NOT RETRIEVED.
+- Tables 16-35–16-69 actual bit/field/access/reset/description rows: NOT RETRIEVED.
+- TRM remains OPEN / NOT SIGNED OFF. IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; every other ADC configuration/timing item remains TBD.
+- No register semantics inferred; no other MCU family/revision or unofficial source used; no guessed endpoint/GUID used.
