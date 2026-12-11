@@ -54,6 +54,22 @@ class AEL002PowerSwitchingModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             simulate_three_phase_afe(cycles=0)
 
+    def test_efficiency_and_power_factor_must_be_physical(self):
+        for kwargs in ({"eta": 1.01}, {"pf": 1.01}, {"eta": float("nan")}):
+            with self.subTest(model="PWR-01", kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    simulate_boost_pfc(**kwargs)
+        for kwargs in ({"eta": 1.01}, {"pf": 1.01}, {"pf": float("inf")}):
+            with self.subTest(model="PWR-02", kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    simulate_three_phase_afe(**kwargs)
+
+    def test_afe_phase_resistance_must_be_finite_and_nonnegative(self):
+        for resistance in (-0.01, float("nan"), float("inf")):
+            with self.subTest(r_phase=resistance):
+                with self.assertRaises(ValueError):
+                    simulate_three_phase_afe(r_phase=resistance)
+
 
 if __name__ == "__main__":
     unittest.main()
