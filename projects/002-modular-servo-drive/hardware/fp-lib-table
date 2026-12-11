@@ -1,0 +1,2 @@
+(fp_lib_table (version 7)
+  (lib (name "AEL_Passives") (type "KiCad") (uri "${KIPRJMOD}/AEL_Passives.pretty") (options "") (descr "AEL 0603/0805 passives based on nominal IPC/KiCad land patterns")) (lib (name "AEL_F28003x") (type "KiCad") (uri "${KIPRJMOD}/AEL_F28003x.pretty") (options "") (descr "AI Electronics Lab provisional MCU footprints")))
