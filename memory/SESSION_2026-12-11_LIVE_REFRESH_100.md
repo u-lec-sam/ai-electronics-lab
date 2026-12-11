@@ -103,3 +103,15 @@ SHA `853c8c9a5f38851a4ad038164711bb5366031c85`:
 3. Confirm the PWR model input tests and Chapter 05 Academy test pass in the scaffold job before claiming validation. If the workflow is cancelled/superseded, report that.
 4. Continue CTRL-01/02/03 circuit work only with source-backed pin, domain and electrical evidence; no inferred TI TRM settings.
 5. Prioritize native circuit progress over documentation-only work, within NO STACK / NO POWER constraints.
+
+
+## Final closeout — Session 100
+
+- Final code SHA: `853c8c9a5f38851a4ad038164711bb5366031c85`.
+- Final documentation ref before this amendment: `49a6ee1dbf7eb6c1e6e8efdb945409b3a9efd00b`.
+- Session 100 record Blob before this amendment: `962525515722679433330d283add7350babe95b4`.
+- NEXT_TASK_PROMPT_101 Blob: `476d0a97a513f2ecd525626c158b8a1deef9d589`.
+- At documentation ref 49a6ee1..., PR #3 was Open/Draft/Unmerged, 2,335 ahead / 6 behind, 324 changed files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. Compare endpoint returned 300 entries (API cap). PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- At code SHA 853c8c9..., Push 48685607519 Pending and pull_request 48685615318 Pending; each Jobs endpoint inspected once, zero jobs. No test pass claimed.
+- The next documentation-only commits do not alter code; nevertheless, next operator must query exact final HEAD CI once and inspect each surfaced Jobs endpoint once.
+- Session 100 code work is confined to the idealized PWR-01/PWR-02 simulation input contracts and host regression tests. No native schematic, PCB, firmware target build or physical hardware change was made. No hardware validation implied.
