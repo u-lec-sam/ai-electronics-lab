@@ -83,3 +83,14 @@ These are TOC and locator entries only. Opening the full regional PDF parsed 13,
 ## Closeout plan
 
 Create `memory/NEXT_TASK_PROMPT_113.md` after final state inspection. Re-fetch all changed files and Blob SHAs, refresh all 11 refs, PRs and ahead/behind, query exact final-head Push and pull_request once each, inspect Jobs once only for newly surfaced run IDs, no polling. Keep PR #3/#4 Open/Draft/Unmerged.
+
+
+## Pre-closeout prompt and exact-head CI snapshot
+
+- Created `memory/NEXT_TASK_PROMPT_113.md`; commit `1efc857ecfbdd455830fe32468b11be8d0dd2814`; Blob `32b2054ab81043dedc8c681918b562c67b75c058`.
+- At prompt SHA `1efc857ecfbdd455830fe32468b11be8d0dd2814`: Push run `48719970695` pending; PR run `48719976978` pending; combined status contexts empty. Jobs inspected once per run: Push returned 9 jobs, all in_progress; PR returned zero jobs. No polling and no success claim.
+- Final prompt-SHA PR #3: Open/Draft/Unmerged; head matches; 2,399 commits / 348 changed files; compare 2,399 ahead / 6 behind main; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; compare API returned 300 files (metadata discrepancy persists).
+- PR #4: Open/Draft/Unmerged; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; 11 files.
+- All 11 refs re-fetched at prompt SHA: work branch `1efc857ecfbdd455830fe32468b11be8d0dd2814`; ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; ci-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; ci-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; ci-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; ci-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; mna-event-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- Changed-file Blob SHAs re-fetched at prompt SHA: TI retrieval status `d90663fd450b50b3b189de1615de1a67d457c845`; ADC SOC scheduling proposal `bf337763d9be814c2c29991b9258c7773fe1311c`; Session 112 record `3862929022475ffe9ccc4acb8ebd0d1eb2ea8bd9`; prompt `32b2054ab81043dedc8c681918b562c67b75c058`.
+- Next, append terminal record/CI evidence, verify live ref immediately, query that final record SHA's Push/PR once each, inspect new Jobs once only, then stop.
