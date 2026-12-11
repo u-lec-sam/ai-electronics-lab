@@ -126,3 +126,13 @@ SHA `853c8c9a5f38851a4ad038164711bb5366031c85`:
 - Session 100 record Blob before this terminal amendment: `554d75fdb78caf50385d57908bd1b674b06e1864`; NEXT_TASK_PROMPT_101 Blob: `476d0a97a513f2ecd525626c158b8a1deef9d589`.
 - Code SHA 853c8c9... had its own exact-head Push/PR both pending with zero Jobs. This is not a test pass.
 - The code repair is committed and source-re-fetched; CI has not yet executed the new regression tests in an inspected scaffold job. Report validation as PENDING, not passed.
+
+
+## Last exact-head observation before terminal record update
+
+- Branch HEAD at this observation: `8029a855d5115bd8d7aa0f47fcd2512ff70bfee6`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- All 11 refs were refreshed and work branch matched this SHA.
+- PR #3 Open/Draft/Unmerged, 2,337 ahead / 6 behind, 324 files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact SHA Push `48685843438` Pending; pull_request `48685850926` Pending (repo-wide source; commit-filtered PR query empty). Each Jobs endpoint inspected once, zero jobs. No polling.
+- Blob SHAs at this observation: Session 100 record before this amendment `554d75fdb78caf50385d57908bd1b674b06e1864`; NEXT_TASK_PROMPT_101 `476d0a97a513f2ecd525626c158b8a1deef9d589`; PWR model `3d0662bb67699f910596a7a7d975d8bf9fb80e44`; PWR tests `550b775fc5a3c39aef2d6c1b47a50f3afb7a68bd`; TI status `7c8987c6062184ea0ec9ac156f6e9e9c8bf923c7`.
+- These are pending-only observations. No exact-head test pass is claimed.
