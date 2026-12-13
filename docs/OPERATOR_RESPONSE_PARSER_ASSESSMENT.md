@@ -130,3 +130,10 @@ The exact-SHA run logs show wheel installation, ABI report and all 16 existing r
 - The code-SHA parser success validates only the isolated prototype and the tests executed by that job. It does not approve production integration or resolve PyPI provenance.
 - Provenance decision unchanged: PyPI reports no attestations for the pinned distributions. Controlled internal source build requires pinned source/submodule, backend, compiler/toolchain, runner, ABI/flags, isolated build, output hashes, exact-wheel tests, signed internal provenance and ideally independent reproducibility. Not implemented or run. Keep production validator standard-library-only and package adoption blocked.
 - Production validator, its tests, production dependencies and parser workflow remain unchanged by the Session 129 prototype commit.
+
+
+## Session 130 terminal closeout — final SHA 351b0c77068c6e601a6b175ae0e71f767f63b639
+
+- Code-bearing SHA 89279022bf437ea22f13fef2d425db3b7337c6e7 has parser-prototype Push 49178530960 and PR 49178534418 both success. Both jobs ran hash-pinned wheel install, ABI report, validator regression suite and isolated parser/offset proof successfully. General electronics-lab-ci Push 49178530954 and PR 49178534447 were cancelled.
+- Final documentation SHA 351b0c77068c6e601a6b175ae0e71f767f63b639: Push electronics-lab-ci 49179240273 and PR electronics-lab-ci 49179244896 were in_progress at their single Jobs inspections; PR parser-prototype 49179244906 succeeded. Combined status contexts empty. No polling.
+- No production integration or package adoption. PyPI provenance blocker remains; source-build alternative is not implemented. Production validator/dependencies unchanged.
