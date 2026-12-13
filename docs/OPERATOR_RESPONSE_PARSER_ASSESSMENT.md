@@ -186,3 +186,58 @@ Important limitation: the PyPI page shows PyPI Publish attestations; it does not
 - Keep artifacts quarantined until separate provenance, reproducibility, license, ABI and compatibility review explicitly approves their use.
 
 This is not implemented or executed. No installation, build, dependency change, production integration, validator/test modification or corpus expansion is authorized by this assessment.
+
+
+## Session 133 — PyPI attestations, source build path and language-pack compatibility review (2026-12-14)
+
+### PyPI 1.8.1 publisher attestations: seven-file inventory
+
+PyPI's release page currently labels `tree-sitter-language-pack==1.8.1` as **Full provenance**, with PyPI Publish attestations on all seven files. For each file, PyPI states that the attestation was signed by GitHub Actions and verified by PyPI on 2026-05-15. The page exposes a distinct Sigstore transparency-log index for each artifact. The publisher identity is consistent across all seven: GitHub Actions; repository `github.com/kreuzberg-dev/tree-sitter-language-pack`; source commit `33602ce7d17edd24cc00a1a9fe7129a61138f8ef`; workflow `.github/workflows/publish.yaml`; run `25909892594`.
+
+| PyPI release file | SHA-256 | Sigstore log index |
+|---|---|---:|
+| `tree_sitter_language_pack-1.8.1.tar.gz` | `800f8a92a2238e1b3abcc25cc86fd3a1b1d3392263c49266640c1b079a8e625e` | 1546988521 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-win_arm64.whl` | `018d0a60eeb8de1aa79ac5ed1cba42643d93d4da140c77640ac1576b541e68b9` | 1546988599 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-win_amd64.whl` | `572a8c0b1528bd150366399f04deb9e8c8d30c5b5a3ee7dabca898c4eab22a9a` | 1546988609 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-manylinux_2_34_x86_64.whl` | `79c5a3ce9a912dfddd08147cc14c91f7baa152ca18d39591eb3db8471e42400d` | 1546988574 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-manylinux_2_34_aarch64.whl` | `fa15da867ca257353fa4a709fb6c10f2fcc4b8c0899f27b883872c2feeaac61e` | 1546988553 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-macosx_11_0_arm64.whl` | `a5c378bf1b920fa2470a668a7bf20b2e99a9288641bf6a04c5cfb8051fe91ea1` | 1546988539 |
+| `tree_sitter_language_pack-1.8.1-cp310-abi3-macosx_10_12_x86_64.whl` | `b0e3cd56dc359dbd623cc90df09494be4de1605628e53f92b981cd78a7de1a81` | 1546988562 |
+
+Evidence: https://pypi.org/project/tree-sitter-language-pack/1.8.1/ (release-file and per-file provenance sections); PyPI Integrity API contract: https://docs.pypi.org/api/integrity/ ; PyPI attestation verification guidance: https://docs.pypi.org/attestations/consuming-attestations/ .
+
+**Verification boundary:** PyPI itself reports all seven publisher attestations as verified and exposes seven distinct transparency-log indices. The browser retrieval path in this review could not fetch the raw PyPI Integrity API JSON or Sigstore/Rekor entry bodies, so an independent local cryptographic verification of the signatures, inclusion proofs and subject digests was **not completed**. Do not report this as independently cryptographically re-verified. The seven SHA-256 values and log indices above are transcribed from the PyPI release page. A later authorized verification must retrieve each exact per-file Integrity API response and verify the bundle/signature, Rekor inclusion proof, publisher identity and subject digest using the documented PyPI attestation verifier.
+
+### Source identity, release tag and publishing workflow
+
+- GitHub source repository now resolves as `xberg-io/tree-sitter-language-pack`; PyPI's historical Trusted Publisher identity remains `kreuzberg-dev/tree-sitter-language-pack`.
+- Annotated tag object `16fa5807150883644e36656fe04949c46c465907` is `v1.8.1`, targets exact commit `33602ce7d17edd24cc00a1a9fe7129a61138f8ef`, and GitHub reports the tag signature as valid. GitHub also reports the target commit signature as verified.
+- GitHub Actions run `25909892594` is workflow_dispatch, head SHA `33602ce7d17edd24cc00a1a9fe7129a61138f8ef`, workflow `.github/workflows/publish.yaml`, conclusion success. PyPI identifies the same workflow/run/source commit for every artifact.
+- The Python publish job has `id-token: write`, a `pypi` environment, and calls `pypa/gh-action-pypi-publish@release/v1`. PyPI records Trusted Publishing = Yes and uploader `twine/6.1.0 CPython/3.13.12`.
+- The workflow does **not** contain a SLSA Build Provenance generation step or an `attest-build-provenance` action. It uses mutable action references such as `actions/checkout@v6`, `actions/download-artifact@v8`, `actions/upload-artifact@v7`, `kreuzberg-dev/actions/setup-rust@v1`, `astral-sh/setup-uv@v7`, and `pypa/gh-action-pypi-publish@release/v1`. Build commands include `npm install -g tree-sitter-cli`, `pip install maturin`, and `maturin build --release` without exact tool hashes in this workflow.
+- The wheel build matrix downloads generated parser sources and builds the Rust extension with maturin. The publish workflow's successful PyPI Publish attestation therefore provides publisher-to-file identity, not a complete immutable build-material/toolchain statement. PyPI's documentation distinguishes PyPI Publish attestations from SLSA attestations: https://docs.pypi.org/using-pypi/package-security/provenance/ .
+
+### Source-only API, ABI, grammar and runtime behavior review
+
+- At commit `33602ce7d17edd24cc00a1a9fe7129a61138f8ef`, Python package metadata is Python >=3.10 and `tree-sitter>=0.25.2`; the Python binding uses maturin and abi3-py310. The package exports `get_language(name)`, whose wrapper casts the Rust result to `tree_sitter.Language`. The Rust extension creates a `PyCapsule` named `tree_sitter.Language` from a raw Tree-sitter language pointer.
+- The same source workspace pins its Rust `tree-sitter` crate to `0.26` (Cargo workspace dependency), while the current AEL prototype uses Python binding `tree-sitter==0.27.0`. The declared Python lower bound is not proof that the Rust 0.26 language pointer and Python 0.27 parser/binding are ABI-compatible. No package was imported or executed; `Parser(language)`, capsule lifetime, ABI and parser behavior remain untested.
+- **New blocking runtime behavior:** the package's build script says that when `TSLP_LANGUAGES` is unset, no grammars are compiled statically and they are downloaded at runtime through the `download` feature. The Python wheel build job in `publish.yaml` does not set `TSLP_LANGUAGES`. The Python crate enables the `download` feature by default; `get_language` first checks the registry and then calls `DownloadManager.ensure_languages` if the grammar is absent. Therefore the published default wheel is not established as offline/self-contained; a first `get_language("javascript")` may download a parser bundle from the package's GitHub Releases and write it to a cache. This is incompatible with the current no-runtime-download/offline prototype boundary unless a separately built static-only artifact and network-denied test prove otherwise.
+- `sources/language_definitions.json` pins JavaScript to upstream `tree-sitter/tree-sitter-javascript` revision `58404d8cf191d69f2674a8fd507bd5776f46cb11` (branch field `master`; extensions js/jsx/mjs/cjs). This differs from the currently pinned `tree-sitter-javascript==0.25.0` source tag commit `44c892e0be055ac465d5eeddae6d3e194424e7de`. Grammar node-kind and byte-range equivalence is not established.
+- The package's top-level license is MIT. The exact vendored JavaScript grammar source revision also contains an MIT LICENSE. This is a positive narrow finding only; it does not complete the license audit for the full multi-language bundle and its transitive materials.
+- The package advertises a 305-language bundle at this source commit, increasing the code and dependency surface compared with the single-grammar prototype.
+
+### Updated candidate decision
+
+**Do not adopt tree-sitter-language-pack 1.8.1 as-is.** Its publisher attestations are a meaningful improvement over the two currently pinned PyPI releases, but independent Rekor/Integrity API cryptographic verification remains outstanding; it lacks a SLSA build-material predicate; its default wheel has an implicit runtime grammar-download path; it uses a different JavaScript grammar revision; and its Rust Tree-sitter 0.26 / Python Tree-sitter 0.27 interop has not been proven. It is not a drop-in replacement and has not been installed, downloaded, built, tested, or integrated.
+
+A future separately approved compatibility spike would first need an offline/static build plan, then prove: (1) no runtime network or cache mutation with networking disabled; (2) exact `tree_sitter.Language` capsule and `Parser` interoperability across the selected Rust/Python versions; (3) grammar ABI and node-kind equivalence or explicit fixture updates; (4) regex-node byte spans, Unicode/CRLF offsets and malformed-input fail-closed behavior; (5) bounded parser timeout/cancellation; (6) the entire existing isolated prototype corpus; and (7) complete license/material inventory. None of those tests ran in this session.
+
+### Newer releases
+
+As of 2026-12-14, PyPI lists `tree-sitter-language-pack 2.2.0` (released 2026-12-12) as latest and marks it No provenance; the observed 1.25.x, 1.29.x and 2.x releases in the bounded release-page review also show No provenance. The 1.8.1 attestation must never be transferred to any other version. Latest PyPI page: https://pypi.org/project/tree-sitter-language-pack/ .
+
+### Session 133 disposition
+
+- Existing `tree-sitter==0.27.0` + `tree-sitter-javascript==0.25.0` pair remains unchanged and isolated; both PyPI releases still report no provenance.
+- No package installation, artifact download, source build, dependency edit, validator/test change, production integration or corpus expansion.
+- Next work should refine the no-charge source-build/SLSA assurance specification for the pinned pair, including immutable source materials, pinned toolchains/actions, network-isolated reproducible builds, signed provenance and independent verification. Specification only; do not execute a build or install.
