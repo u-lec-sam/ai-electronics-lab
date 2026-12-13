@@ -117,5 +117,60 @@ const next = ratio / 5;
         )
         self.assertEqual([], validator.validate_response(masked))
 
+
+    def _canonical_response_with_body(self, body):
+        return VALID_CONTROLS.replace(
+            'const nextPrompt = "continue";',
+            body + "\nconst nextPrompt = \"continue\";",
+        )
+
+    def test_regex_braces_and_comment_like_text_do_not_truncate_body(self):
+        body = r"""
+const braceClass = /[}]/;
+const braceQuantifier = /a{2,4}/;
+const commentLike = /\/\* comment-like } text \*\//;
+"""
+        source = self._canonical_response_with_body(body)
+        extracted, _ = prototype._extract_body(source)
+        self.assertIn("const braceClass = /[}]/;", extracted)
+        self.assertIn("const braceQuantifier = /a{2,4}/;", extracted)
+        self.assertIn("const commentLike =", extracted)
+        masked, spans = prototype.mask_regex_literals(source)
+        self.assertEqual(3, len(spans))
+        self.assertEqual([], validator.validate_response(masked))
+
+    def test_template_interpolation_braces_and_nested_regex_are_bounded(self):
+        tick = chr(96)
+        interpolation = "$" + "{(() => {\n  const pattern = /[}]/;\n  return pattern.test(\"}\");\n})()}"
+        body = "const rendered = " + tick + "outer } " + interpolation + tick + ";\n"
+        source = self._canonical_response_with_body(body)
+        extracted, _ = prototype._extract_body(source)
+        self.assertIn("const rendered =", extracted)
+        self.assertIn("const pattern = /[}]/;", extracted)
+        self.assertEqual(1, len(prototype._parse_regex_spans(extracted)))
+        masked, _ = prototype.mask_regex_literals(source)
+        self.assertEqual([], validator.validate_response(masked))
+
+    def test_jsx_expression_and_comment_braces_do_not_end_body(self):
+        body = """
+const view = <Panel data-value={value}>hello {value} {/* JSX comment-like } text */}</Panel>;
+"""
+        source = self._canonical_response_with_body(body)
+        extracted, _ = prototype._extract_body(source)
+        self.assertIn("const view = <Panel", extracted)
+        self.assertIn("{/* JSX comment-like } text */}", extracted)
+        masked, spans = prototype.mask_regex_literals(source)
+        self.assertEqual([], spans)
+        self.assertEqual([], validator.validate_response(masked))
+
+    def test_brace_inside_line_comment_is_not_accepted_as_body_terminator(self):
+        source = (
+            '{@body const nextPrompt = "continue"; // not the DIL terminator }\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
+            '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
+        )
+        with self.assertRaisesRegex(prototype.PrototypeError, "could not prove"):
+            prototype._extract_body(source)
+
 if __name__ == "__main__":
     main()
