@@ -1,0 +1,26 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-14_LIVE_REFRESH_129.md, including terminal closeout, and memory/NEXT_TASK_PROMPT_129.md. Refresh actual work-branch HEAD, all 11 refs, main, PR #3/#4 and active document Blob SHAs. Never assume the recorded HEAD remains current.
+
+Session 129:
+- Parser prototype prerequisite was satisfied on code SHA 126eb50c98d2d457c2101f033612e2af02edab6e: Push parser-prototype run 49177375794 and PR parser-prototype run 49177381032 succeeded. General electronics-lab-ci Push/PR on that SHA were cancelled; do not call the whole matrix green.
+- On documentation SHA 2ef28014801ab0e922b20411617e136bd908a40e, parser-prototype PR run 49177574305 and general electronics-lab-ci Push/PR runs 49177569247 and 49177574297 succeeded. Combined status contexts empty.
+- Expanded only the isolated prototype. New code commit 89279022bf437ea22f13fef2d425db3b7337c6e7 changes scripts/prototype_tree_sitter_regex_boundary.py and evals/test_tree_sitter_regex_prototype.py. It adds parser-backed bounded {@body} closing-brace proof and tests using canonical VALID_CONTROLS fixture: regex /[}]/, quantifier /a{2,4}/, escaped comment-like regex text, nested template interpolation, JSX expressions/comments, and a negative line-comment brace that must not be accepted as the missing DIL terminator.
+- Production validator, validator tests, production dependencies and workflow remain unchanged.
+- Exact 8927902... Push: parser-prototype run 49178530960 and electronics-lab-ci run 49178530954 were queued/in progress at one Jobs inspection. PR lookup returned no runs; combined status empty. Jobs inspected once for both surfaced runs. No polling. Do not claim the new tests pass.
+- Source-build alternative review: exact signed upstream sources are buildable in principle, but their build metadata/workflows do not pin enough of setuptools/wheel, compiler/toolchain and runner inputs to make a controlled build reproducible by default. A valid internal build needs immutable source/submodule identity, pinned build backend and toolchain, explicit flags/ABI, clean isolation, exact wheel hashes/tests, signed provenance/attestation and ideally independent rebuild comparison. Not implemented. PyPI still reports no provenance for both pinned distributions. Production adoption remains blocked.
+- Session 129 durable assessment update was prepared in docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md and memory/PROJECT_STATE.md; verify their final Blob SHAs after terminal closeout commit.
+
+Next task:
+1. Inspect exact current final HEAD Push and pull_request workflows once each, combined status separately, and Jobs once per surfaced run. Do not poll.
+2. Separately inspect exact code SHA 89279022bf437ea22f13fef2d425db3b7337c6e7 Push and pull_request workflows once each, combined status separately; Jobs once per surfaced run. Do not transfer any CI result across SHAs.
+3. If exact-SHA parser-prototype Push and PR both pass for 8927902..., confirm all newly added boundary/corpus tests passed. If either fails, inspect its surfaced job/log evidence and repair only the demonstrated prototype defect. Keep production validator untouched.
+4. Do not expand further corpus or integrate the parser into production until the current exact-SHA parser Push+PR pass and the package provenance gate is resolved or an explicit documented exception is separately authorized.
+5. Continue evaluating provenance alternatives without paid services: signed-source controlled builds with pinned toolchains and internal attestations/reproducibility, or a package release with verifiable PyPI/SLSA attestations and proven API/ABI compatibility. No package adoption or production dependency changes.
+6. Update GitHub session record, project state, assessment, exact SHA CI and Blob SHAs, PR state and next prompt. Every branch write explicitly targets agent/ael-002-48v-modular-servo-brief and is immediately verified against live ref. No merge/rebase/force-push/delete.
+
+Preserve engineering gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions separate; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding and reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b.
+
+NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering and mobile touch remain NOT VERIFIED without client evidence.
+
+Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with a short work-status line above them. Never substitute Markdown labels or code examples.

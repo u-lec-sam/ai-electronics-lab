@@ -89,3 +89,34 @@ Exact SHA `64056cd2d616b730008867db0575bd974b7d3bfd` ran Push and pull_request C
 Generic scaffold unittest discovery also imported the prototype test module without the isolated wheels, causing `ModuleNotFoundError`. The module now skips its parser-specific test class only when either optional package is absent; the dedicated workflow installs both packages and runs the tests. Production validator remains unchanged.
 
 The exact-SHA run logs show wheel installation, ABI report and all 16 existing response-validator tests passed. Eight parser tests failed on the invalid constructor keyword. The scaffold's observed failure was the parser test module import, not a separate repository-contract assertion. Fixes are limited to the isolated prototype and tests. Do not expand the corpus or integrate before exact-SHA CI confirms these corrections.
+
+
+## Session 129 — parser-backed bounded-body corpus and provenance reassessment (2026-12-14)
+
+### Exact-SHA CI gate before corpus expansion
+
+- On code-bearing SHA 126eb50c98d2d457c2101f033612e2af02edab6e, isolated parser Push run 49177375794 and PR run 49177381032 both completed success. Each parser job completed wheel install, ABI report, existing validator regression suite and isolated parser/offset proof.
+- The general electronics-lab-ci Push/PR runs on that code SHA were cancelled; do not describe the whole CI matrix as passing on that SHA.
+- On documentation SHA 2ef28014801ab0e922b20411617e136bd908a40e, parser-prototype PR run 49177574305 succeeded; Push surfaced only the general electronics-lab-ci run 49177569247, which succeeded. PR electronics-lab-ci 49177574297 also succeeded. Combined status contexts were empty. Jobs for all surfaced runs were inspected once.
+- Corpus expansion was therefore permitted by the specific parser-prototype Push+PR success on 126eb50...; this is not production-adoption approval.
+
+### Bounded {@body} extraction experiment
+
+- The prior prototype delegated DIL body-boundary discovery to the production validator's lightweight brace scanner. That scanner intentionally does not lex regular-expression literals; a } inside a regex character class could be mistaken for the DIL terminator, and comment-like sequences can be ambiguous.
+- The isolated prototype now uses Tree-sitter to prove the closing boundary: candidate } positions are examined from the end of the bounded response body; the preceding JavaScript must parse completely, and including the candidate must produce a root-level ERROR node spanning that exact UTF-8 byte. Braces consumed by JS syntax, comments, regexes, template interpolation or JSX are not accepted as DIL terminators. Failure to prove a boundary rejects closed.
+- The canonical positive response fixture is reused from evals/test_operator_response_validator.py::VALID_CONTROLS; tests add regex brace class /[}]/, quantifier /a{2,4}/, escaped comment-like regex text, nested template interpolation, JSX expressions/comments, and a negative case where a brace inside a line comment is not accepted as the missing DIL terminator.
+- Changed only scripts/prototype_tree_sitter_regex_boundary.py and evals/test_tree_sitter_regex_prototype.py. Production validator, its tests, production dependency set and CI workflow remain unchanged. The new code is isolated and not integrated.
+
+### Source-build and attestation alternative review
+
+- At the verified py-tree-sitter v0.27.0 source commit 79cb0b8e43cf12a9cdbd6613956176d1695020a2, pyproject.toml uses setuptools >=43 without a build-tool upper bound. Its tagged PyPI workflow builds the sdist and wheels with cibuildwheel v4.3, uses GitHub-hosted runner labels and major-version Actions references, and publishes with pypa/gh-action-pypi-publish@release/v1. The source workflow does not, by itself, create a provenance attestation for each released artifact.
+- At the verified tree-sitter-javascript v0.25.0 commit 44c892e0be055ac465d5eeddae6d3e194424e7de, pyproject.toml requires setuptools >=62.4.0 and wheel; setup.py compiles the Python binding with src/parser.c and optional src/scanner.c, C11 flags, and the CPython limited API/abi3 path when applicable. A controlled source build is technically feasible, but its output is not automatically bit-for-bit equivalent to PyPI wheels.
+- A credible internal source-build path would need immutable source commit/tag verification, submodule identity, pinned build backend and wheel tooling, pinned compiler/toolchain and runner image, explicit build flags/target ABI, clean build isolation, artifact hashes, tests against the exact produced wheels, and signed build provenance/attestation. Reproducibility comparison against an independent rebuild would strengthen the evidence. None of that pipeline has been implemented or run here.
+- The current PyPI release pages still report no provenance for the pinned runtime and grammar distributions. PyPI explains that missing provenance is not evidence of maliciousness, but means artifact origin cannot be cryptographically verified; its SLSA and PyPI Publish attestations bind distribution digests to publisher/build identity. An alternative release with verifiable attestations is preferable if one exists and its API/ABI can be proven equivalent.
+- Decision: source build is a viable future investigation, not an immediate exception. Do not install from source into production, adopt the package, or weaken the supply-chain gate. Keep the parser workflow isolated, hash-pinned and no-charge.
+
+### Exact code SHA and pending validation
+
+- Parser prototype and tests commit: 89279022bf437ea22f13fef2d425db3b7337c6e7, parent 2ef28014801ab0e922b20411617e136bd908a40e; immediate live work-branch ref verification matched.
+- Exact SHA Push run 49178530960 (parser-prototype) and 49178530954 (electronics-lab-ci) were queued/in progress when Jobs were inspected once. The parser job was in progress; the scaffold and several other general CI jobs were also in progress. Exact SHA pull_request lookup returned no runs; combined status contexts were empty. No polling. Do not claim the new extraction/corpus tests pass until the exact-SHA parser-prototype Push and PR both complete successfully.
+- The new tests specifically prove only isolated prototype behavior. They do not prove complete DIL parsing, production validator correctness for regexes, ChatGPT host rendering, or mobile interaction.

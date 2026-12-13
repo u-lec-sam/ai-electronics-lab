@@ -4420,3 +4420,14 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Parser wheel installation, ABI report and 16 existing validator regression tests passed. Eight parser tests failed because `timeout_micros` is not accepted by the installed Parser constructor. Generic scaffold unittest discovery also failed importing the parser module without optional Tree-sitter wheels. No separate repository-contract assertion failure was identified.
 - Fixed only those defects: Parser(language) plus read-callable progress callback/monotonic deadline; skip prototype class when optional packages are absent. Production validator unchanged.
 - Engineering and safety gates unchanged.
+
+
+## Session 129 — isolated parser boundary corpus (2026-12-14)
+
+- Refreshed live branch HEAD 2ef28014801ab0e922b20411617e136bd908a40e, all 11 refs, main d273b9be56a63566d9a2f684760cdd34ed0b7da2, PR #3/#4 and active Blob SHAs. PRs remain Open/Draft/Unmerged.
+- Parser-prototype exact Push+PR passed on code SHA 126eb50c98d2d457c2101f033612e2af02edab6e (runs 49177375794, 49177381032). General electronics-lab-ci runs on that code SHA were cancelled. On documentation SHA 2ef2801..., parser-prototype PR 49177574305 and both general CI events 49177569247, 49177574297 succeeded; final Push parser-prototype run was not surfaced.
+- Expanded only the isolated prototype: parser-backed bounded {@body} closing-brace proof plus regex braces/comment-like text, template interpolation, JSX expressions/comments and missing-close-in-line-comment tests. Reuses canonical VALID_CONTROLS fixture. Production validator, validator tests, production dependency set and workflow unchanged.
+- Code commit 89279022bf437ea22f13fef2d425db3b7337c6e7; Push parser-prototype run 49178530960 and general CI run 49178530954 were queued/in progress at one Jobs inspection; PR run not surfaced; combined status empty. No polling and no CI pass claimed for this SHA.
+- Provenance reassessment: verified source commits are buildable in principle, but the tagged source build files leave setuptools/wheel tool versions and runner/toolchain inputs insufficiently pinned; upstream release workflow uses mutable major-version Actions references. A controlled source build would require pinned build environment, submodule and toolchain identities, artifact hashes, exact-wheel tests, internal signed provenance and ideally independent reproducibility. Not implemented. PyPI still reports no provenance for the pinned files; production adoption remains blocked.
+- Production validator remains standard-library-only. No-charge/no-stack/no-power and all engineering evidence gates unchanged. Host rendering/mobile touch remain NOT VERIFIED.
+- Full detail: docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md.
