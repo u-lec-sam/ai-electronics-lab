@@ -4457,3 +4457,12 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Parser-prototype Push+PR both pass on code SHA 89279022bf437ea22f13fef2d425db3b7337c6e7 (runs 49178530960 and 49178534418). General CI Push/PR on that code SHA cancelled. This confirms isolated parser tests only.
 - Final documentation SHA `351b0c77068c6e601a6b175ae0e71f767f63b639`: Push run 49179240273 in_progress at one Jobs inspection; PR parser-prototype run 49179244906 success; PR general run 49179244896 in_progress. Combined statuses empty. No polling. Do not transfer results.
 - Provenance remains a production-adoption blocker. No production dependency or validator changes. All engineering/safety gates unchanged; NO-CHARGE / NO STACK / NO POWER; host rendering/mobile touch NOT VERIFIED.
+
+
+
+
+## Final exact-SHA check — 4517322910d8057b40a6fc75cd0b549ece96b7b8
+- Exact final documentation SHA Push electronics-lab-ci run 49179359527: pending; Jobs endpoint inspected once and returned no jobs.
+- Exact final documentation SHA pull_request parser-prototype run 49179363846: queued; Jobs endpoint inspected once and returned tree-sitter-prototype job queued.
+- Combined status contexts empty. No polling. This is no completed CI evidence for this final documentation SHA; do not transfer earlier runs.
+- Re-fetched final Blob SHAs: PROJECT_STATE 8470d4706bfeb20e4887f1abeb0b1302250c8d44; parser assessment 5eb7bc94eb447a0985cb553d0cbec8076244769c; session record 742c03597a05af7c7bd4b38702cdcbfa99cef653; next prompt fb42b0542e15c099a6e13bbc723b9f35b5b64985.

@@ -77,3 +77,10 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Final active Blob SHAs at `351b0c77068c6e601a6b175ae0e71f767f63b639`: PROJECT_STATE `0fbcdac3f5d12573ef78fd3669ef41400f4b9260`; parser assessment `56c1a769edfb9939a02a3f74b1b29f9fcdf3f319`; session record `483afd7b2bd41a10d7739c3dd27ecea24736a534`; next prompt `9504052cb29444c74bd46159b4277de4a8308369`; parser prototype `dba75260ceca0900914fe96eb923f2e3192de64a`; parser tests `3e5ecb83a315fae4484fb929711c0346e8f6a1e1`.
 - PR #3 remains Open/Draft/Unmerged at `351b0c77068c6e601a6b175ae0e71f767f63b639`, 2,496 ahead / 6 behind main, 390 changed files, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 remains Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 7 behind, 11 files, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f.
 - This closeout amendment is documentation-only; the final new SHA must receive its own exact-SHA Push/PR lookups, combined status and one Jobs inspection per surfaced run. No polling.
+
+
+## Final exact-SHA check — 4517322910d8057b40a6fc75cd0b549ece96b7b8
+- Exact final documentation SHA Push electronics-lab-ci run 49179359527: pending; Jobs endpoint inspected once and returned no jobs.
+- Exact final documentation SHA pull_request parser-prototype run 49179363846: queued; Jobs endpoint inspected once and returned tree-sitter-prototype job queued.
+- Combined status contexts empty. No polling. This is no completed CI evidence for this final documentation SHA; do not transfer earlier runs.
+- Re-fetched final Blob SHAs: PROJECT_STATE 8470d4706bfeb20e4887f1abeb0b1302250c8d44; parser assessment 5eb7bc94eb447a0985cb553d0cbec8076244769c; session record 742c03597a05af7c7bd4b38702cdcbfa99cef653; next prompt fb42b0542e15c099a6e13bbc723b9f35b5b64985.
