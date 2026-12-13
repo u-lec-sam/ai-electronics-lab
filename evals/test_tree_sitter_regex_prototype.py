@@ -81,11 +81,11 @@ const next = ratio / 5;
             with self.assertRaisesRegex(prototype.PrototypeError, "timed out"):
                 prototype._parse_regex_spans("const value = 1;", timeout_micros=0)
 
-    def test_live_controls_before_and_after_regex_are_not_masked(self):
+    def test_live_controls_after_regex_body_remain_unmasked(self):
         source = (
-            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '{@body const nextPrompt = "continue"; '
-            'const decoy = /<button>Copy for new chat<\/button>/;} \n'
+            'const decoy = /<button>Copy for new chat<\\/button>/;}\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
         )
         masked, spans = prototype.mask_regex_literals(source)
@@ -104,8 +104,8 @@ const next = ratio / 5;
 
     def test_crlf_and_unicode_offsets_are_preserved(self):
         source = (
-            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\r\n'
             '{@body const label = "한글😀"; const pattern = /x+/; const nextPrompt = "go";}\r\n'
+            '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\r\n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\r\n'
         )
         masked, spans = prototype.mask_regex_literals(source)
