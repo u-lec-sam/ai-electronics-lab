@@ -137,3 +137,24 @@ The exact-SHA run logs show wheel installation, ABI report and all 16 existing r
 - Code-bearing SHA 89279022bf437ea22f13fef2d425db3b7337c6e7 has parser-prototype Push 49178530960 and PR 49178534418 both success. Both jobs ran hash-pinned wheel install, ABI report, validator regression suite and isolated parser/offset proof successfully. General electronics-lab-ci Push 49178530954 and PR 49178534447 were cancelled.
 - Final documentation SHA 351b0c77068c6e601a6b175ae0e71f767f63b639: Push electronics-lab-ci 49179240273 and PR electronics-lab-ci 49179244896 were in_progress at their single Jobs inspections; PR parser-prototype 49179244906 succeeded. Combined status contexts empty. No polling.
 - No production integration or package adoption. PyPI provenance blocker remains; source-build alternative is not implemented. Production validator/dependencies unchanged.
+
+
+## Session 131 provenance re-check — 2026-12-14
+
+The exact pinned distributions remain `tree-sitter==0.27.0` and `tree-sitter-javascript==0.25.0`. PyPI's pages for both releases report no provenance for all release files. For the JavaScript grammar, PyPI additionally reports Trusted Publishing = No and a twine 6.1.0 upload. Upstream v0.27.0 and v0.25.0 source tags/commits are signed/verified on GitHub, but that does not cryptographically bind the PyPI distributions to those source commits or build environments. The upstream tree-sitter PyPI workflow's successful run likewise does not replace missing PyPI artifact attestations.
+
+PyPI's PEP 740 Integrity API supports per-file provenance objects with SLSA Provenance and PyPI Publish attestations. No compatible attested release was identified in this bounded search. Do not interpret absence as proof of maliciousness; it is an unresolved origin-verification gap. A new release may be re-evaluated only after checking every intended artifact's PyPI provenance record and cryptographically verifying its signer, repository, workflow and subject digest.
+
+**Adoption remains BLOCKED.** The isolated prototype's exact-SHA CI success is evidence for parser behavior only, not supply-chain provenance or production approval. No installation, version change, production dependency/validator/test change, or corpus expansion was performed.
+
+### Proposed internal source-build gate (not implemented or executed)
+1. Pin upstream repository, full signed tag and peeled commit; verify tag signature and record signer trust root.
+2. Fetch source archive at the immutable commit; record SHA-256, submodules and all source materials.
+3. Pin build backend and all build dependencies, compiler/linker, Rust/C toolchain, Python/ABI, target triple, flags and environment; use a digest-pinned build image and isolated ephemeral runner with no secrets.
+4. Set deterministic build inputs (including timestamps) and record complete build logs and SBOM.
+5. Build twice in independent clean environments; require byte-identical wheel hashes, or stop for a reviewed and explicitly justified normalization policy.
+6. Run ABI, parser boundary and existing validator regression checks against the exact produced artifacts.
+7. Produce and internally sign an in-toto/SLSA-style provenance statement binding materials, builder identity/image digest, workflow, parameters and artifact digests; verify the signature and subject hashes independently.
+8. Keep the artifact quarantined until a separate engineering decision explicitly authorizes adoption.
+
+This is only a candidate assurance design. No build, attestation, reproducibility claim or production adoption is authorized by this assessment.

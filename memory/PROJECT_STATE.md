@@ -4466,3 +4466,32 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Exact final documentation SHA pull_request parser-prototype run 49179363846: queued; Jobs endpoint inspected once and returned tree-sitter-prototype job queued.
 - Combined status contexts empty. No polling. This is no completed CI evidence for this final documentation SHA; do not transfer earlier runs.
 - Re-fetched final Blob SHAs: PROJECT_STATE 8470d4706bfeb20e4887f1abeb0b1302250c8d44; parser assessment 5eb7bc94eb447a0985cb553d0cbec8076244769c; session record 742c03597a05af7c7bd4b38702cdcbfa99cef653; next prompt fb42b0542e15c099a6e13bbc723b9f35b5b64985.
+
+
+## Session 131 provenance investigation — 2026-12-14
+
+### Live baseline and exact-SHA validation
+- Starting work branch HEAD: `4a7ec296680cd1b4d28a18c8ca89c2f13a8541c5`; parent commit message: `Record final Session 130 exact-SHA CI lookup`; parent of this commit: `4517322910d8057b40a6fc75cd0b549ece96b7b8`.
+- Current HEAD is a documentation-only follow-up to Session 130. Session 130's code SHA `89279022bf437ea22f13fef2d425db3b7337c6e7` remains the isolated parser prototype code result; this Session 131 HEAD is `4a7ec296680cd1b4d28a18c8ca89c2f13a8541c5`.
+- Push electronics-lab-ci run `49179421087`: completed success; all nine jobs successful (scaffold, qrr-runtime-probe, post-qrr-test-slice, resistive-zero-event-mna-compare, lian-regression, resistive-zero-event-probe, pwr-model-validation, kicad, rk4-crosscheck-probe).
+- Pull-request parser-prototype run `49179426961`: completed success; tree-sitter-prototype job successful.
+- Pull-request electronics-lab-ci run `49179426971`: completed success; all nine jobs successful (same job set).
+- Jobs endpoint inspected exactly once per surfaced run. Combined status contexts for `4a7ec296680cd1b4d28a18c8ca89c2f13a8541c5` were empty. No polling. The exact SHA has three successful workflow runs; empty status contexts are separately recorded.
+- Current PR #3 is Open/Draft/Unmerged at this HEAD: 2,498 ahead / 6 behind main, 390 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`: 150 ahead / 7 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. Main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+
+### PyPI provenance findings (no installation or adoption)
+- The exact pinned pair in `scripts/requirements_tree_sitter_prototype.txt` remains `tree-sitter==0.27.0` and `tree-sitter-javascript==0.25.0`, each with a SHA-256 wheel hash.
+- PyPI's release pages explicitly show **No provenance found** for every listed distribution of tree-sitter 0.27.0 and tree-sitter-javascript 0.25.0. The JavaScript grammar files also report Trusted Publishing = No and upload via twine 6.1.0. This is a provenance gap, not evidence that the packages are malicious.
+- Upstream GitHub release pages show verified signed release tags/commits for tree-sitter v0.27.0 (commit prefix `6070dbf`) and tree-sitter-javascript v0.25.0 (commit prefix `44c892e`). Signed source tags are useful source-identity evidence but do not attest that the PyPI wheels were built from those exact source trees or build environments.
+- The tree-sitter upstream PyPI workflow has successful publishing runs, but PyPI's corresponding 0.27.0 distributions still display no provenance. Workflow success and a signed tag therefore do not close the artifact-to-source provenance gap.
+- PyPI documents PEP 740 / Integrity API attestations (SLSA Provenance and PyPI Publish predicates) and the route `/integrity/<project>/<version>/<filename>/provenance`. No attestation-bearing compatible release was identified in this bounded investigation. Do not claim all historical/future releases were exhaustively checked.
+
+### Decision and bounded source-build alternative
+- **Decision: provenance unresolved; adoption remains blocked.** No package installation, package-version change, production dependency change, production validator/test change, corpus expansion, or paid service was used.
+- If upstream attestations remain unavailable, a separately approved internal source-build experiment would need, at minimum: (1) immutable upstream repository URL plus full commit and verified signed tag; (2) source archive digest and explicit submodule/material manifest; (3) fully pinned build backend, build requirements, compiler/linker, Rust/C toolchain where applicable, Python ABI, target triple and build flags; (4) digest-pinned build container/toolchain image and isolated ephemeral no-secret build; (5) deterministic timestamp/environment controls and exact wheel/SBOM hashes; (6) two independent clean rebuilds with byte-identical output or a documented, reviewed normalization exception; (7) regression/ABI checks against the exact artifacts; and (8) an internally signed in-toto/SLSA-style provenance statement binding source materials, builder image, workflow identity, parameters and artifact digests.
+- This pipeline is a **proposal only**: not implemented, not run, and not permission to adopt packages. A reproducibility result cannot be implied until two independent builds actually match and the attestation is verified.
+
+### Preserved gates
+- SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions remain separate; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding/reference gates unchanged; CTRL-02 GND expected count 13.
+- Preserve malformed commit `2f2c63ad1489a3a6983327281ad645c2c6588487` and restoration `92ccf329516532b7097b3baa20f31ed9c9d5aa5b`.
+- NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering and mobile touch remain NOT VERIFIED.
