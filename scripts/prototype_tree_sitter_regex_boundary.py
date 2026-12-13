@@ -2,6 +2,7 @@
 """Disposable Tree-sitter proof; deliberately not imported by the production validator."""
 from __future__ import annotations
 from importlib.metadata import version
+import time
 from tree_sitter import Language, Parser
 import tree_sitter
 import tree_sitter_javascript
@@ -50,12 +51,34 @@ def _parse_regex_spans(body: str, timeout_micros: int = PARSE_TIMEOUT_MICROS) ->
         raise PrototypeError("unexpected tree-sitter-javascript grammar version")
     try:
         language = Language(tree_sitter_javascript.language())
-        parser = Parser(language, timeout_micros=timeout_micros)
-        tree = parser.parse(body.encode("utf-8"))
+        parser = Parser(language)
+        encoded = body.encode("utf-8")
+        deadline = time.monotonic() + timeout_micros / 1_000_000
+        timed_out = False
+
+        def read_source(byte_offset: int, _position: object) -> bytes:
+            return encoded[byte_offset:]
+
+        def should_cancel(_byte_offset: int, _has_error: bool) -> bool:
+            nonlocal timed_out
+            if time.monotonic() >= deadline:
+                timed_out = True
+                return True
+            return False
+
+        tree = parser.parse(
+            read_source,
+            encoding="utf8",
+            progress_callback=should_cancel,
+        )
     except Exception as exc:
+        if "timed_out" in locals() and timed_out:
+            raise PrototypeError("JavaScript parse timed out") from exc
         raise PrototypeError(f"parser unavailable or ABI-incompatible: {exc}") from exc
+    if timed_out:
+        raise PrototypeError("JavaScript parse timed out")
     if tree is None:
-        raise PrototypeError("parser timed out or returned no syntax tree")
+        raise PrototypeError("parser returned no syntax tree")
     root = tree.root_node
     if root.has_error:
         raise PrototypeError("JavaScript parse contains ERROR or missing syntax")

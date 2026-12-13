@@ -80,3 +80,12 @@ A successful prototype would establish only a JavaScript lexical/syntax boundary
 - Runtime ABI/API: https://tree-sitter.github.io/py-tree-sitter/
 - Grammar signed source tag: https://github.com/tree-sitter/tree-sitter-javascript/tree/v0.25.0
 - Runtime source tag: https://github.com/tree-sitter/py-tree-sitter/tree/v0.27.0
+
+
+## Session 127 — CI-discovered API and test-discovery defects (2026-12-14)
+
+Exact SHA `64056cd2d616b730008867db0575bd974b7d3bfd` ran Push and pull_request CI. Both parser-prototype jobs failed: the prototype passed `timeout_micros` to the Parser constructor, but the installed 0.27.0 runtime rejects that keyword. The supported parse API exposes `progress_callback`; its implementation invokes the callback with current byte offset and error state only when parsing a read-callable source. Passing bytes ignores the callback. The prototype now uses a UTF-8 byte-offset reader plus monotonic deadline callback; cancellation is fail-closed. API: https://tree-sitter.github.io/py-tree-sitter/classes/tree_sitter.Parser.html ; implementation: https://github.com/tree-sitter/py-tree-sitter/blob/master/tree_sitter/binding/parser.c .
+
+Generic scaffold unittest discovery also imported the prototype test module without the isolated wheels, causing `ModuleNotFoundError`. The module now skips its parser-specific test class only when either optional package is absent; the dedicated workflow installs both packages and runs the tests. Production validator remains unchanged.
+
+The exact-SHA run logs show wheel installation, ABI report and all 16 existing response-validator tests passed. Eight parser tests failed on the invalid constructor keyword. The scaffold's observed failure was the parser test module import, not a separate repository-contract assertion. Fixes are limited to the isolated prototype and tests. Do not expand the corpus or integrate before exact-SHA CI confirms these corrections.

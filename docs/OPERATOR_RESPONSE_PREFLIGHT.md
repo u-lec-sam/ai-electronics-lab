@@ -150,3 +150,10 @@ This test intentionally demonstrates the unsupported case; it is not a passing v
 ## Session 126 — isolated parser proof status
 
 The disposable Tree-sitter proof uses exact hash-pinned Python 3.12/Linux wheels, but does not change the production validator. The pair is MIT-licensed and ABI-compatible by published metadata/source declarations; PyPI reports no provenance attestations for either distribution. Treat that missing provenance as a supply-chain blocker to adoption. The isolated workflow tests parser-confirmed regex-node spans, UTF-8 byte-to-codepoint conversion, CRLF preservation, malformed/timeout fail-closed behavior and real controls around regex-bearing bodies. Keep the documented regex-literal false-positive limitation until exact-SHA Push/PR CI and broader extraction fixtures pass. No slash heuristic or partial-tree fallback.
+
+
+## Session 127 — isolated parser test dependency boundary
+
+The prototype test module participates in generic `evals/test_*.py` discovery, but Tree-sitter wheels are intentionally installed only in the isolated parser workflow. It must import safely without those packages and skip its parser-specific test class when unavailable. The dedicated workflow installs exact hash-pinned wheels and executes the full class.
+
+The pinned 0.27.0 timeout path uses `parse(progress_callback=...)` with a read-callable source; passing `timeout_micros` to Parser is rejected, and parsing a bytes buffer ignores progress callbacks. Use a UTF-8 byte reader and monotonic deadline callback. Timeout/cancellation rejects closed. No production validator integration.

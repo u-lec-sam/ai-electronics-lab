@@ -1,10 +1,20 @@
 """Disposable parser proof; production validator behavior remains unchanged."""
+import unittest
 from unittest import TestCase, main
 from unittest.mock import patch
 from evals.test_operator_response_validator import VALID_CONTROLS
-from scripts import prototype_tree_sitter_regex_boundary as prototype
+try:
+    from scripts import prototype_tree_sitter_regex_boundary as prototype
+except ModuleNotFoundError as exc:
+    if exc.name not in {"tree_sitter", "tree_sitter_javascript"}:
+        raise
+    prototype = None
 from scripts import validate_operator_response as validator
 
+@unittest.skipIf(
+    prototype is None,
+    "Tree-sitter wheels are installed only in the isolated parser-prototype workflow",
+)
 class TreeSitterRegexPrototypeTests(TestCase):
     def test_canonical_existing_controls_fixture_extracts_and_parses(self):
         body, _ = prototype._extract_body(VALID_CONTROLS)
@@ -63,11 +73,13 @@ const next = ratio / 5;
 
     def test_parser_timeout_or_missing_tree_fails_closed(self):
         class TimedOutParser:
-            def parse(self, _source):
+            def parse(self, _source, *, encoding, progress_callback):
+                assert encoding == "utf8"
+                assert progress_callback(0, False)
                 return None
         with patch.object(prototype, "Parser", return_value=TimedOutParser()):
             with self.assertRaisesRegex(prototype.PrototypeError, "timed out"):
-                prototype._parse_regex_spans("const value = 1;")
+                prototype._parse_regex_spans("const value = 1;", timeout_micros=0)
 
     def test_live_controls_before_and_after_regex_are_not_masked(self):
         source = (

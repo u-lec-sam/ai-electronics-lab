@@ -379,3 +379,10 @@ Tree-sitter + the official JavaScript grammar is the leading candidate for a con
 ## Session 126 — parser prototype is not production adoption
 
 A Tree-sitter prototype is isolated in its own workflow with exact package pins and wheel hashes. The production response validator remains standard-library-only and unchanged. Both PyPI packages declare MIT, but PyPI reports no provenance attestations; hash pinning proves artifact integrity only, not build provenance. Keep this as a documented adoption blocker. Parse only extracted {@body} JavaScript, reject any parser timeout/error/missing node or ambiguous extraction, and preserve UTF-8/CRLF offsets. No heuristic slash masking and no partial-tree fallback. Do not claim regex-literal support until the full exact-SHA CI and expanded canonical-response corpus pass.
+
+
+## Session 127 — CI failure analysis and bounded repair
+
+Exact-SHA CI exposed two prototype-only defects. Tree-sitter 0.27.0 rejects `Parser(language, timeout_micros=...)`; the isolated proof now uses a UTF-8 read callable and monotonic-deadline `progress_callback`. The general scaffold also discovered the parser test module without its optional wheels; the class now skips only when those packages are absent, while the isolated workflow still installs and runs it. Production validator and dependencies remain untouched.
+
+Do not expand fixtures or approve dependency adoption until corrected exact-head Push and PR CI are observed. Package provenance remains unresolved; wheel hashes are integrity pins, not provenance attestations. Preserve fail-closed errors, missing nodes, timeouts and ambiguous extraction.
