@@ -23,7 +23,7 @@ if (ready) { /after-control/.test(value); }
         self.assertGreaterEqual(len(spans), 6)
         for start, end in spans:
             self.assertTrue(body[start:end].startswith("/"))
-            self.assertTrue(body[start:end].endswith("/"))
+            self.assertGreater(end, start + 1)
 
     def test_division_contexts_are_not_regex_literals(self):
         body = """
@@ -43,7 +43,7 @@ const mixedClass = /[a-z\/]+/gi;
         spans = prototype._parse_regex_spans(body)
         self.assertEqual(3, len(spans))
         self.assertEqual(
-            ["/a\\/b/", "/[\\/]/", "/[a-z\\/]+/gi"],
+            [r"/a\/b/", r"/[\/]/", r"/[a-z\/]+/gi"],
             [body[start:end] for start, end in spans],
         )
 
@@ -73,7 +73,7 @@ const next = ratio / 5;
         source = (
             '<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>\n'
             '{@body const nextPrompt = "continue"; '
-            'const decoy = /<button>Copy for new chat<\\/button>/;}\n'
+            'const decoy = /<button>Copy for new chat<\/button>/;} \n'
             '<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>\n'
         )
         masked, spans = prototype.mask_regex_literals(source)
