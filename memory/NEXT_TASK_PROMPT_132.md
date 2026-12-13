@@ -1,0 +1,18 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-14_LIVE_REFRESH_132.md, including terminal closeout, and memory/NEXT_TASK_PROMPT_132.md. Refresh actual work-branch HEAD, all 11 refs, main, PR #3/#4 and active document Blob SHAs. Never assume the recorded HEAD remains current.
+
+Session 132 exact baseline:
+- Starting HEAD 14a3de2e1cf59a3218fc66162f899c4736ebb12f. Push electronics-lab-ci 49180291192 success (9/9), PR parser-prototype 49180295762 success (1/1), PR electronics-lab-ci 49180295773 success (9/9); 19 jobs success, Jobs inspected once per run; combined status contexts empty; no polling.
+- PR #3 Open/Draft/Unmerged, 2,499 ahead / 6 behind, 392 files; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- Pinned pair tree-sitter 0.27.0 + tree-sitter-javascript 0.25.0 still has no PyPI provenance. Optional grammar extra tree-sitter~=0.24 is incompatible with runtime 0.27; do not install that extra.
+- Alternate candidate: tree-sitter-language-pack 1.8.1, PyPI reports Full provenance for all seven files, with PyPI Publish attestations. Linux x86_64 wheel SHA-256 79c5a3ce9a912dfddd08147cc14c91f7baa152ca18d39591eb3db8471e42400d. Publisher repo kreuzberg-dev/tree-sitter-language-pack; source commit 33602ce7d17edd24cc00a1a9fe7129a61138f8ef; workflow publish.yaml; run 25909892594. Source package requires tree-sitter>=0.25.2, exposes get_language returning standard tree_sitter.Language, and has JavaScript parser fixtures. Plausible alternate only; no repo compatibility proof. PyPI Publish attestation is not SLSA Build Provenance. Newer package releases seen in bounded search have no provenance.
+- No package install/adoption, source build, dependency changes, production validator/test changes, or corpus expansion. Source-build and attestation pipeline is a proposal only.
+
+Next task: continue no-charge provenance work only. Independently verify the 1.8.1 PyPI Publish attestation/transparency record, publisher identity and all seven subject digests; inspect the exact source/build workflow and license/material manifest. Evaluate whether the 1.8.1 Python API can be adapted to the isolated parser prototype without installation (source-only review); enumerate precise compatibility tests needed for a future separately approved quarantined spike. Do not install/download executable artifacts, build, adopt, change dependencies, modify production validator/tests, or expand corpus. Also check whether a newer release acquires verifiable attestations; never transfer provenance across versions. If provenance remains incomplete, continue refining the pinned source-build/SLSA pipeline specification only. Record results in GitHub.
+
+Preserve engineering gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions separate; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding/reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b.
+
+NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering and mobile touch remain NOT VERIFIED without client evidence.
+
+Every substantive response must emit actual adjacent Run next task and Copy for new chat buttons using one identical canonical prompt, with a short work-status line above them. Never substitute Markdown labels or code examples.

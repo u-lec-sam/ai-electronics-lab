@@ -158,3 +158,31 @@ PyPI's PEP 740 Integrity API supports per-file provenance objects with SLSA Prov
 8. Keep the artifact quarantined until a separate engineering decision explicitly authorizes adoption.
 
 This is only a candidate assurance design. No build, attestation, reproducibility claim or production adoption is authorized by this assessment.
+
+
+## Session 132 — attested alternate candidate and exact source/build assessment (2026-12-14)
+
+### Exact pair review
+The pinned isolated prototype pair remains `tree-sitter==0.27.0` and `tree-sitter-javascript==0.25.0`; PyPI reports no provenance for all files in either release. The Python binding's tagged PyPI workflow builds sdist/wheels and publishes with an API-token password. The JavaScript grammar's tagged publish workflow requests OIDC/attestation permissions and calls a reusable PyPI publish workflow with a PyPI API token, but PyPI reports Trusted Publishing = No, twine 6.1.0, and no provenance for every release file. The observed PyPI file state is authoritative over workflow permission declarations.
+
+The grammar package's optional `core` extra declares `tree-sitter~=0.24`, which is incompatible with the prototype's pinned 0.27 runtime if that extra is installed. The prototype installs the two exact packages with no extras. Its isolated CI success remains valid for the tested pair and workflow, but no production adoption is approved.
+
+### Attested alternate candidate: tree-sitter-language-pack 1.8.1
+PyPI release 1.8.1 (2026-05-15) reports Full provenance for all seven artifacts. The per-file details show PyPI Publish attestations signed by GitHub Actions and verified by PyPI. The Linux x86_64 wheel `tree_sitter_language_pack-1.8.1-cp310-abi3-manylinux_2_34_x86_64.whl` has SHA-256 `79c5a3ce9a912dfddd08147cc14c91f7baa152ca18d39591eb3db8471e42400d`. The displayed publisher identity is `github.com/kreuzberg-dev/tree-sitter-language-pack`, source commit `33602ce7d17edd24cc00a1a9fe7129a61138f8ef`, workflow `.github/workflows/publish.yaml`, run `25909892594`. The repository is now redirected to `xberg-io/tree-sitter-language-pack`; GitHub marks the exact source commit signature verified.
+
+At that commit, Python package metadata declares Python >=3.10 and `tree-sitter>=0.25.2`. The Python API exports `get_language(name)`, which returns a standard `tree_sitter.Language`; source includes JavaScript parse smoke fixtures. Thus the candidate is plausibly compatible with the current 0.27 runtime at the declared lower-bound/API level, but this is not a runtime compatibility proof. Existing prototype code imports `tree_sitter_javascript`, checks that distribution's version and calls its `language()` function. An adapter to `tree_sitter_language_pack.get_language("javascript")` would require separate proof of ABI, node kinds, regex node ranges, UTF-8 offsets, bounded parser callbacks, and the complete current isolated corpus. No package was installed or executed.
+
+Important limitation: the PyPI page shows PyPI Publish attestations; it does not show a SLSA Build Provenance attestation. A publisher attestation binds artifact digest to publisher/repository/workflow identity, but does not by itself provide the full build-material/toolchain predicate required for SLSA reproducibility. Newer language-pack releases surfaced in this bounded search (1.29.0 and 2.1.0) show no provenance; do not transfer 1.8.1 provenance to them.
+
+**Decision:** keep the current exact pair isolated and production adoption blocked. Record language-pack 1.8.1 as a plausible attested alternate for further no-install source/API review only. It is not a direct drop-in and not approved for installation or use. Independently verify the attestation/transparency proof and all file digests before any future compatibility spike.
+
+### Refined source-build and SLSA assurance design (proposal only)
+- Lock immutable source URL, signed annotated tag, full commit, signer trust root, archive digest, submodule gitlinks, grammar source revision, generated parser/scanner sources, licenses and notices.
+- Pin digest-addressed OCI build image, OS/libc, Python ABI, Rust toolchain/target, C/C++ compiler/linker, maturin/setuptools/hatchling/cibuildwheel, every transitive build dependency with hashes, exact flags/environment, and GitHub Actions/reusable workflows by immutable commit SHA.
+- Build in an ephemeral unprivileged container with no secrets and no network after verified source/material acquisition. Preserve tool versions, commands and logs.
+- Normalize SOURCE_DATE_EPOCH, locale/timezone, umask, paths, archive ordering, modes and compiler path remapping. Build twice from independent clean workspaces; require byte-identical wheels/sdists. Any non-identical result blocks pending a documented independent review; no silent normalization.
+- Verify wheel RECORD, dependency metadata, native and grammar ABI, SBOM/license inventory, parser tests, malformed-input fail-closed behavior, Unicode/CRLF byte offsets and validator regressions against the exact output hashes.
+- Generate in-toto/SLSA provenance binding all source materials, submodules, builder image, workflow identity/ref, parameters/toolchain and artifact digests. Sign keylessly through OIDC/Sigstore or an internal key; independently verify issuer, signer, repository, workflow, transparency entry, predicate and subject SHA-256. Treat PyPI Publish attestations as publisher identity evidence, not a substitute for a complete SLSA build predicate.
+- Keep artifacts quarantined until separate provenance, reproducibility, license, ABI and compatibility review explicitly approves their use.
+
+This is not implemented or executed. No installation, build, dependency change, production integration, validator/test modification or corpus expansion is authorized by this assessment.
