@@ -50,3 +50,33 @@ A successful prototype would establish only a JavaScript lexical/syntax boundary
 - Python Tree-sitter parser API: https://tree-sitter.github.io/py-tree-sitter/classes/tree_sitter.Parser.html
 - ECMAScript lexical goals: https://tc39.es/ecma262/#sec-ecmascript-language-lexical-grammar
 - Esprima regex-literal handling notes: https://docs.esprima.org/en/latest/lexical-analysis.html
+
+
+## Session 126 — pinned isolated prototype (2026-12-13)
+
+### Dependency and provenance review
+
+- Prototype-only exact pair: `tree-sitter==0.27.0` and `tree-sitter-javascript==0.25.0`.
+- Runtime wheel: CPython 3.12 / manylinux2014 x86_64; SHA-256 `646e716cc256497e76a86b7651e2aa32c01c15b8e2ff703fa19d2fb952f0a368`.
+- Grammar wheel: CPython abi3 / manylinux x86_64; SHA-256 `9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75`.
+- Runtime source tag v0.27.0 resolves to commit `79cb0b8e43cf12a9cdbd6613956176d1695020a2`; grammar v0.25.0 is a verified signed tag resolving to commit `44c892e0be055ac465d5eeddae6d3e194424e7de`. Grammar `src/parser.c` declares ABI 15; py-tree-sitter 0.27.0 supports ABI 13–15.
+- Both packages declare MIT. PyPI reports no provenance attestations for either distribution. Wheel hashes provide integrity pinning but do not establish build provenance. This remains a supply-chain blocker to production adoption.
+- Isolated proof installs only these hash-pinned wheels with `--only-binary=:all: --no-deps --require-hashes` in a separate Python 3.12 GitHub Actions workflow. It adds no paid service and does not alter the production scaffold dependency set.
+
+### Prototype boundary and tests
+
+- Added `scripts/prototype_tree_sitter_regex_boundary.py` and `evals/test_tree_sitter_regex_prototype.py`; production validator and its existing tests remain untouched.
+- Extraction delegates to the current bounded top-level `{@body}` scanner and rejects missing/multiple bodies, unclosed fences and ambiguous inline-code boundaries.
+- Only extracted JavaScript is parsed. Timeout/no tree, parser ERROR/missing nodes, import/version/ABI failures and UTF-8 range-boundary mismatches reject closed.
+- Regex node byte ranges are converted through an explicit UTF-8 byte-boundary → Python code-point map. The disposable mask preserves source length and all CR/LF offsets.
+- Added positive regex contexts, negative division contexts, escaped slash/character-class, adjacent comments, malformed JavaScript, timeout fail-closed, genuine live controls on either side of regex-bearing body, Unicode and CRLF cases.
+- This prototype does not establish that the existing body extractor can safely delimit every possible regex containing braces or comment-like text; those cases remain a follow-up corpus gate.
+- No production validator integration or dependency adoption. Keep the regex-literal false-positive limitation active until exact-SHA CI, broader real-response corpus, body-extraction boundary and provenance gates are satisfied.
+
+### Evidence sources
+
+- PyPI runtime release: https://pypi.org/project/tree-sitter/0.27.0/
+- PyPI grammar release: https://pypi.org/project/tree-sitter-javascript/0.25.0/
+- Runtime ABI/API: https://tree-sitter.github.io/py-tree-sitter/
+- Grammar signed source tag: https://github.com/tree-sitter/tree-sitter-javascript/tree/v0.25.0
+- Runtime source tag: https://github.com/tree-sitter/py-tree-sitter/tree/v0.27.0

@@ -145,3 +145,8 @@ This test intentionally demonstrates the unsupported case; it is not a passing v
 - Parse only extracted JavaScript inside {@body}; never claim to parse DIL or Markdown. Any parser ERROR/missing node, timeout, unsupported syntax or extraction ambiguity must fail closed. No heuristic slash masking and no fallback to partial parser output.
 - Keep the regex-literal false-positive limitation active until a pinned parser prototype passes positive regex, negative division, escaped slash/character-class, comment adjacency, real-control non-masking, malformed-source and Unicode/CRLF tests plus exact-SHA Push and PR CI.
 - Full assessment: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.
+
+
+## Session 126 — isolated parser proof status
+
+The disposable Tree-sitter proof uses exact hash-pinned Python 3.12/Linux wheels, but does not change the production validator. The pair is MIT-licensed and ABI-compatible by published metadata/source declarations; PyPI reports no provenance attestations for either distribution. Treat that missing provenance as a supply-chain blocker to adoption. The isolated workflow tests parser-confirmed regex-node spans, UTF-8 byte-to-codepoint conversion, CRLF preservation, malformed/timeout fail-closed behavior and real controls around regex-bearing bodies. Keep the documented regex-literal false-positive limitation until exact-SHA Push/PR CI and broader extraction fixtures pass. No slash heuristic or partial-tree fallback.

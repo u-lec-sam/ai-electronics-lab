@@ -4400,3 +4400,13 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Current CI uses Python 3.12, standard library only for the response validator, and no dependency installation step in the scaffold job. Exact dependency pins, wheels/ABI, parse compatibility and tests remain unverified.
 - No code or runtime dependency changed. Regex-literal false-positive remains an explicit known limitation. Full assessment: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.
 - Safety/provenance gates remain unchanged; L3 host rendering and L4 mobile touch remain NOT VERIFIED.
+
+
+## Session 126 — isolated Tree-sitter parser proof (2026-12-13)
+
+- Starting work-branch HEAD: `7190b19cd08a12287655febdb75d8129f3b65998`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. All 11 refs refreshed; PR #3/#4 remain Open/Draft/Unmerged.
+- Exact Session 125 Push run 48744740647 and PR run 48744748718 both completed success, 9/9 jobs each; combined status contexts empty. This applies only to `7190b19cd08a12287655febdb75d8129f3b65998`.
+- Added a disposable parser proof with `tree-sitter==0.27.0` and `tree-sitter-javascript==0.25.0`, hash-pinned to Python 3.12/Linux x86_64 wheels. Runtime/grammar ABI is 15 and compatible.
+- Both distributions are MIT; PyPI reports no provenance attestations. This is a production-adoption supply-chain blocker even though wheel hashes are pinned and grammar's upstream tag is signed.
+- Production validator remains unchanged and standard-library-only. The parser workflow is isolated and path-filtered. No regex-literal support claim until exact-head Push/PR/prototype workflows complete and broader body-extraction edge cases are covered.
+- Safety and engineering gates unchanged. NO-CHARGE / NO STACK / NO POWER; host rendering/mobile touch NOT VERIFIED.
