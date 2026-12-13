@@ -4439,3 +4439,14 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Documentation checkpoint Push electronics-lab-ci run 49178705498 was pending with empty Jobs response; no PR run surfaced; combined status empty. No pass claimed for the final checkpoint.
 - PR #3 Open/Draft/Unmerged: 2,494 ahead / 6 behind current main, 388 files. PR #4 Open/Draft/Unmerged: 150 ahead / 7 behind, 11 files.
 - Production validator/dependencies unchanged; provenance gate closed; all engineering/safety constraints remain in force.
+
+
+## Session 130 — isolated parser CI confirmation (2026-12-14)
+
+- Live starting work-branch HEAD `60048b276514108716a1228d0bd945a965d353d7`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`; all 11 refs refreshed. PR #3 Open/Draft/Unmerged (2,495 ahead / 6 behind, 388 files); PR #4 Open/Draft/Unmerged (150 ahead / 7 behind, 11 files).
+- Exact code SHA `89279022bf437ea22f13fef2d425db3b7337c6e7`: parser-prototype Push run 49178530960 and PR run 49178534418 both success. Their tree-sitter-prototype jobs completed hash-pinned wheel install, ABI report, existing validator regression suite and isolated parser/offset proof. This confirms the expanded prototype boundary/corpus tests on that exact SHA.
+- On the same code SHA, general electronics-lab-ci Push 49178530954 and PR 49178534447 were cancelled; combined status contexts empty. Do not claim the whole matrix green.
+- Current documentation SHA `60048b276514108716a1228d0bd945a965d353d7`: Push electronics-lab-ci 49178782368 in_progress at one Jobs inspection (8/9 jobs success, MNA compare in progress); PR parser-prototype 49178788048 success; PR electronics-lab-ci 49178788052 in_progress at inspection (all 9 jobs completed success). Combined status contexts empty. No polling; these results are SHA/event-specific.
+- Parser package provenance is still unresolved: no PyPI attestations; a controlled internal source build would require pinned sources/submodules, backend/toolchain/runner/ABI/flags, isolated build, output hashes, exact-wheel tests, signed internal provenance and independent reproducibility. Not implemented. No production package adoption/integration.
+- Production validator, its tests, production dependency set and parser workflow unchanged. SPRUIW9C Rev.C Ch16 remains OPEN / NOT SIGNED OFF; ADC channel assignments remain candidate-only; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 and CTRL-02 gates unchanged. Malformed commit and restoration SHAs preserved.
+- NO-CHARGE / NO STACK / NO POWER. No physical/hardware actions. L1/L2 evidence separate from L3/L4; host rendering/mobile touch NOT VERIFIED.
