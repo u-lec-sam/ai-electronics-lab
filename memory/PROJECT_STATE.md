@@ -4431,3 +4431,11 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Provenance reassessment: verified source commits are buildable in principle, but the tagged source build files leave setuptools/wheel tool versions and runner/toolchain inputs insufficiently pinned; upstream release workflow uses mutable major-version Actions references. A controlled source build would require pinned build environment, submodule and toolchain identities, artifact hashes, exact-wheel tests, internal signed provenance and ideally independent reproducibility. Not implemented. PyPI still reports no provenance for the pinned files; production adoption remains blocked.
 - Production validator remains standard-library-only. No-charge/no-stack/no-power and all engineering evidence gates unchanged. Host rendering/mobile touch remain NOT VERIFIED.
 - Full detail: docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md.
+
+
+### Session 129 terminal checkpoint
+- Latest documentation checkpoint before terminal amendment: ed5c383074d21d96bd63e4ca984641ae7e96eb3a; code-bearing parent: 89279022bf437ea22f13fef2d425db3b7337c6e7.
+- New isolated extractor/corpus CI is NOT VERIFIED: exact code-SHA parser Push run 49178530960 was queued/in progress at one Jobs inspection; no PR run surfaced. No polling.
+- Documentation checkpoint Push electronics-lab-ci run 49178705498 was pending with empty Jobs response; no PR run surfaced; combined status empty. No pass claimed for the final checkpoint.
+- PR #3 Open/Draft/Unmerged: 2,494 ahead / 6 behind current main, 388 files. PR #4 Open/Draft/Unmerged: 150 ahead / 7 behind, 11 files.
+- Production validator/dependencies unchanged; provenance gate closed; all engineering/safety constraints remain in force.
