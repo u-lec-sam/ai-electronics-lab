@@ -4562,3 +4562,10 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Latest PyPI version observed is 2.2.0 (2026-12-12), No provenance. 1.8.1 attestations are version-specific and do not transfer.
 - Decision: **not approved, not installed, not adopted; not a drop-in**. No downloads, build, dependency change, validator/test edit, production integration or corpus expansion. Current pinned pair remains isolated and without PyPI provenance.
 - Next: refine the pinned-pair internal source-build/SLSA assurance specification only. Preserve no-charge/offline boundaries and all existing hardware/electrical gates.
+
+
+## Session 134 — source-build assurance specification (2026-12-14)
+- Added `docs/PARSER_SOURCE_BUILD_ASSURANCE.md` as the source-only assurance specification for the pinned `tree-sitter==0.27.0` + `tree-sitter-javascript==0.25.0` pair.
+- New source finding: signed py-tree-sitter v0.27.0 commit `79cb0b8e43cf12a9cdbd6613956176d1695020a2` embeds Tree-sitter core v0.27.2 gitlink `3fb7be49145acfb07e33b61ed5689e2b6771b2e9`, whose commit GitHub reports unsigned. JavaScript grammar v0.25.0 commit `44c892e0be055ac465d5eeddae6d3e194424e7de` has a GitHub-verified signature; generated parser ABI 15 matches runtime's declared accepted range 13–15 at source level only.
+- Upstream backend ranges, compiler/toolchain, build image and reusable workflow refs are not reproducibly locked. License inventory includes Unicode/ICU and other third-party notices and is incomplete. No source archive hash, build, dual-build, SBOM or attestation was produced.
+- Decision remains specification only; no package install/download, build, dependency edit, production validator/test edit, integration or corpus expansion. All engineering/safety gates unchanged.

@@ -241,3 +241,12 @@ As of 2026-12-14, PyPI lists `tree-sitter-language-pack 2.2.0` (released 2026-12
 - Existing `tree-sitter==0.27.0` + `tree-sitter-javascript==0.25.0` pair remains unchanged and isolated; both PyPI releases still report no provenance.
 - No package installation, artifact download, source build, dependency edit, validator/test change, production integration or corpus expansion.
 - Next work should refine the no-charge source-build/SLSA assurance specification for the pinned pair, including immutable source materials, pinned toolchains/actions, network-isolated reproducible builds, signed provenance and independent verification. Specification only; do not execute a build or install.
+
+
+## Session 134 — pinned-pair source-build assurance specification (2026-12-14)
+
+The detailed source-build and SLSA assurance design is now maintained in [`docs/PARSER_SOURCE_BUILD_ASSURANCE.md`](PARSER_SOURCE_BUILD_ASSURANCE.md). It records immutable source/tag/tree identities, recursive submodule lock, source file hashes, build backend and flags, ABI boundaries, upstream workflow references, action SHA resolutions, network-isolated dual-build proposal, wheel/RECORD/SBOM checks, in-toto/SLSA v1 predicate requirements, independent Sigstore/Rekor verification and explicit blockers.
+
+Key source-only discoveries: the signed Python binding v0.27.0 commit `79cb0b8e43cf12a9cdbd6613956176d1695020a2` embeds core submodule `3fb7be49145acfb07e33b61ed5689e2b6771b2e9` (Tree-sitter core v0.27.2), which GitHub reports unsigned. The JavaScript v0.25.0 tag resolves to signed commit `44c892e0be055ac465d5eeddae6d3e194424e7de`; generated parser ABI is 15 and core API accepts 13–15. Upstream setuptools/build/toolchain versions are not fully pinned; upstream publishing workflows contain mutable action/reusable-workflow refs and no demonstrated SLSA build provenance. The core source bundle includes Unicode/ICU and other third-party notices beyond the top-level MIT declarations.
+
+Decision remains SPECIFICATION ONLY: no installation, executable download, source archive creation, compilation, dependency change, production validator/test change, integration or corpus expansion. Core submodule signature, complete license inventory, exact toolchain/image, reproducibility, SBOM, attestation and independent verification remain unresolved.
