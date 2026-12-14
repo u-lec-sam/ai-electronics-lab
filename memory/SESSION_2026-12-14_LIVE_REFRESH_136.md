@@ -116,3 +116,20 @@ Pending final documentation commit, live-ref verification, final changed-file Bl
 - Refined dependency roles: build frontend build plus pyproject_hooks/packaging, setuptools, grammar's wheel backend package and their transitive closures are build-step inputs. pip is only an image/wheelhouse provisioning tool if not invoked in builder; auditwheel/patchelf only if repair; SBOM/attestation tools are separate post-build evidence tools unless they mutate wheel.
 - Compiler dependency output and exact sysroot/header closure remain unobserved because compilation is prohibited. No source archive, wheel, executable or package downloaded; no install/build/test/dependency change/production validator/test modification/integration/corpus expansion. No charge.
 - Specification remains **SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED**. No SLSA level claimed. All electrical gates, NO-CHARGE / NO STACK / NO POWER and host/mobile NOT VERIFIED boundaries remain unchanged.
+
+
+## Terminal closeout — content SHA 2446943bcbec1c2259dc352eda25a667ecffd22c
+
+- Content commit: `2446943bcbec1c2259dc352eda25a667ecffd22c`, parent `0c57a18ee48d53a536b538fe491633140ad90ba6`, message `Peer review wheel RECORD and SLSA build assurance`.
+- Exact content-SHA Push electronics-lab-ci run `49186962659`: queued at workflow lookup; run metadata reports status queued. Jobs endpoint inspected once: 9 jobs returned — post-qrr-test-slice, scaffold, resistive-zero-event-mna-compare, lian-regression, pwr-model-validation, resistive-zero-event-probe, qrr-runtime-probe and kicad in progress; rk4-crosscheck-probe queued. No job conclusions yet.
+- Exact content-SHA pull_request workflow lookup returned no runs. Combined legacy status contexts empty (`statuses=[]`). No polling. This is not a green CI result and does not transfer to the closeout-only commit below.
+- Content-SHA Blob SHAs: assurance spec `b26ca03130f0b93b9b59c411c6ecf855b516c5fe`; parser assessment `dde905c0593c76ec05480015f6be517413ce493f`; project state `2a3c9b9f77645254661d0baf98683e80633ca59a`; Session 136 before closeout append `cfe58cc1d5416014afe4ad5a1e151524e65f39c9`; next prompt `f6cda6610d824fad8fc10cb75c8cb1f8768b2633`.
+- Additional active Blob SHAs: recursive improvement `db18e292ee374df423e426d292b205c39020ae3a`; one-button operator loop `35463fad69d4f248c8fcd4a05689b46c7be6f4e4`; pinned requirements `6c624ebbe67f3b4e3c76776cc20fe604195b37b8`; session closeout policy `63087c8b8f70e1a944d0e03b7bc392cc536ec63f`; engineering rules `211a6dfec3aed6041cf28fc5a19f13b983b29c59`.
+- main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`; all 11 refs refreshed. PR #3 Open/Draft/Unmerged at this content SHA, 2,507 ahead / 6 behind, 403 changed files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 changed files; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- A separate closeout-only commit follows. Its CI must be looked up separately. No polling.
+
+## Session 136 final disposition
+
+- Source-only peer review corrected wheel RECORD legacy-signature policy, PEP 770 SBOM inclusion semantics, SLSA v1.2 L2/L3 normative requirements, provenance field placement and the C core's transitive amalgamation closure. Six grammar query files copied by Build.run are runtime package data. Full compiler-observed headers/sysroot/license mapping remains open.
+- No source archive, package, wheel or executable downloaded; no build/install/test, dependency changes, production validator/test edits, integration or corpus expansion. No charge.
+- Decision remains SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED; no SLSA level claimed. Electrical gates, NO-CHARGE / NO STACK / NO POWER, L1/L2 vs L3/L4 distinction, host rendering and mobile touch NOT VERIFIED all preserved.
