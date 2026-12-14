@@ -108,3 +108,17 @@ The same exact-head DRC report states **0 DRC violations / 40 unconnected pads /
 C11 read-only diagnostics on disposable copies: `FootprintNeedsUpdate` in DRC compare mode is false; rotation-normalized pad-local geometry and all 11 graphics match; candidate DRC mismatch count is 0 and the board remains at 40 unconnected pads. Original board/library SHA-256 values are unchanged. The naive untransformed library-object replacement is diagnostic-only and produces a false mismatch; no tracked refresh or orientation edit is authorized.
 
 Scope: exact-head host-side CAD artifact report only. No schematic, PCB, net, footprint, BOM, physical assembly, routing, stack-up, power or hardware state was changed. **NO STACK / NO POWER**.
+
+
+## 2026-12-15 exact-final-HEAD artifact reconciliation — Session 163
+
+PR KiCad artifact `16824631045` from run `49420566960` is tied by artifact workflow metadata to exact PR #3 HEAD `97efab67f35f7175a7c9d41f0b2c1f8086972ee9`. The extracted ERC report SHA-256 is `358431703a73f7686fd4372e1c6aafcd7144290f68a1d6c5cadd4ea000829cf4`; the DRC report SHA-256 is `a7c5f6c66413f827e246d835bf66c32c11dc4c28bc3c9aa17ca5398283c33c86`.
+
+- ERC: **164 messages / 8 errors / 156 warnings**. The eight staged error pins remain U1.17, U201.16, U201.11, U201.9, U202.11, U3U.1, U3U.4 and U3VBUS.2.
+- Warnings: **129 `endpoint_off_grid`, 24 `global_label_dangling`, 3 `same_local_global_label`**.
+- All 129 off-grid warnings are reported in root sheet `/`, not in the CTRL-02 or CTRL-03 child-sheet sections. The 129 entries comprise 71 symbol-pin endpoints and 58 wire endpoints across 111 unique coordinate pairs (18 additional repeated entries at shared coordinate pairs). Coarse 50-mm coordinate bins are recorded in `docs/experiments/2026-12-15-ael002-erc-offgrid-triage.md`; exact coordinate/object entries remain in the hashed raw report.
+- This coordinate grouping is diagnostic bookkeeping, not a KiCad connection-grid definition, electrical-region map, or proof of connectivity. Do not snap symbols/wires or change symbol origins solely to reduce the count. Verify symbol pin origins, wire endpoints, active grid and actual connectivity in the native schematic before proposing any coordinate edit.
+- DRC: **0 DRC violations / 40 unconnected pads / 0 footprint errors**. The 40 unconnected pads remain a placement-only unrouted checkpoint, not a fabrication pass.
+- The staged 8-error allowlist is unchanged and ERC is not clean. No arbitrary power flags, supplies, pull-ups, divider values or ground ties may be added to silence the report.
+
+No schematic, PCB, net, footprint, BOM, routing, stack-up, hardware or physical work changed. **NO STACK / NO POWER**.

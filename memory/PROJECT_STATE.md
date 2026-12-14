@@ -4897,3 +4897,15 @@ PEP 639 requires project-root-relative valid glob paths, forward slashes, no lea
 - Combined commit status remains pending with 0 contexts, separately from successful Actions runs.
 - No schematic, PCB, net, footprint, BOM, validator, ADC, firmware, CAD, hardware or physical work changes. RSH_U/V/W remain logical-only; AMC1300B GND1 physical map BLOCKED; gate-driver selection BLOCKED; ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD. NO-CHARGE / NO STACK / NO POWER.
 - See `memory/SESSION_2026-12-15_LIVE_REFRESH_162.md` for exact refs, Blob SHAs, artifact details and next-task gates.
+
+
+## Session 163 — exact-final-HEAD CI and ERC spatial triage (2026-12-15)
+
+- Live PR #3 HEAD at session start: `97efab67f35f7175a7c9d41f0b2c1f8086972ee9`; PR #3 Open/Draft/Unmerged, 2,604 ahead / 6 behind main, 456 changed files. main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 files.
+- Exact-SHA Push run `49420554503` SUCCESS 9/9; PR run `49420566960` SUCCESS 9/9; parser `49420567084` SUCCESS 1/1. All run metadata `head_sha` exactly matched `97efab67f35f7175a7c9d41f0b2c1f8086972ee9`. Jobs endpoints inspected once; no polling.
+- Push scaffold job `152119530273` and PR scaffold job `152119574635` each report 248 tests, 14 skipped, OK. Both explicitly pass `test_adc_lessons_15a_to_15d_have_balanced_math_delimiters`; both C host tests `parameter_store` and `parameter_payload_v1` pass. Parser job `152119574221`: Tree-sitter 0.27.0 / JS grammar 0.25.0, ABI 15 match; existing validator 16 tests and parser prototype 14 tests pass.
+- PR artifact `16824631045` from exact-head PR run inspected; ERC 8 errors / 156 warnings; DRC 0 violations / 40 unconnected pads / 0 footprint errors. ERC off-grid warnings classified in `docs/experiments/2026-12-15-ael002-erc-offgrid-triage.md`: 129 entries all root sheet `/`, 71 symbol-pin endpoints + 58 wire endpoints, 111 unique coordinates; coarse 50-mm coordinate bins documented. This does not establish the active KiCad connection grid or electrical correctness; no coordinates changed.
+- Source-only refinement: Bourns CSS2H-2512 5L00x 2.5-W rating is at 70°C terminal temperature; 5L00x TCR including copper terminals ±75 ppm/°C; 5×/5-s overload is qualification only, not repetitive pulse SOA. TI UCC21520A 5-V UVLO version requires 6.5-V recommended output bias minimum; UCC21520 8-V version requires 9.2 V. DISABLE is functional only while VCCI is above UVLO. DWR/ADWR are active production DW-16 reel orderables in TI's 2026-02-06 addendum; DW/ADW non-reel codes obsolete. Candidate only; no AEL selection or safe-off proof.
+- Combined commit status remains pending / 0 contexts, separate from Actions.
+- All previous engineering blocks remain. No CAD/schematic/net/footprint/BOM/ADC/firmware/hardware change. NO-CHARGE / NO STACK / NO POWER.
+- Exact refs and final Blob SHAs will be re-fetched at resulting HEAD and recorded in terminal closeout.

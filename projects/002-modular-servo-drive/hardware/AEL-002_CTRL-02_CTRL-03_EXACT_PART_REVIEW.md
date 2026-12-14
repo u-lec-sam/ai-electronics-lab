@@ -244,3 +244,22 @@ For the constructed ±5% code CSS2H-2512K-5L00J, R=4.75–5.25 mΩ gives 85.5–
 The manufacturer's 2.5-W rating is stated at 70°C terminal temperature. It must not be translated directly into a continuous phase-current rating: the actual terminal temperature, PCB land/copper heat spreading, ambient, enclosure, thermal impedance, derating, overload waveform and repetitive pulse SOA are not established. The 5× rated-power/5-s overload test remains a qualification condition, not a repetitive pulse-energy curve. The 5-mΩ/2-W AEL_ASSUMPTION is unchanged.
 
 No shunt selected; no RSH symbol/net/footprint/BOM/placement or AMC1300B GND1 physical mapping changed. INP/INN inner-lead polarity and distinct GND1 trace to the INN-side outer force lead remain BLOCKED pending a selected orientation and numbered terminal contract.
+
+
+## Session 163 — exact-head ERC coordinate triage and component-condition refinement (2026-12-15)
+
+### Exact-head ERC warning distribution — report-only classification
+The PR KiCad artifact `16824631045` from run `49420566960` has workflow metadata `head_sha=97efab67f35f7175a7c9d41f0b2c1f8086972ee9`. The extracted root ERC report SHA-256 is `358431703a73f7686fd4372e1c6aafcd7144290f68a1d6c5cadd4ea000829cf4`. The full coordinate triage and archive identity are in `docs/experiments/2026-12-15-ael002-erc-offgrid-triage.md`. All 129 off-grid warnings are under root sheet `/`; none are listed under the CTRL-02 or CTRL-03 child-sheet report sections. They comprise 71 symbol-pin endpoints and 58 wire endpoints at 111 unique coordinate pairs. This is a location/object inventory only: it does not prove which endpoints are electrically misconnected or identify the configured KiCad connection grid. No coordinates were moved and no warning was waived.
+
+### Bourns CSS2H-2512 evidence boundary
+The current manufacturer PDF explicitly places the 5.0-mΩ K-type family rating at 2.5 W with terminal temperature at 70°C; the 5L00x row gives ±75 ppm/°C including copper terminals. Its short-time-overload table specifies 5× rated power for 5 s with maximum ΔR 0.50%; it does not provide a repetitive pulse SOA or an AEL phase-current limit. The recommended pad layout identifies outer current pads I_A/I_B and two inner sense terminals, but no numeric pad IDs or sense polarity. See Bourns CSS2H-2512 datasheet, printed pp.1–2, electrical table, environmental table, ordering key and recommended pad layout: https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf. No shunt selection or physical terminal mapping is authorized.
+
+### TI UCC21520 exact-orderable operating-condition refinement
+TI SLUSCJ9F Rev.F (revised November 2024), §6.3 / Table 6-3 and §6.8 UVLO tables distinguish the **5-V UVLO UCC21520A** from the **8-V UVLO UCC21520**:
+- 5-V UVLO version: recommended VDDA/VDDB operating supply minimum 6.5 V; UVLO rising threshold 5.7–6.3 V (6.0 V typ), falling threshold 5.4–6.0 V (5.7 V typ).
+- 8-V UVLO version: recommended VDDA/VDDB operating supply minimum 9.2 V; UVLO rising threshold 7.7–8.9 V (8.5 V typ), falling threshold 7.2–8.4 V (7.9 V typ).
+- The 2026-02-06 package addendum lists UCC21520DWR and UCC21520ADWR as active production DW-16, 2000-piece large tape-and-reel orderables; non-reel UCC21520DW and UCC21520ADW are obsolete. This is status evidence, not distributor inventory.
+- §8.3.1 and Tables 8-1/8-2 describe outputs held low under VCCI or VDD UVLO; §8.4.1 says DISABLE high shuts both outputs down, but DISABLE is functional only while VCCI remains above its UVLO threshold. Grounding or leaving DISABLE open permits normal operation. Therefore DISABLE alone is not an unconditional independent inhibit across loss of VCCI.
+- Datasheet §8.3.1 describes an active clamp in output-side unbiased/UVLO conditions. These are IC output-stage behaviors under specified supply conditions, not proof that the selected external switch gate remains below its guaranteed OFF threshold through all supply ramps, Miller injection, faults and layout parasitics.
+
+Primary source: https://www.ti.com/lit/ds/symlink/ucc21520.pdf (SLUSCJ9F Rev.F, Nov. 2024); package option addendum dated 2026-02-06. Both DWR variants remain candidates only. No switch MPN/Qg, gate resistance/voltage, supply sequencing, fault/latch, independent inhibit, SCWT, insulation coordination or system safe-off contract is closed.

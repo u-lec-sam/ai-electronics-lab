@@ -582,3 +582,14 @@ The project source register now identifies TI UCC21520/UCC21520A as a genuine is
 Do not infer a final gate-driver selection or phase allocation. The exact power-switch technology and MPN, Qg at the selected gate voltage, gate resistance, switching frequency, thermal loss, isolated supply source/sequencing, insulation working voltage and coordination, creepage/clearance, bus transient, fault output/latch, independent inhibit, SCWT and verified default-off state remain open. DISABLE-high and the datasheet's primary-side-failure behavior must be evaluated in the complete supply/fault architecture; neither replaces system-level validation. No schematic, footprint, BOM or firmware update is authorized by this candidate review.
 
 Primary source: https://www.ti.com/lit/ds/symlink/ucc21520.pdf (SLUSCJ9F Rev.F, revised 2024-11); TI package option addendum dated 2026-02-06.
+
+
+## 2026-12-15 — UCC21520 UVLO operating minimum and DISABLE boundary
+
+TI SLUSCJ9F Rev.F §§6.3, 6.8, 8.3.1 and 8.4.1 require two separate notions to remain distinct: the family label “5-V/8-V UVLO” and the minimum recommended output-bias supply. The UCC21520A 5-V-UVLO variant requires VDDA/VDDB ≥6.5 V; its typical rising/falling thresholds are 6.0/5.7 V. The UCC21520 8-V-UVLO variant requires ≥9.2 V; its typical rising/falling thresholds are 8.5/7.9 V. Use min/max limits from the datasheet tables for worst-case design, not typical values.
+
+DISABLE high shuts down both outputs, but TI states the DISABLE function is effective only while VCCI remains above its UVLO threshold. DISABLE left open or grounded permits normal operation. VCCI and output-side VDD UVLO conditions each have their own logic behavior; output-side UVLO includes an active clamp. These component behaviors must not be conflated with an independent system inhibit or proof that the selected external MOSFET/IGBT/SiC gate stays below its guaranteed OFF threshold through supply sequencing, Miller injection, fault events and layout parasitics.
+
+The active 2026-02-06 DW-16 reel orderables are UCC21520DWR (8-V UVLO) and UCC21520ADWR (5-V UVLO); non-reel DW/ADW orderables are obsolete. They remain candidates only. Exact switch MPN/Qg, gate drive voltage/resistance, bias rails, fault/latch, independent inhibit, SCWT, insulation coordination and verified system safe-off remain open.
+
+Primary source: TI UCC21520/UCC21520A datasheet SLUSCJ9F Rev.F, revised November 2024, https://www.ti.com/lit/ds/symlink/ucc21520.pdf; package option addendum dated 2026-02-06.

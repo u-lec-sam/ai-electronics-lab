@@ -2457,3 +2457,18 @@ Evidence boundary: these are mathematical definitions, not manufacturer performa
 | TI UCC21520DWR / UCC21520ADWR | TI UCC21520/UCC21520A SLUSCJ9F Rev.F: https://www.ti.com/lit/ds/symlink/ucc21520.pdf; package addendum dated 2026-02-06; official orderable pages https://www.ti.com/product/UCC21520/part-details/UCC21520DWR and https://www.ti.com/product/UCC21520/part-details/UCC21520ADWR | Active DW-16 orderables; UCC21520 has 8-V output UVLO version, UCC21520A has 5-V version. Dual channel; 4-A source / 6-A sink peak; 3–18-V VCCI; output bias up to 25 V; 33-ns typical propagation; 20-ns minimum pulse; 6-ns max pulse-width distortion; minimum CMTI >125 V/ns; 5.7-kVrms isolation withstand. DW and ADW non-reel variants are obsolete. | Real gate-driver candidates, not selected AEL parts. Inventory not established. No gate-drive voltage, switch technology/Qg, count/allocation, supply sequence, fault response, insulation coordination, SCWT or safe-off system proof. ISO7741F remains a digital isolator only. |
 
 The exact-part review now records the active orderable variants and the CSS2H four-terminal geometry distinction. All facts remain candidate evidence only. No purchase, CAD footprint, BOM, net, grounding, ADC, firmware or hardware change. Preserve all existing BLOCKED / OPEN states and NO-CHARGE / NO STACK / NO POWER.
+
+
+## Session 163 — exact-head ERC spatial classification and primary-source refinement (2026-12-15)
+
+| Evidence | New source-backed detail | Remaining boundary |
+|---|---|---|
+| KiCad ERC artifact `16824631045`, PR run `49420566960`, exact branch HEAD `97efab67f35f7175a7c9d41f0b2c1f8086972ee9` | 164 messages / 8 errors / 156 warnings. Off-grid warning class: 129 entries, all root sheet `/`; 71 symbol-pin endpoints + 58 wire endpoints, 111 unique coordinate pairs. Coordinate bins and report SHA-256 are in `docs/experiments/2026-12-15-ael002-erc-offgrid-triage.md`. | Coordinate inventory does not prove electrical connectivity or active grid. No snapping or schematic change. Eight staged errors and 24 dangling labels / 3 same-name warnings remain. |
+| Bourns CSS2H-2512 datasheet, printed pp.1–2 | 5L00x K-type: 2.5 W at 70°C terminal temperature; ±75 ppm/°C including copper terminals; short-time overload 5× rated power for 5 s, ΔR max 0.50%; outer current I_A/I_B and inner sense terminals. | No repetitive pulse SOA, numeric pad IDs or sense polarity. Candidate only; no AEL thermal/current approval. |
+| TI UCC21520/UCC21520A SLUSCJ9F Rev.F, §§6.3, 6.8, 8.3.1, 8.4.1; 2026-02-06 package addendum | UCC21520A 5-V UVLO variant: 6.5-V minimum recommended output bias; 6.0-V typ rising / 5.7-V typ falling. UCC21520 8-V UVLO variant: 9.2-V minimum recommended output bias; 8.5-V typ rising / 7.9-V typ falling. DWR/ADWR active production DW-16 reel orderables; DW/ADW non-reel variants obsolete. DISABLE is effective only while VCCI is above UVLO; open/ground permits normal operation. | Component UVLO/active-clamp behavior is not system safe-off proof. External switch gate OFF margin, Miller behavior, supplies, fault/latch, independent inhibit, SCWT and insulation coordination remain open. |
+
+Primary sources:
+- Bourns CSS2H-2512 series datasheet: https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf
+- TI UCC21520/UCC21520A datasheet SLUSCJ9F Rev.F: https://www.ti.com/lit/ds/symlink/ucc21520.pdf (revised November 2024); package option addendum dated 2026-02-06.
+
+No part selected, no design value promoted, no CAD/BOM/net/footprint/ADC/firmware change. Preserve NO-CHARGE / NO STACK / NO POWER.
