@@ -2201,3 +2201,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 ### Session 142 supplemental SHA check
 
 - SHA `d204edd6d4e930e6f7b79fa10c24c2ea03f722cf`: Push CI PENDING (0 jobs surfaced); PR electronics-lab-ci PENDING (0 jobs surfaced); PR parser-prototype IN_PROGRESS (1 job completed success). Combined status contexts 0; one tree-sitter-prototype check remains in progress. No polling or CI transfer.
+
+
+## Session 143 — parser packaging backend compatibility
+
+- Source-only review confirms setuptools>=43 does not guarantee PEP 639. Setuptools 43.0.0 has legacy sdist license_files handling but metadata versions only through 2.1 and no License-File writer; wheel handling is external/unpinned at that tag.
+- PEP 639 support was introduced in setuptools 77.0.0; the current Python Packaging User Guide lists 77.0.3 as the minimum compatible setuptools backend. Recommend a future floor of setuptools>=77.0.3, not an exact 84.2.1 pin by default.
+- A future floor bump alone does not add the five candidate notices. A coordinated future project.license-files declaration must list all five paths and retain root LICENSE; keep production config unchanged now.
+- v77.0.0/v77.0.3 and v84.2.1 source implement Metadata-Version 2.4, repeated License-File serialization, sdist manifest insertion after MANIFEST.in, and wheel copies under .dist-info/licenses. Actual artifacts and emitted metadata remain NOT OBSERVED; SPDX HOLD.
+- No downloads, installs, builds, tests, dependency/production changes, corpus expansion or hardware actions. All electrical and safety gates unchanged.

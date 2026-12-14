@@ -699,3 +699,54 @@ Core Metadata 2.4 defines `License-File` as a multi-use path field and `License-
 ### Evidence boundary and prohibited work
 
 No source archives, packages, wheels or executables were downloaded. No install/build/test, dependency change, production packaging/validator/test modification, vendored upstream source edit, corpus expansion or integration occurred. No artifact metadata or archive member is claimed as observed. This is a source-only candidate inventory and exact backend implementation review. All electrical and provenance gates remain unchanged.
+
+
+## Session 143 — setuptools PEP 639 minimum-version compatibility (source-only)
+
+### Version boundary and first supported releases
+
+The current py-tree-sitter v0.27.0 build-system requirement, setuptools>=43, is not a PEP 639 compatibility floor. Exact setuptools v43.0.0 source was reviewed at tag level:
+
+- setuptools/dist.py blob 1ba262ec8b6fa43f3a42047260dac076ad0d70d3 computes legacy Core Metadata versions only through 2.1 (1.0/1.1/1.2/2.1 branches). Its write_pkg_file emits the legacy License field and does not serialize repeated License-File fields.
+- setuptools/command/sdist.py blob a851453f9aa9506d307e1aa7e802fdee9e943eae has a legacy check_license() path that appends configured license_file and metadata.license_files paths to the source file list. This is pre-PEP-639 source inclusion; it is not Core Metadata 2.4 License-File serialization.
+- setuptools 43.0.0 has no setuptools/command/bdist_wheel.py at that tag. Wheel generation/copy behavior therefore belongs to a separately supplied wheel implementation, whose version is not fixed by the inspected py-tree-sitter build-system requirement. Do not infer the PEP 639 .dist-info/licenses layout from the setuptools 43 sdist code.
+- Legacy setup.cfg metadata license_files was supported by setuptools 42.0.0 according to setuptools declarative-config documentation. That legacy option is distinct from the standardized project.license-files key and repeated Core Metadata License-File field.
+
+Setuptools release history records the first PEP 639 implementation in v77.0.0: project SPDX license support, License-File serialization, .dist-info/licenses placement, recursive license globs, and Core Metadata 2.4 default. The setuptools pyproject configuration guide also says project.license-files was introduced in v77.0.0. The current Python Packaging User Guide backend compatibility table lists setuptools 77.0.3 as its minimum supported PEP 639 backend version. v77.0.1–77.0.3 contain immediate follow-up fixes; v77.0.3 addresses ../ glob handling, packaging<24.2 import errors, and simultaneous legacy/new license-files configuration. For a conservative future build-system floor, use setuptools>=77.0.3 rather than the initial v77.0.0 release.
+
+### Source implementation comparison: v77.0.0 / v77.0.3 and v84.2.1
+
+- v77.0.0 generated pyproject schema includes project.license-files as an array of strings. The config expander transfers standardized project metadata to Distribution metadata; dist.py resolves the license file patterns. v77.0.3 retains the same PEP 639 implementation surface.
+- v77.0.0 and v77.0.3 _core_metadata.py default Metadata-Version to 2.4 and serialize the resolved file list as repeated License-File fields. The v84.2.1 writer retains that behavior and applies safe path normalization before writing.
+- v77.0.0 and v84.2.1 egg_info manifest_maker.run order is add_defaults(), read_template() (MANIFEST.in graft/prune), add_license_files(), referenced files, pruning, sorting and manifest write. Explicitly resolved license paths are therefore appended after MANIFEST.in template operations. This is a source-sdist mechanism, not an observed sdist.
+- v77.0.0 and v84.2.1 bdist_wheel.egg2dist copy PKG-INFO to METADATA and separately copy each resolved license path to .dist-info/licenses/<project-relative-path>, creating parent directories. v84.2.1 applies _safe_license_file to the destination path. This is a source wheel mechanism, not an observed wheel.
+- PEP 639 requires a Metadata-Version 2.4+ sdist to contain every License-File at its sdist-root-relative path; the wheel stores each under .dist-info/licenses while preserving its relative path. Backend source behavior and the archive specification align from the PEP 639-capable backend generation onward.
+
+### Consequence for the proposed five-path inventory
+
+The current setuptools>=43 lower bound cannot guarantee any of the following: recognition of project.license-files, Core Metadata 2.4 repeated License-File serialization, or the standardized wheel .dist-info/licenses copy path. It can support older legacy license_files behavior in sdist, but that is not the modern metadata contract and the project currently declares neither that legacy option nor the PEP 639 key.
+
+A future approved configuration needs both parts; neither alone is sufficient:
+
+1. Add the exact five project-root-relative candidate paths to project.license-files: LICENSE; tree_sitter/core/lib/LICENSE; tree_sitter/core/lib/src/unicode/LICENSE; tree_sitter/core/lib/src/portable/endian.h; tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE. Retain root LICENSE because an explicit list replaces automatic defaults. Confirm each path exists in the pinned source tree before adopting the list.
+2. Raise the build-system minimum to setuptools>=77.0.3 (or a later supported PEP 639-capable version). A backend pin to 84.2.1 is not required to obtain the standardized feature; the lower bound is the compatibility contract. An exact pin/constraints lock may be chosen separately for reproducible CI, but should not be confused with the minimum feature requirement.
+
+The backend lower-bound change alone would not create the five entries: py-tree-sitter v0.27.0 currently has no project.license-files declaration. Conversely, adding the key while retaining setuptools>=43 allows an older backend to ignore/reject the standardized key or emit legacy metadata. The two changes must be coordinated in a future separately approved packaging change.
+
+### Status and evidence boundary
+
+Source-only compatibility review: GO. Current config remains unchanged. Proposed inventory remains a candidate, not production configuration. No sdist/wheel/PKG-INFO/METADATA/RECORD was produced or inspected; all archive and emitted metadata claims remain NOT OBSERVED. Binding/core SPDX remains HOLD because portable/endian.h still has an ambiguous public-domain plus unspecified BSD/MIT/Apache fallback notice. No source archive, package, wheel or executable was downloaded; no install/build/test, dependency change, validator/test modification, corpus integration or expansion occurred.
+
+Official references:
+- https://setuptools.pypa.io/en/latest/history.html#v77-0-0
+- https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+- https://setuptools.pypa.io/en/latest/userguide/license_migration.html
+- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+- https://packaging.python.org/en/latest/specifications/core-metadata/
+- https://peps.python.org/pep-0639/
+- https://github.com/pypa/setuptools/tree/v43.0.0
+- https://github.com/pypa/setuptools/tree/v77.0.0
+- https://github.com/pypa/setuptools/tree/v77.0.3
+- https://github.com/pypa/setuptools/tree/v84.2.1
+
+Preserve all electrical, provenance, no-charge, no-stack and no-power gates unchanged.
