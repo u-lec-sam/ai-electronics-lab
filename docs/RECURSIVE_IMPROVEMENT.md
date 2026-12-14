@@ -403,3 +403,8 @@ This is a documentation/review method only. It does not authorize downloading ar
 ## Recursive-improvement learning — Session 139
 
 When reviewing packaging behavior, trace the actual command call order rather than inferring that MANIFEST.in pruning permanently removes a file: setuptools v84.2.1 adds explicit license-file matches after reading the template. Also distinguish PEP 639 archive-scoped License-Expression semantics from the single static project.license source value. For custom wheel payloads, follow the exact import alias selected by the pinned wheel/setuptools pair and inspect the copy primitive's deletion semantics; copying current files is not equivalent to cleaning stale build output. Persist corrected proposals and exact future archive assertions before claiming package acceptance.
+
+
+## Recursive-improvement learning — Session 140
+
+A source manifest's grafted tree is not the same thing as a native compile closure. Trace the extension's declared translation units, amalgamation includes, nested header includes and feature-macro guards separately. A license notice may apply to an included header without applying to unrelated third-party datasets named later in the same notice file; conversely, a source-only WASM subtree can be present in an sdist without being enabled in a native extension. Also inspect inline header notices: the four-file PEP 639 candidate missed portable/endian.h, which is included by the native Unicode header chain and carries a public-domain/alternative-license statement. Keep SPDX HOLD when a fallback license cannot be mapped exactly, and distinguish source-derived candidates from compiler/archive observations.
