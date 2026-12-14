@@ -146,42 +146,11 @@ All capacitors remain generic schematic-only parts without MPN, voltage rating o
 **AMC1300 reference warning:** Rev.D §10 / Figure 10-1 requires GND1 to use a separate trace to the shunt's INN-side outer lead while INN uses the inner Kelvin lead. AEL-002 currently keeps GND_FIELD_AFE_TBD distinct from PHASE_x_OUT_TBD and SHUNT_x_N; do not merge these nets until the exact four-terminal shunt outer-lead topology and high-side supply/reference are explicitly resolved. The VBUS high-side divider reference is likewise TBD. No isolation-domain or AGND tie is approved.
 
 
-## Session 151 — native CTRL-02/03 contract reconciliation and shunt-placement evidence (2026-12-14)
+## Session 151 — exact B-grade orderable and stock evidence (2026-12-14)
 
-### Native capture review — source contract drift, no CAD edits
+| Exact orderable | TI package addendum 2026-02-06 | Current TI product-page snapshot |
+|---|---|---|
+| AMC1300BDWV | Active / Production; DWV SOIC 8-pin; –55°C…+125°C; marking AMC1300B | ACTIVE; out of stock / not available |
+| AMC1311BDWV | Active / Production; DWV SOIC 8-pin; –55°C…+125°C; marking 1311B | ACTIVE; out of stock / not available |
 
-Re-fetched native child sheets at PR #3 HEAD `3de900a18e65c8369554eea654b9a26a3aef1aab`:
-- `hardware/CTRL-02_PWM_TRIP.kicad_sch` Blob `27b3205d99796f4bc40d2d4ba49519d3b1484fd5`.
-- `hardware/CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch` Blob `587145e424de7bc4075516bf0af03cb3151755d8`.
-- Root hierarchical sheet `hardware/AEL-002_CONTROL_BOARD.kicad_sch` Blob `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`.
-
-CTRL-02: U201–U203 are three ISO7741F DW-16 candidate symbols, each with explicit pin labels; channel labels allocate PWM, fault returns, gate-enable and trip-latch-clear candidates. EN1 pin 7 is on MCU GND; EN2 pin 10 is on GND_GATE_ISO_TBD. This matches the package pin map and declared disabled/Hi-Z command, but does not prove gate-driver input bias, gate-driver truth table, or safe-off behavior. The gate-driver MPN and electrical interface remain BLOCKED. No physical footprints.
-
-CTRL-03: native sheet contains three AMC1300B DWV-8 candidates (U3U/U3V/U3W), one AMC1311B DWV-8 candidate (U3VBUS), four OPA320 DBV-5 stages, and three four-terminal Kelvin shunt placeholders. Source contract in `scripts/validate_ael002_netlist.py` maps each shunt pins 1/2 to PHASE_x_IN/OUT_TBD and pins 3/4 to SHUNT_x_P/N; AMC1300B pins 2/3 to SHUNT_x_P/N; pin 4 GND1 to GND_FIELD_AFE_TBD; pin 5 GND2 to AGND. This verifies named pin contracts, not the physical Kelvin terminal geometry or correct phase common-mode.
-
-**Material capture/documentation gap:** TI AMC1300 Rev.D SBAS895D §9.2.2 and §10 / Fig.10-1 require the four-terminal shunt's INP/INN to connect to inner sense leads, with GND1 brought by a separate trace to the outer lead on the INN side. The current net contract leaves GND1 as the independent `GND_FIELD_AFE_TBD` net and does not identify or connect that net to the INN-side outer force terminal. The generic `SHUNT_x_N` label does not prove outer-lead mapping. Do not short GND1 to INN at the IC, merge it to AGND/DC-link negative/PE, or infer a phase bond. Keep each phase unresolved until the exact shunt drawing, terminal orientation, phase placement and high-side supply/reference are defined. No schematic, validator, pin/net, ground or PCB changes in this session.
-
-AMC1311B: pin 3 SHTDN is explicitly tied LOW to GND_FIELD_AFE_TBD in the native sheet, matching the documented measurement-enable state for this capture. This is not a safety shutdown; the high-side divider reference, supply and bus transient envelope remain unresolved.
-
-### Exact B-grade orderable evidence — source status vs stock
-
-TI official package-option addenda dated 2026-02-06 list:
-- `AMC1300BDWV`: Active / Production, SOIC DWV 8-pin, –55°C to +125°C, marking AMC1300B.
-- `AMC1311BDWV`: Active / Production, SOIC DWV 8-pin, –55°C to +125°C, marking 1311B.
-
-Official records: [AMC1300 package option addendum](https://www.ti.com/ods/sysadd/oa/symlink/amc1300_oa.pdf) and [AMC1311 package option addendum](https://www.ti.com/ods/sysadd/oa/symlink/amc1311_oa.pdf). TI product detail pages currently identify the exact orderables as ACTIVE and DWV/8-pin, but report out-of-stock/not available at this inspection: [AMC1300BDWV](https://www.ti.com/product/AMC1300/part-details/AMC1300BDWV), [AMC1311BDWV](https://www.ti.com/product/AMC1311/part-details/AMC1311BDWV). Therefore exact B-grade suffix/package identity and production status are source-supported; immediate purchase availability is NOT established. “Active / Production” is not equivalent to inventory available. No substitution or BOM release.
-
-The grade distinction is material: AMC1300B supports VDD1 3.0–5.5 V, –55°C to +125°C and minimum 100 kV/µs CMTI; non-B AMC1300 has a 4.5–5.5-V VDD1 requirement, –40°C to +125°C and 15-kV/µs minimum CMTI (SBAS895D Rev.D, device comparison table). AMC1311B has its own B-grade accuracy, 3.3-V high-side operation and 100-kV/µs minimum CMTI distinctions in SBAS786C Rev.C. Keep B suffix explicit; no family-name-only substitution.
-
-### Low-side versus in-line phase shunt — authoritative comparison, no topology selection
-
-TI Analog Design Journal SLYT762, “Selecting amplifiers for shunt-based current sensing in 3-phase motor drives” (2019), Figure 1 and Table 1, distinguishes shunts between each bottom switch and GND from in-line motor phase shunts:
-- **Low-side:** near-zero common-mode makes a non-isolated amplifier easier/cheaper; can detect shoot-through. The phase-current observation is indirect/discontinuous and available only while the low-side switch is ON; it cannot detect phase-to-GND shorts and cannot average phase current across the entire PWM period for twice-per-PWM current-loop updates.
-- **In-line:** direct continuous phase current; supports averaging across the PWM period and detection of phase-to-phase and phase-to-GND shorts. It requires high common-mode input range and high CMRR; TI notes AC-line-fed inverters typically use an isolated approach.
-- SLYT762 describes isolated amplifier/delta-sigma approaches for AC-line-fed inverters with 300–1200 VDC links (pp.4–5), while its low-side cost argument assumes the MCU is non-isolated and connected to power GND. These are architecture trade-offs, not a direct approval for this AEL design.
-
-Source: [TI SLYT762 Rev. 1Q 2019](https://www.ti.com/lit/an/slyt762/slyt762.pdf). The AMC1300B datasheet independently specifies ±250-mV differential input, 100-kV/µs minimum CMTI for B grade, and the GND1/INN-side Kelvin-reference arrangement (SBAS895D Rev.D §§6, 9.2.2, 10–11). This makes an isolated in-line arrangement a credible study candidate, not a selected topology or proof that the AEL transient/common-mode envelope is met. Low-side remains a comparison candidate only. No phase shunt placement, DC-link tie, phase-to-ground tie or isolated supply selected.
-
-### Preserved open gates
-
-No gate driver, shunt MPN/rating, divider resistor, resistor ratio, analog bias, ADC schedule, ADC register, footprint, PCB copper or isolation geometry is released. SPRUIW9C Rev.C Chapter 16 remains OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 field/MCU reference boundaries unresolved; CTRL-02 GND expected count 13; malformed commit `2f2c63ad1489a3a6983327281ad645c2c6588487` and restoration `92ccf329516532b7097b3baa20f31ed9c9d5aa5b` preserved. L1/L2 source/repository evidence is not L3/L4 host evidence. Host rendering/mobile touch NOT VERIFIED. NO-CHARGE / NO STACK / NO POWER.
+This confirms exact B-grade suffix and package identity, not current purchasability. No substitution or BOM release. AMC1300B and non-B have materially different VDD1 range, temperature and CMTI specifications; retain the B suffix. Official sources: [AMC1300 package addendum](https://www.ti.com/ods/sysadd/oa/symlink/amc1300_oa.pdf), [AMC1311 package addendum](https://www.ti.com/ods/sysadd/oa/symlink/amc1311_oa.pdf), [AMC1300BDWV product page](https://www.ti.com/product/AMC1300/part-details/AMC1300BDWV), [AMC1311BDWV product page](https://www.ti.com/product/AMC1311/part-details/AMC1311BDWV).
