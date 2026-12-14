@@ -2279,3 +2279,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Commit 9eb226a2f5f26a3532cefd447bed07adc5d67f1c (PR #3 only): Push run 49231108629 PENDING, 9/9 jobs IN_PROGRESS; PR electronics-lab-ci run 49231116725 PENDING, Jobs 0; PR parser-prototype run 49231116718 IN_PROGRESS, 1/1 IN_PROGRESS. Jobs inspected once; no polling.
 - PR #3 Open/Draft/Unmerged, 2,538 ahead / 6 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
 - wasi-libc source audit remains candidate-only; SPDX HOLD; archives/metadata NOT OBSERVED.
+
+
+### Session 148 — portable/endian.h and PEP 639 source review
+
+- Pinned Tree-sitter core `3fb7be49145acfb07e33b61ed5689e2b6771b2e9`, header blob `70df2c874ca8d510e42a70c8a3ed922ab413482f`; origin attribution points to Mathias Panzenböck’s Public Domain endian.h / gist 6856583, with optional BSD/MIT/Apache fallback wording. Tree-sitter issue-4 adaptation and later wasm32, Redox and Solaris changes are traced. Local header is not byte-identical to current mikepb upstream.
+- Native compile closure confirmed: py-tree-sitter setup.py → core lib.c → lexer.c/query.c → unicode.h → portable/endian.h. MANIFEST.in grafts core/lib/src and prunes only core/lib/src/wasm; the header is source-manifest candidate scope. Actual sdist/wheel members NOT OBSERVED.
+- File-level Public Domain notice remains distinct from py-tree-sitter/Tree-sitter root MIT notices and py-tree-sitter's MIT classifier. No package-wide SPDX/LicenseRef assigned; SPDX HOLD.
+- PEP 639 path rules verified. Candidate wasi-libc notices are absent from the vendored tree; a future copy under tree_sitter/core/lib/src/wasm-stdlib/libc/licenses/wasi-libc/ would be source-grafted, and a root-relative LICENSE* glob is valid only after files exist. No config or vendored source changed.
+- No archive/package/wheel download, install/build/test, production config/dependency/validator/test/corpus change or hardware action. L1/L2 only; L3/L4 separate; host rendering/mobile touch NOT VERIFIED.
