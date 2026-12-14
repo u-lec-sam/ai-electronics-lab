@@ -471,3 +471,14 @@ For a vendored header, distinguish the author’s file-level grant from the inte
 Trace compile closure from the actual extension source list, through textual C includes, through nested headers. Here the Python extension compiles lib.c; lexer.c and query.c include unicode.h; unicode.h includes portable/endian.h. This proves the header is in the native source-level include closure even though it is not itself a translation unit. Independently inspect MANIFEST.in ordering: a broad prune followed by a graft can re-include a subtree, and a later narrow prune only removes its named path. Source-manifest candidate inclusion is not proof of built archive membership.
 
 PEP 639 license-files entries are project-root-relative globs, not arbitrary upstream repository paths. Validate syntax and existence independently: forward slashes, no leading slash, no parent traversal, and every declared pattern must match at least one source-tree file. If a required upstream notice is absent from a vendored source tree, first document a candidate destination under a source-grafted directory; do not declare a glob that cannot match. Keep License-File inventory separate from package-wide License-Expression and actual wheel/sdist evidence.
+
+
+## Session 149 improvement record — distinguish board input from drive input
+
+**Observed risk:** the 1P220 / 3P380 product input description can be mistakenly treated as evidence for CTRL-01 auxiliary power. A prior 24-VDC (18–30 V) baseline entry is explicitly AEL_ASSUMPTION, while a nominal DC24V/DC24G comparator from a different LS model family does not establish AEL-002 electrical limits.
+
+**Correction:** add a decision matrix that requires source identity, voltage range, current/power, isolation/reference, startup/brownout, transient/EMI and connector evidence before any regulator/protection/connector selection. Keep all four architectures visible and leave the gate BLOCKED when no authoritative source discriminates them.
+
+**Reusable rule:** every power rail must identify (1) source owner, (2) return/reference, (3) isolation boundary, (4) sequencing/fault behavior, and (5) evidence class. A net label or downstream IC operating range does not prove the upstream rail exists.
+
+**Regression expectation:** future design notes must not promote AEL_ASSUMPTION to SOURCE_CONFIRMED; must not transfer iX700M/iX7M/iX7NH model-family values; and must not remove ERC findings by adding unsupported PWR_FLAG, pull networks, ground ties or supply symbols. NO STACK / NO POWER.
