@@ -793,3 +793,41 @@ Current upstream pyproject still has no `project.license-files`; no packaging or
 References: https://github.com/tree-sitter/py-tree-sitter/tree/v0.27.0 ; https://github.com/pypa/setuptools/tree/v77.0.3 ; https://github.com/pypa/setuptools/tree/v84.2.1 ; https://peps.python.org/pep-0517/ ; https://peps.python.org/pep-0518/ .
 
 All AEL electrical and safety gates remain unchanged.
+
+## Session 145 — PEP 639 License-File without SPDX expression; notice-scope audit (source-only)
+
+### Metadata boundary — independent review
+
+- PEP 639 defines `License-Expression` as an **optional** Core Metadata field and `License-File` as a separate **optional, multi-use** field. License-File entries may identify license text, author/attribution information, and other legal notices. The two fields are not coupled by the PEP. The current pyproject specification says all project keys except name/version are optional; `project.license` maps to License-Expression and `project.license-files` independently maps to License-File.
+- PEP 639 requires every matched `project.license-files` path to be included in every distribution archive and listed as a repeated License-File field. It does not require a project.license expression to accompany the paths. Therefore a future license-notice preservation declaration may use `project.license-files` while leaving `project.license` absent. This preserves notices; it does **not** assert or resolve the distribution's overall license.
+- Compared exact setuptools v77.0.3 and v84.2.1 generated pyproject validators. Both have an `allOf` condition equivalent to: if `license-files` is present, then the `license` property, **if present**, must be a string. The conditional does not add `license` to a required list. The project schema requires name and version, not license. The string restriction rejects the deprecated TOML-table form when license-files is used; it does not require an SPDX expression.
+- Both tags' `_apply_pyprojecttoml.py` map project license expression only when `project.license` is supplied and independently finalize license files. Both tags' `_core_metadata.py` writer emits License-Expression only when `license_expression` is truthy (otherwise it may emit legacy License if present), then separately serializes `self.license_files` as repeated License-File fields. Exact `_core_metadata.py` blob is identical at both tags. Source logic therefore permits License-File-only metadata with no License-Expression.
+- No `LicenseRef`, SPDX expression, legacy License text, or replacement classifier is assigned. Existing legacy MIT classifier does not resolve the separate portable/endian.h fallback ambiguity. Keep binding/core SPDX **HOLD**. A License-File-only candidate is a valid notice-transport mechanism, not a legal conclusion about the aggregate package license.
+
+### Five candidate notice texts and scope
+
+| Candidate path | Exact pinned source blob | Text and scope finding |
+|---|---|---|
+| `LICENSE` | py-tree-sitter v0.27.0 `fd49b6ecaf742f1252c3f83b93d2b1651ae31411` | Standard MIT notice, copyright Max Brunsfeld; binding-level notice. |
+| `tree_sitter/core/lib/LICENSE` | Tree-sitter core gitlink `3fb7be49145acfb07e33b61ed5689e2b6771b2e9`, blob `971b81f9a86c0c91827e225aeac9159a13bfd3c1` | Standard MIT notice, copyright Max Brunsfeld; core runtime notice. |
+| `tree_sitter/core/lib/src/unicode/LICENSE` | blob `2e01e368768a4b992e22f98c05ead747134492a6` | ICU 58+ Unicode notice plus a long “Third-Party Software Licenses” section. The adjacent README (blob `623b8e38430406db87ea955934b1e461af38a5ea`) says this directory is a **small subset** of ICU headers: utf8.h, utf16.h, umachine.h, plus empty referenced stubs. The LICENSE text contains terms/notices for the much broader ICU distribution and multiple third-party datasets/components (including legacy ICU, cjdict and other word-break data). Its notice catalogue is broader than the exact ICU header subset present in this tree. Retain the original notice as a conservative legal-notice candidate; do not infer that every listed third-party component is included or compiled. |
+| `tree_sitter/core/lib/src/portable/endian.h` | blob `70df2c874ca8d510e42a70c8a3ed922ab413482f` | Inline notice says “Public Domain” and alternatively offers BSD, MIT and Apache licensing if public-domain dedication is unsupported; it does not identify the BSD variant or state a single unambiguous choice. The header is in the previously reviewed native include closure. Preserve the exact file/notice; no SPDX expression or LicenseRef can be inferred. This remains the decisive expression ambiguity. |
+| `tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE` | blob `c1628e9ac84f927fe791124ec172fb61c760bb9b` | Text says “musl as a whole” is under MIT and lists contributors. Adjacent Wasm stdlib README (blob `c8153977b5807307079dd0f85fe7d148d8b667dd`) says `libc/` contains sources vendored from a pinned wasi-libc revision and describes a Wasm-only subset/module. The py-tree-sitter native setup.py extension source list does not compile `wasm-stdlib`; MANIFEST.in grafts `lib/src` and prunes `lib/src/wasm` (not the distinct `wasm-stdlib` directory). Thus this notice is source-graft relevant but outside the native extension compile closure, and its “musl as a whole” wording is broader than the specific wasi-libc vendored subset evidenced here. Keep it candidate-only pending upstream wasi-libc provenance/scope confirmation. |
+
+The two MIT notices are direct package/runtime notices. The Unicode and musl notices are intentionally conservative candidates with broader text scope than the small vendored subsets. The portable header's inline terms are ambiguous. PEP 639 permits notice/attribution files to be carried without using them to manufacture an SPDX expression. Because a single project.license-files list applies to all archives, any adopted five-path list would also carry the source-only Wasm notice into wheels as conservative notice preservation; it must not be described as compiled wheel code.
+
+### Exact upstream source identities
+
+- py-tree-sitter v0.27.0: LICENSE `fd49b6ecaf742f1252c3f83b93d2b1651ae31411`; MANIFEST.in `15f6e744ec2293513f5ba3863556ad2f372baa3f`; setup.py `4569f6b6326e2bcd902f50e8ea5f8439f05fd368`; pyproject.toml `6d84d21363c3ec0bbf988f57779cd26b75e68205`.
+- Tree-sitter core pinned gitlink: `3fb7be49145acfb07e33b61ed5689e2b6771b2e9`; notice/README blobs listed above.
+- setuptools v77.0.3: generated validator `c69368a83ff1bdb89cf4853e00429f0125ca3dce`; `_apply_pyprojecttoml.py` `f6fd1e3d1e7be6ae5851556311e45f53568aa335`; `_core_metadata.py` `a52d5cf755cdd6a502e752c2f7a3afa3b25897d5`.
+- setuptools v84.2.1: generated validator `d8a03de9bfacf5e3401211ddb852354bb86c12f6`; `_apply_pyprojecttoml.py` `286ed43cb8f5207f12eca4eec6315e3a8c08c11a`; `_core_metadata.py` `a52d5cf755cdd6a502e752c2f7a3afa3b25897d5`.
+- Standards: PEP 639 (final), current PyPA pyproject.toml specification, and Core Metadata 2.4 field definitions. These are normative specification evidence; no package metadata or archive was generated/observed.
+
+### Disposition
+
+- **License-File-only mechanism: SOURCE-REVIEW GO.** The five notice paths can be carried as License-File entries without a project.license expression, subject to exact source path and archive inclusion verification in a separately approved future build.
+- **Binding/core SPDX: HOLD.** Do not add an SPDX expression or LicenseRef. The public-domain/BSD/MIT/Apache alternative in endian.h is unresolved, and the broader Unicode/musl notices do not establish a package-wide license expression.
+- Candidate five-path list remains unchanged; root LICENSE must remain explicit because explicit setuptools patterns replace root defaults.
+- Actual sdist/wheel membership, PKG-INFO/METADATA, RECORD and emitted License-File-only metadata remain NOT OBSERVED. No source archive/package/wheel/executable download, install, build, test, dependency/config change, validator/test modification, or corpus change occurred.
+

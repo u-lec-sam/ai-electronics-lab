@@ -2218,3 +2218,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - v77.0.3 and v84.2.1 implement equivalent explicit-list/default replacement, recursive glob, sorted/forward-slash path normalization, file filtering/deduplication, safe metadata path and `.dist-info/licenses` copy behavior. Explicit list must retain root LICENSE.
 - Missing explicit path uses a deprecation warning; v77 warning due date 2026-03-20 is past, v84 due date 2027-02-18 future. Enforcement to exception depends on SETUPTOOLS_ENFORCE_DEPRECATION; no archive/build test was run.
 - Five-path inventory remains candidate-only; artifacts NOT OBSERVED; SPDX HOLD. No production changes, downloads, installs, builds, tests or hardware actions.
+
+## Session 145 — PEP 639 License-File-only and five-notice scope review
+
+- PEP 639 / current PyPA specifications: `project.license` and `project.license-files` are independent optional keys; Core Metadata License-Expression is optional, and License-File is optional/repeatable. License-File may carry license text, attribution and other legal notices without an SPDX expression.
+- setuptools v77.0.3 and v84.2.1 schema condition (license-files present => license type string if present) does not require license. Both metadata writers serialize License-Expression conditionally and License-File independently. License-File-only metadata is source-review valid.
+- Five candidate texts: two direct MIT notices (binding/core); broad ICU/third-party notice for small vendored ICU header subset; inline endian.h public-domain plus unspecified BSD/MIT/Apache alternative (expression ambiguity remains); musl-as-a-whole notice attached to wasi-libc vendored subset outside native extension compile closure. Keep all five as conservative candidates; distinguish source-graft notice retention from compiled native content.
+- License-File-only mechanism SOURCE-REVIEW GO; binding/core SPDX HOLD. No config/dependency/artifact changes. No archives, PKG-INFO, METADATA or RECORD observed. No downloads, installs, builds, tests, corpus/validator changes or hardware actions.

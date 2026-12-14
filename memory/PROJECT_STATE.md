@@ -4744,3 +4744,11 @@ Current upstream pyproject still has no `project.license-files`; no packaging or
 References: https://github.com/tree-sitter/py-tree-sitter/tree/v0.27.0 ; https://github.com/pypa/setuptools/tree/v77.0.3 ; https://github.com/pypa/setuptools/tree/v84.2.1 ; https://peps.python.org/pep-0517/ ; https://peps.python.org/pep-0518/ .
 
 All AEL electrical and safety gates remain unchanged.
+
+## Session 145 — PEP 639 optional expression and notice scope
+
+- Independent PEP 639 / current PyPA pyproject review confirms `project.license` and `project.license-files` are separate optional keys. Core Metadata 2.4 defines License-Expression as optional and License-File as a separate optional multi-use field. A License-File-only declaration is standards-valid and carries notices without claiming the package-wide SPDX expression.
+- Exact setuptools v77.0.3 and v84.2.1 generated schemas constrain license to a string if license-files is present, but do not require license. Both metadata writers conditionally emit License-Expression and independently emit repeated License-File entries. No LicenseRef or expression is assigned.
+- Notice-scope review: root binding MIT and core MIT are direct; Unicode LICENSE is a broad ICU/third-party notice catalog for a small vendored header subset; portable/endian.h has public-domain plus unspecified BSD/MIT/Apache alternative and remains ambiguous; wasm-stdlib/libc LICENSE says musl as a whole while README describes a wasi-libc vendored subset outside the native extension compile closure. Retain the five candidates conservatively; do not equate notice presence with compiled content.
+- License-File-only mechanism SOURCE-REVIEW GO; binding/core SPDX HOLD. Current pyproject/config/dependencies unchanged. No archive metadata or membership observed; no downloads, installs, builds, tests, validators, corpus or hardware changes.
+- Source blob identities and full five-notice scope review are recorded in `docs/PARSER_SOURCE_BUILD_ASSURANCE.md` Session 145 section. All AEL engineering and safety gates unchanged.
