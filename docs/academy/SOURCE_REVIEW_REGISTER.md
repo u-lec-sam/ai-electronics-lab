@@ -2438,3 +2438,12 @@ Scope: authoritative source review only; no hardware topology or component selec
 Reviewed Academy 15D for interval and dimensional consistency. Corrected the duplicated escape in the PWM-period inline math; defined the low-side usable sample region as the set difference between the lower-switch conducting interval and the union of blanking, AFE-recovery and guard intervals, so overlapping exclusions are not double-subtracted and disjoint valid windows are not incorrectly summed. Clarified that the sample aperture must fit within one contiguous valid interval. Replaced the temperature-varying shunt average-loss shortcut with the time integral; the familiar I_RMS²R form is now explicitly limited to effectively constant resistance. TCR unit conversion and serial-vs-parallel protection-path delay summation are explicit. No component parameters or design decisions added.
 
 Evidence boundary: these are mathematical definitions, not manufacturer performance claims. Exact shunt and gate-driver parts remain BLOCKED; no physical mapping, topology, ADC timing or protection latency selected.
+
+
+## Session 156 — ADC-mediated protection latency decomposition (2026-12-14)
+
+- Rechecked the exact-head Academy 15D worksheet, exact-part review and source-review register. No exact shunt orderable MPN/package terminal drawing/vendor thermal-pulse source was added; RSH_U/V/W remain logical-only and physical AMC1300B GND1-to-INN-side outer-lead mapping remains BLOCKED.
+- No exact gate-driver MPN plus primary-source electrical contract for the AEL 380/650-V bus was found in the current source records. ISO7741F remains a digital isolator only; the gate-driver gate remains BLOCKED.
+- Added a symbolic ADC-mediated fault-to-switch-off decomposition distinct from the analog-comparator hardware path. ADC acquisition/conversion, interrupt entry, scheduling, software detection, PWM trip, driver propagation and switch turn-off remain separate TBD terms. No timing value or device rating was inserted.
+- Academy 15D delimiter regression now includes this worksheet. This checks source delimiter balance only; it does not render MathJax/KaTeX or validate the ChatGPT host/mobile UI.
+- The PR #3 compare endpoint reports 300 file entries while PR metadata reports 442 changed files. Treat the compare listing as incomplete/capped; do not claim it is a complete current tree inventory. The Session 155 full-tree source absence findings remain the baseline, and no new exact-part evidence was found in the rechecked active records.
