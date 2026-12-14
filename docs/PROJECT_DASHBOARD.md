@@ -2233,3 +2233,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Five candidate notices were read at pinned source identities. ICU notice scope is broader than its small vendored header subset; musl notice scope is broader than the wasi-libc subset and is outside the native extension compile closure; endian.h remains ambiguous. No artifacts/metadata observed and no packaging config changed.
 - At docs commit: Push run 49218237605 and PR electronics-lab-ci run 49218243621 were IN_PROGRESS at one-time lookup (3/9 completed success in each); PR parser-prototype run 49218243531 SUCCESS 1/1. Exact SHA overall PENDING; no polling.
 - Re-fetched Blob SHAs: parser assurance 2abf52354c9f70a413a1c3390cd37621f01721f2; project state 03e32e275ea3040002665871c8c57a4ba8b57cd0; recursive improvement c5003ab607fa959449a5bb893f2e3ead90b4c42e; dashboard 41743429295e315ea03f0d4291c64f76271bd423; Session 145 log e6a94f26c96c7240c579191cad673c28ee578e7a; next prompt 145 3e58581ab731cb7542d2d544bee32b871a644061.
+
+
+### Session 145 final exact-head checkpoint
+
+- Final closeout HEAD `f55709fc43e5a6531093c3ce5fc67ee8a7e1b43d`, PR #3 only; Open/Draft/Unmerged, 2,533 ahead / 6 behind main. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind.
+- Exact final-SHA Push run 49218351664 IN_PROGRESS (1/9 completed success); PR electronics-lab-ci run 49218357892 QUEUED at workflow lookup (2/9 completed success; 7/9 jobs in progress); parser-prototype run 49218357980 SUCCESS 1/1. Combined status contexts 0; no polling.
+- Final re-fetched Blob SHAs: parser assurance 2abf52354c9f70a413a1c3390cd37621f01721f2; project state 03e32e275ea3040002665871c8c57a4ba8b57cd0; recursive improvement c5003ab607fa959449a5bb893f2e3ead90b4c42e; dashboard c96c7fbf2d835685537b4eabf8247c2c1113d255; Session 145 log c97343f6385f4ff658b75c2f642fba9330e36248; next prompt 145 3e58581ab731cb7542d2d544bee32b871a644061.
