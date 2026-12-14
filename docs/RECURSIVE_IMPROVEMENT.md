@@ -498,3 +498,7 @@ PEP 639 license-files entries are project-root-relative globs, not arbitrary ups
 ## Session 151 recursive improvement finding (2026-12-14)
 
 A named-pin/netlist contract can pass while a device-specific analog reference topology remains incomplete. For four-terminal shunts, validate not only INP/INN inner Kelvin pins and force terminals, but also the manufacturer's separate GND1 reference trace to the correct outer force terminal. Keep this as a source-backed acceptance criterion; do not “fix” it by joining ground domains or weakening the strict netlist validator. Also report TI Active/Production separately from inventory stock.
+
+## Session 152 recursive improvement finding (2026-12-14)
+
+A logical four-terminal shunt symbol with numbered pins is not a physical four-terminal package drawing. Validator success for pin-to-net completeness does not establish manufacturer terminal geometry, inner/outer Kelvin mapping, or the special AMC1300B GND1 outer-lead reference. Keep these as separate acceptance gates: exact orderable + manufacturer terminal drawing + power/pulse/thermal data + physical pin map + amplifier-specific reference trace. Do not promote a generic 5 mΩ/2 W placeholder to an orderable component or topology. Also, a phase-series logical symbol is only an inline-like abstraction until the inverter power-stage and motor terminal context exists.

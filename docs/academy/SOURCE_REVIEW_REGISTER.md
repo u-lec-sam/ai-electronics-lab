@@ -2405,3 +2405,9 @@ Application: C401–C416 for four isolated amplifiers and C417–C420 for four O
 - TI SLYT762, “Selecting amplifiers for shunt-based current sensing in 3-phase motor drives,” ADJ 1Q 2019, Table 1 and pp.4–5: https://www.ti.com/lit/an/slyt762/slyt762.pdf
 
 Scope: authoritative source review only; no hardware topology or component selection.
+
+## Session 152 — primary-source review additions (2026-12-14)
+
+- TI AMC1300 Rev.D SBAS895D §10 / Fig.10-1: if a four-terminal shunt is used, INP/INN connect to inner leads; GND1 connects by a separate trace to the outer lead on the INN side. The AEL-002 RSH_U/V/W symbols are logical placeholders with no manufacturer, MPN or physical terminal drawing, so the physical outer terminal cannot be assigned. https://www.ti.com/lit/ds/symlink/amc1300.pdf
+- TI SLYT762, “Selecting amplifiers for shunt-based current sensing in 3-phase motor drives,” ADJ 1Q 2019, Fig.1/Fig.2/Table 1: documents DC-link, low-side and in-line placements; continuous-current and fault-detection trade-offs; high common-mode/CMRR for inline and low-side conduction-window limitations. 10 kV/µs in Fig.2 is an illustrative example, not an AEL design limit. https://www.ti.com/lit/an/slyt762/slyt762.pdf
+- No manufacturer four-terminal shunt drawing or exact shunt orderable MPN is currently present in the AEL-002 project tree. No vendor-specific terminal geometry or ratings are claimed.

@@ -4818,3 +4818,10 @@ PEP 639 requires project-root-relative valid glob paths, forward slashes, no lea
 - AMC1300BDWV and AMC1311BDWV are confirmed exact B-grade DWV-8 Active/Production orderables by TI 2026-02-06 addenda; TI pages show out of stock, so purchase availability is not established.
 - TI SLYT762 low-side vs in-line trade-off recorded; no topology selected.
 - ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; GND expected count 13; malformed/restoration commits preserved. NO-CHARGE / NO STACK / NO POWER.
+
+## Session 152 project state (2026-12-14)
+
+- Exact shunt MPN/manufacturer drawing is absent for RSH_U/V/W. Native symbol is a logical four-terminal placeholder, pin names 1=PHASE_IN, 2=PHASE_OUT, 3=KELVIN_P, 4=KELVIN_N; no datasheet/footprint/BOM/board placement. No physical terminal geometry is proven.
+- Current series representation is inline-like only; actual inverter position is not proven. No low-side shunt is captured. TI SLYT762 trade-offs documented against AEL_ASSUMPTION 380/650-V bus, 16-kHz PWM (62.5 µs period), 5-mΩ/2-W shunt. No topology selected.
+- AMC1300B GND1 to INN-side outer force lead remains BLOCKED pending exact shunt drawing. No CAD, validator, BOM, PCB, ground or ADC changes.
+- Gate driver remains BLOCKED; ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 Rev.G BLOCKED / NOT RUN; GND count 13; malformed/restoration commits preserved. NO CHARGE / NO STACK / NO POWER.

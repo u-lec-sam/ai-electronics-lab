@@ -155,3 +155,7 @@ Academy current-sensing lesson traceability now distinguishes:
 4. exact B-grade OPN identity vs current stock status.
 
 These are source interpretation and contract-gap findings only. No phase placement, ground bond, shunt rating, divider, ADC timing or hardware test is authorized.
+
+## Session 152 — Academy traceability update (2026-12-14)
+
+Current-sense study now separates: (a) logical symbol pins vs physical package terminal geometry; (b) force-current path vs inner Kelvin sense pair; (c) AMC1300B GND1 separate trace to INN-side outer lead; (d) low-side sampling-window and fault-coverage trade-offs vs in-line continuous sensing and common-mode burden; (e) AEL assumptions vs manufacturer ratings. The current RSH_U/V/W capture is inline-like in its phase-series abstraction only, not a validated inverter placement. Exact shunt manufacturer/MPN/drawing absent; no physical terminal assignment or topology is released. Academy example uses 16 kHz only as AEL_ASSUMPTION (62.5 µs PWM period); usable low-side sample window remains TBD.

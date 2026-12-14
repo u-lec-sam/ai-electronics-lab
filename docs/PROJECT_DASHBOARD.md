@@ -2316,3 +2316,7 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 ## Session 151 dashboard update (2026-12-14)
 
 **Current focus:** source-backed CTRL-02/03 interface closure. Native capture is package-pin-labelled, but AMC1300B GND1-to-INN-side shunt outer-terminal reference is not yet represented in the current pin/net contract. Exact AMC1300BDWV and AMC1311BDWV B-grade DWV-8 OPNs are Active/Production in TI's 2026-02-06 addenda; TI product pages report out of stock. Low-side vs in-line shunt trade-offs are documented; no topology selected. Gate driver, analog reference, shunt rating, divider, ADC schedule and isolation geometry remain open. No native CAD, validator, BOM, PCB or physical action. NO-CHARGE / NO STACK / NO POWER.
+
+## Session 152 dashboard update (2026-12-14)
+
+**Current blocker:** RSH_U/V/W remain logical four-terminal shunt symbols (5 mΩ/2 W AEL_ASSUMPTION), with no manufacturer, exact MPN, datasheet, physical terminal drawing, footprint or thermal/pulse rating. AMC1300B GND1-to-INN-side outer lead cannot be assigned. The phase-series symbol is inline-like but not a verified inverter placement; no low-side shunt is captured. TI SLYT762 trade-offs documented; no topology selected. No CAD/BOM/PCB/validator or ground changes. Gate-driver BLOCKED; ADC Ch16 OPEN; OPAx320 Rev.G BLOCKED. NO CHARGE / NO STACK / NO POWER.
