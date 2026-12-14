@@ -501,3 +501,47 @@ Consequently, project.license-files paths are re-added after the MANIFEST.in tem
 - wheel 0.48.0: src/wheel/bdist_wheel.py shim blob 24199c246d44a6874ad991c2f3492ca30fc10f27; legacy fallback src/wheel/_bdist_wheel.py blob 575fbfb35105eb82faee5a368781ecf818379354.
 
 Decision: bounded source/legal/packaging reconciliation GO for documentation only. Proposed redundant MANIFEST include directives removed; project.license-files becomes the single explicit license-file inclusion mechanism. SPDX expression remains HOLD. No dependency, validator, test, corpus, firmware or hardware changes. No archive or package downloaded; no build/install/test executed.
+
+
+## Session 140 — independent native compile-closure and notice applicability audit
+
+Date: 2026-12-14. Source-only; no archive, package, wheel, executable, install, build, compiler, test, or host inspection.
+
+### Exact declared native source closure
+
+**py-tree-sitter v0.27.0** setup.py blob 4569f6b6326e2bcd902f50e8ea5f8439f05fd368 declares 13 extension translation-unit inputs: tree_sitter/core/lib/src/lib.c plus the 12 binding files language.c, lookahead_iterator.c, node.c, parser.c, point.c, query.c, query_cursor.c, query_predicates.c, range.c, tree.c, tree_cursor.c, and module.c under tree_sitter/binding/. The binding root LICENSE is MIT (blob fd49b6ecaf742f1252c3f83b93d2b1651ae31411). The binding C inputs include types.h; setup declares the binding, core public include and core source include directories. The package source itself does not pin compiler, Python headers, sysroot or environment-supplied CFLAGS/CPPFLAGS.
+
+At the pinned core gitlink 3fb7be49145acfb07e33b61ed5689e2b6771b2e9, lib/src/lib.c (blob c94719f806caefe4de7a30cda496584167679c03) textually includes these 13 core C files: alloc.c, get_changed_ranges.c, language.c, lexer.c, node.c, parser.c, point.c, query.c, stack.c, subtree.c, tree_cursor.c, tree.c, and wasm_store.c. The core MIT notice at lib/LICENSE is blob 971b81f9a86c0c91827e225aeac9159a13bfd3c1; core root LICENSE is the same blob. The core wasm_store.c body is guarded by TREE_SITTER_FEATURE_WASM; lib.c includes wasm-stdlib/libc.c and stdio.c only under TREE_SITTER_WASM_STDLIB. Neither macro appears in the binding's declared setup macro list. Thus the WASM store source file is textually included but its feature body is not enabled by the source-declared configuration, and the musl libc amalgamation is not an active native compile input. This is not compiler/preprocessor observation; environment-injected macros remain unverified.
+
+### Non-MIT source notices in the native include closure
+
+- lib/src/lexer.c (blob b0ac3b6f3b352798eae8ad4ab70bd1b4cc165391) includes unicode.h.
+- Core lib/src/unicode.h (blob 196c6bf416b6bf7c2e4efcd67a5ef083a90f49ab) includes unicode/utf8.h, unicode/utf16.h, and portable/endian.h.
+- ICU-derived Unicode header chain: utf8.h blob bb001303747efec58edf0e60c18561e225467a05; utf16.h blob 9fd7d5c8a7727979c172dc781a7c6a4ee3fc839a; umachine.h blob 9195824d5b9959a985779da9081d259b7a6e841c; ptypes.h and utf.h are the same minimal stub blob ac79ad0f983d054e3d53930b52a7e91ab2f61817. The exact adjacent notice is lib/src/unicode/LICENSE, blob 2e01e368768a4b992e22f98c05ead747134492a6; it starts with the Unicode/ICU 58+ permission notice and then contains a separate third-party notice section.
+- portable/endian.h blob 70df2c874ca8d510e42a70c8a3ed922ab413482f declares public domain, but also says that where public-domain dedication is not supported it may be considered dual licensed under BSD, MIT and Apache. It does not identify a specific BSD SPDX license or provide an unambiguous single expression. This header is reached from the native unicode.h include chain and is inside the source manifest's graft tree_sitter/core/lib/src.
+
+The Unicode notice's headings for Chinese/Japanese, Lao and Burmese word-break dictionaries, time-zone data, and Google/V8 double-conversion are notice text, not evidence those payloads are part of this compile closure. The inspected native include chain uses ICU UTF macros/types; it does not include those named data payloads. Conversely, the Unicode notice itself is required provenance for the included ICU-derived headers. The WASM musl notice at lib/src/wasm-stdlib/libc/LICENSE (blob c1628e9ac84f927fe791124ec172fb61c760bb9b) describes a source subtree that is grafted into the sdist but not enabled by the declared native macro set; do not attribute musl code to the native wheel solely because its notice is packaged.
+
+### JavaScript grammar wheel native closure
+
+Grammar v0.25.0 setup.py blob 2313a61991f94d40369653c1f6c69fb508d5cb9b declares bindings/python/tree_sitter_javascript/binding.c (blob 18853904f1563be619299fc51ffad86750718315), src/parser.c (blob 94f8c346cda32ef7b22af38bb7ff8c4128af2b61), and conditional src/scanner.c (present; blob 795916dd3203674b50d491b198bd01e70b91031b). The grammar root LICENSE is MIT (blob 4b52d191cead337b11e274b79459a86f1b5a7779). Its src/tree_sitter/parser.h is byte-identical to core lib/src/parser.h (both blob 858107deb9e4a1ffcd2ed5e6ffe98a5fcab3e1f6), so its source provenance is core MIT. No Unicode or WASM libc source enters this grammar extension's declared compile list. A source-only candidate for the grammar extension closure is therefore MIT; this is not an observed wheel metadata result.
+
+### SPDX decision
+
+**Binding/core expression: HOLD — no SPDX expression proposed.** The native closure has at least the core/binding MIT material, ICU-derived Unicode material, and the portable/endian.h public-domain/alternative-license notice. The latter's fallback does not identify the BSD variant, and the compiler's effective macro/include closure is not observed. Do not publish MIT alone, do not infer that all core code is MIT-only, and do not collapse the Unicode notice's unrelated third-party headings into included compiled components. The grammar extension's source-only MIT candidate does not resolve the separate binding/core archive.
+
+### PEP 639 license-files path audit
+
+All four Session 139 binding candidates resolve to exact paths in the pinned binding/core source tree:
+1. LICENSE — binding root, blob fd49b6ecaf742f1252c3f83b93d2b1651ae31411.
+2. tree_sitter/core/lib/LICENSE — core MIT, blob 971b81f9a86c0c91827e225aeac9159a13bfd3c1; retain this provenance path, not the duplicate core root path.
+3. tree_sitter/core/lib/src/unicode/LICENSE — Unicode/ICU notice, blob 2e01e368768a4b992e22f98c05ead747134492a6.
+4. tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE — source-grafted musl/WASM notice, blob c1628e9ac84f927fe791124ec172fb61c760bb9b.
+
+**New gap:** the four-path list omits tree_sitter/core/lib/src/portable/endian.h, which is a compiled include-closure header carrying its own public-domain/alternative-license notice. The source manifest graft includes this header in the sdist, but source inclusion does not prove that its notice is copied to the binary wheel's .dist-info/licenses/. Add this exact path as a candidate PEP 639 License-File entry (or provide a separately reviewed notice file) before any future wheel claim. This is a candidate only; no pyproject or manifest was changed.
+
+Setuptools v84.2.1's reviewed ordering remains: process MANIFEST.in, then add resolved project.license-files paths. The four prior paths are valid exact source paths; explicit MANIFEST include directives remain redundant. The additional endian header path must be evaluated as a License-File payload. project.license-files is shared across sdist and wheel, so the musl notice remains conservative source-sdist notice preservation, not proof of native compilation. Actual License-File metadata and .dist-info/licenses/ members remain unobserved.
+
+### Evidence boundary and disposition
+
+This is an independent source-only path/include/notice audit from the pinned upstream source refs. It does not establish compiler-preprocessed closure, final archive members, or legal approval. The build environment is not pinned and no compiler command lines, preprocessor output, source archive, wheel, package or executable was obtained. **GO: documentation only. HOLD: binding SPDX expression, actual PEP 639 metadata, actual archive membership and any build.** No dependencies, production validators/tests, corpus, integration or hardware artifacts changed.
