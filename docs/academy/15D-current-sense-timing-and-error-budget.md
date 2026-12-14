@@ -17,10 +17,10 @@
 ## 2. Low-side current sample window
 
 PWM period and low-side conduction interval are different quantities. For a given phase and PWM state, define:
-- (t_{LS,on}): actual lower-switch conducting interval for the selected phase/state after the real gate/dead-time sequence; TBD.
-- (t_{blank}): edge blanking interval that excludes switching spikes; TBD.
-- (t_{AFE,recovery}): additional amplifier/filter recovery or settling interval after the relevant switching edge; TBD.
-- (t_{guard}): guard interval before the lower switch ceases conducting; TBD.
+- `t_{LS,on}`: 선택한 상(phase)과 PWM 상태에서 실제 하측 스위치가 도통하는 구간. 게이트·데드타임 시퀀스를 반영해야 하며 현재 TBD.
+- `t_{blank}`: 스위칭 스파이크를 제외하는 에지 블랭킹 구간. 현재 TBD.
+- `t_{AFE,recovery}`: 관련 스위칭 에지 뒤 증폭기·필터가 회복하거나 요구 정확도로 정착하는 추가 구간. 현재 TBD.
+- `t_{guard}`: 하측 스위치 도통이 끝나기 전에 확보하는 가드 구간. 현재 TBD.
 
 For a general interval model, define the valid set rather than blindly subtracting durations:
 
@@ -157,6 +157,31 @@ The terms and fault conditions must be defined by the eventual architecture. Sum
 - false-trip immunity and diagnostic coverage.
 
 AMC1300B's 3-µs signal-delay datum does not fill these terms. TI's low-side/in-line fault-observability statements do not prove a complete independent protection path. No trip latency or safety claim is made.
+
+### 7.1 ADC-mediated software protection path
+
+ADC를 거치는 소프트웨어 보호 경로는 아날로그 비교기 하드웨어 경로와 별도로 계산한다. 한 ADC 경로에서 모든 단계가 실제로 직렬이고 서로 겹치지 않는다고 확인된 경우에만 다음 기호 예산을 사용한다.
+
+\\[
+t_{fault\\rightarrow off,ADC} =
+t_{analog-valid}+t_{sample-wait}+t_{ADC,acq}+t_{ADC,conv}
++t_{IRQ}+t_{schedule}+t_{detect}+t_{PWM-trip}
++t_{driver}+t_{switch,off}
+\\]
+
+- `t_{analog-valid}`: 고장 시작부터 센서·AFE·필터 출력이 ADC 입력에서 판정에 필요한 유효 조건을 만족할 때까지. 내부 아날로그 효과가 겹치면 단순 합산하지 않고 전체 응답으로 평가한다.
+- `t_{sample-wait}`: 유효 신호가 된 뒤 실제 SOC/트리거가 샘플을 시작할 때까지의 대기. PWM 위상, 트리거 정책, 놓친 SOC 및 우선순위에 따라 달라진다.
+- `t_{ADC,acq}`, `t_{ADC,conv}`: 각각 획득(aperture)과 변환 시간. F280039C Ch16 설정과 실제 소스 임피던스가 승인되기 전까지 TBD.
+- `t_{IRQ}`, `t_{schedule}`: 인터럽트 진입 지연과 감지 코드가 실행될 때까지의 스케줄 대기.
+- `t_{detect}`: 소프트웨어 임계값·상태 판정 실행 시간.
+- `t_{PWM-trip}`: 소프트웨어 판정 이후 PWM trip/출력 비활성화가 실제 출력 핀에 반영될 때까지.
+- `t_{driver}`, `t_{switch,off}`: 실제 게이트 드라이버 전파와 스위치 turn-off 시간. 정확한 부품과 전기적 조건이 필요하다.
+
+**읽기:** 고장 발생부터 아날로그 신호가 유효해지는 시간, 다음 샘플을 기다리는 시간, ADC 획득·변환, 인터럽트·스케줄링, 소프트웨어 판정, PWM 차단, 드라이버 전파, 스위치 차단을 구분한다. 모든 항은 시간 단위(예: s 또는 µs)를 동일하게 맞춘다. 샘플 누락이나 다음 PWM 주기 대기가 가능한 구조라면 그 최악 조건을 별도로 포함한다. 중첩되는 아날로그 효과나 병렬 실행 시간을 무조건 더하지 않는다.
+
+아날로그 비교기 하드웨어 경로는 ADC 획득·변환·인터럽트·소프트웨어 판정 항을 포함하지 않는다. 그 경로의 비교기 입력 유효화, 비교기 전파, 래치/로직, 게이트 비활성화, 드라이버 전파 및 스위치 차단을 별도 경로로 계산한다. ADC 경로와 비교기 경로를 한 식에 섞거나 두 경로의 지연을 합산하지 않는다. 두 경로가 병렬로 존재할 때 시스템 응답은 실제 fault arbitration 및 안전 동작 정의에 따라 평가한다. 단순히 두 지연의 합이나 임의의 최솟값으로 대체하지 않는다.
+
+**Disposition:** 모든 위 시간 항은 TBD이며 이 식은 분해용 기호 정의일 뿐이다. ADC 설정, 샘플링 주기, 인터럽트 우선순위, comparator, gate driver, switch 또는 보호 성능을 선택·보증하지 않는다.
 
 ## 8. Fill-in parameter register
 
