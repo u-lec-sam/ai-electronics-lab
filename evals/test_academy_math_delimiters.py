@@ -12,6 +12,7 @@ ADC_LESSONS = (
     ROOT / "docs/academy/15A-adc-sampling-and-conversion-foundations.md",
     ROOT / "docs/academy/15B-adc-aperture-skew-budget-workbook.md",
     ROOT / "docs/academy/15C-adc-source-settling-and-error-budget.md",
+    ROOT / "docs/academy/15D-current-sense-timing-and-error-budget.md",
 )
 BACKTICK = chr(96)
 
@@ -111,6 +112,18 @@ class AcademyMathDelimiterTests(unittest.TestCase):
                     scan_math_delimiters(path.read_text(encoding="utf-8")),
                     [],
                 )
+
+    def test_15d_current_sense_worksheet_has_balanced_math_delimiters(self):
+        path = ROOT / "docs/academy/15D-current-sense-timing-and-error-budget.md"
+        self.assertEqual(scan_math_delimiters(path.read_text(encoding="utf-8")), [])
+
+    def test_15d_keeps_adc_and_comparator_protection_paths_distinct(self):
+        path = ROOT / "docs/academy/15D-current-sense-timing-and-error-budget.md"
+        source = path.read_text(encoding="utf-8")
+        for token in ("t_{fault\\\\rightarrow off,ADC}", "t_{ADC,acq}", "t_{ADC,conv}",
+                      "t_{IRQ}", "t_{schedule}", "t_{detect}", "t_{PWM-trip}",
+                      "아날로그 비교기 하드웨어 경로", "모든 항은 시간 단위"):
+            self.assertIn(token, source)
 
     def test_valid_inline_and_display_math(self):
         self.assertEqual(scan_math_delimiters("Inline \\(x+y\\).\n\\[x=y\\]"), [])
