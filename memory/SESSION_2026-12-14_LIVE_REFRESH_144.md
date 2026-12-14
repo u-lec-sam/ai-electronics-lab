@@ -77,3 +77,15 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## Terminal closeout
 
 Documentation-only Session 144 updates are committed to PR #3 only. Final closeout must re-fetch branch head, all six changed files and Blob SHAs, PR #3/#4, main, all 11 refs, and exact-SHA Push/PR workflows. Inspect each surfaced Jobs endpoint once; no polling and no CI transfer.
+
+## Final terminal closeout — Session 144
+
+- Documentation commit before closeout: 2cb2b41b798b1e6874ea4968def1396a8757a4d4; parent ca21632a378cb374ee5fd96d9a729ec8eb58c5cc; tree bb40f321cd73d1ad4824da4a32b1d67963a7831b. PR #3 branch only.
+- Final branch was re-fetched and matched PR #3 head 2cb2b41b798b1e6874ea4968def1396a8757a4d4. PR #3 Open/Draft/Unmerged, 2,530 ahead / 6 behind main; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 7 behind; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- All 11 refs re-fetched. Work branch is now 2cb2b41b798b1e6874ea4968def1396a8757a4d4; the other ten refs remain: dc72d8c1d3f626fb28b303845f7c8e6355bc22f1; 0c50c282c03764f99cd58bf3c2481e846b3f221a; 9ace4635a2d06342aae4f9f231ecd66034dc73c4; 0dd9c49f46c0244023503c7f8b80c5c7482904b9; d31dccc67241b75c342a78262ec01ecf9b7d3584; 72c7e217c896f919fbdaca9e10bdfae1e4e8acad; e24134876728467a15a8d512511eb3c2ee1813e5; 2c5d27655a848e5d86d4ef4da486dd7a662ecd1d; ec2845ae7623f53ddba8d70fa2d138dda625c9e2; d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- Re-fetched active Blob SHAs at 2cb2b41b798b1e6874ea4968def1396a8757a4d4: parser assurance 6cc1de98f6a093b1be9f3a015dcd9c0077320918; project state 0b16223bfa73ddce5897620c51b6589740564f15; recursive improvement 583885181f254946b6870a48f54328cb1cc6c6a4; dashboard 420e5b508fa6e35c63a39a50d4aef8a41d098818; Session 144 log 4ea6ea97a06b734d0c49b4cdc1df62c165760bd4; next prompt 144 396074373b36cad0f18c24b391503c0f278851b2.
+- Exact-SHA Push electronics-lab-ci run 49215912201: IN_PROGRESS at one-time lookup; Jobs inspected once: 5/9 completed SUCCESS (qrr-runtime-probe, rk4-crosscheck-probe, kicad, pwr-model-validation, lian-regression), 4/9 IN_PROGRESS (resistive-zero-event-probe, scaffold, post-qrr-test-slice, resistive-zero-event-mna-compare).
+- Exact-SHA PR electronics-lab-ci run 49215918269: IN_PROGRESS; Jobs inspected once: 3/9 completed SUCCESS (qrr-runtime-probe, pwr-model-validation, kicad), 6/9 IN_PROGRESS (post-qrr-test-slice, scaffold, resistive-zero-event-probe, rk4-crosscheck-probe, resistive-zero-event-mna-compare, lian-regression).
+- Exact-SHA PR parser-prototype run 49215918279: COMPLETED/SUCCESS; Jobs inspected once, 1/1 success.
+- Combined commit status contexts: 0. Overall CI at 2cb2b41b798b1e6874ea4968def1396a8757a4d4 remains PENDING. No polling; no CI transferred from prior SHA. Jobs were inspected once each.
+- This terminal closeout is a further docs-only commit; final exact-SHA CI must be inspected on its resulting new HEAD, without polling.
