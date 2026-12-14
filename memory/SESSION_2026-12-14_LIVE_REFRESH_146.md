@@ -94,3 +94,15 @@ SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 ca
 ## Terminal closeout
 
 Session 146 source review is complete. Documentation updates are committed on PR #3 only. Re-fetch changed files and exact Blob SHAs; refresh all refs, main, PR #3/#4 and exact-SHA CI. Inspect each exact-SHA Push/PR workflow Jobs endpoint once if a run exists. No polling and no CI transfer across SHAs.
+
+
+## Final terminal closeout — Session 146
+
+- Documentation commit: 1fa2a0c9066928db7f799c6d059118c69529d524; parent 7a88623ee7228d0339cb060b91fc4b23deca9e1c; tree 46ce96a854d2cf5392d1f3cde965886035c21deb. PR #3 work branch only. Six files changed: parser assurance, project state, recursive improvement, dashboard, Session 146 log and next-task prompt.
+- Re-fetched all six files at documentation commit. Blob SHAs: parser assurance b9101ca4e7c5a9e118c923e55b08133df0dc3205; project state 221b365c7dddbfdb79b32c695f6b569b4c073a2f; recursive improvement 214016dece1678abb591324ad4b82375965ba26b; dashboard 99f63a91f3d76c566fdbb548e214d75dc2bfd8b1; Session 146 log 56a8ef4f8e1b26c8acd1ac0fb4598020a2ea3417; next prompt 146 d43c581fb7ecbbcca10fb67004e65a2d03135d54.
+- At documentation commit, PR #3 Open/Draft/Unmerged, 2,535 ahead / 6 behind main, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 Open/Draft/Unmerged, head e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 7 behind, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2. All 11 refs refreshed; only PR #3 work branch advanced.
+- Exact-SHA Push electronics-lab-ci run 49227427932: IN_PROGRESS at one-time lookup; Jobs inspected once, 9/9 IN_PROGRESS.
+- Exact-SHA PR electronics-lab-ci run 49227433183: QUEUED at one-time lookup; Jobs inspected once, 8/9 IN_PROGRESS and post-qrr-test-slice QUEUED.
+- Exact-SHA PR parser-prototype run 49227433174: IN_PROGRESS at one-time lookup; Jobs inspected once, 1/1 tree-sitter-prototype IN_PROGRESS.
+- No polling; no CI transferred from parent or another SHA. CI for this documentation commit was not complete at one-time inspection. This final closeout commit creates a new SHA; its exact-SHA workflows must be inspected once and reported separately.
+- All engineering and safety gates remain unchanged. SPDX HOLD; archive/package metadata NOT OBSERVED. L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.

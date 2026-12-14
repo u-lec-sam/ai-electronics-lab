@@ -2248,3 +2248,11 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - This source subset is outside the py-tree-sitter native extension compile closure but is used by Tree-sitter Wasm targets. Do not call it unused or native-compiled.
 - ICU_SHA and README identify ICU commit 552b01f61127d30d6589aa4bf99468224979b661. README explicitly directs copying the full icu4c/LICENSE; local and upstream license files are byte-identical. Three header comparisons show utf16 byte-identical and only formatting/comment differences in utf8/umachine. The broad third-party catalogue is intentionally preserved, but does not prove the listed datasets/components are in the three-header subset.
 - Source-only; no package/archive/wheel/executable downloads, install/build/test, config/dependency/validator/test/corpus or hardware changes. SPDX/LicenseRef HOLD; artifacts NOT OBSERVED; L1/L2 only, host rendering/mobile touch NOT VERIFIED.
+
+
+### Session 146 terminal closeout
+
+- PR #3 documentation commit 1fa2a0c9066928db7f799c6d059118c69529d524 (parent 7a88623ee7228d0339cb060b91fc4b23deca9e1c), six documentation files only.
+- Exact-SHA Push run 49227427932 IN_PROGRESS (9/9 jobs IN_PROGRESS); PR electronics-lab-ci run 49227433183 QUEUED (8/9 IN_PROGRESS, 1 queued); PR parser-prototype run 49227433174 IN_PROGRESS (1/1). Jobs inspected once; no polling; no CI transfer.
+- Main d273b9be56a63566d9a2f684760cdd34ed0b7da2. PR #3 Open/Draft/Unmerged, 2,535 ahead / 6 behind. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind.
+- wasi-libc 29-file allowlist traces to wasi-libc revision 161b3195fc2558d2b1ba3eb9ffae3b2b47407623; musl COPYRIGHT alone is not proven complete for wasi-libc changes. ICU full LICENSE copy is confirmed intentional at ICU revision 552b01f61127d30d6589aa4bf99468224979b661; broad third-party catalogue does not prove those components occur in the three-header subset. SPDX HOLD; artifacts NOT OBSERVED.
