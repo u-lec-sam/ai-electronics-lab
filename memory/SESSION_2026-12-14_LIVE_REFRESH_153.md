@@ -71,3 +71,12 @@ NO-CHARGE / NO STACK / NO POWER. No physical work, local-device access, external
 
 ## Terminal closeout
 After the single commit, re-fetch all ten changed paths and commit metadata; inspect exact-final-SHA Push/PR workflows and each available Jobs endpoint once. No polling. Do not transfer starting-SHA CI results to the final SHA.
+
+
+## Exact-SHA CI observation — documentation commit 9c9959d514f122462110e7befcb281d9c90253a9
+
+Each workflow listing was requested once and each returned Jobs endpoint was inspected once; no polling:
+- Push electronics-lab-ci run 49261035470: IN_PROGRESS at inspection. Completed jobs: pwr-model-validation SUCCESS, lian-regression SUCCESS, qrr-runtime-probe SUCCESS. scaffold, post-qrr-test-slice, resistive-zero-event-probe, rk4-crosscheck-probe, kicad and resistive-zero-event-mna-compare were IN_PROGRESS.
+- PR electronics-lab-ci run 49261048653: IN_PROGRESS. Completed jobs: pwr-model-validation SUCCESS, lian-regression SUCCESS. scaffold, post-qrr-test-slice, resistive-zero-event-probe, kicad, qrr-runtime-probe, resistive-zero-event-mna-compare and rk4-crosscheck-probe were IN_PROGRESS.
+- PR parser-prototype run 49261048698: IN_PROGRESS; tree-sitter-prototype IN_PROGRESS.
+- No failed job was present at this one-time observation. No conclusion is claimed. These run states apply only to SHA 9c9959d514f122462110e7befcb281d9c90253a9; no polling or transfer to a later SHA.
