@@ -94,3 +94,14 @@ The six updated files and continuation prompt were written to PR #3 only. Exact 
   - session record before this addendum `e6a31d12ffe653ee4167ee08eaa3d6e168cd12f3`.
 - Exact-SHA CI on `f0f95544c7a4b8299a271c4adab0ec2432870a17`: Push electronics-lab-ci run `49268349176` IN_PROGRESS; PR electronics-lab-ci run `49268358515` QUEUED; PR parser-prototype run `49268358662` SUCCESS (1/1). Jobs endpoint inspected once for each run. Push had 2/9 jobs complete success and 7/9 in progress; PR electronics had 1/9 success and 8/9 in progress; parser prototype 1/1 success. Combined commit status endpoint returned zero contexts. No polling; do not claim the in-progress workflows passed.
 - This addendum itself is a new docs-only commit; its exact new HEAD and its own exact-SHA workflow/Jobs state must be inspected once separately. No result transfers from `f0f9554...`.
+
+
+## Late source-syntax correction — 15D display-math escape
+
+- During final source re-read at `243c17ec3ec25e9d0700d801a0510140386699ec`, detected that the newly added ADC-path display equation had doubled backslashes around `\[`, `\]` and `\rightarrow`. The existing delimiter scanner correctly treats doubled backslashes as escaped literals, so the initial regression would not have caught this malformed math block.
+- Corrected the equation to single Markdown math delimiters and a single `\rightarrow` command.
+- Strengthened `evals/test_academy_math_delimiters.py` to reject doubled display-math delimiters in 15D as well as scan delimiter balance.
+- Corrected worksheet Blob: `df8ffdeee912a121907aea6c7e10ae85cebdcda5` (commit `847802d9593ca6e1016bb66434b4388f2b350e43`).
+- Corrected regression Blob: `4dcc8fa061e97e6f8fbd2dda2ca58a840836baf5` (commit `86532e5e3b185d0bd9fc24de9f678f98d6ea34c6`).
+- Exact-SHA workflow query for `243c17ec3ec25e9d0700d801a0510140386699ec` returned no Push or PR runs; combined status returned zero contexts. No Jobs endpoint was available. No result is inferred for that SHA.
+- The current branch has moved to `86532e5e3b185d0bd9fc24de9f678f98d6ea34c6`; this session-record update is another documentation commit and must receive its own one-time exact-SHA CI inspection. Do not transfer earlier runs.
