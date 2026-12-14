@@ -159,3 +159,8 @@ These are source interpretation and contract-gap findings only. No phase placeme
 ## Session 152 — Academy traceability update (2026-12-14)
 
 Current-sense study now separates: (a) logical symbol pins vs physical package terminal geometry; (b) force-current path vs inner Kelvin sense pair; (c) AMC1300B GND1 separate trace to INN-side outer lead; (d) low-side sampling-window and fault-coverage trade-offs vs in-line continuous sensing and common-mode burden; (e) AEL assumptions vs manufacturer ratings. The current RSH_U/V/W capture is inline-like in its phase-series abstraction only, not a validated inverter placement. Exact shunt manufacturer/MPN/drawing absent; no physical terminal assignment or topology is released. Academy example uses 16 kHz only as AEL_ASSUMPTION (62.5 µs PWM period); usable low-side sample window remains TBD.
+## Session 153 — current-sense traceability addendum (2026-12-14)
+
+Academy Ch.15 current-sensing traceability now keeps five distinct contracts visible: (1) physical shunt force-current path and inner Kelvin measurement pair; (2) AMC1300B's relational GND1 reference to the INN-side outer lead, requiring a separate trace; (3) low-side switch-ON sampling window versus in-line continuous phase-current observation; (4) steady-state input common-mode range versus transient CMTI; and (5) measured-current observability versus independent hardware protection latency. The 16-kHz PWM period (62.5 µs) is an AEL_ASSUMPTION and not a low-side aperture or ADC acquisition time.
+
+No exact shunt package exists in the repository, so no physical terminal number is mapped. The Academy remains evidence/traceability only; no topology, ground tie, component value, ADC timing or hardware validation is approved.

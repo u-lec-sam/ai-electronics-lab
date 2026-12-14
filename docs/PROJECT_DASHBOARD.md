@@ -2320,3 +2320,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 ## Session 152 dashboard update (2026-12-14)
 
 **Current blocker:** RSH_U/V/W remain logical four-terminal shunt symbols (5 mΩ/2 W AEL_ASSUMPTION), with no manufacturer, exact MPN, datasheet, physical terminal drawing, footprint or thermal/pulse rating. AMC1300B GND1-to-INN-side outer lead cannot be assigned. The phase-series symbol is inline-like but not a verified inverter placement; no low-side shunt is captured. TI SLYT762 trade-offs documented; no topology selected. No CAD/BOM/PCB/validator or ground changes. Gate-driver BLOCKED; ADC Ch16 OPEN; OPAx320 Rev.G BLOCKED. NO CHARGE / NO STACK / NO POWER.
+## Session 153 dashboard update (2026-12-14)
+
+**Current focus:** source-backed current-sense contract closure. Live PR #3 HEAD at session start was f9e9f5723ee9800a0ce5505e6a4a91097bce2d58; exact-SHA Push CI 9/9, PR CI 9/9, parser-prototype 1/1 succeeded. All 11 refs refreshed; PR #3/#4 remain Open/Draft/Unmerged.
+
+**Current blocker:** RSH_U/V/W remain logical four-terminal placeholders (5 mΩ / 2 W AEL_ASSUMPTION) with no manufacturer, exact MPN, physical drawing, footprint, thermal/pulse/TCR data or BOM inclusion. TI AMC1300B relational rule is known (inner INP/INN leads; separate GND1 trace to INN-side outer lead), but no physical terminal number can be assigned. The 16-kHz PWM period is 62.5 µs; low-side usable sample window is modulation/switch-state dependent and TBD. AMC1300B CMTI, operating common-mode range and 3-µs signal-delay condition are separate quantities, not total protection evidence.
+
+No low-side/in-line/DC-link topology selected. Gate-driver exact MPN BLOCKED; ISO7741F remains an isolator only. ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; CTRL-02 GND count 13. No CAD, BOM, PCB, validator, ground, ADC or firmware changes. NO-CHARGE / NO STACK / NO POWER.

@@ -482,3 +482,10 @@ Re-fetched native CTRL-03 confirms RSH_U/V/W are custom logical four-terminal sy
 Acceptance gate remains: obtain the exact shunt manufacturer's four-terminal package drawing and electrical/thermal/pulse data; map each force/Kelvin terminal by physical drawing; then prove the AMC1300B INN-side outer-lead GND1 reference. Until then do not modify CAD, validator, net labels or ground domains. The 5 mΩ/2 W is a modelling assumption, not an orderable candidate.
 
 No CAD/PCB/BOM/validator changes. NO STACK / NO POWER.
+## Session 153 — native capture source-contract addendum (2026-12-14)
+
+Re-fetched CTRL-03 child sheet at current start HEAD: Blob 587145e424de7bc4075516bf0af03cb3151755d8. RSH_U/V/W still instantiate only the custom AEL_AFE:SHUNT_4T logical symbol; pin 1 PHASE_IN, 2 PHASE_OUT, 3 KELVIN_P, 4 KELVIN_N; value retains “5 mOhm / 2W logical Kelvin shunt candidate; MPN/thermal/footprint TBD”; all three remain in_bom=no, on_board=no, blank footprint and no datasheet. The complete PR #3 HEAD tree contains 475 entries and no path whose name identifies a shunt, RSH or current-sense vendor/datasheet artifact. This tree check supplements, but does not replace, the file-content audit.
+
+TI SBAS895D Rev.D specifies a relational terminal mapping (inner leads for INP/INN; INN-side outer lead for a separate GND1 trace); it does not number terminals of the unspecified AEL resistor. No numbered terminal map can be entered into the native schematic until an exact manufacturer's drawing is added. No capture/validator/ground changes made.
+
+The 16-kHz PWM period remains 62.5 µs by AEL_ASSUMPTION only. The actual low-side ON/sample interval is modulation- and switching-state-dependent and is not derivable from PWM period alone. AMC1300B's 3-µs maximum signal-delay condition is not the total fault-to-gate-off latency. ADC acquisition, OPA320 settling, filter recovery and independent protection path remain distinct open items. NO STACK / NO POWER.

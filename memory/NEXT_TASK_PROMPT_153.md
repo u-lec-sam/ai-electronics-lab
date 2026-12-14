@@ -1,0 +1,20 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-14_LIVE_REFRESH_153.md, including terminal closeout, and memory/NEXT_TASK_PROMPT_153.md. Refresh actual PR #3 work-branch HEAD, all 11 refs, main, PR #3/#4, active document Blob SHAs and exact-SHA Push/PR CI. Never assume the recorded HEAD remains current.
+
+Session 153 established:
+- Full PR #3 tree at starting HEAD f9e9f5723ee9800a0ce5505e6a4a91097bce2d58 has 475 entries and no shunt/RSH/current-sense vendor/datasheet path. Native CTRL-03 sheet remains Blob 587145e424de7bc4075516bf0af03cb3151755d8. RSH_U/V/W are logical four-terminal placeholders only; pins 1=PHASE_IN, 2=PHASE_OUT, 3=KELVIN_P, 4=KELVIN_N; 5-mΩ/2-W AEL_ASSUMPTION; no MPN, drawing, datasheet, footprint, BOM inclusion or board placement.
+- TI AMC1300 SBAS895D Rev.D §6/Table 6-1 maps IC pins 2=INP, 3=INN, 4=GND1 and requires a DC path from INP or INN to GND1. §9.2.2/§10/Fig.10-1 requires inner shunt leads for INP/INN and a separate GND1 trace to the outer lead on the INN side. TI does not assign numeric terminals to an unspecified shunt; physical mapping remains BLOCKED.
+- AMC1300B normal operating common-mode range (SBAS895D §7.3) is distinct from its 100-kV/µs minimum CMTI. Its 3-µs maximum signal-delay condition is one analog-chain datum, not total overcurrent-to-gate-off latency.
+- TI SLYT762 supports low-side switch-ON-only/discontinuous current observation versus in-line continuous phase current and high common-mode/CMRR burden. It distinguishes shoot-through observability and phase-to-GND / phase-to-phase fault observation. These are not independent protection proof.
+- AEL 16-kHz PWM period = 62.5 µs only; actual low-side sampling window depends on modulation/duty/dead-time/minimum pulse/blanking and is TBD. Shunt thermal/pulse/TCR/derating and OPA320/filter/ADC acquisition/settling remain separate open gates.
+- No topology or shunt selected. Exact gate-driver MPN remains BLOCKED; ISO7741F is a digital isolator only. Preserve AMC1300B/AMC1311B suffix and stock distinction, ADC Ch16 OPEN / NOT SIGNED OFF, OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN, field/MCU ground separation, CTRL-02 GND count 13, malformed/restoration commits, NO-CHARGE / NO STACK / NO POWER.
+
+Next no-hardware tasks:
+1. Continue only source-backed research if a primary source or exact manufacturer shunt drawing becomes available in the repository; do not select a guessed shunt.
+2. Build a parameterized, explicitly AEL_ASSUMPTION-only current-sense timing/error worksheet if useful: modulation-dependent low-side ON window, dead time, blanking, AFE settling, ADC acquisition, offset/gain/TCR and sample scheduling. Keep all unknowns symbolic/TBD; do not invent motor envelope.
+3. Reconcile AMC1300B separate GND1-to-INN-side outer-lead contract with the existing strict netlist validator without changing any net until exact shunt geometry and phase placement are known. Do not weaken validator.
+4. Keep protection observability separate from independent comparator/trip/latch/gate-disable latency and switch SCWT. Gate-driver exact MPN remains blocked unless exact primary-source candidate for 380/650-V bus appears.
+5. Preserve all existing ADC, OPAx320, AMC1311B divider/reference, supply, isolation and safety gates.
+
+Update only PR #3 branch. Re-fetch all changed files and report exact Blob SHAs. Inspect exact-SHA Push/PR workflows and each available Jobs endpoint once; no polling and no CI transfer across SHAs. PR #3/#4 remain Open/Draft/Unmerged. No merge/rebase/force-push/delete. No physical work, local-device access, external contact, assembly, routing, energization, motor drive, flashing or HIL. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering/mobile touch NOT VERIFIED.
