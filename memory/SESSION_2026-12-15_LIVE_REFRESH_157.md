@@ -73,11 +73,12 @@ This record and its continuation prompt are added to PR #3 only. Their commit(s)
 
 ## Terminal closeout — final Session 157 refresh
 
-- Added this session record in commit `bbfd295a9ca1222f9797837b71faa78df7da4883`; added `memory/NEXT_TASK_PROMPT_157.md` in subsequent commit `941ab0bf507582172071254af99b357812f4f0d0`.
-- The next prompt was re-fetched from the branch; Blob `23f9f7ba832470bc1eb35f583c1d2a37a5999edc`.
-- After both additions, PR #3 branch ref was refreshed: HEAD `941ab0bf507582172071254af99b357812f4f0d0`. PR #3 metadata still Open / Draft / Unmerged. main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #4 remains Open / Draft / Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`.
-- The post-write compare and PR metadata refresh were performed; final ahead/behind and merge-base values are to be recorded from the terminal refresh output for this HEAD. No merge/rebase/force-push/delete.
-- Exact-final-HEAD workflow lookup for `941ab0bf507582172071254af99b357812f4f0d0`: Push event returned **no workflow runs**; pull_request event returned **no workflow runs**. No Jobs endpoints were available. Combined status result is not inferred from earlier SHA runs. Do not transfer the three successful starting-HEAD runs to this final documentation SHA.
-- The two new files were re-fetched from the PR #3 branch after writes. Final Blob SHAs are recorded by the terminal re-fetch: session record Blob (this file) and next prompt Blob `23f9f7ba832470bc1eb35f583c1d2a37a5999edc`. The session-record Blob must be taken from the terminal fetch after this addendum commit.
+- Session record initially added in commit `bbfd295a9ca1222f9797837b71faa78df7da4883`; next prompt added in commit `941ab0bf507582172071254af99b357812f4f0d0`.
+- Next prompt final pre-closeout Blob: `ba74c62e229f6e7a69ac042b65d26695829ae4e5`.
+- The first post-write refresh at HEAD `941ab0bf507582172071254af99b357812f4f0d0` showed PR #3 Open/Draft/Unmerged; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`; PR #4 Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`.
+- A subsequent closeout commit `1d0869f2ef1c0e3585cc44ba5d2c94570361825e` produced final pre-correction PR #3 HEAD `1d0869f2ef1c0e3585cc44ba5d2c94570361825e`; PR #3 metadata 2,593 commits / 446 changed files, Open/Draft/Unmerged. Compare against main: 2,593 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. Main unchanged. PR #4 unchanged.
+- Exact SHA `1d0869f2ef1c0e3585cc44ba5d2c94570361825e`: Push electronics-lab-ci run `49412598631` was pending; its Jobs endpoint was inspected once and returned an empty job list. Pull-request event returned no workflow runs; combined status returned zero contexts. No polling and no result transfer from the starting SHA.
+- Re-fetch after that closeout commit returned session record Blob `ac1b6f4201171188d259aa55ea4f9bc8299b168f` and next prompt Blob `ba74c62e229f6e7a69ac042b65d26695829ae4e5`.
+- This record is being corrected for the one-time Jobs lookup and exact pre-correction SHA state. The correction itself creates a new exact HEAD; its Push/PR workflow and any available Jobs endpoint must be inspected once. Do not transfer run `49412598631` or any earlier result to the correction SHA.
 - No engineering worksheet, regression source, source register, exact-part review, netlist validator, CAD, firmware or hardware files were changed in Session 157.
 - PR #3/#4 remain Open / Draft / Unmerged. NO-CHARGE / NO STACK / NO POWER. No physical work, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test. Host rendering/mobile touch NOT VERIFIED.
