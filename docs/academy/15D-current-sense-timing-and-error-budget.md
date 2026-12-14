@@ -224,3 +224,10 @@ This is a logical pin-to-net contract. It does **not** prove that GND1 is physic
 - [ ] Exact gate-driver electrical contract and default-off/trip behavior source-backed.
 
 **Disposition:** all unknown values remain TBD; no shunt, topology, filter, ADC setting, ground connection or protection design selected. ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; exact gate-driver MPN BLOCKED. NO-CHARGE / NO STACK / NO POWER.
+
+
+## 11. Manufacturer candidate evidence update — not a design selection (2026-12-15)
+
+Bourns CSS2H-2512 datasheet now provides a candidate four-terminal current-sense geometry: outer current pads I_A/I_B and two inner sense terminals. Its 5.0-mΩ K-alloy variant is listed at 2.5 W at 70°C terminal temperature; the ordering key yields candidate code CSS2H-2512K-5L00J (±5%), while the ±1% CSS2H-2512K-5L00F is footnoted as available upon request. Datasheet: https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf.
+
+The manufacturer drawing does not give numeric pad numbers or identify positive/negative sense-pad polarity. The exact constructed code's orderability/stock, repetitive pulse SOA, board-level thermal path and suitability for AEL current/fault conditions are not established. The 5-mΩ / 2-W entry above remains AEL_ASSUMPTION; do not replace it with the 2.5-W candidate rating or assign physical RSH pins. The AMC1300B INP/INN inner-lead polarity and separate GND1 trace to the INN-side outer lead remain BLOCKED pending selected orientation and a complete physical-terminal contract. No net, symbol, footprint, BOM or PCB change.

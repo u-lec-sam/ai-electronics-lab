@@ -573,3 +573,12 @@ The exact-head KiCad netlist for U201–U203 shows EN1 (DW-16 pin 7) tied to MCU
 ## 2026-12-07 — direction-aware ISO7741F enable interpretation
 
 For ISO7741 (3 forward + 1 reverse), TI SLLSEP4K Rev.K Table 4-1 assigns EN1 to side-1 outputs (the reverse OUTD channel) and EN2 to side-2 outputs (the three forward OUTA/B/C channels). The current exact-head netlist ties EN1 and EN2 LOW on U201–U203. Thus both output banks are Hi-Z when their respective supplies are valid; this also disables the reverse fault-return channel, not only the PWM outputs. F-suffix default LOW applies to the enabled output state under the specified input/power-loss conditions and does not replace the EN-low Hi-Z behavior. If VCCO is unpowered, output is undetermined. Do not treat this as safe-off or a functioning fault-reporting path. See AEL-002_CTRL02_FAILSAFE_CONTRACT.md.
+
+
+## 2026-12-15 — UCC21520 candidate family and safe-off evidence boundary
+
+The project source register now identifies TI UCC21520/UCC21520A as a genuine isolated dual-channel gate-driver candidate family, distinct from the ISO7741F digital isolator. TI datasheet SLUSCJ9F Rev.F identifies active DW-16 orderables UCC21520DWR (8-V output UVLO version) and UCC21520ADWR (5-V output UVLO version); non-reel DW/ADW orderables are obsolete. The family specifies 4-A source / 6-A sink peak output, 3–18-V VCCI, up to 25-V output bias, minimum CMTI >125 V/ns and 5.7-kVrms isolation withstand. These are component-level datasheet facts, not proof of suitability for the AEL 380/650-V bus or a complete safe-off path.
+
+Do not infer a final gate-driver selection or phase allocation. The exact power-switch technology and MPN, Qg at the selected gate voltage, gate resistance, switching frequency, thermal loss, isolated supply source/sequencing, insulation working voltage and coordination, creepage/clearance, bus transient, fault output/latch, independent inhibit, SCWT and verified default-off state remain open. DISABLE-high and the datasheet's primary-side-failure behavior must be evaluated in the complete supply/fault architecture; neither replaces system-level validation. No schematic, footprint, BOM or firmware update is authorized by this candidate review.
+
+Primary source: https://www.ti.com/lit/ds/symlink/ucc21520.pdf (SLUSCJ9F Rev.F, revised 2024-11); TI package option addendum dated 2026-02-06.
