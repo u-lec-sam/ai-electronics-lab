@@ -2140,3 +2140,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Last complete dashboard/state/closeout/operator-loop checkpoint commit: 23f147754f63e9af81784bf227ae2f2b85ad42bb.
 - At that exact SHA, Push run 47731555090 was pending and the exact PR-event lookup returned no run. Both were inspected once; no polling. The prior parent 1957308ee8c53e9caed448506e397735879cda29 had Push 47728950627 and PR 47728956804 success 9/9 each.
 - Refresh the branch ref before doing any new work; this record is a checkpoint, not an instruction to assume the branch has not advanced.
+
+
+## 2026-12-14 — Session 138 parser packaging assurance checkpoint
+
+- Live parser source-build assurance remains **SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED**. Session 138 independently reviewed exact pinned source manifests, setuptools v84.2.1 package/license selection behavior, current PEP 639/pyproject/wheel rules and SLSA Provenance v1.2/in-toto Statement v1 semantics.
+- Core root and lib MIT notices remain omitted by the current py-tree-sitter manifest; explicit include + PEP 639 license-files remediation is proposed only. The binding's SPDX expression is deliberately unresolved until source-sdist vs wheel license scope is audited.
+- Grammar queries are copied by custom Build.run into build_lib; package_data key alone does not include them because queries is not a discovered regular package. Actual wheel archive membership remains HOLD.
+- SLSA schema mapping distinguishes generic Statement optional predicate from SLSA Build L1 required fields; no predicate generated and no SLSA level claimed.
+- No downloads/build/install/test/dependency change/production validator or test modification/integration/corpus expansion. NO-CHARGE / NO STACK / NO POWER. Host rendering/mobile touch NOT VERIFIED. Electrical design gates remain unchanged.

@@ -215,13 +215,13 @@ For each wheel:
 
 ## 7. in-toto / SLSA provenance and independent verification
 
-Produce an in-toto Statement v1 with a SLSA Provenance v1 predicate. This is a format requirement, **not a claim of any SLSA Build level**. Use the exact envelope identifiers `_type="https://in-toto.io/Statement/v1"` and `predicateType="https://slsa.dev/provenance/v1"`. The statement's top-level `subject` identifies each exact output wheel by filename and cryptographic digest. The predicate must contain `buildDefinition` and `runDetails`; `buildDefinition` must contain `buildType` and `externalParameters`; `runDetails` must contain `builder`, whose `id` identifies the trusted build platform. The approved SLSA v1.2 Build track defines L1, L2 and L3; do not import the older SLSA 1–4 numbering.
+Produce an in-toto Statement v1 with a SLSA Provenance v1 predicate. This is a format requirement, **not a claim of any SLSA Build level**. Use the exact envelope identifiers `_type="https://in-toto.io/Statement/v1"` and `predicateType="https://slsa.dev/provenance/v1"`. The statement's top-level `subject` identifies each intended output artifact by name and cryptographic digest (normally the wheel; a detached SBOM is also a subject if it is deliberately emitted as a build output). The predicate must contain `buildDefinition` and `runDetails`; `buildDefinition` must contain `buildType` and `externalParameters`; `runDetails` must contain `builder`, whose `id` identifies the trusted build platform. The approved SLSA v1.2 Build track defines L1, L2 and L3; do not import the older SLSA 1–4 numbering.
 - `buildDefinition.buildType`: a stable versioned TypeURI for the repository-owned build procedure. Its resolvable specification should describe the process, schema for external/internal parameters, invocation procedure and a complete example.
 - `buildDefinition.externalParameters`: only the actual top-level values supplied by an external caller/tenant that affect the build (for example repository URI/ref, requested package versions, target choice and caller-supplied build options). These values are untrusted and must be verified downstream. Do not put derived digests/tool versions here merely because they are important; record resolved source commits and dependency digests in `resolvedDependencies`. Include every external influence for L3.
 - `buildDefinition.internalParameters`: optional platform-controlled top-level parameters. Actual platform-derived values belong here only when they are genuinely controlled by the builder platform; this is not a catch-all for every observed environment variable or command line. Fixed behavior can be implicit in `buildType`; useful resolved configuration/logs can be recorded as byproducts.
-- `buildDefinition.resolvedDependencies`: unordered resources actually fetched during build initialization/execution, such as both source commits/root trees, core submodule gitlink/commit/tree, immutable source/material bundle digest, builder image, Python/compiler/toolchain/build dependencies, and immutable workflow/action commits when fetched as build materials. For a repository URI/ref parameter, record the resolved commit digest here. The field is optional in the predicate schema and its completeness is best-effort even at L3; AEL may impose a stricter complete material lock as an internal acceptance criterion, but must not label that as a normative SLSA requirement.
+- `buildDefinition.resolvedDependencies`: unordered resources actually fetched during build initialization/execution, such as both source commits/root trees, core submodule gitlink/commit/tree, builder image, Python/compiler/toolchain/build dependencies, and immutable workflow/action commits when fetched as build materials. Include a source/material bundle digest only if the builder actually consumes a separately materialized bundle; do not invent a digest for a bundle that was never created or fetched. For a repository URI/ref parameter, record the resolved commit digest here. The field is optional in the predicate schema and its completeness is best-effort even at L3; AEL may impose a stricter complete material lock as an internal acceptance criterion, but must not label that as a normative SLSA requirement.
 - `runDetails.builder.id`: stable TypeURI for the transitive closure of trusted platform entities, not merely a workflow filename or run URL. Populate `builder.version` and `builder.builderDependencies` where meaningful; builderDependencies are orchestrator dependencies outside the workload that do not affect the build but may affect provenance/security. Record `metadata.invocationId`, `startedOn` and `finishedOn` when available (the metadata object itself has no fields required by SLSA Build L1). Workflow/configuration identity belongs in the build-type specification and relevant parameter/dependency evidence. There is no `metadata.completeness` field.
-- `runDetails.byproducts`: digest-bearing references to useful external evidence such as external SBOM, license inventory, RECORD report, wheel inspection report, reproducibility comparison and relevant logs. SLSA says byproducts should be useful later and not an indiscriminate dump of all reproducible intermediates; keep full logs in separately retained evidence storage when appropriate. The wheel remains the subject. An SBOM is another subject only if independently released; if embedded under `.dist-info/sboms/` per PEP 770, it is a wheel member included in RECORD before final wheel hashing.
+- `runDetails.byproducts`: digest-bearing references to useful auxiliary artifacts generated during this same build invocation, such as logs, an external SBOM, license inventory, RECORD report, wheel-inspection report or reproducibility comparison. Do not attach an artifact created by a separate later process as if it were this build's byproduct; give that process its own attestation or a separately linked evidence record. SLSA says byproducts should be useful later and not an indiscriminate dump of reproducible intermediates. The wheel is a subject. A detached SBOM is also a subject if it is an intended output artifact of this build; if it is auxiliary evidence generated during the invocation, it is a byproduct. If embedded under `.dist-info/sboms/` per PEP 770, it is a wheel member included in RECORD before final wheel hashing.
 
 Sign the DSSE/in-toto statement using a supported keyless OIDC identity or an independently managed signing key. The build container must never receive signing credentials. A separate attestor job should verify the two outputs and reports before signing. Keep the signed bundle and transparency evidence with the artifacts.
 
@@ -305,7 +305,7 @@ Grammar `EggInfo.find_sources` explicitly adds the six query files and `src/tree
 
 ### Provenance schema reconciliation
 
-- The in-toto Statement envelope requires `_type`, `subject`, `predicateType`, and `predicate`; use the exact v1 identifiers stated in §7. The SLSA predicate requires `buildDefinition` and `runDetails`; required nested fields are `buildType`, `externalParameters`, `builder`, and `builder.id`. `internalParameters`, `resolvedDependencies`, `builder.version`, `builder.builderDependencies`, `metadata` and `byproducts` are schema-optional; timestamps/invocation metadata are useful to populate but not mandatory schema fields.
+- Generic in-toto Statement v1 requires `_type`, `subject` and `predicateType`; each subject ResourceDescriptor MUST carry a digest. The generic Statement specification marks `predicate` optional. That does **not** make it optional for this use: SLSA Build L1 requires the Provenance predicate's `buildDefinition` and `runDetails`; within them it requires `buildType`, `externalParameters`, `builder` and `builder.id`. Keep framework-level optionality separate from SLSA Build-level requirements. At SLSA predicate schema level, `internalParameters`, `resolvedDependencies`, `builder.version`, `builder.builderDependencies`, `metadata` and `byproducts` are optional; metadata timestamps/invocation ID are useful but not required by Build L1.
 - SLSA Provenance v1 treats external parameters as actual externally controlled top-level build inputs; dependency digests belong in `resolvedDependencies`. `internalParameters` are platform-controlled inputs, not a general dump of environment/commands. The buildType specification defines how parameters are interpreted. The `builder.id` is the trusted platform boundary; it is not the workflow/run identity.
 - SLSA Provenance v1 describes `resolvedDependencies` as an unordered set of artifacts fetched during build execution. Completeness is best effort even at L3. AEL's full locked material manifest is a stricter internal policy and must be labeled as such. `byproducts` should reference useful evidence, not indiscriminately every intermediate file.
 
@@ -324,6 +324,90 @@ Grammar `EggInfo.find_sources` explicitly adds the six query files and `src/tree
 
 **Overall:** GO for this bounded source/documentation review; **NO-GO** for source build, wheel acceptance, installation, adoption or production use. The status remains **SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED**; no SLSA level is claimed.
 
+## 8.2 Session 138 — independent peer review of license remediation, setuptools package selection and SLSA schema
+
+This addendum corrects and narrows the Session 137 statements using the exact pinned source manifests plus the official PyPA specifications and the source code of setuptools v84.2.1. It remains a no-build review.
+
+### 8.2.1 Core license-file inventory and no-build remediation
+
+A complete recursive tree read of core commit `3fb7be49145acfb07e33b61ed5689e2b6771b2e9` was not truncated. It contains 11 paths matching license/notice names. Of these, only `lib/src/unicode/LICENSE` and `lib/src/wasm-stdlib/libc/LICENSE` fall under the two core subtrees grafted by py-tree-sitter's current `MANIFEST.in`. The following core notices are not explicitly included by the current grafts:
+
+- `tree_sitter/core/LICENSE` — blob `971b81f9a86c0c91827e225aeac9159a13bfd3c1`.
+- `tree_sitter/core/lib/LICENSE` — the same blob SHA and text as the core root LICENSE, but a distinct upstream path.
+- The other seven `crates/*/LICENSE` files are outside the source-manifest grafts and their crate source trees are not included by this binding manifest; do not imply that those crates are bundled.
+
+The two included nested notices have exact blobs: Unicode `lib/src/unicode/LICENSE` = `2e01e368768a4b992e22f98c05ead747134492a6`; musl/WASM `lib/src/wasm-stdlib/libc/LICENSE` = `c1628e9ac84f927fe791124ec172fb61c760bb9b`. The py-tree-sitter root MIT license and grammar root MIT license are separate package notices. The Unicode notice contains Unicode Inc. terms and multiple historical/third-party notices; the musl notice describes musl's MIT terms and compatible third-party code including BSD-licensed components. Do not reduce these to one MIT label without a file-to-license applicability review.
+
+**Concrete no-build remediation proposal (not applied):**
+
+1. Append the two explicit core notice inclusions after the existing prune rule in the binding's `MANIFEST.in`, so they re-enter the pruned core subtree as individual files:
+   ```text
+   include tree_sitter/core/LICENSE
+   include tree_sitter/core/lib/LICENSE
+   ```
+2. Once the pinned source tree and all selected license files are present in the build source tree, add explicit PEP 639 `project.license-files` patterns to the binding's `pyproject.toml`:
+   ```toml
+   license-files = [
+     "LICENSE",
+     "tree_sitter/core/LICENSE",
+     "tree_sitter/core/lib/LICENSE",
+     "tree_sitter/core/lib/src/unicode/LICENSE",
+     "tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE",
+   ]
+   ```
+   The patterns are relative to the project root. PEP 639 requires matched files to appear in all distribution archives and each path to be represented by `License-File` metadata. This explicit list deliberately carries the musl notice in the wheel as a conservative notice, even though the WASM source subtree is not part of the default extension compile path. The sdist must retain the notice because its current graft retains that source subtree.
+3. Raise the binding's build-backend compatibility floor to at least `setuptools>=77.0.0` before relying on PEP 639. This is a compatibility floor only; a future reproducible build still needs one exact backend version plus the complete hashed transitive build-tool lock. The grammar likewise needs a PEP 639-capable setuptools floor and should migrate `license.text = "MIT"` to the SPDX string form `license = "MIT"`, with `license-files = ["LICENSE"]` after the source/license policy is approved.
+4. Do **not** yet set `project.license = "MIT"` for the binding. PEP 639 says the static expression is appropriate only when the license expression is the same for all distribution archives produced by the backend. The sdist includes a wider vendored source set (including WASM stdlib material) than the native wheel. The actual file-level licensing/redistribution map and whether the same SPDX expression describes both artifacts are unresolved. Keep the expression unset or dynamic until that mapping is complete; do not guess a composite SPDX expression.
+5. When a valid SPDX expression is eventually added to the binding, remove its legacy `License :: OSI Approved :: MIT License` classifier. The current PyPA metadata specification deprecates license classifiers and allows tools to warn or error when a classifier is combined with the new `license` string field.
+
+Setuptools v84.2.1 source inspection confirms that when no explicit license-file configuration is provided, its default patterns are `LICEN[CS]E*`, `COPYING*`, `NOTICE*` and `AUTHORS*`. These are root-level patterns, not recursive paths into `tree_sitter/core`; they therefore do not close the nested core notice gap. Its explicit pattern expansion supports nested glob paths. This is why relying on automatic discovery is insufficient here.
+
+### 8.2.2 Grammar query inclusion — source-code proof and remaining archive gate
+
+The grammar source at commit `44c892e0be055ac465d5eeddae6d3e194424e7de` contains six root `queries/*.scm` files:
+
+| Query file | Git blob |
+|---|---|
+| `highlights-jsx.scm` | `0bdd886ad2e96d195ad7278070ba1394635072f0` |
+| `highlights-params.scm` | `95ffc72485b5f20bd18c0bc2f48bfd467e53236b` |
+| `highlights.scm` | `9312d68288070c3c2b90eb8275e8031661c95850` |
+| `injections.scm` | `eb4c83635e7262ceab6ee41c6b8387e195f813bd` |
+| `locals.scm` | `fa1a9677ffc424da506da3e1bb9cd9ab480c6c26` |
+| `tags.scm` | `7a156e7ee4ca3cdaedd2ddb15b17d8f6be29317d` |
+
+The setup source proves three separate mechanisms:
+
+- `find_packages("bindings/python")` is the regular-package finder. The discovered package is `tree_sitter_javascript`; the root `queries/` directory has no `__init__.py` and is not a regular package. The source's `package_data["tree_sitter_javascript.queries"]` key therefore does not create a package and is not sufficient to select these files.
+- Setuptools v84.2.1 `build_py` enumerates `self.packages`, then for each package reads only the generic package-data key and the exact `spec.get(package)` key. It does not iterate arbitrary package-data keys that are absent from `self.packages`. Its manifest-to-package mapping also associates files only when their paths are under a discovered package source directory. Thus a root-level `queries/` directory is not selected as package data by the `tree_sitter_javascript.queries` key or by the sdist manifest alone.
+- The custom grammar `Build.run` calls `copy_tree("queries", build_lib/tree_sitter_javascript/queries)` before invoking the standard build command. Setuptools' build command then runs the ordinary build subcommands; `build_py` copies modules and selected package data but does not clean the whole build-lib directory. The custom copy is therefore the source-visible mechanism intended to place query files into the wheel's package tree. The grammar's `EggInfo.find_sources` separately adds `queries/*.scm` to the sdist manifest. This proves the intended source-to-build-lib path, **not** the final wheel archive membership.
+
+The build directory must be fresh for any future archive verification. Setuptools documents that files previously copied into build directories can remain orphaned after inclusion rules change; a stale `build_lib` can therefore make an archive contain unexpected query files. Future wheel acceptance must inspect the exact ZIP member list and require precisely these six query files, in addition to the Python package and compiled extension. No build directory or wheel was created in this session.
+
+The reviewed setuptools implementation is v84.2.1, tag object `0bd1a74f8056b50274167982b9f1357da150afbc`, commit `3895f9829fc0e51882981773a823a658eb1d1636`, commit tree `8ddd8dd8ae53ab06f94813db95c4c07c92bbd9cd`. Relevant source blobs: `setuptools/command/build_py.py` `3c7c2d1bd6ac84dfaf82a0906d34cb30f69b9dc3`; `setuptools/command/build.py` `54cbb8d2e7bf41de4e187613718879f2a4c3d8d3`; `setuptools/command/bdist_wheel.py` `298fc40dbdcbbde8d776a132766eaef8eb58b813`. This is an inspected current implementation, not the upstream project's pinned backend: the pinned build requirements remain open-ended.
+
+### 8.2.3 SLSA/in-toto schema cross-check
+
+- The generic in-toto Statement v1 requires `_type`, `subject` and `predicateType`; every subject descriptor must have a digest. The generic Statement marks `predicate` optional. SLSA Build L1 nevertheless requires its predicate to contain `buildDefinition` and `runDetails`, with required nested `buildType`, `externalParameters`, `builder` and `builder.id`. The Session 137 wording that grouped all of these as a generic envelope requirement was too broad; this distinction is now explicit.
+- SLSA v1.2 schema fields `internalParameters`, `resolvedDependencies`, `builder.version`, `builder.builderDependencies`, `metadata` and `byproducts` are optional. The Build L1 required list is as above. At L3, `externalParameters` must enumerate all external influences; `resolvedDependencies` completeness remains best effort through L3. AEL's complete material lock remains a stricter internal acceptance rule.
+- `builder.id` denotes the transitive closure of trusted platform entities; `builderDependencies` are orchestrator dependencies outside the workload that do not affect the build but may affect provenance generation/security. `metadata.completeness` does not exist; invocation/timestamp fields are optional metadata.
+- `subject` should list outputs of the build invocation, not merely whatever is convenient to hash. A wheel is a subject; a detached SBOM is also a subject if it is an intended output. A support report generated during the same invocation is a byproduct. An artifact generated by a separate later process must not be mislabeled as this invocation's byproduct. An SBOM embedded under `.dist-info/sboms/` is a wheel member and is covered by the wheel's RECORD and final digest.
+
+### 8.2.4 Updated decision matrix
+
+| Gate | Session 138 evidence | Decision |
+|---|---|---|
+| Exact pinned upstream manifests, package setup and core license paths | GitHub source/tree inspection at exact commits; recursive core tree complete | **GO — source review only** |
+| Core root/lib MIT notice inclusion | Both paths omitted by current MANIFEST.in grafts; explicit include + PEP 639 paths proposed, not applied | **NO-GO — notice remediation required** |
+| PEP 639 license-file output | setuptools v84.2.1 defaults are root-level only; nested files need explicit paths; upstream backend floors are below 77 | **NO-GO — metadata/configuration remediation required** |
+| Binding composite SPDX expression | Source sdist and wheel have different material scopes; file-to-license applicability incomplete | **HOLD — do not assert MIT-only expression** |
+| Grammar wheel query selection semantics | Exact setup source plus setuptools v84.2.1 package discovery/build_py source establish custom copy path; package_data key alone does not | **GO — source-path proof only** |
+| Actual grammar wheel query membership | No wheel built; clean build-lib and ZIP inspection not performed | **HOLD** |
+| Compiler-observed header/conditional closure | No compiler/preprocessor run | **HOLD** |
+| SLSA/in-toto schema mapping | Generic Statement optional predicate separated from SLSA Build L1 required predicate fields; output/byproduct distinction corrected | **GO — documentation mapping only** |
+| Build/reproducibility/SBOM/attestation/independent verification/adoption | Not executed | **NO-GO** |
+
+**Overall:** bounded source/documentation peer review GO. Core license inclusion and PEP 639 metadata remain NO-GO; actual wheel contents and compiler closure remain HOLD; all build/adoption activities remain NO-GO. Status stays **SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED**. No SLSA level claimed.
+
 ## 9. Sources inspected (source/text only)
 
 - Python binding tag: https://github.com/tree-sitter/py-tree-sitter/tree/79cb0b8e43cf12a9cdbd6613956176d1695020a2
@@ -332,7 +416,7 @@ Grammar `EggInfo.find_sources` explicitly adds the six query files and `src/tree
 - Python binding submodule lock: https://github.com/tree-sitter/py-tree-sitter/blob/79cb0b8e43cf12a9cdbd6613956176d1695020a2/.gitmodules
 - Embedded runtime source: https://github.com/tree-sitter/tree-sitter/tree/3fb7be49145acfb07e33b61ed5689e2b6771b2e9
 - JavaScript grammar tag: https://github.com/tree-sitter/tree-sitter-javascript/tree/44c892e0be055ac465d5eeddae6d3e194424e7de
-- JavaScript grammar setup: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/bindings/python/setup.py
+- JavaScript grammar setup: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/setup.py
 - JavaScript grammar workflow: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/.github/workflows/publish.yml
 - PyPI reusable workflow: https://github.com/tree-sitter/workflows/blob/dca539e07998ac429e185349d3dd194d2c7418d3/.github/workflows/package-pypi.yml
 - GitHub release reusable workflow: https://github.com/tree-sitter/workflows/blob/dca539e07998ac429e185349d3dd194d2c7418d3/.github/workflows/release.yml
@@ -350,5 +434,16 @@ Grammar `EggInfo.find_sources` explicitly adds the six query files and `src/tree
 - Pinned core amalgamation: https://github.com/tree-sitter/tree-sitter/blob/3fb7be49145acfb07e33b61ed5689e2b6771b2e9/lib/src/lib.c
 - Pinned py-tree-sitter manifest: https://github.com/tree-sitter/py-tree-sitter/blob/79cb0b8e43cf12a9cdbd6613956176d1695020a2/MANIFEST.in
 - Pinned grammar Python setup: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/setup.py
+- Pinned grammar query directory: https://github.com/tree-sitter/tree-sitter-javascript/tree/44c892e0be055ac465d5eeddae6d3e194424e7de/queries
+- Setuptools v84.2.1 tag/commit: https://github.com/pypa/setuptools/tree/3895f9829fc0e51882981773a823a658eb1d1636
+- Setuptools v84.2.1 build_py source: https://github.com/pypa/setuptools/blob/3895f9829fc0e51882981773a823a658eb1d1636/setuptools/command/build_py.py
+- Setuptools v84.2.1 build command source: https://github.com/pypa/setuptools/blob/3895f9829fc0e51882981773a823a658eb1d1636/setuptools/command/build.py
+- Setuptools v84.2.1 license-file discovery source: https://github.com/pypa/setuptools/blob/3895f9829fc0e51882981773a823a658eb1d1636/setuptools/dist.py
+- Setuptools package discovery: https://setuptools.pypa.io/en/stable/userguide/package_discovery.html
+- Setuptools data-file/package_data semantics: https://setuptools.pypa.io/en/stable/userguide/datafiles.html
+- PyPA PEP 639 licensing migration: https://packaging.python.org/en/latest/guides/licensing-examples-and-user-scenarios/
+- PyPA pyproject.toml license/license-files specification: https://packaging.python.org/en/latest/specifications/pyproject-toml/
+- Setuptools PEP 639 migration and v77.0.0 floor: https://setuptools.pypa.io/en/stable/userguide/license_migration.html
+- in-toto Statement v1 specification: https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md
 
 All source review in this session was textual GitHub inspection. No source archives, wheels, executables or packages were downloaded; no build or test was run.

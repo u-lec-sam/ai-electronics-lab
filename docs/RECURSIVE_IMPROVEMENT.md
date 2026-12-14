@@ -386,3 +386,15 @@ A Tree-sitter prototype is isolated in its own workflow with exact package pins 
 Exact-SHA CI exposed two prototype-only defects. Tree-sitter 0.27.0 rejects `Parser(language, timeout_micros=...)`; the isolated proof now uses a UTF-8 read callable and monotonic-deadline `progress_callback`. The general scaffold also discovered the parser test module without its optional wheels; the class now skips only when those packages are absent, while the isolated workflow still installs and runs it. Production validator and dependencies remain untouched.
 
 Do not expand fixtures or approve dependency adoption until corrected exact-head Push and PR CI are observed. Package provenance remains unresolved; wheel hashes are integrity pins, not provenance attestations. Preserve fail-closed errors, missing nodes, timeouts and ambiguous extraction.
+
+
+## Session 138 — packaging assurance review heuristics
+
+When reviewing Python source-build claims without building artifacts:
+
+- Separate generic attestation-envelope rules from predicate-specific assurance-level requirements. For in-toto Statement v1, predicate is optional at the generic layer; SLSA Build L1 still requires its Provenance predicate fields. Keep subject digest requirements distinct from predicate schema optionality.
+- Do not infer package-data inclusion from a setup.py mapping alone. Inspect the actual discovered package list and the backend's implementation loop that consumes package_data; verify whether custom build commands copy files directly into the build output tree. Distinguish sdist inclusion from wheel inclusion, and require a clean build directory plus final archive member inspection before claiming actual wheel contents.
+- Treat PEP 639 license-files and SPDX license expression as separate controls. Nested notices need explicit paths; a static expression is valid only when it describes every archive produced. If source sdist and wheel contain different source scopes, do not guess a composite SPDX expression. Record exact manifest remediation separately from any build/backend change.
+- A source-tree notice does not prove every third-party dataset named in it is present, and a source-sdist file does not prove that file is compiled into the wheel. Map path, manifest selection, compile selection, wheel inclusion and license applicability as distinct evidence rows.
+
+This is a documentation/review method only. It does not authorize downloading archives, building wheels, installing dependencies, running tests or changing production validators.
