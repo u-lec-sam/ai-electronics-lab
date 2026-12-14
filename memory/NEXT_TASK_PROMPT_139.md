@@ -1,0 +1,18 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-14_LIVE_REFRESH_139.md, including terminal closeout, and memory/NEXT_TASK_PROMPT_139.md. Refresh actual work-branch HEAD, all 11 refs, main, PR #3/#4 and active document Blob SHAs. Never assume the recorded HEAD remains current.
+
+Session 139 corrected the parser packaging proposal:
+- setuptools v84.2.1 manifest_maker applies MANIFEST.in rules, then adds resolved project.license-files paths. The proposed explicit MANIFEST include directives for tree_sitter/core/LICENSE and tree_sitter/core/lib/LICENSE are redundant.
+- Refined binding license-files candidate: LICENSE, tree_sitter/core/lib/LICENSE, tree_sitter/core/lib/src/unicode/LICENSE, tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE. Core root LICENSE and core/lib/LICENSE share one blob; retain only core/lib/LICENSE as the provenance path adjacent to vendored lib sources.
+- Core Metadata License-Expression applies to the archive containing it. PEP 639 does not standardize differing sdist/wheel license scopes. A static pyproject project.license value is shared metadata; keep it unset/dynamic until exact per-archive file-to-license mapping is established. Do not assert MIT-only.
+- Grammar imports wheel.bdist_wheel. wheel 0.48.0 delegates to setuptools.command.bdist_wheel when available; older setuptools may use wheel's legacy fallback. Source build requirements remain unbounded. Future build must pin/hash both packages.
+- Grammar Build.run copies queries into build_lib. copy_tree does not delete stale destination-only files; build_py does not clean build_lib. A fresh build base is mandatory for future wheel verification.
+
+Next task: perform an independent source-only file-to-license applicability audit of the exact native compile closure for py-tree-sitter/core and the grammar wheel. Trace each compiled source/header to its upstream license notice, distinguish notice text from actually bundled payloads, and produce a conservative SPDX candidate only if every included component is supported by exact source evidence. Explicitly keep the expression HOLD if any file or third-party license scope remains ambiguous. Also verify the candidate PEP 639 license-files list against the exact source-tree paths and metadata behavior. Do not download source archives, packages, wheels or executables; do not install/build/test, change dependencies, modify production validators/tests, integrate or expand corpus. No charge.
+
+Preserve all engineering gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions separate; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding/reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b.
+
+NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering and mobile touch remain NOT VERIFIED.
+
+Every substantive response must emit adjacent actual Run next task and Copy for new chat buttons using one identical canonical prompt, with a short work-status line above them. Never substitute Markdown labels or code examples.

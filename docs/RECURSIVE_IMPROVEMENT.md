@@ -398,3 +398,8 @@ When reviewing Python source-build claims without building artifacts:
 - A source-tree notice does not prove every third-party dataset named in it is present, and a source-sdist file does not prove that file is compiled into the wheel. Map path, manifest selection, compile selection, wheel inclusion and license applicability as distinct evidence rows.
 
 This is a documentation/review method only. It does not authorize downloading archives, building wheels, installing dependencies, running tests or changing production validators.
+
+
+## Recursive-improvement learning — Session 139
+
+When reviewing packaging behavior, trace the actual command call order rather than inferring that MANIFEST.in pruning permanently removes a file: setuptools v84.2.1 adds explicit license-file matches after reading the template. Also distinguish PEP 639 archive-scoped License-Expression semantics from the single static project.license source value. For custom wheel payloads, follow the exact import alias selected by the pinned wheel/setuptools pair and inspect the copy primitive's deletion semantics; copying current files is not equivalent to cleaning stale build output. Persist corrected proposals and exact future archive assertions before claiming package acceptance.

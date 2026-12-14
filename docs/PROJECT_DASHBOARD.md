@@ -2149,3 +2149,11 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Grammar queries are copied by custom Build.run into build_lib; package_data key alone does not include them because queries is not a discovered regular package. Actual wheel archive membership remains HOLD.
 - SLSA schema mapping distinguishes generic Statement optional predicate from SLSA Build L1 required fields; no predicate generated and no SLSA level claimed.
 - No downloads/build/install/test/dependency change/production validator or test modification/integration/corpus expansion. NO-CHARGE / NO STACK / NO POWER. Host rendering/mobile touch NOT VERIFIED. Electrical design gates remain unchanged.
+
+
+## Session 139 — parser package legal/packaging reconciliation
+
+- Refined candidate binding project.license-files: root LICENSE, tree_sitter/core/lib/LICENSE, Unicode LICENSE, and musl/WASM libc LICENSE. Explicit MANIFEST include directives are redundant because setuptools v84.2.1 re-adds resolved license paths after processing MANIFEST.in.
+- Core root LICENSE and core lib/LICENSE share one blob; retain the lib-scoped path for provenance. Keep SPDX expression unset/dynamic until per-archive scope is audited. Core Metadata expression is archive-specific; PEP 639 does not standardize divergent sdist/wheel license scopes.
+- Grammar query copy path remains source-visible only. wheel.bdist_wheel dispatch depends on wheel/setuptools versions; copy_tree does not remove stale destination-only files. Future archive check: fresh build base, exact six query members/hashes, four license files and License-File metadata, RECORD hashes.
+- Status: SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED. No package/build/test/dependency/validator/hardware changes.

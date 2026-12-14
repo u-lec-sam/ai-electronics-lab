@@ -447,3 +447,57 @@ The reviewed setuptools implementation is v84.2.1, tag object `0bd1a74f8056b5027
 - in-toto Statement v1 specification: https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md
 
 All source review in this session was textual GitHub inspection. No source archives, wheels, executables or packages were downloaded; no build or test was run.
+
+
+## 8.3 Session 139 — final license-file ordering, archive-specific metadata and wheel copy-path reconciliation
+
+This source-only addendum supersedes the Session 138 proposal in §8.2.1 where it requested explicit MANIFEST.in include directives for both core MIT paths, and narrows its statement about PEP 639 expression semantics. No build, package download, install or test was performed.
+
+### PEP 639 expression semantics
+
+- Core Metadata License-Expression is scoped to the individual distribution archive containing the metadata; it does not purport to describe the project globally or another archive. PEP 639 explicitly lists differing sdist/binary license scopes as a non-goal. Therefore, it is not accurate to say the standard requires every archive to carry an identical expression.
+- However, a static [project].license value in the shared pyproject source metadata maps to License-Expression for artifacts produced from that project. It does not provide a built-in per-format switch. If the source distribution and wheel have different applicable license sets, a single static expression is not a safe shortcut; a backend-specific per-artifact metadata design would need separate specification and review. Keep binding project.license unset/dynamic until the exact code-to-license map and per-archive strategy are established. Do not use MIT alone by inference from the root notice.
+- project.license-files is different: every matched file must be included in every distribution archive, with a corresponding License-File metadata entry. This permits a conservative shared notice inventory even where a notice covers source-only material not compiled into a particular wheel. Including a notice does not prove that its associated code/data is in that archive.
+- If/when a valid License-Expression is added, remove the binding's legacy MIT license classifier; do not emit both legacy License and License-Expression metadata. The grammar's legacy license.text table remains a separate PEP 639 migration item.
+
+### Setuptools v84.2.1 sdist license-file ordering — correction to Session 138
+
+Exact source inspection of setuptools v84.2.1 setuptools/command/egg_info.py shows manifest_maker.run() performs add_defaults(), then reads/applies MANIFEST.in via read_template(), then calls add_license_files(), then prune_file_list(), sorts and writes SOURCES.txt. add_license_files() extends the file list with the already-resolved distribution.metadata.license_files paths. In setuptools/dist.py, explicit license patterns are expanded into actual file paths with match enforcement; unmatched user-specified patterns raise rather than silently pass.
+
+Consequently, project.license-files paths are re-added after the MANIFEST.in template has applied prune tree_sitter/core. The two proposed explicit include tree_sitter/core/LICENSE and include tree_sitter/core/lib/LICENSE directives are redundant when those paths are correctly listed in project.license-files; remove both from the no-build patch proposal. The later generic prune_file_list() is setuptools' standard build/cache pruning, not a replay of MANIFEST.in directives. This is source-code ordering proof, not an observed sdist.
+
+### Core duplicate MIT paths and refined file list
+
+- Core LICENSE and lib/LICENSE are different upstream paths but have the same exact blob 971b81f9a86c0c91827e225aeac9159a13bfd3c1 and identical text.
+- The vendored source graft is tree_sitter/core/lib/src plus tree_sitter/core/lib/include/tree_sitter; the most precise adjacent core MIT provenance path is tree_sitter/core/lib/LICENSE. Retain that one path, not the redundant tree_sitter/core/LICENSE copy. Keep the py-tree-sitter root LICENSE separately: its copyright line differs and it covers the Python binding project.
+- Refined binding PEP 639 list (candidate only; not applied):
+
+  license-files = ["LICENSE", "tree_sitter/core/lib/LICENSE", "tree_sitter/core/lib/src/unicode/LICENSE", "tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE"]
+
+- Unicode and musl/WASM notices remain explicit. The Unicode notice is a large composite notice text with multiple historical/third-party sections; the musl notice describes MIT terms plus compatible third-party components including BSD terms. Do not derive a complete SPDX expression solely from the notice filename or its first paragraph. The musl/WASM source is present in the sdist graft but is not an active default native compile input under the reviewed binding flags; retaining its notice in all archives is conservative PEP 639 notice inclusion, not a claim that the wheel contains WASM code.
+
+### Grammar query copy path and wheel command resolution
+
+- The grammar setup imports wheel.bdist_wheel, not setuptools.command.bdist_wheel directly. The reviewed current wheel 0.48.0 shim warns that this import is deprecated and delegates to setuptools.command.bdist_wheel when that module is available; with setuptools 84.2.1, that is the resolved command path. If setuptools is too old, the shim falls back to wheel's legacy _bdist_wheel implementation. The grammar's build requirements remain unbounded (setuptools>=62.4.0, wheel), so the actual command implementation is not locked by the source tag. A future builder must pin/hash both packages and select a compatible pair; setuptools 84.2.1 + wheel 0.48.0 is a source-reviewed candidate, not an adopted dependency change.
+- In the modern resolved path, the custom grammar Build.run() calls copy_tree("queries", build_lib/tree_sitter_javascript/queries) before super().run(). The wheel command runs the build command (unless skip-build is set), runs install into its temporary bdist tree, converts egg-info to dist-info, and writes the installed tree into the wheel archive. The custom copy therefore supplies the six query files to build_lib and then to the wheel install/archive tree; package_data[tree_sitter_javascript.queries] is not the operative mechanism.
+- Stale-build caveat is now source-confirmed: setuptools _distutils.dir_util.copy_tree() recursively copies current source files but does not delete destination-only files. build_py copies selected package data but does not clean the entire build-lib tree. The wheel command's normal cleanup removes its temporary bdist directory after archiving, not the reusable build_lib. A deleted/renamed query can therefore remain in a reused build directory and leak into a later wheel. Future acceptance must use a genuinely fresh/empty build base and must not use --skip-build.
+
+### Exact future build assertions (not run)
+
+1. Build from the exact pinned source commits and initialized core gitlink; record a source-tree manifest and every build-tool/input digest.
+2. In the sdist, assert the four binding license paths above are present with expected source hashes; assert their License-File entries in PKG-INFO; assert the core root duplicate path and excluded crates/*/LICENSE files are absent unless a later source-scope review changes the policy.
+3. In the wheel, assert the same four license files exist under <dist-info>/licenses/ at their metadata-relative paths, each has a valid RECORD SHA-256 entry, and each corresponding License-File entry exists in METADATA. Assert no conflicting legacy License field is emitted with License-Expression.
+4. Do not assert a binding License-Expression until legal review supplies a valid SPDX expression for the exact archive contents; if per-archive expressions differ, explicitly test the chosen backend strategy for each archive.
+5. For the grammar wheel, assert exactly six .scm members under tree_sitter_javascript/queries/, with no extras or omissions, and verify their contents against the six pinned source query hashes in §8.2.2. Confirm importlib.resources can locate all six after install in the approved later test phase.
+6. Inspect the full wheel ZIP member list, METADATA, WHEEL and RECORD; verify RECORD covers every member except its permitted self-entry. Verify the final wheel digest after all metadata/SBOM decisions.
+7. Run the source-only manifest and package inventory checks before any authorized build. Keep all host/toolchain evidence separate from repository source evidence.
+
+### Exact source identities inspected in this addendum
+
+- py-tree-sitter v0.27.0: MANIFEST.in blob 15f6e744ec2293513f5ba3863556ad2f372baa3f; pyproject blob 6d84d21363c3ec0bbf988f57779cd26b75e68205; setup.py blob 4569f6b6326e2bcd902f50e8ea5f8439f05fd368; root LICENSE blob fd49b6ecaf742f1252c3f83b93d2b1651ae31411.
+- Tree-sitter core gitlink 3fb7be49145acfb07e33b61ed5689e2b6771b2e9: core root/lib MIT blob 971b81f9a86c0c91827e225aeac9159a13bfd3c1; Unicode notice blob 2e01e368768a4b992e22f98c05ead747134492a6; musl/WASM notice blob c1628e9ac84f927fe791124ec172fb61c760bb9b.
+- JavaScript grammar v0.25.0: setup.py blob 2313a61991f94d40369653c1f6c69fb508d5cb9b; pyproject blob 4b7fa51cc1987485e8f6be9b9c83c572c11dfb08.
+- setuptools v84.2.1: egg_info.py blob de368e9c0d589a5d06f257ffd2751f9f8f4a50c7; dist.py blob a9eda67e54f3d72004778e8bce623a11c33f964c; build_py.py blob 3c7c2d1bd6ac84dfaf82a0906d34cb30f69b9dc3; bdist_wheel.py blob 298fc40dbdcbbde8d776a132766eaef8eb58b813; _distutils/dir_util.py blob 144478ccbf6a2331dbfa4c273b65da32cb3c81b2.
+- wheel 0.48.0: src/wheel/bdist_wheel.py shim blob 24199c246d44a6874ad991c2f3492ca30fc10f27; legacy fallback src/wheel/_bdist_wheel.py blob 575fbfb35105eb82faee5a368781ecf818379354.
+
+Decision: bounded source/legal/packaging reconciliation GO for documentation only. Proposed redundant MANIFEST include directives removed; project.license-files becomes the single explicit license-file inclusion mechanism. SPDX expression remains HOLD. No dependency, validator, test, corpus, firmware or hardware changes. No archive or package downloaded; no build/install/test executed.
