@@ -226,3 +226,21 @@ This closes the earlier wording gap: UCC21520/UCC21520A were already a family-le
 ### Disposition
 
 The shunt and gate-driver evidence is now more specific, but neither design gate is released. RSH_U/V/W remain logical-only and in_bom=no/on_board=no; AMC1300B GND1-to-INN-side outer-lead physical mapping remains BLOCKED. ISO7741F remains a digital isolator only. UCC21520 is a genuine gate-driver candidate family, but no AEL gate-driver part or safe-off contract is selected. ADC Ch16 remains OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN; AMC1311B divider/reference remains TBD. NO-CHARGE / NO STACK / NO POWER.
+
+
+## Session 161 — exact-HEAD evidence confirmation and shunt tolerance arithmetic (2026-12-15)
+
+At exact PR #3 HEAD `538082c3dd39a3786642216da9119a47ebfee141`, both Push and PR `electronics-lab-ci` workflows passed 9/9 jobs, and PR `parser-prototype` passed 1/1. Push scaffold and PR scaffold logs each report 248 tests, 14 skipped, `OK`; each log explicitly shows `test_adc_lessons_15a_to_15d_have_balanced_math_delimiters` as `ok`. This is host-side software validation only.
+
+### CSS2H-2512 candidate tolerance arithmetic — not a selection
+For the nominal 5-mΩ candidate, the purely arithmetic relation is (V=IR), (P=I^2R):
+- At 13.5 Arms: 67.5 mV nominal drop and 0.91125 W nominal dissipation.
+- At 18 Arms: 90 mV nominal drop and 1.62 W nominal dissipation.
+- At 20 Arms: 100 mV nominal drop and 2.00 W nominal dissipation.
+- At 50 A instantaneous: 250 mV and 12.5 W instantaneous dissipation; this is not a continuous rating or an approved fault pulse.
+
+For the constructed ±5% code CSS2H-2512K-5L00J, R=4.75–5.25 mΩ gives 85.5–94.5 mV and 1.539–1.701 W at 18 Arms. For the ±1% CSS2H-2512K-5L00F variant, R=4.95–5.05 mΩ gives 89.1–90.9 mV and 1.6038–1.6362 W at 18 Arms. These are resistor-tolerance-only bounds; they exclude TCR, self-heating, AFE gain/offset, noise, ADC reference/acquisition, PCB copper and measurement uncertainty. They are not an AEL error budget or acceptance limits.
+
+The manufacturer's 2.5-W rating is stated at 70°C terminal temperature. It must not be translated directly into a continuous phase-current rating: the actual terminal temperature, PCB land/copper heat spreading, ambient, enclosure, thermal impedance, derating, overload waveform and repetitive pulse SOA are not established. The 5× rated-power/5-s overload test remains a qualification condition, not a repetitive pulse-energy curve. The 5-mΩ/2-W AEL_ASSUMPTION is unchanged.
+
+No shunt selected; no RSH symbol/net/footprint/BOM/placement or AMC1300B GND1 physical mapping changed. INP/INN inner-lead polarity and distinct GND1 trace to the INN-side outer force lead remain BLOCKED pending a selected orientation and numbered terminal contract.

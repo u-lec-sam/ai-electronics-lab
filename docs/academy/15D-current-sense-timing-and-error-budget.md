@@ -231,3 +231,18 @@ This is a logical pin-to-net contract. It does **not** prove that GND1 is physic
 Bourns CSS2H-2512 datasheet now provides a candidate four-terminal current-sense geometry: outer current pads I_A/I_B and two inner sense terminals. Its 5.0-mΩ K-alloy variant is listed at 2.5 W at 70°C terminal temperature; the ordering key yields candidate code CSS2H-2512K-5L00J (±5%), while the ±1% CSS2H-2512K-5L00F is footnoted as available upon request. Datasheet: https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf.
 
 The manufacturer drawing does not give numeric pad numbers or identify positive/negative sense-pad polarity. The exact constructed code's orderability/stock, repetitive pulse SOA, board-level thermal path and suitability for AEL current/fault conditions are not established. The 5-mΩ / 2-W entry above remains AEL_ASSUMPTION; do not replace it with the 2.5-W candidate rating or assign physical RSH pins. The AMC1300B INP/INN inner-lead polarity and separate GND1 trace to the INN-side outer lead remain BLOCKED pending selected orientation and a complete physical-terminal contract. No net, symbol, footprint, BOM or PCB change.
+
+
+## 12. CSS2H-2512 candidate tolerance arithmetic — not a design limit (2026-12-15)
+
+For arithmetic comparison only, use (V=IR) and (P=I^2R) with nominal 5 mΩ:
+| Current example | Nominal differential drop | Nominal resistor dissipation |
+|---:|---:|---:|
+| 13.5 Arms | 67.5 mV | 0.91125 W |
+| 18 Arms | 90 mV | 1.62 W |
+| 20 Arms | 100 mV | 2.00 W |
+| 50 A instantaneous | 250 mV | 12.5 W instantaneous |
+
+At 18 Arms, the constructed ±5% CSS2H-2512K-5L00J code spans 85.5–94.5 mV and 1.539–1.701 W; the ±1% CSS2H-2512K-5L00F code spans 89.1–90.9 mV and 1.6038–1.6362 W. This isolates resistance tolerance only. It does not include TCR/self-heating, amplifier gain/offset, noise, ADC reference/acquisition, PCB copper or measurement uncertainty and must not be represented as the total current-measurement error.
+
+The 2.5-W CSS2H-2512 datasheet rating is at 70°C terminal temperature. The 5× rated-power/5-s overload condition is a manufacturer qualification test, not a repetitive pulse SOA. Actual thermal rise, land/copper design, ambient/enclosure, derating and fault waveform are not known. The 5-mΩ/2-W AEL_ASSUMPTION remains unchanged; no current rating or shunt selection is inferred. RSH_U/V/W remain logical-only; physical Kelvin polarity and AMC1300B GND1-to-INN-side outer-lead mapping remain BLOCKED.
