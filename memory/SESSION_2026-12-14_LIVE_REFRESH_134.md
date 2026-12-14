@@ -70,3 +70,13 @@ Write target: `agent/ael-002-48v-modular-servo-brief`
 ## Terminal closeout
 
 Pending final documentation commit, live-ref verification, final changed-file Blob SHAs, exact final-SHA Push/PR workflow lookups, one-time Jobs inspection, combined status contexts and final PR comparisons. No polling.
+
+
+## First documentation SHA CI lookup — `e2a9d72d39af207d3bfd440e44297751a2642a72`
+
+- Push electronics-lab-ci run `49184566034`: queued at the single workflow lookup. Its Jobs endpoint was inspected once: qrr-runtime-probe and pwr-model-validation completed success; lian-regression, scaffold, resistive-zero-event-probe, rk4-crosscheck-probe, kicad, resistive-zero-event-mna-compare and post-qrr-test-slice were in progress.
+- Pull-request electronics-lab-ci run `49184572041`: queued at the single workflow lookup. Its Jobs endpoint was inspected once: lian-regression, qrr-runtime-probe and pwr-model-validation completed success; scaffold, resistive-zero-event-probe, rk4-crosscheck-probe, kicad, resistive-zero-event-mna-compare and post-qrr-test-slice were in progress.
+- Pull-request parser-prototype run `49184572091`: in_progress at the workflow lookup; its one job `tree-sitter-prototype` was completed success.
+- Combined status contexts were empty (legacy status API state pending, total_count 0). No polling. These are observations for `e2a9d72d39af207d3bfd440e44297751a2642a72` only and do not transfer to a later closeout SHA.
+- The five changed files were re-fetched at `e2a9d72d39af207d3bfd440e44297751a2642a72`; verified Blob SHAs: assurance spec `b37d90f7a89e74558c781754d3de4e9bb5ebc37f`; parser assessment `b281333f37f6b82541037000ffea4a71fc6bbc34`; project state `25b7c4296aa03c670910aee914d36d2a7d30aded`; this session record `b6a619848a6ce2d4561e434d7a67c8cdd916ee07`; next prompt `b440710b1bec685a3a2afcaf698a658261953e8e`.
+- PR #3 remains Open/Draft/Unmerged at `e2a9d72d39af207d3bfd440e44297751a2642a72`, 2,503 ahead / 6 behind main, 399 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
