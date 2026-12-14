@@ -16,7 +16,7 @@ Target: agent/ael-002-48v-modular-servo-brief
 - main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
 - PR #3 metadata: 2,590 commits, 444 changed files. Compare main...PR #3: 2,590 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; status diverged. The compare endpoint returned a capped/incomplete file listing; do not treat its 300-file cap as a complete inventory.
 - PR #4: Open / Draft / Unmerged; HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`; metadata reports 11 changed files.
-- All 11 non-main refs refreshed:
+- All 11 refs refreshed (10 non-main branches plus main):
   1. `agent/ael-002-48v-modular-servo-brief` — `0e92c53096c2d390f02385cd1f190023883cdb11`
   2. `agent/ael-002-ch07-regeneration-exercise-20261202` — `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`
   3. `agent/ael-002-ci-closeout-20261202` — `0c50c282c03764f99cd58bf3c2481e846b3f221a`
