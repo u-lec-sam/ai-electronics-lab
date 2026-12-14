@@ -2179,3 +2179,13 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 
 
 - Session 141 follow-up inspected setuptools v84.2.1 `setuptools/_core_metadata.py`: metadata version defaults to 2.4 and `write_pkg_file` emits each resolved license path as a repeated `License-File` field. bdist_wheel copies PKG-INFO to METADATA. This closes the source serialization path only; actual artifacts remain unobserved.
+
+
+## 2026-12-14 — Session 142 packaging inventory
+
+- py-tree-sitter v0.27.0 has no project.license-files/project.license; setup.py has no license_files argument; build-system says setuptools>=43 (unbounded). MANIFEST.in prunes core then grafts core/lib/src and core/lib/include/tree_sitter, then prunes only lib/src/wasm.
+- Source-sdist candidates: binding root LICENSE (default root glob); core/lib/LICENSE (outside graft; explicit path needed); Unicode LICENSE and portable/endian.h (under lib/src graft); musl wasm-stdlib/libc/LICENSE (also under lib/src graft because only sibling wasm is pruned).
+- Native wheel compile-closure notices: binding LICENSE, core/lib/LICENSE, Unicode LICENSE, portable/endian.h. musl is not enabled in native macro/compile closure; if included in unified project.license-files to preserve sdist source notice, PEP 639 carries it into wheel as conservative notice preservation.
+- Unified project-level candidate paths: LICENSE; tree_sitter/core/lib/LICENSE; tree_sitter/core/lib/src/unicode/LICENSE; tree_sitter/core/lib/src/portable/endian.h; tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE. Explicit list must retain LICENSE because setuptools defaults are replaced when explicit patterns are supplied.
+- setuptools v84.2.1 source: root-only default globs, egg_info adds resolved license files after MANIFEST.in template actions, metadata version defaults 2.4 and repeated License-File serialization, bdist_wheel copies to .dist-info/licenses. Project backend requirement is >=43, so 84.2.1 behavior is conditional, not project-pinned.
+- portable/endian.h SPDX ambiguity remains HOLD. No archive output observed and no production config/build/test changes.

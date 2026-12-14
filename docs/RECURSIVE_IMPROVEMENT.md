@@ -416,3 +416,12 @@ Treat PEP 639 License-File as a legal-notice path mechanism, not a license-expre
 
 
 Session 141 addendum: verify not only that a backend copies license files, but that its Core Metadata writer emits the corresponding repeated field and uses a compatible Metadata-Version. In setuptools v84.2.1, _core_metadata.get_metadata_version defaults to 2.4 and write_pkg_file emits each resolved license_files path as License-File; bdist_wheel copies PKG-INFO to METADATA. Keep this as source behavior, not observed archive output.
+
+
+## Recursive-improvement learning — Session 142
+
+Build license inventories from the actual source manifest and native compile closure separately. A MANIFEST.in prune can exclude a whole vendored subtree, then a graft can restore only selected descendants; check exact path ancestry, including similarly named sibling directories ("wasm" is not "wasm-stdlib"). A license path outside all grafts needs a separately explicit path. A source-grafted license file can be needed for source-distribution notice preservation without being a native wheel compile dependency.
+
+PEP 639 project.license-files is one project-level list applied to all distribution archives, not a separate sdist/wheel selector. If a source-only vendored component's notice is added to preserve the sdist, it will also be carried into wheel .dist-info/licenses; label that as conservative preservation, never as proof the code is compiled. When an explicit list replaces backend defaults, retain the root LICENSE that the defaults previously discovered. Inspect the build-system version range: a pinned backend source audit proves behavior only for that version, not for an unbounded minimum requirement such as setuptools>=43.
+
+Keep License-File (path preservation) separate from License-Expression (archive-scoped SPDX claim). A legacy MIT classifier does not establish the Core Metadata 2.4 expression, and an ambiguous inline fallback notice must keep the expression on HOLD.

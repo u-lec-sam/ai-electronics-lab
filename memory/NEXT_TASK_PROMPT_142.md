@@ -1,0 +1,24 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-14_LIVE_REFRESH_142.md, including terminal closeout, and memory/NEXT_TASK_PROMPT_142.md. Refresh actual PR #3 work-branch HEAD, all 11 refs, main, PR #3/#4, active document Blob SHAs and exact-SHA Push/PR CI. Never assume the recorded HEAD remains current.
+
+Session 142 source-only inventory found:
+- py-tree-sitter v0.27.0 pyproject.toml has no project.license or project.license-files; setup.py has no license_files and uses include_package_data=False with only Python typing package_data. Build-system requires setuptools>=43, not a fixed 84.2.1.
+- MANIFEST.in includes binding/types.h, prunes tree_sitter/core, grafts tree_sitter/core/lib/src and tree_sitter/core/lib/include/tree_sitter, then prunes only tree_sitter/core/lib/src/wasm.
+- Binding root LICENSE is found by setuptools' root default patterns. tree_sitter/core/lib/LICENSE is outside grafts and is not restored by MANIFEST.in. Unicode LICENSE, portable/endian.h and wasm-stdlib/libc/LICENSE are under grafted lib/src; the wasm-stdlib sibling is not the pruned wasm directory.
+- Native wheel compile-closure notice candidates are binding LICENSE, core/lib/LICENSE, Unicode LICENSE and portable/endian.h. musl LICENSE is a source-sdist notice candidate but not in native compile closure. A unified PEP 639 project.license-files list applies to all archives, so including musl to preserve sdist source notice also carries it into wheel as conservative notice preservation.
+- Candidate project.license-files paths: LICENSE; tree_sitter/core/lib/LICENSE; tree_sitter/core/lib/src/unicode/LICENSE; tree_sitter/core/lib/src/portable/endian.h; tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE. This is not a production config change or observed artifact inventory.
+- setuptools v84.2.1 defaults to root-only patterns if no explicit list; an explicit list replaces defaults and must retain LICENSE. egg_info adds resolved paths after MANIFEST.in template actions; _core_metadata defaults to 2.4 and writes repeated License-File fields; bdist_wheel copies paths into .dist-info/licenses. This is conditional because project requires unbounded setuptools>=43.
+- portable/endian.h has a public-domain dedication plus unspecified BSD/MIT/Apache fallback. No exact SPDX expression/LicenseRef is justified. Binding/core SPDX remains HOLD.
+
+Next task: perform an independent source-only compatibility review of the project's unbounded setuptools>=43 build requirement against PEP 639 adoption. Identify the first setuptools versions that support project.license-files, Core Metadata 2.4 License-File serialization, and the exact sdist/wheel copy behavior. Compare the relevant minimum-era and 84.2.1 source implementations without downloading archives/packages/wheels or installing/building/testing. Determine whether the current build-system lower bound can guarantee the proposed five-path inventory and whether a future minimum-version increase or backend pin would be necessary. Do not modify production packaging or dependencies. Keep all artifact claims NOT OBSERVED and SPDX HOLD.
+
+Update parser assurance, project state, recursive-improvement learning, dashboard, Session 143 log and next-task prompt on PR #3 branch only. Re-fetch changed files and exact Blob SHAs. Inspect exact-SHA Push and PR workflows/jobs once each if runs exist; no polling and no CI transfer across SHAs.
+
+Do not download source archives, packages, wheels or executables; do not install/build/test, change dependencies, modify production validators/tests, integrate or expand corpus. No charge.
+
+Preserve all engineering gates: SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only; all other ADC settings TBD; SPRSP61C Figure 6-45 preconditions separate; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1300/AMC1311 grounding/reference gates unchanged; CTRL-02 GND expected count 13; preserve malformed commit 2f2c63ad1489a3a6983327281ad645c2c6588487 and restoration 92ccf329516532b7097b3baa20f31ed9c9d5aa5b.
+
+NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware testing. L1/L2 repository/source evidence remains distinct from L3/L4 host evidence. Host rendering and mobile touch remain NOT VERIFIED.
+
+Every substantive response must emit adjacent actual Run next task and Copy for new chat buttons using one identical canonical prompt, with a short work-status line above them. Never substitute Markdown labels or code examples.
