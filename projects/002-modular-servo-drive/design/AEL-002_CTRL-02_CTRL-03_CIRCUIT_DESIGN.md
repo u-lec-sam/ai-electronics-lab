@@ -454,3 +454,18 @@ Added [AEL-002_CTRL03_ADC_FILTER_DESIGN_SPACE.md](AEL-002_CTRL03_ADC_FILTER_DESI
 - AMC1300 Rev.D §10 / Figure 10-1 says GND1 is referenced by a separate trace to the shunt's INN-side outer lead; INN itself uses the inner Kelvin lead. The current AEL shunt model distinguishes current-path PHASE_x_OUT_TBD from Kelvin SHUNT_x_N. Do not short GND_FIELD_AFE_TBD to AGND or to SHUNT_x_N at the IC. The exact outer-lead connection and isolated supply/reference architecture remain OPEN.
 - AMC1311 high-side reference and divider return also remain TBD. No supply source, divider ratio, phase reference, or isolation connection is inferred.
 - No PCB placement/routing, ground-plane tie, or physical test. **NO STACK / NO POWER**.
+
+
+## 7. Session 149 interface/power architecture gate review
+
+The native hierarchical capture is a functional candidate representation, not a completed electrical design. The remaining interface dependencies are now grouped by owning boundary:
+
+| Interface | MCU-side owner | External / isolated-side owner | Required contract before component closure |
+|---|---|---|---|
+| Six complementary PWM commands | CTRL-01 ePWM and CTRL-02 isolator input domain | Selected gate-driver input and its supply/reference | Exact driver input thresholds/current, polarity, default state, minimum pulse, dead-time, isolation and propagation/skew |
+| GATE_EN | CTRL-01 reset/safety state and CTRL-02 forward channel | Gate-driver enable/inhibit and hardware pull network | Driver default-off behavior, independent inhibit, power-up/down and brownout behavior |
+| Fault returns | CTRL-02 reverse channel / ePWM Trip Zone | Gate-driver FAULT/DESAT/READY outputs | Exact output type, voltage, active polarity, pull-up source, pulse width and latch/re-arm semantics |
+| Phase-current A/B/C | CTRL-03 AMC1300B VDD2/GND2 and OPA/ADC chain | Three phase-referenced AMC1300B VDD1/GND1 domains and Kelvin shunts | Shunt outer/inner lead mapping, floating supply/reference, common-mode, bias, gain and full ADC settling model |
+| DC-link voltage | CTRL-03 AMC1311B VDD2/GND2 and ADC | Variant-specific HV divider and AMC1311B field-side reference/supply | Bus operating/fault envelope, divider voltage/power/pulse ratings, isolation and open/short diagnostics |
+
+No interface in this table authorizes a pinout, connector, final MPN, supply rail or physical connection. Existing candidate-only channel mapping and ADC gates remain unchanged. In particular SPRUIW9C Rev.C Chapter 16 is OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings are TBD.
