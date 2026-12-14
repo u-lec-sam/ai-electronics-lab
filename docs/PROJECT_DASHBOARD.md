@@ -2157,3 +2157,13 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Core root LICENSE and core lib/LICENSE share one blob; retain the lib-scoped path for provenance. Keep SPDX expression unset/dynamic until per-archive scope is audited. Core Metadata expression is archive-specific; PEP 639 does not standardize divergent sdist/wheel license scopes.
 - Grammar query copy path remains source-visible only. wheel.bdist_wheel dispatch depends on wheel/setuptools versions; copy_tree does not remove stale destination-only files. Future archive check: fresh build base, exact six query members/hashes, four license files and License-File metadata, RECORD hashes.
 - Status: SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED. No package/build/test/dependency/validator/hardware changes.
+
+
+## Session 140 — native parser compile-closure license audit
+
+- py-tree-sitter v0.27.0 source declares 13 extension inputs; pinned core lib.c amalgamates 13 core C files. The lexer include chain reaches ICU-derived Unicode headers and portable/endian.h.
+- Core/binding SPDX expression remains HOLD: portable/endian.h states public domain with a BSD/MIT/Apache fallback but does not identify a precise BSD license. Do not assert MIT-only.
+- Grammar v0.25.0 declared native source closure and identical core parser.h support a source-only MIT candidate; no wheel metadata was observed.
+- Session 139's four exact license-files paths are valid, but the candidate omits portable/endian.h, an included header with its own notice. Add it as a candidate License-File payload or separately reviewed notice before future wheel claims.
+- Unicode third-party notice headings are not proof that dictionary/TZ/V8 payloads are compiled. musl/WASM libc is source-grafted but not enabled by declared native macros.
+- Status: source-only documentation GO; SPDX, actual PEP 639 metadata, archive members and build remain HOLD. No package download/install/build/test/dependency/validator/hardware changes.
