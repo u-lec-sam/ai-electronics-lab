@@ -59,7 +59,7 @@ A Git commit SHA is not a substitute for the SHA-256 of a generated source bundl
 
 ## 2. License and SBOM inventory
 
-Observed top-level package and grammar licenses are MIT. The embedded Tree-sitter core also has an MIT license. The core source tree additionally contains a Unicode data/software license with ICU/Unicode terms and embedded third-party notices (including ICU/IBM and Google BSD terms); a musl license file exists under the WASM standard-library subtree, which is not in the Python extension's listed compile inputs. The fact that a subtree is not compiled does not justify silently omitting its notice from a source-material inventory.
+Observed top-level package and grammar licenses are MIT. The embedded Tree-sitter core also has an MIT license. The core source tree's `lib/src/unicode/LICENSE` includes Unicode/ICU terms and notices for ICU 1.8.1–57.1 (IBM and contributors), Chinese/Japanese word-break dictionary data, Lao and Burmese word-break dictionary data, the public-domain Time Zone Database, and Google/V8 double-conversion BSD terms. The separate `lib/src/wasm-stdlib/libc/LICENSE` covers musl and enumerates additional third-party components/terms (including TRE/BSD, Android/Bionic/BSD and Arm contributions); that WASM subtree is not among the Python binding extension's listed C compile inputs. These license files establish notice obligations and candidate inventory items, not that every named dataset/code component is actually present in or compiled into the Python wheel. A path-by-path mapping from material bundle to compiled/copied wheel files is still required; do not collapse all notices into a generic 'ICU/Google' label.
 
 Before build approval, enumerate all source files included in the material bundle and all files actually compiled or copied into each wheel. Produce:
 1. SPDX or CycloneDX SBOM for source materials, build tools, compiler/runtime image and output components.
@@ -87,7 +87,16 @@ License review is **incomplete**. MIT labels on the two PyPI project pages do no
 - Defines: `PY_SSIZE_T_CLEAN`, `TREE_SITTER_HIDE_SYMBOLS`; when GIL-disabled Python is not detected, also `Py_LIMITED_API=0x030A0000`.
 - Non-Windows flags: `-std=c11 -fvisibility=hidden`; Windows flags: `/std:c11 /utf-8`.
 - Its wheel tag override emits `cp310-abi3` for CPython wheels when the limited API is enabled. Metadata requires Python >=3.10.
-- Optional extra `core = ["tree-sitter~=0.24"]` is not part of this build and must not be installed with the 0.27 binding; the existing isolated prototype intentionally does not request it.
+
+### 3.1.1 CPython ABI and wheel-tag implications
+
+Keep the Tree-sitter **language ABI** separate from the CPython **extension ABI**.
+
+- The Python binding package declares `Requires-Python: >=3.11`. Its extension build does not define `Py_LIMITED_API` or set `py_limited_api=True`; a normal CPython 3.12 build is therefore expected to be tagged for that CPython minor (for example, `cp312-cp312` plus the selected platform tag), not `abi3`. Inspect the actual wheel metadata and filename; this is a source-derived expectation, not a built-wheel observation.
+- The JavaScript grammar declares `Requires-Python: >=3.10` and `cibuildwheel.build = "cp310-*"`. For a GIL-enabled CPython build, `setup.py` sets `Py_LIMITED_API=0x030A0000`, enables `py_limited_api`, and its wheel-tag override returns `cp310-abi3`. This is the Stable ABI floor for CPython 3.10; the combined pair's effective Python minimum remains 3.11 because the binding requires 3.11.
+- The grammar setup disables `limited_api` when `Py_GIL_DISABLED` is truthy, but its `BdistWheel.get_tag()` override unconditionally rewrites a CPython tag to `cp310-abi3`. The committed cibuildwheel selector `cp310-*` avoids free-threaded builds in the reviewed upstream configuration. Any custom free-threaded build must separately audit this override and reject a misleading `abi3` tag; `abi3` is not the free-threaded `abi3t` ABI.
+- The proposed CPython 3.12 internal target would pair a CPython-minor-specific binding wheel with the grammar's `cp310-abi3` wheel, if built exactly as intended. The platform tag, libc/manylinux baseline, architecture, SOABI, and actual compatibility tags remain target-specific and unverified. Do not infer them from `Requires-Python` or the Tree-sitter grammar ABI number.
+- Optional extra `core = ["tree-sitter~=0.24"]` is not required by this wheel build. Under PEP 440, `~=0.24` is approximately `>=0.24, ==0.*`, so it does admit `tree-sitter==0.27.0`; the earlier claim that this constraint excludes or conflicts with 0.27.0 was incorrect. This specifier alone does not prove API/runtime compatibility, which remains a separate test gate.
 
 ### 3.2 What upstream does not pin
 
@@ -113,7 +122,7 @@ The exact compiler/toolchain/build-package versions remain **TBD / NOT LOCKED**.
 
 The binding's tagged `.github/workflows/pypi.yml` checks out submodules, sets up Python 3.11 for the sdist, runs unpinned `pip install build` and `python -mbuild -n -s`; the wheel matrix calls `pypa/cibuildwheel@v4.3`; artifacts use actions upload/download; publishing uses `pypa/gh-action-pypi-publish@release/v1` with a PyPI API token. It does not declare a SLSA provenance-generation step or a build-attestation predicate.
 
-The grammar's tagged `.github/workflows/publish.yml` grants contents/id-token/attestations permissions but delegates to `tree-sitter/workflows` reusable workflows via mutable `@main` refs. The reusable PyPI workflow observed at commit `dca539e07998ac429e185349d3dd194d2c7418d3` uses mutable action refs and unpinned build-package upgrades, and publishes using a PyPI API token. Workflow permissions or a workflow run's success are not proof that the wheel was attested as built from the reviewed materials.
+The grammar's tagged `.github/workflows/publish.yml` grants contents/id-token/attestations permissions but delegates to `tree-sitter/workflows` reusable workflows via mutable `@main` refs. The PyPI reusable workflow observed at commit `dca539e07998ac429e185349d3dd194d2c7418d3` upgrades pip/build/setuptools/wheel without exact versions, uses mutable action refs, and publishes with a PyPI API token. Its `build_sdist` job is marked `continue-on-error: true`. The top-level workflow's `attestations: write` permission is not itself an attestation: the PyPI reusable workflow does not invoke `actions/attest-build-provenance` for wheel files. The separate reusable GitHub-release workflow invokes that action only for `*.wasm` and the generated source tarball, not the Python wheels. Therefore do not describe that release-job attestation as wheel provenance or SLSA provenance.
 
 For a future internal workflow, pin every action and reusable workflow to a full commit SHA and review the pinned source. The following are **resolved tag/branch targets observed on 2026-12-14**, not approved dependencies or proof of what an earlier upstream run used:
 
@@ -129,6 +138,16 @@ For a future internal workflow, pin every action and reusable workflow to a full
 | `tree-sitter/workflows` current `main` | `dca539e07998ac429e185349d3dd194d2c7418d3` |
 
 Do not add the PyPI publish action to an internal source-build workflow: this task does not publish to PyPI. Before any future use, independently re-resolve and review every SHA, verify its repository and source, then record the exact pins in the workflow and lock. Prefer a small repository-owned workflow over importing a mutable upstream reusable workflow.
+
+### 4.1 Additional upstream build-material finding — parser generator is mutable
+
+The reviewed JavaScript grammar's tagged `.github/workflows/publish.yml` sets `generate: true` for the PyPI reusable workflow. At reusable-workflow commit `dca539e07998ac429e185349d3dd194d2c7418d3`, both source and wheel jobs call `tree-sitter/setup-action/cli@v2` and then run `tree-sitter generate` before building. The setup action commit reviewed at `faab9a23fa6195da0f1cf868219cc1e89f238d3d` declares `tree-sitter-ref` default `latest` and `rust-toolchain` default `stable`; with the default latest tag it queries the current release and downloads a platform CLI executable from the Tree-sitter GitHub Releases URL, caching it via mutable `actions/cache/restore@v6` / `save@v6`. Thus the actual upstream Python wheel build has a moving parser-generator input and regenerates the committed parser sources. The checked-in `src/parser.c` hash alone does not capture the complete upstream build procedure.
+
+For the proposed internal source-only build, choose explicitly:
+- **Preferred bounded path:** do not regenerate; compile only the exact committed `src/parser.c` and `src/scanner.c` from the locked grammar tree, and verify their source hashes before build.
+- **Alternative:** if regeneration is required, pin the CLI source commit, build toolchain and generated output, record the CLI binary digest and its provenance, and verify generated parser/scanner hashes. Do not use `latest`, a mutable branch, an unpinned Rust `stable` channel, or an unverified release binary.
+
+This is a source review of workflow definitions, not a claim about the exact CLI binary or wheel bytes used by any historical upstream run. No CLI or executable artifact was downloaded in this review.
 
 ## 5. Network-isolated ephemeral build design (proposal only)
 
@@ -158,7 +177,7 @@ Normalize and record `SOURCE_DATE_EPOCH` (derived deterministically from the loc
 
 For each wheel:
 - Verify filename tags, `WHEEL`, `METADATA`, `Requires-Python`, dependency metadata and extension module names against the locked target.
-- Recompute every `RECORD` hash and size for all wheel members; verify the RECORD itself follows wheel format rules. Reject missing, duplicate, extra or unexpected members.
+- Recompute every `RECORD` hash and size for every member covered by `RECORD`; validate the required self-entry convention (the `RECORD` row itself has empty hash and size) and any permitted detached `RECORD.jws` / `RECORD.p7s` files separately. Reject malformed paths, duplicate or unexpected members, missing required members, hash/size mismatches, and unaccounted files. Verify the wheel against the applicable wheel specification rather than treating RECORD as a self-hashing manifest.
 - Verify license/notice files and source-to-binary mapping; compare all compiled inputs to the source lock and compiler log.
 - Verify native dynamic dependencies, exported symbols, platform tags and ABI. The grammar's parser ABI 15 is compatible by declared runtime range (13–15), but runtime capsule interoperability and the exact extension pair still require isolated tests.
 - Generate SPDX/CycloneDX SBOM with source commit/tree, submodule commit/tree, grammar commit/tree, generated parser/scanner files, builder image digest, Python ABI, compiler/linker and every build-time dependency. Include hashes and license expressions; fail on unknown or unreviewed license entries.
@@ -167,13 +186,13 @@ For each wheel:
 
 ## 7. in-toto / SLSA provenance and independent verification
 
-Produce an in-toto Statement v1 with a SLSA Provenance v1 predicate. This is a predicate-format requirement, **not a claim of SLSA Build Level 3**. The statement must bind:
-- `subject`: exact output wheel filename and SHA-256 (and source bundle/SBOM digests where appropriate).
+Produce an in-toto Statement v1 with a SLSA Provenance v1 predicate. This is a predicate-format requirement, **not a claim of any SLSA Build level**. The currently approved SLSA v1.2 Build track defines L1, L2 and L3; do not import the older SLSA 1–4 numbering. The statement must bind:
+- `subject`: each exact output wheel filename and SHA-256. Treat the source bundle and builder image as `resolvedDependencies`; treat the SBOM, logs and verification reports as digest-bearing `byproducts` unless one is itself an independently released build output.
 - `predicate.buildDefinition.buildType`: a stable, versioned identifier for the repository-owned build procedure.
 - `externalParameters`: exact source lock, target platform/ABI, requested package versions, build flags and declared build inputs.
 - `internalParameters`: actual resolved tool versions, compiler/linker command lines, environment, build command and policy settings.
 - `resolvedDependencies`: both source commits and root trees, core submodule commit/tree, grammar tag object/commit/tree, source bundle SHA-256, OCI builder image digest, Python/toolchain/build-tool dependencies and immutable workflow/action commit SHAs.
-- `runDetails.builder.id`: exact workflow and builder identity; `metadata.invocationId`, start/end timestamps and completeness.
+- `runDetails.builder.id`: stable identity for the trusted build platform (the transitive closure of entities trusted to execute the build and record provenance), not merely the workflow filename or run URL. Record builder version and relevant builder dependencies where supported. Put the repository workflow/configuration identity and immutable workflow commit in the build-type specification, actual external parameters and/or resolved dependencies as appropriate; record `metadata.invocationId`, `startedOn` and `finishedOn`. There is no `metadata.completeness` field in SLSA Provenance v1: completeness is an assurance requirement of the chosen Build level, not a timestamp/metadata property.
 - Byproducts: full build logs, license inventory, SBOM, wheel inspection report, `RECORD` verification and dual-build comparison report, each hashed and linked.
 
 Sign the DSSE/in-toto statement using a supported keyless OIDC identity or an independently managed signing key. The build container must never receive signing credentials. A separate attestor job should verify the two outputs and reports before signing. Keep the signed bundle and transparency evidence with the artifacts.
@@ -186,6 +205,10 @@ Independent verification must be performed by a separate verifier (not the build
 5. Recompute subject SHA-256 and compare to the wheel, SBOM and dual-build report.
 6. Verify source and submodule signatures independently, with explicit handling for the unsigned core submodule commit.
 7. Preserve verifier version/hash, trust-root bundle version/hash, Rekor entry/bundle, certificate identity, verification output and timestamp.
+
+
+
+The proposed container `--network=none` setting is a build-process network restriction, not proof of SLSA platform isolation. SLSA Build L2 requires authentic provenance generated by a hosted build platform; L3 additionally requires provenance unforgeable by tenant-controlled build steps and platform-enforced isolation/ephemeral environments. A separate workflow job that runs signing commands is not automatically a trusted control plane. The builder identity must describe the platform trust boundary, including any runner, orchestration, cache and attestation services that can influence the build or provenance. The two proposed GitHub-hosted runs demonstrate separate executions only; they are not independent trust domains or independent platforms. No SLSA level is claimable until the selected platform's provenance-generation and isolation controls are evidenced and assessed.
 
 If transparency services or proof bundles cannot be independently retrieved, mark verification **INCOMPLETE / BLOCKED**. A PyPI Publish attestation, signed source tag, GitHub workflow success or wheel hash alone is not SLSA Build Provenance. Do not claim a SLSA assurance level unless the actual builder platform satisfies the corresponding SLSA requirements and is independently assessed.
 
@@ -201,6 +224,8 @@ If transparency services or proof bundles cannot be independently retrieved, mar
 | Source archive SHA-256 | Not generated |
 | Complete source/toolchain license inventory | Incomplete |
 | Build backend versions | Unpinned upstream ranges |
+| Parser generator in upstream PyPI workflow | Mutable `latest` release via setup-action; parser regenerated; not pinned |
+| CPython ABI/tag matrix | Binding is CPython-minor ABI; grammar uses cp310-abi3 path for GIL-enabled CPython; custom/free-threaded tags not validated |
 | Compiler/linker/Python patch/build image | Not selected or locked |
 | Immutable internal workflow/action pins | Not implemented |
 | Network isolation | Design only; no builder run |
@@ -221,6 +246,13 @@ If transparency services or proof bundles cannot be independently retrieved, mar
 - JavaScript grammar tag: https://github.com/tree-sitter/tree-sitter-javascript/tree/44c892e0be055ac465d5eeddae6d3e194424e7de
 - JavaScript grammar setup: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/bindings/python/setup.py
 - JavaScript grammar workflow: https://github.com/tree-sitter/tree-sitter-javascript/blob/44c892e0be055ac465d5eeddae6d3e194424e7de/.github/workflows/publish.yml
+- PyPI reusable workflow: https://github.com/tree-sitter/workflows/blob/dca539e07998ac429e185349d3dd194d2c7418d3/.github/workflows/package-pypi.yml
+- GitHub release reusable workflow: https://github.com/tree-sitter/workflows/blob/dca539e07998ac429e185349d3dd194d2c7418d3/.github/workflows/release.yml
+- Tree-sitter CLI setup action: https://github.com/tree-sitter/setup-action/blob/faab9a23fa6195da0f1cf868219cc1e89f238d3d/cli/action.yml
+- SLSA Build requirements v1.2: https://slsa.dev/spec/v1.2/build-requirements
+- SLSA Provenance v1.2: https://slsa.dev/spec/v1.2/build-provenance
+- in-toto Statement v1: https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md
+- PEP 440 compatible release clauses: https://peps.python.org/pep-0440/
 - Reusable workflow inspected at review-time commit: https://github.com/tree-sitter/workflows/tree/dca539e07998ac429e185349d3dd194d2c7418d3
 
 All source review in this session was textual GitHub inspection. No source archives, wheels, executables or packages were downloaded; no build or test was run.

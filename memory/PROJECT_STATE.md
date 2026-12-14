@@ -4569,3 +4569,11 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - New source finding: signed py-tree-sitter v0.27.0 commit `79cb0b8e43cf12a9cdbd6613956176d1695020a2` embeds Tree-sitter core v0.27.2 gitlink `3fb7be49145acfb07e33b61ed5689e2b6771b2e9`, whose commit GitHub reports unsigned. JavaScript grammar v0.25.0 commit `44c892e0be055ac465d5eeddae6d3e194424e7de` has a GitHub-verified signature; generated parser ABI 15 matches runtime's declared accepted range 13–15 at source level only.
 - Upstream backend ranges, compiler/toolchain, build image and reusable workflow refs are not reproducibly locked. License inventory includes Unicode/ICU and other third-party notices and is incomplete. No source archive hash, build, dual-build, SBOM or attestation was produced.
 - Decision remains specification only; no package install/download, build, dependency edit, production validator/test edit, integration or corpus expansion. All engineering/safety gates unchanged.
+
+
+## Session 135 — parser source-build assurance peer-review checkpoint
+
+- Independent source-only review corrected the optional-extra interpretation (`tree-sitter~=0.24` admits 0.27.0 under PEP 440), documented the CPython-specific binding vs grammar cp310-abi3 tags, and identified that the grammar PyPI workflow regenerates parser sources using a mutable `tree-sitter/setup-action/cli@v2` defaulting to latest. It also clarified that the separate release workflow attests WASM/source tarball, not Python wheels; SLSA builder.id is platform trust identity, not workflow run metadata; and no metadata completeness field exists in Provenance v1.
+- Core Unicode license inventory was refined to include ICU/Unicode, IBM legacy ICU, Chinese/Japanese, Lao/Burmese dictionary, TZ database and Google/V8 notices; musl subtree license notices are source-bundle candidates but not Python extension compile inputs. Full file-to-license mapping remains incomplete.
+- Updated `docs/PARSER_SOURCE_BUILD_ASSURANCE.md` and appended the review to `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`. Source/text-only; no artifacts downloaded, no build/install/test/dependency changes, no production code/test edits or integration.
+- Status remains SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED; no SLSA level claimed. NO-CHARGE / NO STACK / NO POWER; all electrical/provenance gates unchanged.
