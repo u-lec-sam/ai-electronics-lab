@@ -2256,3 +2256,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Exact-SHA Push run 49227427932 IN_PROGRESS (9/9 jobs IN_PROGRESS); PR electronics-lab-ci run 49227433183 QUEUED (8/9 IN_PROGRESS, 1 queued); PR parser-prototype run 49227433174 IN_PROGRESS (1/1). Jobs inspected once; no polling; no CI transfer.
 - Main d273b9be56a63566d9a2f684760cdd34ed0b7da2. PR #3 Open/Draft/Unmerged, 2,535 ahead / 6 behind. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind.
 - wasi-libc 29-file allowlist traces to wasi-libc revision 161b3195fc2558d2b1ba3eb9ffae3b2b47407623; musl COPYRIGHT alone is not proven complete for wasi-libc changes. ICU full LICENSE copy is confirmed intentional at ICU revision 552b01f61127d30d6589aa4bf99468224979b661; broad third-party catalogue does not prove those components occur in the three-header subset. SPDX HOLD; artifacts NOT OBSERVED.
+
+
+### Session 147 — wasi-libc notice completeness resolved at source level
+
+- Tree-sitter core pin 3fb7be49145acfb07e33b61ed5689e2b6771b2e9 -> wasi-libc 161b3195fc2558d2b1ba3eb9ffae3b2b47407623 -> musl v1.2.0 040c1d16b468c50c04fc94edff521f1637708328. Of 29 files: 22 byte-identical to musl; seven add WASI SIMD/bulk-memory paths. Tree-sitter copies all 29 byte-for-byte from wasi-libc.
+- Current musl LICENSE is correct for original code but insufficient alone for seven modified files. Candidate-only additional notices: wasi-libc root LICENSE plus LICENSE-APACHE-LLVM, LICENSE-APACHE and LICENSE-MIT. No selection, SPDX/LicenseRef; SPDX HOLD.
+- libc.c closure: 26 direct C includes plus three transitive headers. Wasm stdlib is separate from native extension compile list.
+- py-tree-sitter MANIFEST.in grafts core/lib/src and prunes core/lib/src/wasm, not wasm-stdlib; the latter and existing musl LICENSE are in source-manifest candidate scope. Four missing wasi-libc root license texts are absent from the vendored tree. Actual archive members NOT OBSERVED.
+- ICU Session 146 conclusion unchanged. No production config/dependency/validator/test/corpus changes, no builds/downloads, no hardware. L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.

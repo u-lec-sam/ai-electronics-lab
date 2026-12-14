@@ -453,3 +453,12 @@ For vendored code, trace both the original upstream project and the integration 
 Also separate native extension compile closure from other compilation targets. A Wasm-only vendored subset can be outside the native extension yet compiled into a Wasm module or linked for a wasm32 target. Source graft, native compilation and Wasm compilation are three distinct evidence claims.
 
 When an upstream README explicitly instructs copying a complete upstream LICENSE file, preserving broad third-party sections can be intentional even if the vendored subset is much smaller. Keep the full notice conservatively, but do not infer that each third-party component named in that broad file is present or compiled. Compare local and upstream source files at the exact recorded revision; describe whitespace/comment-only deltas precisely rather than claiming byte identity.
+
+
+## Recursive-improvement learning — Session 147
+
+For vendored third-party source, compare every selected file against the exact upstream base revision, not just repository labels or directory README text. A pinned wasi-libc subtree can mix byte-identical musl files with downstream-enhanced files. Here 22/29 match musl v1.2.0; seven string functions add target-specific SIMD/bulk-memory paths. Keep the original upstream license for base code and independently map the integrator's modification grant to changed files.
+
+A root LICENSE that says an integration project's changes to third-party files are multi-licensed creates a second notice layer. Preserve the root scope statement and every referenced license text as candidate notices for the modified subset, but do not select one alternative or convert a file-scoped notice inventory into a package-wide SPDX expression. If a README describes a macro-based modification pattern, inspect the selected files: these seven additions use target-feature guards rather than __wasilibc_unmodified_upstream.
+
+Verify a vendoring allowlist against the consuming translation unit: count C files, compare direct includes, then resolve data headers transitively. Separately verify that vendored files are copied byte-for-byte from the pinned source. Keep source-manifest inclusion, native extension compile inputs and other target compile/link inputs as separate claims; a subtree can ship in an sdist without being compiled into the native extension.
