@@ -48,3 +48,29 @@ If any field is unknown, keep it TBD and compare alternatives rather than select
 Examples: an already-regulated 3.3/5-V supply, a separate low-voltage DC auxiliary rail (with its actual nominal/range), an isolated auxiliary output from the main power module, or a mains/DC-link-derived isolated supply.
 
 Until this is defined, no power-entry component, regulator, fuse, connector or isolation rating should be selected. **NO STACK / NO POWER.**
+
+
+## 6. Session 149 evidence-based decision matrix (2026-12-14)
+
+**Decision remains BLOCKED — no authoritative upstream control-board source contract has been identified.** This is a deliberate engineering hold, not a request to guess a convenient nominal voltage.
+
+| Option | Evidence required to accept it | Evidence presently available | Consequence / next gate | Session 149 disposition |
+|---|---|---|---|---|
+| A — already-regulated 3.3 V / 5 V input | Upstream supply identity, exact output tolerance/range, continuous/peak current, ripple/transient, sequencing, return reference, isolation to DC link/PE/chassis | No AEL-002 upstream supply part, drawing, interface spec or current budget in the inspected repository | Obtain source contract; then check MCU rail tolerance, startup/back-power and load budget | BLOCKED — source not identified |
+| B — separate low-voltage DC auxiliary input | Exact nominal/min/max voltage, polarity, source impedance, current/power, surge/reverse-polarity/transient limits, isolation and connector boundary | No verified 24 V, 48 V or other rail specification. AEL2-PB-001 24-VDC (18–30 V) entry is explicitly AEL_ASSUMPTION only | Do not size buck/TVS/fuse/connector from the assumed 24-V range; obtain product requirement or source datasheet | BLOCKED — no voltage selected |
+| C — isolated auxiliary output from PWR module | PWR module converter topology, output range/current, regulation, isolation test/working-voltage data, startup/fault behavior, reference and connector contract | No confirmed auxiliary converter output or module interface specification | Define module-to-control-board boundary and system isolation/grounding before local regulation | BLOCKED — no output contract |
+| D — mains/DC-link-derived isolated supply | Explicit product-level authorization, topology, isolation/safety standard, input envelope, surge/EMI/thermal design inputs and independent safety review | No approved offline supply requirement or design evidence | Separate safety-reviewed power-supply design; outside current CTRL-01 low-voltage entry scope | NOT SELECTED — scope and safety gate |
+
+### 6.1 Evidence classification and model-family boundary
+
+- The iX700M presentation's DC24V/DC24G is only a nominal comparator observation. It does not establish AEL-002 input tolerance, available current, sequencing, isolation, or connector equivalence.
+- iX700M, iX7M and iX7NH evidence must not be interchanged. The official LS manual/catalogue PDF bodies previously remained inaccessible; index metadata is not a substitute for the electrical tables.
+- The product's 1P220 / 3P380 mains input is a power-stage input fact/architecture requirement, not evidence of a control-board auxiliary rail.
+- The 24-VDC 18–30-V control-aux entry in AEL2-PB-001 Rev.A remains AEL_ASSUMPTION. It is not a product requirement, measured rail, LS rating, or authorization to select parts.
+- No authoritative source currently discriminates A/B/C. Option D has greater integration/safety scope, but this generic observation is not a product decision.
+
+### 6.2 Minimum evidence package to unblock
+
+Record the exact upstream product/module identity and revision, source document and page/table, voltage limits, continuous and transient current, isolation/working-voltage relationship, reference/PE/chassis strategy, startup/brownout/power-off behavior, ripple/transient/EMI environment and connector pinout. Any absent item remains TBD. Only after that package is complete may regulator, protection, connector, or isolation components be shortlisted.
+
+**Session 149 outcome:** no option selected; no electrical values promoted from AEL_ASSUMPTION; no schematic/net/PCB edit; NO STACK / NO POWER.
