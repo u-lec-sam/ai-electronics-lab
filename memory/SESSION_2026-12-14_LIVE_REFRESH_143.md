@@ -91,3 +91,15 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## Terminal closeout
 
 Session log and next-task prompt are committed in a follow-up docs-only commit. Re-fetch the final branch head, changed files and Blob SHAs; inspect exact-SHA Push/PR workflows and each Jobs endpoint once where a run exists. No polling. Record final commit SHA and exact CI outcome in the final response; do not transfer CI from commit A or the starting SHA.
+
+## Final terminal closeout — Session 143 final documentation SHA
+
+- Documentation commit e5225d46157474babbfdef8c8ff5a0fd1b110c18; parent a1902ab26af79370fb9be1509e1f2c26c37e225e; PR #3 branch only.
+- Final branch re-fetch matched PR #3 head e5225d46157474babbfdef8c8ff5a0fd1b110c18. PR #3 remains Open/Draft/Unmerged, 2,528 ahead / 6 behind main; merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 remains Open/Draft/Unmerged at e24134876728467a15a8d512511eb3c2ee1813e5, 150 ahead / 7 behind; merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- All 11 refs were re-fetched; final heads match the Session 143 live-refresh list except PR #3/work branch, now e5225d46157474babbfdef8c8ff5a0fd1b110c18. Other ten refs unchanged.
+- Re-fetched changed-file Blob SHAs at e5225d46157474babbfdef8c8ff5a0fd1b110c18: parser assurance 51a014863f02d5aa68c871b50d3e22ead0ea50a6; project state a039518c236211d00e4031b6f04dd839f95dc662; recursive improvement c76c3712f6583adf15ccaaeb7b47476ec0565b3a; dashboard 9e25e54ccb5c196333a43c675c89234acd3d7b9c; Session 143 log 489de4c994ef180658bd411c109840a5c6132c94; next prompt 09d0929c25dcd4d61650a1ae9e4615be7cd8bec1.
+- Exact-SHA Push electronics-lab-ci run 49213140963: IN_PROGRESS; Jobs inspected once, 2/9 completed success (pwr-model-validation, qrr-runtime-probe), 7/9 in progress.
+- Exact-SHA PR electronics-lab-ci run 49213147621: IN_PROGRESS; Jobs inspected once, 3/9 completed success (pwr-model-validation, qrr-runtime-probe, lian-regression), 6/9 in progress.
+- Exact-SHA PR parser-prototype run 49213147423: COMPLETED/SUCCESS; Jobs inspected once, 1/1 success.
+- Combined commit status contexts: 0. Exact SHA CI overall PENDING; no polling, no transfer from previous SHA. Do not claim all workflows passed.
+- This final closeout append is itself a new documentation-only commit. Refresh the new SHA and inspect its exact-SHA Push/PR workflows and Jobs once each; do not transfer the e5225 results.
