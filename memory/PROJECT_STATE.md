@@ -4627,3 +4627,13 @@ PEP 639 §License-File and the pyproject project metadata specification permit a
 Exact setuptools v84.2.1 source review: Distribution._finalize_license_files resolves explicit patterns to existing files; egg_info manifest_maker.run reads MANIFEST.in then adds resolved license_files before writing the manifest; bdist_wheel.license_paths returns those resolved paths and egg2dist separately copies each to .dist-info/licenses preserving the path. This proves two source-code paths, not actual archive members or emitted metadata. No artifact was built or inspected.
 
 The exact endian.h notice declares public domain and offers a fallback described as dual licensed under BSD, MIT and Apache, but it does not identify a BSD variant or supply those complete license texts. SPDX LicenseRef requires a defensible custom license reference and corresponding license text. Creating one here would overstate what the header establishes. Do not invent a BSD identifier or equate public-domain language with CC0/Unlicense. Binding/core SPDX expression remains HOLD. Minimal future source-backed candidate: add the exact relative header path to project.license-files, preserve the vendored header unchanged, and avoid redundant MANIFEST.in inclusion. Actual sdist/wheel metadata and members remain unobserved. Documentation only; no production packaging edits or builds.
+
+
+### Core Metadata 2.4 serialization cross-check — Session 141 addendum
+
+A further read of the exact setuptools v84.2.1 `setuptools/_core_metadata.py` closes the serialization-path question at source level:
+- `get_metadata_version()` defaults `metadata_version` to `2.4` when not otherwise set.
+- `write_pkg_file()` emits that `Metadata-Version`, maps the resolved `self.license_files` through `_safe_license_file`, and writes each as a repeated `License-File` field. This writer is used for PKG-INFO; the bdist_wheel command copies that PKG-INFO to wheel `METADATA`.
+- `egg_info.manifest_maker.add_license_files()` contributes the resolved source paths to the sdist manifest; `bdist_wheel.egg2dist()` separately copies each source file into `.dist-info/licenses/` preserving its relative path.
+
+Thus the pinned backend source contains both the Core Metadata 2.4+ field serialization and the distinct sdist/wheel file-copy mechanisms. This still does not prove that the current upstream py-tree-sitter project declares the candidate path, nor that a real build produced any specific metadata/member. No artifact was generated or inspected.

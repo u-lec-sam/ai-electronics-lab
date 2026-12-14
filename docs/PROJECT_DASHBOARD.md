@@ -2176,3 +2176,6 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - The header says public domain, then offers a fallback under BSD, MIT and Apache without identifying the BSD variant or including those license texts. No specific SPDX expression or custom LicenseRef is justified by this source evidence. Binding/core expression remains HOLD.
 - Minimal future candidate: add the exact header path to project.license-files; leave vendored header unchanged and do not duplicate the notice in MANIFEST.in. Artifact membership/metadata still require separately approved artifact inspection.
 - Status: source-only specification review GO; actual sdist/wheel metadata NOT OBSERVED; SPDX HOLD; no package downloads, installs, builds, tests, dependency or production code changes. All electrical/safety gates unchanged.
+
+
+- Session 141 follow-up inspected setuptools v84.2.1 `setuptools/_core_metadata.py`: metadata version defaults to 2.4 and `write_pkg_file` emits each resolved license path as a repeated `License-File` field. bdist_wheel copies PKG-INFO to METADATA. This closes the source serialization path only; actual artifacts remain unobserved.

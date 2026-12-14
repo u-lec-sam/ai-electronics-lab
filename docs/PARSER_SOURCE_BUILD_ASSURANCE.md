@@ -605,3 +605,13 @@ Before any package claim, a future approved artifact-level check must inspect bo
 - Header: https://github.com/tree-sitter/tree-sitter/blob/v0.27.0/lib/src/portable/endian.h
 - No archive/package/wheel/executable was downloaded; no install/build/test, dependency change, vendored source edit, production validator/test edit, corpus expansion or integration occurred.
 - Source-level result: PEP 639 License-File candidate **GO**; actual sdist/wheel output **NOT OBSERVED**; binding/core SPDX **HOLD**; packaging adoption **NOT APPROVED**.
+
+
+### Core Metadata 2.4 serialization cross-check — Session 141 addendum
+
+A further read of the exact setuptools v84.2.1 `setuptools/_core_metadata.py` closes the serialization-path question at source level:
+- `get_metadata_version()` defaults `metadata_version` to `2.4` when not otherwise set.
+- `write_pkg_file()` emits that `Metadata-Version`, maps the resolved `self.license_files` through `_safe_license_file`, and writes each as a repeated `License-File` field. This writer is used for PKG-INFO; the bdist_wheel command copies that PKG-INFO to wheel `METADATA`.
+- `egg_info.manifest_maker.add_license_files()` contributes the resolved source paths to the sdist manifest; `bdist_wheel.egg2dist()` separately copies each source file into `.dist-info/licenses/` preserving its relative path.
+
+Thus the pinned backend source contains both the Core Metadata 2.4+ field serialization and the distinct sdist/wheel file-copy mechanisms. This still does not prove that the current upstream py-tree-sitter project declares the candidate path, nor that a real build produced any specific metadata/member. No artifact was generated or inspected.

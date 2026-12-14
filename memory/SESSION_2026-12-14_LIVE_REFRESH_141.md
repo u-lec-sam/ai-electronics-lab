@@ -92,3 +92,30 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## Terminal closeout
 
 This session's documentation commit and continuation prompt are created together on PR #3 only. Exact final HEAD, changed-file Blob SHAs, PR ahead/behind, Push/PR CI runs and combined status must be re-fetched and recorded after commit. Jobs endpoints are inspected once per run; no polling. Do not transfer any CI result from the parent SHA.
+
+
+### Core Metadata 2.4 serialization cross-check — Session 141 addendum
+
+A further read of the exact setuptools v84.2.1 `setuptools/_core_metadata.py` closes the serialization-path question at source level:
+- `get_metadata_version()` defaults `metadata_version` to `2.4` when not otherwise set.
+- `write_pkg_file()` emits that `Metadata-Version`, maps the resolved `self.license_files` through `_safe_license_file`, and writes each as a repeated `License-File` field. This writer is used for PKG-INFO; the bdist_wheel command copies that PKG-INFO to wheel `METADATA`.
+- `egg_info.manifest_maker.add_license_files()` contributes the resolved source paths to the sdist manifest; `bdist_wheel.egg2dist()` separately copies each source file into `.dist-info/licenses/` preserving its relative path.
+
+Thus the pinned backend source contains both the Core Metadata 2.4+ field serialization and the distinct sdist/wheel file-copy mechanisms. This still does not prove that the current upstream py-tree-sitter project declares the candidate path, nor that a real build produced any specific metadata/member. No artifact was generated or inspected.
+
+
+## Terminal closeout — Session 141 content SHA and exact-SHA CI
+
+- Content/documentation commit: `0cf645ba722a982365fb6bdce1da2beebbec03aa` (parent `7edba56a8e2ac50cfe993072a027f7a4d4eeac11`); tree `2cf9d8a7e8d92a7aabfc0a0024dea020c8bfa0d7`.
+- PR #3 branch ref and PR head both refreshed to the exact content SHA; PR #3 Open/Draft/Unmerged, 2,522 ahead / 6 behind main, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains Open/Draft/Unmerged, 150 ahead / 7 behind, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. Main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- Exact SHA workflow runs from GitHub Actions API: Push `electronics-lab-ci` run `49205387796` QUEUED; PR `electronics-lab-ci` run `49205392492` IN_PROGRESS; PR `parser-prototype` run `49205392531` IN_PROGRESS. Each run's Jobs endpoint inspected once: Push 2/9 SUCCESS (pwr-model-validation, qrr-runtime-probe), 7/9 IN_PROGRESS; PR electronics-lab-ci 9/9 IN_PROGRESS; parser-prototype 1/1 IN_PROGRESS. No polling.
+- Combined commit status: PENDING with zero status contexts. Check-runs: 19 total (9 PR electronics-lab-ci, 1 parser-prototype, 9 Push electronics-lab-ci), mostly in progress/queued; do not claim CI pass. The earlier workflow-run helper returned no runs; the repository Actions API exposed the three exact-SHA runs and was used for the one-time job inspection.
+- Additional exact setuptools v84.2.1 source `setuptools/_core_metadata.py`: `get_metadata_version()` defaults to 2.4; `write_pkg_file()` writes repeated `License-File` fields from resolved metadata.license_files. The wheel path copies PKG-INFO to METADATA and independently copies the files under dist-info/licenses. Still no build or artifact observation.
+- Re-fetched Blob SHAs at content SHA:
+  - docs/PARSER_SOURCE_BUILD_ASSURANCE.md: `0c5920ea6fe22ac23fab7477d94abe91cac5adc5`
+  - memory/PROJECT_STATE.md: `c40e8824066c017c545c2306c52e824abafddc27`
+  - docs/RECURSIVE_IMPROVEMENT.md: `0141b3645797f6484a25098ec62475820ef11ed5`
+  - docs/PROJECT_DASHBOARD.md: `a1e229a6b601a47bcbfdb64e557c7fad96f23e68`
+  - memory/SESSION_2026-12-14_LIVE_REFRESH_141.md: `5e730d07922c1e14976a21300547cec169c2c89b`
+  - memory/NEXT_TASK_PROMPT_141.md: `54fd71428e84a6a5bfa2d4a89e5c62a1ea129956`
+- No combined-status contexts. No CI result transfers to the closeout SHA that follows this record.
