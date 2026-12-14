@@ -87,3 +87,24 @@ Warning classes remain 103 endpoint_off_grid, 24 global_label_dangling, and 3 sa
 Both fresh DRC reports: 0 violations / 40 unconnected pads / 0 footprint errors. The 40 pads are unrouted at the placement-only checkpoint. C11 disposable normalization has mismatch 0 and pcbnew FootprintNeedsUpdate=false; no tracked library refresh is authorized by the experiment.
 
 See docs/experiments/2026-12-07-ael002-exact-head-kicad-3b79f9d.md for artifact IDs, ZIP SHA-256 values, native file blobs and full scope boundary. Do not add arbitrary sources, pull-ups, PWR_FLAGs, divider values or ground ties. **NO STACK / NO POWER**.
+
+
+## 2026-12-15 exact-HEAD KiCad artifact reconciliation — Session 162
+
+PR KiCad 9.0.8 artifact `16820167774` from run `49417224189` targets exact PR #3 HEAD `636538a5476b0fb657e14e123c391ffeee44f925`. The root hierarchical ERC report contains **164 messages: 8 errors / 156 warnings**. The same eight staged unresolved pins remain:
+- U1.17 — external temperature-sense ADC source
+- U201.16 — isolated gate-side VCC2 supply
+- U201.11 — external gate-driver fault output A
+- U201.9 — isolated gate-side GND2 return
+- U202.11 — external gate-driver fault output B
+- U3U.1 — field-side AFE VDD1 supply
+- U3U.4 — field-side AFE GND1 return
+- U3VBUS.2 — high-voltage bus divider input
+
+The current 156 warnings are **129 `endpoint_off_grid`, 24 `global_label_dangling`, and 3 `same_local_global_label`**. Compared with the 2026-12-07 checkpoint (103 / 24 / 3), the increase is entirely in the off-grid category; 130 warnings is historical, not the current exact-head count. The eight-error allowlist remains staged only. **ERC is not clean.** Do not add arbitrary sources, power flags, pull-ups, divider values or ground ties merely to suppress these reports.
+
+The same exact-head DRC report states **0 DRC violations / 40 unconnected pads / 0 footprint errors**. The 40 pads remain the placement-only unrouted checkpoint, not a completed PCB or fabrication pass.
+
+C11 read-only diagnostics on disposable copies: `FootprintNeedsUpdate` in DRC compare mode is false; rotation-normalized pad-local geometry and all 11 graphics match; candidate DRC mismatch count is 0 and the board remains at 40 unconnected pads. Original board/library SHA-256 values are unchanged. The naive untransformed library-object replacement is diagnostic-only and produces a false mismatch; no tracked refresh or orientation edit is authorized.
+
+Scope: exact-head host-side CAD artifact report only. No schematic, PCB, net, footprint, BOM, physical assembly, routing, stack-up, power or hardware state was changed. **NO STACK / NO POWER**.
