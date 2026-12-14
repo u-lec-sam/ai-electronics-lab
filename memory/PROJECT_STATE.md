@@ -4577,3 +4577,11 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 - Core Unicode license inventory was refined to include ICU/Unicode, IBM legacy ICU, Chinese/Japanese, Lao/Burmese dictionary, TZ database and Google/V8 notices; musl subtree license notices are source-bundle candidates but not Python extension compile inputs. Full file-to-license mapping remains incomplete.
 - Updated `docs/PARSER_SOURCE_BUILD_ASSURANCE.md` and appended the review to `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`. Source/text-only; no artifacts downloaded, no build/install/test/dependency changes, no production code/test edits or integration.
 - Status remains SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED; no SLSA level claimed. NO-CHARGE / NO STACK / NO POWER; all electrical/provenance gates unchanged.
+
+
+## Session 136 — wheel/SLSA/build-material peer-review checkpoint
+
+- Source-only review of current PyPA wheel spec and approved SLSA v1.2 requirements corrected RECORD legacy-signature handling, PEP 770 embedded SBOM implications, SLSA L2 best-effort resolvedDependencies, and L3 platform isolation controls. L3 isolation is explicitly not equivalent to hermetic/no-network execution.
+- Identified that core lib.c textually includes 13 additional C implementation files. Grammar Build.run copies six query files into the wheel; parser/scanner, binding, headers and package typing files are direct material inputs. A compiler-generated dependency closure remains unavailable without a prohibited build.
+- Clarified provenance subject/dependency/byproduct schema placement and distinguished internal stricter assurance controls from normative SLSA requirements. No downloads/build/install/test or code/dependency/integration changes.
+- Detailed updates: docs/PARSER_SOURCE_BUILD_ASSURANCE.md. Decision remains SPECIFICATION ONLY / NOT EXECUTED / NOT APPROVED; no SLSA level claimed. Safety and engineering gates unchanged.

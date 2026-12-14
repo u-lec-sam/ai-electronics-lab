@@ -167,6 +167,28 @@ Use two logically separate phases:
 5. Suggested invocation shape (not executed): build each source project with its locked PEP 517 backend using `python -m build --wheel --no-isolation`; preserve the exact source root and output path. Capture full command lines, environment, tool versions, stdout/stderr and exit status. Any network attempt or missing input is a hard failure.
 6. Run two builds on separate fresh runners/containers from the same immutable lock and image digest, with no shared writable cache or workspace. A single runner running the command twice is not an independent reproducibility test.
 
+### 5.1 Build-input closure for the preferred no-regeneration path
+
+The source review distinguishes the complete immutable source snapshots from the narrower files consumed or copied by the selected wheel build. The complete source commits and submodule tree remain provenance materials; the following is the currently visible direct build closure, not a substitute for a future compiler-generated dependency manifest.
+
+**Python binding 0.27.0**
+- Direct extension sources from pinned setup.py: tree_sitter/core/lib/src/lib.c and 12 binding C files: language.c, lookahead_iterator.c, node.c, parser.c, point.c, query.c, query_cursor.c, query_predicates.c, range.c, tree.c, tree_cursor.c, and module.c.
+- Critical transitive-source correction: core lib.c is an amalgamation wrapper that textually includes alloc.c, get_changed_ranges.c, language.c, lexer.c, node.c, parser.c, point.c, query.c, stack.c, subtree.c, tree_cursor.c, tree.c, and wasm_store.c. These included C files are material inputs even though setup.py names only lib.c. The corresponding core headers under lib/include and lib/src, plus Python C API headers and compiler/sysroot headers actually opened, must be captured.
+- Python package input includes tree_sitter/__init__.py, tree_sitter/__init__.pyi, tree_sitter/py.typed if present in the exact source snapshot, and setup/build metadata. The package uses include_package_data=False; do not assume arbitrary repository files are wheel members.
+- Record exact core preprocessor branch selection. Reviewed setup flags do not define TREE_SITTER_FEATURE_WASM or TREE_SITTER_WASM_STDLIB; WASM-only branches in wasm_store.c and lib.c are therefore not part of the default selected compile path. Verify this from actual compiler command lines and preprocessor dependency output, not merely by reading setup.py.
+
+**JavaScript grammar 0.25.0**
+- Direct extension sources: bindings/python/tree_sitter_javascript/binding.c, committed src/parser.c, and src/scanner.c when present. Setup conditionally adds scanner.c based on filesystem presence; the material lock must record that predicate and exact file presence/hash.
+- The src/tree_sitter/*.h headers are added to the source file list and src is an include directory. Capture every header actually read by the compiler.
+- Custom Build.run copies root queries/ into the wheel package when that directory exists. The six committed .scm query files are therefore packaged runtime data, not optional documentation. Also include Python package __init__.py, __init__.pyi, py.typed, setup.py, pyproject.toml, README/license metadata and all package-data selection rules in the lock.
+- Under the no-regeneration path, grammar.js, tree-sitter.json and the CLI generator are not executed by the wheel build; they remain part of the immutable upstream source identity and source/license inventory. Rust/Cargo, Node/npm and the Tree-sitter CLI are not direct build dependencies unless a selected command actually invokes them. Do not add them to the direct compiler closure merely because upstream's separate publish workflow runs code generation.
+
+**Compiler-observed closure and environment**
+- For each build, preserve compiler dependency files or equivalent preprocessor traces for every C translation unit. They must include all source/header files actually read, including nested textual #include files, and distinguish repository files from Python headers, libc/sysroot headers and toolchain-provided headers. Hash all repository-resident inputs against the locked trees.
+- Record exact compiler, compiler driver, preprocessor, assembler, linker, archiver, Python executable/configuration, Python include tree, SOABI, libc/sysroot, architecture, target triple and linker search paths. Setup scripts branch on platform.system(), platform.machine(), Py_GIL_DISABLED, sysconfig and scanner.c presence; capture those values and resulting command lines.
+- python -m build --wheel --no-isolation uses the build frontend and its transitive runtime dependencies (including pyproject_hooks and packaging), plus the project's PEP 517 backend. Grammar explicitly requires wheel; both projects require setuptools. Pin the full resolved dependency closure, not only top-level requirements. pip is not a direct build input if no pip command runs inside the builder; if used to provision the immutable image/wheelhouse, record it as an image-provisioning tool outside build-step execution. auditwheel/patchelf become transformation inputs only if wheel repair is actually performed. SBOM and attestation tools run in separate post-build jobs and are evidence-generation dependencies, not wheel compile inputs, unless they mutate the wheel.
+- A compiler dependency manifest is the final authority for actual header inclusion; this source-only review has not run a compiler or generated such a manifest.
+
 ### Reproducibility environment
 
 Normalize and record `SOURCE_DATE_EPOCH` (derived deterministically from the locked source set), `TZ=UTC`, `LC_ALL=C.UTF-8`, `LANG=C.UTF-8`, umask, path-prefix remapping, archive ordering, file modes, timestamps, `PYTHONHASHSEED`, compiler/linker paths and parallelism. Record all variables, including unset variables that can affect builds. Do not silently rewrite wheel contents or timestamps after building to make hashes match.
@@ -177,7 +199,7 @@ Normalize and record `SOURCE_DATE_EPOCH` (derived deterministically from the loc
 
 For each wheel:
 - Verify filename tags, `WHEEL`, `METADATA`, `Requires-Python`, dependency metadata and extension module names against the locked target.
-- Recompute every `RECORD` hash and size for every member covered by `RECORD`; validate the required self-entry convention (the `RECORD` row itself has empty hash and size) and any permitted detached `RECORD.jws` / `RECORD.p7s` files separately. Reject malformed paths, duplicate or unexpected members, missing required members, hash/size mismatches, and unaccounted files. Verify the wheel against the applicable wheel specification rather than treating RECORD as a self-hashing manifest.
+- Validate ZIP archive and wheel layout: one normalized distribution/version .dist-info directory; required METADATA, WHEEL and RECORD; filename tags consistent with expanded WHEEL Tag entries; Root-Is-Purelib=false for these native-extension wheels. Parse RECORD as CSV, require one self-row for RECORD with empty hash and size, and require every other regular archive file to have a path-matching row, byte-accurate size, and URL-safe-base64/no-padding digest using SHA-256 or stronger (MD5/SHA-1 forbidden). Reject missing, duplicate, malformed, mismatched, unlisted or unexpected regular-file members. ZIP directory entries are not ordinary file payloads and need not have RECORD rows. Treat duplicate ZIP member names, path traversal/absolute paths, backslash ambiguity and symlink entries as additional hardened-policy rejection criteria, clearly distinguished from explicit wheel-format MUSTs. RECORD.jws and RECORD.p7s are deprecated by PEP 815 (January 2026): builders/tools must not add them; if encountered in a legacy wheel, they are narrowly defined RECORD exceptions, are not listed in RECORD, and must not be treated as current signing evidence. Verify the wheel against the current wheel specification rather than treating RECORD as a self-hashing manifest.
 - Verify license/notice files and source-to-binary mapping; compare all compiled inputs to the source lock and compiler log.
 - Verify native dynamic dependencies, exported symbols, platform tags and ABI. The grammar's parser ABI 15 is compatible by declared runtime range (13–15), but runtime capsule interoperability and the exact extension pair still require isolated tests.
 - Generate SPDX/CycloneDX SBOM with source commit/tree, submodule commit/tree, grammar commit/tree, generated parser/scanner files, builder image digest, Python ABI, compiler/linker and every build-time dependency. Include hashes and license expressions; fail on unknown or unreviewed license entries.
@@ -212,6 +234,24 @@ The proposed container `--network=none` setting is a build-process network restr
 
 If transparency services or proof bundles cannot be independently retrieved, mark verification **INCOMPLETE / BLOCKED**. A PyPI Publish attestation, signed source tag, GitHub workflow success or wheel hash alone is not SLSA Build Provenance. Do not claim a SLSA assurance level unless the actual builder platform satisfies the corresponding SLSA requirements and is independently assessed.
 
+### 7.1 Normative SLSA Build v1.2 distinctions and provenance mapping
+
+The approved SLSA v1.2 Build requirements are L1, L2 and L3 (plus L0 as no guarantees); do not apply the older SLSA 1–4 numbering or newer draft requirements.
+
+- **L1:** the build platform automatically generates provenance with a cryptographic output digest and build description. Provenance may be unsigned and incomplete; there is no authenticity or isolation guarantee.
+- **L2:** includes L1, uses a hosted build platform, and consumers can validate authentic provenance. Provenance must be generated from platform data in the platform control plane with controls against tenant tampering. Fields not required at L2 (including resolvedDependencies in the cited requirements) may be tenant-generated; dependency completeness is best-effort. A hosted GitHub Actions runner by itself does not prove that the workflow uses a qualifying platform-generated/signed attestation.
+- **L3:** includes L2 and requires provenance strongly resistant to tenant forgery: signing secrets are inaccessible to user build steps and every field is generated or verified by the trusted platform control plane, subject to the specification's explicit subject-digest exception. External parameters must be fully enumerated; resolved-dependency completeness remains best-effort. It also requires platform-enforced isolation between builds, including protection against concurrent-run influence, persistence into later runs, cross-run cache poisoning, exposure of platform secrets, and remote services that are not captured as externalParameters.
+- SLSA v1.2 explicitly says L3 isolation is **not the same as hermetic/no-network execution**. --network=none is a useful additional build policy but does not establish hosted isolation, control-plane provenance, secret separation, cache integrity or cross-run isolation. Conversely, SLSA L3 isolation does not itself ban all network access; remote interaction must be controlled/captured as the specification requires.
+- The current internal gate deliberately requires more than minimum SLSA L2 field requirements: a complete reviewed source/toolchain lock, explicit resolved dependencies, independently verified signatures/transparency and dual-build evidence. Label these as **AEL internal acceptance criteria**, not normative SLSA requirements. Do not state that SLSA L2 universally requires complete resolvedDependencies.
+
+For the SLSA Provenance v1 predicate, put evidence in its actual schema locations:
+- subject: the wheel artifact(s), each identified by digest. Add an SBOM as another subject only if it is intentionally released as a separate output.
+- buildDefinition.resolvedDependencies: source repository revisions/tree identities, exact submodule gitlink, immutable source/material bundle digest, builder image and actual build dependencies. The full source snapshot is an input identity; the narrower compiler-observed file closure is separately recorded in the materials manifest.
+- buildDefinition.externalParameters: caller-controlled, build-affecting request values; enumerate all for L3. Keep actual platform-derived values in appropriate platform/internal evidence rather than mislabeling them as caller inputs.
+- runDetails.builder and runDetails.metadata: trusted platform identity and invocation/timing information.
+- runDetails.byproducts: digest-bearing logs, external SBOM, RECORD report, license inventory and dual-build comparison. These are not implicitly wheel subjects.
+- If an SBOM is embedded under .dist-info/sboms/ per PEP 770, it becomes a wheel member: include it in RECORD before final wheel hashing and reproducibility comparison. Do not inject or rewrite it after the wheel's final digest. The external-byproduct option keeps the wheel stable but must be explicitly chosen.
+
 ## 8. Current blockers and decision gates
 
 | Gate | Current state |
@@ -222,7 +262,7 @@ If transparency services or proof bundles cannot be independently retrieved, mar
 | Embedded core submodule | Exact gitlink known; commit unsigned; v0.27.2 vs binding v0.27.0 version distinction requires explicit disposition |
 | Grammar/runtime ABI number | Source declares grammar ABI 15; runtime supports 13–15; runtime test not performed here |
 | Source archive SHA-256 | Not generated |
-| Complete source/toolchain license inventory | Incomplete |
+| Complete source/toolchain license inventory | Incomplete; compile-input closure and packaged query data mapped at source level, compiler-observed closure not generated |
 | Build backend versions | Unpinned upstream ranges |
 | Parser generator in upstream PyPI workflow | Mutable `latest` release via setup-action; parser regenerated; not pinned |
 | CPython ABI/tag matrix | Binding is CPython-minor ABI; grammar uses cp310-abi3 path for GIL-enabled CPython; custom/free-threaded tags not validated |
@@ -230,7 +270,7 @@ If transparency services or proof bundles cannot be independently retrieved, mar
 | Immutable internal workflow/action pins | Not implemented |
 | Network isolation | Design only; no builder run |
 | Reproducible dual build | Not run |
-| Wheel RECORD/SBOM verification | Not run |
+| Wheel RECORD/SBOM verification | Not run; legacy RECORD.jws/p7s handling and PEP 770 SBOM placement clarified in Session 136 |
 | in-toto/SLSA predicate/signature | Not generated |
 | Independent signature/Rekor verification | Not run |
 
@@ -254,5 +294,8 @@ If transparency services or proof bundles cannot be independently retrieved, mar
 - in-toto Statement v1: https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md
 - PEP 440 compatible release clauses: https://peps.python.org/pep-0440/
 - Reusable workflow inspected at review-time commit: https://github.com/tree-sitter/workflows/tree/dca539e07998ac429e185349d3dd194d2c7418d3
+- Current wheel format specification (RECORD, PEP 639 licenses, PEP 770 SBOM placement and PEP 815 legacy signature deprecation): https://packaging.python.org/en/latest/specifications/binary-distribution-format/
+- SLSA v1.2 normative Build requirements (L1/L2/L3, authenticity, unforgeability and isolation): https://slsa.dev/spec/v1.2/build-requirements
+- SLSA v1.2 Build Track overview: https://slsa.dev/spec/v1.2/build-track-basics
 
 All source review in this session was textual GitHub inspection. No source archives, wheels, executables or packages were downloaded; no build or test was run.
