@@ -2272,3 +2272,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - PR #3 documentation commit 5a3fcc8152bd0c3cb4035bcc198d9019c04da2b0; six files only. PR #3 Open/Draft/Unmerged, 2,537 ahead / 6 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind; main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
 - Exact-SHA Push electronics-lab-ci run 49230944162 IN_PROGRESS (7 jobs running, 2 successful); PR electronics-lab-ci run 49230950351 IN_PROGRESS (7 running, 2 successful); parser-prototype run 49230950344 IN_PROGRESS at workflow level, job 1/1 SUCCESS. Jobs inspected once; no polling or CI transfer.
 - wasi-libc: 22/29 files match musl v1.2.0, seven contain WASI additions; candidate-only root LICENSE plus three referenced texts needed alongside musl COPYRIGHT. SPDX HOLD. Allowlist complete for libc.c; sdist manifest includes wasm-stdlib candidate scope; actual archives NOT OBSERVED.
+
+
+### Session 147 exact-SHA closeout status
+
+- Commit 9eb226a2f5f26a3532cefd447bed07adc5d67f1c (PR #3 only): Push run 49231108629 PENDING, 9/9 jobs IN_PROGRESS; PR electronics-lab-ci run 49231116725 PENDING, Jobs 0; PR parser-prototype run 49231116718 IN_PROGRESS, 1/1 IN_PROGRESS. Jobs inspected once; no polling.
+- PR #3 Open/Draft/Unmerged, 2,538 ahead / 6 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind. Main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- wasi-libc source audit remains candidate-only; SPDX HOLD; archives/metadata NOT OBSERVED.

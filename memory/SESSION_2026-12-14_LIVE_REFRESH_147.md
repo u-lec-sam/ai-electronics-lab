@@ -114,3 +114,15 @@ Session 147 source review is complete. Documentation updates are committed on PR
 - Exact-SHA PR parser-prototype run 49230950344: IN_PROGRESS at workflow level; its single tree-sitter-prototype job COMPLETED SUCCESS.
 - Combined commit status endpoint: PENDING, 0 contexts. Workflow and job results above are the authoritative Actions evidence; no polling and no CI transfer across SHAs. This terminal closeout commit creates a new SHA; its exact-SHA workflows must be inspected once separately.
 - Engineering gates remain unchanged. SPDX HOLD; archive/package metadata NOT OBSERVED. L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.
+
+
+## Final final terminal closeout — Session 147
+
+- Prior documentation closeout commit: 9eb226a2f5f26a3532cefd447bed07adc5d67f1c (parent 5a3fcc8152bd0c3cb4035bcc198d9019c04da2b0; tree df66c4b3d296e9c1b732cddfec724e029ba4ed94). This record is a second closeout-only documentation commit on PR #3 branch.
+- At 9eb226a2f5f26a3532cefd447bed07adc5d67f1c, re-fetched all six changed files. Blob SHAs: parser assurance e56f47a3f37f28de5307724cd0aff8edd7f8225b; project state 2aa3a71ff876fe57eb2d90a07ccec02917f9d361; recursive improvement 6158491be8fa56b3a510c5da477742f9b347828b; dashboard ca24a7f35bf691ca0d8d8935d012c77aa1c1eb5a; Session 147 log 61c46e5bbfa4b8621b59b7e969366d9694d7fe79; next prompt 147 c8e49325b567793cb343c7f05efbd5511ed416be.
+- At 9eb226a2f5f26a3532cefd447bed07adc5d67f1c: main d273b9be56a63566d9a2f684760cdd34ed0b7da2; PR #3 Open/Draft/Unmerged, 2,538 ahead / 6 behind, 425 changed files, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 files, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. All 11 refs refreshed.
+- Exact-SHA Push electronics-lab-ci run 49231108629: PENDING; Jobs inspected once, 9/9 IN_PROGRESS.
+- Exact-SHA PR electronics-lab-ci run 49231116725: PENDING; Jobs inspected once, 0 jobs returned at inspection.
+- Exact-SHA PR parser-prototype run 49231116718: IN_PROGRESS; Jobs inspected once, tree-sitter-prototype IN_PROGRESS.
+- Combined status: PENDING, 0 contexts. No polling and no CI transfer across SHAs. This final closeout commit creates a new SHA; inspect its own exact-SHA Push/PR runs and jobs once, and report any absent run or queued/no-job state explicitly.
+- No engineering gate changed. SPDX HOLD; actual archives/metadata NOT OBSERVED; L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.
