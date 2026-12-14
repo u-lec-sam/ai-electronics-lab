@@ -76,3 +76,21 @@ For `1a79320ee575421e44f6ea4387915a054be6968c`:
 
 ## Terminal closeout
 The six updated files and continuation prompt were written to PR #3 only. Exact final branch HEAD, re-fetched Blob SHAs, and final-HEAD Push/PR workflow/Jobs outcomes are recorded in the terminal addendum and final GitHub PR conversation note after one-time inspection. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase/force-push/delete.
+
+
+## Terminal addendum — final refresh after Session 156 writes
+
+- Final refresh before this addendum commit: PR #3 HEAD `f0f95544c7a4b8299a271c4adab0ec2432870a17`; PR #3 Open/Draft/Unmerged; 2,586 ahead / 6 behind; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR metadata reports 444 changed files; compare endpoint returned 300 entries and is treated as incomplete/capped. Main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- PR #4 HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`; Open/Draft/Unmerged; 150 commits; 11 changed files; compare 150 ahead / 7 behind, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- All 11 refs were re-fetched after writes. PR #3 `f0f95544c7a4b8299a271c4adab0ec2432870a17`; Ch07 `dc72d8c1d3f626fb28b303845f7c8e6355bc22f1`; CI-closeout `0c50c282c03764f99cd58bf3c2481e846b3f221a`; CI-diagnostic `9ace4635a2d06342aae4f9f231ecd66034dc73c4`; CI-fixes `0dd9c49f46c0244023503c7f8b80c5c7482904b9`; CI-fixes2 `d31dccc67241b75c342a78262ec01ecf9b7d3584`; MNA-heartbeat `72c7e217c896f919fbdaca9e10bdfae1e4e8acad`; mandatory-session-closeout `e24134876728467a15a8d512511eb3c2ee1813e5`; one-button-operator-loop `2c5d27655a848e5d86d4ef4da486dd7a662ecd1d`; recursive-evaluation-bootstrap `ec2845ae7623f53ddba8d70fa2d138dda625c9e2`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- All eight changed files were re-fetched from the exact `f0f95544c7a4b8299a271c4adab0ec2432870a17` HEAD. Final Blob SHAs:
+  - 15D worksheet `0f973afcf8fb308f9507d2ba36e12f4e0950315e`
+  - math delimiter regression `92963a173cd6acee2dfbc160e1cd43af744e03ec`
+  - source review register `50b4d6fda0e23fbf89c664c1f809d8efd9604c6a`
+  - project state `a7036eae4c1dd7ccef16d5bbbf59f0a94ce85fd7`
+  - recursive improvement `70d14a9cd8144a4ce80497b3330658484bab0191`
+  - session closeout `9707bbf888ce19a60625d6e1d9a2e8402a0a2a0e`
+  - next prompt `23f9f7ba832470bc1eb35f583c1d2a37a5999edc`
+  - session record before this addendum `e6a31d12ffe653ee4167ee08eaa3d6e168cd12f3`.
+- Exact-SHA CI on `f0f95544c7a4b8299a271c4adab0ec2432870a17`: Push electronics-lab-ci run `49268349176` IN_PROGRESS; PR electronics-lab-ci run `49268358515` QUEUED; PR parser-prototype run `49268358662` SUCCESS (1/1). Jobs endpoint inspected once for each run. Push had 2/9 jobs complete success and 7/9 in progress; PR electronics had 1/9 success and 8/9 in progress; parser prototype 1/1 success. Combined commit status endpoint returned zero contexts. No polling; do not claim the in-progress workflows passed.
+- This addendum itself is a new docs-only commit; its exact new HEAD and its own exact-SHA workflow/Jobs state must be inspected once separately. No result transfers from `f0f9554...`.
