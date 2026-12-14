@@ -482,3 +482,14 @@ PEP 639 license-files entries are project-root-relative globs, not arbitrary ups
 **Reusable rule:** every power rail must identify (1) source owner, (2) return/reference, (3) isolation boundary, (4) sequencing/fault behavior, and (5) evidence class. A net label or downstream IC operating range does not prove the upstream rail exists.
 
 **Regression expectation:** future design notes must not promote AEL_ASSUMPTION to SOURCE_CONFIRMED; must not transfer iX700M/iX7M/iX7NH model-family values; and must not remove ERC findings by adding unsupported PWR_FLAG, pull networks, ground ties or supply symbols. NO STACK / NO POWER.
+
+
+## Session 150 improvement — separate isolator evidence from gate-driver evidence
+
+**Observed ambiguity:** ISO7741F/ISO774x was repeatedly named in the CTRL-02 PWM path, which can be misread as a selected gate driver. It is a digital isolator candidate only. The exact gate-driver MPN is not selected, so logic thresholds, enable polarity, UVLO, DESAT/OCP timing, output type, propagation and short-circuit withstand cannot be sourced from the isolator datasheet.
+
+**Correction:** added a gate-driver decision/gap matrix and required exact orderable MPN + revision + application schematic + electrical truth tables before numeric contract closure. The firmware fault/enable policy remains functional logic only, not hardware protection proof.
+
+**Second evidence clarification:** AMC1300B phase-side INP/INN requires a DC current path to GND1. A four-terminal shunt's force terminals and Kelvin sense terminals are distinct. That device requirement must be resolved per phase topology and cannot be turned into a generic GND1-to-AGND/DC-link/PE tie. AMC1311B SHTDN active-HIGH/internal-pull-up behavior means floating cannot be assumed enabled; divider design requires maximum bus plus transient/fault envelope.
+
+**Regression rule:** never transfer device-family data into a selected MPN contract; never infer phase ground ties from a pin name; never use nominal bus values alone for divider stress; preserve ADC and grounding holds. No schematic/net/part-value change; NO STACK / NO POWER.
