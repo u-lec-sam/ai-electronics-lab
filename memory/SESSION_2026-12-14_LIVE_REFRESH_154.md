@@ -77,3 +77,8 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physi
 
 ## Terminal closeout
 After this documentation-only commit, re-fetch every changed path and commit metadata. Inspect exact-final-SHA Push and PR workflows and each available Jobs endpoint once. Do not poll or transfer CI results across SHAs.
+
+
+## Session 154 formula-format correction
+
+Re-fetched Academy 15D at intermediate documentation SHA 5525652f25a58475ce6a93432cd372c7f7bd8115 and corrected the display-math delimiters plus the PWM inline expression. Clarified that trigger offset is measured from the start of the valid low-side window and that a ppm/K TCR must be converted to K⁻¹ before use. Equations remain symbolic; no parameter values or design decisions changed.

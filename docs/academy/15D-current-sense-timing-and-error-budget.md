@@ -9,7 +9,7 @@
 이 워크시트는 전류 센싱 경로에서 서로 다른 시간·오차·보호 조건을 하나의 숫자로 섞지 않도록 한다. 모든 입력은 제조사 데이터시트, 승인된 시스템 요구사항, 검증된 회로 모델 또는 명시적 AEL_ASSUMPTION으로 채운다. 출처가 없으면 TBD로 둔다. 임의의 모터 전류, 변조율, dead time, blanking, ADC acquisition, amplifier settling, shunt thermal limit 또는 trip latency를 만들지 않는다.
 
 기존 가정은 계산 예시의 참조점일 뿐이다.
-- PWM frequency: 16 kHz, **AEL_ASSUMPTION** → period (T_{PWM}=1/f_{PWM}=62.5\,\mu s).
+- PWM frequency: 16 kHz, **AEL_ASSUMPTION** → period \\(T_{PWM}=1/f_{PWM}=62.5\\,\\mu s\\).
 - Shunt placeholder: 5 mΩ / 2 W, **AEL_ASSUMPTION** only.
 - Provisional 13.5 / 18 Arms values remain examples, not motor or product ratings.
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; ADC Ch16 OPEN / NOT SIGNED OFF.
@@ -24,25 +24,25 @@ PWM period and low-side conduction interval are different quantities. For a give
 
 A first-order usable-window bookkeeping relation is:
 
-[
+\[
 t_{valid,LS}=\max(0,\ t_{LS,on}-t_{blank}-t_{AFE,recovery}-t_{guard})
-]
+\]
 
 This is a budget identity, not a PWM controller equation. If leading/trailing blanking are distinct, retain (t_{blank,on}) and (t_{blank,off}) separately and subtract both. Do not hide dead time inside an assumed duty ratio: derive (t_{LS,on}) from the actual modulation, compare values, polarity, dead-time insertion and switching-state sequence when those requirements are available.
 
 The sample must fit wholly inside the valid interval:
 
-[
+\[
 t_{trigger,offset}+t_{acq}+t_{margin}\leq t_{valid,LS}
-]
+\]
 
-where trigger offset, acquisition aperture and margin are all TBD. If the sample point is not fixed, calculate the valid interval for every relevant phase and PWM sector/state; do not assume all three phases have identical windows.
+where trigger offset is measured from the beginning of the valid interval; trigger offset, acquisition aperture and margin are all TBD. If the sample point is not fixed, calculate the valid interval for every relevant phase and PWM sector/state; do not assume all three phases have identical windows.
 
 For the existing frequency assumption only:
 
-[
+\[
 T_{PWM}=\frac{1}{16\,000}=62.5\,\mu s
-]
+\]
 
 This 62.5-µs period is **not** the low-side ON time, usable sampling window, ADC acquisition aperture, amplifier settling time or protection response time.
 
@@ -60,23 +60,23 @@ The usable sample region must be derived from the actual phase-node waveform and
 
 For a shunt resistance (R_{SH}):
 
-[
+\[
 V_{SH}(t)=I_{SH}(t)R_{SH}(T)
-]
+\]
 
-[
+\[
 P_{avg}=I_{RMS}^{2}R_{SH}(T)
-]
+\]
 
-[
+\[
 E_{pulse}=\int_{t_0}^{t_1}I_{SH}^{2}(t)R_{SH}(T(t))\,dt
-]
+\]
 
 A first-order TCR model may be written:
 
-[
+\[
 R_{SH}(T)=R_{REF}[1+\alpha(T-T_{REF})]
-]
+\]
 
 where (alpha), reference temperature, actual shunt temperature, transient thermal impedance and valid temperature range require the exact manufacturer datasheet. This linear model does not replace a vendor pulse-load curve or thermal network.
 
@@ -93,9 +93,9 @@ Do not equate amplifier propagation/signal delay with settling to a specified ac
 
 A simplified timing budget is:
 
-[
+\[
 t_{path,settle}=t_{AMC,settle}+t_{OPA,settle}+t_{filter,recovery}+t_{ADC,source-settle}
-]
+\]
 
 Use this only where the intervals are sequential and non-overlapping. If effects overlap, model the complete time response rather than blindly summing. The AMC1300B 3-µs maximum signal-delay condition recorded from SBAS895D Table 9-1 is not a guaranteed settling-to-accuracy time and not total fault-to-gate-off latency. F280039C ADC ACQPS/SOC details remain unapproved because SPRUIW9C Rev.C Chapter 16 remains OPEN / NOT SIGNED OFF.
 
@@ -103,24 +103,24 @@ Use this only where the intervals are sequential and non-overlapping. If effects
 
 For a simplified linear chain with differential gain (G), shunt resistance (R_{SH}), and output-referred zero/offset (V_{OS,out}):
 
-[
+\[
 \hat I=\frac{V_{OUT}-V_{ZERO}}{G R_{SH}}
-]
+\]
 
 Input-referred offset contribution:
 
-[
+\[
 I_{OS}=\frac{V_{OS,out}}{G R_{SH}}
-]
+\]
 
 A first-order relative-error bookkeeping approximation is:
 
-[
+\[
 \frac{\Delta I}{I}\approx
 \frac{\Delta V_{OUT}}{V_{OUT}-V_{ZERO}}
 -\frac{\Delta G}{G}
 -\frac{\Delta R_{SH}}{R_{SH}}
-]
+\]
 
 This signed linearization is valid only for small perturbations away from zero signal. Near zero current, use an absolute error budget; do not divide by a near-zero denominator. Keep the following entries distinct:
 - shunt initial tolerance, TCR and self-heating;
@@ -136,9 +136,9 @@ Combine deterministic bounded terms by a justified worst-case method. Use RSS on
 
 Keep the measured-current path separate from an independent hardware protection path. A conceptual fault-to-switch-off budget is:
 
-[
+\[
 t_{trip,total}=t_{sensor}+t_{filter}+t_{comparator}+t_{logic/latch}+t_{driver}+t_{switch,off}
-]
+\]
 
 The terms and fault conditions must be defined by the eventual architecture. If a separate comparator path bypasses the ADC, its own propagation and filter delays replace the corresponding ADC terms; do not mix the two paths. Required evidence includes:
 - comparator threshold, overdrive, propagation and blanking behavior;
