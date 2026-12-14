@@ -91,6 +91,15 @@ Pending final documentation commit, live-ref verification, final changed-file Bl
 - No source archive, wheel, executable or package downloaded; no build/install/test, dependency changes, production validator/tests, integration or corpus expansion. No charge incurred.
 - All engineering gates and malformed/restoration commit protections preserved. NO-CHARGE / NO STACK / NO POWER. Host rendering and mobile touch remain NOT VERIFIED.
 
-## Terminal closeout pending
+## Terminal closeout — reviewed content SHA `97876eaafb1de37f93ba8ed6778762ec1cb80031`
 
-Final commit/ref verification, changed-file Blob SHAs, exact-final-SHA Push and pull_request workflow lookup, one-time Jobs inspection, combined status and PR comparisons remain pending. No polling.
+- Review-content commit: `97876eaafb1de37f93ba8ed6778762ec1cb80031`, parent `6731dd44a1f231f57e28f911a56a30d839756a69`; message `Peer review parser source-build assurance specification`.
+- Exact SHA Push electronics-lab-ci run `49186322819`: `in_progress` at one-time lookup. Jobs endpoint inspected once: scaffold, kicad, resistive-zero-event-probe, post-qrr-test-slice, rk4-crosscheck-probe and resistive-zero-event-mna-compare in progress; pwr-model-validation, qrr-runtime-probe and lian-regression success (3/9).
+- Exact SHA PR electronics-lab-ci run `49186327180`: `in_progress` at one-time lookup. Jobs endpoint inspected once: resistive-zero-event-mna-compare, scaffold, kicad, post-qrr-test-slice, resistive-zero-event-probe and rk4-crosscheck-probe in progress; qrr-runtime-probe, pwr-model-validation and lian-regression success (3/9).
+- Exact SHA PR parser-prototype run `49186327116`: completed success; its one job `tree-sitter-prototype` success (1/1).
+- Combined legacy status contexts: empty (`statuses=[]`). No polling. The two electronics-lab-ci runs were not complete; do not claim all tests passed. These results apply only to `97876eaafb1de37f93ba8ed6778762ec1cb80031`.
+- Review-content Blob SHAs at that SHA: assurance spec `e21b1a1f0426c13efad68fd3da1f0aa0eb1cb0ba`; parser assessment `d444760adf328d29cbc054dfc163e56ede1eb7da`; project state `b4070ae4e677773da4a92e7e24665de53e1f73ec`; session record before this closeout append `40608b79a6b57463480ac757e900dd0fd437bd22`; next prompt `bd06dd631a7e6dbf189c560fc909932903407ad4`.
+- Current main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`; all 11 refs refreshed. Work branch points to `97876eaafb1de37f93ba8ed6778762ec1cb80031` before this closeout-only commit.
+- PR #3 Open/Draft/Unmerged, head `97876eaafb1de37f93ba8ed6778762ec1cb80031`, 2,505 ahead / 6 behind, 399 changed files, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4 Open/Draft/Unmerged, head `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 changed files, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- A separate closeout-only commit follows this record. CI for that new SHA must be looked up independently; no result above transfers to it. No polling.
