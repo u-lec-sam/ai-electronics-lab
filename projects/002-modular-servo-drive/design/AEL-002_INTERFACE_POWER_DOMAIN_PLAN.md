@@ -95,3 +95,33 @@ Once the interface parts and requirements are fixed, calculate worst-case static
 
 
 Candidate source architectures for the unimplemented +3V3_MCU, +5V_IF and optional +5V_BUS_ISO rails are compared in [AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md](AEL-002_LOW_VOLTAGE_POWER_TOPOLOGY_OPTIONS.md). No upstream voltage or regulator is assumed.
+
+
+## 8. Session 149 cross-board domain and dependency matrix
+
+This matrix clarifies which board owns each source/return contract. A net label is not evidence that a rail is physically generated.
+
+| Domain / interface | Required source and reference | Cross-board dependency | Current gate |
+|---|---|---|---|
+| CTRL-01 MCU VDDIO/VDDA (+3V3_MCU) | External regulated 3.3-V source; GND return; exact current, tolerance and sequencing | Upstream auxiliary source and CTRL-01 power-entry definition | BLOCKED — no source or power-entry circuit |
+| CTRL-01 core (+1V2_CORE) | Internal F280039C VREG from VDDIO with VREGENZ low; local VDD decoupling | Depends on valid +3V3_MCU; not a general-purpose output | Configuration candidate only; no source rail exists yet |
+| CTRL-01 analog return (AGND/VSSA/VREFLO) | ADC/reference return and deliberate AGND-to-GND physical strategy | CTRL-03 amplifier outputs, reference/bias and return-current layout | BLOCKED — no tie point or copper |
+| CTRL-02 MCU side | +3V3_MCU / GND | CTRL-01 supply and reset sequencing | Schematic domain only |
+| CTRL-02 gate-driver side | Exact isolated/non-isolated driver supply and return, plus gate-driver input defaults | Selected gate driver, PWR module, barrier and system safety boundary | BLOCKED — no driver supply or source contract |
+| CTRL-02 fault return | Actual gate-driver FAULT/READY/DESAT output type, voltage, polarity, pull-up domain and pulse behavior | Gate-driver MPN and independent hardware inhibit/latch | BLOCKED — no fault source |
+| CTRL-03 AMC1300B field side (each phase) | Floating VDD1/GND1 referenced to the shunt's defined outer-lead/Kelvin topology | Phase shunt placement, gate-driver/isolated supply architecture, phase common-mode | BLOCKED — no field supply/reference implementation |
+| CTRL-03 AMC1300B MCU side | VDD2/GND2 supply/return; MCU-side output chain to OPA/ADC | CTRL-01 rail and AGND/reference design | Schematic candidate only |
+| CTRL-03 AMC1311B field side | Isolated high-side supply/reference and designed HV divider | Variant-specific DC-link envelope, resistor string, isolation and transient design | BLOCKED — divider/source not implemented |
+| CTRL-03 ADC output | OPA320 supply, bias, RC and F280039C ADC input contract | CTRL-01 reference/AGND and Chapter 16 ADC acquisition sign-off | OPEN — bias/OPA model/settling remain unresolved |
+
+### 8.1 Allowed architecture progress without the missing source
+
+- Preserve the functional separation: CTRL-01 creates MCU logic/reference domain; CTRL-02 crosses the gate-command/fault boundary only after gate-driver and supply contracts; CTRL-03 crosses phase/bus measurement barriers with explicitly referenced field-side supplies.
+- Keep each unresolved source as a named TBD net; do not add PWR_FLAG, arbitrary pulls, supply symbols, AGND/GND ties or resistor values to make ERC green.
+- Maintain the existing six ISO7741F-side and AMC1300B/AMC1311B/OPA320 bypass-capacitor schematic placeholders as schematic-only / no-footprint candidates; no physical placement or 2-mm layout compliance is claimed.
+- A single common isolated supply must not be assumed to serve gate drivers and phase-current amplifiers: required floating references and phase relationships have not been established.
+- CTRL-02 GND expected count remains 13. Do not change this count or the AMC1300/AMC1311 grounding/reference gates as a documentation shortcut.
+
+### 8.2 Academy traceability
+
+Use the domain table as the source for Academy Chapter 13 (system boundaries and evidence classes), Chapter 14 (gate-drive supply/UVLO/isolation), Chapter 15 (current AFE field-side and MCU-side domains), and Chapter 07 (DC-link variant context). Each worked value remains labelled AEL_ASSUMPTION or MODEL_DERIVED unless a primary source explicitly establishes it.
