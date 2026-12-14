@@ -125,3 +125,24 @@ This matrix clarifies which board owns each source/return contract. A net label 
 ### 8.2 Academy traceability
 
 Use the domain table as the source for Academy Chapter 13 (system boundaries and evidence classes), Chapter 14 (gate-drive supply/UVLO/isolation), Chapter 15 (current AFE field-side and MCU-side domains), and Chapter 07 (DC-link variant context). Each worked value remains labelled AEL_ASSUMPTION or MODEL_DERIVED unless a primary source explicitly establishes it.
+
+
+## 9. Session 150 source-bound signal and reference contracts
+
+| Boundary | Confirmed repository/source fact | Not established | Gate |
+|---|---|---|---|
+| CTRL-01 ePWM → CTRL-02 ISO7741F candidate | Three complementary ePWM pairs are allocated; ISO7741F-class 3-forward/1-reverse channel arrangement is a candidate | Exact isolator MPN/suffix on all instances, gate-driver input levels/polarity, pulse limits, driver UVLO and safe state | Signal mapping only; electrical acceptance BLOCKED |
+| CTRL-02 GATE_EN / inhibit | Separate enable request and independent hardwired inhibit are architectural requirements | Gate-driver EN truth table, default state, pull network, brownout behavior, latch reset confirmation | Keep default-off as design intent, not proven hardware behavior |
+| CTRL-02 fault return | Reverse isolated fault path to asynchronous Trip Zone plus diagnostic GPIO is intended | Exact driver fault type/polarity/pull-up reference/blanking/pulse width/propagation and short-circuit withstand | No threshold or response-time claim |
+| CTRL-03 AMC1300B field input | Device family requires a DC current path from at least one differential input to GND1; shunt is intended four-terminal/Kelvin | Phase-specific force/Kelvin terminal assignment, which input is referenced, common-mode, floating supply and isolation | Per-phase reference BLOCKED; no ground tie authorized |
+| CTRL-03 AMC1300B MCU output | VDD2/GND2 output domain feeds differential conditioner and ADC path | Exact device suffix, output common-mode/headroom, OPA320 resistor network and ADC acquisition | Candidate only; ADC gate remains open |
+| CTRL-03 AMC1311B bus input | Device input range is not the HV bus range; external divider is required; SHTDN active HIGH with internal pull-up | Variant maximum/transient envelope, resistor string design, field supply and explicit SHTDN control | Divider and field-side reference BLOCKED |
+
+### 9.1 Evidence handling rules
+
+- ISO774x Rev.K SLLSEP4K supports the digital-isolator candidate only. It is not a gate-driver datasheet and cannot supply gate-driver logic thresholds, DESAT behavior, gate current or short-circuit withstand.
+- AMC1300 Rev.D SBAS895D, AMC1311x Rev.C SBAS786C and OPA320 Rev.F SBOS513F are family references already cited by the circuit-design note. Confirm the exact orderable suffix and applicable revision before converting family data into a component contract.
+- A four-terminal shunt's force path and Kelvin sense path must remain separately named. The AMC1300B INP/INN DC-path-to-GND1 requirement must be resolved for each selected phase placement; it does not authorize GND1-to-AGND, GND1-to-DC-link-negative, or phase-to-phase bonding.
+- AMC1311B SHTDN is not a spare/NC pin: the documented internal pull-up makes the floating state a shutdown request. Its enable state must be intentionally referenced to GND1.
+- The 380/420-V and 650/700-V bus examples and existing 0.004737/0.002769 divider ratios remain assumptions/model-derived study points. Do not change resistor values or claim a validated transient envelope.
+- No new source, ground tie, PWR_FLAG, pull resistor, connector pinout, component MPN, divider value or PCB routing is authorized by this interface note.
