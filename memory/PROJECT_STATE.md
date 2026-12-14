@@ -4854,3 +4854,13 @@ PEP 639 requires project-root-relative valid glob paths, forward slashes, no lea
 - General shunt average power now integrates I²R(T(t)) over the averaging interval; I_RMS²R is explicitly the constant-resistance reduction. TCR is specified in K⁻¹ with ppm/K conversion note.
 - Fault-path delay sum is explicitly restricted to serial stages on one path; parallel paths are evaluated separately.
 - No values beyond existing AEL_ASSUMPTION entries were introduced. No topology, shunt, gate driver, ADC or protection setting selected.
+
+
+## Session 156 project state (2026-12-14)
+
+- Live starting PR #3 HEAD: `1a79320ee575421e44f6ea4387915a054be6968c`; main: `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #3 is Open/Draft/Unmerged, 2,578 ahead / 6 behind (merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`); compare endpoint lists 300 files while PR metadata reports 442 changed files. PR #4 remains Open/Draft/Unmerged, 150 ahead / 7 behind, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact starting-HEAD CI: Push electronics-lab-ci run `49265157320` SUCCESS (9/9 jobs); PR electronics-lab-ci run `49265166088` SUCCESS (9/9); PR parser-prototype run `49265166070` SUCCESS (1/1). These results apply only to `1a79320ee575421e44f6ea4387915a054be6968c`, not subsequent commits.
+- Academy 15D now has a separate symbolic ADC-mediated software protection latency equation, distinct from analog comparator hardware trip. Acquisition, conversion, interrupt, scheduling, software detection, PWM trip, driver propagation and switch turn-off remain separate TBD stages.
+- 15D delimiter regression now includes the file. No host rendering/mobile touch evidence; L1/L2 remain distinct from L3/L4.
+- Exact shunt MPN/drawing/thermal-pulse data and exact gate-driver MPN/electrical contract remain BLOCKED. RSH_U/V/W are logical placeholders; AMC1300B physical GND1 outer-terminal mapping remains BLOCKED. ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD; CTRL-02 GND count 13; malformed/restoration commits preserved.
+- No CAD, PCB, BOM, footprint, net, ground, ADC setting, firmware or validator changes. NO-CHARGE / NO STACK / NO POWER.
