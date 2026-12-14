@@ -102,3 +102,15 @@ SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 ca
 ## Terminal closeout
 
 Session 147 source review is complete. Documentation updates are committed on PR #3 only. Re-fetch all six changed files and exact Blob SHAs; refresh all 11 refs, main, PR #3/#4 and exact-SHA Push/PR CI. Inspect exact-SHA workflow Jobs endpoints once each if runs exist. No polling and no CI transfer across SHAs.
+
+
+## Final terminal closeout — Session 147
+
+- Documentation commit: 5a3fcc8152bd0c3cb4035bcc198d9019c04da2b0; parent 80c6663e441e8fa5415dea92963188d9a539b8a4; tree ebb44e03339d4abd594456bafe8d0e6c853d6649. Six files changed on PR #3 branch only.
+- Re-fetched all six changed files at 5a3fcc8152bd0c3cb4035bcc198d9019c04da2b0. Blob SHAs: parser assurance e56f47a3f37f28de5307724cd0aff8edd7f8225b; project state 2aa3a71ff876fe57eb2d90a07ccec02917f9d361; recursive improvement 6158491be8fa56b3a510c5da477742f9b347828b; dashboard cc11140b3531aba0b127a90da6e10ba9b61e5a6a; Session 147 log c7ba8f5aa42e021bef85ae9879f7ab064d2a6dd9; next prompt 147 c8e49325b567793cb343c7f05efbd5511ed416be.
+- At this documentation commit: main d273b9be56a63566d9a2f684760cdd34ed0b7da2. PR #3 Open/Draft/Unmerged, 2,537 ahead / 6 behind, 425 changed files, merge base 7262e002473f1cc39924d5c803ba9ee557f6b819. PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, 11 changed files, merge base 5a2d74369ccf2a667ce56e8df5951c1b6bfe923f. All 11 refs refreshed; only PR #3 work branch advanced.
+- Exact-SHA Push electronics-lab-ci run 49230944162: IN_PROGRESS at one-time inspection; 7 jobs IN_PROGRESS and 2 SUCCESS.
+- Exact-SHA PR electronics-lab-ci run 49230950351: IN_PROGRESS; 7 jobs IN_PROGRESS and 2 SUCCESS.
+- Exact-SHA PR parser-prototype run 49230950344: IN_PROGRESS at workflow level; its single tree-sitter-prototype job COMPLETED SUCCESS.
+- Combined commit status endpoint: PENDING, 0 contexts. Workflow and job results above are the authoritative Actions evidence; no polling and no CI transfer across SHAs. This terminal closeout commit creates a new SHA; its exact-SHA workflows must be inspected once separately.
+- Engineering gates remain unchanged. SPDX HOLD; archive/package metadata NOT OBSERVED. L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.

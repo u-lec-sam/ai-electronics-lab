@@ -2265,3 +2265,10 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - libc.c closure: 26 direct C includes plus three transitive headers. Wasm stdlib is separate from native extension compile list.
 - py-tree-sitter MANIFEST.in grafts core/lib/src and prunes core/lib/src/wasm, not wasm-stdlib; the latter and existing musl LICENSE are in source-manifest candidate scope. Four missing wasi-libc root license texts are absent from the vendored tree. Actual archive members NOT OBSERVED.
 - ICU Session 146 conclusion unchanged. No production config/dependency/validator/test/corpus changes, no builds/downloads, no hardware. L1/L2 only; L3/L4 host rendering/mobile touch NOT VERIFIED.
+
+
+### Session 147 terminal closeout
+
+- PR #3 documentation commit 5a3fcc8152bd0c3cb4035bcc198d9019c04da2b0; six files only. PR #3 Open/Draft/Unmerged, 2,537 ahead / 6 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind; main d273b9be56a63566d9a2f684760cdd34ed0b7da2.
+- Exact-SHA Push electronics-lab-ci run 49230944162 IN_PROGRESS (7 jobs running, 2 successful); PR electronics-lab-ci run 49230950351 IN_PROGRESS (7 running, 2 successful); parser-prototype run 49230950344 IN_PROGRESS at workflow level, job 1/1 SUCCESS. Jobs inspected once; no polling or CI transfer.
+- wasi-libc: 22/29 files match musl v1.2.0, seven contain WASI additions; candidate-only root LICENSE plus three referenced texts needed alongside musl COPYRIGHT. SPDX HOLD. Allowlist complete for libc.c; sdist manifest includes wasm-stdlib candidate scope; actual archives NOT OBSERVED.
