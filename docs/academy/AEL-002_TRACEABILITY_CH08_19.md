@@ -128,3 +128,19 @@ No firmware/SysConfig/native CAD setting was approved. Do not describe the timin
 | Ch.15 DC-link sensing | CTRL-03 AMC1311B + variant-specific divider | Derive divider only from bus maximum/fault/transient envelope and resistor string ratings | Divider values and field reference remain TBD |
 
 **Session 149 design outcome:** architecture and evidence ownership are clearer; no supply, ground tie, connector, component rating, ADC setting or PCB route is newly approved. The IA=A0 / IB=B0 / IC=C0 / VBUS=A1 assignments remain candidate-only.
+
+
+## 2026-12-14 — Session 150 source-bounded CTRL-02/03 traceability
+
+| Academy section | Actual design sheet / signal path | Firmware ownership | Learning and evidence boundary |
+|---|---|---|---|
+| Ch.13 §5 interface contract | CTRL-01 ePWM1A/B–3A/B → CTRL-02 ISO7741F candidate → gate-driver interface | `hal_pwm.c`, `gate_enable.c` | Separate MCU logic, digital isolator and gate-driver electrical contracts. ISO774x Rev.K is an isolator source, not a gate-driver source. Exact gate-driver MPN absent; VIH/VIL, polarity, UVLO, minimum pulse and default behavior remain TBD. |
+| Ch.13 §6 fault-to-safe | CTRL-02 reverse fault path → async Trip Zone + independent hardwired inhibit/latch | `fault_trip.c`, `safety_state.c` | Separate fault detection, isolation, hardware inhibit, software capture and re-arm. Fault output type/polarity/pulse/timing and short-circuit withstand cannot be inferred without exact driver. Host state-machine tests are not hardware timing certification. |
+| Ch.14 §3–5 gate charge / Miller / dead-time | CTRL-02 PWM outputs and PWR gate-driver/switch interface | `deadtime_config.c`, `gate_drive_model.py` | Qg, source/sink current, Miller immunity and dead-time require selected switch+driver datasheets and operating conditions. Existing timing goals remain AEL_ASSUMPTION, not driver guarantees. |
+| Ch.14 §6–9 bias / UVLO / DESAT / protection | CTRL-02 gate-driver isolated supply, EN and fault returns | `gate_supply_monitor.c`, `fault_trip.c` | No isolated rail, UVLO threshold, DESAT blanking, soft-turn-off or SCWT is approved. Build a source matrix before numeric examples. |
+| Ch.15 §3 Kelvin shunt | CTRL-03 U/V/W four-terminal shunts → AMC1300B INP/INN | `current_calibration.c`, `current_sense.c` | Force terminals carry phase current; Kelvin pair measures differential shunt voltage. Each phase placement must satisfy the device's input DC-current-path-to-GND1 requirement without creating an unintended AGND/DC-link/phase bond. |
+| Ch.15 §4–5 isolated AFE / gain / offset | CTRL-03 AMC1300B VDD1/GND1 ↔ isolation ↔ VDD2/GND2 → OPA320 difference stage | `afe_driver.c`, `adc_scale.c` | Keep field-side and MCU-side supplies/references distinct. Exact amplifier suffix, output common-mode/headroom and matched resistor network remain unapproved. |
+| Ch.15 DC-link sensing | CTRL-03 variant-specific resistor string → AMC1311B IN; SHTDN referenced to GND1; OUTP/OUTN → MCU side | `vbus_sense.c`, `fault_trip.c` | 2-V input range is not bus range. Divider derives from max bus + transient envelope and element stress. SHTDN's internal pull-up means floating is not an enabled state. Existing ratios remain model-derived examples only. |
+| Ch.15 §6–8 filter / ADC acquisition | CTRL-03 OPA320 output/RC → F280039C ADC A0/B0/C0/A1 candidates | `adc_acquisition.c`, `adc_trigger.c` | Preserve SPRUIW9C Rev.C Ch.16 OPEN / NOT SIGNED OFF; channel mapping candidate-only; SOC/ACQPS/clock/source impedance/settling remain TBD. |
+
+**Session 150 synchronization rule:** this table maps Academy topics to the existing CTRL-02/CTRL-03 design blocks and named firmware modules; it does not assert that every listed module is fully implemented or that a native sheet has passed hardware validation. Exact driver and phase-reference decisions remain blocked. No grounding, source-net, resistor, divider or ADC setting changed.
