@@ -162,12 +162,12 @@ AMC1300B's 3-µs signal-delay datum does not fill these terms. TI's low-side/in-
 
 ADC를 거치는 소프트웨어 보호 경로는 아날로그 비교기 하드웨어 경로와 별도로 계산한다. 한 ADC 경로에서 모든 단계가 실제로 직렬이고 서로 겹치지 않는다고 확인된 경우에만 다음 기호 예산을 사용한다.
 
-\\[
-t_{fault\\rightarrow off,ADC} =
+\[
+t_{fault\rightarrow off,ADC} =
 t_{analog-valid}+t_{sample-wait}+t_{ADC,acq}+t_{ADC,conv}
 +t_{IRQ}+t_{schedule}+t_{detect}+t_{PWM-trip}
 +t_{driver}+t_{switch,off}
-\\]
+\]
 
 - `t_{analog-valid}`: 고장 시작부터 센서·AFE·필터 출력이 ADC 입력에서 판정에 필요한 유효 조건을 만족할 때까지. 내부 아날로그 효과가 겹치면 단순 합산하지 않고 전체 응답으로 평가한다.
 - `t_{sample-wait}`: 유효 신호가 된 뒤 실제 SOC/트리거가 샘플을 시작할 때까지의 대기. PWM 위상, 트리거 정책, 놓친 SOC 및 우선순위에 따라 달라진다.
