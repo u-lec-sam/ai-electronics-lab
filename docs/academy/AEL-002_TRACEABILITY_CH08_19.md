@@ -114,3 +114,17 @@ Pin 20's B10 C_P alias remains unresolved, but the candidate ADC-C0 channel has 
 | 15 §15.1.13 ADC S+H, SOC arbitration, tLAT and DMA freshness | CTRL-03 IA/IB/IC/VBUS → F280039C ADCA/B/C | AEL-002_CTRL03_ADC_SOC_SCHEDULING_PROPOSAL.md; experiment 2026-12-07-ael002-head-refresh-pin20-errata-model-gate.md | Separate simultaneous multi-module acquisition from sequential same-module SOCs; Figure 6-45 ordering assumptions; correct PRESCALE register encoding; conditional DMA erratum; TRM PDF retrieval still open |
 
 No firmware/SysConfig/native CAD setting was approved. Do not describe the timing review as TRM-complete until SPRUIW9 Rev.C is retrieved and its ADC synchronization/arbitration sections are checked.
+
+
+## 2026-12-14 — Session 149 CTRL power-domain traceability
+
+| Academy topic | Design owner / source artifact | Required learning outcome and trace | Evidence boundary |
+|---|---|---|---|
+| Ch.07 DC-link variants | PWR-01 1P220 bridge+boost PFC; PWR-02 3P380 AFE; product baseline | Distinguish power-stage input/DC-link architecture from control-board auxiliary supply | 220/380-VAC inputs do not identify a CTRL-01 supply |
+| Ch.13 §3–5 system boundaries / evidence / interfaces | CTRL-01/02/03 domain matrix in AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md | For every rail, name source, return, owner, isolation boundary, sequencing and evidence class | SOURCE_CONFIRMED only with exact authoritative document; AEL_ASSUMPTION remains separate |
+| Ch.14 §6–8 gate bias / UVLO / protection | CTRL-02 PWM, GATE_EN, fault-return contract | Trace gate-driver supply, default-off, UVLO, independent inhibit and fault path | Gate-driver MPN and isolated-side source remain BLOCKED |
+| Ch.15 §3–7 shunt / amplifier / bias / filter | CTRL-03 AMC1300B field side, MCU side, OPA320 and ADC | Distinguish shunt outer-lead reference from inner Kelvin sense; separate floating VDD1/GND1 from VDD2/GND2 and AGND | AMC1300 grounding/reference gates unchanged; bias and OPA320 Rev.G model remain open |
+| Ch.15 §8 PWM-synchronous sampling | CTRL-02 ePWM SOC → CTRL-03 AFE → CTRL-01 ADC | Build one timebase and acquisition budget only after ADC clock/reference/mux/source impedance are known | SPRUIW9C Rev.C Chapter 16 OPEN / NOT SIGNED OFF |
+| Ch.15 DC-link sensing | CTRL-03 AMC1311B + variant-specific divider | Derive divider only from bus maximum/fault/transient envelope and resistor string ratings | Divider values and field reference remain TBD |
+
+**Session 149 design outcome:** architecture and evidence ownership are clearer; no supply, ground tie, connector, component rating, ADC setting or PCB route is newly approved. The IA=A0 / IB=B0 / IC=C0 / VBUS=A1 assignments remain candidate-only.
