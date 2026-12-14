@@ -2167,3 +2167,12 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Session 139's four exact license-files paths are valid, but the candidate omits portable/endian.h, an included header with its own notice. Add it as a candidate License-File payload or separately reviewed notice before future wheel claims.
 - Unicode third-party notice headings are not proof that dictionary/TZ/V8 payloads are compiled. musl/WASM libc is source-grafted but not enabled by declared native macros.
 - Status: source-only documentation GO; SPDX, actual PEP 639 metadata, archive members and build remain HOLD. No package download/install/build/test/dependency/validator/hardware changes.
+
+
+## 2026-12-14 — Session 141 parser license notice review
+
+- PEP 639 explicitly permits License-File entries for license text, author/attribution information and other legal notices; an inline C header is not disqualified by extension or by not being a standalone LICENSE file. Candidate path: tree_sitter/core/lib/src/portable/endian.h. PEP 639 expected path preservation is project-root-relative in sdists and under .dist-info/licenses/ in wheels.
+- Exact setuptools v84.2.1 source separates the two flows: egg_info resolves and appends configured license files after MANIFEST.in template processing for the source manifest; bdist_wheel separately copies resolved metadata.license_files to .dist-info/licenses preserving relative paths. This is source-code behavior, not observed archive membership.
+- The header says public domain, then offers a fallback under BSD, MIT and Apache without identifying the BSD variant or including those license texts. No specific SPDX expression or custom LicenseRef is justified by this source evidence. Binding/core expression remains HOLD.
+- Minimal future candidate: add the exact header path to project.license-files; leave vendored header unchanged and do not duplicate the notice in MANIFEST.in. Artifact membership/metadata still require separately approved artifact inspection.
+- Status: source-only specification review GO; actual sdist/wheel metadata NOT OBSERVED; SPDX HOLD; no package downloads, installs, builds, tests, dependency or production code changes. All electrical/safety gates unchanged.
