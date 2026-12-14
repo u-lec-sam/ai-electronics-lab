@@ -4845,3 +4845,12 @@ PEP 639 requires project-root-relative valid glob paths, forward slashes, no lea
 - Added Academy 15D symbolic timing/error worksheet. It keeps low-side valid conduction window, dead time/blanking/recovery, in-line switching transient exclusion, shunt I²R/pulse/TCR, AFE settling, ADC acquisition and independent protection latency separate. Unknown design inputs remain symbolic/TBD; no motor or modulation values invented.
 - Strict validator `scripts/validate_ael002_netlist.py` maps RSH pins 1/2 to PHASE_*_IN/OUT_TBD, pins 3/4 to SHUNT_*_P/N; AMC1300B pins 2/3 map to SHUNT_P/N and pin 4 GND1 to GND_FIELD_AFE_TBD. This is logical netlist completeness, not proof of the TI physical GND1-to-INN-side outer shunt terminal requirement. No net or validator changes; physical mapping remains BLOCKED.
 - No CAD/PCB/BOM/footprint/net/ground/ADC/firmware changes. All prior gates remain. NO-CHARGE / NO STACK / NO POWER. L1/L2 distinct from L3/L4; host rendering/mobile touch NOT VERIFIED.
+
+
+## Session 155 — Academy 15D dimensional/interval review
+
+- Corrected malformed PWM-period inline-math delimiters.
+- Replaced scalar low-side blanking/recovery subtraction with a set-based valid-window definition. The union of exclusion intervals is removed once; the ADC acquisition plus margin must fit in one contiguous valid interval. This prevents double-counting overlapping blanking/recovery and prevents summing separated windows as if they were one aperture.
+- General shunt average power now integrates I²R(T(t)) over the averaging interval; I_RMS²R is explicitly the constant-resistance reduction. TCR is specified in K⁻¹ with ppm/K conversion note.
+- Fault-path delay sum is explicitly restricted to serial stages on one path; parallel paths are evaluated separately.
+- No values beyond existing AEL_ASSUMPTION entries were introduced. No topology, shunt, gate driver, ADC or protection setting selected.

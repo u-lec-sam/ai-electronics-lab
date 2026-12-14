@@ -196,3 +196,10 @@ TI SLYT762 Table 1 (printed p.2) supports the placement trade-offs. Its low-side
 See `docs/academy/15D-current-sense-timing-and-error-budget.md`. It defines symbolic timing, shunt, AFE, ADC and protection budgets without filling unknown motor, modulation, dead-time, blanking, amplifier, ADC or fault-response values. The 16-kHz / 62.5-µs PWM period and 5-mΩ / 2-W shunt remain AEL_ASSUMPTION only.
 
 **Strict validator boundary:** `scripts/validate_ael002_netlist.py` currently checks RSH pins 1/2 as phase-series nets and pins 3/4 as SHUNT_P/SHUNT_N; AMC1300B pins 2/3 map to those differential nets, while AMC1300B pin 4 GND1 maps only to `GND_FIELD_AFE_TBD`. This verifies the current logical pin-to-net contract, not the required physical GND1-to-INN-side outer shunt terminal. That missing physical relationship is explicitly BLOCKED. Do not change the netlist or weaken the validator before exact shunt package drawing, terminal numbering and phase placement are available. Future validator work must encode both logical and physical-terminal contracts with a source-backed mapping.
+
+
+## Session 155 — source-tree recheck
+
+- PR #3 recursive tree at HEAD 0cea7395f4e69f2ebb4d116c13e98bc1d31ac105 contains 480 entries and no shunt/RSH/current-sense manufacturer drawing or vendor-data path. RSH_U/V/W remain logical-only placeholders; no MPN, package terminal drawing, datasheet, footprint or BOM selection is supported.
+- The only gate-driver-named Academy path is the general architecture lesson. It does not identify an exact orderable gate-driver MPN or a primary-source electrical contract for the AEL 380/650-V bus. ISO7741F remains a digital isolator, not a gate driver. Exact gate-driver MPN/interface stays BLOCKED.
+- No physical terminal map was found; AMC1300B GND1 to the INN-side outer shunt terminal remains BLOCKED. No netlist or validator changes.

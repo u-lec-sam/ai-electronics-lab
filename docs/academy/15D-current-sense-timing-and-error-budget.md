@@ -9,7 +9,7 @@
 이 워크시트는 전류 센싱 경로에서 서로 다른 시간·오차·보호 조건을 하나의 숫자로 섞지 않도록 한다. 모든 입력은 제조사 데이터시트, 승인된 시스템 요구사항, 검증된 회로 모델 또는 명시적 AEL_ASSUMPTION으로 채운다. 출처가 없으면 TBD로 둔다. 임의의 모터 전류, 변조율, dead time, blanking, ADC acquisition, amplifier settling, shunt thermal limit 또는 trip latency를 만들지 않는다.
 
 기존 가정은 계산 예시의 참조점일 뿐이다.
-- PWM frequency: 16 kHz, **AEL_ASSUMPTION** → period \\(T_{PWM}=1/f_{PWM}=62.5\\,\\mu s\\).
+- PWM frequency: 16 kHz, **AEL_ASSUMPTION** → period \(T_{PWM}=1/f_{PWM}=62.5\,\mu s\).
 - Shunt placeholder: 5 mΩ / 2 W, **AEL_ASSUMPTION** only.
 - Provisional 13.5 / 18 Arms values remain examples, not motor or product ratings.
 - IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; ADC Ch16 OPEN / NOT SIGNED OFF.
@@ -22,21 +22,21 @@ PWM period and low-side conduction interval are different quantities. For a give
 - (t_{AFE,recovery}): additional amplifier/filter recovery or settling interval after the relevant switching edge; TBD.
 - (t_{guard}): guard interval before the lower switch ceases conducting; TBD.
 
-A first-order usable-window bookkeeping relation is:
+For a general interval model, define the valid set rather than blindly subtracting durations:
 
 \[
-t_{valid,LS}=\max(0,\ t_{LS,on}-t_{blank}-t_{AFE,recovery}-t_{guard})
+W_{valid,LS}=W_{LS,on}\setminus(W_{blank}\cup W_{AFE,recovery}\cup W_{guard})
 \]
 
-This is a budget identity, not a PWM controller equation. If leading/trailing blanking are distinct, retain (t_{blank,on}) and (t_{blank,off}) separately and subtract both. Do not hide dead time inside an assumed duty ratio: derive (t_{LS,on}) from the actual modulation, compare values, polarity, dead-time insertion and switching-state sequence when those requirements are available.
-
-The sample must fit wholly inside the valid interval:
+The sample must fit inside one contiguous component of this set. Let \(t_{valid,LS,max}\) be the length of its longest contiguous component. For a simple single-window case:
 
 \[
-t_{trigger,offset}+t_{acq}+t_{margin}\leq t_{valid,LS}
+t_{trigger,offset}+t_{acq}+t_{margin}\leq t_{valid,LS,max}
 \]
 
-where trigger offset is measured from the beginning of the valid interval; trigger offset, acquisition aperture and margin are all TBD. If the sample point is not fixed, calculate the valid interval for every relevant phase and PWM sector/state; do not assume all three phases have identical windows.
+If blanking and AFE recovery are sequential and non-overlapping, their durations may be added in a scalar budget. If they overlap, subtract the duration of their union only once; if the exclusions split the valid set into multiple windows, use the longest single window rather than the sum of all valid durations. This is interval bookkeeping, not a PWM controller equation. Do not hide dead time inside an assumed duty ratio: derive \(W_{LS,on}\) from the actual modulation, compare values, polarity, dead-time insertion and switching-state sequence when those requirements are available.
+
+Here the trigger offset is measured from the beginning of the selected contiguous valid component. Trigger offset, acquisition aperture and margin are all TBD. If the sample point is not fixed, calculate the valid interval for every relevant phase and PWM sector/state; do not assume all three phases have identical windows.
 
 For the existing frequency assumption only:
 
@@ -58,14 +58,22 @@ The usable sample region must be derived from the actual phase-node waveform and
 
 ## 4. Shunt conversion, loss and pulse energy
 
-For a shunt resistance (R_{SH}):
+For a shunt resistance \(R_{SH}\):
 
 \[
-V_{SH}(t)=I_{SH}(t)R_{SH}(T)
+V_{SH}(t)=I_{SH}(t)R_{SH}(T(t))
 \]
 
+For an averaging interval \(\Delta t\), the general expression is:
+
 \[
-P_{avg}=I_{RMS}^{2}R_{SH}(T)
+P_{avg}=\frac{1}{\Delta t}\int_{t_0}^{t_0+\Delta t} I_{SH}^{2}(t)R_{SH}(T(t))\,dt
+\]
+
+Only when resistance is effectively constant over that interval does this reduce to:
+
+\[
+P_{avg}=I_{RMS}^{2}R_{SH}
 \]
 
 \[
@@ -78,7 +86,7 @@ A first-order TCR model may be written:
 R_{SH}(T)=R_{REF}[1+\alpha(T-T_{REF})]
 \]
 
-where (alpha), reference temperature, actual shunt temperature, transient thermal impedance and valid temperature range require the exact manufacturer datasheet. This linear model does not replace a vendor pulse-load curve or thermal network.
+where \(\alpha\) is the resistance temperature coefficient in K⁻¹ (if specified in ppm/K, convert by multiplying by 10⁻⁶ K⁻¹ per ppm/K), and reference temperature, actual shunt temperature, transient thermal impedance and valid temperature range require the exact manufacturer datasheet. This linear model does not replace a vendor pulse-load curve or thermal network.
 
 The existing 5-mΩ / 2-W placeholder supports arithmetic only: 13.5 Arms → 0.911 W; 18 Arms → 1.62 W; 20 Arms → 2 W ideal. It does not establish continuous rating, pulse energy, overload survival, TCR, thermal impedance, mounting or derating. No shunt MPN or package drawing is present; RSH_U/V/W remain logical symbols, not BOM candidates.
 
@@ -134,13 +142,13 @@ Combine deterministic bounded terms by a justified worst-case method. Use RSS on
 
 ## 7. Fault observability is not protection latency
 
-Keep the measured-current path separate from an independent hardware protection path. A conceptual fault-to-switch-off budget is:
+Keep the measured-current path separate from an independent hardware protection path. A conceptual fault-to-switch-off budget for a single serial protection path is:
 
 \[
 t_{trip,total}=t_{sensor}+t_{filter}+t_{comparator}+t_{logic/latch}+t_{driver}+t_{switch,off}
 \]
 
-The terms and fault conditions must be defined by the eventual architecture. If a separate comparator path bypasses the ADC, its own propagation and filter delays replace the corresponding ADC terms; do not mix the two paths. Required evidence includes:
+The terms and fault conditions must be defined by the eventual architecture. Sum only stages that are actually serial on the same fault path. For parallel detection paths, analyze each path independently and use the architecture's defined response/selection behavior; do not add parallel delays together. If a separate comparator path bypasses the ADC, its own propagation and filter delays replace the corresponding ADC terms; do not mix the two paths. Required evidence includes:
 - comparator threshold, overdrive, propagation and blanking behavior;
 - trip routing, asynchronous latch and reset policy;
 - gate-driver input/output propagation and default-off behavior;

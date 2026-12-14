@@ -2337,3 +2337,8 @@ No low-side/in-line/DC-link topology selected. Gate-driver exact MPN BLOCKED; IS
 **Worksheet:** Academy 15D records symbolic low-side conduction window and blanking, in-line switching transient exclusion, shunt I²R/pulse/TCR, AFE settling, ADC acquisition and independent protection-latency equations. Only existing 16-kHz/62.5-µs and 5-mΩ/2-W placeholders appear, explicitly as AEL_ASSUMPTION. All motor, modulation, timing, thermal and protection inputs remain TBD.
 
 **Validator boundary:** strict logical pin-to-net mapping does not prove AMC1300B GND1 reaches the physical INN-side outer shunt terminal. Exact shunt drawing absent; physical mapping BLOCKED. No net/validator/CAD/BOM/ground changes. Gate-driver BLOCKED; ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; CTRL-02 GND count 13. NO-CHARGE / NO STACK / NO POWER.
+
+
+## Session 155 — current-sense timing worksheet review
+
+Academy 15D received a mathematical consistency correction: valid low-side sampling uses the contiguous interval remaining after the union of blanking/AFE-recovery/guard exclusions; shunt average loss uses the I²R(T(t)) integral unless R is effectively constant; and fault latency sums only serial stages on one path. These changes are symbolic and do not select hardware or change the circuit. Exact shunt MPN/drawing and gate-driver MPN remain BLOCKED.

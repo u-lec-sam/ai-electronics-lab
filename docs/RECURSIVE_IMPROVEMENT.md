@@ -511,3 +511,8 @@ A component datasheet may define a relational connection rule without identifyin
 ## Session 154 recursive-improvement finding (2026-12-14)
 
 A strict netlist validator can prove a declared logical pin-to-net mapping while leaving a component-specific physical-terminal relationship unproven. For the present CTRL-03 contract, RSH pins 3/4 and AMC1300B INP/INN are logically paired, and GND1 pin 4 is named GND_FIELD_AFE_TBD; none of that identifies the physical outer shunt terminal on the INN side. Record the gap explicitly rather than changing nets or weakening the validator. A useful timing worksheet must also keep low-side ON window, blanking/dead time, AFE recovery, ADC acquisition, shunt pulse/thermal/TCR, and hardware trip-to-switch-off latency as separate variables. Unknowns remain symbolic/TBD; no placeholder becomes a device limit.
+
+
+## Session 155 improvement record — timing worksheet interval semantics
+
+A symbolic timing worksheet can still encode a false window if it subtracts overlapping blanking and AFE recovery durations independently, or if it treats separated valid sub-windows as one continuous ADC aperture. Use interval-set subtraction and the longest contiguous valid component; only add durations when intervals are sequential and non-overlapping. Likewise, average shunt loss with temperature-dependent resistance requires the integral of I²R(T(t)); I_RMS²R is a constant-resistance special case. Protection delay sums must describe serial elements on one path, not parallel alternatives. Keep unknowns symbolic and do not infer a design selection from a corrected worksheet.

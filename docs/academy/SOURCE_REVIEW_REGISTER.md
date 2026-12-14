@@ -2431,3 +2431,10 @@ Scope: authoritative source review only; no hardware topology or component selec
 - TI SLYT762 ADJ 1Q 2019 Table 1 / Figs.1–2 remains generic evidence for low-side switch-ON-only current visibility versus in-line continuous phase current, common-mode burden and fault observability: https://www.ti.com/lit/an/slyt762/slyt762.pdf.
 - Existing Academy 15C documents the device-independent single-pole ADC acquisition-settling model and error separation. New Academy 15D adds symbolic PWM-state timing, shunt I²R/pulse/TCR, AFE recovery, ADC aperture and independent protection-latency budget. No F280039C-specific ADC setting or unverified component limit is introduced.
 - Repository search at exact PR #3 HEAD found no path named for a shunt/RSH/current-sense vendor artifact; native RSH_U/V/W remain logical placeholders. The validator contract is logical pin-to-net mapping only and does not assert the physical GND1 outer-terminal geometry. No numeric shunt terminal assignment is source-supported.
+
+
+## Session 155 — current-sense worksheet equation review
+
+Reviewed Academy 15D for interval and dimensional consistency. Corrected the duplicated escape in the PWM-period inline math; defined the low-side usable sample region as the set difference between the lower-switch conducting interval and the union of blanking, AFE-recovery and guard intervals, so overlapping exclusions are not double-subtracted and disjoint valid windows are not incorrectly summed. Clarified that the sample aperture must fit within one contiguous valid interval. Replaced the temperature-varying shunt average-loss shortcut with the time integral; the familiar I_RMS²R form is now explicitly limited to effectively constant resistance. TCR unit conversion and serial-vs-parallel protection-path delay summation are explicit. No component parameters or design decisions added.
+
+Evidence boundary: these are mathematical definitions, not manufacturer performance claims. Exact shunt and gate-driver parts remain BLOCKED; no physical mapping, topology, ADC timing or protection latency selected.
