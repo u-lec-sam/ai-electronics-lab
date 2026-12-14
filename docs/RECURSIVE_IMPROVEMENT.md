@@ -516,3 +516,8 @@ A strict netlist validator can prove a declared logical pin-to-net mapping while
 ## Session 155 improvement record — timing worksheet interval semantics
 
 A symbolic timing worksheet can still encode a false window if it subtracts overlapping blanking and AFE recovery durations independently, or if it treats separated valid sub-windows as one continuous ADC aperture. Use interval-set subtraction and the longest contiguous valid component; only add durations when intervals are sequential and non-overlapping. Likewise, average shunt loss with temperature-dependent resistance requires the integral of I²R(T(t)); I_RMS²R is a constant-resistance special case. Protection delay sums must describe serial elements on one path, not parallel alternatives. Keep unknowns symbolic and do not infer a design selection from a corrected worksheet.
+
+
+## Session 156 improvement record — split ADC software protection from analog hardware trip
+
+A protection worksheet must not collapse unlike paths into one latency sum. The ADC-mediated software path includes sampling wait, acquisition, conversion, interrupt entry, scheduling, software detection and PWM trip before driver/switch response. An analog comparator path bypasses those ADC/software stages and needs its own input-filter, comparator, latch and gate-disable evidence. Keep each path independently parameterized; include only serial, non-overlapping stages within a path. Parallel-path arbitration is an architecture rule, not an invitation to add path delays or select an arbitrary minimum. All values remain TBD until exact components, timing contracts and fault conditions are source-backed.
