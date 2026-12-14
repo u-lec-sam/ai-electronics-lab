@@ -469,3 +469,49 @@ The native hierarchical capture is a functional candidate representation, not a 
 | DC-link voltage | CTRL-03 AMC1311B VDD2/GND2 and ADC | Variant-specific HV divider and AMC1311B field-side reference/supply | Bus operating/fault envelope, divider voltage/power/pulse ratings, isolation and open/short diagnostics |
 
 No interface in this table authorizes a pinout, connector, final MPN, supply rail or physical connection. Existing candidate-only channel mapping and ADC gates remain unchanged. In particular SPRUIW9C Rev.C Chapter 16 is OPEN / NOT SIGNED OFF; IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; all other ADC settings are TBD.
+
+
+## 2026-12-14 — Session 150 source-bound interface decision and AFE reference gates
+
+### 7.1 CTRL-02 gate-driver decision matrix — no exact driver selected
+
+The repository identifies the ISO7741F family as the PWM/fault digital-isolation candidate, but ISO7741F is an isolator, **not the gate driver**. The CTRL-02 capture/design record does not select an exact gate-driver MPN, suffix, package or revision. Therefore no gate-driver input thresholds, output current, UVLO thresholds, DESAT behavior, fault pulse width, propagation delay, short-circuit withstand time, bias voltage or EN polarity can be promoted to confirmed design values.
+
+| Contract item | Repository-backed fact | Missing exact-driver evidence | Current disposition |
+|---|---|---|---|
+| Six PWM inputs | Three complementary ePWM pairs; ISO7741F-class forward channels are candidate path | Driver input VIH/VIL, input current, minimum pulse, polarity, interlock behavior, input clamp limits | Functional mapping only; electrical interface BLOCKED |
+| PWM safe state | Output-low is recorded as a candidate; separate gate-enable path and independent inhibit are intended | Driver input behavior when low, floating, unpowered, UVLO, or isolator VCC2 absent; external pull values and gate output state | Must remain candidate; no safe-state proof |
+| GATE_EN | Separate isolated enable request; output-side pull-down concept | Exact EN/INH pin truth table, active level, internal pulls, power-up/down behavior and independent inhibit path | Logic request only; polarity/value TBD |
+| Fault return | nFAULT / DESAT-OCP are candidate functions; reverse isolator channel and asynchronous MCU Trip Zone are architectural paths | Fault output type (open-drain/push-pull), active level, pull-up domain, latching, pulse/stretch, blanking, propagation and reset semantics | Names and route candidates only; no signal electrical contract |
+| Timing/dead-time | 16-kHz PWM is an AEL_ASSUMPTION; earlier ≤1-µs path and ≤25-ns skew values are provisional targets | Worst-case driver turn-on/off, isolator delay/skew, temperature, supply, gate resistor and switch limits | No dead-time or protection latency sign-off |
+| Protection | Independent hardwired inhibit and set-dominant latch are architecture goals | DESAT/OCP thresholds, blanking, soft turn-off, fault energy, SCWT, latch clear prerequisites | Hardware protection implementation BLOCKED |
+| Isolation/power | ISO774x Rev.K SLLSEP4K is cited for the isolator family | Exact gate-driver isolation rating, working voltage, CMTI, isolated supply and system insulation coordination | No barrier or supply rating approved |
+
+**Required evidence to select a driver:** exact orderable MPN and datasheet revision; input/output truth tables; recommended application schematic; supply and UVLO limits; output stage source/sink limits; DESAT/OCP/soft-shutdown behavior; fault output electrical type and timing; propagation/skew over operating conditions; short-circuit withstand and thermal constraints; isolation/CMTI/working-voltage ratings; package drawing and land pattern. Until then, keep all numeric timing/logic values tagged AEL_ASSUMPTION or TBD.
+
+**Firmware boundary:** firmware may request disable, capture faults, latch a software state and request re-arm. It cannot replace the asynchronous hardware inhibit or prove the external latch cleared. GPIO13 clear-request does not prove reset completion. The current state machine and host tests are functional-policy evidence only, not hardware safety timing or fault-energy certification.
+
+### 7.2 CTRL-03 AMC1300B phase-current reference contract
+
+The device-pin map and cited TI AMC1300 Rev.D SBAS895D source are not a completed phase-shunt topology. The following distinctions are mandatory:
+
+1. Each U/V/W channel has a separate field-side VDD1/GND1 domain and an MCU-side VDD2/GND2 domain. Do not share a floating field return between phases unless a selected topology and common-mode analysis explicitly prove that relationship.
+2. The four-terminal shunt's two force terminals carry phase current. The two Kelvin sense terminals are a separate low-current measurement pair; route them as a differential pair to INP/INN. Do not treat the force-current copper drop as part of the measured shunt voltage.
+3. TI's AMC1300 family input requirement states that either INP or INN must have a DC current path to GND1. The exact connection must be resolved from the selected AMC1300B suffix/revision, shunt placement and phase common-mode. This requirement is **not** permission to bond GND1 to MCU AGND, DC-link negative, another phase return, or PE.
+4. Low-side, inline and other phase-referenced placements remain distinct candidates. For each, document which shunt terminal is the reference-side terminal, which input has the required DC path, the resulting input common-mode, switching-node transient and isolation stress. No placement is selected here.
+5. Preserve separate output differential measurement OUTP/OUTN, MCU-side reference and downstream OPA320 difference-stage. The illustrative gain/bias calculation is not a resistor network selection or ADC range confirmation.
+
+Acceptance evidence per phase: exact shunt orderable part and terminal drawing; force/Kelvin pin assignment; exact amplifier suffix and datasheet revision; field supply/reference source; INP/INN common-mode/DC-path analysis; isolation/working-voltage/CMTI; differential output and OPA320 input/output headroom; ADC acquisition/settling; thermal/pulse/overload analysis. Until complete, U/V/W phase reference and grounding remain BLOCKED and existing grounding gates are unchanged.
+
+### 7.3 CTRL-03 AMC1311B divider and shutdown contract
+
+- AMC1311B DWV pin mapping identifies VDD1/IN/SHTDN/GND1 on the bus-side domain and GND2/OUTN/OUTP/VDD2 on the MCU-side domain. The 2-V input range applies at IN, not across the DC link.
+- The cited TI AMC1311x Rev.C SBAS786C source is the device-family reference. Verify exact suffix, pin function, absolute maximum, recommended operating conditions and transfer characteristics before any production calculation.
+- SHTDN is active HIGH with an internal pull-up (100-kΩ typical in the current pin-source note). An open/floating pin therefore cannot be treated as an enabled measurement state. Keep the shutdown/default policy and control reference to GND1 explicit; do not silently mark SHTDN NC.
+- Keep existing 1P220 380-V nominal / 420-V provisional-trip and 3P380 650-V nominal / 700-V provisional-trip examples as AEL_ASSUMPTION only. Existing divider ratios 0.004737 and 0.002769 remain MODEL_DERIVED 90%-of-2-V-input examples, not released resistor ratios or LS ratings.
+- For a future divider, calculate from the maximum continuous bus plus defined transient/fault envelope, not nominal voltage alone. Record R_TOP total and per-resistor split, R_BOTTOM, input current, per-element voltage/power/pulse energy, tolerance/TCR drift, amplifier input loading, open/short behavior, creepage/clearance, working voltage, surge protection and calibration uncertainty. No numerical resistor or divider change is made in Session 150.
+- HV negative/GND1 must not be tied to MCU AGND/GND2. The field-side supply/reference and isolation coordination remain independent gates.
+
+### 7.4 Source/evidence boundary
+
+The only directly cited source families in this design note are TI ISO774x Rev.K SLLSEP4K, AMC1300 Rev.D SBAS895D, OPA320 Rev.F SBOS513F and AMC1311x Rev.C SBAS786C. These source citations do not imply the exact gate driver, shunt, amplifier suffix, isolated supply, divider or PCB insulation system is selected. Repository/source evidence is L1/L2; no L3/L4 host rendering or physical validation is claimed.
