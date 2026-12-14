@@ -58,3 +58,14 @@ NO-CHARGE / NO STACK / NO POWER. No physical work, hardware access, external con
 
 ## Session 159 persistence and terminal closeout
 This session record and next prompt are persisted on PR #3 only. Refresh final branch HEAD, PR #3/#4/main, compare and changed-file Blob SHAs. Inspect exact-final-HEAD Push/PR workflows and each available Jobs endpoint once. No polling and no CI transfer.
+
+## Terminal closeout — final Session 159 refresh
+
+- Session record first added in commit `c7fbf15624bceff75389bca30665bf4232d20126`; next prompt first added in commit `230a3ad1a11e55d3b14cdd73472e0936a1086db5`.
+- After both files were added, actual PR #3 HEAD was `230a3ad1a11e55d3b14cdd73472e0936a1086db5`; PR #3 Open / Draft / Unmerged, 2,600 ahead / 6 behind main; 450 changed files; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. main unchanged `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #4 unchanged Open / Draft / Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, 11 changed files.
+- All 11 refs re-fetched after writes; exact SHAs are in the final refresh output and match the start snapshot except PR #3 branch head updated to `230a3ad1a11e55d3b14cdd73472e0936a1086db5`.
+- Exact final SHA `230a3ad1a11e55d3b14cdd73472e0936a1086db5`: Push workflow lookup returned no runs; pull_request workflow lookup returned no runs; combined status returned zero contexts. No Jobs endpoint was available. No polling or CI transfer.
+- The prior code-bearing start SHA `77b6e9ac755f8746b98cb4420077988c4aea23df` had Push electronics-lab-ci `49413477482` and PR electronics-lab-ci `49413485386` in progress at the one-time Jobs inspection; several component jobs succeeded but scaffold and event probes were still running. PR parser-prototype `49413485378` succeeded 1/1. These are not results for final docs SHA `230a3ad1...`.
+- Final pre-terminal-refresh session record Blob `aff2cb81760fd100693e05133d508ceb014d1c31`; next prompt Blob `2beb8e7ec82797875c8aadb4f5d5fd2504e84ee6`. The terminal correction commit creates a new HEAD; its exact-SHA workflow lookup and any available Jobs endpoint must be inspected once.
+- No engineering or hardware files changed. Exact shunt and gate-driver gates remain BLOCKED; ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD. NO-CHARGE / NO STACK / NO POWER.
+- PR #3/#4 remain Open / Draft / Unmerged. No merge/rebase/force-push/delete; no physical work, hardware access, external contact, assembly, routing, energization, motor drive, flashing or HIL.
