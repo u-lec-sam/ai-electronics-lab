@@ -104,3 +104,14 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## Terminal closeout
 
 The session and next-task records are committed together. The final commit SHA is then checked against exact-SHA Push/PR workflow listings and each available workflow's Jobs endpoint once. Those post-commit CI results are reported in the conversation; they are not appended afterward because doing so would create a different SHA and invalidate the exact-SHA association. No polling.
+
+
+## Terminal closeout — exact-SHA CI checkpoint `53717f19b35c9e746ef75af49b8b7aa0ba8e936d`
+
+- PR #3 work-branch HEAD at this checkpoint: `53717f19b35c9e746ef75af49b8b7aa0ba8e936d`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`; PR #3 Open/Draft/Unmerged, 2,569 ahead / 6 behind, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remains Open/Draft/Unmerged, HEAD `e24134876728467a15a8d512511eb3c2ee1813e5`, 150 ahead / 7 behind, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Exact-SHA Push `electronics-lab-ci` run `49249615618`: IN_PROGRESS; all 9 jobs were IN_PROGRESS at the one-time Jobs inspection.
+- Exact-SHA PR `electronics-lab-ci` run `49249625234`: QUEUED at workflow lookup; all 9 jobs were IN_PROGRESS at the one-time Jobs inspection.
+- Exact-SHA PR `parser-prototype` run `49249625374`: COMPLETED SUCCESS, 1/1 `tree-sitter-prototype`.
+- Combined status endpoint returned zero contexts. No polling. Push and PR engineering workflows are not complete; no pass is claimed. Parser-prototype is a separate successful workflow.
+- Exact changed-file Blob SHAs were re-fetched at this checkpoint and are listed above. Session file before this terminal append was Blob `2384d296c9671e2d62efd2b91a7301070d229a5a`; next prompt Blob `7af4daed534617ec5b5bbd610e5bf20e16418dc4`.
+- The terminal append advances the branch again. The resulting new HEAD requires its own one-time exact-SHA Push/PR workflow and Jobs inspection; the checkpoint results above must not be transferred to it. No polling.
