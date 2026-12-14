@@ -489,3 +489,11 @@ Re-fetched CTRL-03 child sheet at current start HEAD: Blob 587145e424de7bc407551
 TI SBAS895D Rev.D specifies a relational terminal mapping (inner leads for INP/INN; INN-side outer lead for a separate GND1 trace); it does not number terminals of the unspecified AEL resistor. No numbered terminal map can be entered into the native schematic until an exact manufacturer's drawing is added. No capture/validator/ground changes made.
 
 The 16-kHz PWM period remains 62.5 µs by AEL_ASSUMPTION only. The actual low-side ON/sample interval is modulation- and switching-state-dependent and is not derivable from PWM period alone. AMC1300B's 3-µs maximum signal-delay condition is not the total fault-to-gate-off latency. ADC acquisition, OPA320 settling, filter recovery and independent protection path remain distinct open items. NO STACK / NO POWER.
+
+
+
+## Session 154 — validator scope and unresolved GND1 physical reference (2026-12-14)
+
+At PR #3 HEAD `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e`, `scripts/validate_ael002_netlist.py` (Blob `ec6b5b48d2e822ea81cccbec1d8728576cdb3610`) asserts RSH_U/V/W pins 1/2 to PHASE_*_IN/OUT_TBD and pins 3/4 to SHUNT_*_P/N. It maps AMC1300B pins 2/3 to those differential nets and pin 4 GND1 to GND_FIELD_AFE_TBD. The validator therefore enforces logical capture completeness and field-domain net naming, but does not prove the TI §10/Fig.10-1 physical requirement that GND1 reach the outer shunt lead on the INN side through a separate trace. This is a documented evidence gap, not permission to add a guessed net or relax validation.
+
+No shunt MPN, package drawing, physical terminal map, phase power-stage position or ground-net change was found or made. Keep the GND1 physical-terminal acceptance gate BLOCKED until exact manufacturer geometry is available.

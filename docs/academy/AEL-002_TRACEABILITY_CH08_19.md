@@ -164,3 +164,9 @@ Current-sense study now separates: (a) logical symbol pins vs physical package t
 Academy Ch.15 current-sensing traceability now keeps five distinct contracts visible: (1) physical shunt force-current path and inner Kelvin measurement pair; (2) AMC1300B's relational GND1 reference to the INN-side outer lead, requiring a separate trace; (3) low-side switch-ON sampling window versus in-line continuous phase-current observation; (4) steady-state input common-mode range versus transient CMTI; and (5) measured-current observability versus independent hardware protection latency. The 16-kHz PWM period (62.5 µs) is an AEL_ASSUMPTION and not a low-side aperture or ADC acquisition time.
 
 No exact shunt package exists in the repository, so no physical terminal number is mapped. The Academy remains evidence/traceability only; no topology, ground tie, component value, ADC timing or hardware validation is approved.
+
+
+
+## Session 154 — current-sense timing/error traceability (2026-12-14)
+
+Academy Ch.15 now links 15C's generic ADC source-settling model to 15D's symbolic current-sense budget. Required independent entries: PWM/low-side conduction timing; dead-time/blanking/transient exclusion; amplifier/filter settling and recovery; ADC acquisition aperture and scheduling; shunt resistance, TCR, continuous loss and pulse energy; offset/gain/noise/reference error; and comparator/trip/latch/gate-disable/semiconductor SCWT. No numeric AEL input beyond explicitly labelled existing assumptions is populated. No topology, ADC setting, filter or protection circuit is approved.

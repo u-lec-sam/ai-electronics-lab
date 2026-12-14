@@ -1,0 +1,193 @@
+# 15D. Current-sense timing and error budget — symbolic AEL-002 worksheet
+
+**문서 유형:** 한국어 우선 설계 검토 워크시트 / 파라미터 모델
+**성숙도:** 구조·식 검토용. 부품 선택, 토폴로지 승인, MCU 설정 또는 보호 성능 보증 자료 아님
+**안전:** NO-CHARGE / NO STACK / NO POWER
+
+## 1. 목적과 사용 규칙
+
+이 워크시트는 전류 센싱 경로에서 서로 다른 시간·오차·보호 조건을 하나의 숫자로 섞지 않도록 한다. 모든 입력은 제조사 데이터시트, 승인된 시스템 요구사항, 검증된 회로 모델 또는 명시적 AEL_ASSUMPTION으로 채운다. 출처가 없으면 TBD로 둔다. 임의의 모터 전류, 변조율, dead time, blanking, ADC acquisition, amplifier settling, shunt thermal limit 또는 trip latency를 만들지 않는다.
+
+기존 가정은 계산 예시의 참조점일 뿐이다.
+- PWM frequency: 16 kHz, **AEL_ASSUMPTION** → period (T_{PWM}=1/f_{PWM}=62.5\,\mu s).
+- Shunt placeholder: 5 mΩ / 2 W, **AEL_ASSUMPTION** only.
+- Provisional 13.5 / 18 Arms values remain examples, not motor or product ratings.
+- IA=A0, IB=B0, IC=C0, VBUS=A1 remain candidate-only; ADC Ch16 OPEN / NOT SIGNED OFF.
+
+## 2. Low-side current sample window
+
+PWM period and low-side conduction interval are different quantities. For a given phase and PWM state, define:
+- (t_{LS,on}): actual lower-switch conducting interval for the selected phase/state after the real gate/dead-time sequence; TBD.
+- (t_{blank}): edge blanking interval that excludes switching spikes; TBD.
+- (t_{AFE,recovery}): additional amplifier/filter recovery or settling interval after the relevant switching edge; TBD.
+- (t_{guard}): guard interval before the lower switch ceases conducting; TBD.
+
+A first-order usable-window bookkeeping relation is:
+
+[
+t_{valid,LS}=\max(0,\ t_{LS,on}-t_{blank}-t_{AFE,recovery}-t_{guard})
+]
+
+This is a budget identity, not a PWM controller equation. If leading/trailing blanking are distinct, retain (t_{blank,on}) and (t_{blank,off}) separately and subtract both. Do not hide dead time inside an assumed duty ratio: derive (t_{LS,on}) from the actual modulation, compare values, polarity, dead-time insertion and switching-state sequence when those requirements are available.
+
+The sample must fit wholly inside the valid interval:
+
+[
+t_{trigger,offset}+t_{acq}+t_{margin}\leq t_{valid,LS}
+]
+
+where trigger offset, acquisition aperture and margin are all TBD. If the sample point is not fixed, calculate the valid interval for every relevant phase and PWM sector/state; do not assume all three phases have identical windows.
+
+For the existing frequency assumption only:
+
+[
+T_{PWM}=\frac{1}{16\,000}=62.5\,\mu s
+]
+
+This 62.5-µs period is **not** the low-side ON time, usable sampling window, ADC acquisition aperture, amplifier settling time or protection response time.
+
+## 3. In-line phase sensing: switching transient exclusion
+
+In-line sensing does not require the lower-switch-only conduction window for phase-current observability, but it does not mean the analog signal is perfectly valid at every instant. Define:
+- (t_{edge}): switching transition time.
+- (t_{CM,recovery}): interval until the actual amplifier input common-mode/transient response is within its valid operating region.
+- (t_{AFE,settle}): analog chain settling interval to the allocated error.
+- (t_{ADC,acq}): ADC acquisition aperture.
+
+The usable sample region must be derived from the actual phase-node waveform and device-specific operating/common-mode/transient limits. Do not substitute AMC1300B CMTI for its normal input common-mode range, and do not treat the TI SLYT762 illustrative 10-kV/µs waveform as an AEL requirement. A component CMTI rating alone does not establish system-level dv/dt, isolation coordination or analog accuracy.
+
+## 4. Shunt conversion, loss and pulse energy
+
+For a shunt resistance (R_{SH}):
+
+[
+V_{SH}(t)=I_{SH}(t)R_{SH}(T)
+]
+
+[
+P_{avg}=I_{RMS}^{2}R_{SH}(T)
+]
+
+[
+E_{pulse}=\int_{t_0}^{t_1}I_{SH}^{2}(t)R_{SH}(T(t))\,dt
+]
+
+A first-order TCR model may be written:
+
+[
+R_{SH}(T)=R_{REF}[1+\alpha(T-T_{REF})]
+]
+
+where (alpha), reference temperature, actual shunt temperature, transient thermal impedance and valid temperature range require the exact manufacturer datasheet. This linear model does not replace a vendor pulse-load curve or thermal network.
+
+The existing 5-mΩ / 2-W placeholder supports arithmetic only: 13.5 Arms → 0.911 W; 18 Arms → 1.62 W; 20 Arms → 2 W ideal. It does not establish continuous rating, pulse energy, overload survival, TCR, thermal impedance, mounting or derating. No shunt MPN or package drawing is present; RSH_U/V/W remain logical symbols, not BOM candidates.
+
+## 5. AFE and ADC settling cascade
+
+Do not equate amplifier propagation/signal delay with settling to a specified accuracy. Keep the following intervals separate:
+1. switching-edge blanking and common-mode transient recovery;
+2. AMC1300B analog output response and settling under the actual load;
+3. OPA320 closed-loop settling, slew, output loading and filter recovery;
+4. ADC input network settling and acquisition aperture;
+5. trigger synchronization, aperture skew and scheduling margin.
+
+A simplified timing budget is:
+
+[
+t_{path,settle}=t_{AMC,settle}+t_{OPA,settle}+t_{filter,recovery}+t_{ADC,source-settle}
+]
+
+Use this only where the intervals are sequential and non-overlapping. If effects overlap, model the complete time response rather than blindly summing. The AMC1300B 3-µs maximum signal-delay condition recorded from SBAS895D Table 9-1 is not a guaranteed settling-to-accuracy time and not total fault-to-gate-off latency. F280039C ADC ACQPS/SOC details remain unapproved because SPRUIW9C Rev.C Chapter 16 remains OPEN / NOT SIGNED OFF.
+
+## 6. Measurement transfer and error budget
+
+For a simplified linear chain with differential gain (G), shunt resistance (R_{SH}), and output-referred zero/offset (V_{OS,out}):
+
+[
+\hat I=\frac{V_{OUT}-V_{ZERO}}{G R_{SH}}
+]
+
+Input-referred offset contribution:
+
+[
+I_{OS}=\frac{V_{OS,out}}{G R_{SH}}
+]
+
+A first-order relative-error bookkeeping approximation is:
+
+[
+\frac{\Delta I}{I}\approx
+\frac{\Delta V_{OUT}}{V_{OUT}-V_{ZERO}}
+-\frac{\Delta G}{G}
+-\frac{\Delta R_{SH}}{R_{SH}}
+]
+
+This signed linearization is valid only for small perturbations away from zero signal. Near zero current, use an absolute error budget; do not divide by a near-zero denominator. Keep the following entries distinct:
+- shunt initial tolerance, TCR and self-heating;
+- amplifier offset, gain, noise, bandwidth, common-mode behavior and settling;
+- external resistor-ratio mismatch and filter attenuation/phase;
+- ADC acquisition settling, offset/gain/linearity, quantization and reference;
+- sampling-time/aperture error and input slew;
+- calibration residual and drift.
+
+Combine deterministic bounded terms by a justified worst-case method. Use RSS only for terms with supported statistical definitions and covariance assumptions. Do not double-count a vendor total-error specification by adding the component terms already included in it.
+
+## 7. Fault observability is not protection latency
+
+Keep the measured-current path separate from an independent hardware protection path. A conceptual fault-to-switch-off budget is:
+
+[
+t_{trip,total}=t_{sensor}+t_{filter}+t_{comparator}+t_{logic/latch}+t_{driver}+t_{switch,off}
+]
+
+The terms and fault conditions must be defined by the eventual architecture. If a separate comparator path bypasses the ADC, its own propagation and filter delays replace the corresponding ADC terms; do not mix the two paths. Required evidence includes:
+- comparator threshold, overdrive, propagation and blanking behavior;
+- trip routing, asynchronous latch and reset policy;
+- gate-driver input/output propagation and default-off behavior;
+- switch short-circuit withstand time/energy under actual voltage and temperature;
+- fault current rise, parasitic inductance and protection response;
+- false-trip immunity and diagnostic coverage.
+
+AMC1300B's 3-µs signal-delay datum does not fill these terms. TI's low-side/in-line fault-observability statements do not prove a complete independent protection path. No trip latency or safety claim is made.
+
+## 8. Fill-in parameter register
+
+| Parameter | Symbol | Current entry | Required evidence / condition |
+|---|---|---|---|
+| PWM frequency | (f_{PWM}) | 16 kHz AEL_ASSUMPTION | Product/control requirement |
+| PWM period | (T_{PWM}) | 62.5 µs derived from assumption | Arithmetic only |
+| Modulation / sector | (m, sector) | TBD | Control strategy and operating envelope |
+| Lower-switch conduction | (t_{LS,on}) | TBD | Actual PWM sequence, duty, dead time |
+| Edge blanking | (t_{blank}) | TBD | Device/measurement transient evidence |
+| AFE recovery/settling | (t_{AFE}) | TBD | Exact amplifier/filter model and condition |
+| ADC acquisition | (t_{acq}) | TBD | F280039C official TRM Ch16 + source network |
+| Trigger offset / margin | (t_{offset},t_{margin}) | TBD | PWM/ADC timing contract |
+| Shunt resistance | (R_{SH}) | 5 mΩ AEL_ASSUMPTION | Exact orderable MPN and tolerance |
+| Shunt power | (P_{rated}) | 2 W AEL_ASSUMPTION | Vendor thermal/pulse derating curves |
+| TCR / thermal impedance | (alpha,Z_{th}) | TBD | Exact shunt datasheet |
+| AFE gain / offset | (G,V_{OS}) | TBD | Exact amplifier and resistor network |
+| ADC reference / resolution | (V_{REF},N) | TBD | Official MCU/reference contract |
+| Comparator / latch / driver delay | (t_{cmp},t_{latch},t_{driver}) | TBD | Exact protection components |
+| Switch SCWT | (t_{SCWT}) | TBD | Exact semiconductor SOA/SCWT data |
+
+## 9. Repository and physical-reference boundary
+
+The strict logical netlist validator currently maps:
+- RSH pins 1/2 → PHASE_*_IN/OUT_TBD;
+- RSH pins 3/4 → SHUNT_*_P/N;
+- AMC1300B pins 2/3 → SHUNT_*_P/N;
+- AMC1300B pin 4 GND1 → GND_FIELD_AFE_TBD.
+
+This is a logical pin-to-net contract. It does **not** prove that GND1 is physically routed to the outer shunt lead on the INN side as required by TI SBAS895D §10/Fig.10-1. No exact shunt package/terminal drawing exists, so the physical relation cannot be mapped. Do not change nets, connect GND1 to a guessed terminal, or weaken the strict validator. Revisit only when exact manufacturer terminal geometry and phase placement are source-backed; then add a separate physical-terminal contract and regression test.
+
+## 10. Review checklist and release status
+
+- [ ] Exact shunt orderable MPN, package drawing, force/Kelvin numbering and thermal/pulse/TCR data available.
+- [ ] AMC1300B inner INP/INN and INN-side outer GND1 physical terminals mapped from that drawing.
+- [ ] Low-side minimum conduction interval derived for all required modulation/sector states, or in-line transient-valid region derived from actual waveform.
+- [ ] Blanking, AFE recovery, ADC acquisition, trigger offset and guard margins fit without borrowing the whole PWM period.
+- [ ] Shunt and AFE/ADC error terms have source-backed limits and compatible units/statistics.
+- [ ] Independent protection path and switch SCWT budget complete.
+- [ ] Exact gate-driver electrical contract and default-off/trip behavior source-backed.
+
+**Disposition:** all unknown values remain TBD; no shunt, topology, filter, ADC setting, ground connection or protection design selected. ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; exact gate-driver MPN BLOCKED. NO-CHARGE / NO STACK / NO POWER.

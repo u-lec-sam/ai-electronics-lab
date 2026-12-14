@@ -188,3 +188,11 @@ The 5 mΩ / 2 W values remain AEL_ASSUMPTION only. At 5 mΩ: 13.5 Arms gives 0.9
 TI SLYT762 Table 1 (printed p.2) supports the placement trade-offs. Its low-side discussion (printed pp.2–3) makes amplifier settling smaller than the customer-specific minimum low-side ON-time; it does not supply AEL's modulation-dependent window. Its in-line 10-kV/µs figure is illustrative, not an AEL requirement. The note's low-side cost argument assumes a non-isolated MCU referenced to power GND; it cannot be transferred directly to AEL's AMC1300B isolated-AFE concept.
 
 **Disposition:** no placement, shunt, ground bond, protection path, filter, ADC timing or BOM value selected. RSH_U/V/W remain logical symbols, in_bom=no, on_board=no, footprint/datasheet absent. ISO7741F remains a digital-isolator candidate, not a gate driver; exact gate-driver MPN/electrical contract remains BLOCKED. No CAD/net/validator changes.
+
+
+
+## Session 154 — parameterized current-sense timing/error worksheet
+
+See `docs/academy/15D-current-sense-timing-and-error-budget.md`. It defines symbolic timing, shunt, AFE, ADC and protection budgets without filling unknown motor, modulation, dead-time, blanking, amplifier, ADC or fault-response values. The 16-kHz / 62.5-µs PWM period and 5-mΩ / 2-W shunt remain AEL_ASSUMPTION only.
+
+**Strict validator boundary:** `scripts/validate_ael002_netlist.py` currently checks RSH pins 1/2 as phase-series nets and pins 3/4 as SHUNT_P/SHUNT_N; AMC1300B pins 2/3 map to those differential nets, while AMC1300B pin 4 GND1 maps only to `GND_FIELD_AFE_TBD`. This verifies the current logical pin-to-net contract, not the required physical GND1-to-INN-side outer shunt terminal. That missing physical relationship is explicitly BLOCKED. Do not change the netlist or weaken the validator before exact shunt package drawing, terminal numbering and phase placement are available. Future validator work must encode both logical and physical-terminal contracts with a source-backed mapping.

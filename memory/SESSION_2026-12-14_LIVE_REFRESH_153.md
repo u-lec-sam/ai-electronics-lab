@@ -80,3 +80,17 @@ Each workflow listing was requested once and each returned Jobs endpoint was ins
 - PR electronics-lab-ci run 49261048653: IN_PROGRESS. Completed jobs: pwr-model-validation SUCCESS, lian-regression SUCCESS. scaffold, post-qrr-test-slice, resistive-zero-event-probe, kicad, qrr-runtime-probe, resistive-zero-event-mna-compare and rk4-crosscheck-probe were IN_PROGRESS.
 - PR parser-prototype run 49261048698: IN_PROGRESS; tree-sitter-prototype IN_PROGRESS.
 - No failed job was present at this one-time observation. No conclusion is claimed. These run states apply only to SHA 9c9959d514f122462110e7befcb281d9c90253a9; no polling or transfer to a later SHA.
+
+
+
+## Final SHA closeout correction — Session 153 (recorded Session 154)
+
+The prior terminal-closeout paragraph was written before the final CI inspection had been persisted. The actual final Session 153 branch SHA was `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e`, parent `9c9959d514f122462110e7befcb281d9c90253a9`. At that exact SHA:
+- Push electronics-lab-ci run 49261179298: completed success; 9/9 jobs success.
+- PR electronics-lab-ci run 49261192657: completed success; 9/9 jobs success.
+- PR parser-prototype run 49261192639: completed success; 1/1 job success.
+All three workflow listings and their Jobs endpoints were inspected once in Session 153; no polling. These exact-SHA results supersede neither nor alter the separately recorded intermediate SHA 9c9959d run observations. The missing final-SHA record is corrected here; no CI result is transferred across SHAs.
+
+## Session 154 validator review and worksheet follow-up
+
+At start HEAD `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e`, strict logical netlist validator Blob `ec6b5b48d2e822ea81cccbec1d8728576cdb3610` maps RSH_U/V/W pins 1/2 to phase IN/OUT TBD, pins 3/4 to SHUNT_P/N, AMC1300B pins 2/3 to those sense nets, and AMC1300B pin 4 GND1 to GND_FIELD_AFE_TBD. It does not encode the physical GND1-to-INN-side outer shunt terminal because no exact shunt package/terminal drawing exists. This is intentionally an unresolved physical acceptance gate; no validator weakening or net edit was made.

@@ -542,3 +542,11 @@ The Session 152 low-side versus in-line comparison is retained and separated int
 5. **ADC acquisition/settling:** AMC1300 differential output, OPA320 conversion/filter, source impedance, ADC acquisition aperture, SOC scheduling and sample placement must be budgeted as a cascade. The PWM period is not the ADC acquisition interval. SPRUIW9C Rev.C Ch16 remains OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G remains BLOCKED / NOT RUN.
 
 No low-side/in-line/DC-link topology, shunt MPN, ground tie, filter, ADC setting or protection circuit is selected. Exact gate-driver MPN remains BLOCKED; ISO7741F is an isolator only. No native CAD or firmware changes.
+
+
+
+## Session 154 — symbolic current-sense timing/error budget
+
+The new Academy worksheet `docs/academy/15D-current-sense-timing-and-error-budget.md` provides a parameterized model for low-side valid sample window, in-line transient exclusion, shunt conversion/loss/pulse energy, TCR, AFE settling, ADC acquisition and independent protection latency. Every missing AEL input remains TBD; no motor-current envelope, modulation, dead time, blanking, ADC timing or protection latency is invented. 16 kHz / 62.5 µs and 5 mΩ / 2 W remain labelled AEL_ASSUMPTION only.
+
+The strict netlist validator's present logical mapping is recorded separately from the physical GND1 contract: AMC1300B pin 4 remains on GND_FIELD_AFE_TBD in the logical contract; no proof exists that this is the INN-side outer shunt lead. No net, validator, schematic, PCB, BOM, ground or firmware changes.

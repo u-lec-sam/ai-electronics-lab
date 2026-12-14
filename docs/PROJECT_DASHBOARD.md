@@ -2327,3 +2327,13 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 **Current blocker:** RSH_U/V/W remain logical four-terminal placeholders (5 mΩ / 2 W AEL_ASSUMPTION) with no manufacturer, exact MPN, physical drawing, footprint, thermal/pulse/TCR data or BOM inclusion. TI AMC1300B relational rule is known (inner INP/INN leads; separate GND1 trace to INN-side outer lead), but no physical terminal number can be assigned. The 16-kHz PWM period is 62.5 µs; low-side usable sample window is modulation/switch-state dependent and TBD. AMC1300B CMTI, operating common-mode range and 3-µs signal-delay condition are separate quantities, not total protection evidence.
 
 No low-side/in-line/DC-link topology selected. Gate-driver exact MPN BLOCKED; ISO7741F remains an isolator only. ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; CTRL-02 GND count 13. No CAD, BOM, PCB, validator, ground, ADC or firmware changes. NO-CHARGE / NO STACK / NO POWER.
+
+
+
+## Session 154 dashboard update (2026-12-14)
+
+**Current focus:** parameterized, no-hardware current-sense timing/error budget. PR #3 start HEAD `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e`; exact-SHA Push 9/9, PR 9/9, parser-prototype 1/1 succeeded. PR #3/#4 remain Open/Draft/Unmerged.
+
+**Worksheet:** Academy 15D records symbolic low-side conduction window and blanking, in-line switching transient exclusion, shunt I²R/pulse/TCR, AFE settling, ADC acquisition and independent protection-latency equations. Only existing 16-kHz/62.5-µs and 5-mΩ/2-W placeholders appear, explicitly as AEL_ASSUMPTION. All motor, modulation, timing, thermal and protection inputs remain TBD.
+
+**Validator boundary:** strict logical pin-to-net mapping does not prove AMC1300B GND1 reaches the physical INN-side outer shunt terminal. Exact shunt drawing absent; physical mapping BLOCKED. No net/validator/CAD/BOM/ground changes. Gate-driver BLOCKED; ADC Ch16 OPEN / NOT SIGNED OFF; OPAx320 Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference unresolved; CTRL-02 GND count 13. NO-CHARGE / NO STACK / NO POWER.

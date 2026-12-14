@@ -4834,3 +4834,14 @@ PEP 639 requires project-root-relative valid glob paths, forward slashes, no lea
 - Low-side/in-line comparison now separates PWM-state sampling window, common-mode, CMTI, fault observability, independent protection, shunt thermal/pulse/TCR and ADC acquisition/settling. 16-kHz PWM period is 62.5 µs only; actual low-side window is TBD. No topology or shunt selected.
 - Exact gate-driver MPN remains BLOCKED; ISO7741F is only a digital isolator. AMC1311B divider/reference unresolved; SPRUIW9C Rev.C Ch16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; CTRL-02 GND count 13; malformed/restoration commits preserved.
 - No schematic, PCB, BOM, footprint, validator, net label, ground, divider, ADC setting or firmware change. NO-CHARGE / NO STACK / NO POWER. L1/L2 evidence remains distinct from L3/L4 host evidence; host rendering/mobile touch NOT VERIFIED.
+
+
+
+## Session 154 — live refresh and parameterized current-sense worksheet (2026-12-14)
+
+- Session 154 start HEAD is `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e`; main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #3 Open/Draft/Unmerged, 2,574 ahead / 6 behind, merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind, merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. All 11 refs refreshed.
+- Corrected durable Session 153 CI closeout: final SHA `7ab8af9d2191b05d0c9ff51312b3eb789fffc24e` Push run 49261179298 9/9 success; PR run 49261192657 9/9 success; parser-prototype run 49261192639 1/1 success. Session 153's file previously documented only the intermediate 9c9959d run states; this addendum records the actual final-SHA results.
+- Exact-HEAD repository tree has 477 entries, not truncated, with no shunt/RSH/current-sense vendor/datasheet-named path. Native CTRL-03 RSH_U/V/W remain logical 4-terminal placeholders; no MPN/drawing/footprint/BOM/board placement.
+- Added Academy 15D symbolic timing/error worksheet. It keeps low-side valid conduction window, dead time/blanking/recovery, in-line switching transient exclusion, shunt I²R/pulse/TCR, AFE settling, ADC acquisition and independent protection latency separate. Unknown design inputs remain symbolic/TBD; no motor or modulation values invented.
+- Strict validator `scripts/validate_ael002_netlist.py` maps RSH pins 1/2 to PHASE_*_IN/OUT_TBD, pins 3/4 to SHUNT_*_P/N; AMC1300B pins 2/3 map to SHUNT_P/N and pin 4 GND1 to GND_FIELD_AFE_TBD. This is logical netlist completeness, not proof of the TI physical GND1-to-INN-side outer shunt terminal requirement. No net or validator changes; physical mapping remains BLOCKED.
+- No CAD/PCB/BOM/footprint/net/ground/ADC/firmware changes. All prior gates remain. NO-CHARGE / NO STACK / NO POWER. L1/L2 distinct from L3/L4; host rendering/mobile touch NOT VERIFIED.

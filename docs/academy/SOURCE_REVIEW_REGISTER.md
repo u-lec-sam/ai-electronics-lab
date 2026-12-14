@@ -2422,3 +2422,12 @@ Scope: authoritative source review only; no hardware topology or component selec
 - **Placement trade-off:** TI SLYT762 ADJ 1Q 2019, Table 1 printed p.2 and low-side/in-line discussion pp.2–4: https://www.ti.com/lit/an/slyt762/slyt762.pdf. Low-side ON-time and settling, in-line continuous sensing/common-mode burden and fault observability are generic trade-offs, not an AEL topology approval.
 - **Repository evidence:** exact PR #3 tree at HEAD f9e9f5723ee9800a0ce5505e6a4a91097bce2d58 contains 475 entries and no shunt/RSH/current-sense vendor/datasheet path. Native RSH_U/V/W remain logical placeholders only. No manufacturer drawing/MPN or physical terminal numbering found.
 - **Disposition:** source interpretation only. No shunt, placement, ground, filter, ADC or protection decision.
+
+
+
+## Session 154 — current-sense timing/error budget source map (2026-12-14)
+
+- TI AMC1300 Rev.D SBAS895D §§6, 7.3, 9.2.2, 10/Fig.10-1, 11/Fig.11-1 remains the primary source for IC pin names, operating input common mode, CMTI distinction, inner Kelvin leads and separate GND1 trace to the INN-side outer shunt lead: https://www.ti.com/lit/ds/symlink/amc1300.pdf.
+- TI SLYT762 ADJ 1Q 2019 Table 1 / Figs.1–2 remains generic evidence for low-side switch-ON-only current visibility versus in-line continuous phase current, common-mode burden and fault observability: https://www.ti.com/lit/an/slyt762/slyt762.pdf.
+- Existing Academy 15C documents the device-independent single-pole ADC acquisition-settling model and error separation. New Academy 15D adds symbolic PWM-state timing, shunt I²R/pulse/TCR, AFE recovery, ADC aperture and independent protection-latency budget. No F280039C-specific ADC setting or unverified component limit is introduced.
+- Repository search at exact PR #3 HEAD found no path named for a shunt/RSH/current-sense vendor artifact; native RSH_U/V/W remain logical placeholders. The validator contract is logical pin-to-net mapping only and does not assert the physical GND1 outer-terminal geometry. No numeric shunt terminal assignment is source-supported.

@@ -505,3 +505,9 @@ A logical four-terminal shunt symbol with numbered pins is not a physical four-t
 ## Session 153 recursive-improvement finding (2026-12-14)
 
 A component datasheet may define a relational connection rule without identifying the physical terminal numbers of a different, unspecified component. For AMC1300B, TI specifies inner shunt leads for INP/INN and the INN-side outer lead for a separate GND1 trace; that is not enough to assign pins 1–4 on a generic logical symbol to a vendor package. Record both the source rule and the missing package drawing. In current-sense comparisons, independently track (a) PWM-state sample window, (b) input common-mode range, (c) CMTI, (d) fault observability, (e) independent protection latency, (f) shunt thermal/pulse/TCR limits and (g) ADC/AFE settling. A PWM period, CMTI number, or amplifier signal-delay number must not stand in for another category. Do not promote any of these into topology or safety approval.
+
+
+
+## Session 154 recursive-improvement finding (2026-12-14)
+
+A strict netlist validator can prove a declared logical pin-to-net mapping while leaving a component-specific physical-terminal relationship unproven. For the present CTRL-03 contract, RSH pins 3/4 and AMC1300B INP/INN are logically paired, and GND1 pin 4 is named GND_FIELD_AFE_TBD; none of that identifies the physical outer shunt terminal on the INN side. Record the gap explicitly rather than changing nets or weakening the validator. A useful timing worksheet must also keep low-side ON window, blanking/dead time, AFE recovery, ADC acquisition, shunt pulse/thermal/TCR, and hardware trip-to-switch-off latency as separate variables. Unknowns remain symbolic/TBD; no placeholder becomes a device limit.

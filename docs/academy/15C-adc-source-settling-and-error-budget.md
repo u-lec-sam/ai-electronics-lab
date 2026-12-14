@@ -355,3 +355,9 @@ ADC의 전체 오차를 하나의 숫자로 만들기 전에 각 오차의 성�
 4. AEL-002의 실제 오차 예산을 이 예제 숫자로 채워도 되는가? — 안 된다. 모든 값은 교육용 가상값이다.
 
 **AEL-002 경계:** 이 절은 일반 오차 예산 방법론만 설명한다. IA=A0, IB=B0, IC=C0, VBUS=A1 candidate-only, 나머지 ADC 설정 TBD, SPRSP61C Rev.C Figure 6-45 전제조건 유지, TRM OPEN / NOT SIGNED OFF, OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN. NO-CHARGE / NO STACK / NO POWER.
+
+
+
+## 14. AEL-002 current-sense timing/error worksheet
+
+The companion worksheet `15D-current-sense-timing-and-error-budget.md` connects the generic ADC acquisition model to the current-sense path without assuming F280039C timing or motor requirements. It keeps low-side conduction window, blanking/AFE recovery, ADC acquisition aperture, analog error terms and independent protection latency as separate symbolic budgets. It does not approve an ACQPS, PWM sample point, filter, topology or component value. All unprovided parameters remain TBD; see 15D for equations and a fill-in table.
