@@ -2299,3 +2299,15 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - Updated documents: `AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md`, `AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`, `AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`, and `docs/academy/AEL-002_TRACEABILITY_CH08_19.md`.
 - No component, rail, pinout, ground tie, divider, ADC setting, footprint or PCB route approved. No hardware or physical validation. Chapter 16 remains OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
 - Safety: NO-CHARGE / NO STACK / NO POWER. PR #3/#4 remain Open/Draft/Unmerged.
+
+
+## Session 150 — CTRL-02/03 evidence gates
+
+**Current priority:** resolve source-backed interface gaps, not guessed hardware values.
+
+- Exact gate-driver MPN is not selected. ISO774x Rev.K is only the digital isolator source. CTRL-02 logic mapping exists, but VIH/VIL, EN polarity, UVLO, fault output electrical type, DESAT/OCP timing, propagation, dead-time and SCWT remain TBD. See gate-driver decision matrix in `AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`.
+- CTRL-03 AMC1300B: phase-specific INP/INN DC path to GND1 must be solved with the Kelvin shunt and selected phase placement; no new ground tie is authorized.
+- CTRL-03 AMC1311B: 2-V input requires external variant-specific divider; SHTDN active HIGH/internal pull-up; floating is not assumed enabled. Existing bus and ratio examples remain AEL_ASSUMPTION/MODEL_DERIVED only.
+- Academy Ch13/14/15 traceability synchronized to actual design blocks and firmware module names, without claiming target/hardware validation.
+- No schematic, source, BOM, PCB, ground, divider or ADC setting changed. SPRUIW9C Rev.C Ch16 remains OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- NO-CHARGE / NO STACK / NO POWER. PR #3/#4 remain Open/Draft/Unmerged.
