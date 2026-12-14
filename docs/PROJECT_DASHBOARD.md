@@ -2288,3 +2288,14 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - File-level Public Domain notice remains distinct from py-tree-sitter/Tree-sitter root MIT notices and py-tree-sitter's MIT classifier. No package-wide SPDX/LicenseRef assigned; SPDX HOLD.
 - PEP 639 path rules verified. Candidate wasi-libc notices are absent from the vendored tree; a future copy under tree_sitter/core/lib/src/wasm-stdlib/libc/licenses/wasi-libc/ would be source-grafted, and a root-relative LICENSE* glob is valid only after files exist. No config or vendored source changed.
 - No archive/package/wheel download, install/build/test, production config/dependency/validator/test/corpus change or hardware action. L1/L2 only; L3/L4 separate; host rendering/mobile touch NOT VERIFIED.
+
+
+## Session 149 — engineering focus and source gate
+
+**Current priority:** AEL-002 CTRL-01/CTRL-02/CTRL-03 power and interface architecture, not further license research absent new evidence.
+
+- PR #3 start HEAD: `2d63d552a6e405e56e8f2337ee348d4f61406a49`; exact starting-HEAD Push CI `49232522232` SUCCESS 9/9; PR CI `49232528522` SUCCESS 9/9; parser-prototype `49232528566` SUCCESS 1/1. These runs validate only that exact starting SHA.
+- Upstream control-board auxiliary source: **BLOCKED / NOT SELECTED**. AEL2-PB-001 24 VDC 18–30 V is AEL_ASSUMPTION, not LS/product rating. iX700M DC24V/DC24G remains nominal comparator only.
+- Updated documents: `AEL-002_UPSTREAM_AUX_POWER_SOURCE_DECISION.md`, `AEL-002_INTERFACE_POWER_DOMAIN_PLAN.md`, `AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`, and `docs/academy/AEL-002_TRACEABILITY_CH08_19.md`.
+- No component, rail, pinout, ground tie, divider, ADC setting, footprint or PCB route approved. No hardware or physical validation. Chapter 16 remains OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN.
+- Safety: NO-CHARGE / NO STACK / NO POWER. PR #3/#4 remain Open/Draft/Unmerged.
