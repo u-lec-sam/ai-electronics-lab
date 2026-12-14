@@ -105,7 +105,7 @@ def scan_math_delimiters(source: str) -> list[str]:
 
 
 class AcademyMathDelimiterTests(unittest.TestCase):
-    def test_adc_lessons_15a_to_15c_have_balanced_math_delimiters(self):
+    def test_adc_lessons_15a_to_15d_have_balanced_math_delimiters(self):
         for path in ADC_LESSONS:
             with self.subTest(path=path.name):
                 self.assertEqual(
