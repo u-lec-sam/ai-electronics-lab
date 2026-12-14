@@ -120,7 +120,9 @@ class AcademyMathDelimiterTests(unittest.TestCase):
     def test_15d_keeps_adc_and_comparator_protection_paths_distinct(self):
         path = ROOT / "docs/academy/15D-current-sense-timing-and-error-budget.md"
         source = path.read_text(encoding="utf-8")
-        for token in ("t_{fault\\\\rightarrow off,ADC}", "t_{ADC,acq}", "t_{ADC,conv}",
+        self.assertNotIn(chr(92) * 2 + "[", source)
+        self.assertNotIn(chr(92) * 2 + "]", source)
+        for token in ("t_{fault\\rightarrow off,ADC}", "t_{ADC,acq}", "t_{ADC,conv}",
                       "t_{IRQ}", "t_{schedule}", "t_{detect}", "t_{PWM-trip}",
                       "아날로그 비교기 하드웨어 경로", "모든 항은 시간 단위"):
             self.assertIn(token, source)
