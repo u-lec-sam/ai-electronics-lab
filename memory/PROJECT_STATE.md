@@ -4701,3 +4701,46 @@ Official references:
 - https://github.com/pypa/setuptools/tree/v84.2.1
 
 Preserve all electrical, provenance, no-charge, no-stack and no-power gates unchanged.
+
+## Session 144 — build interpreter and License-File path compatibility (source-only)
+
+### Python interpreter compatibility
+
+Exact pinned py-tree-sitter v0.27.0 `pyproject.toml` declares `project.requires-python = ">=3.11"`; its `[build-system]` remains `requires = ["setuptools>=43"]`, `build-backend = "setuptools.build_meta"`. Its cibuildwheel configuration selects `build-frontend = "build"` and does not declare a no-isolation override in this file.
+
+Setuptools source metadata declares:
+- v77.0.3: `requires-python = ">=3.9"` (`pyproject.toml` blob `b5e17f874a5c4af323c165e1441a95b786626e25`).
+- v84.2.1: `requires-python = ">=3.10"` (`pyproject.toml` blob `47205e314df311e707c1a31ce2eed0fd2edee5f8`).
+
+Therefore every interpreter in py-tree-sitter's declared >=3.11 range satisfies both backend releases' Python requirements. The project's minimum Python does not force the resolver to select a setuptools version below 77.0.3. The two backend versions also use the same TOML compatibility branch: Python >=3.11 imports stdlib `tomllib`; older supported interpreters import `tomli` (`setuptools/compat/py310.py`, v77 blob `b3912f8e02a57a5b9ba738673a21a596e94c1122`, v84 blob `58a4d9f36606d3be8c288418568b0f2e1ef8bcf2`).
+
+Under a normal isolated PEP 517 build, the frontend provisions the backend requirements from `[build-system].requires` using the build interpreter. `setuptools>=77.0.3` is thus satisfiable for this project on Python >=3.11. The frontend version itself does not select an older backend merely by being a frontend; it must implement PEP 517 and honor the declared build requirements. A `--no-build-isolation` or externally pre-provisioned backend path would instead make the caller responsible for ensuring the installed backend meets the floor. The repository's `build-frontend = "build"` setting is source configuration only; it does not prove which frontend version or exact invocation ran in a particular CI job.
+
+Recommendation: a future coordinated change to `setuptools>=77.0.3` is interpreter-compatible with the package's declared Python floor. Keep PEP 517 build isolation enabled, or explicitly assert the backend version in any deliberately non-isolated build. A separate build-constraints policy is not required to enforce the minimum capability floor; it is optional if exact backend reproducibility (for example, pinning 84.2.1) is a separate requirement. If a constraint conflicts with `>=77.0.3`, the resolver should fail rather than validly satisfy the build with a lower backend. Do not claim a particular frontend/runtime version without exact CI environment evidence.
+
+### License-File path normalization and glob resolution
+
+Compared `setuptools/dist.py`, `setuptools/config/_apply_pyprojecttoml.py`, `setuptools/config/pyprojecttoml.py`, `setuptools/_core_metadata.py`, `setuptools/command/bdist_wheel.py`, `setuptools/glob.py`, and `setuptools/compat/py310.py` at v77.0.3 and v84.2.1.
+
+- Both releases map standardized `project.license-files` through the project-table metadata correspondence to `Distribution.metadata.license_files`, then finalize it relative to the pyproject root/current project directory.
+- Both `_finalize_license_files` implementations use the backend default root patterns (`LICEN[CS]E*`, `COPYING*`, `NOTICE*`, `AUTHORS*`) only when neither `license_files` nor legacy `license_file` was supplied. An explicit list replaces the default set; retain root `LICENSE` explicitly in any future five-path list.
+- Both `_expand_patterns` implementations recursively glob, sort matches for each pattern, convert platform separators to `/`, filter backup names ending `~`, keep files only, and deduplicate while preserving first-seen order. `setuptools/glob.py` behavior is materially unchanged between the inspected tags.
+- Both `_find_pattern` implementations reject absolute paths; patterns containing `..` and invalid glob characters emit deprecation warnings (and can be enforced as errors through `SETUPTOOLS_ENFORCE_DEPRECATION`). Exact candidate paths are relative and contain no `..` or glob metacharacters.
+- Both `_safe_license_file` implementations apply `os.path.normpath`, normalize separators to `/`, and collapse a path containing `../` to its basename as a transitional legacy-safety behavior. The five candidate paths contain no parent traversal, so this normalization does not alter their intended relative names.
+- An explicitly listed path with no glob match invokes the `enforce_match=True` warning path. In v77.0.3 the warning due date is 2026-03-20 (now past); in v84.2.1 it is 2027-02-18 (future). `SetuptoolsWarning.emit` raises an overdue warning only when `SETUPTOOLS_ENFORCE_DEPRECATION` is enabled; otherwise the current source emits a warning rather than an unconditional immediate exception. This transitional behavior is not an archive validation.
+- Both wheel commands consume resolved metadata paths and copy them below `.dist-info/licenses/` using `_safe_license_file`; the metadata writer uses the same normalization for repeated `License-File` fields.
+
+Source identifiers:
+- py-tree-sitter v0.27.0 pyproject.toml blob `6d84d21363c3ec0bbf988f57779cd26b75e68205`; setup.py blob `4569f6b6326e2bcd902f50e8ea5f8439f05fd368`; MANIFEST.in blob `15f6e744ec2293513f5ba3863556ad2f372baa3f`.
+- setuptools v77.0.3: dist.py `8f00cf0189ea1dbd27a74119a1cd6c7c63f0fcc1`; pyprojecttoml.py `fd6c5968c820435a0a8a82ecfacbe94abd7e8d3d`; _apply_pyprojecttoml.py `f6fd1e3d1e7be6ae5851556311e45f53568aa335`; _core_metadata.py `a52d5cf755cdd6a502e752c2f7a3afa3b25897d5`; bdist_wheel.py `1e3f637bcc31e6b49f2f9415934f553e9cf55c4a`; glob.py `1dfff2cd50ff87b8cef9d936f1fc9d4a2478b136`; warnings.py `96467787c237846bfbacf2d44eb833be0a88b633`.
+- setuptools v84.2.1: dist.py `a9eda67e54f3d72004778e8bce623a11c33f964c`; pyprojecttoml.py `8b62227b90cedfe346999a49d4db26aa4723919d`; _apply_pyprojecttoml.py `286ed43cb8f5207f12eca4eec6315e3a8c08c11a`; _core_metadata.py `a52d5cf755cdd6a502e752c2f7a3afa3b25897d5`; bdist_wheel.py `298fc40dbdcbbde8d776a132766eaef8eb58b813`; glob.py `c8b53d4f3b30d1486f1572709d324e3fcec0f192`; warnings.py `e677460a8482b7e944ecfe9cb19402f21339bcc4`.
+
+### Updated decision and evidence boundary
+
+Future setuptools>=77.0.3 is compatible with py-tree-sitter's Python >=3.11 floor; no interpreter-driven reason to choose a lower backend was found. A separate constraints file is optional for exact reproducibility, not necessary for the PEP 639 minimum. The proposed five paths remain candidates only: `LICENSE`; `tree_sitter/core/lib/LICENSE`; `tree_sitter/core/lib/src/unicode/LICENSE`; `tree_sitter/core/lib/src/portable/endian.h`; `tree_sitter/core/lib/src/wasm-stdlib/libc/LICENSE`.
+
+Current upstream pyproject still has no `project.license-files`; no packaging or dependency changes were made. No archive/package/wheel/executable was downloaded, no installation/build/test performed, and no metadata or archive member was observed. All artifact claims remain NOT OBSERVED; binding/core SPDX remains HOLD. Source inspection does not establish actual build frontend version, build-isolation runtime behavior in CI, or emitted archive contents.
+
+References: https://github.com/tree-sitter/py-tree-sitter/tree/v0.27.0 ; https://github.com/pypa/setuptools/tree/v77.0.3 ; https://github.com/pypa/setuptools/tree/v84.2.1 ; https://peps.python.org/pep-0517/ ; https://peps.python.org/pep-0518/ .
+
+All AEL electrical and safety gates remain unchanged.

@@ -2210,3 +2210,11 @@ Next: inspect the final exact-head Push/PR jobs once when available, then inspec
 - A future floor bump alone does not add the five candidate notices. A coordinated future project.license-files declaration must list all five paths and retain root LICENSE; keep production config unchanged now.
 - v77.0.0/v77.0.3 and v84.2.1 source implement Metadata-Version 2.4, repeated License-File serialization, sdist manifest insertion after MANIFEST.in, and wheel copies under .dist-info/licenses. Actual artifacts and emitted metadata remain NOT OBSERVED; SPDX HOLD.
 - No downloads, installs, builds, tests, dependency/production changes, corpus expansion or hardware actions. All electrical and safety gates unchanged.
+
+## Session 144 — parser build interpreter / PEP 639 path audit
+
+- py-tree-sitter v0.27.0 requires Python >=3.11; setuptools v77.0.3 requires >=3.9 and v84.2.1 >=3.10. The project interpreter floor is compatible with both; no interpreter constraint blocks the >=77.0.3 capability floor.
+- The package selects cibuildwheel `build-frontend = "build"`. Under normal isolated PEP 517 builds, build-system.requires is resolved by the frontend. Keep isolation or assert backend version in non-isolated workflows. Separate build constraints are optional for exact reproducibility, not required for the minimum capability floor.
+- v77.0.3 and v84.2.1 implement equivalent explicit-list/default replacement, recursive glob, sorted/forward-slash path normalization, file filtering/deduplication, safe metadata path and `.dist-info/licenses` copy behavior. Explicit list must retain root LICENSE.
+- Missing explicit path uses a deprecation warning; v77 warning due date 2026-03-20 is past, v84 due date 2027-02-18 future. Enforcement to exception depends on SETUPTOOLS_ENFORCE_DEPRECATION; no archive/build test was run.
+- Five-path inventory remains candidate-only; artifacts NOT OBSERVED; SPDX HOLD. No production changes, downloads, installs, builds, tests or hardware actions.
