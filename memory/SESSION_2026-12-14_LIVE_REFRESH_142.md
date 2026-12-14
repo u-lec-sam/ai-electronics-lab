@@ -126,3 +126,19 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, assem
 ## Terminal closeout
 
 The documentation-only commit and next-task prompt are created on PR #3 branch only. Final HEAD, PR state/ahead-behind, changed-file Blob SHAs, exact-SHA Push/PR workflow runs, Jobs and combined status must be refreshed after commit. Jobs endpoints are inspected once per run, with no polling and no CI transfer from the starting SHA.
+
+
+## Terminal closeout — Session 142 final documentation SHA
+
+- Final documentation commit: `2edd78b136a69c22b3a721d5e2d4ebb801506086`; parent `4f3a202e20bdb0973832845a74b2d81c3c9abcfe`; tree `c85b16e44cffb816120a695a2ed99b3dd8846ec7`.
+- Branch ref re-fetched and matched final commit. PR #3 head matched final SHA; Open/Draft/Unmerged; 2,524 ahead / 6 behind main; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`. PR #4 remained Open/Draft/Unmerged; head `e24134876728467a15a8d512511eb3c2ee1813e5`; 150 ahead / 7 behind; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`. Main `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- Re-fetched changed-file Blob SHAs at final documentation SHA:
+  - `docs/PARSER_SOURCE_BUILD_ASSURANCE.md`: `8dcb005faf12b46e180aee8469f0d2ded37ef64b`
+  - `memory/PROJECT_STATE.md`: `36178546b5e74781b362a7f937dbb2dc700d0da9`
+  - `docs/RECURSIVE_IMPROVEMENT.md`: `e57ddde8898a3c642bb9fc4486bf8974ded69810`
+  - `docs/PROJECT_DASHBOARD.md`: `2798d20012a10246eaed09aa39224b7aef73b664`
+  - `memory/SESSION_2026-12-14_LIVE_REFRESH_142.md`: `d60891fde1cb6d275d176ba58553a89a5f2ab4b8`
+  - `memory/NEXT_TASK_PROMPT_142.md`: `c6a8da059fff13b3e4070c0e6fa3fa4d80590bf6`
+- Exact-final-SHA workflows all surfaced with head_sha equal to final SHA: Push `electronics-lab-ci` run `49206304632` IN_PROGRESS; PR `electronics-lab-ci` run `49206311447` IN_PROGRESS; PR `parser-prototype` run `49206311476` COMPLETED/SUCCESS. Each Jobs endpoint inspected once: Push 3/9 completed success and 6/9 in progress; PR electronics 2/9 completed success and 7/9 in progress; parser prototype 1/1 success. No polling.
+- Combined commit status has zero contexts. Check-runs snapshot showed in-progress jobs and some completed success; no blanket CI pass. Exact-SHA status is **PENDING**. No prior SHA result transferred.
+- This terminal closeout is written as a separate docs-only commit, so its new SHA requires its own exact-SHA CI inspection; do not reuse the CI status above for that following SHA.
