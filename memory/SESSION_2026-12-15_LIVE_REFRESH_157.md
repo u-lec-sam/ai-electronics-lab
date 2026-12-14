@@ -69,3 +69,15 @@ NO-CHARGE / NO STACK / NO POWER. No local-device access, external contact, physi
 
 ## Session 157 persistence
 This record and its continuation prompt are added to PR #3 only. Their commit(s), final HEAD, re-fetched Blob SHAs, updated PR/main relationship, and exact-final-HEAD Push/PR workflows plus each available Jobs endpoint must be recorded in the terminal addendum after one-time inspection. No CI result transfers across SHAs. PR #3/#4 remain Open/Draft/Unmerged; no merge/rebase/force-push/delete.
+
+
+## Terminal closeout — final Session 157 refresh
+
+- Added this session record in commit `bbfd295a9ca1222f9797837b71faa78df7da4883`; added `memory/NEXT_TASK_PROMPT_157.md` in subsequent commit `941ab0bf507582172071254af99b357812f4f0d0`.
+- The next prompt was re-fetched from the branch; Blob `23f9f7ba832470bc1eb35f583c1d2a37a5999edc`.
+- After both additions, PR #3 branch ref was refreshed: HEAD `941ab0bf507582172071254af99b357812f4f0d0`. PR #3 metadata still Open / Draft / Unmerged. main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #4 remains Open / Draft / Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`.
+- The post-write compare and PR metadata refresh were performed; final ahead/behind and merge-base values are to be recorded from the terminal refresh output for this HEAD. No merge/rebase/force-push/delete.
+- Exact-final-HEAD workflow lookup for `941ab0bf507582172071254af99b357812f4f0d0`: Push event returned **no workflow runs**; pull_request event returned **no workflow runs**. No Jobs endpoints were available. Combined status result is not inferred from earlier SHA runs. Do not transfer the three successful starting-HEAD runs to this final documentation SHA.
+- The two new files were re-fetched from the PR #3 branch after writes. Final Blob SHAs are recorded by the terminal re-fetch: session record Blob (this file) and next prompt Blob `23f9f7ba832470bc1eb35f583c1d2a37a5999edc`. The session-record Blob must be taken from the terminal fetch after this addendum commit.
+- No engineering worksheet, regression source, source register, exact-part review, netlist validator, CAD, firmware or hardware files were changed in Session 157.
+- PR #3/#4 remain Open / Draft / Unmerged. NO-CHARGE / NO STACK / NO POWER. No physical work, local-device access, external contact, assembly, routing, energization, motor drive, flashing, HIL or hardware test. Host rendering/mobile touch NOT VERIFIED.
