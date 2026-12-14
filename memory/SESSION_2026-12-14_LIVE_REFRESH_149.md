@@ -124,3 +124,21 @@ Final refreshed refs before the terminal append remained:
 - PR #3/#4 remain Open/Draft/Unmerged. No merge/rebase/force-push/delete.
 
 The terminal append creates a new final SHA; exact-SHA Push/PR CI for that SHA must be reported separately. No polling. All engineering gates and NO-CHARGE / NO STACK / NO POWER constraints remain unchanged.
+
+
+## Terminal closeout — final pre-append SHA
+
+After the prior checkpoint log append, branch HEAD was `e5d63e5ec890cc728123d463ab575469ad14f086`. All nine changed/created files were re-fetched again at that SHA; Blob SHAs are unchanged from the checkpoint list above, except Session 149 log now `c035488f00ee94f51bed0b07ca71ac757178d359`.
+
+Final pre-append compare:
+- PR #3: 2,556 ahead / 6 behind main; merge base `7262e002473f1cc39924d5c803ba9ee557f6b819`.
+- PR #4: 150 ahead / 7 behind main; merge base `5a2d74369ccf2a667ce56e8df5951c1b6bfe923f`.
+- Both PRs remain Open / Draft / Unmerged. Main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`.
+- All 11 refs refreshed: PR #3 branch `e5d63e5ec890cc728123d463ab575469ad14f086`; branches 2–11 remain exactly as listed in the live refresh above.
+
+Exact-SHA CI for pre-append SHA `e5d63e5ec890cc728123d463ab575469ad14f086`:
+- Push run `49245638610`: PENDING; Jobs endpoint inspected once, 0 jobs.
+- PR-triggered workflow listing returned no run for this exact SHA.
+- No polling; no CI transfer. The final log append below creates a new SHA requiring its own exact-SHA inspection.
+
+Session 149 scope completed as documentation-only design clarification. Source decision remains BLOCKED. No source, CAD, BOM, PCB, firmware, dependency or test changes. No physical activity. All engineering gates preserved.
