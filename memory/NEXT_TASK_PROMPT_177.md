@@ -1,0 +1,15 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-15_LIVE_REFRESH_177.md and this prompt, plus PR #3 Session 177 terminal checkpoint comment when available. Refresh actual PR #3 HEAD, all 11 refs, main, PR #3/#4, active Blob SHAs, exact-SHA Push/PR electronics-lab-ci, parser-prototype runs/workflow and combined status. Never assume recorded SHAs remain current.
+
+Session 177 verified HEAD 54c67b1aa0edfe6ae76b6015ea68453488d9c6ed: Push run 49456003610 SUCCESS 9/9; PR run 49456010596 SUCCESS 9/9; parser run 49456010772 SUCCESS 1/1. All three head_sha values matched exactly and each Jobs endpoint was inspected once. Parser workflow 452304391 remains ACTIVE. Combined status 0 contexts / pending. Do not transfer results across SHAs.
+
+Continue official TI-only retrieval of SPRUIW9C Rev.C §20.9 prose and Tables 20-75–20-81 bodies. Official TI search results turn393839search2, turn494884search0, turn494884search2 and turn494884search4 reveal only TOC names/page locators; direct open at p.2270 and direct PDF download failed. Detailed bodies remain NOT READ. Do not use third-party or other-family substitutions. If still inaccessible, record the precise evidence boundary and continue a bounded independent official-source review without inventing semantics.
+
+Exact C2000Ware 26.02 commit 699b8c6aa190cf7430a36bdcf7f5b1ea2e928063 confirms API/register mappings only. Preserve F28003x SPRZ496E Rev.E silicon-Rev0 errata applicability as conditional on actual REVID and Digital Compare path. Keep simultaneous-event arbitration/dominance, global/source clear interaction/order, CBC+OST coexistence, reassertion races, interrupt ordering, CBC release, OST re-arm, safe PWM recovery, GPIO/X-BAR/Trip setup, gate-driver fault polarity/type and isolator supply-loss behavior OPEN / NOT SIGNED OFF. No firmware implementation.
+
+Preserve all existing component and ADC gates: Bourns CSS2H candidates only; UCC21520 candidates only; RSH_U/V/W logical-only; AMC1300B GND1 map BLOCKED; ADC Chapter 16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD.
+
+PR #3/#4 must remain Open/Draft/Unmerged. No merge/rebase/force-push/delete. NO-CHARGE / NO STACK / NO POWER. No hardware, physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact. No polling. Inspect each Jobs endpoint exactly once only after its run is observed completed. Do not create another branch commit while either exact-HEAD electronics-lab-ci run is active.
+
+At closeout re-fetch changed files, commit metadata, branch ref, all 11 refs, PR states/comparisons, exact-new-SHA Push/PR/parser runs and combined status. End with exact SHA, CI evidence, remaining gaps, and two adjacent real controls using one canonical prompt.

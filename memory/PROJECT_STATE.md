@@ -5033,3 +5033,12 @@ For PR #3 HEAD `e5592bc9915f4fdd89163ef5c0f5be5b0535d902` (commit `Close out Ses
 - No polling. All exact-HEAD electronics-lab-ci runs are complete, so a subsequent docs-only commit is no longer blocked by active CI.
 
 Official TI retrieval re-attempt: TI-hosted SPRUIW9C Rev.C PDF search index confirms §20.9.1 Purpose p.2270, §20.9.2 Operational Highlights p.2271, §20.9.3 Interrupts p.2273, and the register-table/figure locators. Direct PDF open at the requested late page is still inaccessible through the available reader. Detailed prose and Tables 20-75–20-81 bodies remain NOT READ; no non-TI or other-family substitute used. Official TI search result refs observed: TOC §20.9 locators `turn255430search13`; register figure/table locator `turn255430search14`. The technical evidence gap remains open.
+
+
+## 2026-12-15 — Session 177: live refresh, exact-head CI and official TI retrieval boundary
+
+- Re-fetched PR #3 branch HEAD `54c67b1aa0edfe6ae76b6015ea68453488d9c6ed`, parent `e5592bc9915f4fdd89163ef5c0f5be5b0535d902`, tree `5f0b2120910caf3dd698a93e53f288fa43f68856`; commit message `Record Session 176 exact-head CI and TI retrieval status`. All 11 refs re-fetched; main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #3 Open/Draft/Unmerged, 2,617 ahead / 6 behind; PR #4 Open/Draft/Unmerged, 150 ahead / 7 behind.
+- Re-fetched active Blob SHAs for PROJECT_STATE, Sessions 174–176, NEXT_TASK_PROMPT_176, both CTRL-02 audits, ONE_BUTTON_OPERATOR_LOOP, OPERATOR_RESPONSE_PREFLIGHT and RECURSIVE_IMPROVEMENT; exact inventory is in Session 177.
+- Exact SHA Actions: Push 49456003610 SUCCESS 9/9; PR 49456010596 SUCCESS 9/9; parser 49456010772 SUCCESS 1/1. All head_sha values match exactly; each Jobs endpoint inspected once after completion. Parser workflow 452304391 active. Combined status remains 0 contexts / pending, separate from Actions.
+- Official TI-only retrieval retry: TI search index provides only TOC locators for §20.9 and Tables 20-75–20-81; direct PDF open at p.2270 and direct PDF download failed. Detailed prose and table bodies remain NOT READ. No non-TI or other-family substitution.
+- All detailed Trip Zone semantics and system safety gates remain OPEN / NOT SIGNED OFF; no firmware, schematic, PCB, BOM or hardware changes. PR #3/#4 remain Open/Draft/Unmerged. NO-CHARGE / NO STACK / NO POWER.
