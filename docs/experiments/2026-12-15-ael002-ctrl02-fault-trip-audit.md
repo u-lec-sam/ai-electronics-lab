@@ -55,3 +55,13 @@ Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C (
 - The input-qualified minimum-width expression is now rendered unambiguously as `1 × (t_c(EPWMCLK) + t_w(IQSW))`; the multiplier applies to the full parenthesized sum.
 - This audit was revalidated against PR #3 HEAD `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a`; the referenced schematic, control-board note, circuit-design note and exact-part review blobs were re-fetched and remain unchanged.
 - The additional source-bound latch / OST-CBC review is recorded separately in `docs/experiments/2026-12-15-ael002-ctrl02-trip-latch-ost-cbc-audit.md`. The distinction between the Table 8-1 feature summary and detailed trip-state semantics is intentional.
+
+
+## Session 174 — correction and selected-family source traceability
+
+The earlier statement that selected-MCU sources did not establish TZFLG/TZCLR register details was too broad. It was true only that the cited SPRSP61C Rev.C datasheet passages and Table 8-1 feature summary did not provide the detailed register contract. The exact selected-family technical reference and SDK have now been identified:
+- SPRUIW9C Rev.C (October 2021–revised March 2024), official PDF https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf. Its official TOC locates §20.9 pp.2270–2275 and Tables 20-75–20-81 (TZFLG, TZCBCFLG, TZOSTFLG, TZCLR, TZCBCCLR, TZOSTCLR, TZFRC) at pp.2421–2431. Detailed body/table content is not yet retrieved; do not claim its fields have been reviewed.
+- TI C2000Ware 26.02.00.00.LTS exact repository commit 699b8c6aa190cf7430a36bdcf7f5b1ea2e928063. F28003x DriverLib epwm.h Blob 267464bed0e969d639e71d0792d80c22ed424c5f; register header hw_epwm.h Blob f3b73ab5a0b507187a35124d87697c72f5bce77a; bitfield header Blob 6f9a0338112e07c243e96922ed78bd774ac8202b.
+- Exact SDK code confirms API-to-register mappings for TZSEL/TZCTL, TZFLG/TZCBCFLG/TZOSTFLG reads, TZCLR/TZCBCCLR/TZOSTCLR clears, and TZCLR.CBCPULSE configuration. It does not independently prove concurrent-event arbitration, all clear interactions/order, reassertion races or safe recovery.
+
+Keep detailed hardware semantics and safe PWM recovery OPEN / NOT SIGNED OFF until the exact official TRM body is read and cross-checked. This correction changes the evidence inventory, not the engineering gate or implementation status.

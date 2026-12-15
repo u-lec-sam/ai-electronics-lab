@@ -1,7 +1,7 @@
 # AEL-002 CTRL-02 — ePWM Trip Zone latch, OST/CBC and recovery source-bound audit
 
 Date: 2026-12-15 (KST)  
-Reviewed repository HEAD: 1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a  
+Reviewed repository HEAD: 96d9a86ce95983b4b8f6d5698198acc17d0bc139  
 Disposition: SOURCE-BOUNDED REVIEW / IMPLEMENTATION CONTRACT OPEN / NOT SIGNED OFF
 
 ## 1. Scope and evidence boundary
@@ -64,7 +64,7 @@ The word “one-shot” elsewhere in the device datasheet can refer to capture f
 The following items remain OPEN / NOT SIGNED OFF because the cited SPRSP61C Rev. C passages do not establish the required detail:
 
 1. Trip-source arbitration and dominance when more than one TZ/TRIP source is asserted.
-2. Exact TZFLG/TZCLR register fields, sticky/latched behavior, write-one-to-clear semantics, and interaction between CBC and OST flags.
+2. Exact hardware semantics of TZFLG/TZCBCFLG/TZOSTFLG and TZCLR/TZCBCCLR/TZOSTCLR, including global/source-specific flag interaction. The selected-family TRM and SDK source identities are now known; detailed TRM field descriptions remain unread, and SDK API mappings alone do not establish the complete hardware semantics.
 3. Required flag-clear ordering and whether any status must be sampled/retained before clearing.
 4. CBC event release behavior and the relationship between the external signal returning inactive and PWM resumption.
 5. OST latch persistence, reset conditions and explicit re-arm procedure.
@@ -100,3 +100,45 @@ Bourns CSS2H shunt candidates only; UCC21520 candidates only; RSH_U/RSH_V/RSH_W 
 NO-CHARGE / NO STACK / NO POWER. No physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact.
 
 **Final disposition: CBC/OST FEATURE SUPPORT SOURCE-VERIFIED; DETAILED TRIP LATCH / CLEAR / RE-ARM / RECOVERY CONTRACT OPEN / NOT SIGNED OFF.**
+
+
+## 8. Session 174 — selected-family TRM and C2000Ware 26.02 source discovery
+
+### 8.1 Exact official TRM identity and page locators
+
+The selected-family technical reference is available and revision applicability is confirmed:
+- Texas Instruments, TMS320F28003x Real-Time Microcontrollers Technical Reference Manual, SPRUIW9C Rev. C, October 2021 – revised March 2024.
+- Official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf
+- Official TI PDF search-indexed TOC confirms ePWM Chapter 20 and these printed-page locators: §20.9 Trip Zone pp.2270–2275; Table 20-75 TZFLG p.2421; Table 20-76 TZCBCFLG p.2423; Table 20-77 TZOSTFLG p.2425; Table 20-78 TZCLR p.2427; Table 20-79 TZCBCCLR p.2429; Table 20-80 TZOSTCLR p.2430; Table 20-81 TZFRC p.2431. TI TOC search refs: turn945040search5, turn945040search6, turn581182search3.
+- The official PDF body retrieval remains incomplete: accessible extraction exposes TOC/index rows but not §20.9 prose or detailed register table bodies. Direct PDF open/download/page extraction attempts did not yield those pages. Therefore exact register field descriptions and operational narrative are NOT YET READ. Do not use an older C2000 TRM, third-party mirror, or another device-family TRM as a substitute.
+
+### 8.2 Exact official SDK source identity
+
+TI C2000Ware 26.02.00.00.LTS is the project-relevant release line. Official release notes list F28003x device_support and driverlib at 26.02.00.00: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html.
+
+The official TI repository is TexasInstruments/c2000ware-core-sdk, commit 699b8c6aa190cf7430a36bdcf7f5b1ea2e928063, message “Added C2000Ware v26.02.00.00.LTS contents”. Exact files:
+- driverlib/f28003x/driverlib/epwm.h, Blob 267464bed0e969d639e71d0792d80c22ed424c5f (inline DriverLib API implementations).
+- driverlib/f28003x/driverlib/inc/hw_epwm.h, Blob f3b73ab5a0b507187a35124d87697c72f5bce77a (F28003x register offsets and bit masks).
+- device_support/f28003x/headers/include/f28003x_epwm.h, Blob 6f9a0338112e07c243e96922ed78bd774ac8202b (F28003x bitfield definitions).
+- driverlib/f28003x/examples/epwm/epwm_ex1_trip_zone.c, Blob d38b5ff6d0866bf8498cd19aecdf6a422154916c (demonstration example only).
+
+### 8.3 What exact SDK code proves
+
+At the cited exact F28003x 26.02 source revision:
+- EPWM_enableTripZoneSignals() writes selected source bits to TZSEL.
+- EPWM_setTripZoneAction() writes the selected action field to TZCTL.
+- Global Trip Zone summary status is read from TZFLG; source-specific CBC and OST status is read from TZCBCFLG and TZOSTFLG.
+- EPWM_clearTripZoneFlag() writes global/event clear bits via TZCLR.
+- EPWM_clearCycleByCycleTripZoneFlag() writes source-specific clear bits via TZCBCCLR.
+- EPWM_clearOneShotTripZoneFlag() writes source-specific clear bits via TZOSTCLR.
+- EPWM_selectCycleByCycleTripZoneClearEvent() updates TZCLR.CBCPULSE; its API enum exposes clear selection at counter zero, period, or either.
+
+The header also distinguishes TZ1–TZ6 CBC and OST source selections, digital-compare event sources, TZA/TZB action fields, global summary flags and per-source latch flags. This corrects the earlier overly broad statement that TZFLG/TZCLR details were unavailable: names, register mappings and API access paths are present in the exact selected-family SDK; detailed selected-family TRM table descriptions have not yet been retrieved.
+
+The example epwm_ex1_trip_zone.c configures TZ1 as OST on one ePWM and CBC on another, and demonstrates flag handling. Its example flow is not an AEL fault state machine and is not evidence of a safe restart sequence.
+
+### 8.4 Evidence still missing / safety interpretation
+
+The SDK API-to-register mapping does NOT establish complete silicon behavior for concurrent-event arbitration/dominance, global-vs-source-specific clear interaction, write/clear ordering, simultaneous CBC+OST, reassertion races, exact latch release timing, interrupt ordering or safe OST re-arm/PWM recovery. Those require reading exact SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 bodies and checking applicable official F28003x errata/clarifications. No semantics from another C2000 generation or MCU family may be imported.
+
+Disposition remains SOURCE IDENTITY AND SDK API REGISTER MAPPING VERIFIED; DETAILED HARDWARE TRIP SEMANTICS AND SAFE RECOVERY OPEN / NOT SIGNED OFF. No firmware or schematic implementation is authorized by this audit.
