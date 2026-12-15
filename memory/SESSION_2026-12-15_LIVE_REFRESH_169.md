@@ -68,3 +68,12 @@ Read-only findings are recorded in `docs/experiments/2026-12-15-ael002-ctrl02-fa
 Bourns CSS2H candidates only; UCC21520 candidates only; RSH_U/V/W logical-only; AMC1300B GND1 map BLOCKED; ADC Chapter 16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD. In addition, gate-driver fault-output polarity/type, isolator reverse-channel loss-of-supply behavior, GPIO11/12 input qualification and XBAR/Trip register configuration, TZ action/latch/recovery are OPEN / NOT SIGNED OFF.
 
 **NO-CHARGE / NO STACK / NO POWER.** No physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact.
+
+
+## Session 170 addendum — notation correction and CI gate
+
+- Session 170 refreshed live PR #3 HEAD as `1cc2b07f4072d856f77c006ddfcc8838426e7570`; PR #3 and #4 remain Open/Draft/Unmerged. All 11 branch refs were re-fetched.
+- Exact-HEAD Push electronics-lab-ci run `49444915707`: SUCCESS, 9/9 jobs. PR electronics-lab-ci run `49444922462`: SUCCESS, 9/9 jobs. PR parser-prototype run `49444922456`: SUCCESS; job `152203482524` SUCCESS. Combined commit status: 0 contexts. Parser workflow `452304391` remains active.
+- Both electronics-lab-ci Jobs endpoints were inspected exactly once after completion. No polling.
+- Corrected the fault-trip audit's inline timing-symbol rendering using literal code notation `t_w(TZ)`, `t_c(EPWMCLK)`, `t_w(IQSW)`, and `t_d(TZ-PWM)`; corrected the asynchronous pulse-width expression to `1 × t_c(EPWMCLK)`. No technical threshold or circuit/firmware content changed.
+- The follow-on latch-dominance / clear-re-arm / OST-vs-CBC review remains source-only and limited to exact TI SPRSP61C Rev.C plus evidence for actually selected devices. No gate driver is selected; do not infer UCC21520 behavior.

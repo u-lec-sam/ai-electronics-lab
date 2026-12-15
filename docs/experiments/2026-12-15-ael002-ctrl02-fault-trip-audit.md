@@ -24,19 +24,19 @@ Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C (
 
 ### 2. Trip input polarity and pulse-width conditions
 
-- §6.14.1.1.3.1, “Trip-Zone Input Timing Requirements”, printed p.149: parameter (t_w(TZ)) is explicitly the **pulse duration of TZx input LOW**. Minimum duration is 1 × (t_c(EPWMCLK)) in asynchronous mode, 2 × (t_c(EPWMCLK)) in synchronous mode, and 1 × (t_c(EPWMCLK) + t_w(IQSW)) with the input qualifier.
+- §6.14.1.1.3.1, “Trip-Zone Input Timing Requirements”, printed p.149: parameter `t_w(TZ)` is explicitly the **pulse duration of TZx input LOW**. Minimum duration is 1 × `t_c(EPWMCLK)` in asynchronous mode, 2 × `t_c(EPWMCLK)` in synchronous mode, and 1 × (t_c(EPWMCLK) + t_w(IQSW)) with the input qualifier.
 - Figure 6-58, printed p.149, depicts the active-low TZ pulse and a forced PWM response. Its footnote A defines the covered trip inputs as TZ1, TZ2, TZ3 and TRIP1–TRIP12. Footnote B says the PWM-pin state after the TZ signal returns high depends on PWM recovery software.
 - Therefore, for this selected MCU's documented TZ input, the asserted electrical state is LOW. This is **MCU trip-input polarity only**; it does not prove that a not-yet-selected gate-driver fault output is active-low, open-drain, push-pull, or electrically compatible with the isolator reverse channel.
-- §6.14.1.1.2, “ePWM Switching Characteristics”, printed p.149: (t_d(TZ-PWM)) is specified up to 25 ns for trip-input-active to PWM forced high, forced low, or Hi-Z, with the table footnote's 20-pF pin load. This is the MCU ePWM trip-to-PWM-output parameter under the stated datasheet conditions; it is not a total fault-to-switch-off budget and excludes external isolator, driver, gate-charge, power-stage and wiring delays.
+- §6.14.1.1.2, “ePWM Switching Characteristics”, printed p.149: `t_d(TZ-PWM)` is specified up to 25 ns for trip-input-active to PWM forced high, forced low, or Hi-Z, with the table footnote's 20-pF pin load. This is the MCU ePWM trip-to-PWM-output parameter under the stated datasheet conditions; it is not a total fault-to-switch-off budget and excludes external isolator, driver, gate-charge, power-stage and wiring delays.
 
 ## Engineering disposition
 
 1. **Fault-return polarity remains OPEN / NOT SIGNED OFF.** The design document's `nFAULT = LOW` is explicitly a candidate convention, not a selected-driver guarantee. The schematic's `GATE_FAULT_A/B` labels do not encode active polarity. Do not silently equate `nFAULT` with either physical reverse-isolator channel or a particular driver pin.
 2. Keep three meanings distinct: (a) fault-output electrical assertion and drive type at the selected gate-driver, (b) isolated reverse-channel logic level at the MCU-side receiver, and (c) MCU GPIO / ePWM Trip Zone active-low input state. A valid mapping must establish the inversion count, pull-up/down rail and domain, powered/unpowered behavior, thresholds, pulse width and propagation limits from the selected device datasheets.
 3. **Asynchronous Trip Zone is a documented MCU capability, not a proven current circuit route.** A GPIO can enter the Input X-BAR through the asynchronous qualification choice; the direct TZ1–TZ3 / TRIP1–TRIP3 / TRIP6 destinations are documented. The AEL GPIO11/12 assumptions and any specific INPUTXBAR assignment, trip-zone selection, ePWM X-BAR mux, one-shot/cycle-by-cycle mode, action-qualifier output state and recovery behavior are not yet shown as a verified firmware register configuration.
-4. A low pulse must satisfy the datasheet minimum (1,t_c(EPWMCLK)) asynchronous input width. Do not interpret “asynchronous” as zero-width/glitch capture, zero latency, or proof of system-level short-circuit protection.
+4. A low pulse must satisfy the datasheet minimum `1 × t_c(EPWMCLK)` asynchronous input width. Do not interpret “asynchronous” as zero-width/glitch capture, zero latency, or proof of system-level short-circuit protection.
 5. Figure 6-58 makes PWM recovery software-dependent when the trip input returns high. Fault clear/re-arm must remain a separate latched state-machine contract; GPIO13's current latch-clear label does not prove latch release or safe restart.
-6. The 25-ns MCU (t_d(TZ-PWM)) value must not be substituted for the complete fault response. The existing ≤2-µs system study target remains an AEL_ASSUMPTION pending selected parts and a worst-case path budget.
+6. The 25-ns MCU `t_d(TZ-PWM)` value must not be substituted for the complete fault response. The existing ≤2-µs system study target remains an AEL_ASSUMPTION pending selected parts and a worst-case path budget.
 
 ## Unresolved evidence / gates
 
