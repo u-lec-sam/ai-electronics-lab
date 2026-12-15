@@ -261,3 +261,38 @@ Earlier entries described the official PDF route as unavailable. Refine that sta
 Status: OFFICIAL DOCUMENT IDENTITY / REVISION / TARGET PAGE LOCATORS VERIFIED; §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
 
 Continue to preserve all semantic and recovery gates as OPEN / NOT SIGNED OFF. The API/register map in Sections 9–10 remains access evidence only. No new silicon-behavior conclusion, firmware, schematic, PCB, BOM or hardware change is authorized by this discovery.
+
+
+## 12. Session 184 — independent TI index, online API guide and TI-owned SDK route review
+
+### 12.1 Independent TI-hosted search/index route
+
+A fresh search/index pass queried the exact official SPRUIW9C PDF URL and the target register names, separately from the prior direct PDF-reader attempts.
+
+Official TI-hosted results confirmed:
+- §20.9 and its subsections in the official TOC at printed pp.2270–2273.
+- Tables 20-75–20-81 in the official TOC at printed pp.2421, 2423, 2425, 2427, 2429, 2430 and 2431.
+- Figures 20-144–20-150 corresponding to TZFLG, TZCBCFLG, TZOSTFLG, TZCLR, TZCBCCLR, TZOSTCLR and TZFRC in the TOC.
+- The search index did not return the body of the requested §20.9 prose or the field-description rows of Tables 20-75–20-81. The hits are TOC pages/snippets only. This independently reproduces the locator-only result, not the missing body.
+
+### 12.2 Separate official TI software collateral — useful but not a substitute
+
+The official F28003x DriverLib API Guide is available at:
+https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/epwm.html
+
+It documents F28003x Trip Zone API names, enum identifiers and documented API-level descriptions for signal enables, event conditions, actions, interrupt masks, flag reads/clears, CBC pulse-clear selection and software-forced events. The current online guide identifies itself as F28003x API Guide v5.04.00.00. This is a separate software reference, not SPRUIW9C Rev.C. It may corroborate API naming and intended API usage, but it cannot fill the TRM field-description tables or establish silicon arbitration/timing semantics. No semantic conclusions are promoted from this API guide.
+
+### 12.3 TI-owned source-controlled collateral route
+
+TI's official C2000Ware software guide links the C2000Ware core SDK GitHub repository. The TI-owned repository README states that the SDK contains device-specific drivers, bit-field source, peripheral examples and documentation, and supports F28003x. This confirms an official source-controlled collateral route exists for SDK source; it does not establish that the complete SPRUIW9C Rev.C manual or its late-page body is versioned in that repository. No exact Rev.C TRM source file or equivalent authoritative body was located in this pass.
+
+Official TI references:
+- C2000Ware software guide: https://software-dl.ti.com/C2000/docs/software_guide/c2000ware/index.html
+- TI-owned SDK repository: https://github.com/TexasInstruments/c2000ware-core-sdk
+- F28003x API Guide: https://software-dl.ti.com/C2000/docs/C2000_driverlib_api_guide/f28003x/build/html/modules/epwm.html
+
+### 12.4 Retrieval conclusion
+
+Status remains: OFFICIAL SPRUIW9C REV.C IDENTITY / TOC LOCATORS VERIFIED; TARGET §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
+
+The independent search route yielded TOC-only material. The official API Guide and TI-owned SDK repository are available complementary sources, but neither is the requested TRM body. Do not substitute their API semantics, older TRMs, other MCU-family documents, or generic Trip Zone explanations. Continue to keep hardware semantics and all safety/recovery gates OPEN / NOT SIGNED OFF.
