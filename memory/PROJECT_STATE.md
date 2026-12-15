@@ -5051,3 +5051,12 @@ Official TI retrieval re-attempt: TI-hosted SPRUIW9C Rev.C PDF search index conf
 - Fresh official TI search again returned only SPRUIW9C Rev.C TOC locators for §20.9 and Tables 20-75–20-81; direct PDF opens at p.2270, p.2421 and p.2427 inaccessible. Detailed prose/table bodies remain NOT READ. Other-family collateral excluded. No register semantics inferred.
 - Technical gates unchanged: C2000Ware 26.02 API/register mappings only; silicon-Rev0 errata conditional on actual REVID/path; all arbitration, clear ordering, CBC/OST, reassertion, interrupt, recovery, GPIO/X-BAR/Trip and driver/isolator questions OPEN / NOT SIGNED OFF. Component/ADC gates unchanged. No firmware or hardware changes.
 - PR #3/#4 Open/Draft/Unmerged; NO-CHARGE / NO STACK / NO POWER. No physical activity. Next task: official TI retrieval retry and, if still blocked, bounded source-only mapping with no behavior inference.
+
+## Session 179 — exact F28003x DriverLib mapping and TI PDF extraction boundary (2026-12-15)
+
+- Exact C2000Ware 26.02.00.00.LTS source commit `699b8c6aa190cf7430a36bdcf7f5b1ea2e928063` re-fetched from official TexasInstruments/c2000ware-core-sdk. epwm.h Blob `267464bed0e969d639e71d0792d80c22ed424c5f`, epwm.c Blob `00297e48d13f0e31cce1989770b68bcb3a1417d0`, hw_epwm.h Blob `f3b73ab5a0b507187a35124d87697c72f5bce77a`.
+- F28003x header offsets confirmed: TZFLG 0x93, TZCBCFLG 0x94, TZOSTFLG 0x95, TZCLR 0x97, TZCBCCLR 0x98, TZOSTCLR 0x99, TZFRC 0x9B. Inline API maps global summary/source status reads and global/source clear/force calls to these registers. Detailed mapping is in `docs/experiments/2026-12-15-ael002-ctrl02-trip-latch-ost-cbc-audit.md`.
+- This source proves API/register access paths only, not complete silicon behavior or safe recovery. No firmware implementation.
+- Official SPRUIW9C Rev.C PDF document reader opens but extracted text terminates at printed p.198; target ePWM Chapter 20 is outside extracted body. Searches only return TOC. Direct late-page opens and screenshot attempts fail. §20.9 prose and Tables 20-75–20-81 remain NOT READ.
+- Exact-head Session 178 Actions verified SUCCESS: Push 49507423351 9/9; PR 49507438518 9/9; parser 49507438568 1/1; each Jobs endpoint inspected once. Parser workflow 452304391 active; combined status 0 contexts / pending.
+- All Trip Zone safety semantics, errata applicability and component/ADC gates remain OPEN / NOT SIGNED OFF as specified in Session 179. PRs Open/Draft/Unmerged; NO-CHARGE / NO STACK / NO POWER; no physical activity.

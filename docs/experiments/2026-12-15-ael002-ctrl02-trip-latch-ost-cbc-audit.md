@@ -153,3 +153,40 @@ Official selected-family source reviewed: TI TMS320F28003x Silicon Errata SPRZ49
 3. Blanking-window end: an ePWM output glitch may occur if a trip remains active and transitions inactive within the specified three-ePWM-clock interval after blanking-window end; apply TI's prescribed window adjustment.
 
 These errata are silicon-revision/path-specific constraints, not a complete Trip Zone contract. Exact SPRUIW9C Rev.C §20.9 prose and Tables 20-75–20-81 remain NOT READ: official TI-hosted PDF extraction stops around printed page 200 and targeted later-page retrieval failed. Do not substitute another family or unofficial mirror. Arbitration, global/source clear ordering, CBC+OST coexistence, reassertion, interrupt ordering, CBC release, OST re-arm and safe PWM recovery remain OPEN / NOT SIGNED OFF. No firmware implementation is authorized.
+
+
+## 9. Session 179 — exact 26.02 F28003x DriverLib access mapping and TRM extraction limit
+
+### 9.1 Official source files re-fetched
+
+The exact official TI C2000Ware 26.02.00.00.LTS repository commit `699b8c6aa190cf7430a36bdcf7f5b1ea2e928063` was fetched from `TexasInstruments/c2000ware-core-sdk`:
+
+- `driverlib/f28003x/driverlib/epwm.h`, Blob `267464bed0e969d639e71d0792d80c22ed424c5f`.
+- `driverlib/f28003x/driverlib/epwm.c`, Blob `00297e48d13f0e31cce1989770b68bcb3a1417d0`.
+- `driverlib/f28003x/driverlib/inc/hw_epwm.h`, Blob `f3b73ab5a0b507187a35124d87697c72f5bce77a`.
+
+### 9.2 Register offsets and API access mapping
+
+The exact F28003x `hw_epwm.h` definitions map the relevant registers as follows:
+
+| Register | Offset | DriverLib API access path |
+|---|---:|---|
+| TZFLG | 0x93 | `EPWM_getTripZoneFlagStatus()` reads and masks 0x7F |
+| TZCBCFLG | 0x94 | `EPWM_getCycleByCycleTripZoneFlagStatus()` reads and masks 0xFF |
+| TZOSTFLG | 0x95 | `EPWM_getOneShotTripZoneFlagStatus()` reads and masks 0xFF |
+| TZCLR | 0x97 | `EPWM_clearTripZoneFlag()` OR-writes requested bits; `EPWM_selectCycleByCycleTripZoneClearEvent()` updates CBCPULSE field |
+| TZCBCCLR | 0x98 | `EPWM_clearCycleByCycleTripZoneFlag()` OR-writes source CBC clear bits |
+| TZOSTCLR | 0x99 | `EPWM_clearOneShotTripZoneFlag()` OR-writes source OST clear bits |
+| TZFRC | 0x9B | `EPWM_forceTripZoneEvent()` OR-writes force-event bits |
+
+Header masks separately identify the global summary CBC/OST/DCAEVT/interrupt flags and the source-specific CBC1–6/DCAEVT2/DCBEVT2 and OST1–6/DCAEVT1/DCBEVT1 flag masks. The source also uses `EALLOW/EDIS` around the documented write accesses above.
+
+This table is strictly an API-to-register access map. It does not establish hardware arbitration, event dominance, W1C timing, clear ordering, simultaneous CBC+OST behavior, reassertion races, interrupt sequencing, CBC release, OST re-arm, or safe PWM recovery. No implementation is authorized.
+
+### 9.3 Updated official TI TRM retrieval boundary
+
+The official SPRUIW9C Rev.C PDF can be opened by the document reader, but extracted content ends at printed page 198. Target §20.9 prose and Tables 20-75–20-81 are not included. Internal find returns TOC lines only; direct page open and screenshot attempts for printed pages 2270, 2421 and 2427 fail. Detailed bodies remain NOT READ. The F28003x API Guide is not used as a substitute for the missing TRM body.
+
+### 9.4 Disposition
+
+Exact C2000Ware 26.02 API/register mapping is verified. Detailed silicon semantics and safe recovery remain OPEN / NOT SIGNED OFF. All earlier errata applicability, component, ADC, driver and isolator gates remain unchanged. No firmware or hardware change.
