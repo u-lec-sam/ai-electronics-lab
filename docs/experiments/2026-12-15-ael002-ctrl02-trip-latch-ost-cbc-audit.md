@@ -142,3 +142,14 @@ The example epwm_ex1_trip_zone.c configures TZ1 as OST on one ePWM and CBC on an
 The SDK API-to-register mapping does NOT establish complete silicon behavior for concurrent-event arbitration/dominance, global-vs-source-specific clear interaction, write/clear ordering, simultaneous CBC+OST, reassertion races, exact latch release timing, interrupt ordering or safe OST re-arm/PWM recovery. Those require reading exact SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 bodies and checking applicable official F28003x errata/clarifications. No semantics from another C2000 generation or MCU family may be imported.
 
 Disposition remains SOURCE IDENTITY AND SDK API REGISTER MAPPING VERIFIED; DETAILED HARDWARE TRIP SEMANTICS AND SAFE RECOVERY OPEN / NOT SIGNED OFF. No firmware or schematic implementation is authorized by this audit.
+
+
+## Session 175 — F28003x errata and retrieval boundary
+
+Official selected-family source reviewed: TI TMS320F28003x Silicon Errata SPRZ496E Rev.E, revised August 2026. Official PDF: https://www.ti.com/lit/er/sprz496e/sprz496e.pdf. Three ePWM advisories apply to silicon Revision 0. Actual device REVID is not known and must be verified before assigning silicon revision; do not assume Rev0.
+
+1. Digital Compare force / asynchronous path: DCxEVTy.force may fail to set the OST/CBC trip condition when DCxCTL[EVT1/2FRCSYNCSEL]=1. Applicability is conditional on using the affected Digital Compare force path; do not generalize to direct GPIO/TZ. TI workaround: if EVT1/2FRCSYNCSEL and EVT1/2LATSEL exist, use asynchronous mode with both set to 1 (TI notes EPWMXBAR inversion as a way to trip); otherwise use synchronous mode with FRCSYNCSEL=0.
+2. Blanking-window start: trip events are not blanked in the first three cycles of the blanking window; start the window three cycles before blanking is needed.
+3. Blanking-window end: an ePWM output glitch may occur if a trip remains active and transitions inactive within the specified three-ePWM-clock interval after blanking-window end; apply TI's prescribed window adjustment.
+
+These errata are silicon-revision/path-specific constraints, not a complete Trip Zone contract. Exact SPRUIW9C Rev.C §20.9 prose and Tables 20-75–20-81 remain NOT READ: official TI-hosted PDF extraction stops around printed page 200 and targeted later-page retrieval failed. Do not substitute another family or unofficial mirror. Arbitration, global/source clear ordering, CBC+OST coexistence, reassertion, interrupt ordering, CBC release, OST re-arm and safe PWM recovery remain OPEN / NOT SIGNED OFF. No firmware implementation is authorized.

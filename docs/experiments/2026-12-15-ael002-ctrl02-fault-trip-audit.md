@@ -65,3 +65,14 @@ The earlier statement that selected-MCU sources did not establish TZFLG/TZCLR re
 - Exact SDK code confirms API-to-register mappings for TZSEL/TZCTL, TZFLG/TZCBCFLG/TZOSTFLG reads, TZCLR/TZCBCCLR/TZOSTCLR clears, and TZCLR.CBCPULSE configuration. It does not independently prove concurrent-event arbitration, all clear interactions/order, reassertion races or safe recovery.
 
 Keep detailed hardware semantics and safe PWM recovery OPEN / NOT SIGNED OFF until the exact official TRM body is read and cross-checked. This correction changes the evidence inventory, not the engineering gate or implementation status.
+
+
+## Session 175 — F28003x errata and retrieval boundary
+
+Official selected-family source reviewed: TI TMS320F28003x Silicon Errata SPRZ496E Rev.E, revised August 2026. Official PDF: https://www.ti.com/lit/er/sprz496e/sprz496e.pdf. Three ePWM advisories apply to silicon Revision 0. Actual device REVID is not known and must be verified before assigning silicon revision; do not assume Rev0.
+
+1. Digital Compare force / asynchronous path: DCxEVTy.force may fail to set the OST/CBC trip condition when DCxCTL[EVT1/2FRCSYNCSEL]=1. Applicability is conditional on using the affected Digital Compare force path; do not generalize to direct GPIO/TZ. TI workaround: if EVT1/2FRCSYNCSEL and EVT1/2LATSEL exist, use asynchronous mode with both set to 1 (TI notes EPWMXBAR inversion as a way to trip); otherwise use synchronous mode with FRCSYNCSEL=0.
+2. Blanking-window start: trip events are not blanked in the first three cycles of the blanking window; start the window three cycles before blanking is needed.
+3. Blanking-window end: an ePWM output glitch may occur if a trip remains active and transitions inactive within the specified three-ePWM-clock interval after blanking-window end; apply TI's prescribed window adjustment.
+
+These errata are silicon-revision/path-specific constraints, not a complete Trip Zone contract. Exact SPRUIW9C Rev.C §20.9 prose and Tables 20-75–20-81 remain NOT READ: official TI-hosted PDF extraction stops around printed page 200 and targeted later-page retrieval failed. Do not substitute another family or unofficial mirror. Arbitration, global/source clear ordering, CBC+OST coexistence, reassertion, interrupt ordering, CBC release, OST re-arm and safe PWM recovery remain OPEN / NOT SIGNED OFF. No firmware implementation is authorized.
