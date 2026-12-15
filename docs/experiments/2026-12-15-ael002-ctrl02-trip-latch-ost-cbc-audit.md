@@ -1,7 +1,7 @@
 # AEL-002 CTRL-02 — ePWM Trip Zone latch, OST/CBC and recovery source-bound audit
 
 Date: 2026-12-15 (KST)  
-Reviewed repository HEAD: 96d9a86ce95983b4b8f6d5698198acc17d0bc139  
+Initial reviewed repository HEAD: 96d9a86ce95983b4b8f6d5698198acc17d0bc139  
 Disposition: SOURCE-BOUNDED REVIEW / IMPLEMENTATION CONTRACT OPEN / NOT SIGNED OFF
 
 ## 1. Scope and evidence boundary
@@ -190,3 +190,32 @@ The official SPRUIW9C Rev.C PDF can be opened by the document reader, but extrac
 ### 9.4 Disposition
 
 Exact C2000Ware 26.02 API/register mapping is verified. Detailed silicon semantics and safe recovery remain OPEN / NOT SIGNED OFF. All earlier errata applicability, component, ADC, driver and isolator gates remain unchanged. No firmware or hardware change.
+
+
+## 10. Session 180 — expanded exact 26.02 F28003x Trip Zone setup/access map
+
+### 10.1 Source identity and re-fetch
+The following files were re-fetched from the official TexasInstruments/c2000ware-core-sdk repository at exact commit `699b8c6aa190cf7430a36bdcf7f5b1ea2e928063`:
+- `driverlib/f28003x/driverlib/epwm.h`, Blob `267464bed0e969d639e71d0792d80c22ed424c5f`.
+- `driverlib/f28003x/driverlib/inc/hw_epwm.h`, Blob `f3b73ab5a0b507187a35124d87697c72f5bce77a`.
+- `driverlib/f28003x/driverlib/epwm.c`, Blob `00297e48d13f0e31cce1989770b68bcb3a1417d0`.
+
+### 10.2 Additional function-to-register access mappings
+The exact F28003x inline DriverLib bodies contain these direct register access paths:
+
+| DriverLib API | Register offset | Source-observed operation |
+|---|---:|---|
+| `EPWM_enableTripZoneSignals()` | TZSEL `0x80` | ORs the supplied source mask into TZSEL |
+| `EPWM_disableTripZoneSignals()` | TZSEL `0x80` | Clears the supplied source mask from TZSEL |
+| `EPWM_setTripZoneDigitalCompareEventCondition()` | TZDCSEL `0x82` | Replaces the selected field using the supplied output/event enum values |
+| `EPWM_setTripZoneAction()` | TZCTL `0x84` | Replaces the selected two-bit action field |
+| `EPWM_enableTripZoneAdvAction()` / `EPWM_disableTripZoneAdvAction()` | TZCTL2 `0x85` | Sets/clears ETZE |
+| `EPWM_setTripZoneAdvAction()` | TZCTL2 `0x85` | Replaces selected advanced-action field and sets ETZE |
+| `EPWM_setTripZoneAdvDigitalCompareActionA()` | TZCTLDCA `0x86`, TZCTL2 `0x85` | Replaces selected A advanced-action field and sets ETZE |
+| `EPWM_setTripZoneAdvDigitalCompareActionB()` | TZCTLDCB `0x87`, TZCTL2 `0x85` | Replaces selected B advanced-action field and sets ETZE |
+| `EPWM_enableTripZoneInterrupt()` / `EPWM_disableTripZoneInterrupt()` | TZEINT `0x8D` | Sets/clears supplied interrupt mask |
+
+The same source defines ordinary TZA/TZB event enums and HIGH_Z/HIGH/LOW/DISABLE action enums, plus advanced-action enums. These are API parameter identifiers and access mappings, not proof that any AEL source, event, output action, mux or interrupt is configured.
+
+### 10.3 Explicit boundary
+This addendum reports only the register addresses and operations directly visible in the exact SDK inline function bodies. It does not interpret the register bitfields as a complete device behavior contract; it does not resolve event priority, simultaneous sources, asynchronous/synchronous qualification, trip propagation timing, CBC/OST arbitration, clear/reassert races, interrupt ordering, latch release, safe recovery, or AEL pin/X-BAR allocation. Detailed SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 remain NOT READ. No firmware, schematic, PCB, BOM, or hardware change is authorized.
