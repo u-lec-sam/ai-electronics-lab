@@ -327,3 +327,26 @@ No separate independently versioned SPRUIW9C Rev.C source artifact was identifie
 Status: OFFICIAL PRODUCT LISTING / PDF IDENTITY / REVISION / TOC LOCATORS VERIFIED; C2000WARE RELEASE NOTES DO NOT LIST A TRM PACKAGE; TARGET §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
 
 Do not infer silicon behavior from this retrieval failure, SDK API docs, release notes, examples, or a different MCU family. Preserve all trip arbitration, clear/reassert, CBC/OST coexistence, interrupt, release, re-arm, and safe-recovery gates as OPEN / NOT SIGNED OFF. No firmware, schematic, PCB, BOM, component or hardware change.
+
+
+## 14. Session 186 — official TI HTML alternate retrieval
+
+### 14.1 Product-page HTML route discovered
+
+The official TMS320F280039C product page exposes a distinct HTML-format link for the *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (Rev. C)*, dated March 28, 2024. Following that exact product-page link opens TI's document viewer at:
+
+https://www.ti.com/document-viewer/lit/html/SPRUIW9
+
+The document-viewer cover identity is SPRUIW9C, October 2021 – March 2024, and its listed supported devices include TMS320F280039C. This is a stronger provenance chain than guessing an HTML URL: product page -> explicit HTML link -> official document viewer. The corresponding PDF remains SPRUIW9C at https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf.
+
+### 14.2 HTML content boundary
+
+The official HTML viewer is accessible and exposes a long table of contents, including Chapter 20, §20.9 Trip-Zone (TZ) Submodule and subsections 20.9.1 Purpose, 20.9.2 Operational Highlights, 20.9.2.1 Trip-Zone Configurations, and 20.9.3 Generating Trip Event Interrupts. It also confirms the same document's chapter and register structure.
+
+However, the retrieved HTML representation contains the cover and TOC only (1775 extracted lines ending with the Technical Reference Manual title); it does not expose the body prose for §20.9 or the field-description rows for Tables 20-75–20-81. Thus HTML alternate discovery is VERIFIED, but target-body extraction remains NOT READ. Do not treat TOC presence as body retrieval, and do not infer any silicon behavior.
+
+### 14.3 Source disposition
+
+The official HTML route is now identified and independently linked from TI's product page. This resolves the earlier uncertainty about whether a product-page HTML alternate exists, but does not resolve the technical evidence gap. Next retrieval attempt should target the viewer's own chapter/section navigation or page-specific document delivery mechanism, while preserving the exact SPRUIW9C identity/revision. If the viewer continues to expose only TOC content, retain NOT READ and stop rather than substituting another source.
+
+Status: OFFICIAL PRODUCT-PAGE HTML LINK / VIEWER IDENTITY / SUPPORTED DEVICE / §20.9 TOC VERIFIED; §20.9 BODY AND TABLES 20-75–20-81 BODY NOT READ.
