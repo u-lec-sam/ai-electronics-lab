@@ -350,3 +350,26 @@ However, the retrieved HTML representation contains the cover and TOC only (1775
 The official HTML route is now identified and independently linked from TI's product page. This resolves the earlier uncertainty about whether a product-page HTML alternate exists, but does not resolve the technical evidence gap. Next retrieval attempt should target the viewer's own chapter/section navigation or page-specific document delivery mechanism, while preserving the exact SPRUIW9C identity/revision. If the viewer continues to expose only TOC content, retain NOT READ and stop rather than substituting another source.
 
 Status: OFFICIAL PRODUCT-PAGE HTML LINK / VIEWER IDENTITY / SUPPORTED DEVICE / §20.9 TOC VERIFIED; §20.9 BODY AND TABLES 20-75–20-81 BODY NOT READ.
+
+
+## 15. Session 187 — official PDF index and extraction boundary re-check
+
+### 15.1 Exact official PDF identity and TOC locator confirmation
+
+The exact TI-hosted PDF was independently opened through an official TI PDF search-index result:
+- https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf
+- Extracted cover identifies *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual*, literature number SPRUIW9C, October 2021 – revised March 2024.
+- The indexed PDF TOC confirms §20.9 Trip-Zone (TZ) Submodule at printed p.2270; §20.9.1 p.2270; §20.9.2 p.2271; §20.9.3 p.2273.
+- The same TOC confirms Table 20-75 TZFLG p.2421; 20-76 TZCBCFLG p.2423; 20-77 TZOSTFLG p.2425; 20-78 TZCLR p.2427; 20-79 TZCBCCLR p.2429; 20-80 TZOSTCLR p.2430; 20-81 TZFRC p.2431.
+
+### 15.2 Actual extraction boundary
+
+The PDF resource opened successfully, but its text extraction returned 13,092 lines and terminates at printed page 200 (the last extracted content is §3.16.3.11 / Page 200). The requested §20.9 and register tables occur at printed pages 2270–2431, well beyond the extracted range. Direct opening of the PDF URL and page-fragment URLs did not yield a page-specific body response. The indexed TOC is not the register-table body.
+
+Therefore this attempt verifies the official PDF identity and exact target page locators, but does **not** retrieve any §20.9 prose or Tables 20-75–20-81 field-description rows. Target body remains **NOT READ**. The HTML viewer still returns only cover/TOC. No technical interpretation is added.
+
+### 15.3 Disposition
+
+The official TI viewer and PDF routes are now both provenance-confirmed, but neither delivered the target body through the available retrieval representation. Stop this retrieval branch rather than inventing viewer endpoints, treating TOC as body, or substituting other families, SDK examples, API guides, older TRMs or mirrors.
+
+Status: OFFICIAL SPRUIW9C REV.C IDENTITY / TARGET TOC LOCATORS VERIFIED; §20.9 BODY AND TABLES 20-75–20-81 BODY NOT READ / NOT SIGNED OFF. All trip arbitration, clear/reassert, CBC+OST coexistence, interrupt ordering, release, re-arm and safe-recovery gates remain OPEN.
