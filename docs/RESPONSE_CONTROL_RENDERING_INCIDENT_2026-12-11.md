@@ -34,3 +34,34 @@ For every substantive AI Electronics Lab response:
 ## Safety
 
 No engineering design, firmware, schematic, PCB, component selection or physical operation is changed. NO-CHARGE / NO STACK / NO POWER remains in force.
+
+
+## Session 172 recurrence — 2026-12-15
+
+### Incident
+A later substantive assistant response again acknowledged the required continuation controls but ended without emitting either actual button. This is a recurrence of the same assistant response-emission failure recorded above. The repository already contained the normative rule, source validator, positive/negative fixtures, and CI step; adding another validator rule alone would not address the failure because CI does not inspect an uncaptured ChatGPT response.
+
+### Confirmed repository evidence before this recurrence
+- PR #3 HEAD was `72a10d8e4129c7ba9177fd97fe79088b495dab1c`; PR #3 and #4 were Open/Draft/Unmerged.
+- Exact-HEAD Push electronics-lab-ci run `49449521172` and PR electronics-lab-ci run `49449527705` both completed SUCCESS, 9/9 jobs each. The scaffold job explicitly passed the existing interactive continuation-control validator self-test.
+- PR parser-prototype run `49449527720` completed SUCCESS; parser workflow `452304391` remains enabled/active.
+- Combined commit status returned zero contexts. This is not a green status context and does not override the successful Actions run records.
+- The validator and preflight already require exactly one top-level canonical prompt, two adjacent real buttons with identical prompt variable, correct host actions, Run before Copy, and terminal placement. It also documents that L1/L2 source checks cannot prove L3 host rendering or L4 mobile touch delivery.
+
+### Corrective action — response emission, not another parser heuristic
+1. Treat the two controls as a mandatory response-finalization gate for every substantive project response, not as an optional closeout decoration.
+2. Draft the canonical continuation prompt first in one top-level `{@body}`; bind both controls to that exact variable.
+3. Put the short work-status line immediately above the controls.
+4. Emit Run and Copy as separate actual DIL `<button>` elements, adjacent, in that order, with direct `GenUI.issueNewTurn(nextPrompt)` and `GenUI.copy(nextPrompt)` actions.
+5. Do not substitute Markdown links, labels, prose, code samples, or a statement that buttons will appear. If an improvement is proposed, include the complete three-part improvement explanation and its separate action button after the pair.
+6. Before sending, inspect the final authored response itself. If either control, action, prompt binding, adjacency, order, or terminal placement is missing, revise the response instead of sending it.
+7. Where exact response-source capture is available, run `scripts/validate_operator_response.py` against that response. Do not claim CI or repository fixtures validated the current response unless its exact source was actually checked.
+8. Never claim L3 host rendering or L4 touch success without client evidence. The assistant must still emit the controls; this evidence boundary is not permission to omit them.
+
+### Effectiveness criteria
+- Every subsequent substantive response includes both real controls with identical canonical prompt and correct actions.
+- The status line precedes the pair; the pair is adjacent and terminal.
+- Existing source validator self-test and repository regression suite remain green on the exact final SHA.
+- User reports no further missing-button recurrence. Repository/CI success alone is not counted as proof of host rendering or touch interaction.
+
+No hardware, electrical, firmware, schematic, PCB, BOM, or physical operation changed. NO-CHARGE / NO STACK / NO POWER remains mandatory.

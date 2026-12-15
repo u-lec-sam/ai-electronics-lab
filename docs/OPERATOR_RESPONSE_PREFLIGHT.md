@@ -157,3 +157,19 @@ The disposable Tree-sitter proof uses exact hash-pinned Python 3.12/Linux wheels
 The prototype test module participates in generic `evals/test_*.py` discovery, but Tree-sitter wheels are intentionally installed only in the isolated parser workflow. It must import safely without those packages and skip its parser-specific test class when unavailable. The dedicated workflow installs exact hash-pinned wheels and executes the full class.
 
 The pinned 0.27.0 timeout path uses `parse(progress_callback=...)` with a read-callable source; passing `timeout_micros` to Parser is rejected, and parsing a bytes buffer ignores progress callbacks. Use a UTF-8 byte reader and monotonic deadline callback. Timeout/cancellation rejects closed. No production validator integration.
+
+## Session 172 — recurrence prevention / mandatory emission gate
+
+The Session 172 recurrence confirms that repository source validation does not itself compel the assistant to emit the controls. This is a response-authoring failure, not a missing button-validator feature. Therefore the authoring sequence is mandatory for every substantive project response:
+
+1. Write the canonical next-task prompt first and declare it in one top-level §{@body}§ as §nextPrompt§.
+2. Write the concise work-status line immediately before the controls.
+3. Emit these two real controls, in this exact order, with no prose or other control between them:
+   - §<button onClick={() => GenUI.issueNewTurn(nextPrompt)}>Run next task</button>§
+   - §<button onClick={() => GenUI.copy(nextPrompt)}>Copy for new chat</button>§
+4. Confirm both actions reference the same §nextPrompt§, both controls are present exactly once, and the pair is the final response content (apart from closing layout tags).
+5. If an improvement proposal is included, append all three improvement explanations and the separate §개선하기§ action after the pair; never provide only half of that improvement contract.
+6. Do not send a substantive response that only describes, promises, or links to the controls. Re-author it until the actual elements and actions are present.
+7. Run the source validator on the exact captured response source when available. The repository's self-test is not a substitute for checking the current response.
+
+The validator's L1/L2 scope and the L3/L4 host evidence boundary remain unchanged. Lack of client evidence means rendering/touch are NOT VERIFIED; it does not waive the mandatory source-emission requirement.

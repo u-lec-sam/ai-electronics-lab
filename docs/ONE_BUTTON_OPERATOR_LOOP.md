@@ -2127,3 +2127,17 @@ Every substantive response must emit actual adjacent Run next task and Copy for 
 ## Active next task — Session 125
 
 Assess and prototype (without adopting prematurely) a pinned Tree-sitter Python binding + JavaScript grammar for regex-literal token boundaries in the response validator. Parse only extracted {@body} JavaScript, fail closed on any syntax error/missing node, map UTF-8 byte offsets to Python string offsets, preserve CRLF, and prove regex-vs-division positive/negative coverage plus live-button non-masking. Do not use heuristic slash masking or partial parser recovery. Keep the current limitation until exact-SHA Push and PR CI validate the candidate. Detailed evidence and gates: `docs/OPERATOR_RESPONSE_PARSER_ASSESSMENT.md`.
+
+## Session 172 — non-optional final response controls (2026-12-15)
+
+A Session 172 response again omitted both continuation buttons even though this document and the response preflight already required them. This is an assistant emission failure. The following sequence is now the explicit finalization gate, not merely a reminder:
+
+- Compose the canonical continuation prompt before the closing prose and declare it in one top-level `{@body}` as `nextPrompt`.
+- Add one short `작업 상태:` line immediately above the controls.
+- Emit exactly two adjacent real controls in this order: Run next task → `GenUI.issueNewTurn(nextPrompt)`; Copy for new chat → `GenUI.copy(nextPrompt)`.
+- The two actions must use the same prompt variable. No text, link, card or other control may separate them. The pair is the last response content unless a complete improvement proposal follows with its three explanations and its own `개선하기` action.
+- Inspect the authored final response before sending. A statement that buttons are required, Markdown text that resembles buttons, or a CI pass on repository fixtures does not satisfy this gate.
+- When exact response DIL source is capturable, run `scripts/validate_operator_response.py` against that source. Do not claim the validator checked a response that was not captured.
+- L3 rendering and L4 tap remain NOT VERIFIED without user-provided client evidence; nevertheless, the assistant must always emit the source controls.
+
+This recurrence is tracked in `docs/RESPONSE_CONTROL_RENDERING_INCIDENT_2026-12-11.md` and `docs/OPERATOR_RESPONSE_PREFLIGHT.md`. The next substantive response must follow the actual two-button format.
