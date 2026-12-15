@@ -1,7 +1,7 @@
 # AEL-002 CTRL-02 — Fault-return polarity and ePWM X-BAR / asynchronous Trip Zone source audit
 
 Date: 2026-12-15  
-Reviewed PR #3 HEAD: `d45aff156b253d04ec5a3abd397a7499bd4bd976`  
+Revalidated at PR #3 HEAD: `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a`  
 Scope: source-only review of the current CTRL-02 fault-return concept and the selected TMS320F280039C ePWM trip-input routing/timing. No connectivity or implementation change.
 
 ## Repository evidence at reviewed HEAD
@@ -24,7 +24,7 @@ Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C (
 
 ### 2. Trip input polarity and pulse-width conditions
 
-- §6.14.1.1.3.1, “Trip-Zone Input Timing Requirements”, printed p.149: parameter `t_w(TZ)` is explicitly the **pulse duration of TZx input LOW**. Minimum duration is 1 × `t_c(EPWMCLK)` in asynchronous mode, 2 × `t_c(EPWMCLK)` in synchronous mode, and 1 × (t_c(EPWMCLK) + t_w(IQSW)) with the input qualifier.
+- §6.14.1.1.3.1, “Trip-Zone Input Timing Requirements”, printed p.149: parameter `t_w(TZ)` is explicitly the **pulse duration of TZx input LOW**. Minimum duration is 1 × `t_c(EPWMCLK)` in asynchronous mode, 2 × `t_c(EPWMCLK)` in synchronous mode, and `1 × (t_c(EPWMCLK) + t_w(IQSW))` with the input qualifier.
 - Figure 6-58, printed p.149, depicts the active-low TZ pulse and a forced PWM response. Its footnote A defines the covered trip inputs as TZ1, TZ2, TZ3 and TRIP1–TRIP12. Footnote B says the PWM-pin state after the TZ signal returns high depends on PWM recovery software.
 - Therefore, for this selected MCU's documented TZ input, the asserted electrical state is LOW. This is **MCU trip-input polarity only**; it does not prove that a not-yet-selected gate-driver fault output is active-low, open-drain, push-pull, or electrically compatible with the isolator reverse channel.
 - §6.14.1.1.2, “ePWM Switching Characteristics”, printed p.149: `t_d(TZ-PWM)` is specified up to 25 ns for trip-input-active to PWM forced high, forced low, or Hi-Z, with the table footnote's 20-pF pin load. This is the MCU ePWM trip-to-PWM-output parameter under the stated datasheet conditions; it is not a total fault-to-switch-off budget and excludes external isolator, driver, gate-charge, power-stage and wiring delays.
@@ -48,3 +48,10 @@ Texas Instruments, *TMS320F28003x Real-Time Microcontrollers*, SPRSP61C Rev. C (
 - No schematic, net, label, resistor, PCB, BOM, firmware or hardware change. NO-CHARGE / NO STACK / NO POWER; no physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact.
 
 **Disposition: SOURCE AUDIT RECORDED / INTERFACE AND FIRMWARE TRIP PATH OPEN / NOT SIGNED OFF.**
+
+
+## Session 173 notation and scope correction
+
+- The input-qualified minimum-width expression is now rendered unambiguously as `1 × (t_c(EPWMCLK) + t_w(IQSW))`; the multiplier applies to the full parenthesized sum.
+- This audit was revalidated against PR #3 HEAD `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a`; the referenced schematic, control-board note, circuit-design note and exact-part review blobs were re-fetched and remain unchanged.
+- The additional source-bound latch / OST-CBC review is recorded separately in `docs/experiments/2026-12-15-ael002-ctrl02-trip-latch-ost-cbc-audit.md`. The distinction between the Table 8-1 feature summary and detailed trip-state semantics is intentional.

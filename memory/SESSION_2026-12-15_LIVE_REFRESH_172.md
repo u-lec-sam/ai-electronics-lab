@@ -61,3 +61,17 @@ No electrical, firmware, schematic, PCB, BOM, component-selection or physical-op
 
 ## Final closeout
 Pending until this commit is created, branch ref is re-fetched, changed files/Blob SHAs and commit metadata are re-fetched, all 11 refs/PR states are checked, and exact-new-SHA Push/PR/parser CI is inspected once without polling. Do not create another branch commit while exact-head electronics-lab-ci is active.
+
+
+## Session 172 terminal closeout — completed by Session 173
+
+The Session 172 documentation commit was revalidated at its exact HEAD `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a`. Its previously pending CI/closeout gate is now resolved:
+- Push electronics-lab-ci run `49451647508`: SUCCESS, 9/9 jobs. Jobs inspected once: `152226308014`, `152226308200`, `152226308205`, `152226308246`, `152226308247`, `152226308262`, `152226308264`, `152226308334`, `152226308405` all SUCCESS.
+- PR electronics-lab-ci run `49451653531`: SUCCESS, 9/9 jobs. Jobs inspected once: `152226327212`, `152226327423`, `152226327428`, `152226327451`, `152226327497`, `152226327517`, `152226327519`, `152226327556`, `152226327690` all SUCCESS.
+- PR parser-prototype run `49451653507`: SUCCESS, 1/1 job `152226326594` SUCCESS; Jobs inspected once.
+- Parser workflow `452304391` remains active/enabled. Combined commit status for `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a` remains 0 contexts (no status contexts; not a green context).
+- PR #3 remains Open/Draft/Unmerged at `1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a`; PR #4 remains Open/Draft/Unmerged at `e24134876728467a15a8d512511eb3c2ee1813e5`. Main remains `d273b9be56a63566d9a2f684760cdd34ed0b7da2`. PR #3 comparison at this closeout: 2,613 ahead / 6 behind; PR #4: 150 ahead / 7 behind.
+- All 11 refs were re-fetched at this closeout. The PR #3 branch ref matched the exact HEAD. No polling and no stale-SHA CI transfer.
+- The next work item is Session 173's notation correction and source-bound latch/OST-CBC audit. These are separate documentation-only work and are not part of Session 172's commit.
+
+No hardware or electrical work. NO-CHARGE / NO STACK / NO POWER.

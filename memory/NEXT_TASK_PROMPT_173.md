@@ -1,0 +1,15 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-15_LIVE_REFRESH_173.md and memory/NEXT_TASK_PROMPT_173.md. Refresh PR #3 actual HEAD, all 11 refs, main, PR #3/#4, active Blob SHAs, exact-SHA Push/PR CI, parser workflow and combined status. Never assume the recorded SHA remains current.
+
+Session 173 corrected docs/experiments/2026-12-15-ael002-ctrl02-fault-trip-audit.md and added docs/experiments/2026-12-15-ael002-ctrl02-trip-latch-ost-cbc-audit.md. Re-read both at live HEAD. Preserve the exact distinction: TI SPRSP61C Rev.C Table 8-1 printed p.231 confirms CBC and OST feature support only; it does not define event arbitration, TZFLG/TZCLR semantics, clear ordering, CBC release, OST re-arm, TZA/TZB behavior or safe recovery. All these details, plus GPIO/Input X-BAR/ePWM X-BAR setup and gate-driver fault interface, remain OPEN / NOT SIGNED OFF.
+
+At Session 173 pre-change HEAD 1f71a7a2def2cb9e7db8c7abc453cd7a0b7d851a, Push electronics-lab-ci 49451647508 SUCCESS 9/9; PR electronics-lab-ci 49451653531 SUCCESS 9/9; parser-prototype 49451653507 SUCCESS 1/1; all Jobs endpoints inspected once. Parser workflow 452304391 active; combined status 0 contexts. These results apply only to that SHA.
+
+Continue with a source-only review of the exact official F280039C technical reference / SDK evidence needed to close the open Trip Zone details. Do not assume a technical reference or SDK source is available: first discover exact official TI source artifacts and revision applicability. If the required authoritative material is unavailable, record a precise evidence gap rather than inferring behavior or importing another MCU/generation. No firmware implementation until the official semantics are established and separately reviewed.
+
+Preserve unresolved gates: Bourns CSS2H candidates only; UCC21520 candidates only; RSH_U/V/W logical-only; AMC1300B GND1 map BLOCKED; ADC Chapter 16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD; driver fault polarity/type, isolator supply-loss behavior, GPIO/X-BAR/Trip setup, latch/clear/re-arm and safe recovery OPEN.
+
+Keep PR #3/#4 Open/Draft/Unmerged. No merge, rebase, force-push or branch deletion. NO-CHARGE / NO STACK / NO POWER. No hardware, physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact.
+
+Do not create another branch commit while exact-head electronics-lab-ci is active. After completion, inspect each newly surfaced completed run's Jobs endpoint exactly once; do not poll. Before closeout, re-fetch changed files, commit metadata, all 11 refs, PR states/comparisons, active Blob SHAs, exact-SHA Push/PR/parser runs and combined status. Record exact SHA and all blockers. Never transfer CI across SHAs.
