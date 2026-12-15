@@ -5018,3 +5018,18 @@ This section supersedes the Session 166 JTAG disposition recorded immediately ab
 
 ### Session 174 pending-placeholder resolution
 The earlier “Final commit and exact-new-SHA CI — Pending” block records the state at the time. It is now resolved: exact SHA 42b02ad625b227d52cbfc104f059e6d863d42916 has Push 9/9, PR 9/9 and parser 1/1 Actions success. Combined status remains 0 contexts / pending and is not called green. See Session 175 record and PR comment for exact evidence.
+
+
+## Session 176 — exact-new-HEAD CI terminal closeout (2026-12-15)
+
+For PR #3 HEAD `e5592bc9915f4fdd89163ef5c0f5be5b0535d902` (commit `Close out Session 175 Trip Zone errata and CI evidence`, parent `42b02ad625b227d52cbfc104f059e6d863d42916`, tree `df62ed7694b88c8522709db045c0b03672602613`), all three Actions runs were re-fetched. Every run's `head_sha` exactly matched `e5592bc9915f4fdd89163ef5c0f5be5b0535d902`:
+
+- Push `electronics-lab-ci` run 49455409148: SUCCESS 9/9. Jobs endpoint inspected exactly once. Job IDs: 152239077474 scaffold; 152239077568 rk4-crosscheck-probe; 152239077606 post-qrr-test-slice; 152239077667 resistive-zero-event-mna-compare; 152239077683 kicad; 152239077688 qrr-runtime-probe; 152239077711 pwr-model-validation; 152239077848 resistive-zero-event-probe; 152239078420 lian-regression. All success.
+- PR `electronics-lab-ci` run 49455415828: SUCCESS 9/9. Jobs endpoint inspected exactly once. Job IDs: 152239099625 rk4-crosscheck-probe; 152239099885 lian-regression; 152239099981 resistive-zero-event-probe; 152239099996 qrr-runtime-probe; 152239100007 pwr-model-validation; 152239100134 scaffold; 152239100186 kicad; 152239100199 resistive-zero-event-mna-compare; 152239100241 post-qrr-test-slice. All success.
+- PR `parser-prototype` run 49455415811: SUCCESS 1/1. Jobs endpoint inspected exactly once. Job 152239099386 tree-sitter-prototype: success.
+- Parser workflow 452304391 (`.github/workflows/parser-prototype.yml`) remains ACTIVE.
+- Combined commit status: 0 contexts / pending. This is not conflated with Actions success.
+- Push and PR KiCad jobs both succeeded: CLI verification, custom symbol/footprint library checks, schematic netlist export, hierarchical ERC, DRC when boards exist, and disposable-copy C11 refresh/orientation diagnostics. CI evidence only; no physical validation.
+- No polling. All exact-HEAD electronics-lab-ci runs are complete, so a subsequent docs-only commit is no longer blocked by active CI.
+
+Official TI retrieval re-attempt: TI-hosted SPRUIW9C Rev.C PDF search index confirms §20.9.1 Purpose p.2270, §20.9.2 Operational Highlights p.2271, §20.9.3 Interrupts p.2273, and the register-table/figure locators. Direct PDF open at the requested late page is still inaccessible through the available reader. Detailed prose and Tables 20-75–20-81 bodies remain NOT READ; no non-TI or other-family substitute used. Official TI search result refs observed: TOC §20.9 locators `turn255430search13`; register figure/table locator `turn255430search14`. The technical evidence gap remains open.
