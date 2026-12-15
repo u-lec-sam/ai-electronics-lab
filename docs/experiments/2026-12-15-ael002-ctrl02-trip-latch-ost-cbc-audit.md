@@ -296,3 +296,34 @@ Official TI references:
 Status remains: OFFICIAL SPRUIW9C REV.C IDENTITY / TOC LOCATORS VERIFIED; TARGET §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
 
 The independent search route yielded TOC-only material. The official API Guide and TI-owned SDK repository are available complementary sources, but neither is the requested TRM body. Do not substitute their API semantics, older TRMs, other MCU-family documents, or generic Trip Zone explanations. Continue to keep hardware semantics and all safety/recovery gates OPEN / NOT SIGNED OFF.
+
+
+## 13. Session 185 — TI release metadata and direct PDF extraction boundary
+
+### 13.1 Official product-page document listing
+
+The TI TMS320F280039C product page lists the selected-family *TMS320F28003x Real-Time Microcontrollers Technical Reference Manual (Rev. C)* as a separate User Guide, with PDF and HTML formats represented in the technical-documentation listing. This independently confirms the official document listing and direct product-to-document association; it is not evidence that a different SDK package embeds the TRM.
+
+Official product page: https://www.ti.com/product/TMS320F280039C
+
+### 13.2 C2000Ware 26.02 release metadata
+
+TI's official C2000Ware 26.02.00.00.LTS release notes identify themselves as a version/path inventory for C2000Ware directories. The device-support table lists F28003x 26.02.00.00 under both /device_support/f28003x and /driverlib/f28003x; the software library table separately lists F28003x Flash API 1.58.10.00 and F280033_34 Flash API 1.58.11.00.
+
+The release notes do not list SPRUIW9C, a Technical Reference Manual package, or a manual revisioned document artifact. This is a bounded negative result about the published release-note inventory only; it does not prove the SDK installer or every TI download bundle lacks other documents.
+
+Official release notes: https://software-dl.ti.com/C2000/c2000_apps_public_sw/c2000ware/26_02_00_00/release_notes.html
+
+### 13.3 Direct official PDF extraction retest
+
+The official PDF URL opens in the document reader and exposes the exact cover identity (SPRUIW9C, October 2021 – Revised March 2024), full table-of-contents locators, and opening technical body. The accessible parsed body still terminates around printed page 197/198, while the TOC places §20.9 at printed pp.2270–2273 and Tables 20-75–20-81 at pp.2421–2431. Exact-text searches against the opened PDF find the §20.9 and table strings only in TOC entries; they do not return the target technical prose or table field rows. The opened document therefore confirms the correct source and target locations, but this retrieval route still does not expose the requested late-page body.
+
+Official PDF: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf
+
+### 13.4 Retrieval disposition
+
+No separate independently versioned SPRUIW9C Rev.C source artifact was identified in the C2000Ware 26.02 release-note inventory. The official TI product page confirms the manual is separately listed as a user guide, and the official PDF remains the canonical document route; however, target body retrieval is still unsuccessful through the available parsed PDF/search interface.
+
+Status: OFFICIAL PRODUCT LISTING / PDF IDENTITY / REVISION / TOC LOCATORS VERIFIED; C2000WARE RELEASE NOTES DO NOT LIST A TRM PACKAGE; TARGET §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
+
+Do not infer silicon behavior from this retrieval failure, SDK API docs, release notes, examples, or a different MCU family. Preserve all trip arbitration, clear/reassert, CBC/OST coexistence, interrupt, release, re-arm, and safe-recovery gates as OPEN / NOT SIGNED OFF. No firmware, schematic, PCB, BOM, component or hardware change.
