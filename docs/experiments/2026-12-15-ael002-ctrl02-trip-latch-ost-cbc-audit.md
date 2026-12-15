@@ -219,3 +219,45 @@ The same source defines ordinary TZA/TZB event enums and HIGH_Z/HIGH/LOW/DISABLE
 
 ### 10.3 Explicit boundary
 This addendum reports only the register addresses and operations directly visible in the exact SDK inline function bodies. It does not interpret the register bitfields as a complete device behavior contract; it does not resolve event priority, simultaneous sources, asynchronous/synchronous qualification, trip propagation timing, CBC/OST arbitration, clear/reassert races, interrupt ordering, latch release, safe recovery, or AEL pin/X-BAR allocation. Detailed SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 remain NOT READ. No firmware, schematic, PCB, BOM, or hardware change is authorized.
+
+
+## 11. Session 183 — official TI Rev.C document identity confirmed; target-body retrieval still blocked
+
+### 11.1 Official source identity and stable locators
+
+A fresh independent search found and opened the official Texas Instruments-hosted document directly:
+
+- Title: *TMS320F28003x Real-Time Microcontrollers — Technical Reference Manual*.
+- Literature number: SPRUIW9C, Revision C.
+- Document footer: October 2021 — Revised March 2024.
+- Official URL: https://www.ti.com/lit/ug/spruiw9c/spruiw9c.pdf
+- The TI PDF text reader confirms the literature number and revision/date on the document's opening pages and page footers. The TOC identifies §20.9 Trip-Zone (TZ) Submodule at printed page 2270; §20.9.1 at 2270; §20.9.2 at 2271; §20.9.3 at 2273.
+- The same official TOC identifies the exact register table locators:
+  - Table 20-75 TZFLG: printed page 2421.
+  - Table 20-76 TZCBCFLG: printed page 2423.
+  - Table 20-77 TZOSTFLG: printed page 2425.
+  - Table 20-78 TZCLR: printed page 2427.
+  - Table 20-79 TZCBCCLR: printed page 2429.
+  - Table 20-80 TZOSTCLR: printed page 2430.
+  - Table 20-81 TZFRC: printed page 2431.
+
+Official TI search/index results also expose the Chapter 20 TOC and figure locators (Figures 20-42 through 20-44, printed pages 2270, 2274 and 2275). This confirms document identity and where the relevant content belongs; it does not provide the missing prose or register-field table bodies.
+
+### 11.2 Exact retrieval boundary observed this session
+
+- The official TI-hosted PDF opens through the document reader and its parsed text includes the document identity, TOC, the Chapter 20 §20.9 locator, and the Table 20-75–20-81 names/page locators.
+- The parsed body available from that opened PDF terminates around printed page 189 (the final parsed section shown is still Chapter 3). It does not include the target printed pages 2270–2273 or 2421–2431.
+- Direct open attempts against the PDF URL with page anchors for printed pages 2270 and 2421 returned inaccessible/internal errors.
+- Screenshot attempts against the opened PDF at the corresponding estimated zero-based PDF page indices also returned inaccessible errors.
+- Exact-text searches for §20.9 headings and target register/table names returned the TOC occurrences only, not the target body text.
+- This is an official source route with verified identity and precise locators, but not a successful retrieval of the technical body. No target semantics were read or inferred.
+
+### 11.3 Correction to the earlier retrieval wording
+
+Earlier entries described the official PDF route as unavailable. Refine that statement: the official TI PDF itself and its TOC are accessible; the *specific late-page body content* remains inaccessible through the current reader/search/screenshot paths. Keep the distinction between source discovery and body retrieval explicit. Do not call the manual absent or claim TI has no official source.
+
+### 11.4 Disposition
+
+Status: OFFICIAL DOCUMENT IDENTITY / REVISION / TARGET PAGE LOCATORS VERIFIED; §20.9 PROSE AND TABLES 20-75–20-81 BODY NOT READ.
+
+Continue to preserve all semantic and recovery gates as OPEN / NOT SIGNED OFF. The API/register map in Sections 9–10 remains access evidence only. No new silicon-behavior conclusion, firmware, schematic, PCB, BOM or hardware change is authorized by this discovery.
