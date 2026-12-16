@@ -1,0 +1,15 @@
+Continue AI Electronics Lab autonomously from actual live GitHub HEAD.
+
+First read memory/SESSION_2026-12-15_LIVE_REFRESH_178.md and this prompt, plus PR #3 Session 178 terminal checkpoint comment when available. Refresh actual PR #3 HEAD, all 11 refs, main, PR #3/#4, active Blob SHAs, exact-SHA Push/PR electronics-lab-ci, parser-prototype runs/workflow and combined status. Never assume recorded SHAs remain current.
+
+Session 178 starting HEAD was bd793cb9d8974de8599e4c2670436d73d6d516a9. Exact-SHA Push electronics-lab-ci run 49506197207 SUCCESS 9/9; PR electronics-lab-ci run 49506207151 SUCCESS 9/9; PR parser-prototype run 49506207302 SUCCESS 1/1. All three head_sha values matched exactly and each Jobs endpoint was inspected once. Parser workflow 452304391 remains ACTIVE. Combined status 0 contexts / pending. Do not transfer results across SHAs.
+
+Official TI-only SPRUIW9C Rev.C retry: TI indexed results turn341926search0/search3 expose §20.9 TOC locators; turn341926search1/search2 expose Tables 20-75–20-77 names/page locators; turn341926search4 exposes Tables 20-78–20-81 names/page locators. Direct PDF opens at p.2270, p.2421 and p.2427 are inaccessible. Fresh TI search yielded no body. Older/different-family TI collateral is excluded. Detailed §20.9 prose and Tables 20-75–20-81 remain NOT READ. Continue via another official TI access route only; if still inaccessible, preserve the evidence boundary and continue a bounded exact-F28003x/C2000Ware register/API mapping review without inferring undocumented behavior.
+
+Exact C2000Ware 26.02 commit 699b8c6aa190cf7430a36bdcf7f5b1ea2e928063 confirms API/register mappings only. Preserve F28003x SPRZ496E Rev.E silicon-Rev0 errata applicability as conditional on actual REVID and Digital Compare path. Keep simultaneous-event arbitration/dominance, global/source clear interaction/order, CBC+OST coexistence, reassertion races, interrupt ordering, CBC release, OST re-arm, safe PWM recovery, GPIO/X-BAR/Trip setup, gate-driver fault polarity/type and isolator supply-loss behavior OPEN / NOT SIGNED OFF. No firmware implementation.
+
+Preserve all existing component and ADC gates: Bourns CSS2H candidates only; UCC21520 candidates only; RSH_U/V/W logical-only; AMC1300B GND1 map BLOCKED; ADC Chapter 16 OPEN / NOT SIGNED OFF; OPAx320 SBOM437G Rev.G BLOCKED / NOT RUN; AMC1311B divider/reference TBD.
+
+PR #3/#4 must remain Open/Draft/Unmerged. No merge/rebase/force-push/delete. NO-CHARGE / NO STACK / NO POWER. No hardware, physical work, assembly, routing, energization, motor drive, flashing, HIL or external contact. No polling. Inspect each Jobs endpoint exactly once only after its run is observed completed. Do not create another branch commit while either exact-HEAD electronics-lab-ci run is active.
+
+At closeout re-fetch changed files, commit metadata, branch ref, all 11 refs, PR states/comparisons, exact-new-SHA Push/PR/parser runs and combined status. End with exact SHA, CI evidence, remaining gaps, and two adjacent real controls using one canonical prompt.

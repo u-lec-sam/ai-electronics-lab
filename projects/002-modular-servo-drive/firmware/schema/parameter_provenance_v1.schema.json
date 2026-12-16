@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEL-002 parameter provenance manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "payload_schema_version",
+    "payload_sha256",
+    "valid_mask",
+    "parameters"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "payload_schema_version": {
+      "const": 1
+    },
+    "payload_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "valid_mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16383
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "valid_bit",
+          "unit",
+          "status",
+          "value_scaled",
+          "evidence_grade",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "valid_bit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 13
+          },
+          "unit": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "UNPOPULATED",
+              "VALID"
+            ]
+          },
+          "value_scaled": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_grade": {
+            "enum": [
+              "DATASHEET_NOMINAL",
+              "MODEL_DERIVED",
+              "SIMULATED",
+              "MEASURED",
+              null
+            ]
+          },
+          "evidence": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$comment": "scripts/validate_parameter_provenance.py enforces conditional bit binding and grade-specific evidence requirements."
+}

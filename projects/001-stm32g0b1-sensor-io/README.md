@@ -1,26 +1,29 @@
-# AEL-001 — STM32G0B1 Sensor & I/O Controller
+# AEL-001 — STM32G0B1 센서·입출력 제어기
 
-**Status:** preliminary design brief  
-**MCU target:** STM32G0B1CET6, LQFP48  
-**Purpose:** general-purpose low-voltage controller for sensor, serial, and GPIO experiments.
+**상태:** 예비 설계 개요(preliminary design brief)  
+**MCU 후보:** STM32G0B1CET6, LQFP48  
+**목적:** 센서, 직렬 통신 및 GPIO 실험을 위한 범용 저전압 제어기.
 
-## Planned functional blocks
-- External regulated DC input (connector and protection TBD)
-- 3.3 V logic rail (regulator TBD after current and thermal budget)
-- MCU core, reset, boot configuration, and decoupling
-- SWD programming/debug header
-- UART console
-- I²C sensor expansion
-- SPI and GPIO expansion
-- Optional CAN-FD transceiver in a later revision
+## 계획된 기능 블록
 
-## Deliverables planned
-- Requirements and pin-allocation table
-- Datasheet-backed schematic
-- Native KiCad PCB
-- BOM and manufacturing outputs
-- MCU-specific firmware and repeatable CI build
-- ERC/DRC and prototype validation records
+- 외부 정전압 DC 입력(커넥터와 보호 회로는 미정)
+- 3.3 V 로직 전원(전류·열 예산 확정 후 레귤레이터 선정)
+- MCU 코어, 리셋, 부트 설정 및 디커플링
+- SWD 프로그래밍/디버그 헤더
+- UART 콘솔
+- I²C 센서 확장
+- SPI 및 GPIO 확장
+- 후속 리비전에서 CAN-FD 트랜시버 선택 가능
 
-## Not yet complete
-No native KiCad schematic/PCB or flashable firmware is included yet. Component selection and exact pin mapping remain subject to datasheet review. Do not order a PCB from this preliminary brief.
+## 계획된 산출물
+
+- 요구사항 및 핀 할당표
+- 데이터시트 근거가 연결된 회로도
+- 네이티브 KiCad PCB
+- BOM 및 제조 산출물
+- MCU별 펌웨어와 재현 가능한 CI 빌드
+- ERC/DRC 및 프로토타입 검증 기록
+
+## 아직 완료되지 않은 항목
+
+현재 네이티브 KiCad 회로도/PCB나 플래시 가능한 펌웨어는 포함되어 있지 않다. 부품 선정과 정확한 핀 매핑은 데이터시트 검토가 필요하다. 이 예비 문서만으로 PCB를 발주하지 않는다.

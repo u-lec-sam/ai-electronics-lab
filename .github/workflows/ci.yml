@@ -9,13 +9,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: electronics-lab-${{ github.workflow }}-${{ github.ref }}
+  # Keep Push and PR checks independent, but cancel superseded runs for the same branch and event.
+  group: electronics-lab-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
   scaffold:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,36 +24,249 @@ jobs:
           python-version: "3.12"
       - name: Validate repository structure and tables
         run: python scripts/validate_project.py
-      - name: Test repository and recursive-improvement contracts
-        run: python -m unittest discover -s evals -p 'test_*.py' -v
+      - name: Validate F280039C symbol electrical pin types
+        run: python scripts/validate_ael002_symbol_pin_types.py
+      - name: Validate F280039C 100PZ package pin allocation contract
+        run: python scripts/validate_f280039c_100pz_pinmap.py
+      - name: Test repository and recursive-improvement contracts with per-test heartbeat
+        run: python -u scripts/run_unittest_with_heartbeat.py
+      - name: Validate interactive continuation controls against positive and negative fixtures
+        run: python scripts/validate_operator_response.py --self-test
       - name: Check C scaffold syntax
         run: gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only projects/001-stm32g0b1-sensor-io/firmware/src/main.c
+      - name: Validate AEL-002 parameter schemas and provenance template
+        run: |
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_payload_v1.json > /dev/null
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_provenance_v1.schema.json > /dev/null
+          python -m json.tool projects/002-modular-servo-drive/firmware/schema/parameter_provenance_v1.template.json > /dev/null
+      - name: Build and run AEL-002 parameter-store host tests
+        run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/tests/test_parameter_store.c -o /tmp/ael_parameter_store_test && /tmp/ael_parameter_store_test
+      - name: Build and run AEL-002 payload codec host tests
+        run: gcc -std=c11 -Wall -Wextra -Werror -pedantic -I projects/002-modular-servo-drive/firmware/include projects/002-modular-servo-drive/firmware/src/parameter_store.c projects/002-modular-servo-drive/firmware/src/parameter_payload_v1.c projects/002-modular-servo-drive/firmware/tests/test_parameter_payload_v1.c -o /tmp/ael_parameter_payload_v1_test && /tmp/ael_parameter_payload_v1_test
+
+
+
+  pwr-model-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PWR-01 ideal boost-PFC model and invariants
+        run: python scripts/simulate_pwr01_boost_pfc.py
+      - name: Run PWR-02 averaged AFE model and invariants
+        run: python scripts/simulate_pwr02_afe_averaged.py
+      - name: Run isolated PWR-01/PWR-02 host regression tests
+        run: python -m unittest evals.test_pwr01_pwr02_models -v
+
+  lian-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate Lian matched waveform and harmonic regression
+        run: >-
+          python -m unittest
+          evals.test_three_phase_cap_input_six_diode.SixDiodeCapacitorInputTests.test_lian_matched_full_six_diode_waveforms_and_harmonics
+          -v
+
+  qrr-runtime-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate and time Qrr stress-only no-feedback regression
+        run: python -u scripts/profile_qrr_runtime.py
+  post-qrr-test-slice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate all six-diode tests after Qrr with per-test heartbeat
+        run: python -u scripts/profile_post_qrr_tests.py
+
+  resistive-zero-event-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate and time resistive-load current-zero event convergence test
+        run: python -u scripts/profile_resistive_zero_event.py
+
+
+
+  resistive-zero-event-mna-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare current-zero events against independent active-set MNA
+        run: python -u scripts/profile_resistive_zero_event_mna.py
+
+  rk4-crosscheck-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate and time the exact midpoint-versus-RK4 convergence unittest
+        run: >-
+          python -u -m unittest
+          evals.test_three_phase_cap_input_six_diode.SixDiodeCapacitorInputTests.test_same_equations_rk4_integrator_crosscheck_and_timestep_convergence
+          -v
 
   kicad:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/kicad/kicad:9.0.8
+      options: --user root
+    env:
+      HOME: /root
+      XDG_CONFIG_HOME: /root/.config
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI
+      - name: Verify KiCad CLI
         if: ${{ hashFiles('projects/**/*.kicad_sch', 'projects/**/*.kicad_pcb') != '' }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y kicad
-      - name: ERC when schematics exist
-        if: ${{ hashFiles('projects/**/*.kicad_sch') != '' }}
+          version="$(kicad-cli version)"
+          echo "$version"
+          test "$version" = "9.0.8"
+          python3 --version
+      - name: Configure custom symbol library for KiCad CLI
+        if: hashFiles('projects/002-modular-servo-drive/hardware/sym-lib-table') != ''
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cat > "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
+          (sym_lib_table (version 7)
+            (lib (name "AEL_MCU") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym") (options "") (descr "AEL custom symbols"))
+            (lib (name "AEL_DEBUG") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_DEBUG.kicad_sym") (options "") (descr "AEL JTAG/debug connector symbols"))
+            (lib (name "AEL_CTRL") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_CTRL.kicad_sym") (options "") (descr "AEL control-interface symbols"))
+            (lib (name "AEL_AFE") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_AFE.kicad_sym") (options "") (descr "AEL analog-front-end symbols"))
+            (lib (name "AEL-002_CTRL02_CTRL03") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym") (options "") (descr "AEL-002 physical CTRL-02/03 package symbols"))
+          )
+          EOF
+      - name: Verify custom symbol library files and table
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/*.kicad_sym', 'projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty/*.kicad_sym') != '' }}
+        run: |
+          echo "HOME=$HOME XDG_CONFIG_HOME=$XDG_CONFIG_HOME"
+          cat "$HOME/.config/kicad/9.0/sym-lib-table"
+          dir="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/hardware"
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym; do
+            test -s "$dir/$lib"
+          done
+          mkdir -p /tmp/kicad-symbol-svg
+          for lib in AEL_DEBUG.kicad_sym AEL_CTRL.kicad_sym AEL_AFE.kicad_sym AEL_F28003x.pretty/TMS320F280039C_PZ.kicad_sym kicad_lib/AEL-002_CTRL02_CTRL03.kicad_sym; do
+            kicad-cli sym export svg --output /tmp/kicad-symbol-svg "$dir/$lib"
+          done
+          find /tmp/kicad-symbol-svg -maxdepth 1 -type f -printf '%f\n'
+      - name: Configure custom footprint library for KiCad CLI
+        if: hashFiles('projects/**/fp-lib-table') != ''
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cat > "$HOME/.config/kicad/9.0/fp-lib-table" <<EOF
+          (fp_lib_table (version 7)
+            (lib (name "AEL_F28003x") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_F28003x.pretty") (options "") (descr "AI Electronics Lab provisional MCU footprints"))
+          (lib (name "AEL_Passives") (type "KiCad") (uri "${GITHUB_WORKSPACE}/projects/002-modular-servo-drive/hardware/AEL_Passives.pretty") (options "") (descr "AEL local 0603 passives"))
+          (lib (name "Capacitor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Capacitor_SMD.pretty") (options "") (descr "KiCad standard library"))
+          (lib (name "Resistor_SMD") (type "KiCad") (uri "/usr/share/kicad/footprints/Resistor_SMD.pretty") (options "") (descr "KiCad standard library"))
+          )
+          EOF
+      - name: Export and verify AEL-002 schematic netlist
+        if: hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch') != ''
+        run: |
+          kicad-cli sch export netlist --format kicadxml -o ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch
+          python3 scripts/validate_ael002_netlist.py ael002-control-board.net
+          python3 scripts/validate_ael002_pcb_netlist.py ael002-control-board.net projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb
+
+      - name: Hierarchical ERC for AEL-002 root schematic
+        if: ${{ always() && hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch') != '' }}
         shell: bash
         run: |
-          shopt -s globstar nullglob
-          files=(projects/**/*.kicad_sch)
-          for f in "${files[@]}"; do
-            kicad-cli sch erc --exit-code-violations "$f"
-          done
+          set -euo pipefail
+          dir="projects/002-modular-servo-drive/hardware"
+          file="AEL-002_CONTROL_BOARD.kicad_sch"
+          report="AEL-002_CONTROL_BOARD-erc.rpt"
+          pushd "$dir" >/dev/null
+          kicad-cli sch erc "$file"
+          test -f "$report"
+          cat "$report"
+          popd >/dev/null
+          python3 "$GITHUB_WORKSPACE/scripts/validate_ael002_erc.py" "$dir/$report"
+
       - name: DRC when boards exist
-        if: ${{ hashFiles('projects/**/*.kicad_pcb') != '' }}
+        if: ${{ always() && hashFiles('projects/**/*.kicad_pcb') != '' }}
         shell: bash
         run: |
           shopt -s globstar nullglob
           files=(projects/**/*.kicad_pcb)
+          failed=0
           for f in "${files[@]}"; do
-            kicad-cli pcb drc --exit-code-violations "$f"
+            rc=0
+            dir="$(dirname "$f")"
+            file="$(basename "$f")"
+            pushd "$dir" >/dev/null
+            report="$(basename "${file%.kicad_pcb}")-drc.rpt"
+            if [[ "$file" == "AEL-002_CONTROL_BOARD.kicad_pcb" ]]; then
+              kicad-cli pcb drc "$file" || rc=$?
+              if [[ -f "$report" ]]; then
+                cat "$report"
+                python3 "$GITHUB_WORKSPACE/scripts/validate_ael002_placement_drc.py" "$report" || rc=1
+              else
+                echo "ERROR: missing DRC report $dir/$report"
+                rc=1
+              fi
+            else
+              kicad-cli pcb drc --exit-code-violations "$file" || rc=$?
+              if [[ -f "$report" ]]; then cat "$report"; else echo "ERROR: missing DRC report $dir/$report"; rc=1; fi
+            fi
+            popd >/dev/null
+            if (( rc != 0 )); then failed=1; fi
           done
+          exit "$failed"
+
+      - name: Controlled C11 library refresh comparison on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/experiment_c11_disposable_copy.py
+
+      - name: Diagnose C11 with pcbnew FootprintNeedsUpdate on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/diagnose_c11_pcbnew.py
+      - name: Verify C11 pad orientation normalization on disposable copies
+        if: ${{ hashFiles('projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_pcb') != '' }}
+        run: python3 scripts/experiment_c11_pad_orientation_normalization.py
+
+      - name: Upload KiCad ERC/DRC reports
+        if: always() && hashFiles('ael002-control-board.net', '*-erc.rpt', '*-drc.rpt', 'projects/**/*-erc.rpt', 'projects/**/*-drc.rpt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-validation-reports-${{ github.sha }}
+          path: |
+            *-erc.rpt
+            *-drc.rpt
+            projects/**/*-erc.rpt
+            projects/**/*-drc.rpt
+            ael002-control-board.net
+            C11_DISPOSABLE_COPY_COMPARISON.md
+            C11_PCBNEW_FOOTPRINT_NEEDS_UPDATE.md
+            C11_PAD_ORIENTATION_NORMALIZATION.md
+          if-no-files-found: warn

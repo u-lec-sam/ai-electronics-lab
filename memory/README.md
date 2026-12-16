@@ -1,29 +1,30 @@
-# Project Memory
+# 프로젝트 기억 안내
 
-This directory is the durable, curated memory layer for AI Electronics Lab. GitHub is the source of truth; ChatGPT's conversational memory is supplementary and may be incomplete.
+이 디렉터리는 AI Electronics Lab의 지속적이고 검토된 기억을 보관한다. GitHub 저장소가 기준 정보이며 ChatGPT 대화 기억은 보조 수단으로, 일부 누락될 수 있다.
 
-## Memory classes
+## 기억의 종류
 
-- `PROJECT_STATE.md`: compact current-state snapshot. Update when verified project state materially changes.
-- `episodes/`: append-only session and experiment summaries. Preserve failures and rejected hypotheses.
-- `knowledge/`: curated, evidence-backed technical knowledge. Every nontrivial claim should link to a source, revision, or test.
-- `decisions/`: append-only architectural and engineering decisions. Supersede decisions explicitly; do not erase history.
+- `PROJECT_STATE.md`: 현재 상태를 간결하게 정리한다. 검증된 상태가 크게 바뀌면 갱신한다.
+- `episodes/`: 세션·실험의 추가 전용 요약. 실패와 기각한 가설도 보존한다.
+- `knowledge/`: 근거가 있는 기술 지식. 중요한 주장은 출처·개정·시험으로 연결한다.
+- `decisions/`: 아키텍처·공학 결정의 추가 전용 기록. 과거 결정을 삭제하지 말고 새 결정으로 명시적으로 대체한다.
 
-## Retrieval policy
+## 검색·회수 정책
 
-At the start of every substantive task:
-1. Read the repository's current default branch and latest commit.
-2. Read `README.md`, `docs/ARCHITECTURE.md`, `docs/ENGINEERING_RULES.md`, and `docs/RECURSIVE_IMPROVEMENT.md`.
-3. Read this index and `PROJECT_STATE.md`.
-4. Retrieve only the active project's relevant files and related episodes/decisions/evaluations.
-5. Prefer current source files and evidence over summaries.
+실질적인 작업을 시작할 때:
 
-Do not copy the entire repository history into every prompt. Retrieve the smallest relevant evidence set and preserve links to original files/commits.
+1. 저장소의 현재 기본 브랜치와 최신 커밋을 확인한다.
+2. `README.md`, `docs/ARCHITECTURE.md`, `docs/ENGINEERING_RULES.md`, `docs/RECURSIVE_IMPROVEMENT.md`를 읽는다.
+3. 이 안내와 `PROJECT_STATE.md`를 읽는다.
+4. 활성 프로젝트와 관련된 파일, 실험·결정·평가 기록만 추가로 가져온다.
+5. 요약보다 현재 원본 파일과 검증 증거를 우선한다.
 
-## Integrity rules
+매번 전체 이력을 프롬프트에 복사하지 않는다. 필요한 최소 증거만 검색하고 원본 파일·커밋 링크를 보존한다.
 
-- Never present an assumption as verified fact.
-- Never silently rewrite historical episodes or decisions.
-- Correct errors by adding a dated correction or superseding decision.
-- Never store credentials, tokens, private personal data, or secrets.
-- A memory item is useful only if it improves retrieval or decisions; avoid duplicate or speculative notes.
+## 무결성 규칙
+
+- 가정을 검증된 사실처럼 표현하지 않는다.
+- 과거 실험이나 결정을 조용히 덮어쓰지 않는다.
+- 오류는 날짜가 있는 정정 또는 대체 결정으로 남긴다.
+- 자격 증명, 토큰, 개인 비공개 정보 및 비밀을 저장하지 않는다.
+- 기억 항목은 검색이나 판단을 개선할 때만 유지하며 중복·추측성 메모를 피한다.

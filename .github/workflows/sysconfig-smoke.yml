@@ -1,0 +1,168 @@
+name: ti-sysconfig-standalone-smoke
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sysconfig-smoke.yml"
+      - "projects/002-modular-servo-drive/firmware/sysconfig/**"
+      - "projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv"
+      - "scripts/validate_ael002_sysconfig_pinmux.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone-linux-package-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Discover the official TI Linux installer link
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          from urllib.parse import urljoin
+
+          page = "https://www.ti.com/tool/download/SYSCONFIG"
+          req = Request(page, headers={"User-Agent": "Mozilla/5.0 AEL-SysConfig-validation"})
+          html = urlopen(req, timeout=45).read().decode("utf-8", "replace")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.href = None
+                  self.text = []
+                  self.items = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.href = dict(attrs).get("href")
+                      self.text = []
+              def handle_data(self, data):
+                  if self.href:
+                      self.text.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "a" and self.href:
+                      self.items.append((" ".join(self.text).strip(), self.href))
+                      self.href = None
+                      self.text = []
+
+          parser = Links()
+          parser.feed(html)
+          candidates = [(text, urljoin(page, href)) for text, href in parser.items
+                        if "linux installer for sysconfig" in text.lower()]
+          if not candidates:
+              raise SystemExit("TI page did not expose a Linux Installer anchor; no guessed URL will be used")
+          text, url = candidates[0]
+          print(f"TI installer label: {text}")
+          print(f"TI installer URL: {url}")
+          with open("ti-sysconfig-installer-url.txt", "w", encoding="utf-8") as f:
+              f.write(url)
+          PY
+      - name: Download and install official SysConfig 1.29.1.4896
+        run: |
+          url="$(cat ti-sysconfig-installer-url.txt)"
+          curl --fail --location --retry 2 --connect-timeout 30 "$url" -o "$RUNNER_TEMP/sysconfig-linux-installer"
+          bytes="$(stat -c %s "$RUNNER_TEMP/sysconfig-linux-installer")"
+          echo "Installer bytes: $bytes"
+          test "$bytes" -gt 150000000
+          sha256sum "$RUNNER_TEMP/sysconfig-linux-installer"
+          chmod +x "$RUNNER_TEMP/sysconfig-linux-installer"
+          "$RUNNER_TEMP/sysconfig-linux-installer" --mode unattended --prefix "$RUNNER_TEMP/ti-sysconfig"
+      - name: Locate SysConfig CLI and inspect supported invocation
+        run: |
+          find "$RUNNER_TEMP/ti-sysconfig" -type f \( -name "cli.js" -o -name "sysconfig_cli.sh" \) -print
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          test -n "$cli"
+          node "$cli" --help | tee "$RUNNER_TEMP/sysconfig-cli-help.txt"
+      - name: Fetch public C2000Ware 26.02 metadata, components and official F28003x example
+        run: |
+          git clone --depth 1 --filter=blob:none https://github.com/TexasInstruments/c2000ware-core-sdk.git "$RUNNER_TEMP/c2000ware"
+          git -C "$RUNNER_TEMP/c2000ware" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/c2000ware" sparse-checkout set .metadata boards driverlib libraries utilities kernel
+          python3 - <<'PY'
+          import json, os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "c2000ware", ".metadata", "sdk.json")
+          with open(p, encoding="utf-8") as f:
+              data = json.load(f)
+          assert data["version"] == "26.02.00.00", data.get("version")
+          assert "F28003x" in data["devices"], data["devices"]
+          root = os.path.dirname(os.path.dirname(p))
+          for rel in ("driverlib/.meta/PeripheralComponents.js", "driverlib/.meta/epwm.js", "driverlib/.meta/eqep.js", "driverlib/.meta/can.js", "libraries/.meta/C2000WARELibraryComponents.js"):
+              assert os.path.exists(os.path.join(root, rel)), rel
+          print("C2000Ware SDK metadata:", data["version"], "F28003x components available")
+          PY
+      - name: Generate official example for exact TMS320F280039C / 100PZ
+        run: |
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          sdk="$RUNNER_TEMP/c2000ware"
+          sample="$sdk/driverlib/f28003x/examples/epwm/epwm_ex2_updown_aq.syscfg"
+          out="$RUNNER_TEMP/sysconfig-generated"
+          test -s "$sample"
+          grep -F '@v2CliArgs' "$sample"
+          mkdir -p "$out"
+          node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$sample"
+          find "$out" -maxdepth 2 -type f -printf '%P\n'
+          test -s "$out/board.c"
+          test -s "$out/board.h"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          grep -Ei 'GPIO0|EPWM1' "$pinmux_csv"
+      - name: Generate AEL CTRL-01 configuration for exact TMS320F280039C / 100PZ
+        run: |
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          sdk="$RUNNER_TEMP/c2000ware"
+          config="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg"
+          out="$RUNNER_TEMP/ael-sysconfig-generated"
+          test -s "$config"
+          grep -F '@v2CliArgs' "$config"
+          mkdir -p "$out"
+          node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$config"
+          find "$out" -maxdepth 2 -type f -printf '%P\\n'
+          test -s "$out/board.c"
+          test -s "$out/board.h"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          python3 scripts/validate_ael002_sysconfig_pinmux.py \
+            --package-csv projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv \
+            --generated-pinmux "$pinmux_csv"
+      - name: Generate AEL CTRL-01 configuration for exact TMS320F280039C / 100PZ
+        run: |
+          cli="$(find "$RUNNER_TEMP/ti-sysconfig" -type f -name cli.js -print -quit)"
+          sdk="$RUNNER_TEMP/c2000ware"
+          config="$GITHUB_WORKSPACE/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg"
+          out="$RUNNER_TEMP/ael-sysconfig-generated"
+          test -s "$config"
+          grep -F '@v2CliArgs' "$config"
+          mkdir -p "$out"
+          node "$cli" --product "$sdk/.metadata/sdk.json" --output "$out" "$config"
+          find "$out" -maxdepth 2 -type f -printf '%P\\n'
+          test -s "$out/board.c"
+          test -s "$out/board.h"
+          pinmux_csv="$(find "$out" -maxdepth 2 -type f -iname '*pinmux*.csv' -print -quit)"
+          test -n "$pinmux_csv"
+          test -s "$pinmux_csv"
+          python3 scripts/validate_ael002_sysconfig_pinmux.py \
+            --package-csv projects/002-modular-servo-drive/design/TMS320F280039C_PZ_100PIN_PINMAP.csv \
+            --generated-pinmux "$pinmux_csv"
+      - name: Upload exact-package SysConfig smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ti-sysconfig-1.29.1.4896-100pz-smoke
+          path: |
+            ${{ runner.temp }}/sysconfig-cli-help.txt
+            ${{ runner.temp }}/sysconfig-generated/**
+            ${{ runner.temp }}/ael-sysconfig-generated/**
+            ${{ github.workspace }}/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg
+            ${{ runner.temp }}/ael-sysconfig-generated/**
+            ${{ github.workspace }}/projects/002-modular-servo-drive/firmware/sysconfig/AEL002_F280039C_100PZ.syscfg
+            ${{ runner.temp }}/c2000ware/.metadata/sdk.json
+            ti-sysconfig-installer-url.txt
+          if-no-files-found: warn
