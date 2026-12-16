@@ -32,8 +32,8 @@
 | PWM_UH/UL, VH/VL, WH/WL | MCU→isolator | PWM waveform | gate disabled, output-low candidate | ePWM complementary pair |
 | GATE_EN | MCU→isolator | High=request enable | output-side pull-down | 모든 self-check 후 enable |
 | nFAULT | gate interface→MCU | Low=fault candidate | pull-up only if open-drain | candidate fault-return interface; exact MCU route and hardware latch NOT CAPTURED / NOT VERIFIED |
-| nDESAT/OCP | gate interface→MCU | Low=severe fault candidate | fail-safe by selected driver | independent inhibit is REQUIRED ARCHITECTURE / NOT CAPTURED / NOT VERIFIED |
-| TRIP_LATCH_CLEAR | MCU→fault logic | pulse/request | inactive | fault source inactive일 때만 허용 |
+| nDESAT/OCP | gate interface→MCU | Low=severe fault candidate (polarity TBD) | default state, polarity and loss-of-supply behavior TBD against an exact selected driver; fail-safe behavior NOT VERIFIED | independent inhibit is REQUIRED ARCHITECTURE / NOT CAPTURED / NOT VERIFIED |
+| TRIP_LATCH_CLEAR | MCU→TRIP_LATCH_CLEAR request net only | pulse/request | TBD | target physical latch/clear circuit, clear interlock, accepted-clear feedback and safe re-arm contract NOT CAPTURED / NOT VERIFIED |
 
 미확정: gate-driver part, isolated supply voltage, logic thresholds, fault polarity/type, pulse width, propagation delay, CMTI, isolation working voltage, creepage/clearance, connector pinout.
 
@@ -42,7 +42,7 @@
 - 16 kHz PWM period = 1/16,000 = 62.5 µs; 8–20 kHz는 125–50 µs.
 - isolator + driver + logic + channel skew 합계의 초기 목표를 ≤1.0 µs로 둔다(AEL_ASSUMPTION). dead-time은 선택된 소자/driver의 worst-case turn-off/on delay와 온도 편차로 별도 계산한다.
 - channel-to-channel skew ≤25 ns는 provisional target이지 isolator 보증값이 아니다.
-- fault response는 detect + isolation + Trip Zone + gate disable의 worst-case 합으로 계산한다. ≤2 µs는 study target일 뿐이며 switch short-circuit withstand와 대조해야 한다.
+- fault response의 `detect + isolation + Trip Zone + gate disable`은 구성·측정된 AEL signal chain이 아닌 conceptual candidate-path study budget이다. ≤2 µs는 AEL_ASSUMPTION이며 complete route/timing budget은 NOT CAPTURED / NOT VERIFIED; switch short-circuit withstand와 대조해야 한다.
 
 ### 2.4 Firmware mapping
 
