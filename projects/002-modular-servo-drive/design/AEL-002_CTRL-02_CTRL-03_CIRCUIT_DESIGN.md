@@ -550,3 +550,16 @@ No low-side/in-line/DC-link topology, shunt MPN, ground tie, filter, ADC setting
 The new Academy worksheet `docs/academy/15D-current-sense-timing-and-error-budget.md` provides a parameterized model for low-side valid sample window, in-line transient exclusion, shunt conversion/loss/pulse energy, TCR, AFE settling, ADC acquisition and independent protection latency. Every missing AEL input remains TBD; no motor-current envelope, modulation, dead time, blanking, ADC timing or protection latency is invented. 16 kHz / 62.5 µs and 5 mΩ / 2 W remain labelled AEL_ASSUMPTION only.
 
 The strict netlist validator's present logical mapping is recorded separately from the physical GND1 contract: AMC1300B pin 4 remains on GND_FIELD_AFE_TBD in the logical contract; no proof exists that this is the INN-side outer shunt lead. No net, validator, schematic, PCB, BOM, ground or firmware changes.
+
+
+
+## 7. Capture-evidence clarification — hardwired fault latch is not yet implemented
+
+The CTRL-02 paragraph above describing a hardwired inhibit is the required architecture target, not a statement that the current native KiCad capture already contains that circuit.
+
+At the current reviewed capture:
+- The root control-board sheet contains the MCU and CTRL-02 hierarchical sheet; GPIO10–13 gate-enable/fault/clear labels remain `AEL_ASSUMPTION`.
+- The CTRL-02 child contains U201–U203 ISO7741F-class candidates, R201 (10-kΩ gate-enable pull-down candidate), and signal labels. It does not contain a separately instantiated fault latch, set-dominant latch logic, latch-state feedback, clear interlock, or independent gate-driver inhibit element.
+- `TRIP_LATCH_CLEAR_ISO` is only a request net label. It does not prove a physical latch or accepted clear. R201 does not establish safe behavior across all isolator/driver supply-loss cases.
+
+Accordingly, **hardwired independent fault latch/inhibit = REQUIRED ARCHITECTURE / NOT CAPTURED / NOT VERIFIED**. Gate-driver fault output type/polarity, default state, isolator supply-loss behavior, clear authorization, and MCU Trip routing remain OPEN. Do not claim the present schematic provides hardware fault-latch protection or safe re-arm. No circuit or firmware implementation is authorized by this clarification.

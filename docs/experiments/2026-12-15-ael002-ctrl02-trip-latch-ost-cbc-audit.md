@@ -424,3 +424,42 @@ The existing CTRL-02 circuit-design contract already records:
 The Trip Zone audit's Section 15 already records the official SPRZ496E Rev.E source and the same three advisory topics. This Session 188 refresh adds explicit current product-folder inventory, datasheet/errata revision separation, direct F280039C device coverage and the REVID address/value mapping.
 
 Disposition: SPRSP61C Rev.C and SPRZ496E Rev.E identity/device applicability VERIFIED from official TI sources. Actual MCU silicon revision NOT VERIFIED. Rev.0 advisory application remains conditional on actual REVID; Digital Compare advisory remains conditional on the exact DCxEVTy.force/async path. SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 body remain NOT READ / NOT SIGNED OFF. No Trip Zone semantics, AEL pin allocation, blanking selection, firmware, schematic, PCB, BOM or hardware change is authorized.
+
+
+
+## 17. Session 189 — captured-sheet versus hardwired-inhibit architecture boundary
+
+### 17.1 Exact repository artifacts re-fetched at HEAD 9cff32b10da789d0cf39912a7f4b81fdf4c11258
+
+- Root control-board schematic, `projects/002-modular-servo-drive/hardware/AEL-002_CONTROL_BOARD.kicad_sch`, Blob `e5e20988baa8b3299ce3f2c768c663b5d2c270a5`.
+- CTRL-02 child schematic, `projects/002-modular-servo-drive/hardware/CTRL-02_PWM_TRIP.kicad_sch`, Blob `27b3205d99796f4bc40d2d4ba49519d3b1484fd5`.
+- CTRL-02/03 circuit design note, `projects/002-modular-servo-drive/design/AEL-002_CTRL-02_CTRL-03_CIRCUIT_DESIGN.md`, Blob `e7ce4f01e4681698567a0dc70698f0a1ac8f957f`.
+
+### 17.2 What the native capture currently contains
+
+The root sheet contains the F280039C MCU symbol and a hierarchical CTRL-02 child-sheet instance. Its GPIO10–13 gate-enable, fault-return and trip-latch-clear labels are explicitly marked `AEL_ASSUMPTION`; the adjacent note says polarity, external bias, isolation and hardware safety are unverified.
+
+The CTRL-02 child contains:
+- U201–U203 ISO7741F-class DW-16 logical/package-map candidates;
+- R201, labelled `10k AEL_ASSUMPTION` for a gate-enable default-OFF pull-down;
+- GATE_FAULT_A/B, GATE_EN and TRIP_LATCH_CLEAR labels across the isolator boundary.
+
+The child sheet contains no separately instantiated fault-latch logic, set-dominant latch, latch-state feedback, hardware clear interlock, or independent gate-driver inhibit element. The root sheet contains no such additional fault-latch implementation either. A `TRIP_LATCH_CLEAR_ISO` label is a routed request net, not evidence of a latch or accepted clear operation. R201 is a candidate pull-down on the gate-enable net, not proof of safe behavior for all isolator/driver supply-loss states.
+
+### 17.3 Reconcile architecture prose with implementation evidence
+
+The circuit design note's CTRL-02 topology paragraph describes a desired hardwired inhibit in which a fault latch and gate-driver disable path operate independently of PWM firmware. That statement is an architecture requirement/target, not a claim that the present native schematic implements or verifies the latch.
+
+For evidence accuracy, retain these separate statuses:
+- hardwired independent fault latch and inhibit: REQUIRED ARCHITECTURE / NOT CAPTURED / NOT VERIFIED;
+- gate-driver fault output type, polarity, thresholds, default state and supply-loss behavior: OPEN;
+- isolated fault-return behavior and clear-request behavior: OPEN;
+- MCU GPIO/X-BAR/ePWM Trip routing and latch/clear/re-arm semantics: OPEN / NOT SIGNED OFF.
+
+No safety credit may be assigned to the current labels, isolator symbols, R201 assumption, or firmware state-machine prose as proof of an independent hardware inhibit.
+
+### 17.4 Disposition
+
+This is a documentary consistency clarification only. No component, net, symbol, pin, footprint, firmware, BOM, PCB, or physical design was changed. Before any implementation claim, a separately reviewed circuit must identify the actual latch/inhibit components, set-dominant fault behavior, default-off path, clear authorization/interlock, gate-driver disable connection, supply-loss behavior and exact selected-device electrical limits.
+
+Status: ARCHITECTURE REQUIREMENT IDENTIFIED; CURRENT CAPTURE DOES NOT IMPLEMENT/PROVE HARDWIRED FAULT LATCH OR INDEPENDENT INHIBIT. NO IMPLEMENTATION SIGN-OFF.
