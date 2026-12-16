@@ -93,7 +93,7 @@
 - current_sense.c: ADC raw, offset calibration, gain/offset, phase order, validity.
 - vbus_sense.c: variant scaling, plausibility, UV/OV, bus state.
 - adc_trigger.c: ePWM SOC, acquisition window, conversion completion, overrun.
-- fault_trip.c: comparator/Trip Zone route. ADC는 feedback/supervision이며 short-circuit protection의 유일 경로가 아니다.
+- fault_trip.c: intended software fault capture/state and candidate comparator/Trip Zone request mapping. The exact comparator source, GPIO/Input X-BAR selection, direct TZ vs ePWM X-BAR route, ePWM instance, TZSEL source, TZCTL action, qualification mode and register configuration are NOT CAPTURED / NOT VERIFIED (see `docs/experiments/2026-12-15-ael002-ctrl02-fault-trip-audit.md`). ADC는 feedback/supervision이며 short-circuit protection의 유일 경로가 아니다.
 - Host tests: gain/offset, ADC saturation, invalid sample, phase permutation, divider variant mismatch, threshold hysteresis, fault latch.
 
 ## 4. KiCad native capture tranche
@@ -464,7 +464,7 @@ The native hierarchical capture is a functional candidate representation, not a 
 |---|---|---|---|
 | Six complementary PWM commands | CTRL-01 ePWM and CTRL-02 isolator input domain | Selected gate-driver input and its supply/reference | Exact driver input thresholds/current, polarity, default state, minimum pulse, dead-time, isolation and propagation/skew |
 | GATE_EN | CTRL-01 reset/safety state and CTRL-02 forward channel | Gate-driver enable/inhibit and hardware pull network | Driver default-off behavior, independent inhibit, power-up/down and brownout behavior |
-| Fault returns | CTRL-02 reverse channel / ePWM Trip Zone | Gate-driver FAULT/DESAT/READY outputs | Exact output type, voltage, active polarity, pull-up source, pulse width and latch/re-arm semantics |
+| Fault returns | CTRL-02 reverse-channel candidate / ePWM Trip Zone capability (route not configured) | Gate-driver FAULT/DESAT/READY outputs | Exact output type, voltage, active polarity, pull-up source, pulse width, GPIO/X-BAR selection, direct-vs-ePWM-X-BAR path, TZSEL/TZCTL and latch/re-arm semantics |
 | Phase-current A/B/C | CTRL-03 AMC1300B VDD2/GND2 and OPA/ADC chain | Three phase-referenced AMC1300B VDD1/GND1 domains and Kelvin shunts | Shunt outer/inner lead mapping, floating supply/reference, common-mode, bias, gain and full ADC settling model |
 | DC-link voltage | CTRL-03 AMC1311B VDD2/GND2 and ADC | Variant-specific HV divider and AMC1311B field-side reference/supply | Bus operating/fault envelope, divider voltage/power/pulse ratings, isolation and open/short diagnostics |
 
@@ -482,7 +482,7 @@ The repository identifies the ISO7741F family as the PWM/fault digital-isolation
 | Six PWM inputs | Three complementary ePWM pairs; ISO7741F-class forward channels are candidate path | Driver input VIH/VIL, input current, minimum pulse, polarity, interlock behavior, input clamp limits | Functional mapping only; electrical interface BLOCKED |
 | PWM safe state | Output-low is recorded as a candidate; separate gate-enable path and independent inhibit are intended | Driver input behavior when low, floating, unpowered, UVLO, or isolator VCC2 absent; external pull values and gate output state | Must remain candidate; no safe-state proof |
 | GATE_EN | Separate isolated enable request; output-side pull-down concept | Exact EN/INH pin truth table, active level, internal pulls, power-up/down behavior and independent inhibit path | Logic request only; polarity/value TBD |
-| Fault return | nFAULT / DESAT-OCP are candidate functions; reverse isolator channel and asynchronous MCU Trip Zone are architectural paths | Fault output type (open-drain/push-pull), active level, pull-up domain, latching, pulse/stretch, blanking, propagation and reset semantics | Names and route candidates only; no signal electrical contract |
+| Fault return | nFAULT / DESAT-OCP and reverse isolator are candidates; asynchronous MCU Trip Zone is a documented capability, not a configured AEL route | Fault output type (open-drain/push-pull), active level, pull-up domain, exact GPIO/X-BAR path, trip source/action, qualification, latching, pulse/stretch, blanking, propagation and reset semantics | Names and route candidates only; no signal electrical contract; MCU trip route NOT CAPTURED / NOT VERIFIED |
 | Timing/dead-time | 16-kHz PWM is an AEL_ASSUMPTION; earlier ≤1-µs path and ≤25-ns skew values are provisional targets | Worst-case driver turn-on/off, isolator delay/skew, temperature, supply, gate resistor and switch limits | No dead-time or protection latency sign-off |
 | Protection | Independent hardwired inhibit and set-dominant latch are architecture goals | DESAT/OCP thresholds, blanking, soft turn-off, fault energy, SCWT, latch clear prerequisites | Hardware protection implementation BLOCKED |
 | Isolation/power | ISO774x Rev.K SLLSEP4K is cited for the isolator family | Exact gate-driver isolation rating, working voltage, CMTI, isolated supply and system insulation coordination | No barrier or supply rating approved |
