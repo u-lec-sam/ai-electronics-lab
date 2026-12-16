@@ -21,8 +21,8 @@
 2. U2/U3/U4 digital isolator candidates: ISO7741F-class (3 forward + 1 reverse) ×2. 6 PWM forward channels와 최대 2 fault-return reverse channels의 초기 후보이며 exact suffix/revision/package는 미선정.
 3. Isolator outputs: PWM_UH/UL, PWM_VH/VL, PWM_WH/WL. 출력측은 gate-driver logic domain. 각 출력의 reset/default level은 gate-driver input pull network와 함께 정의한다.
 4. 별도 GATE_EN_ISO. 기본 OFF는 출력측 hardware pull-down으로 보장한다. MCU reset/boot/clock fault 동안 enable되지 않아야 한다.
-5. Fault return: nFAULT_ISO 및 nDESAT/OCP_ISO 후보를 ePWM Trip Zone async input과 GPIO 진단으로 분기한다. 출력 타입과 active polarity는 driver 선정 후 고정한다.
-6. Hardwired inhibit: fault latch와 gate-driver disable 경로는 PWM firmware와 독립적으로 gate drive를 차단한다. MCU는 진단·재무장 요청만 수행한다. reset alone은 fault latch를 지우지 않는다.
+5. Fault return: nFAULT_ISO and nDESAT/OCP_ISO are candidate signal interfaces only. Exact ePWM Trip Zone routing/configuration, external output type and active polarity remain unverified until the driver and MCU contracts are established.
+6. **Required architecture target — NOT CAPTURED / NOT VERIFIED:** a hardware fault latch and independent gate-driver inhibit must block gate drive independently of PWM firmware. The current native schematic does not instantiate this latch/inhibit path. MCU diagnostics and re-arm requests are not substitutes; reset alone must not clear a future hardware latch.
 7. MCU-side/isolator-side PWM, GATE_EN, fault return에 testpoint를 둔다. 이는 전력 도메인 접근이나 통전 허가가 아니다.
 
 ### 2.2 논리 계약
@@ -31,8 +31,8 @@
 |---|---|---|---|---|
 | PWM_UH/UL, VH/VL, WH/WL | MCU→isolator | PWM waveform | gate disabled, output-low candidate | ePWM complementary pair |
 | GATE_EN | MCU→isolator | High=request enable | output-side pull-down | 모든 self-check 후 enable |
-| nFAULT | gate interface→MCU | Low=fault candidate | pull-up only if open-drain | async Trip Zone + latch |
-| nDESAT/OCP | gate interface→MCU | Low=severe fault candidate | fail-safe by selected driver | independent inhibit |
+| nFAULT | gate interface→MCU | Low=fault candidate | pull-up only if open-drain | candidate fault-return interface; exact MCU route and hardware latch NOT CAPTURED / NOT VERIFIED |
+| nDESAT/OCP | gate interface→MCU | Low=severe fault candidate | fail-safe by selected driver | independent inhibit is REQUIRED ARCHITECTURE / NOT CAPTURED / NOT VERIFIED |
 | TRIP_LATCH_CLEAR | MCU→fault logic | pulse/request | inactive | fault source inactive일 때만 허용 |
 
 미확정: gate-driver part, isolated supply voltage, logic thresholds, fault polarity/type, pulse width, propagation delay, CMTI, isolation working voltage, creepage/clearance, connector pinout.
@@ -47,7 +47,7 @@
 ### 2.4 Firmware mapping
 
 - hal_pwm.c: ePWM timebase, complementary outputs, dead-band, shadow load, safe startup.
-- fault_trip.c: Trip Zone one-shot/cycle-by-cycle, fault capture, set-dominant latch, reset/re-arm.
+- fault_trip.c: intended software fault capture/state and Trip Zone request handling. Hardware set-dominant latch, clear interlock and independent inhibit are NOT CAPTURED / NOT VERIFIED; MCU software cannot implement or certify them.
 - gate_enable.c: clock, ADC calibration, DC-bus valid, no fault, explicit arm request 조건.
 - safety_state.c: SAFE_OFF → SELF_TEST → READY → ENABLE_REQUESTED → RUN_PERMITTED; severe fault는 LATCHED_FAULT로 이동.
 - Host tests: reset, missing clock, invalid ADC, active fault, communication loss 시 enable request가 발생하지 않는지 확인. 이는 hardware safety timing 인증이 아니다.
@@ -98,7 +98,7 @@
 
 ## 4. KiCad native capture tranche
 
-- CTRL-02_PWM_TRIP.kicad_sch: U2/U3/U4 isolator candidates, pull defaults, testpoints, fault latch/clear, interface labels. Connector pin numbers는 계약 전 부여하지 않는다.
+- CTRL-02_PWM_TRIP.kicad_sch: U201–U203 isolator candidates, pull-default assumptions, testpoints and fault/enable/clear request signal labels. A physical fault latch, set-dominant logic, latch feedback, clear interlock and independent gate-driver inhibit are NOT CAPTURED / NOT VERIFIED. Connector pin numbers는 계약 전 부여하지 않는다.
 - CTRL-03_CURRENT_VOLTAGE_AFE.kicad_sch: 3 shunt/isolator/amplifier channels, bus voltage variant boundary, ADC RC, reference/offset, testpoints.
 - Exact orderable part/package drawing 확인 전 symbol/footprint는 candidate/provisional. Optional network는 DNP로 표시.
 - Parent hierarchical labels와 child sheet pins 일치, netlist pin-to-net 검증, exact SHA ERC/DRC artifact 필요.
@@ -128,7 +128,7 @@ The portable CTRL-01 runtime callbacks are now mapped to the existing CTRL-02/03
 
 - Gate disable / release: CTRL-01 GATE_EN_MCU through CTRL-02 U203 to isolated GATE_EN_ISO; R201 output-side pull-down remains a 10-kΩ assumption only.
 - Fault inputs: CTRL-02 U201/U202 isolated fault returns to GPIO12/GPIO11 (Fault A/B).
-- Clear request: GPIO13 through U203 to the independent fault-latch clear path. A GPIO write is not confirmation that the external latch reset.
+- Clear request: GPIO13 through U203 to the labelled TRIP_LATCH_CLEAR_ISO request net only. No independent physical fault-latch/clear path is captured; a GPIO write is not confirmation that any external latch accepted reset.
 - Arm evidence: CTRL-03 phase-current, bus-voltage and temperature AFE outputs plus CTRL-01 eQEP feedback. Require freshness, range and sensor plausibility; exact thresholds remain TBD.
 - Diagnostics: verify analog reference, AFE-side supply, sensor open/short behavior and fault returns before READY_DISABLED.
 
