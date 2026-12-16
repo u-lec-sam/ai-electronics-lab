@@ -373,3 +373,54 @@ Therefore this attempt verifies the official PDF identity and exact target page 
 The official TI viewer and PDF routes are now both provenance-confirmed, but neither delivered the target body through the available retrieval representation. Stop this retrieval branch rather than inventing viewer endpoints, treating TOC as body, or substituting other families, SDK examples, API guides, older TRMs or mirrors.
 
 Status: OFFICIAL SPRUIW9C REV.C IDENTITY / TARGET TOC LOCATORS VERIFIED; §20.9 BODY AND TABLES 20-75–20-81 BODY NOT READ / NOT SIGNED OFF. All trip arbitration, clear/reassert, CBC+OST coexistence, interrupt ordering, release, re-arm and safe-recovery gates remain OPEN.
+
+
+## 16. Session 188 — current official datasheet / silicon errata applicability refresh
+
+### 16.1 TI product-folder document inventory
+
+The TI TMS320F280039C product page currently lists:
+- *TMS320F28003x Real-Time Microcontrollers datasheet*, SPRSP61C Rev.C, dated December 7, 2023.
+- *TMS320F28003x Real-Time MCUs Silicon Errata*, SPRZ496E Rev.E, dated August 20, 2026 in the product-folder document table; the PDF footer states revised August 2026.
+- The product page separately lists the F28003x TRM SPRUIW9C Rev.C.
+
+Official source: https://www.ti.com/product/TMS320F280039C
+
+The datasheet and errata have independent literature numbers and revision sequences. Do not describe SPRZ496E Rev.E as a newer revision of SPRSP61C, or treat the datasheet's Rev.C as superseded by the errata's Rev.E.
+
+### 16.2 Datasheet identity and selected-device coverage
+
+The official datasheet PDF is https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf.
+- Cover identifies SPRSP61C, revised December 2023.
+- The supported-device list explicitly includes TMS320F280039C.
+- The datasheet feature summary identifies integrated ePWM hardware Trip Zones, but that summary is not the detailed §20.9 register/behavior contract.
+- The product page lists the 100-pin PZ package option for this family; package and exact orderable part must remain tied to the selected device suffix.
+
+### 16.3 Current silicon errata identity and direct applicability
+
+The official errata PDF is https://www.ti.com/lit/er/sprz496e/sprz496e.pdf.
+- PDF cover/footer: SPRZ496E, revised August 2026, Silicon Revision 0.
+- §2.2 explicitly lists TMS320F280039C among supported devices.
+- Table 2-1 identifies REVID at address 0x5D000C and maps silicon revision code 0 / silicon revision 0 to REVID value 0x0000 0000.
+- The errata's applicability to the device family is direct; applicability of its Rev.0 advisories to a particular physical MCU remains conditional on that MCU's actual REVID. No device REVID is available in this documentary-only workflow, so the AEL instance is NOT VERIFIED as Rev.0.
+
+### 16.4 ePWM advisories relevant to the existing CTRL-02 review
+
+The current Rev.E advisories matrix marks all three ePWM advisories as affecting silicon revision 0:
+1. **Trip active near blanking-window end:** an undesired ePWM output glitch can occur when a trip remains active at blanking-window completion and transitions inactive within the stated three-ePWM-clock interval. TI's stated workaround is to extend or reduce the blanking window to avoid the undesired trip action.
+2. **Digital Compare force async path:** DCxEVTy.force used as a one-shot/CBC source can fail to set the trip condition when DCxCTL[EVT1/2FRCSYNCSEL]=1. TI documents the conditional async-path configuration using EVT1/2FRCSYNCSEL=1 and EVT1/2LATSEL=1 where those fields exist; otherwise use the synchronous path with FRCSYNCSEL=0. This advisory is specifically about the Digital Compare force path; it must not be generalized to direct GPIO/TZ routes.
+3. **Blanking-window start:** trip events are not blanked during the first three cycles after the blanking window starts. TI's workaround is to start the window three cycles before blanking is required.
+
+These are silicon-revision- and signal-path-specific constraints, not a complete Trip Zone latch/clear/arbitration contract. Do not select an AEL trip path or blanking strategy from the advisory alone. Preserve exact source, path, field-presence, timing and REVID checks as implementation gates.
+
+### 16.5 Repository consistency check and disposition
+
+The existing CTRL-02 circuit-design contract already records:
+- fault returns and asynchronous Trip Zone as architectural candidates, not a completed electrical contract;
+- gate-driver fault type/polarity, pull-up domain, latch/clear/re-arm, blanking and propagation as unresolved;
+- the three Rev.0 ePWM errata constraints as future hardware-shutdown proof requirements;
+- the device REVID and exact Digital Compare path as conditional applicability gates.
+
+The Trip Zone audit's Section 15 already records the official SPRZ496E Rev.E source and the same three advisory topics. This Session 188 refresh adds explicit current product-folder inventory, datasheet/errata revision separation, direct F280039C device coverage and the REVID address/value mapping.
+
+Disposition: SPRSP61C Rev.C and SPRZ496E Rev.E identity/device applicability VERIFIED from official TI sources. Actual MCU silicon revision NOT VERIFIED. Rev.0 advisory application remains conditional on actual REVID; Digital Compare advisory remains conditional on the exact DCxEVTy.force/async path. SPRUIW9C Rev.C §20.9 and Tables 20-75–20-81 body remain NOT READ / NOT SIGNED OFF. No Trip Zone semantics, AEL pin allocation, blanking selection, firmware, schematic, PCB, BOM or hardware change is authorized.
